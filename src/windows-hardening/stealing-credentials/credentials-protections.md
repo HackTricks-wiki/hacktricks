@@ -180,7 +180,7 @@ Queste protezioni si attivano non appena un utente appartenente al **gruppo Uten
 
 Per informazioni più dettagliate, consulta la [documentazione](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group) ufficiale.<sup>[[10]](#references)</sup>
 
-**Tabella tratta da** [**la documentazione**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
+**Tabella da** [**la documentazione**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
 | Windows Server 2003 versione RTM | Windows Server 2003 SP1 o versioni successive | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |
@@ -198,7 +198,7 @@ Per informazioni più dettagliate, consulta la [documentazione](https://docs.mic
 | Operatori di stampa         | Operatori di stampa          | Operatori di stampa                                                               | Operatori di stampa              |
 |                         |                          | Controller di dominio di sola lettura                                                  | Controller di dominio di sola lettura |
 | Replicatore              | Replicatore               | Replicatore                                                                    | Replicatore                   |
-| Amministratori dello schema           | Amministratori dello schema            | Amministratori schema                                                                 | Amministratori schema                |
+| Amministratori schema           | Amministratori schema            | Amministratori schema                                                                 | Amministratori schema                |
 | Operatori server        | Operatori server         | Operatori server                                                              | Operatori server             |
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti

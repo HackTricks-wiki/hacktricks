@@ -53,7 +53,7 @@ Le istruzioni x64 offrono un ricco insieme, mantenendo la compatibilità con le 
 - **`syscall`**: si usa per le **chiamate di sistema** in alcuni sistemi x64 (come i moderni sistemi Unix).
 - **`sysenter`**: un'istruzione ottimizzata per le **chiamate di sistema** su alcune piattaforme.
 
-### <span class="translation-source-anchor" id="function-prologue"></span>**Prologo di funzione**
+### <span class="translation-source-anchor" id="function-prologue"></span>**Prologo della funzione**
 
 1. **Salva il vecchio puntatore base**: `push rbp` (salva il puntatore base del chiamante)
 2. **Sposta il puntatore dello stack corrente nel puntatore base**: `mov rbp, rsp` (imposta il nuovo puntatore base per la funzione corrente)
@@ -69,7 +69,7 @@ Le istruzioni x64 offrono un ricco insieme, mantenendo la compatibilità con le 
 
 ### <span class="translation-source-anchor" id="syscalls"></span>chiamate di sistema
 
-Esistono diverse classi di chiamate di sistema; [**puoi trovarle qui**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Esistono diverse classi di chiamate di sistema: puoi [**trovarle qui**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Esistono diverse classi di chiamate di sistema; [**puoi trovarle qui**](https://
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Poi puoi trovare il numero di ogni chiamata di sistema [**a questo URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Poi puoi trovare il numero di ogni chiamata di sistema [**a questo URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }
@@ -223,7 +223,7 @@ _main:
 {{#endtab}}
 {{#endtabs}}
 
-#### <span class="translation-source-anchor" id="read-with-cat"></span>Leggere con cat
+#### <span class="translation-source-anchor" id="read-with-cat"></span>Leggi con cat
 
 L'obiettivo è eseguire `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)`, quindi il secondo argomento (x1) è un array di parametri (che in memoria corrisponde a uno stack di indirizzi).
 

@@ -65,7 +65,7 @@ Oltre a queste informazioni, per decrittografare i database hai ancora bisogno d
 - Le **chiavi master DPAPI**: si trovano in `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - Il **nome utente** e la **password** dell'utente Windows
 
-Puoi quindi usare lo strumento [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Poi puoi usare lo strumento [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: puoi quindi usare lo strumento DataProtectionDecryptor](<../../../images/image (443).png>)
 

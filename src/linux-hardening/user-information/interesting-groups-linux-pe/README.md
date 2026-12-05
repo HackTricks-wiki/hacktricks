@@ -279,7 +279,7 @@ Infine, se non ti piace nessuno dei suggerimenti precedenti, o per qualche motiv
 ../../containers-namespaces/container-security/
 {{#endref}}
 
-Se disponi dei permessi di scrittura sul socket Docker, leggi [**questo post su come aumentare i privilegi sfruttando il socket Docker**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket).
+Se hai i permessi di scrittura sul socket Docker, leggi [**questo post su come ottenere privilegi più elevati sfruttando il socket Docker**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket).
 
 {{#ref}}
 https://github.com/KrustyHack/docker-privilege-escalation

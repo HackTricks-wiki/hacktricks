@@ -666,8 +666,8 @@ Durante il fuzzing su macOS, impedisci al Mac di andare in sospensione:
 Se esegui fuzzing tramite una connessione SSH, è importante assicurarsi che la sessione non venga interrotta. Modifica quindi il file sshd_config con:
 
 - TCPKeepAlive Sì
-- ClientAliveInterval 0
-- ClientAliveCountMax 0
+- Intervallo ClientAlive 0
+- Numero massimo ClientAlive 0
 
 ```bash
 sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist
@@ -759,7 +759,7 @@ litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash 
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Risposta agli incidenti su OS X: scripting e analisi](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [1] [Risposta agli incidenti in OS X: scripting e analisi](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
 - [2] [Jeremy Brown - Estate del fuzzing: macOS - DEF CON 29 AppSec Village](https://www.youtube.com/watch?v=T5xfL9tEg44)
 - [3] [L'arte del malware per Mac, Volume I: Analisi](https://taomm.org/)
 - [4] [No Starch Press - L'arte del malware per Mac: guida all'analisi dei software dannosi](https://nostarch.com/art-mac-malware)

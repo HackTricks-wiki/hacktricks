@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-Una spiegazione più dettagliata è disponibile nel [**rapporto originale**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
+Una spiegazione più dettagliata si può [**trovare nel rapporto originale**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 e CVE-2021-30808 - Montaggio sopra il file TCC
 
@@ -546,7 +546,7 @@ In diversi casi, i file archiviano informazioni sensibili, come email, numeri di
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Clic sintetici
 
-Questo non funziona più, ma [**in passato funzionava**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Questo non funziona più, ma [**in passato funzionava**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

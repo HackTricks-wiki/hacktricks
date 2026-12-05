@@ -82,7 +82,7 @@ Finished in 0.920s.
 
 ### [pydictor](https://github.com/LandGrey/pydictor)
 
-### <span class="translation-source-anchor" id="wordlists"></span>Elenchi di parole
+### <span class="translation-source-anchor" id="wordlists"></span>Liste di parole
 
 - [**https://github.com/danielmiessler/SecLists**](https://github.com/danielmiessler/SecLists)
 - [**https://github.com/Dormidera/WordList-Compendium**](https://github.com/Dormidera/WordList-Compendium)
@@ -563,7 +563,7 @@ set RHOSTS <ip>
 set PASS_FILE /usr/share/metasploit-framework/data/wordlists/passwords.lst
 ```
 
-### Winrm
+### WinRM
 
 ```bash
 crackmapexec winrm <IP> -d <Domain Name> -u usernames.txt -p passwords.txt
@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Strumenti per generare liste di parole**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** Generatore avanzato di sequenze di tasti, con caratteri di base, mappatura della tastiera e percorsi configurabili.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): Generatore avanzato di sequenze di digitazione sulla tastiera, con caratteri di base, mappatura dei tasti e percorsi configurabili.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

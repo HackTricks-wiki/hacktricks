@@ -515,7 +515,7 @@ Se si ottiene l’esecuzione di codice come **utente vittima** su un host Window
 - **`Sync Data\LevelDB`** memorizza record **`WebauthnCredentialSpecifics`** codificati in protobuf. Un processo eseguito dallo stesso utente può enumerare l’**ID RP**, il **nome utente**, l’**ID credenziale** e il materiale della chiave privata crittografato delle passkey sincronizzate.<sup>[[5]](#references)</sup>
 - **`passkey_enclave_state`** memorizza lo stato di registrazione locale del dispositivo, come **`wrapped_identity_private_key`** e il segreto cifrato necessario per recuperare le credenziali sincronizzate.<sup>[[4]](#references)</sup>
 
-Analisi rapida:
+Triage rapido:
 
 ```powershell
 Get-ChildItem "$env:LOCALAPPDATA\Google\Chrome\User Data" -Recurse -Force |

@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Verifica delle autorizzazioni delle cartelle contenenti i file binari dei processi (**[**DLL hijacking**](dll-hijacking/index.html)**)**
+**Verifica dei permessi delle cartelle dei file binari dei processi (**[**DLL Hijacking**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Per rilevare e sfruttare questa vulnerabilità, è possibile utilizzare _exploit
 
 Se un servizio viene eseguito come **`LocalSystem`**, **`LocalService`**, **`NetworkService`** o con un account di dominio privilegiato, ma **gli utenti con privilegi limitati possono modificare il file EXE del servizio o la cartella che lo contiene**, spesso è possibile dirottare il servizio **sostituendo il file binario e riavviando il servizio**.
 
-**Verifica se puoi modificare il file binario eseguito da un servizio** o se disponi di **autorizzazioni di scrittura sulla cartella** in cui si trova il file binario ([**Dirottamento di DLL**](dll-hijacking/index.html)).\
+**Verifica se puoi modificare il binario eseguito da un servizio** o se hai **permessi di scrittura sulla cartella** in cui si trova il binario ([**DLL Hijacking**](dll-hijacking/index.html)).\
 Puoi individuare tutti i file binari eseguiti dai servizi con **wmic** (non in system32) e verificare le tue autorizzazioni con **icacls**:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-Verifica se esiste `C:\Windows\CCM\SCClient.exe`.\
-I programmi di installazione vengono **eseguiti con i privilegi di SYSTEM**, molti sono vulnerabili al **DLL sideloading (informazioni da** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Verifica se `C:\Windows\CCM\SCClient.exe` esiste.\
+Gli installatori vengono **eseguiti con privilegi SYSTEM** e molti sono vulnerabili al **DLL sideloading (informazioni da** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2561,13 +2561,13 @@ Da un processo con integrità elevata, si può provare ad **abilitare le voci de
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>Da High Integrity + privilegio SeImpersonate a System
 
-**Puoi** [**trovare qui il codice**](seimpersonate-from-high-to-system.md).
+**Puoi** [**trovare il codice qui**](seimpersonate-from-high-to-system.md).
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>Da SeDebug + SeImpersonate ai privilegi di token completi
 
 Se disponi di questi privilegi del token (probabilmente li troverai in un processo già con integrità elevata), il privilegio SeDebug ti consentirà di **aprire quasi tutti i processi** (tranne quelli protetti), **copiare il token** del processo e creare un **processo arbitrario con quel token**.\
 Con questa tecnica, di solito si **seleziona un processo qualsiasi in esecuzione come SYSTEM con tutti i privilegi del token** (_sì, è possibile trovare processi SYSTEM che non dispongono di tutti i privilegi del token_).\
-**Puoi trovare un** [**esempio di codice che implementa la tecnica proposta qui**](sedebug-+-seimpersonate-copy-token.md).
+**Puoi trovare un** [**esempio di codice che esegue la tecnica proposta qui**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Tubazioni denominate**
 
@@ -2578,7 +2578,7 @@ Se vuoi leggere un esempio di [**come passare da integrità elevata a System usa
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>Secuestro de DLL
 
 Si consigues **secuestrar una DLL** que esté siendo **cargada** por un **proceso** que se ejecuta como **SYSTEM** , podrás ejecutar código arbitrario con esos permisos. Pertanto, il DLL hijacking è utile anche per questo tipo di escalation dei privilegi e, inoltre, è **molto più facile da ottenere da un processo a elevata integrità** , poiché avrà **permessi di scrittura** sulle cartelle utilizzate per caricare le DLL.\
-**Puoi** [**scoprire di più sul dirottamento delle DLL qui**](dll-hijacking/index.html).
+**Puoi** [**scoprire di più sul DLL hijacking qui**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**De Administrador o Servicio de red a System**
 
@@ -2602,7 +2602,7 @@ Si consigues **secuestrar una DLL** que esté siendo **cargada** por un **proces
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Verifica la presenza di configurazioni errate e file sensibili (**[**controlla qui**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Rilevato.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Verifica alcune possibili configurazioni errate e raccogli informazioni (**[**consulta qui**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Verifica la presenza di possibili configurazioni errate e raccogli informazioni (**[**controlla qui**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Busca configuraciones incorrectas**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Extrae información de sesiones guardadas de PuTTY, WinSCP, SuperPuTTY, FileZilla y RDP. Usa -Thorough en local.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Extrae credenciales del Administrador de credenciales. Detectado.**\
@@ -2615,7 +2615,7 @@ Si consigues **secuestrar una DLL** que esté siendo **cargada** por un **proces
 **Eseguibile**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Cerca le vulnerabilità note per l'escalation dei privilegi (deve essere compilato con VisualStudio) ([**precompilato**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Esamina l'host alla ricerca di configurazioni errate (è più uno strumento per raccogliere informazioni che per l'escalation dei privilegi) (deve essere compilato) **(**[**precompilato**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Esamina l'host alla ricerca di configurazioni errate (è più uno strumento per raccogliere informazioni che per l'escalation dei privilegi) (deve essere compilato) ([**precompilato**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Estrae credenziali da molti software (eseguibile precompilato su GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Porting di PowerUp in C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Verifica la presenza di configurazioni errate (eseguibile precompilato su GitHub). Non consigliato. Non funziona bene in Win10.\

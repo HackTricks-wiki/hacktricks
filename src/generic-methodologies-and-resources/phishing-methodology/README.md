@@ -433,7 +433,7 @@ phishing-documents.md
 
 L'attacco precedente è piuttosto ingegnoso, perché simuli un sito web reale e raccogli le informazioni inserite dall'utente. Purtroppo, se l'utente non inserisce la password corretta o se l'applicazione simulata è configurata con l'autenticazione a due fattori, **queste informazioni non ti consentiranno di impersonare l'utente ingannato**.
 
-È qui che strumenti come [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) e [**muraena**](https://github.com/muraenateam/muraena) tornano utili. Questo strumento ti consente di realizzare un attacco simile a un MitM. In sostanza, l'attacco funziona nel modo seguente:
+È qui che strumenti come [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) e [**muraena**](https://github.com/muraenateam/muraena) sono utili. Questo strumento ti consente di realizzare un attacco simile a un MitM. In sostanza, l'attacco funziona nel modo seguente:
 
 1. **Simuli il modulo di accesso** della pagina web reale.
 2. L'utente **invia** le proprie **credenziali** alla tua pagina falsa e lo strumento le invia alla pagina web reale, **verificando che le credenziali siano valide**.

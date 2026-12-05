@@ -336,7 +336,7 @@ Per quanto riguarda [**ASREPRoast**](asreproast.md), ora puoi individuare tutti 
 - Puoi anche usare [**PowerShell per la ricognizione**](../basic-powershell-for-pentesters/index.html), con maggiore discrezione
 - Puoi anche [**usare powerview**](../basic-powershell-for-pentesters/powerview.md) per estrarre informazioni più dettagliate
 - Un altro strumento eccezionale per la ricognizione in Active Directory è [**BloodHound**](bloodhound.md). **Non è molto discreto** (a seconda dei metodi di raccolta utilizzati), ma **se non ti importa** , dovresti assolutamente provarlo. Scopri dove gli utenti possono connettersi tramite RDP, individua i percorsi verso altri gruppi e così via.
-  - **Altri strumenti automatizzati per l'enumerazione di AD sono:** [**AD Explorer**](bloodhound.md#ad-explorer)**,** [**ADRecon**](bloodhound.md#adrecon)**,** [**Group3r**](bloodhound.md#group3r)**,** [**PingCastle**](bloodhound.md#pingcastle).
+  - **Altri strumenti automatizzati per l’enumerazione di AD sono:** [**AD Explorer**](bloodhound.md#ad-explorer), [**ADRecon**](bloodhound.md#adrecon), [**Group3r**](bloodhound.md#group3r), [**PingCastle**](bloodhound.md#pingcastle).
 - i [**record DNS di AD**](ad-dns-records.md), poiché potrebbero contenere informazioni interessanti.
 - Uno **strumento con interfaccia grafica** che puoi usare per enumerare la directory è **AdExplorer.exe** della suite **SysInternal** .
 - Puoi anche cercare nel database LDAP con **ldapsearch** per trovare credenziali nei campi _userPassword_ e _unixUserPassword_, oppure nelle note _description_ e _info_ degli utenti. Un valore dall'aspetto simile a una password, senza etichetta, nel campo _info_ è solo un candidato: verificane separatamente lo scopo e la validità e non includere il contenuto delle note nei normali output di enumerazione. Vedi [Password in AD User comment on PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Active%20Directory%20Attack.md#password-in-ad-user-comment) per altri metodi.
@@ -636,7 +636,7 @@ Ad esempio, potresti:
   Add-DomainObjectAcl -TargetIdentity "DC=SUB,DC=DOMAIN,DC=LOCAL" -PrincipalIdentity bfarmer -Rights DCSync
   ```
 
-### Silver Ticket
+### <span class="translation-source-anchor" id="silver-ticket"></span>Ticket d’argento
 
 L’**attacco Silver Ticket** crea un **ticket TGS (Ticket Granting Service) legittimo** per un servizio specifico utilizzando l’**hash NTLM** (ad esempio, l’**hash dell’account del PC**). Questo metodo viene utilizzato per **accedere ai privilegi del servizio**.
 
@@ -645,7 +645,7 @@ L’**attacco Silver Ticket** crea un **ticket TGS (Ticket Granting Service) leg
 silver-ticket.md
 {{#endref}}
 
-### Golden Ticket
+### <span class="translation-source-anchor" id="golden-ticket"></span>Ticket d’oro
 
 Un **attacco Golden Ticket** si verifica quando un aggressore ottiene l’accesso all’**hash NTLM dell’account krbtgt** in un ambiente Active Directory (AD). Questo account è speciale perché viene utilizzato per firmare tutti i **Ticket Granting Ticket (TGT)**, essenziali per l’autenticazione all’interno della rete AD.
 

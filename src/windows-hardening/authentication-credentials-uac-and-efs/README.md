@@ -156,7 +156,7 @@ Le password dei gMSA sono archiviate nella proprietà LDAP _**msDS-ManagedPasswo
 
 ![Inoltro dell'autenticazione NTLM per recuperare la password di un gMSA](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-Puoi leggere questa password con [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**<sup>[[2]](#references)</sup>
+Puoi leggere questa password con [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader):<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler

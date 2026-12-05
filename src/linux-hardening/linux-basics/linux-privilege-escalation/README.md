@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron che usa uno script con un carattere jolly (iniezione tramite caratteri jolly)
 
-Se uno script eseguito da root contiene un «**\***» all'interno di un comando, puoi sfruttarlo per causare effetti imprevisti (come un'escalation dei privilegi). Esempio:
+Se uno script eseguito da root contiene un «\*» all’interno di un comando, puoi sfruttarlo per provocare situazioni impreviste (come un’escalation dei privilegi). Esempio:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Se il carattere jolly è preceduto da un percorso come** _**/some/path/\***_ **, non è vulnerabile (e nemmeno** _**./\***_ **lo è).**
+**Se il carattere jolly è preceduto da un percorso come** _**/some/path/\***_ **, non è vulnerabile (nemmeno** _./\*_ **lo è).**
 
 Consulta la pagina seguente per altri trucchi di sfruttamento dei caratteri jolly:
 
@@ -2368,7 +2368,7 @@ Scopri di più e consulta qui un pattern generalizzato applicabile ad altri stac
 ### <span class="translation-source-anchor" id="best-tool-to-look-for-linux-local-privilege-escalation-vectors-linpeas"></span>**Miglior strumento per cercare vettori di escalation dei privilegi locali su Linux:** [**LinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/linPEAS)
 
 **LinEnum**: [https://github.com/rebootuser/LinEnum](https://github.com/rebootuser/LinEnum)(opzione -t)\
-**Enumy**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
+**Nemici**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
 **Controllo dell'escalation dei privilegi su Unix:** [http://pentestmonkey.net/tools/audit/unix-privesc-check](http://pentestmonkey.net/tools/audit/unix-privesc-check)\
 **Controllo dei privilegi Linux:** [www.securitysift.com/download/linuxprivchecker.py](http://www.securitysift.com/download/linuxprivchecker.py)\
 **BeeRoot:** [https://github.com/AlessandroZ/BeRoot/tree/master/Linux](https://github.com/AlessandroZ/BeRoot/tree/master/Linux)\

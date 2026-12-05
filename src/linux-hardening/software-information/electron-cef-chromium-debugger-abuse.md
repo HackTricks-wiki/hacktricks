@@ -66,7 +66,7 @@ Ad esempio, connettiti con `websocat "$BROWSER_WS"` e invia `{"id":1,"method":"T
 
 ### Browser, WebSocket e same-origin policy <a href="#browsers-websockets-and-same-origin-policy" id="browsers-websockets-and-same-origin-policy"></a>
 
-I siti web aperti in un browser possono effettuare richieste WebSocket e HTTP secondo il modello di sicurezza del browser. È necessaria una **connessione HTTP iniziale** per **ottenere un ID di sessione debugger univoco**. La **same-origin policy** **impedisce** ai siti web di effettuare **questa connessione HTTP**. Per una maggiore protezione dagli [**attacchi di DNS rebinding**](https://en.wikipedia.org/wiki/DNS_rebinding)**,** Node.js verifica che le intestazioni **'Host'** della connessione specifichino un **indirizzo IP** oppure indichino esattamente **`localhost`** .<sup>[[4]](#references)</sup>
+I siti web aperti in un browser possono effettuare richieste WebSocket e HTTP secondo il modello di sicurezza del browser. È necessaria una **connessione HTTP iniziale** per **ottenere un ID di sessione debugger univoco**. La **same-origin policy** **impedisce** ai siti web di effettuare **questa connessione HTTP**. Per una maggiore sicurezza contro [**gli attacchi di DNS rebinding**](https://en.wikipedia.org/wiki/DNS_rebinding), Node.js verifica che le **intestazioni 'Host'** della connessione specifichino esattamente un **indirizzo IP** oppure **`localhost`** .<sup>[[4]](#references)</sup>
 
 > [!TIP]
 > Questa **misura di sicurezza impedisce di sfruttare l'inspector** per eseguire codice **semplicemente inviando una richiesta HTTP** (cosa che si potrebbe fare sfruttando una vulnerabilità SSRF).<sup>[[4]](#references)</sup>

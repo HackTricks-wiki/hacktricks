@@ -156,7 +156,7 @@ Nelle versioni moderne di Windows, ricorda che `SeDebugPrivilege` è di solito s
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>Dump della memoria
 
-Puoi usare [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) della [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) per **acquisire la memoria di un processo**. In particolare, ciò può applicarsi al processo **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** , responsabile dell’archiviazione delle credenziali utente dopo che un utente ha effettuato correttamente l’accesso a un sistema.
+Puoi usare [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) della [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) per **acquisire la memoria di un processo**. Nello specifico, questo può applicarsi al processo **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)), responsabile della memorizzazione delle credenziali utente dopo che un utente ha effettuato correttamente l'accesso a un sistema.
 
 Puoi quindi caricare questo dump in mimikatz per ottenere le password:
 

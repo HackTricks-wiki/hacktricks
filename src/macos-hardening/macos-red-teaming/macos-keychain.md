@@ -57,7 +57,7 @@ Quando un'**applicazione crea una voce nel portachiavi**, le regole sono leggerm
 - Nessuna app può modificare le ACL.
 - Il **partitionID** è impostato su **`teamid:[teamID here]`**.
 
-## <span class="translation-source-anchor" id="accessing-the-keychain"></span>Accedere al portachiavi
+## <span class="translation-source-anchor" id="accessing-the-keychain"></span>Accesso al portachiavi
 
 ### `security`
 
@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Altri endpoint API sono disponibili nel codice sorgente [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Elenca e ottieni **informazioni** su ogni voce del portachiavi usando il **Security Framework** , oppure puoi anche consultare lo strumento CLI open source di Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Alcuni esempi di API:<sup>[[1]](#references)</sup>
+Elenca e ottieni **informazioni** su ogni voce del portachiavi utilizzando il **Security Framework** , oppure puoi anche consultare lo strumento CLI open source di Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Alcuni esempi di API:<sup>[[1]](#references)</sup>
 
 - L’API **`SecItemCopyMatching`** fornisce informazioni su ogni voce e consente di impostare alcuni attributi:
   - **`kSecReturnData`**: se è true, tenterà di decrittografare i dati (impostalo su false per evitare possibili finestre pop-up)
@@ -117,7 +117,7 @@ Questi sono i **requisiti** per poter **esportare un segreto senza una richiesta
 
 - Se è elencata **almeno un’app attendibile** :
   - Sono necessarie le **autorizzazioni** appropriate (**`Nil`**, oppure essere **parte** dell’elenco delle app autorizzate nell’autorizzazione ad accedere alle informazioni segrete)
-  - La firma del codice deve corrispondere al **PartitionID**
+  - La firma del codice deve corrispondere a **PartitionID**
   - La firma del codice deve corrispondere a quella di un’**app attendibile** (oppure essere membro del KeychainAccessGroup corretto)
 - Se **tutte le applicazioni sono attendibili**:
   - Servono le **autorizzazioni** appropriate
