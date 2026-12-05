@@ -108,6 +108,14 @@ Offered internet-scan, exposure, and threat-intelligence data for IP addresses a
 
 Check whether an email address or verified domain appears in known breaches. The separate Pwned Passwords service checks password hashes by prefix; it does **not** reveal plaintext passwords.
 
+## [Have I Been Ransomed?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Check whether an email address, phone number, username, or domain appears in ransomware leak data, stealer logs, or data breaches. The API needs the personal token that comes with a paid plan, sent as `Authorization: Bearer <token>`.
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Search ransomware and data breach posts collected from leak sites, with the source and discovery date of each post. API access comes with the Professional plan; the token goes in `Authorization: Bearer <token>` or in the `X-API-Key` header.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Retrieve IP geolocation, data-center, ASN, proxy/VPN, and related enrichment fields. Quotas depend on the current plan.
@@ -159,5 +167,7 @@ Look up a domain (registrar, registration and expiry dates, name servers, hostin
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper Subdomain Finder](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API documentation](https://netapi.com/help/api/)
+- [33] [Have I Been Ransomed? API](https://haveibeenransom.com/howapi)
+- [34] [Breach House API documentation](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
