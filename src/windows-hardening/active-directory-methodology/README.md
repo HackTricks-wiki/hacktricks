@@ -885,7 +885,7 @@ sid-history-injection.md
 
 Bộ chứa Sites của Configuration NC chứa thông tin về các site của tất cả máy tính đã tham gia miền trong rừng AD. Khi có đặc quyền SYSTEM trên bất kỳ DC nào, kẻ tấn công có thể liên kết GPO với các site DC gốc. Hành động này có thể làm tổn hại miền gốc bằng cách thao túng các chính sách được áp dụng cho những site này.
 
-Để biết thông tin chuyên sâu, bạn có thể tìm hiểu nghiên cứu về [Vượt qua SID Filtering](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Để tìm hiểu chuyên sâu, bạn có thể tham khảo nghiên cứu về [Vượt qua bộ lọc SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Để thực hiện quy trình liên kết site một cách thực tế từ DC con, hãy xem [liên kết GPO site xuyên miền](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Chiếm quyền bất kỳ gMSA nào trong rừng**
 
@@ -1106,3 +1106,4 @@ Nếu muốn phát hiện các chiến thuật phổ biến nhằm vào AD, **đ
 - [18] [Mã nguồn mô-đun pre2k của NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - thuộc tính msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf - HTB Cướp biển](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
