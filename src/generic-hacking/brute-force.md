@@ -1024,7 +1024,7 @@ Windows 해시 크래킹
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [GoBruteforcer 내부 살펴보기: AI 생성 서버 기본 설정, 취약한 비밀번호, 암호화폐 중심 캠페인](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [존 더 리퍼: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [John the Ripper `office2john.py` 변환기의 소스 코드](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Hashcat 예시 해시 및 Microsoft Office 모드](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Hashcat 조합 공격](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [자격 증명 관리 계획](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
