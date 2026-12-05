@@ -26,7 +26,7 @@ Este caminho do Registro contém as configurações e políticas aplicadas pelo 
 
 - `HKLM\Software\Policies\Microsoft\Windows\SrpV2`
 
-### <span class="translation-source-anchor" id="bypass"></span>Contorno
+### <span class="translation-source-anchor" id="bypass"></span>Contornar
 
 - **Pastas graváveis** úteis para contornar a política do AppLocker: se o AppLocker permitir a execução de qualquer conteúdo dentro de `C:\Windows\System32` ou `C:\Windows`, há **pastas graváveis** que você pode usar para **contornar isso**.
 
@@ -156,7 +156,7 @@ As senhas das gMSAs são armazenadas na propriedade LDAP _**msDS-ManagedPassword
 
 ![Repassando a autenticação NTLM para recuperar uma senha de gMSA](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-Você pode ler essa senha com [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**<sup>[[2]](#references)</sup>
+Você pode ler esta senha com [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader):<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler

@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Outros endpoints da API podem ser encontrados no código-fonte [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Liste e obtenha **informações** sobre cada entrada do chaveiro usando o **Security Framework** ou consulte também a ferramenta CLI de código aberto da Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Alguns exemplos de API:<sup>[[1]](#references)</sup>
+Liste e obtenha **informações** sobre cada entrada das chaves usando o **Security Framework** ou você também pode conferir a ferramenta de linha de comando de código aberto da Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Alguns exemplos de API:<sup>[[1]](#references)</sup>
 
 - A API **`SecItemCopyMatching`** fornece informações sobre cada entrada, e há alguns atributos que você pode definir ao usá-la:
   - **`kSecReturnData`**: Se for verdadeiro, tentará descriptografar os dados (defina como falso para evitar possíveis pop-ups)

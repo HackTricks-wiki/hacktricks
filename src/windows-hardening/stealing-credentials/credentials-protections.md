@@ -118,7 +118,7 @@ Ao executar **`mimikatz privilege::debug sekurlsa::logonpasswords`**, provavelme
 - Para obter mais informações sobre essa verificação, consulte [https://itm4n.github.io/lsass-runasppl/](https://itm4n.github.io/lsass-runasppl/)<sup>[[5]](#references)</sup>
 
 
-## Credential Guard
+## <span class="translation-source-anchor" id="credential-guard"></span>Proteção de Credenciais
 
 O **Credential Guard**, um recurso exclusivo do **Windows 10 (edições Enterprise e Education)**, aumenta a segurança das credenciais da máquina usando o **Modo Seguro Virtual (VSM)** e a **Segurança Baseada em Virtualização (VBS)**. Ele aproveita as extensões de virtualização da CPU para isolar processos importantes em um espaço de memória protegido, fora do alcance do sistema operacional principal. Esse isolamento garante que nem mesmo o kernel possa acessar a memória no VSM, protegendo efetivamente as credenciais contra ataques como **pass-the-hash**. A **Autoridade de Segurança Local (LSA)** opera nesse ambiente seguro como um trustlet, enquanto o processo **LSASS** no sistema operacional principal atua apenas como comunicador com a LSA do VSM.
 

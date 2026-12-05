@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Verificar as permissões das pastas dos binários dos processos (**[**sequestro de DLL**](dll-hijacking/index.html)**)**
+**Verificando as permissões das pastas dos binários dos processos (**[**sequestro de DLL**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Para detectar e explorar esta vulnerabilidade, pode-se utilizar _exploit/windows
 
 Se um serviço for executado como **`LocalSystem`**, **`LocalService`**, **`NetworkService`** ou com uma conta de domínio privilegiada, mas **usuários com poucos privilégios puderem modificar o EXE do serviço ou sua pasta pai**, o serviço muitas vezes pode ser sequestrado **substituindo o binário e reiniciando o serviço**.
 
-**Verifique se você pode modificar o binário executado por um serviço** ou se tem **permissão de gravação na pasta** onde o binário está localizado ([**sequestro de DLL**](dll-hijacking/index.html)).\
+**Verifique se você pode modificar o binário executado por um serviço** ou se tem **permissões de gravação na pasta** onde o binário está localizado ([**sequestro de DLL**](dll-hijacking/index.html)).\
 Você pode obter todos os binários executados por um serviço usando **wmic** (não em system32) e verificar suas permissões usando **icacls**:
 
 ```bash
@@ -1620,7 +1620,7 @@ function Get-ApplicationHost {
 ### SCClient / SCCM
 
 Verifique se `C:\Windows\CCM\SCClient.exe` existe.\
-Os instaladores são **executados com privilégios de SYSTEM**, muitos são vulneráveis a **carregamento lateral de DLL (informações de** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Os instaladores são **executados com privilégios de SYSTEM**, muitos são vulneráveis a **carregamento lateral de DLL (informações de** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2578,7 +2578,7 @@ Se quiser ler um exemplo de [**como passar de alta integridade para System usand
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>Sequestro de DLL
 
 Se você conseguir **sequestrar uma DLL** que esteja sendo **carregada** por um **processo** executado como **SYSTEM** , poderá executar código arbitrário com essas permissões. Portanto, o sequestro de DLL também é útil para esse tipo de escalação de privilégios e, além disso, é muito **mais fácil de realizar a partir de um processo de alta integridade** , pois ele terá **permissões de gravação** nas pastas usadas para carregar DLLs.\
-**Você pode** [**saber mais sobre sequestro de DLL aqui**](dll-hijacking/index.html).
+**Você pode** [**saiba mais sobre o sequestro de DLL aqui**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**De Administrador ou Serviço de Rede para System**
 
@@ -2602,7 +2602,7 @@ Se você conseguir **sequestrar uma DLL** que esteja sendo **carregada** por um 
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Verifica configurações incorretas e arquivos confidenciais (**[**verifique aqui**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Detectado.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Verifica algumas configurações incorretas possíveis e coleta informações (**[**verifique aqui**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Verifique algumas possíveis configurações incorretas e reúna informações (**[**consulte aqui**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Verifica configurações incorretas**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Extrai informações de sessões salvas do PuTTY, WinSCP, SuperPuTTY, FileZilla e RDP. Use -Thorough localmente.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Extrai credenciais do Gerenciador de Credenciais. Detectado.**\
@@ -2615,7 +2615,7 @@ Se você conseguir **sequestrar uma DLL** que esteja sendo **carregada** por um 
 **Executável**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Procurar vulnerabilidades conhecidas de elevação de privilégios (precisa ser compilado com o VisualStudio) ([**pré-compilado**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Enumera o host em busca de configurações incorretas (é mais uma ferramenta de coleta de informações do que de elevação de privilégios) (precisa ser compilado) **(**[**pré-compilado**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Enumera o host em busca de configurações incorretas (mais uma ferramenta de coleta de informações do que de escalonamento de privilégios) (precisa ser compilado) ([**pré-compilado**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Extrai credenciais de vários softwares (executável pré-compilado no GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Adaptação do PowerUp para C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Verifica configurações incorretas (executável pré-compilado no GitHub). Não recomendado. Não funciona bem no Win10.\

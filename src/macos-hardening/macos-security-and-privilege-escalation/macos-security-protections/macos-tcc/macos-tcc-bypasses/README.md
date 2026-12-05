@@ -546,7 +546,7 @@ Em várias ocasiões, os arquivos armazenam informações confidenciais, como e-
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Cliques sintéticos
 
-Isso não funciona mais, mas [**funcionava antigamente**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Isto já não funciona, mas [**funcionava no passado**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

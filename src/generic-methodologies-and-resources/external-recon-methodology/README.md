@@ -27,7 +27,7 @@ Para consultar árvores corporativas globais e subsidiárias, experimente o **Op
 
 > Certo, a esta altura você já deve conhecer todas as empresas que estão no escopo. Vamos descobrir como encontrar os ativos delas.
 
-### **ASNs**
+### <span class="translation-source-anchor" id="asns"></span>**Números de Sistemas Autónomos (ASNs)**
 
 Um número de sistema autônomo (**ASN**) é um **número exclusivo** atribuído a um **sistema autônomo** (AS) pela **Internet Assigned Numbers Authority (IANA)**.\
 Um **AS** consiste em **blocos** de **endereços IP** com uma política claramente definida para acessar redes externas. Ele é administrado por uma única organização, mas pode ser composto por vários operadores.
@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** busca URLs conhecidas no Open Threat Exchange da AlienVault, na Wayback Machine e no Common Crawl para qualquer domínio.
+- [**gau**](https://github.com/lc/gau): busca URLs conhecidas do Open Threat Exchange da AlienVault, da Wayback Machine e do Common Crawl para qualquer domínio.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Depois de encontrar subdomínios usando fontes abertas e força bruta, você pode gerar variações dos subdomínios encontrados para tentar encontrar ainda mais. Várias ferramentas são úteis para esse propósito:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Gera permutações a partir dos domínios e subdomínios.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Dado os domínios e subdomínios, gera permutações.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Dado os domínios e subdomínios, gera permutações. Se nenhum arquivo de permutações for indicado, o gotator usará o próprio.
+- [**gotator**](https://github.com/Josue87/gotator): Dado os domínios e subdomínios, gera permutações. Se nenhum arquivo de permutações for indicado, o gotator usará o próprio.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Com base em um domínio, **gera nomes de novos subdomínios potenciais** a partir dos padrões indicados, para tentar descobrir mais subdomínios.
+- [**alterx**](https://github.com/projectdiscovery/alterx): Com base em um domínio, **gera novos nomes de subdomínios potenciais** com base nos padrões indicados para tentar descobrir mais subdomínios.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Geração inteligente de permutações
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ é um fuzzer de força bruta de subdomínios, combinado com um algoritmo extremamente simples, mas eficaz, guiado pelas respostas DNS. Ele utiliza um conjunto de dados de entrada fornecido, como uma lista de palavras personalizada ou registros históricos de DNS/TLS, para sintetizar com precisão mais nomes de domínio correspondentes e expandi-los ainda mais em um loop, com base nas informações coletadas durante a varredura de DNS.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ é um fuzzer de força bruta de subdomínios combinado com um algoritmo de orientação por respostas DNS imensamente simples, mas eficaz. Ele utiliza um conjunto de dados de entrada fornecido, como uma lista de palavras personalizada ou registros históricos de DNS/TLS, para sintetizar com precisão mais nomes de domínio correspondentes e expandi-los ainda mais em um loop, com base nas informações coletadas durante a varredura de DNS.
 
 ```
 echo www | subzuf facebook.com
@@ -617,7 +617,7 @@ Nas etapas anteriores, você provavelmente já fez algum **reconhecimento dos IP
 Observe que isso será **orientado à descoberta de aplicativos web**, portanto, você também deve **realizar a verificação de vulnerabilidades** e a **verificação de portas** (**se permitido** pelo escopo).
 
 Um **método rápido** para descobrir **portas abertas** relacionadas a servidores **web** usando [**masscan** pode ser encontrado aqui](../pentesting-network/index.html#http-port-discovery).\
-Outra ferramenta prática para procurar servidores web é o [**httprobe**](https://github.com/tomnomnom/httprobe)**,** o [**fprobe**](https://github.com/theblackturtle/fprobe) e o [**httpx**](https://github.com/projectdiscovery/httpx). Basta passar uma lista de domínios, e a ferramenta tentará se conectar às portas 80 (http) e 443 (https). Além disso, você pode indicar que tente outras portas:
+Outra ferramenta prática para procurar servidores web é [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) e [**httpx**](https://github.com/projectdiscovery/httpx). Basta passar uma lista de domínios, e a ferramenta tentará se conectar às portas 80 (http) e 443 (https). Além disso, você pode indicar que tente outras portas:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 Agora que você descobriu **todos os servidores web** presentes no escopo (entre os **IPs** da empresa e todos os **domínios** e **subdomínios**), provavelmente **não sabe por onde começar**. Então, vamos simplificar e começar tirando capturas de tela de todos eles. Basta **dar uma olhada** na **página principal** para encontrar endpoints **estranhos** com maior **probabilidade** de serem **vulneráveis**.
 
-Para executar a ideia proposta, você pode usar o [**EyeWitness**](https://github.com/RedSiege/EyeWitness), o [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), o [**Aquatone**](https://github.com/michenriksen/aquatone), o [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), o [**Gowitness**](https://github.com/sensepost/gowitness) ou o [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
+Para executar a ideia proposta, você pode usar [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) ou [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
 
 Além disso, você pode usar o [**eyeballer**](https://github.com/BishopFox/eyeballer) para analisar todas as **capturas de tela** e indicar **quais provavelmente contêm vulnerabilidades** e quais não.
 
@@ -644,7 +644,7 @@ Você também precisará de listas de palavras com **palavras comuns usadas em b
 
 Em seguida, com essas palavras, você deve gerar **permutações** (consulte a [**segunda rodada de força bruta de DNS**](#second-dns-bruteforce-round) para mais informações).
 
-Com as listas de palavras resultantes, você pode usar ferramentas como [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **ou** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Com as listas de palavras resultantes, você pode usar ferramentas como [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **ou** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Lembre-se de que, ao procurar recursos de nuvem, você deve **procurar mais do que apenas buckets na AWS**.
 
@@ -696,7 +696,7 @@ Consulte a [página de dorks e vazamentos do GitHub](github-leaked-secrets.md) p
 Às vezes, atacantes ou simplesmente funcionários **publicam conteúdo da empresa em um site de pastes**. Isso pode conter ou não **informações confidenciais**, mas é muito interessante pesquisá-las.\
 Você pode usar a ferramenta [**Pastos**](https://github.com/carlospolop/Pastos) para pesquisar em mais de 80 sites de pastes ao mesmo tempo.
 
-### <span class="translation-source-anchor" id="google-dorks"></span>Pesquisas avançadas no Google
+### <span class="translation-source-anchor" id="google-dorks"></span>Dorks do Google
 
 Os antigos, mas sempre valiosos, Google dorks são úteis para encontrar **informações expostas que não deveriam estar ali**. O único problema é que o [**google-hacking-database**](https://www.exploit-db.com/google-hacking-database) contém vários **milhares** de consultas possíveis que você não consegue executar manualmente. Então, você pode escolher suas 10 favoritas ou usar uma **ferramenta como** [**Gorks**](https://github.com/carlospolop/Gorks) **para executá-las todas**.
 

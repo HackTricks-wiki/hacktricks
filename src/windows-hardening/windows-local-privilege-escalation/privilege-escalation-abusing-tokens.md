@@ -156,7 +156,7 @@ No Windows moderno, lembre-se de que `SeDebugPrivilege` geralmente basta para ab
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>Despejar a memória
 
-Você pode usar o [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) do [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) para **capturar a memória de um processo**. Especificamente, isso pode se aplicar ao processo **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** , responsável por armazenar as credenciais do usuário depois que ele entra com sucesso em um sistema.
+Você pode usar o [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) do [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) para **capturar a memória de um processo**. Especificamente, isso pode se aplicar ao processo **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)), responsável por armazenar as credenciais do usuário depois que ele faz logon no sistema com sucesso.
 
 Você pode então carregar esse despejo no mimikatz para obter senhas:
 

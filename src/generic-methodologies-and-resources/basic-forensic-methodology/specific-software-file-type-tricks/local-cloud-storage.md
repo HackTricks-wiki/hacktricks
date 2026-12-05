@@ -65,7 +65,7 @@ Além dessas informações, para descriptografar os bancos de dados, você ainda
 - As **chaves mestras DPAPI**: que podem ser encontradas em `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - O **nome de usuário** e a **senha** do usuário do Windows
 
-Em seguida, você pode usar a ferramenta [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Então você pode usar a ferramenta [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: Em seguida, você pode usar a ferramenta DataProtectionDecryptor](<../../../images/image (443).png>)
 

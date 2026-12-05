@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron usando um script com curinga (injeção de curinga)
 
-Se um script executado pelo root tiver um “**\***” dentro de um comando, você poderá explorar isso para provocar situações inesperadas (como escalonamento de privilégios). Exemplo:
+Se um script executado pelo root tiver um “\*” dentro de um comando, você poderá explorar isso para fazer coisas inesperadas (como elevação de privilégios). Exemplo:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Se o curinga for precedido por um caminho como** _**/some/path/\***_ **, ele não é vulnerável (nem mesmo** _**./\***_ **é).**
+**Se o curinga for precedido por um caminho como** _**/some/path/\***_ **, ele não é vulnerável (nem mesmo** _./\*_ **é).**
 
 Leia a página a seguir para conhecer mais truques de exploração de curingas:
 

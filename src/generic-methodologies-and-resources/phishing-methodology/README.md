@@ -4,7 +4,7 @@
 
 ## <span class="translation-source-anchor" id="methodology"></span>Metodologia
 
-1. Reconheça a vítima
+1. Reconhecimento da vítima
    1. Selecione o **domínio da vítima**.
    2. Faça um reconhecimento básico da web, **procurando portais de login** usados pela vítima, e **decida** qual deles você vai **imitar**.
    3. Use algumas técnicas de **OSINT** para **encontrar endereços de e-mail**.
@@ -433,14 +433,14 @@ phishing-documents.md
 
 O ataque anterior é bastante engenhoso, pois você falsifica um site real e coleta as informações inseridas pelo usuário. Infelizmente, se o usuário não inseriu a senha correta ou se o aplicativo que você falsificou estiver configurado com 2FA, **essas informações não permitirão que você se passe pelo usuário enganado**.
 
-É aqui que ferramentas como [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) e [**muraena**](https://github.com/muraenateam/muraena) são úteis. Esta ferramenta permite gerar um ataque semelhante a um MitM. Basicamente, o ataque funciona da seguinte maneira:
+É aqui que ferramentas como [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) e [**muraena**](https://github.com/muraenateam/muraena) são úteis. Esta ferramenta permite gerar um ataque semelhante a um MitM. Basicamente, o ataque funciona da seguinte maneira:
 
 1. Você **falsifica o formulário de login** da página real.
 2. O usuário **envia** suas **credenciais** para sua página falsa, e a ferramenta as envia para a página real, **verificando se as credenciais funcionam**.
 3. Se a conta estiver configurada com **2FA**, a página MitM solicitará o código e, assim que o **usuário o inserir** , a ferramenta o enviará para a página real.
 4. Depois que o usuário for autenticado, você (como atacante) terá **capturado as credenciais, o código 2FA, o cookie e todas as informações** de cada interação durante a execução do ataque MitM pela ferramenta.
 
-### Via VNC
+### <span class="translation-source-anchor" id="via-vnc"></span>Por VNC
 
 E se, em vez de **enviar a vítima para uma página maliciosa** com a mesma aparência da original, você a direcionasse para uma **sessão VNC com um navegador conectado à página real**? Você poderá ver o que ela faz, roubar a senha, o MFA usado, os cookies...\
 Você pode fazer isso com o [**EvilnVNC**](https://github.com/JoelGMSec/EvilnoVNC).<sup>[[3]](#references)[[4]](#references)</sup>

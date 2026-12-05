@@ -69,7 +69,7 @@ As instruções x64 têm um conjunto rico, mantendo a compatibilidade com instru
 
 ### <span class="translation-source-anchor" id="syscalls"></span>chamadas de sistema
 
-Há diferentes classes de chamadas de sistema; você pode [**encontrá-las aqui**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Há diferentes classes de chamadas de sistema; você pode [**encontrá-las aqui**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Há diferentes classes de chamadas de sistema; você pode [**encontrá-las aqui*
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Em seguida, você pode encontrar o número de cada chamada de sistema [**neste URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Depois, você pode encontrar o número de cada chamada de sistema [**neste URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

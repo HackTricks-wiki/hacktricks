@@ -659,15 +659,15 @@ Durante o fuzzing no macOS, impeça o Mac de entrar em suspensão:
 
 - systemsetup -setsleep Nunca
 - pmset, Preferências do Sistema
-- [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake)
+- [ManterVocêAcordado](https://github.com/newmarcel/KeepingYouAwake)
 
 #### <span class="translation-source-anchor" id="ssh-disconnect"></span>Desconexão SSH
 
 Se estiver fazendo fuzzing por meio de uma conexão SSH, é importante garantir que a sessão não seja encerrada. Portanto, altere o arquivo sshd_config com:
 
 - TCPKeepAlive Sim
-- ClientAliveInterval 0
-- ClientAliveCountMax 0
+- IntervaloDeVidaDoCliente 0
+- ContagemMáximaDeVidaDoCliente 0
 
 ```bash
 sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist

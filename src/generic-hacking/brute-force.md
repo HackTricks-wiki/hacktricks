@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Ferramentas de geração de listas de palavras**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** Gerador avançado de sequências de teclas, com caracteres base, mapa de teclado e caminhos configuráveis.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): Gerador avançado de sequências de teclas com caracteres base, mapa de teclado e percursos configuráveis.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt
