@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron sử dụng tập lệnh có ký tự đại diện (tiêm ký tự đại diện)
 
-Nếu một tập lệnh được root thực thi có “**\***” bên trong lệnh, bạn có thể khai thác điều này để thực hiện những việc ngoài dự kiến (như nâng quyền). Ví dụ:
+Nếu một tập lệnh được root thực thi có “\*” bên trong một lệnh, bạn có thể khai thác điều này để gây ra những chuyện bất ngờ (như leo thang đặc quyền). Ví dụ:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Nếu ký tự đại diện được đặt sau một đường dẫn như** _**/some/path/\***_ **, thì không dễ bị khai thác (ngay cả** _**./\***_ **cũng không).**
+**Nếu ký tự đại diện được đặt sau một đường dẫn như** _**/some/path/\***_ **, thì không dễ bị khai thác (ngay cả** _./\*_ **cũng không).**
 
 Đọc trang sau để biết thêm các thủ thuật khai thác ký tự đại diện:
 

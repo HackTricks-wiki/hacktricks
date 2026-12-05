@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Công cụ tạo danh sách từ**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** Công cụ tạo chuỗi phím nâng cao với các ký tự cơ sở, sơ đồ bàn phím và lộ trình có thể cấu hình.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): Trình tạo chuỗi gõ phím nâng cao với các ký tự cơ sở, sơ đồ bàn phím và lộ trình có thể cấu hình.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**Trang này ban đầu được viết bởi** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**Trang này ban đầu được viết bởi** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Dừng Defender
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): Mục tiêu của dự án này là cung cấp một nhánh mã nguồn mở của bộ công cụ biên dịch [LLVM](http://www.llvm.org/), có khả năng tăng cường bảo mật phần mềm thông qua [làm rối mã](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) và chống giả mạo.
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator minh họa cách sử dụng ngôn ngữ `C++11/14` để tạo mã đã làm rối ngay tại thời điểm biên dịch mà không cần công cụ bên ngoài và không phải sửa đổi trình biên dịch.
 - [**obfy**](https://github.com/fritzone/obfy): Thêm một lớp các phép toán đã làm rối, được tạo bởi framework siêu lập trình mẫu C++, giúp gây khó khăn hơn đôi chút cho người muốn bẻ khóa ứng dụng.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz là một công cụ làm rối mã nhị phân x64, có khả năng làm rối nhiều loại tệp PE khác nhau, bao gồm: .exe, .dll, .sys
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Alcatraz là một trình làm rối mã nhị phân x64 có khả năng làm rối nhiều loại tệp PE khác nhau, bao gồm: .exe, .dll, .sys
 - [**metame**](https://github.com/a0rtega/metame): Metame là một engine mã biến hình đơn giản dành cho các tệp thực thi bất kỳ.
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator là framework làm rối mã ở mức độ chi tiết cho các ngôn ngữ được LLVM hỗ trợ, sử dụng ROP (lập trình hướng về lệnh trả về). ROPfuscator làm rối chương trình ở cấp mã hợp ngữ bằng cách biến đổi các lệnh thông thường thành chuỗi ROP, phá vỡ cách hình dung tự nhiên của chúng ta về luồng điều khiển thông thường.
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt là một công cụ mã hóa PE .NET được viết bằng Nim
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor có thể chuyển EXE/DLL hiện có thành shellcode rồi nạp chúng
+- [**inceptor**](https://github.com/klezVirus/inceptor): Inceptor có thể chuyển đổi các tệp EXE/DLL hiện có thành shellcode rồi tải chúng
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>Tự che giấu theo từng hàm, có hỗ trợ của trình biên dịch LLVM
 

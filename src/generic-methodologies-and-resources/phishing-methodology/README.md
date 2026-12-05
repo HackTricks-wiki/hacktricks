@@ -4,7 +4,7 @@
 
 ## <span class="translation-source-anchor" id="methodology"></span>Phương pháp
 
-1. Trinh sát nạn nhân
+1. Thu thập thông tin về nạn nhân
    1. Chọn **tên miền của nạn nhân**.
    2. Thực hiện một số hoạt động dò tìm web cơ bản, **tìm các cổng đăng nhập** mà nạn nhân sử dụng và **quyết định** cổng nào bạn sẽ **giả mạo**.
    3. Sử dụng một số kỹ thuật **OSINT** để **tìm địa chỉ email**.
@@ -433,7 +433,7 @@ phishing-documents.md
 
 Cuộc tấn công trước đó khá tinh vi vì bạn giả mạo một trang web thật và thu thập thông tin do người dùng nhập vào. Đáng tiếc là nếu người dùng nhập sai mật khẩu hoặc ứng dụng bạn giả mạo được cấu hình xác thực hai yếu tố, **thông tin này sẽ không giúp bạn mạo danh người dùng bị lừa**.
 
-Đây là lúc các công cụ như [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) và [**muraena**](https://github.com/muraenateam/muraena) trở nên hữu ích. Công cụ này cho phép bạn tạo một cuộc tấn công kiểu MitM. Về cơ bản, cuộc tấn công diễn ra như sau:
+Đây là lúc những công cụ như [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) và [**muraena**](https://github.com/muraenateam/muraena) trở nên hữu ích. Công cụ này cho phép bạn tạo một cuộc tấn công kiểu MitM. Về cơ bản, cuộc tấn công diễn ra như sau:
 
 1. Bạn **giả mạo biểu mẫu đăng nhập** của trang web thật.
 2. Người dùng **gửi** **thông tin xác thực** của họ đến trang giả mạo của bạn, rồi công cụ gửi thông tin đó đến trang web thật, **kiểm tra xem thông tin xác thực có hợp lệ hay không**.

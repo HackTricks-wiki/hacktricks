@@ -71,7 +71,7 @@ LSA có thể lưu một số thông tin xác thực trên đĩa:
 
 Đây là cơ sở dữ liệu của Active Directory. Nó chỉ có trên các Bộ điều khiển miền.
 
-## Defender
+## <span class="translation-source-anchor" id="defender"></span>Bộ bảo vệ
 
 [**Microsoft Defender**](https://en.wikipedia.org/wiki/Microsoft_Defender) là phần mềm diệt vi-rút có sẵn trong Windows 10, Windows 11 và các phiên bản Windows Server. Nó **chặn** các công cụ kiểm thử xâm nhập phổ biến như **`WinPEAS`**. Tuy nhiên, vẫn có cách để **vượt qua các biện pháp bảo vệ này**.
 
@@ -156,7 +156,7 @@ Mật khẩu của gMSA được lưu trong thuộc tính LDAP _**msDS-ManagedPa
 
 ![Chuyển tiếp xác thực NTLM để truy xuất mật khẩu gMSA](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-Bạn có thể đọc mật khẩu này bằng [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**<sup>[[2]](#references)</sup>
+Bạn có thể đọc mật khẩu này bằng [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader):<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler

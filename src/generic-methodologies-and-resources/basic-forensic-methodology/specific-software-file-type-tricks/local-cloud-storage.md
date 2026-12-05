@@ -65,7 +65,7 @@ Ngoài những thông tin đó, để giải mã cơ sở dữ liệu, bạn v�
 - **Các khóa chính DPAPI**: Có thể tìm thấy tại `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - **Tên người dùng** và **mật khẩu** của người dùng Windows
 
-Sau đó, bạn có thể dùng công cụ [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Sau đó, bạn có thể sử dụng công cụ [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: Sau đó, bạn có thể dùng công cụ DataProtectionDecryptor](<../../../images/image (443).png>)
 

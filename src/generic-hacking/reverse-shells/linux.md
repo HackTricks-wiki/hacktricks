@@ -6,7 +6,7 @@ Nếu bạn có thắc mắc về bất kỳ shell nào trong số này, bạn c
 
 ## <span class="translation-source-anchor" id="full-tty"></span>TTY đầy đủ
 
-**Sau khi có được một reverse shell**[ **hãy đọc trang này để có TTY đầy đủ**](full-ttys.md).
+**Khi đã có shell ngược**[ **hãy đọc trang này để có được TTY đầy đủ**](full-ttys.md).
 
 Các payload reverse shell cơ bản được tổng hợp bên dưới cũng được ghi chép trong các bảng tra cứu của HighOn.Coffee và PayloadsAllTheThings; hãy xác minh trình thông dịch và tiện ích có sẵn trên mục tiêu trước khi chọn một payload.<sup>[[1]](#references)[[4]](#references)</sup>
 

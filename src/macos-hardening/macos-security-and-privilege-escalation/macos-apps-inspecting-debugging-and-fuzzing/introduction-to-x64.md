@@ -4,60 +4,60 @@
 
 ## <span class="translation-source-anchor" id="introduction-to-x64-1"></span>**Giới thiệu về x64**
 
-x64, còn được gọi là x86-64 hoặc AMD64, là phần mở rộng 64-bit của kiến trúc tập lệnh x86. Kiến trúc này vẫn phổ biến trong máy tính để bàn và máy chủ, đồng thời được dùng trên các máy Mac chạy bộ xử lý Intel; máy Mac dùng Apple silicon sử dụng arm64. Các tài liệu hướng dẫn kiến trúc của Intel định nghĩa các thanh ghi, tập lệnh và chế độ hoạt động được tóm tắt dưới đây. <sup>[[1]](#references)</sup>
+x64, còn được gọi là x86-64 hoặc AMD64, là phần mở rộng 64 bit của kiến trúc tập lệnh x86. Kiến trúc này vẫn phổ biến trong máy tính để bàn và máy chủ, đồng thời được dùng trên máy Mac chạy bộ xử lý Intel; máy Mac dùng Apple silicon thì sử dụng arm64. Các tài liệu hướng dẫn kiến trúc của Intel định nghĩa các thanh ghi, tập lệnh và chế độ hoạt động được tóm tắt dưới đây. <sup>[[1]](#references)</sup>
 
-### <span class="translation-source-anchor" id="registers"></span>**Thanh ghi**
+### <span class="translation-source-anchor" id="registers"></span>**Các thanh ghi**
 
-x64 mở rộng kiến trúc x86, có **16 thanh ghi đa dụng** với tên `rax`, `rbx`, `rcx`, `rdx`, `rbp`, `rsp`, `rsi`, `rdi` và từ `r8` đến `r15`. Mỗi thanh ghi có thể lưu giá trị **64-bit** (8 byte). Các thanh ghi này cũng có thanh ghi con 32-bit, 16-bit và 8-bit để tương thích và phục vụ các tác vụ cụ thể.
+x64 mở rộng kiến trúc x86, với **16 thanh ghi đa dụng** có tên là `rax`, `rbx`, `rcx`, `rdx`, `rbp`, `rsp`, `rsi`, `rdi` và từ `r8` đến `r15`. Mỗi thanh ghi này có thể lưu một giá trị **64 bit** (8 byte). Các thanh ghi này cũng có những thanh ghi con 32 bit, 16 bit và 8 bit để đảm bảo khả năng tương thích và phục vụ các tác vụ cụ thể.
 
-1. **`rax`** - Theo truyền thống, được dùng cho **giá trị trả về** từ các hàm.
+1. **`rax`** - Theo truyền thống, dùng để lưu **giá trị trả về** từ các hàm.
 2. **`rbx`** - Thường được dùng làm **thanh ghi cơ sở** cho các thao tác bộ nhớ.
 3. **`rcx`** - Thường được dùng làm **bộ đếm vòng lặp**.
 4. **`rdx`** - Được dùng cho nhiều mục đích, bao gồm các phép toán số học mở rộng.
 5. **`rbp`** - **Con trỏ cơ sở** của khung ngăn xếp.
-6. **`rsp`** - **Con trỏ ngăn xếp**, theo dõi vị trí trên cùng của ngăn xếp.
-7. **`rsi`** và **`rdi`** - Được dùng làm chỉ mục **nguồn** và **đích** trong các thao tác chuỗi/bộ nhớ.
-8. **`r8`** đến **`r15`** - Các thanh ghi đa dụng bổ sung được giới thiệu trong x64.
+6. **`rsp`** - **Con trỏ ngăn xếp**, theo dõi vị trí đầu ngăn xếp.
+7. **`rsi`** và **`rdi`** - Dùng làm chỉ mục **nguồn** và **đích** trong các thao tác chuỗi/bộ nhớ.
+8. **`r8`** đến **`r15`** - Các thanh ghi đa dụng bổ sung được đưa vào trong x64.
 
 ### <span class="translation-source-anchor" id="calling-convention"></span>**Quy ước gọi hàm**
 
 Quy ước gọi hàm x64 khác nhau tùy hệ điều hành. Ví dụ:
 
 - **Windows**: **Bốn tham số** đầu tiên được truyền qua các thanh ghi **`rcx`**, **`rdx`**, **`r8`** và **`r9`**. Các tham số tiếp theo được đẩy lên ngăn xếp. Giá trị trả về nằm trong **`rax`**.
-- **System V (thường dùng trong các hệ thống kiểu UNIX)**: **Sáu tham số số nguyên hoặc con trỏ** đầu tiên được truyền qua các thanh ghi **`rdi`**, **`rsi`**, **`rdx`**, **`rcx`**, **`r8`** và **`r9`**. Giá trị trả về cũng nằm trong **`rax`**.
+- **System V (thường dùng trong các hệ thống kiểu UNIX)**: **Sáu tham số số nguyên hoặc con trỏ** đầu tiên được truyền qua các thanh ghi **`rdi`**, **`rsi`**, **`rdx`**, **`rcx`**, **`r8`**, và **`r9`**. Giá trị trả về cũng nằm trong **`rax`**.
 
-Nếu hàm có hơn sáu đầu vào, **các đầu vào còn lại sẽ được truyền qua ngăn xếp**. **RSP**, con trỏ ngăn xếp, phải được **căn chỉnh theo 16 byte**, nghĩa là địa chỉ mà nó trỏ tới phải chia hết cho 16 trước khi thực hiện bất kỳ lệnh gọi nào. Điều này có nghĩa là thông thường chúng ta cần đảm bảo RSP được căn chỉnh đúng trong shellcode trước khi gọi hàm. Tuy nhiên, trên thực tế, các system call thường vẫn hoạt động ngay cả khi không đáp ứng yêu cầu này.
+Nếu hàm có nhiều hơn sáu đầu vào, **các đầu vào còn lại sẽ được truyền qua ngăn xếp**. **RSP**, con trỏ ngăn xếp, phải được **căn chỉnh theo 16 byte**, nghĩa là địa chỉ mà nó trỏ tới phải chia hết cho 16 trước khi thực hiện bất kỳ lời gọi nào. Điều này có nghĩa là thông thường chúng ta cần đảm bảo RSP được căn chỉnh đúng trong shellcode trước khi gọi hàm. Tuy nhiên, trên thực tế, các lệnh gọi hệ thống vẫn thường hoạt động ngay cả khi không đáp ứng yêu cầu này.
 
 ### <span class="translation-source-anchor" id="calling-convention-in-swift"></span>Quy ước gọi hàm trong Swift
 
-Swift có **quy ước gọi hàm** riêng, có thể xem tại [**https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64**](https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64)
+Swift có **quy ước gọi** riêng, có thể tìm thấy tại [**https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64**](https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64)
 
 ### <span class="translation-source-anchor" id="common-instructions"></span>**Các lệnh phổ biến**
 
-Tập lệnh x64 rất phong phú, duy trì khả năng tương thích với các lệnh x86 trước đó và bổ sung các lệnh mới.
+Các lệnh x64 có một tập hợp phong phú, duy trì khả năng tương thích với các lệnh x86 đời trước và bổ sung những lệnh mới.
 
 - **`mov`**: **Di chuyển** một giá trị từ **thanh ghi** hoặc **vị trí bộ nhớ** này sang vị trí khác.
   - Ví dụ: `mov rax, rbx` — Di chuyển giá trị từ `rbx` sang `rax`.
-- **`push`** và **`pop`**: Đẩy giá trị vào hoặc lấy giá trị ra khỏi **ngăn xếp**.
+- **`push`** và **`pop`**: Đẩy hoặc lấy các giá trị ra khỏi **ngăn xếp**.
   - Ví dụ: `push rax` — Đẩy giá trị trong `rax` lên ngăn xếp.
   - Ví dụ: `pop rax` — Lấy giá trị trên cùng khỏi ngăn xếp và đưa vào `rax`.
-- **`add`** và **`sub`**: Các phép toán **cộng** và **trừ**.
-  - Ví dụ: `add rax, rcx` — Cộng các giá trị trong `rax` và `rcx`, rồi lưu kết quả vào `rax`.
-- **`mul`** và **`div`**: Các phép toán **nhân** và **chia**. Lưu ý: chúng có cách sử dụng toán hạng riêng.
-- **`call`** và **`ret`**: Dùng để **gọi hàm** và **trả về từ hàm**.
-- **`int`**: Dùng để kích hoạt **ngắt** phần mềm. Ví dụ, `int 0x80` được dùng cho system call trong Linux x86 32-bit.
-- **`cmp`**: **So sánh** hai giá trị và thiết lập các cờ của CPU dựa trên kết quả.
+- **`add`** và **`sub`**: Các phép **cộng** và **trừ** .
+  - Ví dụ: `add rax, rcx` — Cộng các giá trị trong `rax` và `rcx`, lưu kết quả vào `rax`.
+- **`mul`** và **`div`**: Các phép **nhân** và **chia** . Lưu ý: các lệnh này có cách sử dụng toán hạng riêng.
+- **`call`** và **`ret`**: Dùng để **gọi** và **trở về từ các hàm**.
+- **`int`**: Dùng để kích hoạt một **ngắt** phần mềm. Ví dụ: `int 0x80` từng được dùng cho các lệnh gọi hệ thống trên Linux x86 32-bit.
+- **`cmp`**: **So sánh** hai giá trị và đặt các cờ của CPU dựa trên kết quả.
   - Ví dụ: `cmp rax, rdx` — So sánh `rax` với `rdx`.
-- **`je`, `jne`, `jl`, `jge`, ...**: Các lệnh **nhảy có điều kiện**, thay đổi luồng điều khiển dựa trên kết quả của lệnh `cmp` hoặc lệnh kiểm tra trước đó.
+- **`je`, `jne`, `jl`, `jge`, ...**: Các lệnh **nhảy có điều kiện** làm thay đổi luồng điều khiển dựa trên kết quả của lệnh `cmp` hoặc phép kiểm tra trước đó.
   - Ví dụ: Sau lệnh `cmp rax, rdx`, `je label` — Nhảy đến `label` nếu `rax` bằng `rdx`.
-- **`syscall`**: Dùng cho **system call** trên một số hệ thống x64 (như các hệ thống Unix hiện đại).
-- **`sysenter`**: Lệnh **system call** được tối ưu hóa trên một số nền tảng.
+- **`syscall`**: Dùng cho các **lệnh gọi hệ thống** trên một số hệ thống x64 (như Unix hiện đại).
+- **`sysenter`**: Một lệnh **gọi hệ thống** được tối ưu hóa trên một số nền tảng.
 
 ### <span class="translation-source-anchor" id="function-prologue"></span>**Phần mở đầu hàm**
 
 1. **Đẩy con trỏ cơ sở cũ lên ngăn xếp**: `push rbp` (lưu con trỏ cơ sở của hàm gọi)
 2. **Chuyển con trỏ ngăn xếp hiện tại sang con trỏ cơ sở**: `mov rbp, rsp` (thiết lập con trỏ cơ sở mới cho hàm hiện tại)
-3. **Cấp phát không gian trên ngăn xếp cho các biến cục bộ**: `sub rsp, <size>` (trong đó `<size>` là số byte cần thiết)
+3. **Cấp phát chỗ trên ngăn xếp cho các biến cục bộ**: `sub rsp, <size>` (trong đó `<size>` là số byte cần thiết)
 
 ### <span class="translation-source-anchor" id="function-epilogue"></span>**Phần kết thúc hàm**
 
@@ -67,9 +67,9 @@ Tập lệnh x64 rất phong phú, duy trì khả năng tương thích với cá
 
 ## macOS
 
-### syscalls
+### <span class="translation-source-anchor" id="syscalls"></span>các lệnh gọi hệ thống
 
-Có nhiều loại syscall khác nhau; bạn có thể [**tìm hiểu tại đây**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Có nhiều nhóm lệnh gọi hệ thống khác nhau, bạn có thể [**tìm hiểu tại đây**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Có nhiều loại syscall khác nhau; bạn có thể [**tìm hiểu tại đâ
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Sau đó, bạn có thể tìm số syscall của từng syscall [**tại URL này**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Sau đó, bạn có thể tìm số của từng lệnh gọi hệ thống [**tại URL này**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }
@@ -99,11 +99,11 @@ Sau đó, bạn có thể tìm số syscall của từng syscall [**tại URL n�
 [...]
 ```
 
-Vì vậy, để gọi syscall `open` (**5**) từ **Unix/BSD class**, bạn cần cộng thêm `0x2000000`.
+Vì vậy, để gọi lệnh gọi hệ thống `open` (**5**) từ **nhóm Unix/BSD** , bạn cần cộng thêm: `0x2000000`
 
-Do đó, số hiệu của lời gọi hệ thống đó là `0x2000005`.
+Vì vậy, số lệnh gọi hệ thống để gọi open sẽ là `0x2000005`
 
-### Shellcodes
+### <span class="translation-source-anchor" id="shellcodes"></span>Mã shell
 
 Để biên dịch:
 
@@ -126,7 +126,7 @@ otool -t shell.o | grep 00 | cut -f2 -d$'\t' | sed 's/ /\\x/g' | sed 's/^/\\x/g'
 
 <details>
 
-<summary>Mã C để kiểm tra shellcode</summary>
+<summary>Mã C để kiểm tra mã shell</summary>
 
 ```c
 // code from https://github.com/daem0nc0re/macOS_ARM64_Shellcode/blob/master/helper/loader.c
@@ -176,11 +176,11 @@ int main(int argc, char **argv) {
 
 </details>
 
-#### Shell
+#### <span class="translation-source-anchor" id="shell"></span>Vỏ trình bao
 
-Các ví dụ tối giản sau gọi `execve` theo quy ước syscall macOS x86-64:
+Các ví dụ tối giản sau đây gọi `execve` theo quy ước gọi hệ thống macOS x86-64:
 
-Để xem cách triển khai tương ứng cho ARM64 và mã shellcode gốc, hãy xem [trang assembly cơ bản ARM64](arm64-basic-assembly.md#shell).
+Để xem cách triển khai ARM64 tương ứng và mã nguồn shellcode gốc, hãy xem [trang hợp ngữ cơ bản ARM64](arm64-basic-assembly.md#shell).
 
 {{#tabs}}
 {{#tab name="with adr"}}
@@ -225,7 +225,7 @@ _main:
 
 #### <span class="translation-source-anchor" id="read-with-cat"></span>Đọc bằng cat
 
-Mục tiêu là thực thi `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)`, vì vậy đối số thứ hai (x1) là một mảng tham số (trong bộ nhớ, tức là một ngăn xếp chứa các địa chỉ).
+Mục tiêu là thực thi `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)`, vì vậy đối số thứ hai (x1) là một mảng tham số (trong bộ nhớ, chúng là một ngăn xếp chứa các địa chỉ).
 
 ```armasm
 bits 64
@@ -298,9 +298,9 @@ sh_c_option:    db "-c", 0
 touch_command:  db "touch /tmp/lalala", 0
 ```
 
-#### Bind shell
+#### <span class="translation-source-anchor" id="bind-shell"></span>Shell liên kết
 
-Bind shell from [https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html](https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html) trên **port 4444**<sup>[[2]](#references)</sup>
+Bind shell từ [https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html](https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html) trên **cổng 4444**<sup>[[2]](#references)</sup>
 
 ```armasm
 section .text
@@ -377,9 +377,9 @@ dup2:
     syscall
 ```
 
-#### Reverse Shell
+#### Reverse shell
 
-Reverse shell từ [https://packetstormsecurity.com/files/151727/macOS-127.0.0.1-4444-Reverse-Shell-Shellcode.html](https://packetstormsecurity.com/files/151727/macOS-127.0.0.1-4444-Reverse-Shell-Shellcode.html). Reverse shell tới **127.0.0.1:4444**<sup>[[3]](#references)</sup>
+Reverse shell từ [https://packetstormsecurity.com/files/151727/macOS-127.0.0.1-4444-Reverse-Shell-Shellcode.html](https://packetstormsecurity.com/files/151727/macOS-127.0.0.1-4444-Reverse-Shell-Shellcode.html). Reverse shell đến **127.0.0.1:4444**<sup>[[3]](#references)</sup>
 
 ```armasm
 section .text
@@ -445,8 +445,8 @@ dup2:
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Intel - Tài liệu hướng dẫn dành cho nhà phát triển phần mềm về kiến trúc Intel 64 và IA-32](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)
-- [2] [Packet Storm - Shellcode Bind Shell TCP 4444 macOS (không chứa byte null)](https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html)
-- [3] [Packet Storm - Shellcode Reverse Shell macOS 127.0.0.1:4444](https://packetstormsecurity.com/files/151727/macOS-127.0.0.1-4444-Reverse-Shell-Shellcode.html)
+- [1] [Intel - Tài liệu dành cho nhà phát triển phần mềm về kiến trúc Intel 64 và IA-32](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)
+- [2] [Packet Storm - Shellcode bind shell macOS TCP 4444 (không chứa byte null)](https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html)
+- [3] [Packet Storm - Shellcode reverse shell macOS 127.0.0.1:4444](https://packetstormsecurity.com/files/151727/macOS-127.0.0.1-4444-Reverse-Shell-Shellcode.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

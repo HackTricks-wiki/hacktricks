@@ -1,17 +1,17 @@
-# macOS SIP
+# <span class="translation-source-anchor" id="macos-sip"></span>SIP của macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## **Thông tin cơ bản**
+## <span class="translation-source-anchor" id="basic-information"></span>**Thông tin cơ bản**
 
-**Bảo vệ tính toàn vẹn hệ thống (System Integrity Protection, SIP)** trong macOS là một cơ chế được thiết kế để ngăn cả những người dùng có đặc quyền cao nhất thực hiện các thay đổi trái phép đối với những thư mục hệ thống quan trọng. Tính năng này đóng vai trò thiết yếu trong việc duy trì tính toàn vẹn của hệ thống bằng cách hạn chế các hành động như thêm, sửa đổi hoặc xóa tệp trong những khu vực được bảo vệ. Các thư mục chính được SIP bảo vệ gồm:
+**Bảo vệ toàn vẹn hệ thống (SIP)** trong macOS là cơ chế được thiết kế để ngăn cả những người dùng có đặc quyền cao nhất thực hiện các thay đổi trái phép đối với những thư mục hệ thống quan trọng. Tính năng này đóng vai trò thiết yếu trong việc duy trì tính toàn vẹn của hệ thống bằng cách hạn chế các thao tác như thêm, sửa đổi hoặc xóa tệp trong những khu vực được bảo vệ. Các thư mục chính được SIP bảo vệ bao gồm:
 
 - **/System**
 - **/bin**
 - **/sbin**
 - **/usr**
 
-Các quy tắc chi phối hoạt động của SIP được xác định trong tệp cấu hình tại **`/System/Library/Sandbox/rootless.conf`**. Trong tệp này, những đường dẫn có tiền tố là dấu hoa thị (\*) được xem là ngoại lệ đối với các hạn chế nghiêm ngặt khác của SIP.
+Các quy tắc chi phối hoạt động của SIP được xác định trong tệp cấu hình tại **`/System/Library/Sandbox/rootless.conf`**. Trong tệp này, các đường dẫn có tiền tố dấu hoa thị (\*) được đánh dấu là ngoại lệ so với những hạn chế nghiêm ngặt của SIP.
 
 Hãy xem ví dụ dưới đây:
 
@@ -22,16 +22,16 @@ Hãy xem ví dụ dưới đây:
 * /usr/share/man
 ```
 
-Đoạn trích này cho thấy mặc dù SIP thường bảo vệ thư mục **`/usr`**, vẫn có một số thư mục con cụ thể (`/usr/libexec/cups`, `/usr/local` và `/usr/share/man`) cho phép sửa đổi, như dấu hoa thị (\*) đứng trước các đường dẫn này cho biết.
+Đoạn này cho thấy mặc dù SIP thường bảo vệ thư mục **`/usr`** , nhưng vẫn có một số thư mục con cụ thể (`/usr/libexec/cups`, `/usr/local` và `/usr/share/man`) cho phép sửa đổi, như được biểu thị bằng dấu hoa thị (\*) đứng trước các đường dẫn này.
 
-Để xác minh một thư mục hoặc tệp có được SIP bảo vệ hay không, bạn có thể dùng lệnh **`ls -lOd`** để kiểm tra xem có cờ **`restricted`** hoặc **`sunlnk`** hay không. Ví dụ:
+Để kiểm tra một thư mục hoặc tệp có được SIP bảo vệ hay không, bạn có thể dùng lệnh **`ls -lOd`** để kiểm tra xem có cờ **`restricted`** hoặc **`sunlnk`** hay không. Ví dụ:
 
 ```bash
 ls -lOd /usr/libexec/cups
 drwxr-xr-x  11 root  wheel  sunlnk 352 May 13 00:29 /usr/libexec/cups
 ```
 
-Trong trường hợp này, flag **`sunlnk`** có nghĩa là **không thể xóa** chính thư mục `/usr/libexec/cups`, dù có thể tạo, sửa đổi hoặc xóa các tệp bên trong.
+Trong trường hợp này, cờ **`sunlnk`** cho biết bản thân thư mục `/usr/libexec/cups` **không thể bị xóa**, dù các tệp bên trong có thể được tạo, sửa đổi hoặc xóa.
 
 Mặt khác:
 
@@ -42,23 +42,23 @@ drwxr-xr-x  338 root  wheel  restricted 10816 May 13 00:29 /usr/libexec
 
 Ở đây, cờ **`restricted`** cho biết thư mục `/usr/libexec` được SIP bảo vệ. Trong thư mục được SIP bảo vệ, không thể tạo, sửa đổi hoặc xóa tệp.
 
-Ngoài ra, nếu một tệp có **extended attribute** **`com.apple.rootless`**, thì tệp đó cũng sẽ được **SIP bảo vệ**.
+Ngoài ra, nếu một tệp chứa **thuộc tính** mở rộng **`com.apple.rootless`** , tệp đó cũng sẽ được **SIP bảo vệ**.
 
 > [!TIP]
-> Lưu ý rằng hook **Sandbox** **`hook_vnode_check_setextattr`** ngăn mọi nỗ lực sửa đổi extended attribute **`com.apple.rootless`.**
+> Lưu ý rằng hook **Sandbox** **`hook_vnode_check_setextattr`** ngăn mọi nỗ lực sửa đổi thuộc tính mở rộng **`com.apple.rootless`.**
 
-**SIP cũng giới hạn các thao tác root khác**, chẳng hạn như:
+**SIP cũng hạn chế các thao tác khác của root** , chẳng hạn như:
 
-- Tải các kernel extension không đáng tin cậy
-- Lấy task-port của các tiến trình do Apple ký
+- Nạp các phần mở rộng kernel không đáng tin cậy
+- Lấy cổng tác vụ của các tiến trình do Apple ký
 - Sửa đổi các biến NVRAM
-- Cho phép kernel debugging
+- Cho phép gỡ lỗi kernel
 
-Các tùy chọn được lưu trong biến NVRAM dưới dạng bitflag (`csr-active-config` trên Intel và `lp-sip0` được đọc từ Device Tree đã khởi động trên ARM). Bạn có thể tìm các cờ trong mã nguồn XNU tại `csr.sh`:
+Các tùy chọn được lưu trong biến nvram dưới dạng cờ bit (`csr-active-config` trên Intel; còn `lp-sip0` được đọc từ Cây thiết bị đã khởi động trên ARM). Bạn có thể tìm các cờ trong mã nguồn XNU tại `csr.sh`:
 
 <figure><img src="../../../images/image (1192).png" alt=""><figcaption></figcaption></figure>
 
-### Trạng thái SIP
+### <span class="translation-source-anchor" id="sip-status"></span>Trạng thái SIP
 
 Bạn có thể kiểm tra xem SIP có được bật trên hệ thống của mình hay không bằng lệnh sau:
 
@@ -66,89 +66,89 @@ Bạn có thể kiểm tra xem SIP có được bật trên hệ thống của m
 csrutil status
 ```
 
-Nếu cần tắt SIP, bạn phải khởi động lại máy tính ở chế độ recovery (bằng cách nhấn Command+R trong khi khởi động), sau đó chạy lệnh sau:
+Nếu cần tắt SIP, bạn phải khởi động lại máy tính vào chế độ khôi phục (bằng cách nhấn Command+R khi khởi động), sau đó thực thi lệnh sau:
 
 ```bash
 csrutil disable
 ```
 
-Nếu bạn muốn giữ SIP bật nhưng loại bỏ các biện pháp bảo vệ chống gỡ lỗi, bạn có thể thực hiện như sau:
+Nếu muốn giữ SIP bật nhưng loại bỏ các biện pháp bảo vệ gỡ lỗi, bạn có thể thực hiện bằng cách:
 
 ```bash
 csrutil enable --without debug
 ```
 
-### Các hạn chế khác
+### <span class="translation-source-anchor" id="other-restrictions"></span>Các hạn chế khác
 
-- **Không cho phép tải các kernel extension (kext) chưa được ký**, đảm bảo chỉ các extension đã được xác minh mới tương tác với kernel hệ thống.
-- **Ngăn debug các tiến trình hệ thống macOS**, bảo vệ các thành phần cốt lõi của hệ thống khỏi bị truy cập và chỉnh sửa trái phép.
-- **Ngăn các công cụ** như dtrace kiểm tra tiến trình hệ thống, qua đó tiếp tục bảo vệ tính toàn vẹn trong hoạt động của hệ thống.
+- **Không cho phép tải các phần mở rộng kernel chưa được ký** (kext), đảm bảo chỉ các phần mở rộng đã xác minh mới tương tác với kernel hệ thống.
+- **Ngăn chặn việc gỡ lỗi** các tiến trình hệ thống macOS, bảo vệ các thành phần cốt lõi của hệ thống khỏi việc truy cập và sửa đổi trái phép.
+- **Ngăn các công cụ** như dtrace kiểm tra các tiến trình hệ thống, qua đó bảo vệ thêm tính toàn vẹn trong hoạt động của hệ thống.
 
-[**Tìm hiểu thêm về SIP trong bài nói chuyện này**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)**.**<sup>[[1]](#references)</sup>
+[**Tìm hiểu thêm về SIP trong buổi nói chuyện này**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship).<sup>[[1]](#references)</sup>
 
-### **Entitlements liên quan đến SIP**
+### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**Các quyền liên quan đến SIP**
 
-- `com.apple.rootless.xpc.bootstrap`: Điều khiển launchd
+- `com.apple.rootless.xpc.bootstrap`: Kiểm soát launchd
 - `com.apple.rootless.install[.heritable]`: Truy cập hệ thống tệp
 - `com.apple.rootless.kext-management`: `kext_request`
 - `com.apple.rootless.datavault.controller`: Quản lý UF_DATAVAULT
-- `com.apple.rootless.xpc.bootstrap`: Các khả năng thiết lập XPC
+- `com.apple.rootless.xpc.bootstrap`: Khả năng thiết lập XPC
 - `com.apple.rootless.xpc.effective-root`: Quyền root thông qua launchd XPC
-- `com.apple.rootless.restricted-block-devices`: Truy cập các thiết bị block thô
+- `com.apple.rootless.restricted-block-devices`: Truy cập thiết bị khối thô
 - `com.apple.rootless.internal.installer-equivalent`: Toàn quyền truy cập hệ thống tệp
 - `com.apple.rootless.restricted-nvram-variables[.heritable]`: Toàn quyền truy cập NVRAM
-- `com.apple.rootless.storage.label`: Sửa đổi các tệp bị hạn chế bởi xattr com.apple.rootless có nhãn tương ứng
-- `com.apple.rootless.volume.VM.label`: Duy trì bộ nhớ hoán đổi VM trên volume
+- `com.apple.rootless.storage.label`: Sửa đổi các tệp bị hạn chế bởi xattr com.apple.rootless với nhãn tương ứng
+- `com.apple.rootless.volume.VM.label`: Duy trì bộ nhớ hoán đổi VM trên ổ đĩa
 
-## Bypass SIP
+## <span class="translation-source-anchor" id="sip-bypasses"></span>Các cách vượt qua SIP
 
-Bypass SIP cho phép kẻ tấn công:
+Vượt qua SIP cho phép kẻ tấn công:
 
-- **Truy cập dữ liệu người dùng**: Đọc dữ liệu nhạy cảm như thư, tin nhắn và lịch sử Safari từ tất cả tài khoản người dùng.
-- **Bypass TCC**: Trực tiếp thao túng cơ sở dữ liệu TCC (Transparency, Consent, and Control) để cấp quyền truy cập trái phép vào webcam, microphone và các tài nguyên khác.
-- **Thiết lập persistence**: Đặt malware vào các vị trí được SIP bảo vệ, khiến việc gỡ bỏ trở nên khó khăn ngay cả với quyền root. Việc này cũng có thể bao gồm thao túng Malware Removal Tool (MRT).
-- **Tải kernel extension**: Dù có thêm các biện pháp bảo vệ, bypass SIP sẽ đơn giản hóa quá trình tải các kernel extension chưa được ký.
+- **Truy cập dữ liệu người dùng**: Đọc dữ liệu nhạy cảm của người dùng như thư, tin nhắn và lịch sử Safari từ tất cả các tài khoản người dùng.
+- **Vượt qua TCC**: Thao túng trực tiếp cơ sở dữ liệu TCC (Tính minh bạch, Sự đồng thuận và Kiểm soát) để cấp quyền truy cập trái phép vào webcam, micrô và các tài nguyên khác.
+- **Thiết lập khả năng tồn tại dai dẳng**: Đặt phần mềm độc hại vào các vị trí được SIP bảo vệ, khiến chúng khó bị loại bỏ, ngay cả khi có quyền root. Điều này cũng bao gồm khả năng can thiệp vào Công cụ loại bỏ phần mềm độc hại (MRT).
+- **Nạp tiện ích mở rộng nhân**: Mặc dù có thêm các biện pháp bảo vệ, việc vô hiệu hóa SIP sẽ đơn giản hóa quá trình nạp các tiện ích mở rộng nhân chưa được ký.
 
-### Gói cài đặt
+### <span class="translation-source-anchor" id="installer-packages"></span>Gói cài đặt
 
-**Các gói cài đặt được ký bằng chứng chỉ của Apple** có thể bypass các biện pháp bảo vệ của SIP. Điều này có nghĩa là ngay cả các gói được ký bởi nhà phát triển thông thường cũng sẽ bị chặn nếu cố sửa đổi các thư mục được SIP bảo vệ.
+**Các gói cài đặt được ký bằng chứng chỉ của Apple** có thể vượt qua các biện pháp bảo vệ của SIP. Điều này có nghĩa là ngay cả các gói được ký bởi nhà phát triển thông thường cũng sẽ bị chặn nếu chúng tìm cách sửa đổi các thư mục được SIP bảo vệ.
 
-### Tệp SIP không tồn tại
+### <span class="translation-source-anchor" id="inexistent-sip-file"></span>Tệp SIP không tồn tại
 
-Một lỗ hổng tiềm ẩn là nếu một tệp được chỉ định trong **`rootless.conf` nhưng hiện không tồn tại**, tệp đó vẫn có thể được tạo. Malware có thể khai thác điều này để **thiết lập persistence** trên hệ thống. Ví dụ, một chương trình độc hại có thể tạo tệp .plist trong `/System/Library/LaunchDaemons` nếu đường dẫn này được liệt kê trong `rootless.conf` nhưng tệp chưa tồn tại.
+Một kẽ hở tiềm tàng là nếu một tệp được chỉ định trong **`rootless.conf` nhưng hiện không tồn tại**, thì tệp đó có thể được tạo. Phần mềm độc hại có thể khai thác điều này để **duy trì sự hiện diện** trên hệ thống. Ví dụ: một chương trình độc hại có thể tạo tệp .plist trong `/System/Library/LaunchDaemons` nếu tệp này được liệt kê trong `rootless.conf` nhưng chưa tồn tại.
 
 ### com.apple.rootless.install.heritable
 
 > [!CAUTION]
-> Entitlement **`com.apple.rootless.install.heritable`** cho phép bypass SIP
+> Quyền **`com.apple.rootless.install.heritable`** cho phép vượt qua SIP
 
 #### [CVE-2019-8561](https://objective-see.org/blog/blog_0x42.html) <a href="#cve" id="cve"></a>
 
-Người ta phát hiện có thể **thay thế gói cài đặt sau khi hệ thống xác minh chữ ký** code của gói, khiến hệ thống cài đặt gói độc hại thay vì gói ban đầu. Vì các thao tác này được thực hiện bởi **`system_installd`**, chúng có thể bypass SIP.<sup>[[2]](#references)</sup>
+Người ta phát hiện có thể **thay gói cài đặt sau khi hệ thống xác minh chữ ký** mã của gói, sau đó hệ thống sẽ cài đặt gói độc hại thay vì gói ban đầu. Vì các thao tác này do **`system_installd`** thực hiện, chúng có thể giúp vượt qua SIP.<sup>[[2]](#references)</sup>
 
 #### [CVE-2020–9854](https://objective-see.org/blog/blog_0x4D.html) <a href="#cve-unauthd-chain" id="cve-unauthd-chain"></a>
 
-Nếu một gói được cài đặt từ image đã mount hoặc ổ đĩa ngoài, **installer** sẽ **thực thi** binary từ **hệ thống tệp đó** (thay vì từ vị trí được SIP bảo vệ), khiến **`system_installd`** thực thi một binary tùy ý.<sup>[[3]](#references)</sup>
+Nếu một gói được cài đặt từ ảnh đĩa đã gắn kết hoặc ổ đĩa ngoài, **trình cài đặt** sẽ **thực thi** tệp nhị phân từ **hệ thống tệp đó** (thay vì từ một vị trí được SIP bảo vệ), khiến **`system_installd`** thực thi một tệp nhị phân tùy ý.<sup>[[3]](#references)</sup>
 
 #### CVE-2021-30892 - Shrootless
 
-[**Các nhà nghiên cứu trong bài viết này**](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) phát hiện một lỗ hổng trong cơ chế System Integrity Protection (SIP) của macOS, được đặt tên là lỗ hổng “Shrootless”. Lỗ hổng này liên quan đến daemon **`system_installd`**, có entitlement **`com.apple.rootless.install.heritable`**, cho phép mọi tiến trình con của nó bypass các hạn chế hệ thống tệp của SIP.<sup>[[4]](#references)</sup>
+[**Các nhà nghiên cứu trong bài đăng trên blog này**](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) đã phát hiện một lỗ hổng trong cơ chế Bảo vệ tính toàn vẹn hệ thống (SIP) của macOS, được đặt tên là lỗ hổng 'Shrootless'. Lỗ hổng này xoay quanh daemon **`system_installd`** , có quyền **`com.apple.rootless.install.heritable`**, cho phép mọi tiến trình con của nó vượt qua các hạn chế về hệ thống tệp của SIP.<sup>[[4]](#references)</sup>
 
 Daemon **`system_installd`** sẽ cài đặt các gói được **Apple** ký.
 
-Các nhà nghiên cứu phát hiện rằng trong quá trình cài đặt một gói được Apple ký (tệp .pkg), **`system_installd`** **chạy** mọi script **post-install** có trong gói. Các script này được thực thi bởi shell mặc định, **`zsh`**, và shell này tự động **chạy** các lệnh trong tệp **`/etc/zshenv`** nếu tệp tồn tại, kể cả ở chế độ không tương tác. Kẻ tấn công có thể khai thác hành vi này bằng cách tạo tệp `/etc/zshenv` độc hại rồi chờ **`system_installd` gọi `zsh`** để thực hiện các thao tác tùy ý trên thiết bị.<sup>[[4]](#references)</sup>
+Các nhà nghiên cứu phát hiện rằng trong quá trình cài đặt một gói được Apple ký (tệp .pkg), **`system_installd`** sẽ **chạy** mọi tập lệnh **sau cài đặt** có trong gói. Các tập lệnh này được thực thi bởi trình bao mặc định **`zsh`**, trình bao này tự động **chạy** các lệnh từ tệp **`/etc/zshenv`** nếu tệp đó tồn tại, ngay cả ở chế độ không tương tác. Kẻ tấn công có thể khai thác hành vi này: bằng cách tạo tệp `/etc/zshenv` độc hại và chờ **`system_installd` gọi `zsh`**, chúng có thể thực hiện các thao tác tùy ý trên thiết bị.<sup>[[4]](#references)</sup>
 
-Ngoài ra, người ta phát hiện **`/etc/zshenv` có thể được dùng như một kỹ thuật tấn công tổng quát**, không chỉ để bypass SIP. Mỗi hồ sơ người dùng đều có tệp `~/.zshenv`, hoạt động tương tự `/etc/zshenv` nhưng không cần quyền root. Tệp này có thể được dùng làm cơ chế persistence, kích hoạt mỗi khi `zsh` khởi chạy, hoặc làm cơ chế nâng quyền. Nếu người dùng admin nâng quyền lên root bằng `sudo -s` hoặc `sudo <command>`, tệp `~/.zshenv` sẽ được kích hoạt, qua đó nâng quyền lên root.<sup>[[4]](#references)</sup>
+Ngoài ra, người ta phát hiện **có thể dùng `/etc/zshenv` như một kỹ thuật tấn công tổng quát**, không chỉ để vượt qua SIP. Mỗi hồ sơ người dùng đều có tệp `~/.zshenv`, hoạt động giống như `/etc/zshenv` nhưng không cần quyền root. Tệp này có thể được dùng làm cơ chế duy trì sự hiện diện, được kích hoạt mỗi khi `zsh` khởi động, hoặc làm cơ chế nâng cao đặc quyền. Nếu người dùng quản trị viên nâng quyền lên root bằng `sudo -s` hoặc `sudo <command>`, tệp `~/.zshenv` sẽ được kích hoạt, qua đó nâng quyền lên root.<sup>[[4]](#references)</sup>
 
 #### [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
 
-Trong [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/), người ta phát hiện tiến trình **`system_installd`** vẫn có thể bị khai thác vì nó đặt **script post-install vào một thư mục có tên ngẫu nhiên được SIP bảo vệ bên trong `/tmp`**. Vấn đề là bản thân **`/tmp` không được SIP bảo vệ**, nên có thể **mount** một **virtual image lên đó**. Sau đó, **installer** sẽ đặt **script post-install** vào đó, **unmount** virtual image, **tạo lại** các **thư mục**, rồi **thêm** script **post-install** chứa **payload** cần thực thi.<sup>[[5]](#references)</sup>
+Trong [**CVE-2022-22583**](https://perception-point.io/blog/technical-analysis-cve-2022-22583/), người ta phát hiện ra rằng tiến trình **`system_installd`** tương tự vẫn có thể bị lợi dụng vì nó đặt **tập lệnh sau cài đặt bên trong một thư mục có tên ngẫu nhiên được SIP bảo vệ, nằm trong `/tmp`**. Vấn đề là bản thân **`/tmp` không được SIP bảo vệ**, vì vậy có thể **gắn kết** một **ảnh đĩa ảo lên đó**; sau đó, **trình cài đặt** sẽ đặt **tập lệnh sau khi cài đặt** vào đó, **tháo kết nối** ảnh đĩa ảo, **tạo lại** tất cả **thư mục** và **thêm** tập lệnh **sau khi cài đặt** cùng với **mã tải trọng** để thực thi.<sup>[[5]](#references)</sup>
 
-#### [Tiện ích fsck_cs](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
+#### <span class="translation-source-anchor" id="fsck_cs-utility"></span>[tiện ích fsck_cs](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
 
-Một lỗ hổng được phát hiện khi **`fsck_cs`** bị đánh lừa để làm hỏng một tệp quan trọng do có thể lần theo **symbolic link**. Cụ thể, kẻ tấn công tạo một liên kết từ _`/dev/diskX`_ đến tệp `/System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist`. Chạy **`fsck_cs`** trên _`/dev/diskX`_ sẽ làm hỏng `Info.plist`. Tính toàn vẹn của tệp này rất quan trọng đối với SIP (System Integrity Protection) của hệ điều hành, cơ chế kiểm soát việc tải kernel extension. Khi tệp bị hỏng, khả năng quản lý các kernel extension bị loại trừ của SIP sẽ bị ảnh hưởng.<sup>[[6]](#references)</sup>
+Một lỗ hổng được phát hiện trong đó **`fsck_cs`** bị đánh lừa khiến làm hỏng một tệp quan trọng, do khả năng đi theo **liên kết tượng trưng**. Cụ thể, kẻ tấn công tạo một liên kết từ _`/dev/diskX`_ đến tệp `/System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist`. Việc chạy **`fsck_cs`** trên _`/dev/diskX`_ dẫn đến làm hỏng `Info.plist`. Tính toàn vẹn của tệp này rất quan trọng đối với SIP (Bảo vệ tính toàn vẹn hệ thống) của hệ điều hành, vốn kiểm soát việc tải các phần mở rộng kernel. Khi tệp bị hỏng, khả năng quản lý các ngoại lệ kernel của SIP bị suy giảm.<sup>[[6]](#references)</sup>
 
-Các lệnh để khai thác lỗ hổng này là:
+Các lệnh khai thác lỗ hổng này là:
 
 ```bash
 ln -s /System/Library/Extensions/AppleKextExcludeList.kext/Contents/Info.plist /dev/diskX
@@ -157,11 +157,11 @@ touch /Library/Extensions/
 reboot
 ```
 
-Việc khai thác lỗ hổng này gây ra những hậu quả nghiêm trọng. Tệp `Info.plist`, vốn chịu trách nhiệm quản lý quyền cho các kernel extension, trở nên vô hiệu. Điều này bao gồm việc không thể đưa một số extension vào blacklist, chẳng hạn như `AppleHWAccess.kext`. Do cơ chế kiểm soát của SIP bị vô hiệu hóa, extension này có thể được tải, cấp quyền đọc và ghi trái phép vào RAM của hệ thống.<sup>[[6]](#references)</sup>
+Việc khai thác lỗ hổng này gây ra những hậu quả nghiêm trọng. Tệp `Info.plist`, vốn thường chịu trách nhiệm quản lý quyền cho các phần mở rộng kernel, trở nên vô hiệu. Điều này khiến không thể đưa một số phần mở rộng vào danh sách chặn, chẳng hạn như `AppleHWAccess.kext`. Do cơ chế kiểm soát của SIP bị vô hiệu hóa, phần mở rộng này có thể được tải, qua đó cấp quyền đọc và ghi trái phép vào RAM của hệ thống.<sup>[[6]](#references)</sup>
 
-#### [Mount đè lên các thư mục được SIP bảo vệ](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+#### <span class="translation-source-anchor" id="mount-over-sip-protected-folders"></span>[Gắn kết đè lên các thư mục được SIP bảo vệ](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
 
-Có thể mount một hệ thống tệp mới đè lên **các thư mục được SIP bảo vệ để bypass cơ chế bảo vệ**.<sup>[[1]](#references)</sup>
+Có thể gắn kết một hệ thống tệp mới đè lên **các thư mục được SIP bảo vệ để vượt qua cơ chế bảo vệ**.<sup>[[1]](#references)</sup>
 
 ```bash
 mkdir evil
@@ -170,58 +170,58 @@ hdiutil create -srcfolder evil evil.dmg
 hdiutil attach -mountpoint /System/Library/Snadbox/ evil.dmg
 ```
 
-#### [Upgrader bypass (2016)](https://objective-see.org/blog/blog_0x14.html)
+#### <span class="translation-source-anchor" id="upgrader-bypass-2016"></span>[Vượt qua cơ chế nâng cấp (2016)](https://objective-see.org/blog/blog_0x14.html)
 
-Hệ thống được thiết lập để khởi động từ image đĩa trình cài đặt được nhúng trong `Install macOS Sierra.app` nhằm nâng cấp hệ điều hành, sử dụng tiện ích `bless`. Lệnh được dùng như sau:<sup>[[7]](#references)</sup>
+Hệ thống được thiết lập để khởi động từ ảnh đĩa trình cài đặt nhúng bên trong `Install macOS Sierra.app` nhằm nâng cấp hệ điều hành, sử dụng tiện ích `bless`. Lệnh được dùng như sau:<sup>[[7]](#references)</sup>
 
 ```bash
 /usr/sbin/bless -setBoot -folder /Volumes/Macintosh HD/macOS Install Data -bootefi /Volumes/Macintosh HD/macOS Install Data/boot.efi -options config="\macOS Install Data\com.apple.Boot" -label macOS Installer
 ```
 
-Tính bảo mật của quy trình này có thể bị xâm phạm nếu kẻ tấn công sửa đổi ảnh nâng cấp (`InstallESD.dmg`) trước khi khởi động. Chiến lược này thay thế dynamic loader (dyld) bằng một phiên bản độc hại (`libBaseIA.dylib`). Việc thay thế này khiến mã của kẻ tấn công được thực thi khi trình cài đặt khởi chạy.<sup>[[7]](#references)</sup>
+Tính bảo mật của quy trình này có thể bị xâm phạm nếu kẻ tấn công chỉnh sửa ảnh nâng cấp (`InstallESD.dmg`) trước khi khởi động. Chiến thuật này bao gồm việc thay thế trình nạp động (dyld) bằng một phiên bản độc hại (`libBaseIA.dylib`). Việc thay thế này khiến mã của kẻ tấn công được thực thi khi trình cài đặt khởi chạy.<sup>[[7]](#references)</sup>
 
-Mã của kẻ tấn công giành quyền kiểm soát trong quá trình nâng cấp, khai thác sự tin cậy của hệ thống đối với trình cài đặt. Cuộc tấn công tiến hành bằng cách sửa đổi ảnh `InstallESD.dmg` thông qua method swizzling, đặc biệt nhắm vào phương thức `extractBootBits`. Cách này cho phép chèn mã độc trước khi ảnh đĩa được sử dụng.<sup>[[7]](#references)</sup>
+Mã của kẻ tấn công giành quyền kiểm soát trong quá trình nâng cấp, khai thác sự tin cậy của hệ thống đối với trình cài đặt. Cuộc tấn công diễn ra bằng cách thay đổi ảnh `InstallESD.dmg` thông qua kỹ thuật swizzling phương thức, đặc biệt nhắm vào phương thức `extractBootBits`. Điều này cho phép chèn mã độc trước khi ảnh đĩa được sử dụng.<sup>[[7]](#references)</sup>
 
-Ngoài ra, bên trong `InstallESD.dmg` còn có `BaseSystem.dmg`, đóng vai trò là hệ thống tệp gốc của mã nâng cấp. Chèn một dynamic library vào đây cho phép mã độc hoạt động trong một process có khả năng sửa đổi các tệp cấp OS, làm tăng đáng kể nguy cơ hệ thống bị xâm phạm.<sup>[[7]](#references)</sup>
+Ngoài ra, bên trong `InstallESD.dmg` còn có `BaseSystem.dmg`, đóng vai trò là hệ thống tệp gốc của mã nâng cấp. Việc chèn một thư viện động vào đây cho phép mã độc hoạt động trong một tiến trình có khả năng thay đổi các tệp ở cấp hệ điều hành, làm tăng đáng kể nguy cơ hệ thống bị xâm phạm.<sup>[[7]](#references)</sup>
 
 #### [systemmigrationd (2023)](https://www.youtube.com/watch?v=zxZesAN-TEk)
 
-Trong bài nói chuyện tại [**DEF CON 31**](https://www.youtube.com/watch?v=zxZesAN-TEk), họ trình bày cách **`systemmigrationd`** (có thể bypass SIP) thực thi một script **bash** và một script **perl**. Các script này có thể bị khai thác thông qua các biến môi trường **`BASH_ENV`** và **`PERL5OPT`**.<sup>[[8]](#references)</sup>
+Trong bài nói chuyện này tại [**DEF CON 31**](https://www.youtube.com/watch?v=zxZesAN-TEk), người ta trình bày cách **`systemmigrationd`** (có thể vượt qua SIP) thực thi một tập lệnh **bash** và một tập lệnh **perl** , có thể bị khai thác thông qua các biến môi trường **`BASH_ENV`** và **`PERL5OPT`**.<sup>[[8]](#references)</sup>
 
 #### CVE-2023-42860 <a href="#cve-a-detailed-look" id="cve-a-detailed-look"></a>
 
-Như [**được trình bày chi tiết trong bài viết này**](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts), một script `postinstall` trong các gói `InstallAssistant.pkg` được phép thực thi:<sup>[[9]](#references)</sup>
+Như [**được trình bày chi tiết trong bài đăng blog này**](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts), một tập lệnh `postinstall` trong các gói `InstallAssistant.pkg` được phép thực thi:<sup>[[9]](#references)</sup>
 
 ```bash
 /usr/bin/chflags -h norestricted "${SHARED_SUPPORT_PATH}/SharedSupport.dmg"
 ```
 
-và có thể tạo một symlink tại `${SHARED_SUPPORT_PATH}/SharedSupport.dmg`, cho phép người dùng **gỡ hạn chế đối với bất kỳ tệp nào, qua mặt cơ chế bảo vệ SIP**.<sup>[[9]](#references)</sup>
+và có thể tạo một liên kết tượng trưng trong `${SHARED_SUPPORT_PATH}/SharedSupport.dmg`, cho phép người dùng **bỏ giới hạn đối với bất kỳ tệp nào, qua mặt cơ chế bảo vệ SIP**.<sup>[[9]](#references)</sup>
 
 ### **com.apple.rootless.install**
 
 > [!CAUTION]
-> Entitlement **`com.apple.rootless.install`** cho phép qua mặt SIP
+> Entitlement **`com.apple.rootless.install`** cho phép vượt qua SIP
 
-Entitlement `com.apple.rootless.install` được biết đến là có thể qua mặt System Integrity Protection (SIP) trên macOS. Điều này được đề cập đáng chú ý liên quan đến [**CVE-2022-26712**](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/).<sup>[[10]](#references)</sup>
+Entitlement `com.apple.rootless.install` được biết đến là có thể vượt qua Cơ chế bảo vệ tính toàn vẹn hệ thống (SIP) trên macOS. Entitlement này từng được đề cập đáng chú ý liên quan đến [**CVE-2022-26712**](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/).<sup>[[10]](#references)</sup>
 
-Trong trường hợp cụ thể này, dịch vụ XPC của hệ thống tại `/System/Library/PrivateFrameworks/ShoveService.framework/Versions/A/XPCServices/SystemShoveService.xpc` sở hữu entitlement này. Điều này cho phép tiến trình liên quan vượt qua các ràng buộc của SIP. Hơn nữa, dịch vụ này có một phương thức cho phép di chuyển tệp mà không áp dụng bất kỳ biện pháp bảo mật nào.<sup>[[10]](#references)</sup>
+Trong trường hợp cụ thể này, dịch vụ XPC của hệ thống nằm tại `/System/Library/PrivateFrameworks/ShoveService.framework/Versions/A/XPCServices/SystemShoveService.xpc` có entitlement này. Điều này cho phép tiến trình liên quan bỏ qua các ràng buộc của SIP. Ngoài ra, dịch vụ này đáng chú ý còn cung cấp một phương thức cho phép di chuyển tệp mà không áp dụng bất kỳ biện pháp bảo mật nào.<sup>[[10]](#references)</sup>
 
-## Sealed System Snapshots
+## <span class="translation-source-anchor" id="sealed-system-snapshots"></span>Ảnh chụp nhanh hệ thống được niêm phong
 
-Sealed System Snapshots là một tính năng được Apple giới thiệu trong **macOS Big Sur (macOS 11)** như một phần của cơ chế **System Integrity Protection (SIP)**, nhằm cung cấp thêm một lớp bảo mật và độ ổn định cho hệ thống. Về cơ bản, chúng là các phiên bản chỉ đọc của volume hệ thống.
+Ảnh chụp nhanh hệ thống được niêm phong là một tính năng Apple giới thiệu trong **macOS Big Sur (macOS 11)** , như một phần của cơ chế **Bảo vệ tính toàn vẹn hệ thống (SIP)** , nhằm cung cấp thêm một lớp bảo mật và duy trì tính ổn định của hệ thống. Về cơ bản, đây là các phiên bản chỉ đọc của ổ đĩa hệ thống.
 
-Dưới đây là giải thích chi tiết hơn:
+Sau đây là phần giải thích chi tiết hơn:
 
-1. **Hệ thống bất biến**: Sealed System Snapshots khiến volume hệ thống macOS trở nên "bất biến", nghĩa là không thể sửa đổi. Điều này ngăn chặn những thay đổi trái phép hoặc vô tình đối với hệ thống, vốn có thể làm ảnh hưởng đến bảo mật hoặc độ ổn định của hệ thống.
-2. **Cập nhật phần mềm hệ thống**: Khi bạn cài đặt bản cập nhật hoặc nâng cấp macOS, macOS tạo một system snapshot mới. Volume khởi động macOS sau đó dùng **APFS (Apple File System)** để chuyển sang snapshot mới này. Toàn bộ quá trình áp dụng bản cập nhật trở nên an toàn và đáng tin cậy hơn, vì hệ thống luôn có thể quay lại snapshot trước đó nếu xảy ra sự cố trong quá trình cập nhật.
-3. **Tách biệt dữ liệu**: Kết hợp với khái niệm tách biệt volume Data và System được giới thiệu trong macOS Catalina, tính năng Sealed System Snapshot đảm bảo rằng tất cả dữ liệu và cài đặt của bạn được lưu trên một volume "**Data**" riêng. Việc tách biệt này giúp dữ liệu độc lập với hệ thống, đơn giản hóa quá trình cập nhật hệ thống và tăng cường bảo mật hệ thống.
+1. **Hệ thống bất biến**: Ảnh chụp nhanh hệ thống được niêm phong giúp ổ đĩa hệ thống macOS trở nên “bất biến”, nghĩa là không thể sửa đổi. Điều này ngăn mọi thay đổi trái phép hoặc vô tình đối với hệ thống có thể làm tổn hại đến bảo mật hoặc tính ổn định của hệ thống.
+2. **Cập nhật phần mềm hệ thống**: Khi bạn cài đặt bản cập nhật hoặc nâng cấp macOS, macOS sẽ tạo một ảnh chụp nhanh hệ thống mới. Sau đó, ổ đĩa khởi động macOS dùng **APFS (Hệ thống tệp Apple)** để chuyển sang ảnh chụp nhanh mới này. Toàn bộ quá trình áp dụng bản cập nhật trở nên an toàn và đáng tin cậy hơn, vì hệ thống luôn có thể quay lại ảnh chụp nhanh trước đó nếu xảy ra sự cố trong quá trình cập nhật.
+3. **Tách biệt dữ liệu**: Cùng với khái niệm tách biệt ổ đĩa Dữ liệu và Hệ thống được giới thiệu trong macOS Catalina, tính năng Ảnh chụp nhanh hệ thống được niêm phong đảm bảo mọi dữ liệu và cài đặt của bạn được lưu trữ trên một ổ đĩa "**Dữ liệu**" riêng biệt. Việc tách biệt này giúp dữ liệu của bạn độc lập với hệ thống, qua đó đơn giản hóa quá trình cập nhật hệ thống và tăng cường bảo mật.
 
-Hãy nhớ rằng macOS tự động quản lý các snapshot này và chúng không chiếm thêm dung lượng trên đĩa nhờ khả năng chia sẻ dung lượng của APFS. Cũng cần lưu ý rằng các snapshot này khác với **Time Machine snapshots**, vốn là các bản sao lưu toàn bộ hệ thống mà người dùng có thể truy cập.
+Xin lưu ý rằng macOS tự động quản lý các ảnh chụp nhanh này và chúng không chiếm thêm dung lượng trên ổ đĩa nhờ khả năng chia sẻ dung lượng của APFS. Cũng cần lưu ý rằng các ảnh chụp nhanh này khác với **ảnh chụp nhanh Time Machine**, vốn là các bản sao lưu toàn bộ hệ thống mà người dùng có thể truy cập.
 
-### Kiểm tra Snapshots
+### <span class="translation-source-anchor" id="check-snapshots"></span>Kiểm tra ảnh chụp nhanh
 
-Lệnh **`diskutil apfs list`** liệt kê **thông tin chi tiết về các volume APFS** và cách bố trí của chúng:
+Lệnh **`diskutil apfs list`** liệt kê **chi tiết các ổ đĩa APFS** và bố cục của chúng:
 
 <pre><code>+-- Container disk3 966B902E-EDBA-4775-B743-CF97A0556A13
 |   ====================================================
@@ -260,18 +260,18 @@ Lệnh **`diskutil apfs list`** liệt kê **thông tin chi tiết về các vol
     |   FileVault:                 Yes (Unlocked)
 </code></pre>
 
-Trong kết quả trên, có thể thấy các **vị trí người dùng có thể truy cập** được gắn kết dưới `/System/Volumes/Data`.
+Trong kết quả trước đó, có thể thấy **các vị trí người dùng có thể truy cập** được gắn tại `/System/Volumes/Data`.
 
-Ngoài ra, **snapshot của volume hệ thống macOS** được gắn kết tại `/` và được **seal** (được hệ điều hành ký bằng mật mã). Vì vậy, nếu SIP bị qua mặt và snapshot này bị sửa đổi, **hệ điều hành sẽ không thể khởi động**.
+Ngoài ra, **ảnh chụp nhanh ổ đĩa Hệ thống của macOS** được gắn tại `/` và đã được **niêm phong** (được hệ điều hành ký bằng mật mã). Vì vậy, nếu SIP bị vượt qua và ảnh chụp nhanh này bị sửa đổi, **hệ điều hành sẽ không thể khởi động**.
 
-Cũng có thể **xác minh seal đã được bật** bằng cách chạy:
+Bạn cũng có thể **xác minh rằng tính năng niêm phong đã được bật** bằng cách chạy:
 
 ```bash
 csrutil authenticated-root status
 Authenticated Root status: enabled
 ```
 
-Hơn nữa, ổ đĩa snapshot cũng được mount ở chế độ **chỉ đọc**:
+Ngoài ra, đĩa ảnh chụp nhanh cũng được gắn ở chế độ **chỉ đọc**:
 
 ```bash
 mount
@@ -280,15 +280,15 @@ mount
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [SyScan360 - Stefan Esser - OS X El Capitan đang đánh chìm S\H/IP](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
+- [1] [SyScan360 - Stefan Esser - OS X El Capitan làm sụp đổ S\H/IP](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)
 - [2] [CVE-2019-8561 - Blog Objective-See](https://objective-see.org/blog/blog_0x42.html)
-- [3] [CVE-2020–9854: “Unauthd” (ba) lỗi logic FTW! - Blog Objective-See](https://objective-see.org/blog/blog_0x4D.html)
-- [4] [Microsoft phát hiện lỗ hổng macOS mới Shrootless có thể bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+- [3] [CVE-2020–9854: "Unauthd" (ba) lỗi logic ftw! - Blog Objective-See](https://objective-see.org/blog/blog_0x4D.html)
+- [4] [Microsoft phát hiện lỗ hổng macOS mới, Shrootless, có thể vượt qua System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 - [5] [Phân tích kỹ thuật: CVE-2022-22583 - Perception Point](https://perception-point.io/blog/technical-analysis-cve-2022-22583/)
-- [6] [Bảo mật rootless vô ích của Apple bị phá vỡ bởi đoạn code vừa trong một tweet - The Register](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
-- [7] [\[0day\] Bypass System Integrity Protection của Apple - Blog Objective-See](https://objective-see.org/blog/blog_0x14.html)
-- [8] [DEF CON 31 - Đau đầu - SIP Bypass độc đáo trên MacOS - Or, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
-- [9] [Apple giảm thiểu lỗ hổng trong Installer Scripts - Blog Kandji](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
-- [10] [CVE-2022-26712: POC cho SIP-Bypass thậm chí còn vừa trong một tweet](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
+- [6] [Hệ thống bảo mật rootless vô dụng của Apple bị phá vỡ bởi đoạn mã đủ ngắn để đăng trong một tweet - The Register](https://www.theregister.com/2016/03/30/apple_os_x_rootless/)
+- [7] [\[0day\] Vượt qua System Integrity Protection của Apple - Blog Objective-See](https://objective-see.org/blog/blog_0x14.html)
+- [8] [DEF CON 31 - Gây đau đầu - Cách vượt SIP độc đáo trên MacOS - Or, Pearse, Bohra](https://www.youtube.com/watch?v=zxZesAN-TEk)
+- [9] [Apple giảm thiểu lỗ hổng trong tập lệnh trình cài đặt - Blog Kandji](https://blog.kandji.io/apple-mitigates-vulnerabilities-installer-scripts)
+- [10] [CVE-2022-26712: Bản POC để vượt SIP thậm chí còn đủ ngắn để đăng trên Twitter](https://jhftss.github.io/CVE-2022-26712-The-POC-For-SIP-Bypass-Is-Even-Tweetable/)
 
 {{#include ../../../banners/hacktricks-training.md}}

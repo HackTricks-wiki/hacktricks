@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-Có thể xem phần giải thích chi tiết hơn trong [**báo cáo gốc**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
+Có thể [**tìm thấy lời giải thích chi tiết hơn trong báo cáo gốc**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 & CVE-2021-30808 - Gắn đè lên tệp TCC
 
@@ -546,7 +546,7 @@ Trong một số trường hợp, các tệp lưu trữ thông tin nhạy cảm 
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Nhấp chuột giả lập
 
-Cách này hiện không còn hiệu quả, nhưng [**trước đây đã từng hiệu quả**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Cách này không còn hiệu quả nữa, nhưng [**trước đây thì có**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

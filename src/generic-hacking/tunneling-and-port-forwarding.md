@@ -43,7 +43,7 @@ Kết nối đồ họa SSH (X)
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### <span class="translation-source-anchor" id="remote-port2port"></span>Cổng từ xa sang cổng
+### <span class="translation-source-anchor" id="remote-port2port"></span>Port2Port từ xa
 
 Mở cổng mới trên máy chủ SSH --> Cổng khác
 
@@ -57,7 +57,7 @@ ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in
 ssh -R 0.0.0.0:10521:10.0.0.1:1521 user@10.0.0.1 #Remote port 1521 accessible in port 10521 from everywhere
 ```
 
-### Cổng sang cổng
+### Port2Port
 
 Cổng cục bộ --> Máy chủ bị xâm nhập (SSH) --> Third_box:Cổng
 
@@ -327,7 +327,7 @@ python reGeorgSocksProxy.py -p 8080 -u http://upload.sensepost.net:8080/tunnel/t
 Bạn có thể tải xuống từ trang phát hành của [https://github.com/jpillora/chisel](https://github.com/jpillora/chisel)\
 Chisel truyền lưu lượng TCP/UDP qua HTTP bằng kết nối được bảo vệ bằng SSH; hãy dùng các bản dựng máy khách/máy chủ tương thích và xác minh cú pháp lệnh của bản phát hành đã chọn.<sup>[[16]](#references)</sup>
 
-### socks
+### SOCKS
 
 ```bash
 ./chisel server -p 8080 --reverse #Server -- Attacker
@@ -550,9 +550,9 @@ echo y | plink.exe -l <Our_valid_username> -pw <valid_password> [-P <port>] -R <
 echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0.41 #Local port 9090 to out port 9090
 ```
 
-## Windows netsh
+## <span class="translation-source-anchor" id="windows-netsh"></span>netsh của Windows
 
-### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
+### Port2Port
 
 Khi tạo hoặc thay đổi các quy tắc `portproxy` tồn tại lâu dài, hãy sử dụng tài khoản có các quyền mà máy chủ yêu cầu. Microsoft tài liệu hóa các lệnh thêm, hiển thị và xóa `v4tov4` được dùng bên dưới.<sup>[[24]](#references)</sup>
 

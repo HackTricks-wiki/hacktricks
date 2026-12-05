@@ -441,7 +441,7 @@ Write-UserAddMSI
 
 Chỉ cần thực thi tệp nhị phân đã tạo để nâng cao đặc quyền.
 
-### MSI Wrapper
+### <span class="translation-source-anchor" id="msi-wrapper"></span>Trình bao bọc MSI
 
 Đọc hướng dẫn này để tìm hiểu cách tạo trình bao MSI bằng công cụ này. Lưu ý rằng bạn có thể đóng gói tệp "**.bat**" nếu **chỉ** muốn **thực thi** **dòng lệnh**
 
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Kiểm tra quyền của các thư mục chứa tệp nhị phân của tiến trình (**[**Chiếm quyền DLL**](dll-hijacking/index.html)**)**
+**Kiểm tra quyền của các thư mục chứa tệp nhị phân của tiến trình (**[**Chiếm quyền DLL**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Có thể sử dụng _exploit/windows/local/service_permissions_ để phát hi
 
 Nếu dịch vụ chạy dưới quyền **`LocalSystem`**, **`LocalService`**, **`NetworkService`** hoặc tài khoản miền có đặc quyền, nhưng **người dùng ít đặc quyền có thể sửa đổi tệp EXE của dịch vụ hoặc thư mục cha của nó**, thì dịch vụ thường có thể bị chiếm quyền bằng cách **thay thế tệp nhị phân rồi khởi động lại dịch vụ**.
 
-**Kiểm tra xem bạn có thể sửa đổi tệp nhị phân được dịch vụ thực thi hay không** , hoặc bạn có **quyền ghi vào thư mục** chứa tệp nhị phân đó ([**Chiếm quyền DLL**](dll-hijacking/index.html)).\
+**Kiểm tra xem bạn có thể sửa đổi tệp nhị phân được một dịch vụ thực thi** hoặc có **quyền ghi vào thư mục** chứa tệp nhị phân đó ([**Chiếm quyền DLL**](dll-hijacking/index.html)).\
 Bạn có thể lấy danh sách mọi tệp nhị phân được dịch vụ thực thi bằng **wmic** (không có trong system32), rồi kiểm tra quyền của mình bằng **icacls**:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-Kiểm tra xem `C:\Windows\CCM\SCClient.exe` có tồn tại hay không.\
-Trình cài đặt được **chạy với quyền SYSTEM**, nhiều trình cài đặt dễ bị **tấn công DLL Sideloading (Thông tin từ** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Kiểm tra xem `C:\Windows\CCM\SCClient.exe` có tồn tại không.\
+Trình cài đặt được **chạy với quyền SYSTEM**, nhiều trình cài đặt dễ bị **DLL Sideloading (Thông tin từ** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2567,7 +2567,7 @@ Từ một tiến trình có mức toàn vẹn cao, bạn có thể thử **bậ
 
 Nếu bạn có các đặc quyền mã thông báo đó (có thể bạn sẽ thấy chúng trong một tiến trình vốn đã có mức toàn vẹn cao), bạn sẽ có thể **mở gần như mọi tiến trình** (trừ các tiến trình được bảo vệ) bằng đặc quyền SeDebug, **sao chép mã thông báo** của tiến trình rồi tạo một **tiến trình tùy ý với mã thông báo đó**.\
 Khi sử dụng kỹ thuật này, thông thường **hãy chọn một tiến trình bất kỳ đang chạy với quyền SYSTEM và có đầy đủ đặc quyền mã thông báo** (_đúng vậy, bạn có thể tìm thấy các tiến trình SYSTEM không có đầy đủ đặc quyền mã thông báo_).\
-**Bạn có thể tìm thấy** [**ví dụ về mã thực thi kỹ thuật được đề xuất tại đây**](sedebug-+-seimpersonate-copy-token.md).
+**Bạn có thể tìm thấy một** [**ví dụ về mã thực thi kỹ thuật được đề xuất tại đây**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Đường ống được đặt tên**
 
@@ -2602,7 +2602,7 @@ Nếu bạn có thể **chiếm quyền một DLL** được **nạp** bởi m�
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Kiểm tra cấu hình sai và các tệp nhạy cảm (**[**xem tại đây**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Đã phát hiện.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Kiểm tra một số cấu hình sai có thể có và thu thập thông tin (**[**xem tại đây**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Kiểm tra một số cấu hình sai có thể có và thu thập thông tin (**[**xem tại đây**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Kiểm tra cấu hình sai**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Trích xuất thông tin phiên đã lưu của PuTTY, WinSCP, SuperPuTTY, FileZilla và RDP. Dùng -Thorough khi chạy cục bộ.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Trích xuất thông tin đăng nhập từ Credential Manager. Đã phát hiện.**\
@@ -2615,7 +2615,7 @@ Nếu bạn có thể **chiếm quyền một DLL** được **nạp** bởi m�
 **Tệp thực thi**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Tìm kiếm các lỗ hổng leo thang đặc quyền đã biết (cần biên dịch bằng VisualStudio) ([**bản biên dịch sẵn**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Liệt kê máy chủ để tìm các cấu hình sai (thiên về thu thập thông tin hơn là leo thang đặc quyền) (cần biên dịch) **(**[**bản biên dịch sẵn**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Liệt kê máy chủ để tìm các cấu hình sai (thiên về công cụ thu thập thông tin hơn là leo thang đặc quyền) (cần được biên dịch) ([**bản biên dịch sẵn**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Trích xuất thông tin xác thực từ nhiều phần mềm (có tệp exe biên dịch sẵn trên GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Bản chuyển của PowerUp sang C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Kiểm tra cấu hình sai (tệp thực thi đã biên dịch sẵn trên GitHub). Không khuyến nghị. Công cụ này hoạt động không tốt trên Win10.\
@@ -2671,7 +2671,7 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [23] [Trình giám sát quy trình (Procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
 - [24] [Trail of Bits - Các thử thách trong danh sách kiểm tra C/C++, đã giải](https://blog.trailofbits.com/2026/05/05/c/c-checklist-challenges-solved/)
 - [25] [Microsoft Learn - Hàm RtlQueryRegistryValues](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlqueryregistryvalues)
-- [26] [PowerShell Gallery - NtObjectManager](https://www.powershellgallery.com/packages/NtObjectManager/2.0.1)
+- [26] [Thư viện PowerShell - NtObjectManager](https://www.powershellgallery.com/packages/NtObjectManager/2.0.1)
 - [27] [vùng bảo mật - CVE-2026-36213](https://github.com/sec-zone/CVE-2026-36213)
 - [28] [sec-zone - Chiếm quyền các tệp nhị phân dịch vụ](https://github.com/sec-zone/Hijack-service-binaries)
 - [29] [Pwn2Own với Microslop: Kết hợp CLDFLT và các điều kiện tranh chấp trong nhân DirectX để nâng quyền cục bộ trên Windows](https://dungnm.hashnode.dev/pwn2own-with-microslop)

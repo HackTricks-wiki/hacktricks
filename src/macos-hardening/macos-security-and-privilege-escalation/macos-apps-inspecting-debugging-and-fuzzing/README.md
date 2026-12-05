@@ -78,7 +78,7 @@ ldid -e <binary>
 ldid -S/tmp/entl.xml <binary>
 ```
 
-### SuspiciousPackage
+### <span class="translation-source-anchor" id="suspiciouspackage"></span>Gói đáng ngờ
 
 [**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) là công cụ hữu ích để kiểm tra các tệp **.pkg** (trình cài đặt) và xem bên trong có gì trước khi cài đặt.\
 Các trình cài đặt này có các tập lệnh bash `preinstall` và `postinstall` mà các tác giả phần mềm độc hại thường lợi dụng để **duy trì** **sự hiện diện của** **mã độc**.
@@ -383,7 +383,7 @@ Các công cụ như `latency`, `sc_usage`, `fs_usage` và `trace` sử dụng n
 - Đọc bộ đệm bằng cách gọi KERN_KDREADTR
 - Để ghép từng luồng với tiến trình của nó, hãy gọi KERN_KDTHRMAP.
 
-Để lấy thông tin này, có thể dùng công cụ của Apple **`trace`** hoặc công cụ tùy chỉnh [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
+Để lấy thông tin này, bạn có thể sử dụng công cụ của Apple **`trace`** hoặc công cụ tùy chỉnh [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
 
 **Lưu ý rằng mỗi lần chỉ có 1 khách hàng có thể sử dụng Kdebug.** Vì vậy, mỗi lần chỉ có thể chạy một công cụ sử dụng k-debug.
 
@@ -666,8 +666,8 @@ Khi fuzzing trên macOS, hãy ngăn máy Mac chuyển sang chế độ ngủ:
 Nếu bạn fuzz qua kết nối SSH, điều quan trọng là phải đảm bảo phiên kết nối không bị ngắt. Vì vậy, hãy sửa tệp sshd_config như sau:
 
 - TCPKeepAlive Có
-- ClientAliveInterval 0
-- ClientAliveCountMax 0
+- Khoảng thời gian ClientAlive 0
+- Số lượng ClientAlive tối đa 0
 
 ```bash
 sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist

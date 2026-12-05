@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** lấy các URL đã biết từ Open Threat Exchange của AlienVault, Wayback Machine và Common Crawl cho bất kỳ tên miền nào.
+- [**gau**](https://github.com/lc/gau): truy xuất các URL đã biết từ Open Threat Exchange của AlienVault, Wayback Machine và Common Crawl cho bất kỳ tên miền nào.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Sau khi tìm thấy các tên miền phụ bằng nguồn mở và vét cạn, bạn có thể tạo các biến thể từ những tên miền phụ đã tìm được để thử tìm thêm. Một số công cụ hữu ích cho mục đích này:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Tạo các hoán vị từ những tên miền và tên miền phụ đã cho.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Tạo các hoán vị từ tên miền và tên miền phụ được cung cấp.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Tạo các hoán vị dựa trên những tên miền và tên miền con đã cho. Nếu không chỉ định tệp hoán vị, gotator sẽ sử dụng tệp mặc định của nó.
+- [**gotator**](https://github.com/Josue87/gotator): Tạo các hoán vị từ tên miền và tên miền phụ được cung cấp. Nếu không chỉ định tệp hoán vị, gotator sẽ sử dụng tệp riêng của nó.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Dựa trên một tên miền, công cụ này **tạo các tên miền con tiềm năng mới** theo những mẫu được chỉ định để tìm thêm tên miền con.
+- [**alterx**](https://github.com/projectdiscovery/alterx): Dựa trên một miền, công cụ này **tạo tên các miền con tiềm năng mới** theo các mẫu được chỉ định để thử tìm thêm miền con.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Tạo hoán vị thông minh
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ là công cụ fuzzing brute-force tên miền con, kết hợp với một thuật toán đơn giản nhưng hiệu quả, được dẫn hướng bằng phản hồi DNS. Công cụ sử dụng một tập dữ liệu đầu vào được cung cấp, chẳng hạn như wordlist được tùy chỉnh hoặc bản ghi DNS/TLS lịch sử, để tổng hợp chính xác thêm các tên miền tương ứng và tiếp tục mở rộng chúng theo vòng lặp dựa trên thông tin thu thập được trong quá trình quét DNS.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ là một công cụ fuzz brute-force miền con, kết hợp với thuật toán định hướng theo phản hồi DNS cực kỳ đơn giản nhưng hiệu quả. Công cụ sử dụng một tập dữ liệu đầu vào được cung cấp, chẳng hạn như wordlist được tùy chỉnh hoặc bản ghi DNS/TLS lịch sử, để tổng hợp chính xác thêm các tên miền tương ứng và tiếp tục mở rộng chúng theo vòng lặp dựa trên thông tin thu thập được trong quá trình quét DNS.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Brute-force bucket**
 
-Khi tìm kiếm **tên miền phụ** , hãy chú ý xem chúng có **trỏ** đến loại **bucket** nào không, và nếu có, hãy [**kiểm tra quyền**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Khi tìm **miền con** , hãy chú ý xem chúng có **trỏ** đến loại **bucket** nào không, và trong trường hợp đó, hãy [**kiểm tra quyền**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Ngoài ra, vì đến lúc này bạn đã biết tất cả các tên miền trong phạm vi, hãy thử [**dò tìm vét cạn tên bucket có thể có và kiểm tra quyền**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**Giám sát**
@@ -617,7 +617,7 @@ Trong các bước trước, có lẽ bạn đã **trinh sát các địa chỉ 
 Xin lưu ý rằng việc này sẽ được **định hướng để khám phá các ứng dụng web**, vì vậy bạn cũng nên **thực hiện kiểm tra lỗ hổng** và **quét cổng** (**nếu phạm vi cho phép** ).
 
 Một **phương pháp nhanh** để tìm các **cổng đang mở** liên quan đến máy chủ **web** bằng [**masscan** có thể được tìm thấy tại đây](../pentesting-network/index.html#http-port-discovery).\
-Một công cụ tiện dụng khác để tìm máy chủ web là [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) và [**httpx**](https://github.com/projectdiscovery/httpx). Bạn chỉ cần truyền vào danh sách tên miền, công cụ sẽ thử kết nối đến cổng 80 (http) và 443 (https). Ngoài ra, bạn có thể chỉ định thử các cổng khác:
+Một công cụ thân thiện khác để tìm máy chủ web là [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) và [**httpx**](https://github.com/projectdiscovery/httpx). Bạn chỉ cần truyền vào danh sách tên miền, công cụ sẽ thử kết nối đến cổng 80 (http) và 443 (https). Ngoài ra, bạn có thể chỉ định thử các cổng khác:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 Giờ đây, khi đã tìm ra **tất cả máy chủ web** trong phạm vi (bao gồm các **IP** của công ty cùng tất cả **tên miền** và **tên miền phụ**), có lẽ bạn **chưa biết bắt đầu từ đâu**. Vậy hãy đơn giản hóa mọi thứ và bắt đầu bằng cách chụp ảnh màn hình của tất cả chúng. Chỉ cần **xem qua** **trang chính** , bạn có thể tìm thấy các điểm cuối **kỳ lạ** có **khả năng** **chứa lỗ hổng** cao hơn.
 
-Để thực hiện ý tưởng này, bạn có thể dùng [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) hoặc [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
+Để thực hiện ý tưởng được đề xuất, bạn có thể dùng [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) hoặc [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
 
 Ngoài ra, bạn có thể dùng [**eyeballer**](https://github.com/BishopFox/eyeballer) để phân tích tất cả **ảnh chụp màn hình** , giúp xác định nội dung nào **có khả năng chứa lỗ hổng** và nội dung nào không.
 
@@ -644,7 +644,7 @@ Bạn cũng cần các danh sách từ **phổ biến thường dùng trong tên
 
 Sau đó, dùng những từ này để tạo ra các **hoán vị** (xem [**Brute-force DNS vòng hai**](#second-dns-bruteforce-round) để biết thêm thông tin).
 
-Với các danh sách từ thu được, bạn có thể dùng những công cụ như [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **hoặc** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Với các danh sách từ thu được, bạn có thể dùng những công cụ như [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **hoặc** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Hãy nhớ rằng khi tìm kiếm tài sản trên đám mây, bạn nên t**ìm kiếm nhiều hơn là chỉ các bucket trên AWS**.
 
