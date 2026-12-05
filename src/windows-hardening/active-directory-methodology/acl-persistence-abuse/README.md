@@ -115,7 +115,7 @@ Get-ObjectAcl -ResolveGUIDs | ? {$_.objectdn -eq "CN=Domain Admins,CN=Users,DC=o
 net group "domain admins" spotless /add /domain
 ```
 
-## **ForceChangePassword**
+## <span class="translation-source-anchor" id="forcechangepassword"></span>**ForzaCambioPassword**
 
 Disporre del diritto `ExtendedRight` su un utente per `User-Force-Change-Password` consente di reimpostarne la password senza conoscere quella attuale. La verifica di questo diritto e il suo sfruttamento possono essere effettuati tramite PowerShell o strumenti alternativi a riga di comando, che offrono diversi metodi per reimpostare la password di un utente, incluse sessioni interattive e comandi su una sola riga per ambienti non interattivi. I comandi spaziano dalle semplici istruzioni PowerShell all’uso di `rpcclient` su Linux, dimostrando la versatilità dei vettori di attacco.
 
@@ -323,6 +323,22 @@ Non dare per scontato che sincronizzare la password di un account in un dominio 
 
 Correla le modifiche a `gPCFileSysPath` o `gPLink` con le modifiche alla versione dei GPO e con nuovi XML di attività immediate/pianificate. Esamina i collegamenti a contesti di denominazione imprevisti, gli host UNC esterni all'insieme di DC/SYSVOL approvati, i record DNS che reindirizzano i nomi degli account computer e i ticket di servizio LDAP/CIFS per account computer insoliti, nonché le modifiche a `msDS-SupportedEncryptionTypes` che abilitano RC4.<sup>[[15]](#references)</sup>
 
+### <span class="translation-source-anchor" id="cross-domain-site-gpo-linking-from-a-child-dc"></span>Collegamento di GPO del sito tra domini da un controller di dominio figlio
+
+Gli oggetti sito di AD si trovano nel contesto di denominazione Configuration dell’intera foresta, non in un’unità organizzativa di dominio. Se controlli **SYSTEM su un controller di dominio figlio scrivibile**, puoi modificare `gPLink` di un sito tramite la replica Configuration locale di quel controller. Una GPO ospitata nel dominio figlio può quindi raggiungere i computer di altri domini che si trovano nel sito, incluso un controller di dominio radice. Ciò non dipende dall’iniezione di SID attraverso la relazione di trust. È diverso dall’avere un’ACE `WriteGPLink` delegata sul sito: il solo token di un amministratore del dominio figlio non costituisce il contesto di sicurezza necessario.<sup>[[19]](#references)[[20]](#references)</sup>
+
+Individua il sito del controller di dominio di destinazione con `Get-ADDomainController -Filter * -Server root.example | Select-Object HostName,Site`.<sup>[[23]](#references)</sup> Prepara una GPO del dominio figlio con un’azione **lato computer** , come l’Attività immediata descritta [sopra](#abuse-gpo---new-gpoimmediatetask). GroupPolicyBackdoor può inserire un’attività con un filtro per nome del computer, limitando quali host del sito la eseguono.<sup>[[20]](#references)[[22]](#references)</sup> Verifica che il computer di destinazione disponga delle autorizzazioni **Lettura** e **Applica Criteri di gruppo** sulla GPO del dominio figlio e possa raggiungere il relativo GPC/GPT tramite LDAP e SMB.<sup>[[20]](#references)[[24]](#references)</sup>
+
+Da una shell eseguita come SYSTEM **sul controller di dominio figlio**, indirizza `New-GPLink` allo stesso controller usando `-Server`. Senza questa opzione, il cmdlet potrebbe contattare un altro controller di dominio, sul quale il SID SYSTEM locale del controller figlio non conferisce alcuna autorità di scrittura sul sito. Specifica `-Domain` affinché il cmdlet risolva la GPO nel dominio figlio.<sup>[[19]](#references)[[21]](#references)</sup>
+
+```powershell
+$siteDN = 'CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=root,DC=example'
+New-GPLink -Name 'Controlled-Child-GPO' -Target $siteDN -Domain child.root.example -Server child-dc.child.root.example
+Get-ADObject -Identity $siteDN -Server child-dc.child.root.example -Properties gPLink | Select-Object -ExpandProperty gPLink
+```
+
+Attendi la replica della partizione Configuration e l’aggiornamento dei criteri, quindi verifica i **criteri risultanti sul controller di dominio di destinazione**, non soltanto il valore di `gPLink`. Il percorso fallisce se la destinazione non può accedere all'oggetto Criteri di gruppo del dominio figlio o viene esclusa dai filtri. Per il contesto relativo ai confini di attendibilità, consulta [l'escalation dei privilegi nella foresta](../#exploit-writeable-configuration-nc).<sup>[[19]](#references)[[20]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="writegplink--unc-path-hijacking-arp-spoofing"></span>WriteGPLink + dirottamento del percorso UNC (ARP spoofing)
 
 `WriteGPLink` su un'unità organizzativa o un dominio consente di modificare l'attributo `gPLink` del contenitore di destinazione e di **forzare l'applicazione di un GPO esistente** senza modificare il GPO stesso. Questo è interessante quando il GPO collegato fa già riferimento a contenuti remoti tramite **percorsi UNC** (`\\HOST\share\...`), perché gli utenti autenticati possono leggere **SYSVOL** e cercare offline criteri riutilizzabili.<sup>[[11]](#references)</sup>
@@ -469,3 +485,10 @@ Notes:
 - [16] [Synacktiv GPOddity](https://github.com/synacktiv/GPOddity)
 - [17] [Synacktiv OUned](https://github.com/synacktiv/OUned)
 - [18] [HTB: Hercules — movimento OU e abuso di ACL ereditate](https://0xdf.gitlab.io/2026/09/21/htb-hercules.html)
+- [19] [Filtro SID come confine di sicurezza tra domini? (Parte 4) - Attacco tramite GPO del sito](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [20] [Sito invisibile: enumerare e attaccare i siti di Active Directory](https://www.synacktiv.com/en/publications/site-unseen-enumerating-and-attacking-active-directory-sites)
+- [21] [New-GPLink - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps)
+- [22] [GroupPolicyBackdoor](https://github.com/synacktiv/GroupPolicyBackdoor)
+- [23] [Get-ADDomainController - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller?view=windowsserver2025-ps)
+- [24] [Ambito dei criteri di gruppo in Windows - Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+{{#include ../../../banners/hacktricks-training.md}}

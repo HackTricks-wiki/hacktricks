@@ -885,7 +885,7 @@ sid-history-injection.md
 
 Il contenitore Sites della partizione di configurazione include informazioni sui siti di tutti i computer aggiunti al dominio nella foresta AD. Operando con privilegi SYSTEM su qualsiasi DC, gli aggressori possono collegare GPO ai siti del DC radice. Questa azione può compromettere il dominio radice manipolando i criteri applicati a tali siti.
 
-Per informazioni approfondite, è possibile consultare la ricerca su [Bypassing SID Filtering](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Per informazioni approfondite, si può consultare la ricerca su [Eludere il filtraggio SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Per una procedura pratica di collegamento dei siti da un controller di dominio figlio, vedere [collegamento di GPO tra domini a livello di sito](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Compromettere qualsiasi gMSA nella foresta**
 
@@ -1105,4 +1105,5 @@ Se si desidera rilevare le tecniche AD più comuni, **non affidarsi solo agli ar
 - [17] [Un ACE nella manica: progettare backdoor DACL per Active Directory](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [Codice sorgente del modulo pre2k di NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - attributo msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf - HTB Pirata](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
