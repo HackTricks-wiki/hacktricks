@@ -885,7 +885,7 @@ Configuration Naming Context（NC）をどのように悪用できるかを理�
 
 Configuration NCのSitesコンテナーには、ADフォレスト内のドメイン参加コンピューターのサイトに関する情報が含まれています。攻撃者は、任意のDCでSYSTEM権限を使って、GPOをルートDCのサイトにリンクできます。この操作により、これらのサイトに適用されるポリシーを操作し、ルートドメインを侵害できる可能性があります。
 
-詳しくは、[SIDフィルタリングの回避](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)に関する研究を参照してください。<sup>[[12]](#references)</sup>
+詳しい情報については、[SID フィルタリングの回避](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)に関する研究を参照してください。<sup>[[12]](#references)</sup> 子 DC からサイトリンクを実際に設定する手順については、[ドメイン間のサイト GPO リンク](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc)を参照してください。
 
 **フォレスト内の任意のgMSAを侵害する**
 
@@ -1106,3 +1106,4 @@ ldap-signing-and-channel-binding.md
 - [18] [NetExec pre2kモジュールのソースコード](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - msDS-GroupMSAMembership属性](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf - HTB 海賊](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}

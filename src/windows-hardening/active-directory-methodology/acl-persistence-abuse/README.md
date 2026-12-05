@@ -323,6 +323,22 @@ OUnedに組み込まれたScapy LDAPサーバーは、実際に制御された�
 
 `gPCFileSysPath`または`gPLink`の変更を、GPOバージョンの変更や新たなImmediate/Scheduled Task XMLと関連付けて調査します。想定外の命名コンテキストへのリンク、承認済みDC/SYSVOLの範囲外にあるUNCホスト、マシンアカウント名を別の宛先に向けるDNSレコード、通常とは異なるマシンアカウントのLDAP/CIFSサービスチケット、およびRC4を有効にする`msDS-SupportedEncryptionTypes`の変更を調査します。<sup>[[15]](#references)</sup>
 
+### <span class="translation-source-anchor" id="cross-domain-site-gpo-linking-from-a-child-dc"></span>子 DC からドメイン間サイト GPO をリンクする
+
+AD サイト オブジェクトは、ドメイン OU ではなく、フォレスト全体の構成名前付けコンテキストにあります。書き込み可能な子ドメイン DC 上で **SYSTEM** を制御できる場合、その DC のローカル構成レプリカを通じてサイトの `gPLink` に書き込めます。その後、子ドメインでホストされている GPO を、そのサイトに属する他のドメインのコンピューター（ルートドメイン DC を含む）に適用できます。これは、信頼関係を越えて SID をインジェクションする方法には依存しません。また、サイトに対する委任済みの `WriteGPLink` ACE を持つこととも異なります。子ドメイン管理者のトークンだけでは、必要なセキュリティ コンテキストになりません。<sup>[[19]](#references)[[20]](#references)</sup>
+
+対象 DC のサイトを `Get-ADDomainController -Filter * -Server root.example | Select-Object HostName,Site` で特定します。<sup>[[23]](#references)</sup> 子ドメイン GPO を準備し、**コンピューター側**のアクションを設定します。たとえば、[上記](#abuse-gpo---new-gpoimmediatetask)で説明した即時タスクを設定します。GroupPolicyBackdoor では、コンピューター名のフィルターを使ってタスクを挿入できます。これにより、サイト内でタスクを実行するホストを限定できます。<sup>[[20]](#references)[[22]](#references)</sup> 対象コンピューターが子ドメイン GPO に対する **読み取り**および**グループ ポリシーの適用**の権限を持ち、LDAP と SMB 経由でその GPC/GPT にアクセスできることを確認します。<sup>[[20]](#references)[[24]](#references)</sup>
+
+**子 DC 上で**SYSTEM として実行しているシェルから、`-Server` を指定して、同じ DC を `New-GPLink` の接続先にします。この指定をしないと、コマンドレットが別の DC に接続する場合があります。その DC では、子 DC のローカル SYSTEM SID にサイトへの書き込み権限がありません。`-Domain` を指定して、コマンドレットが子ドメイン内の GPO を解決するようにします。<sup>[[19]](#references)[[21]](#references)</sup>
+
+```powershell
+$siteDN = 'CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=root,DC=example'
+New-GPLink -Name 'Controlled-Child-GPO' -Target $siteDN -Domain child.root.example -Server child-dc.child.root.example
+Get-ADObject -Identity $siteDN -Server child-dc.child.root.example -Properties gPLink | Select-Object -ExpandProperty gPLink
+```
+
+構成パーティションのレプリケーションとポリシーの更新を待ち、その後、`gPLink` の値だけでなく、**対象 DC に適用されたポリシー**を確認します。ターゲットが子ドメインの GPO にアクセスできない場合、またはフィルタリングされている場合、この経路は失敗します。信頼境界のコンテキストについては、[フォレストの権限昇格](../#exploit-writeable-configuration-nc)を参照してください。<sup>[[19]](#references)[[20]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="writegplink--unc-path-hijacking-arp-spoofing"></span>WriteGPLink + UNCパスのハイジャック（ARPスプーフィング）
 
 OU／ドメインに対する`WriteGPLink`権限があれば、対象コンテナーの`gPLink`属性を変更し、GPO自体を編集せずに**既存のGPOを強制的に適用**させることができます。リンク先のGPOがすでに**UNCパス**（`\\HOST\share\...`）経由のリモートコンテンツを参照している場合、これは特に有効です。認証済みユーザーは**SYSVOL**を読み取れるため、オフラインで再利用可能なポリシーを探せます。<sup>[[11]](#references)</sup>
@@ -469,3 +485,10 @@ Notes:
 - [16] [Synacktiv GPOddity](https://github.com/synacktiv/GPOddity)
 - [17] [Synacktiv OUned](https://github.com/synacktiv/OUned)
 - [18] [HTB: Hercules — OU の移動と継承 ACL の悪用](https://0xdf.gitlab.io/2026/09/21/htb-hercules.html)
+- [19] [ドメイン間のセキュリティ境界としての SID フィルター？（パート 4）- サイト上の GPO 攻撃](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [20] [見過ごされたサイト：Active Directory サイトの列挙と攻撃](https://www.synacktiv.com/en/publications/site-unseen-enumerating-and-attacking-active-directory-sites)
+- [21] [New-GPLink - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps)
+- [22] [GroupPolicyBackdoor](https://github.com/synacktiv/GroupPolicyBackdoor)
+- [23] [Get-ADDomainController - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller?view=windowsserver2025-ps)
+- [24] [Windows のグループ ポリシーの適用範囲 - Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+{{#include ../../../banners/hacktricks-training.md}}
