@@ -441,7 +441,7 @@ Write-UserAddMSI
 
 Exécutez simplement le fichier binaire créé pour élever les privilèges.
 
-### MSI Wrapper
+### <span class="translation-source-anchor" id="msi-wrapper"></span>Enveloppe MSI
 
 Consultez ce tutoriel pour apprendre à créer un MSI Wrapper avec cet outil. Notez que vous pouvez encapsuler un fichier « **.bat** » si vous voulez **simplement** **exécuter** des **lignes de commande**.
 
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Vérifier les autorisations sur les dossiers des binaires des processus (**[**DLL Hijacking**](dll-hijacking/index.html)**)**
+**Vérification des autorisations des dossiers contenant les binaires des processus (**[**détournement de DLL**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Pour détecter et exploiter cette vulnérabilité, il est possible d’utiliser 
 
 Si un service s’exécute en tant que **`LocalSystem`**, **`LocalService`**, **`NetworkService`** ou avec un compte de domaine privilégié, mais que **des utilisateurs disposant de faibles privilèges peuvent modifier le fichier EXE du service ou son dossier parent**, le service peut souvent être détourné en **remplaçant le binaire et en redémarrant le service**.
 
-**Vérifiez si vous pouvez modifier le binaire exécuté par un service** ou si vous disposez d’**autorisations d’écriture sur le dossier** où se trouve le binaire ([**détournement de DLL**](dll-hijacking/index.html)).\
+**Vérifiez si vous pouvez modifier le binaire exécuté par un service** ou si vous avez **les droits d’écriture sur le dossier** où se trouve le binaire ([**détournement de DLL**](dll-hijacking/index.html)).\
 Vous pouvez obtenir tous les binaires exécutés par un service avec **wmic** (qui ne se trouve pas dans system32), puis vérifier vos autorisations avec **icacls** :
 
 ```bash
@@ -1179,7 +1179,7 @@ Un motif de recherche particulièrement pertinent : **des lectures de registre h
 
 Certains pilotes tiers signés créent leur objet périphérique avec un SDDL robuste via IoCreateDeviceSecure, mais oublient de définir FILE_DEVICE_SECURE_OPEN dans DeviceCharacteristics. Sans cet indicateur, la DACL sécurisée n’est pas appliquée lorsque le périphérique est ouvert via un chemin comportant un composant supplémentaire, ce qui permet à tout utilisateur sans privilèges d’obtenir un handle en utilisant un chemin d’espace de noms tel que :<sup>[[14]](#references)</sup>
 
-- \\ .\\DeviceName\\anything
+- \\ .\\DeviceName\\an'importe quoi
 - \\ .\\amsdk\\anyfile (dans un cas réel)
 
 Une fois que l’utilisateur peut ouvrir le périphérique, il est possible d’exploiter les IOCTL privilégiés exposés par le pilote pour élever ses privilèges et effectuer des altérations. Voici des exemples de capacités observées dans la nature :
@@ -1620,7 +1620,7 @@ function Get-ApplicationHost {
 ### SCClient / SCCM
 
 Vérifiez si `C:\Windows\CCM\SCClient.exe` existe.\
-Les programmes d’installation sont **exécutés avec les privilèges SYSTEM**, et beaucoup sont vulnérables au **chargement latéral de DLL (informations tirées de** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Les programmes d’installation sont **exécutés avec les privilèges SYSTEM**, et beaucoup sont vulnérables au **chargement latéral de DLL (informations provenant de** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2578,7 +2578,7 @@ Si vous voulez lire un exemple expliquant [**comment passer d’une intégrité 
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>Détournement de DLL
 
 Si vous parvenez à **détourner une DLL** **chargée** par un **processus** exécuté en tant que **SYSTEM** , vous pourrez exécuter du code arbitraire avec ces autorisations. Le détournement de DLL est donc également utile pour ce type d’élévation de privilèges. De plus, il est **beaucoup plus facile à réaliser à partir d’un processus d’intégrité élevée** , car celui-ci dispose d’**autorisations d’écriture** sur les dossiers utilisés pour charger les DLL.\
-**Vous pouvez** [**en savoir plus sur le détournement de DLL ici**](dll-hijacking/index.html).
+**Vous pouvez** [**en apprendre davantage sur le détournement de DLL ici**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Du compte Administrateur ou Network Service à System**
 
@@ -2602,7 +2602,7 @@ Si vous parvenez à **détourner une DLL** **chargée** par un **processus** ex�
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Recherche les mauvaises configurations et les fichiers sensibles (**[**voir ici**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Détecté.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Recherche certaines mauvaises configurations possibles et recueille des informations (**[**voir ici**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Vérifiez certaines erreurs de configuration possibles et recueillez des informations (**[**consultez cette page**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Recherche les mauvaises configurations**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Extrait les informations des sessions enregistrées de PuTTY, WinSCP, SuperPuTTY, FileZilla et RDP. Utilisez -Thorough en local.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Extrait les identifiants du Gestionnaire d’informations d’identification. Détecté.**\
@@ -2615,7 +2615,7 @@ Si vous parvenez à **détourner une DLL** **chargée** par un **processus** ex�
 **Exécutable**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Recherche les vulnérabilités connues permettant une élévation de privilèges (doit être compilé avec VisualStudio) ([**précompilé**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Énumère l’hôte à la recherche de mauvaises configurations (outil plutôt destiné à la collecte d’informations qu’à l’élévation de privilèges) (doit être compilé) **(**[**précompilé**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Parcourt l’hôte à la recherche de mauvaises configurations (plutôt un outil de collecte d’informations qu’un outil d’élévation de privilèges) (doit être compilé) ([**précompilé**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Extrait les identifiants de nombreux logiciels (exécutable précompilé sur GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Portage de PowerUp en C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Recherche les mauvaises configurations (exécutable précompilé sur GitHub). Déconseillé. Il fonctionne mal sous Win10.\

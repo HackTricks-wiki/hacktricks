@@ -180,7 +180,7 @@ Ces protections sont activées dès qu’un utilisateur membre du **groupe Utili
 
 Pour obtenir plus d’informations, consultez la [documentation](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group) officielle.<sup>[[10]](#references)</sup>
 
-**Tableau tiré de** [**la documentation**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
+**Tableau extrait** [**de la documentation**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
 | Windows Server 2003, version de mise en fabrication | Windows Server 2003 SP1 et versions ultérieures | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |

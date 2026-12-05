@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Les autres points de terminaison de l’API se trouvent dans le code source de [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Listez et obtenez des **informations** sur chaque entrée du trousseau à l’aide du **Security Framework** , ou consultez également l’outil CLI open source d’Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Quelques exemples d’API :<sup>[[1]](#references)</sup>
+Lister et obtenir des **informations** sur chaque entrée du trousseau à l’aide du **framework Security** , ou consulter aussi l’outil en ligne de commande open source d’Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Quelques exemples d’API :<sup>[[1]](#references)</sup>
 
 - L’API **`SecItemCopyMatching`** fournit des informations sur chaque entrée. Voici certains attributs que vous pouvez définir lors de son utilisation :
   - **`kSecReturnData`** : si cette valeur est vraie, l’API tente de déchiffrer les données (définissez-la sur false pour éviter les fenêtres contextuelles éventuelles).
@@ -117,7 +117,7 @@ Voici les **conditions requises** pour pouvoir **exporter un secret sans invite*
 
 - Si au moins **1 application approuvée** est répertoriée :
   - Des **autorisations** appropriées sont requises (**`Nil`**, ou être un **membre** de la liste des applications autorisées dans l’autorisation d’accéder aux informations secrètes).
-  - La signature du code doit correspondre au **PartitionID**.
+  - La signature du code doit correspondre au **PartitionID**
   - La signature du code doit correspondre à celle d’une **application approuvée** (ou être membre du KeychainAccessGroup approprié).
 - Si **toutes les applications sont approuvées** :
   - Les **autorisations** appropriées sont nécessaires

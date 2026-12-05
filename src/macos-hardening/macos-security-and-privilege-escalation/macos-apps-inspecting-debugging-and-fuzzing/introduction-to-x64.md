@@ -69,7 +69,7 @@ Les instructions x64 offrent un jeu riche, qui assure la compatibilité avec les
 
 ### <span class="translation-source-anchor" id="syscalls"></span>appels système
 
-Il existe différentes classes d’appels système ; vous pouvez [**les trouver ici**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h) **:**
+Il existe différentes catégories d’appels système, vous pouvez [**les trouver ici**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h) :
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Il existe différentes classes d’appels système ; vous pouvez [**les trouver 
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Vous pouvez ensuite trouver le numéro de chaque appel système [**à cette adresse URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master) **:**
+Ensuite, vous pouvez trouver le numéro de chaque appel système [**à cette URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master) :
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }
@@ -176,7 +176,7 @@ int main(int argc, char **argv) {
 
 </details>
 
-#### Shell
+#### <span class="translation-source-anchor" id="shell"></span>Interpréteur de commandes
 
 Les exemples minimaux suivants invoquent `execve` en utilisant la convention d’appel système macOS x86-64 :
 

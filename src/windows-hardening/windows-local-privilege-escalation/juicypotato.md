@@ -21,7 +21,7 @@ _Une version améliorée de_ [_RottenPotatoNG_](https://github.com/breenmachine/
 
 ### Résumé <a href="#summary" id="summary"></a>
 
-[**Extrait du fichier Readme de Juicy Potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md) **:**<sup>[[1]](#references)</sup>
+[**Extrait du fichier Lisez-moi de Juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md) :<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) et ses [variantes](https://github.com/decoder-it/lonelypotato) exploitent la chaîne d’élévation de privilèges reposant sur le [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [service](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) qui héberge l’écouteur MiTM sur `127.0.0.1:6666`, et lorsque vous disposez des privilèges `SeImpersonate` ou `SeAssignPrimaryToken`. Lors de l’examen d’une version de Windows, nous avons découvert une configuration où `BITS` était délibérément désactivé et où le port `6666` était occupé.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Réflexions finales <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**Extrait du fichier Readme de JuicyPotato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts) **:**<sup>[[1]](#references)</sup>
+[**D’après le fichier Lisez-moi de juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts) :<sup>[[1]](#references)</sup>
 
 Si l’utilisateur dispose des privilèges `SeImpersonate` ou `SeAssignPrimaryToken`, alors vous êtes **SYSTEM**.
 

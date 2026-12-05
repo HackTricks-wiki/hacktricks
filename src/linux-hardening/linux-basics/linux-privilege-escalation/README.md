@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron utilisant un script avec un caractère générique (injection par caractère générique)
 
-Si un script exécuté par root contient un « **\*** » dans une commande, vous pourriez exploiter cela pour provoquer des effets inattendus (comme une élévation de privilèges). Exemple :
+Si un script exécuté en tant que root contient un « \* » dans une commande, vous pourriez exploiter cela pour provoquer des effets inattendus (comme une élévation de privilèges). Exemple :
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Si le caractère générique est précédé d’un chemin tel que** _**/some/path/\***_ **, il n’est pas vulnérable (même** _**./\***_ **ne l’est pas).**
+**Si le caractère générique est précédé d’un chemin comme** _**/some/path/\***_ **, il n’est pas vulnérable (même** _./\*_ **ne l’est pas).**
 
 Consultez la page suivante pour découvrir d’autres astuces d’exploitation des caractères génériques :
 

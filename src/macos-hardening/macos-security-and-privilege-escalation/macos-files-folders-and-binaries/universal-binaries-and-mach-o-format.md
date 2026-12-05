@@ -263,14 +263,14 @@ Segments couramment chargés par cette commande :
 
 - **`__PAGEZERO` :** indique au noyau de **mapper** **l’adresse zéro** afin qu’elle **ne puisse être ni lue, ni écrite, ni exécutée**. Les variables maxprot et minprot de la structure sont définies sur zéro pour indiquer qu’il n’y a **aucun droit de lecture, d’écriture ou d’exécution sur cette page**.
   - Cette allocation est importante pour **atténuer les vulnérabilités de déréférencement de pointeur NULL**. En effet, XNU applique une page zéro stricte, qui garantit que la première page (et elle seule) de la mémoire est inaccessible (sauf sur i386). Un binaire pourrait satisfaire à cette exigence en créant une petite \_\_PAGEZERO (à l’aide de `-pagezero_size`) couvrant les premiers 4 ko, tout en rendant le reste de la mémoire 32 bits accessible en modes utilisateur et noyau.
-- **`__TEXT`** : contient du **code** **exécutable** avec les permissions de **lecture** et d’**exécution** (sans écriture). Sections courantes de ce segment :
+- **`__TEXT`** : Contient du **code** **exécutable** avec les permissions **de lecture** et **d’exécution** (sans écriture). Sections courantes de ce segment :
   - `__text` : code binaire compilé
   - `__const` : données constantes (en lecture seule)
   - `__[c/u/os_log]string` : chaînes constantes C, Unicode ou de journaux os_log
   - `__stubs` et `__stubs_helper` : interviennent lors du chargement des bibliothèques dynamiques
   - `__unwind_info` : données de déroulement de la pile.
   - Notez que tout ce contenu est signé, mais également marqué comme exécutable (ce qui offre davantage de possibilités d’exploitation des sections qui n’ont pas nécessairement besoin de ce privilège, comme les sections dédiées aux chaînes).
-- **`__DATA`** : contient des données **lisibles** et **inscriptibles** (non exécutables).
+- **`__DATA`** : Contient des données **lisibles** et **modifiables** (non exécutables).
   - `__got:` table des décalages globaux
   - `__nl_symbol_ptr` : pointeur vers un symbole non paresseux (lié au chargement)
   - `__la_symbol_ptr` : pointeur vers un symbole paresseux (lié à l’utilisation)

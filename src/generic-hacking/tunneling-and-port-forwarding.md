@@ -162,7 +162,7 @@ sshuttle -D -r user@host 10.10.10.10 0/0 --ssh-cmd 'ssh -i ./id_rsa'
 
 La commande `portfwd` de Metasploit prend en charge les redirections locales et distantes, tandis que son module de proxy SOCKS est conçu pour fonctionner avec les routes de session ou `autoroute` et écoute par défaut sur le port 1080 dans ces exemples.<sup>[[10]](#references)[[11]](#references)[[12]](#references)</sup>
 
-### Port à port
+### Port2Port
 
 Port local --> Hôte compromis (session active) --> Third_box:Port
 
@@ -552,7 +552,7 @@ echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0
 
 ## <span class="translation-source-anchor" id="windows-netsh"></span>netsh Windows
 
-### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
+### Port2Port
 
 Utilisez un contexte disposant des autorisations requises par l’hôte pour créer ou modifier des règles `portproxy` persistantes. Microsoft documente les formes `v4tov4` d’ajout, d’affichage et de suppression utilisées ci-dessous.<sup>[[24]](#references)</sup>
 

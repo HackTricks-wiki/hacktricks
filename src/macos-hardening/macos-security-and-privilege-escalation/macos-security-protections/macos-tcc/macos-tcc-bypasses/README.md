@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-Une explication plus détaillée se trouve dans [**le rapport d'origine**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
+Une explication plus détaillée est [**disponible dans le rapport original**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 et CVE-2021-30808 - Montage par-dessus un fichier TCC
 
@@ -511,7 +511,7 @@ La fonction `DADiskMountWithArgumentsCommon` du framework public `DiskArbitratio
 
 Cela permettait à un attaquant d'effectuer des montages arbitraires à n'importe quel emplacement, y compris par-dessus la base de données TCC, grâce au droit `com.apple.private.security.storage-exempt.heritable` de `diskarbitrationd`.
 
-### asr
+### <span class="translation-source-anchor" id="asr"></span>reconnaissance automatique de la parole
 
 L'outil **`/usr/sbin/asr`** permettait de copier l'intégralité du disque et de le monter à un autre emplacement, en contournant les protections TCC.
 
@@ -546,7 +546,7 @@ Le fichier `clients.plist` lui-même est protégé par Sandbox/TCC et ne peut pa
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Clics synthétiques
 
-Cela ne fonctionne plus, mais [**c’était possible auparavant**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1) **:**
+Ça ne fonctionne plus, mais [**c’était le cas autrefois**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1) :
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

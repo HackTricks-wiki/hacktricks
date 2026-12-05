@@ -208,7 +208,7 @@ cat IT_Procedures.txt | grep Password: | cut -d' ' -f3 > passwords
 netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ```
 
-### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Voler des identifiants NTLM
+### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Vol d’identifiants NTLM
 
 Si vous pouvez **accéder à d’autres PC ou partages** avec l’**utilisateur nul ou invité** , vous pouvez **déposer des fichiers** (comme un fichier SCF) qui, s’ils sont consultés d’une manière ou d’une autre, d**éclencheront une authentification NTLM contre vous** afin de pouvoir **voler** le **défi NTLM** pour le craquer :
 
@@ -336,7 +336,7 @@ Concernant [**ASREPRoast**](asreproast.md), vous pouvez désormais trouver tous 
 - Vous pouvez également utiliser [**PowerShell pour la reconnaissance**](../basic-powershell-for-pentesters/index.html), ce qui sera plus discret.
 - Vous pouvez aussi [**utiliser PowerView**](../basic-powershell-for-pentesters/powerview.md) pour extraire des informations plus détaillées.
 - Un autre excellent outil de reconnaissance dans Active Directory est [**BloodHound**](bloodhound.md). Il est **peu discret** (selon les méthodes de collecte utilisées), mais **si cela ne vous préoccupe pas** , essayez-le sans hésiter. Trouvez les utilisateurs autorisés à se connecter par RDP, les chemins vers d’autres groupes, etc.
-  - **Parmi les autres outils d’énumération automatisée d’AD, on trouve :** [**AD Explorer**](bloodhound.md#ad-explorer)**,** [**ADRecon**](bloodhound.md#adrecon)**,** [**Group3r**](bloodhound.md#group3r)**,** [**PingCastle**](bloodhound.md#pingcastle).
+  - **Autres outils automatisés d’énumération d’AD :** [**AD Explorer**](bloodhound.md#ad-explorer), [**ADRecon**](bloodhound.md#adrecon), [**Group3r**](bloodhound.md#group3r), [**PingCastle**](bloodhound.md#pingcastle).
 - les [**enregistrements DNS d’AD**](ad-dns-records.md), car ils peuvent contenir des informations intéressantes.
 - Un **outil doté d’une interface graphique** que vous pouvez utiliser pour énumérer l’annuaire est **AdExplorer.exe** , de la suite **SysInternal** .
 - Vous pouvez également rechercher des identifiants dans la base de données LDAP avec **ldapsearch** , dans les champs _userPassword_ et _unixUserPassword_, voire dans les notes _description_ et _info_ des utilisateurs. Un texte ressemblant à un mot de passe, sans étiquette, dans _info_ n’est qu’un candidat : vérifiez séparément sa fonction et sa validité, et n’incluez pas le contenu des notes dans les résultats d’énumération courante. Consultez [Mot de passe dans le commentaire d’un utilisateur AD sur PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Active%20Directory%20Attack.md#password-in-ad-user-comment) pour découvrir d’autres méthodes.

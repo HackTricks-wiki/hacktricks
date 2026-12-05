@@ -23,7 +23,7 @@
 
 Rassemblez autant d’informations que possible sur la cible et générez un dictionnaire personnalisé. Outils utiles :
 
-### Crunch
+### <span class="translation-source-anchor" id="crunch"></span>Écraser
 
 ```bash
 crunch 4 6 0123456789ABCDEF -o crunch1.txt #From length 4 to 6 using that alphabet
@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Outils de génération de listes de mots**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor) **:** Générateur avancé de séquences de touches, avec caractères de base, disposition de clavier et parcours configurables.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor) : générateur avancé de parcours de clavier avec des caractères de base, une disposition de clavier et des itinéraires configurables.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

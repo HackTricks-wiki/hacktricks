@@ -90,7 +90,7 @@ La LSA peut enregistrer sur le disque certains identifiants :
 
 Il s’agit de la base de données d’Active Directory. Elle n’est présente que sur les contrôleurs de domaine.
 
-## Defender
+## <span class="translation-source-anchor" id="defender"></span>Défenseur
 
 [**Microsoft Defender**](https://en.wikipedia.org/wiki/Microsoft_Defender) est un antivirus disponible dans Windows 10 et Windows 11, ainsi que dans certaines versions de Windows Server. Il **bloque** les outils courants de test d’intrusion tels que **`WinPEAS`**. Cependant, il existe des moyens de **contourner ces protections**.
 
@@ -186,7 +186,7 @@ Pour la dérivation hors ligne du mot de passe après l’exposition de la clé 
 
 ![https://cube0x0.github.io/Relaying-for-gMSA/](../images/asd1.png)<sup>[[3]](#references)</sup>
 
-Vous pouvez lire ce mot de passe avec [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader) **:**
+Vous pouvez lire ce mot de passe avec [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader) :
 
 ```
 /GMSAPasswordReader --AccountName jkohler

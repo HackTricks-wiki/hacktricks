@@ -78,7 +78,7 @@ ldid -e <binary>
 ldid -S/tmp/entl.xml <binary>
 ```
 
-### SuspiciousPackage
+### <span class="translation-source-anchor" id="suspiciouspackage"></span>Paquet suspect
 
 [**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) est un outil utile pour inspecter les fichiers **.pkg** (programmes d’installation) et voir leur contenu avant de les installer.\
 Ces programmes d’installation contiennent des scripts bash `preinstall` et `postinstall` que les auteurs de logiciels malveillants détournent généralement pour **assurer la persistance** **du** **logiciel malveillant**.
@@ -383,7 +383,7 @@ Pour interagir avec kdebug à l’aide d’un client personnalisé, voici géné
 - Lire le tampon en appelant KERN_KDREADTR
 - Pour associer chaque thread à son processus, appeler KERN_KDTHRMAP.
 
-Pour obtenir ces informations, il est possible d’utiliser l’outil Apple **`trace`** ou l’outil personnalisé [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
+Pour obtenir ces informations, vous pouvez utiliser l’outil Apple **`trace`** ou l’outil personnalisé [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
 
 **Notez que Kdebug n’est disponible que pour un seul utilisateur à la fois.** Ainsi, un seul outil utilisant k-debug peut être exécuté à la fois.
 
@@ -665,7 +665,7 @@ Lors du fuzzing sous macOS, empêchez le Mac de se mettre en veille :
 
 Si vous effectuez du fuzzing via une connexion SSH, il est important de veiller à ce que la session ne se termine pas. Modifiez donc le fichier sshd_config comme suit :
 
-- TCPKeepAlive Yes
+- TCPKeepAlive Oui
 - ClientAliveInterval 0
 - ClientAliveCountMax 0
 
@@ -714,7 +714,7 @@ Pour une cible à code source fermé, un harnais en processus qui appelle la rou
 
 **Validez chaque plantage via le véritable chemin IPC.** Un harnais qui appelle directement la distribution ignore la validation des messages Mach par le noyau et peut produire des faux positifs, notamment s’il fournit des descripteurs de mémoire hors bande (OOL) ou de port invalides. Allouez une mémoire de support OOL valide dans le harnais, puis rejouez le cas de test réduit via `mach_msg`, depuis un client disposant des mêmes droits d’accès au service, et vérifiez que le démon plante toujours.<sup>[[17]](#references)</sup>
 
-### Fuzzers
+### <span class="translation-source-anchor" id="fuzzers"></span>Outils de fuzzing
 
 #### [AFL++](https://github.com/AFLplusplus/AFLplusplus)
 

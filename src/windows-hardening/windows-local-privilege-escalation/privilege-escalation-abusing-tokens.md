@@ -156,7 +156,7 @@ Sous Windows moderne, gardez à l’esprit que `SeDebugPrivilege` suffit génér
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>Vider la mémoire
 
-Vous pouvez utiliser [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) de la [suite SysInternals](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) pour **capturer la mémoire d’un processus**. Plus précisément, cela peut s’appliquer au processus **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** , qui est chargé de stocker les identifiants des utilisateurs une fois qu’ils se sont connectés à un système.
+Vous pouvez utiliser [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) de la [suite SysInternals](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) pour **capturer la mémoire d’un processus**. Plus précisément, cela peut s’appliquer au processus **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)), qui est chargé de stocker les identifiants de l’utilisateur une fois que celui-ci s’est connecté avec succès à un système.
 
 Vous pouvez ensuite charger ce vidage dans mimikatz pour obtenir des mots de passe :
 

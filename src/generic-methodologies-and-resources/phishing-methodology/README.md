@@ -4,7 +4,7 @@
 
 ## <span class="translation-source-anchor" id="methodology"></span>Méthodologie
 
-1. Reconnaître la victime
+1. Reconnaissance de la victime
    1. Sélectionnez le **domaine de la victime**.
    2. Effectuez une reconnaissance Web de base en **recherchant les portails de connexion** utilisés par la victime, puis **décidez** lequel vous allez **usurper**.
    3. Utilisez des techniques d’**OSINT** pour **trouver des adresses e-mail**.
@@ -433,7 +433,7 @@ phishing-documents.md
 
 L’attaque précédente est assez ingénieuse, car vous falsifiez un véritable site Web et récupérez les informations saisies par l’utilisateur. Malheureusement, si l’utilisateur n’a pas saisi le bon mot de passe ou si l’application que vous avez falsifiée est configurée avec une authentification à deux facteurs, **ces informations ne vous permettront pas d’usurper l’identité de l’utilisateur piégé**.
 
-C’est là que des outils comme [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) et [**muraena**](https://github.com/muraenateam/muraena) sont utiles. Cet outil vous permet de générer une attaque de type MitM. En gros, les attaques fonctionnent de la manière suivante :
+C’est là que des outils comme [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) et [**muraena**](https://github.com/muraenateam/muraena) sont utiles. Cet outil vous permet de générer une attaque de type MitM. En gros, les attaques fonctionnent de la manière suivante :
 
 1. Vous **usurpez le formulaire de connexion** de la véritable page Web.
 2. L’utilisateur **envoie** ses **identifiants** à votre fausse page, et l’outil les transmet à la véritable page Web, **en vérifiant si les identifiants fonctionnent**.
