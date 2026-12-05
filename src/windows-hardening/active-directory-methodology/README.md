@@ -885,7 +885,7 @@ Es ist entscheidend zu verstehen, wie sich der Configuration Naming Context (NC)
 
 Der Sites-Container des Configuration-NC enthält Informationen zu den Standorten aller in die Domäne eingebundenen Computer innerhalb der AD-Gesamtstruktur. Mit SYSTEM-Berechtigungen auf einem beliebigen DC können Angreifer GPOs mit den Standorten des Stamm-DC verknüpfen. Dadurch kann die Stammdomäne potenziell kompromittiert werden, indem die auf diese Standorte angewendeten Richtlinien manipuliert werden.
 
-Ausführliche Informationen finden Sie in der Recherche zu [SID-Filterung umgehen](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Ausführliche Informationen finden Sie in der Forschung zu [SID-Filterung umgehen](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Für einen praktischen Site-Link-Workflow von einem untergeordneten DC aus siehe [domänenübergreifende GPO-Verknüpfung auf Standortebene](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Beliebiges gMSA in der Gesamtstruktur kompromittieren**
 
@@ -1106,3 +1106,4 @@ Wenn Sie gängige AD-Angriffstechniken erkennen möchten, **verlassen Sie sich n
 - [18] [Quellcode des NetExec-pre2k-Moduls](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema – Attribut msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf – HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}

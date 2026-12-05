@@ -323,6 +323,22 @@ Gehen Sie nicht davon aus, dass die Synchronisierung eines Kontokennworts mit ei
 
 Korrelieren Sie Änderungen an `gPCFileSysPath` oder `gPLink` mit Änderungen der GPO-Version und neuen XML-Dateien für sofortige/geplante Aufgaben. Untersuchen Sie Verknüpfungen zu unerwarteten Namenskontexten, UNC-Hosts außerhalb der genehmigten DC-/SYSVOL-Gruppe, DNS-Einträge, die Computerkontonamen umleiten, sowie LDAP-/CIFS-Diensttickets für ungewöhnliche Computerkonten, und Änderungen an `msDS-SupportedEncryptionTypes`, durch die RC4 aktiviert wird.<sup>[[15]](#references)</sup>
 
+### <span class="translation-source-anchor" id="cross-domain-site-gpo-linking-from-a-child-dc"></span>Domänenübergreifende Verknüpfung einer Standort-GPO von einem untergeordneten DC aus
+
+AD-Standortobjekte befinden sich im forestweiten Konfigurationsnamenskontext, nicht in einer Domänen-OU. Wenn Sie **SYSTEM auf einem beschreibbaren DC einer untergeordneten Domäne** kontrollieren, können Sie den `gPLink` eines Standorts über das lokale Konfigurationsreplikat dieses DCs schreiben. Eine in der untergeordneten Domäne gehostete GPO kann dann Computer in anderen Domänen erreichen, die sich am Standort befinden, einschließlich eines DCs der Stammdomäne. Dies hängt nicht davon ab, SIDs über die Vertrauensstellung hinweg einzuschleusen. Davon zu unterscheiden ist ein delegierter `WriteGPLink`-ACE am Standort: Ein Administratortoken der untergeordneten Domäne allein ist nicht der erforderliche Sicherheitskontext.<sup>[[19]](#references)[[20]](#references)</sup>
+
+Ermitteln Sie den Standort des Ziel-DCs mit `Get-ADDomainController -Filter * -Server root.example | Select-Object HostName,Site`.<sup>[[23]](#references)</sup> Erstellen Sie eine GPO für die untergeordnete Domäne mit einer **computerseitigen** Aktion, wie etwa der oben beschriebenen Sofortaufgabe [oben](#abuse-gpo---new-gpoimmediatetask). GroupPolicyBackdoor kann eine Aufgabe mit einem Computernamenfilter einschleusen, der die Hosts am Standort beschränkt, auf denen sie ausgeführt wird.<sup>[[20]](#references)[[22]](#references)</sup> Vergewissern Sie sich, dass der Zielcomputer für die GPO der untergeordneten Domäne über **Lesen** - und **Gruppenrichtlinie anwenden** -Berechtigungen verfügt und deren GPC/GPT über LDAP und SMB erreichen kann.<sup>[[20]](#references)[[24]](#references)</sup>
+
+Richten Sie aus einer Shell, die als SYSTEM **auf dem DC der untergeordneten Domäne** ausgeführt wird, `New-GPLink` mit `-Server` auf eben diesen DC. Ohne diese Überschreibung kontaktiert das Cmdlet möglicherweise einen anderen DC, auf dem die lokale SYSTEM-SID des untergeordneten DCs keine Berechtigung zum Schreiben am Standort bietet. Geben Sie `-Domain` an, damit das Cmdlet die GPO in der untergeordneten Domäne auflöst.<sup>[[19]](#references)[[21]](#references)</sup>
+
+```powershell
+$siteDN = 'CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=root,DC=example'
+New-GPLink -Name 'Controlled-Child-GPO' -Target $siteDN -Domain child.root.example -Server child-dc.child.root.example
+Get-ADObject -Identity $siteDN -Server child-dc.child.root.example -Properties gPLink | Select-Object -ExpandProperty gPLink
+```
+
+Warten Sie die Replikation der Konfigurationspartition und die Richtlinienaktualisierung ab. Überprüfen Sie anschließend die **resultierende Richtlinie auf dem Ziel-DC**, nicht nur den `gPLink`-Wert. Der Pfad schlägt fehl, wenn das Ziel nicht auf das GPO der untergeordneten Domäne zugreifen kann oder herausgefiltert wird. Weitere Informationen zum Kontext der Vertrauensgrenze finden Sie unter [Forest-Privilegienausweitung](../#exploit-writeable-configuration-nc).<sup>[[19]](#references)[[20]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="writegplink--unc-path-hijacking-arp-spoofing"></span>WriteGPLink + UNC-Pfad-Hijacking (ARP-Spoofing)
 
 Mit `WriteGPLink` für eine OU/Domäne können Sie das Attribut `gPLink` des Zielcontainers ändern und **erzwingen, dass eine vorhandene GPO angewendet wird** , ohne die GPO selbst zu bearbeiten. Das ist interessant, wenn die verknüpfte GPO bereits auf Remote-Inhalte über **UNC-Pfade** (`\\HOST\share\...`) verweist, da authentifizierte Benutzer **SYSVOL** lesen und offline nach wiederverwendbaren Richtlinien suchen können.<sup>[[11]](#references)</sup>
@@ -469,3 +485,10 @@ Notes:
 - [16] [Synacktiv GPOddity](https://github.com/synacktiv/GPOddity)
 - [17] [Synacktiv OUned](https://github.com/synacktiv/OUned)
 - [18] [HTB: Hercules — OU-Verschiebung und Missbrauch geerbter ACLs](https://0xdf.gitlab.io/2026/09/21/htb-hercules.html)
+- [19] [SID-Filter als Sicherheitsgrenze zwischen Domänen? (Teil 4) – GPO-Angriff auf einen Standort](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [20] [Standort unerkannt: Active-Directory-Standorte auflisten und angreifen](https://www.synacktiv.com/en/publications/site-unseen-enumerating-and-attacking-active-directory-sites)
+- [21] [New-GPLink – Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps)
+- [22] [GroupPolicyBackdoor](https://github.com/synacktiv/GroupPolicyBackdoor)
+- [23] [Get-ADDomainController – Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller?view=windowsserver2025-ps)
+- [24] [Gruppenrichtlinienbereich in Windows – Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+{{#include ../../../banners/hacktricks-training.md}}
