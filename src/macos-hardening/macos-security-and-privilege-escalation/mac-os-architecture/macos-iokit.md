@@ -86,7 +86,7 @@ ioreg -w 0 #Not cut lines
 ioreg -p <plane> #Check other plane
 ```
 
-Unaweza kupakua **`IORegistryExplorer`** kutoka **Xcode Additional Tools** kwenye [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) na kuchunguza **IORegistry ya macOS** kupitia kiolesura cha **michoro** .
+Unaweza kupakua `IORegistryExplorer` kutoka kwenye Xcode Additional Tools katika [Apple Developer Downloads](https://developer.apple.com/download/all/) na kukagua IORegistry ya macOS kupitia kiolesura cha picha.
 
 <figure><img src="../../../images/image (1167).png" alt="" width="563"><figcaption></figcaption></figure>
 
