@@ -84,7 +84,7 @@ csrutil enable --without debug
 - macOS 시스템 프로세스의 **디버깅을 방지하여** 핵심 시스템 구성 요소를 무단 접근 및 수정으로부터 보호합니다.
 - dtrace 같은 도구가 시스템 프로세스를 검사하지 못하도록 **차단하여** 시스템 작동의 무결성을 한층 더 보호합니다.
 
-[**이 강연에서 SIP에 대해 자세히 알아보기**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship).<sup>[[1]](#references)</sup>
+[**이 강연에서 SIP 정보에 대해 자세히 알아보기**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship).<sup>[[1]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**SIP 관련 권한**
 

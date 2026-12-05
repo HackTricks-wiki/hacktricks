@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**단어 목록 생성 도구**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** 기본 문자, 키맵, 경로를 설정할 수 있는 고급 키보드 패턴 생성기.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): 기본 문자, 키맵 및 경로를 구성할 수 있는 고급 키보드 입력 패턴 생성기.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

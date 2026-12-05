@@ -336,7 +336,7 @@ kerberos-double-hop-problem.md
 - 정찰에 [**PowerShell을 사용할 수도 있습니다**](../basic-powershell-for-pentesters/index.html). 이 방법은 더 은밀합니다.
 - 더 자세한 정보를 얻으려면 [**PowerView를 사용할 수도 있습니다**](../basic-powershell-for-pentesters/powerview.md).
 - Active Directory 정찰에 사용할 수 있는 또 다른 훌륭한 도구는 [**BloodHound**](bloodhound.md)입니다. (사용하는 수집 방법에 따라 다르지만) **그다지 은밀하지는 않습니다** . 하지만 **은밀성에 신경 쓰지 않는다면** 꼭 사용해 보세요. 어떤 사용자가 RDP를 사용할 수 있는지, 다른 그룹으로 이어지는 경로가 무엇인지 등을 확인할 수 있습니다.
-  - **그 밖의 자동화된 AD 열거 도구:** [**AD Explorer**](bloodhound.md#ad-explorer)**,** [**ADRecon**](bloodhound.md#adrecon)**,** [**Group3r**](bloodhound.md#group3r)**,** [**PingCastle**](bloodhound.md#pingcastle).
+  - **기타 자동화된 AD 열거 도구:** [**AD Explorer**](bloodhound.md#ad-explorer), [**ADRecon**](bloodhound.md#adrecon), [**Group3r**](bloodhound.md#group3r), [**PingCastle**](bloodhound.md#pingcastle).
 - 흥미로운 정보가 들어 있을 수 있는 [**AD의 DNS 레코드**](ad-dns-records.md).
 - 디렉터리를 열거할 때 사용할 수 있는 **GUI 도구**로는 **SysInternal** Suite의 **AdExplorer.exe**가 있습니다.
 - **ldapsearch**를 사용해 LDAP 데이터베이스에서 검색하여 _userPassword_ 및 _unixUserPassword_ 필드뿐만 아니라 사용자의 _description_ 및 _info_ 메모에서도 자격 증명을 찾아볼 수 있습니다. _info_ 에 있는 암호처럼 보이는 레이블 없는 문자열은 후보일 뿐입니다. 용도와 유효성을 별도로 확인하고, 일반적인 열거 출력에 메모 내용을 포함하지 마세요. 다른 방법은 PayloadsAllTheThings의 [AD 사용자 설명란의 암호](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Active%20Directory%20Attack.md#password-in-ad-user-comment)를 참조하세요.

@@ -6,7 +6,7 @@
 
 ## <span class="translation-source-anchor" id="full-tty"></span>완전한 TTY
 
-**리버스 셸을 얻었다면**[ **이 페이지를 읽고 완전한 TTY를 확보하세요**](full-ttys.md).
+**리버스 셸을 얻으면**[ **이 페이지를 읽고 완전한 TTY를 얻으세요**](full-ttys.md).
 
 아래에 모아 둔 기본 리버스 셸 페이로드는 HighOn.Coffee와 PayloadsAllTheThings의 치트 시트에도 문서화되어 있습니다. 페이로드를 선택하기 전에 대상에서 인터프리터와 유틸리티를 사용할 수 있는지 확인하세요.<sup>[[1]](#references)[[4]](#references)</sup>
 

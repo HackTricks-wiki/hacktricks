@@ -65,7 +65,7 @@ Dropbox에서 사용하는 암호화를 더 잘 이해하려면 [https://blog.di
 - **DPAPI 마스터 키**: 다음 위치에서 찾을 수 있습니다`\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - Windows 사용자의 **사용자 이름**과 **암호**
 
-그런 다음 [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:** 도구를 사용할 수 있습니다.
+그런 다음 [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html) 도구를 사용할 수 있습니다:
 
 ![Google Drive - Dropbox: 그런 다음 DataProtectionDecryptor 도구를 사용할 수 있습니다](<../../../images/image (443).png>)
 

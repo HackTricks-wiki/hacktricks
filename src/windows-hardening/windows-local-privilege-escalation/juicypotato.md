@@ -21,7 +21,7 @@ _달콤하게 변형한 버전인_ [_RottenPotatoNG_](https://github.com/breenma
 
 ### 요약 <a href="#summary" id="summary"></a>
 
-[**juicy-potato Readme에서 발췌**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**즙 많은 감자 Readme에서**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) 및 그 [변형들](https://github.com/decoder-it/lonelypotato)은 다음을 기반으로 한 권한 상승 체인을 활용합니다. [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [서비스](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) MiTM 리스너가 `127.0.0.1:6666`에서 실행 중이고 `SeImpersonate` 또는 `SeAssignPrimaryToken` 권한이 있는 경우입니다. Windows 빌드를 검토하던 중 `BITS`가 의도적으로 비활성화되어 있고 포트 `6666`이 이미 사용 중인 구성을 발견했습니다.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### 마무리 <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**juicy-potato Readme에서 발췌**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**육즙 가득한 감자 Readme에서**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 사용자에게 `SeImpersonate` 또는 `SeAssignPrimaryToken` 권한이 있으면 **SYSTEM** 권한을 얻을 수 있습니다.
 

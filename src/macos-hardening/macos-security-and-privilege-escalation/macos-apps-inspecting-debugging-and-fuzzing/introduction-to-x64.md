@@ -69,7 +69,7 @@ x64 명령어는 이전 x86 명령어와의 호환성을 유지하면서 새로�
 
 ### <span class="translation-source-anchor" id="syscalls"></span>시스템 호출
 
-시스템 호출에는 여러 클래스가 있습니다. [**여기에서 확인할 수 있습니다**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+시스템 호출에는 여러 종류가 있습니다. [**여기에서 확인할 수 있습니다**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ x64 명령어는 이전 x86 명령어와의 호환성을 유지하면서 새로�
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-그런 다음 각 시스템 호출 번호를 [**이 URL에서 확인할 수 있습니다**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+그런 다음 각 시스템 호출 번호를 [**이 URL에서 확인할 수 있습니다**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

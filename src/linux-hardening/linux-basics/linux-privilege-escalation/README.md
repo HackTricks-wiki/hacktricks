@@ -70,7 +70,7 @@ curl https://raw.githubusercontent.com/lucyoa/kernel-exploits/master/README.md 2
 ../../../binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md
 {{#endref}}
 
-### CVE-2016-5195 (DirtyCow)
+### <span class="translation-source-anchor" id="cve-2016-5195-dirtycow"></span>CVE-2016-5195(DirtyCow)
 
 리눅스 권한 상승 - Linux Kernel <= 3.19.0-73.8
 
@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>와일드카드를 사용하는 스크립트로 cron 실행하기(와일드카드 인젝션)
 
-root가 실행하는 스크립트의 명령에 “**\***”가 포함되어 있다면, 이를 악용해 예상치 못한 일을(예: 권한 상승) 일으킬 수 있습니다. 예:
+스크립트가 root 권한으로 실행되고 명령어 안에 “\*”가 있다면, 이를 악용해 예상치 못한 일을 일으킬 수 있습니다(예: 권한 상승). 예:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**와일드카드 앞에 다음과 같은 경로가 있으면** _**/some/path/\***_ **, 취약하지 않습니다(** _**./\***_ **도 취약하지 않습니다).**
+**와일드카드 앞에 다음과 같은 경로가 있으면** _**/some/path/\***_ **, 취약하지 않습니다(** _./\*_ **도 마찬가지입니다).**
 
 와일드카드 악용 기법을 더 알아보려면 다음 페이지를 읽어 보세요:
 
@@ -1514,7 +1514,7 @@ echo 'cp /bin/bash /var/tmp/rootbash; chmod 4755 /var/tmp/rootbash' >> /usr/loca
 /var/tmp/rootbash -p
 ```
 
-빠른 확인:
+간단히 확인하기:
 
 ```bash
 find / -perm -4000 -type f 2>/dev/null
@@ -1981,7 +1981,7 @@ tmux -S /tmp/dev_sess attach -t 0 #Attach using a non-default tmux socket
 - **`/etc/securetty`**: root 로그인을 허용할 위치(TTY 허용 목록)를 제한합니다.
 - **`/etc/motd`**: 로그인 후 표시되는 배너(환경 또는 유지 관리 세부 정보를 노출할 수 있음).
 
-### PermitRootLogin
+### <span class="translation-source-anchor" id="permitrootlogin"></span>루트 로그인 허용
 
 root가 ssh를 사용해 로그인할 수 있는지 지정합니다. OpenSSH 업스트림 기본값은 `prohibit-password`이며, 배포판 설정으로 덮어쓸 수 있습니다. 가능한 값:
 
@@ -1998,7 +1998,7 @@ root가 ssh를 사용해 로그인할 수 있는지 지정합니다. OpenSSH 업
 
 별도의 계정별 CA 신뢰 경로는 [SSH 인증서 주체 구분자 혼동](../../../network-services-pentesting/pentesting-ssh.md#ssh-certificate-principal-delimiter-confusion)을 참조하세요.
 
-### AuthorizedKeysFile
+### <span class="translation-source-anchor" id="authorizedkeysfile"></span>인증된 키 파일
 
 사용자 인증에 사용할 수 있는 공개 키가 들어 있는 파일을 지정합니다. 여기에는 홈 디렉터리로 대체되는 `%h`와 같은 토큰을 포함할 수 있습니다. **절대 경로를 지정하거나** (`/`로 시작) **사용자의 홈 디렉터리를 기준으로 한 상대 경로를 지정할** 수 있습니다. 예:
 

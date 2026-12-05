@@ -433,7 +433,7 @@ phishing-documents.md
 
 앞서 살펴본 공격은 실제 웹사이트를 가장해 사용자가 입력한 정보를 수집한다는 점에서 꽤 교묘합니다. 하지만 사용자가 올바른 비밀번호를 입력하지 않았거나 가장한 애플리케이션에 2FA가 설정되어 있다면, **이 정보만으로는 속은 사용자를 사칭할 수 없습니다**.
 
-이럴 때 [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper)와 같은 도구가 유용합니다. [**muraena**](https://github.com/muraenateam/muraena)도 유용합니다. 이 도구를 사용하면 MitM 방식의 공격을 수행할 수 있습니다. 기본적으로 공격은 다음과 같은 방식으로 진행됩니다:
+[**evilginx2**](https://github.com/kgretzky/evilginx2) 같은 도구가 유용합니다. [**CredSniper**](https://github.com/ustayready/CredSniper)와 [**muraena**](https://github.com/muraenateam/muraena)가 유용합니다. 이 도구를 사용하면 MitM 방식의 공격을 수행할 수 있습니다. 기본적으로 공격은 다음과 같은 방식으로 진행됩니다:
 
 1. 실제 웹페이지의 로그인 양식을 **사칭합니다** .
 2. 사용자가 **보내면** **자격 증명을** 가짜 페이지에 입력하고, 도구가 이를 실제 웹페이지로 전송해 **자격 증명이 유효한지 확인합니다**.

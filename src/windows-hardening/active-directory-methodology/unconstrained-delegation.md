@@ -32,7 +32,7 @@ Rubeus.exe dump
 Rubeus.exe monitor /interval:10 [/filteruser:<username>] #Check every 10s for new TGTs
 ```
 
-**Mimikatz** 또는 **Rubeus를 이용한** [**티켓 전달**](pass-the-ticket.md).\
+관리자(또는 피해 사용자)의 티켓을 **Mimikatz** 또는 **Rubeus를 이용한** [**티켓 전달**](pass-the-ticket.md) 방식으로 메모리에 로드합니다.\
 자세한 정보: [https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)<sup>[[2]](#references)</sup>\
 [**ired.team에서 제약 없는 위임에 대해 자세히 알아보세요.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)<sup>[[2]](#references)[[3]](#references)</sup>
 

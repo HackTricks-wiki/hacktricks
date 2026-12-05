@@ -18,7 +18,7 @@
 
 이는 두 항목 중 하나에 해당하는 사용자가 나머지 정책의 적용을 받으면서 `sudo`를 통해 임의의 대상 사용자로서 모든 명령을 실행할 수 있음을 의미합니다.<sup>[[3]](#references)</sup>
 
-이 경우 **다음 명령을 실행하기만 하면 root가 될 수 있습니다**:
+이 경우 **다음 명령을 실행하면 root가 될 수 있습니다**.
 
 ```
 sudo su
@@ -279,7 +279,7 @@ docker run --rm -it --pid=host --net=host --privileged -v /:/mnt <imagename> chr
 ../../containers-namespaces/container-security/
 {{#endref}}
 
-Docker 소켓에 대한 쓰기 권한이 있다면 [**Docker 소켓을 악용해 권한을 상승시키는 방법에 관한 이 게시물**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket)을 읽어보세요.
+docker 소켓에 대한 쓰기 권한이 있다면, [**docker 소켓을 악용해 권한을 상승시키는 방법에 관한 이 게시물**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket)을 읽어 보세요.
 
 {{#ref}}
 https://github.com/KrustyHack/docker-privilege-escalation

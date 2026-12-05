@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** 지정한 도메인에 대해 AlienVault의 Open Threat Exchange, Wayback Machine, Common Crawl에서 알려진 URL을 가져옵니다.
+- [**gau**](https://github.com/lc/gau): 지정된 도메인에 대해 AlienVault의 Open Threat Exchange, Wayback Machine, Common Crawl에서 알려진 URL을 가져옵니다.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 오픈 소스와 무차별 대입을 통해 하위 도메인을 찾은 뒤, 발견한 하위 도메인을 변형해 더 많은 하위 도메인을 찾아볼 수 있습니다. 이 작업에는 다음과 같은 도구가 유용합니다:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** 도메인과 하위 도메인을 입력하면 순열을 생성합니다.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): 주어진 도메인과 하위 도메인을 바탕으로 여러 조합을 생성합니다.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** 도메인과 하위 도메인이 주어지면 순열을 생성합니다. 순열 파일이 지정되지 않은 경우 gotator 자체 파일을 사용합니다.
+- [**gotator**](https://github.com/Josue87/gotator): 주어진 도메인과 하위 도메인을 바탕으로 여러 조합을 생성합니다. 조합 파일을 지정하지 않으면 gotator가 자체 파일을 사용합니다.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** 도메인을 기반으로 지정된 패턴에 따라 **새로운 잠재적 하위 도메인 이름을 생성**하여 더 많은 하위 도메인을 찾습니다.
+- [**alterx**](https://github.com/projectdiscovery/alterx): 도메인을 기반으로 지정된 패턴에 따라 **새로운 잠재적 하위 도메인 이름을 생성**하여 더 많은 하위 도메인을 찾습니다.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>스마트 순열 생성
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ 는 매우 간단하면서도 효과적인 DNS 응답 기반 알고리즘을 결합한 하위 도메인 무차별 대입 퍼저입니다. 맞춤형 단어 목록이나 과거의 DNS/TLS 레코드와 같은 입력 데이터 집합을 활용해 해당하는 도메인 이름을 정확하게 합성하고, DNS 스캔 중 수집한 정보를 바탕으로 반복적으로 이를 더 확장합니다.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ 는 매우 단순하지만 효과적인 DNS 응답 기반 알고리즘을 결합한 하위 도메인 브루트포스 퍼저입니다. 맞춤형 단어 목록이나 과거의 DNS/TLS 레코드와 같은 입력 데이터 집합을 활용해 해당하는 도메인 이름을 정확하게 합성하고, DNS 스캔 중 수집한 정보를 바탕으로 반복적으로 이를 더 확장합니다.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**버킷 무차별 대입**
 
-**하위 도메인**을 찾을 때는 **가리키는** 대상이 어떤 종류의 **버킷**인지 살펴보세요. 그런 경우 [**권한을 확인**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)하세요.\
+**하위 도메인**을 찾을 때는 **가리키는** 대상이 어떤 유형의 **버킷**인지 확인하고, 그런 경우 [**권한을 확인하세요**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 또한 이 시점에는 범위 내의 모든 도메인을 알고 있을 테니, 가능한 버킷 이름을 [**무차별 대입해 권한을 확인**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)하세요.
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**모니터링**
@@ -617,7 +617,7 @@ _하위 도메인이 클라이언트가 관리하지 않는 IP에서 호스팅�
 이는 **웹 앱 탐색에 초점을 맞추므로**, (범위에서 **허용되는 경우** ) **취약점 검사**와 **포트 스캔**도 수행해야 합니다.
 
 **웹** 서버와 관련된 **열린 포트**를 찾는 **빠른 방법**은 [**masscan**을 사용하면 여기에서 확인할 수 있습니다](../pentesting-network/index.html#http-port-discovery).\
-웹 서버를 찾을 때 유용한 또 다른 도구는 [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) 및 [**httpx**](https://github.com/projectdiscovery/httpx)입니다. 도메인 목록을 전달하면 80(http) 및 443(https) 포트에 연결을 시도합니다. 또한 다른 포트도 시도하도록 지정할 수 있습니다:
+웹 서버를 찾는 데 사용할 수 있는 또 다른 편리한 도구는 [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) 및 [**httpx**](https://github.com/projectdiscovery/httpx)입니다. 도메인 목록을 전달하면 80(http) 및 443(https) 포트에 연결을 시도합니다. 또한 다른 포트도 시도하도록 지정할 수 있습니다:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 범위 내에 있는 **모든 웹 서버** (회사의 **IP** , 모든 **도메인** 및 **하위 도메인** 포함)를 찾았으니, 이제 **어디서부터 시작해야 할지 모를** 것입니다. 그러니 간단하게, 우선 모든 서버의 스크린샷을 찍어 봅시다. **메인 페이지**를 **살펴보는 것만으로도** **취약할** 가능성이 더 **높은** **수상한** 엔드포인트를 찾을 수 있습니다.
 
-제안한 방법을 수행하려면 [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) 또는 [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
+제안한 아이디어를 실행하려면 [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) 또는 [**webscreenshot**](https://github.com/maaaaz/webscreenshot)를 사용할 수 있습니다.
 
 또한 [**eyeballer**](https://github.com/BishopFox/eyeballer)를 사용해 모든 **스크린샷**을 분석하면 **취약점이 있을 가능성이 높은 항목**과 그렇지 않은 항목을 알려줍니다.
 
@@ -644,7 +644,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 그런 다음 이 단어들을 사용해 **순열**을 생성해야 합니다(자세한 내용은 [**2차 DNS 무차별 대입**](#second-dns-bruteforce-round)을 참조하세요).
 
-생성한 워드리스트를 사용해 [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **또는** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+생성된 단어 목록을 사용해 [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **또는** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)와 같은 도구를 사용할 수 있습니다.
 
 클라우드 자산을 찾을 때는 AWS 버킷만 **찾아서는 안 된다는 점**을 기억하세요.
 

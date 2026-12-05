@@ -434,7 +434,7 @@ writable-sys-path-dll-hijacking-privesc.md
 
 ### <span class="translation-source-anchor" id="example"></span>예시
 
-악용 가능한 상황을 찾았다면, 이를 성공적으로 악용하기 위해 가장 중요한 일 중 하나는 **실행 파일이 해당 DLL에서 가져올 모든 함수 이상을 내보내는 DLL을 만드는 것**입니다. 또한 DLL 하이재킹은 [Medium Integrity 수준에서 High **(UAC 우회)** 로 권한을 상승](../../authentication-credentials-uac-and-efs/index.html#uac)시키거나 [**High Integrity에서 SYSTEM으로**](../index.html#from-high-integrity-to-system). 권한 상승을 위해 DLL 하이재킹에 초점을 둔 이 연구에서 **유효한 DLL을 만드는 방법**의 예를 확인할 수 있습니다: [**https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows**](https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows)**.**\
+악용 가능한 상황을 찾았다면, 이를 성공적으로 악용하기 위해 가장 중요한 일 중 하나는 **실행 파일이 해당 DLL에서 가져올 모든 함수 이상을 내보내는 DLL을 만드는 것**입니다. 어쨌든 DLL 하이재킹은 [무결성 수준을 Medium에서 High로 올리거나 **(UAC 우회)**](../../authentication-credentials-uac-and-efs/index.html#uac), 또는[ **High 무결성 수준에서 SYSTEM으로 올리는 데**](../index.html#from-high-integrity-to-system) 유용하다는 점을 알아두세요. 유효한 DLL을 만드는 방법의 예는 **유효한 DLL을 만드는 방법**을 실행을 위한 DLL 하이재킹에 초점을 맞춘 이 DLL 하이재킹 연구에서 확인할 수 있습니다: [**https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows**](https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows).\
 또한 **다음 섹션**에서는 **기본 DLL 코드**를 확인할 수 있습니다. 이 코드는 **템플릿**으로 사용하거나, 필수가 아닌 함수도 내보내는 **DLL**을 만드는 데 유용할 수 있습니다.
 
 ## <span class="translation-source-anchor" id="creating-and-compiling-dlls"></span>**DLL 만들기 및 컴파일**
@@ -445,7 +445,7 @@ writable-sys-path-dll-hijacking-privesc.md
 
 [**DLLirant**](https://github.com/redteamsocietegenerale/DLLirant) 또는 [**Spartacus**](https://github.com/Accenture/Spartacus) 도구를 사용하면 **실행 파일을 지정하고 라이브러리를 선택**하여 프록시화할 수 있으며, **프록시 DLL을 생성**하거나 **DLL을 지정**하고 **프록시 DLL을 생성**할 수 있습니다.
 
-### **Meterpreter**
+### <span class="translation-source-anchor" id="meterpreter"></span>**미터프리터**
 
 **리버스 셸 얻기(x64):**
 

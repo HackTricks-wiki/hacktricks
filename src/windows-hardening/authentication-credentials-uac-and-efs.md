@@ -61,7 +61,7 @@ C:\windows\tracing
   - 예를 들어 **`<FilePathCondition Path="%OSDRIVE%*\allowed*"/>`**, 어디든 **`allowed`라는 폴더를 만들면** 허용됩니다.
   - 조직에서는 흔히 **`%System32%\WindowsPowerShell\v1.0\powershell.exe` 실행 파일을 차단하는 데** 집중하지만, **다른** [**PowerShell 실행 파일 위치**](https://www.powershelladmin.com/wiki/PowerShell_Executables_File_System_Locations), 예를 들어 `%SystemRoot%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe` 또는 `PowerShell_ISE.exe`는 간과합니다.
 - 시스템에 추가 부하를 주고 아무것도 손상되지 않도록 충분히 테스트해야 하므로 **DLL 적용이 활성화된 경우는 매우 드뭅니다** . 따라서 **DLL을 백도어로 사용하면 AppLocker를 우회하는 데 도움이 됩니다**.
-- [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) 또는 [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick)을 사용하여 모든 프로세스에서 **Powershell** 코드를 실행하고 AppLocker를 우회할 수 있습니다. 자세한 내용은 다음을 확인하세요: [https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode).<sup>[[1]](#references)</sup>
+- [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) 또는 [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick)을 사용하여 모든 프로세스에서 **Powershell** 코드를 실행하고 AppLocker를 우회할 수 있습니다. 자세한 내용은 확인하세요: [https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode).<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="credentials-storage"></span>자격 증명 저장소
 
@@ -186,7 +186,7 @@ KDS 루트 키 노출 이후의 오프라인 암호 파생에 대해서는 [Gold
 
 ![https://cube0x0.github.io/Relaying-for-gMSA/](../images/asd1.png)<sup>[[3]](#references)</sup>
 
-[**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:** 를 사용해 이 암호를 읽을 수 있습니다.
+이 암호는 [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)로 읽을 수 있습니다:
 
 ```
 /GMSAPasswordReader --AccountName jkohler

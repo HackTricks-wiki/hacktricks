@@ -167,7 +167,7 @@ JMATCHERS=xnu.matchers disarm --analyze kernel.rebuilt  # Note that xnu.matchers
 nm -a ~/Downloads/Sandbox.kext/Contents/MacOS/Sandbox | wc -l
 ```
 
-- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x)**,** [**ipsw.me**](https://ipsw.me/)**,** [**theiphonewiki.com**](https://www.theiphonewiki.com/)
+- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x), [**ipsw.me**](https://ipsw.me/), [**theiphonewiki.com**](https://www.theiphonewiki.com/)
 
 Apple은 때때로 **커널 캐시**를 **심볼**과 함께 배포합니다. 해당 페이지의 링크를 따라가면 심볼이 포함된 펌웨어를 다운로드할 수 있습니다. 펌웨어에는 다른 파일과 함께 **커널 캐시**가 들어 있습니다.
 
@@ -192,13 +192,13 @@ ipsw img4 im4p extract out/Firmware/kernelcache*.im4p -o kcache.raw
 
 펌웨어를 추출하면 다음과 같은 파일을 얻을 수 있습니다: **`kernelcache.release.iphone14`**. 이 파일은 **IMG4** 형식이며, 필요한 정보를 다음과 같이 추출할 수 있습니다.
 
-[**pyimg4**](https://github.com/m1stadev/PyIMG4)**:**
+[**pyimg4**](https://github.com/m1stadev/PyIMG4):
 
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+[**img4tool**](https://github.com/tihmstar/img4tool):
 
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
@@ -208,7 +208,7 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+[**img4tool**](https://github.com/tihmstar/img4tool):
 
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e

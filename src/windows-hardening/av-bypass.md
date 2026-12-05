@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**이 페이지의 최초 작성자:** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**이 페이지는 처음에** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Defender 중지
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): 이 프로젝트는 [LLVM](http://www.llvm.org/) 컴파일 도구 모음의 오픈소스 포크를 제공하는 것을 목표로 합니다. 이를 통해 [코드 난독화](<http://en.wikipedia.org/wiki/Obfuscation_(software)>)와 변조 방지를 적용해 소프트웨어 보안을 강화할 수 있습니다.
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator는 외부 도구를 사용하거나 컴파일러를 수정하지 않고도 `C++11/14` 언어를 사용해 컴파일 시점에 난독화된 코드를 생성하는 방법을 보여 줍니다.
 - [**obfy**](https://github.com/fritzone/obfy): C++ 템플릿 메타프로그래밍 프레임워크로 생성한 난독화 연산 계층을 추가해 애플리케이션을 크랙하려는 사람의 작업을 조금 더 어렵게 만듭니다.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz는 .exe, .dll, .sys 등 다양한 PE 파일을 난독화할 수 있는 x64 바이너리 난독화 도구입니다.
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Alcatraz는 .exe, .dll, .sys를 비롯한 다양한 PE 파일을 난독화할 수 있는 x64 바이너리 난독화 도구입니다.
 - [**metame**](https://github.com/a0rtega/metame): Metame은 임의의 실행 파일을 위한 단순한 메타모픽 코드 엔진입니다.
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator는 ROP(반환 지향 프로그래밍)를 사용해 LLVM 지원 언어의 코드를 세밀하게 난독화하는 프레임워크입니다. ROPfuscator는 일반 명령어를 ROP 체인으로 변환해 어셈블리 코드 수준에서 프로그램을 난독화하고, 정상적인 제어 흐름에 대한 우리의 직관을 무너뜨립니다.
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt는 Nim으로 작성된 .NET PE 크립터입니다.
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor는 기존 EXE/DLL을 셸코드로 변환한 다음 로드할 수 있습니다.
+- [**inceptor**](https://github.com/klezVirus/inceptor): Inceptor는 기존 EXE/DLL을 셸코드로 변환한 다음 로드할 수 있습니다.
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>LLVM 컴파일러 지원을 통한 함수별 자체 마스킹
 

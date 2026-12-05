@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > 다른 API 엔드포인트는 [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html) 소스 코드에서 확인할 수 있습니다.
 
-각 키체인 항목의 **정보**를 나열하고 가져오려면 **Security 프레임워크**를 사용하거나 Apple의 오픈 소스 CLI 도구 [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html)를 확인할 수도 있습니다. 몇 가지 API 예시:<sup>[[1]](#references)</sup>
+각 키체인 항목을 나열하고 **정보**를 가져오려면 **Security Framework**를 사용하거나 Apple의 오픈 소스 CLI 도구인 [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html)를 확인할 수도 있습니다. 몇 가지 API 예제:<sup>[[1]](#references)</sup>
 
 - API **`SecItemCopyMatching`** 은 각 항목의 정보를 제공하며, 이를 사용할 때 설정할 수 있는 속성은 다음과 같습니다.
   - **`kSecReturnData`**: true이면 데이터를 복호화하려고 시도합니다(잠재적인 팝업을 방지하려면 false로 설정).
@@ -117,7 +117,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 
 - **신뢰할 수 있는 앱이 1개 이상** 나열된 경우:
   - 적절한 **권한**이 있어야 합니다(**`Nil`** 이거나, 비밀 정보에 액세스할 권한의 허용된 앱 목록에 **포함**되어야 함).
-  - 코드 서명이 **PartitionID**와 일치해야 합니다.
+  - 코드 서명이 **PartitionID**와 일치해야 함
   - 코드 서명이 **신뢰할 수 있는 앱** 중 하나의 코드 서명과 일치해야 합니다(또는 올바른 KeychainAccessGroup의 구성원이어야 합니다).
 - **모든 애플리케이션이 신뢰되는 경우**:
   - 적절한 **권한 부여**가 필요함
@@ -174,7 +174,7 @@ if status == errSecSuccess, let items = result as? [[String: Any]] {
 - [5] [Apple TN3137 — Mac 키체인 API 및 구현](https://developer.apple.com/documentation/Technotes/tn3137-on-mac-keychains)
 - [6] [Apple Developer Forums — SecItem: 기본 사항](https://developer.apple.com/forums/thread/724023)
 - [7] [Apple Developer Forums — SecItem: 주의 사항 및 모범 사례](https://developer.apple.com/forums/thread/724013)
-- [8] [Apple Developer — kSecAttrSynchronizable](https://developer.apple.com/documentation/security/ksecattrsynchronizable)
+- [8] [Apple 개발자 — kSecAttrSynchronizable](https://developer.apple.com/documentation/security/ksecattrsynchronizable)
 - [9] [Apple Developer — Face ID 또는 Touch ID로 키체인 항목에 접근하기](https://developer.apple.com/documentation/localauthentication/accessing-keychain-items-with-face-id-or-touch-id)
-- [10] [Apple Developer — SecItemCopyMatching](https://developer.apple.com/documentation/security/secitemcopymatching%28_%3A_%3A%29)
+- [10] [Apple 개발자 — SecItemCopyMatching](https://developer.apple.com/documentation/security/secitemcopymatching%28_%3A_%3A%29)
 {{#include ../../banners/hacktricks-training.md}}

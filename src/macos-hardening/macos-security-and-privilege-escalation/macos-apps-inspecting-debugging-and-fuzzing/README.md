@@ -383,7 +383,7 @@ dtruss -c -p 1000 #get syscalls of PID 1000
 - KERN_KDREADTR을 호출해 버퍼를 읽습니다.
 - 각 스레드를 해당 프로세스와 연결하려면 KERN_KDTHRMAP을 호출합니다.
 
-이 정보를 얻으려면 Apple 도구 **`trace`** 또는 맞춤 도구 [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html). 를 사용할 수 있습니다.
+이 정보를 얻으려면 Apple 도구 **`trace`** 또는 사용자 지정 도구 [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)를 사용할 수 있습니다.
 
 **Kdebug는 한 번에 사용자 한 명만 사용할 수 있습니다.** 따라서 k-debug 기반 도구는 한 번에 하나만 실행할 수 있습니다.
 

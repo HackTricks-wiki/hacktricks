@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**프로세스 바이너리가 있는 폴더의 권한 확인(**[**DLL 하이재킹**](dll-hijacking/index.html)**)**
+**프로세스 바이너리 폴더의 권한 확인(**[**DLL 하이재킹**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ net stop [service name] && net start [service name]
 
 서비스가 **`LocalSystem`**, **`LocalService`**, **`NetworkService`** 또는 권한이 높은 도메인 계정으로 실행되지만, **권한이 낮은 사용자가 서비스 EXE 또는 상위 폴더를 수정할 수 있는 경우**, 서비스는 **바이너리를 교체하고 서비스를 다시 시작하여** 탈취할 수 있는 경우가 많습니다.
 
-**서비스에서 실행되는 바이너리를 수정할 수 있는지** 또는 바이너리가 위치한 **폴더에 쓰기 권한이 있는지** 확인하세요 ([**DLL 하이재킹**](dll-hijacking/index.html)).\
+**서비스가 실행하는 바이너리를 수정할 수 있는지** 또는 바이너리가 위치한 폴더에 **쓰기 권한이 있는지** 확인하세요([**DLL 하이재킹**](dll-hijacking/index.html)).\
 **wmic** (system32에는 없음)를 사용하면 서비스에서 실행되는 모든 바이너리를 확인할 수 있으며, **icacls**로 권한을 확인할 수 있습니다:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-`C:\Windows\CCM\SCClient.exe`가 있는지 확인합니다.\
-설치 프로그램은 **SYSTEM 권한으로 실행되며**, 다수는 **DLL 사이드로딩에 취약합니다(정보 출처** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+`C:\Windows\CCM\SCClient.exe`이 있는지 확인하세요.\
+설치 프로그램은 **SYSTEM 권한으로 실행되며**, 많은 설치 프로그램이 **DLL 사이드로딩에 취약합니다(정보 출처:** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2561,13 +2561,13 @@ High Integrity 프로세스에서 **AlwaysInstallElevated 레지스트리 항목
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>높은 무결성 수준 + SeImpersonate 권한에서 SYSTEM으로
 
-**코드는** [**여기에서 확인할 수 있습니다**](seimpersonate-from-high-to-system.md).
+**여기에서** [**코드를 찾을 수 있습니다**](seimpersonate-from-high-to-system.md).
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>SeDebug + SeImpersonate에서 전체 토큰 권한으로
 
 해당 토큰 권한이 있다면(대개 이미 High Integrity인 프로세스에서 찾을 수 있습니다), SeDebug 권한으로 (보호된 프로세스를 제외한) **거의 모든 프로세스를 열고** , 프로세스의 **토큰을 복사한 뒤** , 해당 토큰으로 **임의의 프로세스를 만들** 수 있습니다.\
 이 기법을 사용할 때는 보통 **모든 토큰 권한을 가진 SYSTEM 실행 프로세스를 선택합니다** (_네, 모든 토큰 권한을 가진 것은 아닌 SYSTEM 프로세스도 찾을 수 있습니다_).\
-**제안된 기법을 실행하는 코드의** [**예시는 여기에서 확인할 수 있습니다**](sedebug-+-seimpersonate-copy-token.md).
+**제안된 기법을 실행하는 코드 예시는** [**여기에서 확인할 수 있습니다**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**명명된 파이프**
 
@@ -2578,7 +2578,7 @@ High Integrity 프로세스에서 **AlwaysInstallElevated 레지스트리 항목
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>DLL 하이재킹
 
 **DLL을 하이재킹**하여 **로드 중인** **프로세스**가 **SYSTEM** 권한으로 실행되도록 만들 수 있다면, 해당 권한으로 임의의 코드를 실행할 수 있습니다. 따라서 DLL 하이재킹도 이러한 유형의 권한 상승에 유용하며, 높은 무결성 프로세스에서는 DLL을 로드하는 데 사용되는 폴더에 **쓰기 권한**이 있으므로 **훨씬 더 쉽게 수행할 수 있습니다** .\
-**자세히 알아볼 수 있습니다** [**여기에서 DLL 하이재킹에 대해**](dll-hijacking/index.html).
+**할 수 있습니다** [**여기에서 DLL 하이재킹에 대해 자세히 알아보세요**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Administrator 또는 Network Service에서 System으로**
 
@@ -2602,7 +2602,7 @@ High Integrity 프로세스에서 **AlwaysInstallElevated 레지스트리 항목
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- 잘못된 구성과 민감한 파일을 확인합니다(**[**여기에서 확인**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). 감지되었습니다.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- 발생 가능한 잘못된 구성을 확인하고 정보를 수집합니다(**[**여기에서 확인**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- 몇 가지 잘못된 구성 여부를 확인하고 정보를 수집하세요(**[**여기에서 확인**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- 잘못된 구성을 확인합니다**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- PuTTY, WinSCP, SuperPuTTY, FileZilla 및 RDP의 저장된 세션 정보를 추출합니다. 로컬에서 -Thorough 옵션을 사용하세요.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- 자격 증명 관리자에서 자격 증명을 추출합니다. 감지되었습니다.**\
@@ -2615,7 +2615,7 @@ High Integrity 프로세스에서 **AlwaysInstallElevated 레지스트리 항목
 **실행 파일**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- 알려진 권한 상승 취약점을 검색합니다(VisualStudio를 사용해 컴파일해야 함) ([**미리 컴파일된 버전**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- 잘못된 구성 항목을 찾기 위해 호스트를 열거합니다(권한 상승 도구라기보다는 정보 수집 도구에 가깝습니다)(컴파일 필요) **(**[**미리 컴파일된 버전**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- 잘못된 구성 설정을 검색하는 호스트를 열거합니다(권한 상승 도구라기보다는 정보 수집 도구에 가까움) (컴파일해야 함) ([**미리 컴파일된 버전**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- 다양한 소프트웨어에서 자격 증명을 추출합니다(GitHub에 미리 컴파일된 exe 파일 제공)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- PowerUp을 C#으로 포팅한 도구**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- 잘못된 구성을 검사합니다(GitHub에 미리 컴파일된 실행 파일 제공). 권장하지 않습니다. Win10에서는 제대로 작동하지 않습니다.\

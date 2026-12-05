@@ -546,7 +546,7 @@ sudo plutil -p /var/db/locationd/clients.plist | head -40
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>가짜 클릭
 
-이 방법은 더 이상 작동하지 않지만, [**과거에는 작동했습니다**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+이제는 작동하지 않지만, [**예전에는 작동했습니다**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 
