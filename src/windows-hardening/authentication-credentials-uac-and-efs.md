@@ -186,7 +186,7 @@ KDS kök anahtarının açığa çıkmasının ardından çevrimdışı parola t
 
 ![https://cube0x0.github.io/Relaying-for-gMSA/](../images/asd1.png)<sup>[[3]](#references)</sup>
 
-Bu parolayı [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:** ile okuyabilirsiniz.
+Bu parolayı [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader) ile okuyabilirsiniz:
 
 ```
 /GMSAPasswordReader --AccountName jkohler

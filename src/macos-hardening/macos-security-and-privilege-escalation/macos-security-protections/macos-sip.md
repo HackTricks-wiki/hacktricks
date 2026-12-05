@@ -84,7 +84,7 @@ csrutil enable --without debug
 - **macOS sistem süreçlerinde hata ayıklamayı önler** ; temel sistem bileşenlerini yetkisiz erişim ve değişikliklere karşı korur.
 - dtrace gibi araçların sistem süreçlerini incelemesini **engeller** ve sistemin işleyişinin bütünlüğünü daha da korur.
 
-[**Bu konuşmada SIP hakkında daha fazla bilgi edinin**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship).<sup>[[1]](#references)</sup>
+[**Bu konuşmada SIP bilgileri hakkında daha fazla bilgi edinin**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship).<sup>[[1]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**SIP ile İlgili Yetkiler**
 

@@ -502,7 +502,7 @@ Ayrıca bkz.: [Yansıtmalı Mach-O Yükleme](../macos-proces-abuse/reflective-ma
 - [3] [Cum să-ți citești propriile entitlements](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/)
 - [4] [carlospolop/machoreader.py (kod parçası)](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4)
 - [5] [Apple Open Source - Mach-O `fat.h` și `loader.h`](https://github.com/apple-oss-distributions/xnu/tree/main/EXTERNAL_HEADERS/mach-o)
-- [6] [Kaspersky Securelist - O nouă versiune a programului de furt de date MacSync pentru macOS vizează pasionații de criptomonede și dezvoltatorii](https://securelist.com/macsync-new-version/121383/)
+- [6] [Kaspersky Securelist - MacSync macOS hırsız yazılımının yeni bir sürümü kripto meraklılarını ve geliştiricileri hedef alıyor](https://securelist.com/macsync-new-version/121383/)
 - [7] [Arta malware-ului pentru Mac, volumul 2 — Analizarea binarelor](https://taomm.org/vol2/pdfs/CH%202%20Parsing%20Binaries.pdf)
 - [8] [Apple Developer — TN3126: În interiorul semnării codului: hash-uri](https://developer.apple.com/documentation/technotes/tn3126-inside-code-signing-hashes.md)
 - [9] [Apple Developer — Permiterea și blocarea aplicațiilor și a binarelor](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md)

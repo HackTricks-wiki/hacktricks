@@ -157,7 +157,7 @@ JMATCHERS=xnu.matchers disarm --analyze kernel.rebuilt  # Note that xnu.matchers
 
 **IPSW (iPhone/iPad Yazılımı)** , aygıt geri yüklemeleri, güncellemeleri ve tam ürün yazılımı paketleri için kullanılan Apple ürün yazılımı paketi biçimidir. İçerdiği diğer şeylerin yanı sıra **kernelcache** de bulunur.
 
-- [**KernelDebugKit Github**](https://github.com/dortania/KdkSupportPkg/releases)
+- [**KernelDebugKit GitHub**](https://github.com/dortania/KdkSupportPkg/releases)
 
 [https://github.com/dortania/KdkSupportPkg/releases](https://github.com/dortania/KdkSupportPkg/releases) içinde tüm kernel hata ayıklama kitlerini bulmak mümkündür. İndirebilir, bağlayabilir, [Suspicious Package](https://www.mothersruin.com/software/SuspiciousPackage/get.html) aracıyla açabilir, **`.kext`** klasörüne erişebilir ve **içindekileri çıkarabilirsiniz**.
 
@@ -167,7 +167,7 @@ Sembolleri şu komutla kontrol edin:
 nm -a ~/Downloads/Sandbox.kext/Contents/MacOS/Sandbox | wc -l
 ```
 
-- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x)**,** [**ipsw.me**](https://ipsw.me/)**,** [**theiphonewiki.com**](https://www.theiphonewiki.com/)
+- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x), [**ipsw.me**](https://ipsw.me/), [**theiphonewiki.com**](https://www.theiphonewiki.com/)
 
 Apple bazen **kernelcache** 'i **sembollerle** birlikte yayımlar. Sembollü bazı aygıt yazılımlarını bu sayfalardaki bağlantılardan indirebilirsiniz. Aygıt yazılımları, diğer dosyaların yanı sıra **kernelcache** 'i de içerir.
 
@@ -192,13 +192,13 @@ Dosyaları **ayıklamak** için başka bir seçenek, uzantıyı `.ipsw`'den `.zi
 
 Aygıt yazılımını ayıkladıktan sonra şu türde bir dosya elde edersiniz: **`kernelcache.release.iphone14`**. Bu dosya **IMG4** biçimindedir; ilgilendiğiniz bilgileri şu araçlarla ayıklayabilirsiniz:
 
-[**pyimg4**](https://github.com/m1stadev/PyIMG4)**:**
+[**pyimg4**](https://github.com/m1stadev/PyIMG4)]:
 
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+[**img4tool**](https://github.com/tihmstar/img4tool)]:
 
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
@@ -208,7 +208,7 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+[**img4tool**](https://github.com/tihmstar/img4tool)]:
 
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e

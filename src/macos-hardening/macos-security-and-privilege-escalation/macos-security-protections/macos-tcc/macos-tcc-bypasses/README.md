@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-Daha ayrıntılı bir açıklamaya [**özgün raporda**](https://theevilbit.github.io/posts/cve_2020_9771/). ulaşabilirsiniz.<sup>[[20]](#references)</sup>
+Daha ayrıntılı bir açıklama [**orijinal raporda bulunabilir**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 ve CVE-2021-30808 - TCC dosyasının üzerine bağlama
 
@@ -546,7 +546,7 @@ Bazı durumlarda dosyalar; e-posta adresleri, telefon numaraları, mesajlar gibi
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Yapay Tıklamalar
 
-Bu artık çalışmıyor, ancak [**geçmişte çalışıyordu**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Bu artık işe yaramıyor, ancak [**geçmişte işe yarıyordu**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

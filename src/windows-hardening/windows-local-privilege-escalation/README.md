@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**İşlem ikililerinin bulunduğu klasörlerin izinlerini denetleme (**[**DLL ele geçirme**](dll-hijacking/index.html)**)**
+**İşlem ikililerinin klasör izinleri denetleniyor (**[**DLL Hijacking**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Bu güvenlik açığını tespit etmek ve istismar etmek için _exploit/windows/
 
 Bir hizmet **`LocalSystem`**, **`LocalService`**, **`NetworkService`** veya ayrıcalıklı bir etki alanı hesabı olarak çalışıyor ancak **düşük ayrıcalıklı kullanıcılar hizmet EXE dosyasını veya üst klasörünü değiştirebiliyorsa**, hizmet çoğu zaman **ikili dosya değiştirilip hizmet yeniden başlatılarak** ele geçirilebilir.
 
-**Bir hizmet tarafından çalıştırılan ikili dosyayı değiştirip değiştiremeyeceğinizi** veya ikili dosyanın bulunduğu klasörde **yazma izninizin olup olmadığını** kontrol edin ([**DLL ele geçirme**](dll-hijacking/index.html)).\
+**Bir hizmet tarafından yürütülen ikili dosyayı değiştirip değiştiremeyeceğinizi** veya ikili dosyanın bulunduğu klasörde ([**DLL Hijacking**](dll-hijacking/index.html)) **yazma izinlerinizin olup olmadığını** kontrol edin.\
 Bir hizmet tarafından çalıştırılan her ikili dosyayı **wmic** (system32 içinde değildir) ile bulabilir ve **icacls** kullanarak izinlerinizi kontrol edebilirsiniz:
 
 ```bash
@@ -1620,7 +1620,7 @@ function Get-ApplicationHost {
 ### SCClient / SCCM
 
 `C:\Windows\CCM\SCClient.exe` dosyasının mevcut olup olmadığını kontrol edin.\
-Yükleyiciler **SYSTEM ayrıcalıklarıyla çalıştırılır**, birçoğu **DLL Yan Yüklemesine karşı savunmasızdır (bilgi kaynağı** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Yükleyiciler **SYSTEM ayrıcalıklarıyla** çalıştırılır; çoğu **DLL Sideloading'e karşı savunmasızdır (Bilgi kaynağı:** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2561,13 +2561,13 @@ Yüksek Bütünlük düzeyindeki bir işlemden **AlwaysInstallElevated kayıt de
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>Yüksek Bütünlük + SeImpersonate ayrıcalığından Sistem'e
 
-**Kodu** [**burada bulabilirsiniz**](seimpersonate-from-high-to-system.md).
+**Şu kodu** [**burada bulabilirsiniz**](seimpersonate-from-high-to-system.md).
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>SeDebug + SeImpersonate'ten tam belirteç ayrıcalıklarına
 
 Bu belirteç ayrıcalıklarına sahipseniz (muhtemelen bunu zaten Yüksek Bütünlük düzeyinde çalışan bir işlemde bulursunuz), SeDebug ayrıcalığıyla (korumalı işlemler hariç) **neredeyse tüm işlemleri açabilir** , işlemin **belirteç kopyasını** alabilir ve bu belirteçle **istediğiniz bir işlemi oluşturabilirsiniz**.\
 Bu teknik kullanılırken genellikle **tüm belirteç ayrıcalıklarına sahip SYSTEM hesabıyla çalışan herhangi bir işlem seçilir** (_evet, tüm belirteç ayrıcalıklarına sahip olmayan SYSTEM işlemleri de bulabilirsiniz_).\
-**Önerilen tekniği uygulayan bir kod** [**örneğini burada bulabilirsiniz**](sedebug-+-seimpersonate-copy-token.md).
+**Şu kodun** [**önerilen tekniği uygulayan bir örneğini burada bulabilirsiniz**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Adlandırılmış Kanallar**
 
@@ -2578,7 +2578,7 @@ Adlandırılmış kanalları kullanarak yüksek bütünlük düzeyinden System'e
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>DLL Ele Geçirme
 
 **İşlem** tarafından **yüklenen** bir DLL'yi **ele geçirmeyi** başarırsanız, bu işlem **SYSTEM** olarak çalışıyorsa bu izinlerle rastgele kod çalıştırabilirsiniz. Bu nedenle DLL ele geçirme, bu tür ayrıcalık yükseltmeleri için de kullanışlıdır; ayrıca, **yüksek bütünlük düzeyindeki bir işlemden gerçekleştirilmesi çok daha kolaydır** , çünkü DLL yüklemek için kullanılan klasörlerde **yazma izinleri** bulunur.\
-**DLL ele geçirme hakkında daha fazla bilgiyi** [**burada bulabilirsiniz**](dll-hijacking/index.html).
+**Dll ele geçirme hakkında daha fazla bilgi edinebilirsiniz** [**buradan öğrenin**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Yönetici veya Ağ Hizmeti'nden System'e**
 
@@ -2602,7 +2602,7 @@ Adlandırılmış kanalları kullanarak yüksek bütünlük düzeyinden System'e
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Yanlış yapılandırmaları ve hassas dosyaları denetler (**[**buraya bakın**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Tespit edildi.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Olası yanlış yapılandırmaları denetler ve bilgi toplar (**[**buraya bakın**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Olası yanlış yapılandırmaları kontrol edin ve bilgi toplayın (**[**buradan kontrol edin**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Yanlış yapılandırmaları denetler**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- PuTTY, WinSCP, SuperPuTTY, FileZilla ve RDP'de kaydedilmiş oturum bilgilerini çıkarır. Yerel makinede -Thorough kullanın.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Kimlik Bilgisi Yöneticisi'ndeki kimlik bilgilerini çıkarır. Tespit edildi.**\
@@ -2615,7 +2615,7 @@ Adlandırılmış kanalları kullanarak yüksek bütünlük düzeyinden System'e
 **Çalıştırılabilir**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Bilinen ayrıcalık yükseltme açıklarını arar (VisualStudio kullanılarak derlenmesi gerekir) ([**önceden derlenmiş**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Yanlış yapılandırmaları bulmak için ana bilgisayarı tarar (ayrıcalık yükseltme aracından çok bilgi toplama aracıdır) (derlenmesi gerekir) **(**[**önceden derlenmiş**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Ana makinede yanlış yapılandırmaları arar (yetki yükseltme aracından çok bilgi toplama aracıdır) (derlenmesi gerekir) ([**önceden derlenmiş**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Çok sayıda yazılımdan kimlik bilgilerini çıkarır (GitHub'da önceden derlenmiş exe)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- PowerUp'ın C# diline aktarılmış sürümü**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Yanlış yapılandırmaları denetler (GitHub'da önceden derlenmiş yürütülebilir dosya). Önerilmez. Win10'da iyi çalışmıyor.\

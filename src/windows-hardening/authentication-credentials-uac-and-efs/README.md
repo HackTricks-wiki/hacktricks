@@ -4,14 +4,14 @@
 
 ## <span class="translation-source-anchor" id="applocker-policy"></span>AppLocker İlkesi
 
-Uygulama izin listesi, bir sistemde bulunmasına ve çalıştırılmasına izin verilen onaylı yazılım uygulamalarının veya yürütülebilir dosyaların listesidir. Amaç, ortamı zararlı kötü amaçlı yazılımlardan ve kuruluşun belirli iş gereksinimlerine uymayan onaylanmamış yazılımlardan korumaktır.
+Uygulama izin listesi, bir sistemde bulunmasına ve çalıştırılmasına izin verilen onaylı yazılım uygulamalarının veya yürütülebilir dosyaların listesidir. Amaç, ortamı zararlı kötü amaçlı yazılımlardan ve kuruluşun belirli iş gereksinimlerine uymayan onaysız yazılımlardan korumaktır.
 
 [AppLocker](https://docs.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/applocker/what-is-applocker), Microsoft'un **uygulama izin listesi çözümüdür** ve sistem yöneticilerine kullanıcıların **hangi uygulamaları ve dosyaları çalıştırabileceği** üzerinde denetim sağlar. Yürütülebilir dosyalar, betikler, Windows Installer dosyaları, DLL'ler, paketlenmiş uygulamalar ve paketlenmiş uygulama yükleyicileri üzerinde **ayrıntılı denetim** sağlar.\
 Kuruluşların **cmd.exe ve PowerShell.exe'yi engellemesi** ve belirli dizinlere yazma erişimini kısıtlaması yaygındır; **ancak bunların tümü atlatılabilir**.
 
 ### <span class="translation-source-anchor" id="check"></span>Kontrol
 
-Kara listeye/izin listesine alınan dosyaları ve uzantıları kontrol edin:
+Kara listeye/izin listesine alınmış dosya uzantılarını kontrol edin:
 
 ```bash
 Get-ApplockerPolicy -Effective -xml
@@ -22,13 +22,13 @@ $a = Get-ApplockerPolicy -effective
 $a.rulecollections
 ```
 
-Bu kayıt defteri yolu, AppLocker tarafından uygulanan yapılandırmaları ve ilkeleri içerir; sistemde yürürlükte olan geçerli kural kümesini gözden geçirmenin bir yolunu sunar:
+Bu kayıt defteri yolu, AppLocker tarafından uygulanan yapılandırmaları ve ilkeleri içerir; böylece sistemde uygulanan geçerli kural kümesini inceleyebilirsiniz:
 
 - `HKLM\Software\Policies\Microsoft\Windows\SrpV2`
 
 ### <span class="translation-source-anchor" id="bypass"></span>Atlatma
 
-- AppLocker İlkesini atlatmak için kullanılabilecek **yazılabilir klasörler** : AppLocker `C:\Windows\System32` veya `C:\Windows` içindeki herhangi bir şeyin çalıştırılmasına izin veriyorsa, **yazılabilir klasörler** vardır ve bunları **bu kısıtlamayı atlatmak** için kullanabilirsiniz.
+- AppLocker İlkesini atlatmak için kullanılabilecek **yazılabilir klasörler** : AppLocker, `C:\Windows\System32` veya `C:\Windows` içindeki dosyaların çalıştırılmasına izin veriyorsa, bunu **atlatmak** için kullanabileceğiniz **yazılabilir klasörler** vardır.
 
 ```
 C:\Windows\System32\Microsoft\Crypto\RSA\MachineKeys
@@ -37,12 +37,12 @@ C:\Windows\Tasks
 C:\windows\tracing
 ```
 
-- Yaygın olarak **güvenilen** [**"LOLBAS"**](https://lolbas-project.github.io/) ikili dosyaları da AppLocker'ı atlatmaya yardımcı olabilir.
+- Yaygın olarak **güvenilen** [**"LOLBAS"**](https://lolbas-project.github.io/) ikilileri de AppLocker'ı atlatmak için kullanılabilir.
 - **Kötü yazılmış kurallar da atlatılabilir**
-  - Örneğin, **`<FilePathCondition Path="%OSDRIVE%*\allowed*"/>`**, herhangi bir yerde **`allowed` adında bir klasör** oluşturabilirsiniz; buna izin verilir.
-  - Kuruluşlar genellikle **`%System32%\WindowsPowerShell\v1.0\powershell.exe` yürütülebilir dosyasını engellemeye** odaklanır, ancak `%SystemRoot%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe` veya `PowerShell_ISE.exe` gibi **diğer** [**PowerShell yürütülebilir dosyası konumlarını**](https://www.powershelladmin.com/wiki/PowerShell_Executables_File_System_Locations) gözden kaçırır.
-- Bir sisteme getirebileceği ek yük ve hiçbir şeyin bozulmayacağından emin olmak için gereken test miktarı nedeniyle **DLL denetimi çok nadiren etkinleştirilir** . Bu nedenle **DLL'leri arka kapı olarak kullanmak AppLocker'ı atlatmaya yardımcı olur**.
-- Herhangi bir işlemde PowerShell kodunu **çalıştırmak** ve AppLocker'ı atlatmak için [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) veya [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) kullanabilirsiniz. Daha fazla bilgi için şuraya bakın: [https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode).<sup>[[4]](#references)</sup>
+  - Örneğin, **`<FilePathCondition Path="%OSDRIVE%*\allowed*"/>`**, herhangi bir yerde **`allowed` adlı bir klasör** oluşturabilirsiniz ve bu klasöre izin verilir.
+  - Kuruluşlar ayrıca genellikle **`%System32%\WindowsPowerShell\v1.0\powershell.exe` yürütülebilir dosyasını engellemeye** odaklanır; ancak **diğer** [**PowerShell yürütülebilir dosyalarının konumlarını**](https://www.powershelladmin.com/wiki/PowerShell_Executables_File_System_Locations) gibi `%SystemRoot%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe` veya `PowerShell_ISE.exe` konumlarını gözden kaçırırlar.
+- **DLL uygulaması,** sisteme getirebileceği ek yük ve hiçbir şeyin bozulmayacağından emin olmak için gereken test miktarı nedeniyle çok nadiren etkinleştirilir. Bu nedenle **DLL'leri arka kapı olarak kullanmak AppLocker'ı atlatmaya yardımcı olur**.
+- Herhangi bir süreçte [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) veya [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) kullanarak **Powershell** kodu çalıştırabilir ve AppLocker'ı atlatabilirsiniz. Daha fazla bilgi için şuraya bakın: [https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode).<sup>[[4]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="credentials-storage"></span>Kimlik Bilgilerinin Depolanması
 
@@ -52,32 +52,32 @@ Yerel kimlik bilgileri bu dosyada bulunur; parolalar karma değerleri olarak sak
 
 ### <span class="translation-source-anchor" id="local-security-authority-lsa---lsass"></span>Yerel Güvenlik Yetkilisi (LSA) - LSASS
 
-Bu alt sistemin **belleğinde** , Tek Oturum Açma amacıyla **kimlik bilgileri** (karma hâlinde) **saklanır** .\
+**Kimlik bilgileri** (karma değerleri) Tek Oturum Açma amacıyla bu alt sistemin **belleğinde** **saklanır** .\
 **LSA** , yerel **güvenlik ilkesini** (parola ilkesi, kullanıcı izinleri...), **kimlik doğrulamayı**, **erişim belirteçlerini**... yönetir.\
-Sağlanan kimlik bilgilerini (yerel oturum açma için) **SAM** dosyasında **denetleyen** ve bir etki alanı kullanıcısının kimliğini doğrulamak için **etki alanı denetleyicisiyle** **iletişim kuran** LSA olacaktır.
+Yerel oturum açma için sağlanan kimlik bilgilerini **SAM** dosyasında **denetleyen** ve etki alanı kullanıcısının kimliğini doğrulamak için **etki alanı denetleyicisiyle** **iletişim kuran** LSA'dır.
 
-**LSASS işleminin** içinde **kimlik bilgileri** **saklanır** : Kerberos biletleri, NT ve LM karmaları, kolayca çözülebilen parolalar.
+**Kimlik bilgileri** **LSASS sürecinin** içinde **saklanır** : Kerberos biletleri, NT ve LM karmaları, kolayca çözülebilen parolalar.
 
 ### <span class="translation-source-anchor" id="lsa-secrets"></span>LSA sırları
 
 LSA bazı kimlik bilgilerini diske kaydedebilir:
 
-- Active Directory bilgisayar hesabının parolası (etki alanı denetleyicisine erişilemiyor).
+- Active Directory bilgisayar hesabının parolası (etki alanı denetleyicisine erişilemiyorsa).
 - Windows hizmeti hesaplarının parolaları
 - Zamanlanmış görevlerin parolaları
-- Diğerleri (IIS uygulamalarının parolaları...)
+- Daha fazlası (IIS uygulamalarının parolası...)
 
 ### NTDS.dit
 
-Active Directory'nin veritabanıdır. Yalnızca Etki Alanı Denetleyicilerinde bulunur.
+Active Directory veritabanıdır. Yalnızca etki alanı denetleyicilerinde bulunur.
 
 ## Defender
 
-[**Microsoft Defender**](https://en.wikipedia.org/wiki/Microsoft_Defender), Windows 10 ve Windows 11'de ve Windows Server sürümlerinde bulunan bir antivirüstür. **`WinPEAS`** gibi yaygın sızma testi araçlarını **engeller** . Ancak bu **korumaları atlatmanın** yolları vardır.
+[**Microsoft Defender**](https://en.wikipedia.org/wiki/Microsoft_Defender), Windows 10 ve Windows 11'de ve Windows Server sürümlerinde kullanılabilen bir antivirüstür. **`WinPEAS`** gibi yaygın sızma testi araçlarını **engeller** . Ancak bu **korumaları atlatmanın** yolları vardır.
 
 ### <span class="translation-source-anchor" id="check-1"></span>Kontrol
 
-**Defender** 'ın **durumunu** denetlemek için PS cmdlet'i **`Get-MpComputerStatus`** komutunu çalıştırabilirsiniz (**`RealTimeProtectionEnabled`** değerini kontrol ederek etkin olup olmadığını öğrenin):
+**Defender** 'ın **durumunu** denetlemek için **`Get-MpComputerStatus`** PS cmdlet'ini çalıştırabilirsiniz (**`RealTimeProtectionEnabled`** değerini kontrol ederek etkin olup olmadığını öğrenin):
 
 <pre class="language-powershell"><code class="lang-powershell">PS C:\> Get-MpComputerStatus
 
@@ -109,23 +109,23 @@ sc query windefend
 
 ## <span class="translation-source-anchor" id="encrypted-file-system-efs"></span>Şifrelenmiş Dosya Sistemi (EFS)
 
-EFS, **Dosya Şifreleme Anahtarı (FEK)** olarak bilinen bir **simetrik anahtar** kullanarak dosyaları şifreleme yoluyla korur. Bu anahtar, kullanıcının **açık anahtarıyla** şifrelenir ve şifrelenmiş dosyanın $EFS **alternatif veri akışında** saklanır. Şifre çözme gerektiğinde, $EFS akışındaki FEK'nin şifresini çözmek için kullanıcının dijital sertifikasına karşılık gelen **özel anahtar** kullanılır. Daha fazla ayrıntıya [buradan](https://en.wikipedia.org/wiki/Encrypting_File_System) ulaşabilirsiniz.
+EFS, **simetrik anahtar** olarak bilinen bir **Dosya Şifreleme Anahtarı (FEK)** kullanarak dosyaları şifreler. Bu anahtar, kullanıcının **açık anahtarıyla** şifrelenir ve şifrelenmiş dosyanın $EFS **alternatif veri akışında** saklanır. Şifre çözme gerektiğinde, $EFS akışındaki FEK'nin şifresini çözmek için kullanıcının dijital sertifikasına karşılık gelen **özel anahtar** kullanılır. Daha fazla ayrıntıya [buradan](https://en.wikipedia.org/wiki/Encrypting_File_System) ulaşabilirsiniz.
 
-**Kullanıcının başlatmadığı şifre çözme senaryoları** şunlardır:
+**Kullanıcı tarafından başlatılmadan gerçekleşen şifre çözme senaryoları** şunlardır:
 
 - Dosyalar veya klasörler [FAT32](https://en.wikipedia.org/wiki/File_Allocation_Table) gibi EFS kullanmayan bir dosya sistemine taşındığında şifreleri otomatik olarak çözülür.
-- SMB/CIFS protokolü üzerinden ağ üzerinden gönderilen şifreli dosyaların şifresi, iletilmeden önce çözülür.
+- SMB/CIFS protokolü aracılığıyla ağ üzerinden gönderilen şifrelenmiş dosyaların şifresi, iletimden önce çözülür.
 
-Bu şifreleme yöntemi, dosya sahibinin şifrelenmiş dosyalara **şeffaf erişmesini** sağlar. Ancak yalnızca sahibin parolasını değiştirmek ve oturum açmak, dosyaların şifresini çözmeye yetmez.
+Bu şifreleme yöntemi, dosya sahibinin şifrelenmiş dosyalara **şeffaf erişimini** sağlar. Ancak yalnızca sahibin parolasını değiştirmek ve oturum açmak, dosyaların şifresini çözmeye yetmez.
 
 **Önemli Noktalar**:
 
 - EFS, kullanıcının açık anahtarıyla şifrelenen simetrik bir FEK kullanır.
-- Şifre çözme işleminde, FEK'ye erişmek için kullanıcının özel anahtarı kullanılır.
-- FAT32'ye kopyalama veya ağ üzerinden aktarım gibi belirli koşullarda şifre çözme otomatik olarak gerçekleşir.
-- Şifrelenmiş dosyalara, ek bir işlem yapmadan dosyanın sahibi erişebilir.
+- FEK'ye erişmek için şifre çözme işleminde kullanıcının özel anahtarı kullanılır.
+- FAT32'ye kopyalama veya ağ üzerinden aktarma gibi belirli koşullarda şifre çözme otomatik olarak gerçekleşir.
+- Sahip, şifrelenmiş dosyalara ek bir işlem yapmadan erişebilir.
 
-### <span class="translation-source-anchor" id="check-efs-info"></span>EFS bilgilerini denetle
+### <span class="translation-source-anchor" id="check-efs-info"></span>EFS bilgilerini denetleme
 
 Bir **kullanıcının** bu **hizmeti** **kullanıp kullanmadığını** , şu yolun mevcut olup olmadığını denetleyerek kontrol edin:`C:\users\<username>\appdata\roaming\Microsoft\Protect`
 
@@ -134,7 +134,7 @@ Bir klasördeki tüm dosyaları **şifrelemek** ve **şifrelerini çözmek** iç
 
 ### <span class="translation-source-anchor" id="decrypting-efs-files"></span>EFS dosyalarının şifresini çözme
 
-#### <span class="translation-source-anchor" id="being-authority-system"></span>SYSTEM yetkisine sahip olma
+#### <span class="translation-source-anchor" id="being-authority-system"></span>Yetkili Sistem Olma
 
 Bu yöntem, **kurban kullanıcının** ana bilgisayarda bir **işlem** **çalıştırıyor** olmasını gerektirir. Durum buysa, `meterpreter` oturumlarını kullanarak kullanıcının işlemine ait belirteci taklit edebilirsiniz (`incognito`'daki `impersonate_token`). Ya da kullanıcının işlemine `migrate` yapabilirsiniz.
 
@@ -142,21 +142,21 @@ Bu yöntem, **kurban kullanıcının** ana bilgisayarda bir **işlem** **çalı�
 
 Mimikatz belgelerinde, parola biliniyorsa kullanıcının sertifika/özel anahtar materyalinin nasıl içe aktarılacağı ve EFS korumalı dosyaların şifresinin nasıl çözüleceği açıklanır.<sup>[[6]](#references)</sup>
 
-## <span class="translation-source-anchor" id="group-managed-service-accounts-gmsa"></span>Grup Tarafından Yönetilen Hizmet Hesapları (gMSA)
+## <span class="translation-source-anchor" id="group-managed-service-accounts-gmsa"></span>Grup Yönetilen Hizmet Hesapları (gMSA)
 
-Microsoft, BT altyapılarında hizmet hesaplarının yönetimini kolaylaştırmak için **Grup Tarafından Yönetilen Hizmet Hesaplarını (gMSA)** geliştirdi. Genellikle "**Parola süresi hiçbir zaman dolmaz**" ayarı etkin olan geleneksel hizmet hesaplarının aksine, gMSA'ler daha güvenli ve yönetilebilir bir çözüm sunar:
+Microsoft, BT altyapılarındaki hizmet hesaplarının yönetimini kolaylaştırmak için **Grup Yönetilen Hizmet Hesaplarını (gMSA)** geliştirdi. Genellikle "**Parolanın süresi hiçbir zaman dolmaz**" ayarı etkin olan geleneksel hizmet hesaplarının aksine, gMSA'lar daha güvenli ve yönetilebilir bir çözüm sunar:
 
 - **Otomatik Parola Yönetimi**: gMSA'ler, etki alanı veya bilgisayar ilkesine göre otomatik olarak değişen, 240 karakterlik karmaşık bir parola kullanır. Bu işlem, Microsoft'un Anahtar Dağıtım Hizmeti (KDC) tarafından yürütülür ve parolaların elle güncellenmesi gereğini ortadan kaldırır.
-- **Gelişmiş Güvenlik**: Bu hesaplar kilitlenmeye karşı bağışıktır ve etkileşimli oturum açma işlemlerinde kullanılamaz; bu da güvenliklerini artırır.
-- **Birden Çok Ana Bilgisayar Desteği**: gMSA'ler birden çok ana bilgisayar arasında paylaşılabilir; bu sayede birden fazla sunucuda çalışan hizmetler için idealdir.
-- **Zamanlanmış Görev Yeteneği**: Yönetilen hizmet hesaplarının aksine, gMSA'lar zamanlanmış görevleri çalıştırmayı destekler.
-- **Basitleştirilmiş SPN Yönetimi**: Bilgisayarın sAMaccount ayrıntılarında veya DNS adında değişiklik olduğunda sistem, Hizmet Asıl Adı'nı (SPN) otomatik olarak günceller ve SPN yönetimini basitleştirir.
+- **Gelişmiş Güvenlik**: Bu hesaplar hesap kilitlenmelerinden etkilenmez ve etkileşimli oturum açma işlemleri için kullanılamaz; bu da güvenliklerini artırır.
+- **Birden Fazla Ana Bilgisayar Desteği**: gMSA'lar birden fazla ana bilgisayar arasında paylaşılabilir; bu da onları birden çok sunucuda çalışan hizmetler için ideal kılar.
+- **Zamanlanmış Görev Desteği**: Yönetilen hizmet hesaplarının aksine, gMSA'lar zamanlanmış görevleri çalıştırmayı destekler.
+- **Basitleştirilmiş SPN Yönetimi**: Bilgisayarın sAMaccount ayrıntılarında veya DNS adında değişiklik olduğunda sistem, Hizmet Asıl Adı'nı (SPN) otomatik olarak günceller ve SPN yönetimini kolaylaştırır.
 
 gMSA parolaları LDAP özelliği _**msDS-ManagedPassword**_ içinde saklanır ve Etki Alanı Denetleyicileri (DC'ler) tarafından her 30 günde bir otomatik olarak sıfırlanır. [MSDS-MANAGEDPASSWORD_BLOB](https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/a9019740-3d73-46ef-a9ae-3ea8eb86ac2e) olarak bilinen şifrelenmiş veri bloğu olan bu parola, yalnızca yetkili yöneticiler ve gMSA'ların yüklü olduğu sunucular tarafından alınabilir; bu da güvenli bir ortam sağlar. Bu bilgilere erişmek için LDAPS gibi güvenli bir bağlantı gerekir veya bağlantının 'Sealing & Secure' ile kimliği doğrulanmış olmalıdır.
 
 ![gMSA parolasını almak için NTLM kimlik doğrulamasını aktarma](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-Bu parolayı [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**<sup>[[2]](#references)</sup> ile okuyabilirsiniz
+Bu parolayı [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader) ile okuyabilirsiniz:<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler

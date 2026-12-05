@@ -65,7 +65,7 @@ Bu bilgilere ek olarak, veritabanlarının şifresini çözmek için şunlara da
 - **DPAPI ana anahtarları**: Bunlar `\Users\<username>\AppData\Roaming\Microsoft\Protect` konumunda bulunabilir.
 - Windows kullanıcısının **kullanıcı adı** ve **parolası**
 
-Ardından [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:** aracını kullanabilirsiniz.
+Ardından [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html) aracını kullanabilirsiniz:
 
 ![Google Drive - Dropbox: Ardından DataProtectionDecryptor aracını kullanabilirsiniz](<../../../images/image (443).png>)
 

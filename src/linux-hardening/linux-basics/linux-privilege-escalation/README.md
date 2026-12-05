@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Joker karakter kullanan bir betikle Cron (Joker Karakter Enjeksiyonu)
 
-Root tarafından çalıştırılan bir betik, bir komutun içinde “**\***” içeriyorsa, beklenmedik şeyler (ör. ayrıcalık yükseltme) yapmak için bundan yararlanabilirsiniz. Örnek:
+Bir betik root tarafından yürütülüyorsa ve bir komutun içinde “\*” varsa, bunu beklenmedik şeyler yapmak için (ör. yetki yükseltme) istismar edebilirsiniz. Örnek:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Joker karakterin önünde şöyle bir yol varsa** _**/some/path/\***_ **, güvenlik açığı yoktur (** _**./\***_ **için de geçerli).**
+**Joker karakterin önünde bir yol varsa, örneğin** _**/some/path/\***_ **, güvenlik açığı oluşturmaz (** _./\*_ **için de geçerli).**
 
 Joker karakterleri kullanarak istismar etmeye yönelik daha fazla numara için şu sayfayı okuyun:
 
@@ -1100,7 +1100,7 @@ Yerel PE denetimlerinin yanı sıra linPEAS, odaklanmış bir ağ tarayıcısı 
 
 `-d`, `-p` veya `-i` seçeneklerinden birini `-t` olmadan verirseniz, linPEAS yalnızca ağ tarayıcısı olarak çalışır (diğer ayrıcalık yükseltme denetimlerini atlar).
 
-### <span class="translation-source-anchor" id="sniffing"></span>Paket dinleme
+### <span class="translation-source-anchor" id="sniffing"></span>Ağ trafiğini dinleme
 
 Trafiği dinleyip dinleyemediğinizi kontrol edin. Dinleyebiliyorsanız bazı kimlik bilgilerini ele geçirebilirsiniz.
 

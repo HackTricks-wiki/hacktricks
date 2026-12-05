@@ -18,7 +18,7 @@
 
 Bu, girdilerden herhangi biriyle eşleşen her kullanıcının, `sudo` aracılığıyla herhangi bir hedef kullanıcı olarak herhangi bir komutu çalıştırabileceği anlamına gelir (ilkenin geri kalan hükümlerine tabidir).<sup>[[3]](#references)</sup>
 
-Bu durumdaysa, **root olmak için** şunu çalıştırmanız yeterlidir:
+Durum buysa, **root olmak için şu komutu çalıştırmanız yeterlidir**:
 
 ```
 sudo su
@@ -279,7 +279,7 @@ Son olarak, yukarıdaki önerilerden hiçbirini beğenmediyseniz veya herhangi b
 ../../containers-namespaces/container-security/
 {{#endref}}
 
-Docker yuvası üzerinde yazma izniniz varsa, [**Docker yuvasını kötüye kullanarak ayrıcalıkların nasıl yükseltileceğini anlatan bu yazıyı**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket). okuyun
+Docker soketi üzerinde yazma izniniz varsa, [**docker soketini kötüye kullanarak ayrıcalıkların nasıl yükseltileceğiyle ilgili bu yazıyı**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket) okuyun.
 
 {{#ref}}
 https://github.com/KrustyHack/docker-privilege-escalation

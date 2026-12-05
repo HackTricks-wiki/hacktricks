@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Kelime Listesi Oluşturma Araçları**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** Yapılandırılabilir temel karakterler, klavye düzeni ve rotalarla gelişmiş klavye dizisi oluşturucu.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): Ayarlanabilir temel karakterler, tuş eşlemi ve rotalarla gelişmiş klavye yolu oluşturucu.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**Bu sayfa ilk olarak** [**@m2rc_p**](https://twitter.com/m2rc_p)**!** tarafından yazıldı
+**Bu sayfa ilk olarak** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Defender'ı durdurma
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): Bu projenin amacı, [LLVM](http://www.llvm.org/) derleme araç takımının; [kod gizleme](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) ve kurcalamaya karşı koruma yoluyla yazılım güvenliğini artırabilen açık kaynaklı bir çatalını sunmaktır.
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator, herhangi bir harici araç kullanmadan ve derleyiciyi değiştirmeden, derleme zamanında gizlenmiş kod üretmek için `C++11/14` dilinin nasıl kullanılabileceğini gösterir.
 - [**obfy**](https://github.com/fritzone/obfy): Uygulamayı kırmak isteyen kişinin işini biraz daha zorlaştıracak, C++ şablon metaprogramlama çerçevesi tarafından oluşturulan gizlenmiş işlemler katmanı ekler.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz; .exe, .dll ve .sys dahil olmak üzere çeşitli PE dosyalarını gizleyebilen bir x64 ikili dosya gizleyicisidir.
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Alcatraz, .exe, .dll ve .sys dahil olmak üzere çeşitli PE dosyalarını gizleyebilen x64 tabanlı bir ikili kod gizleyicisidir.
 - [**metame**](https://github.com/a0rtega/metame): Metame, keyfi yürütülebilir dosyalar için basit bir metamorfik kod motorudur.
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator, ROP (dönüş odaklı programlama) kullanarak LLVM destekli diller için ayrıntılı bir kod gizleme çerçevesidir. ROPfuscator, normal talimatları ROP zincirlerine dönüştürerek bir programı assembly kodu düzeyinde gizler ve böylece olağan denetim akışı anlayışımızı boşa çıkarır.
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt, Nim ile yazılmış bir .NET PE şifreleyicisidir.
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor, mevcut EXE/DLL dosyalarını kabuk koduna dönüştürüp ardından yükleyebilir.
+- [**inceptor**](https://github.com/klezVirus/inceptor): Inceptor, mevcut EXE/DLL dosyalarını shellcode'a dönüştürüp ardından yükleyebilir.
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>LLVM derleyicisi yardımıyla işlev başına kendini maskeleme
 

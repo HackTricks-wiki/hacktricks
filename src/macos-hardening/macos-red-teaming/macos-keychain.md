@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Diğer API uç noktaları [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html) kaynak kodunda bulunabilir.
 
-Her anahtar zinciri girdisi hakkında **bilgi** listeleyip almak için **Security Framework** 'ü kullanabilir veya Apple'ın açık kaynaklı cli aracı [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Bazı API örnekleri:<sup>[[1]](#references)</sup>
+Her bir anahtar zinciri girdisi hakkında **bilgi** almak ve bunları listelemek için **Güvenlik Çerçevesi** 'ni kullanabilir veya Apple'ın açık kaynaklı komut satırı aracına da göz atabilirsiniz: [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Bazı API örnekleri:<sup>[[1]](#references)</sup>
 
 - **`SecItemCopyMatching`** API'si her girdi hakkında bilgi sağlar ve bu API'yi kullanırken ayarlayabileceğiniz bazı öznitelikler vardır:
   - **`kSecReturnData`**: True ise verilerin şifresini çözmeye çalışır (olası açılır pencereleri önlemek için false olarak ayarlayın)

@@ -32,7 +32,7 @@ Rubeus.exe dump
 Rubeus.exe monitor /interval:10 [/filteruser:<username>] #Check every 10s for new TGTs
 ```
 
-Yöneticinin (veya kurban kullanıcının) biletini **Mimikatz** ile belleğe yükleyin ya da **Rubeus ile** [**Bileti Aktar**](pass-the-ticket.md).\
+Yöneticinin (veya kurban kullanıcının) biletini belleğe **Mimikatz** ya da **Rubeus ile** [**Bileti Geçir**](pass-the-ticket.md) kullanarak yükleyin.\
 Daha fazla bilgi: [https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)<sup>[[2]](#references)</sup>\
 [**ired.team'de kısıtlanmamış yetkilendirme hakkında daha fazla bilgi.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)<sup>[[2]](#references)[[3]](#references)</sup>
 

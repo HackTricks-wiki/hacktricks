@@ -69,7 +69,7 @@ x64 komutları, önceki x86 komutlarıyla uyumluluğu korurken yeni komutlar da 
 
 ### <span class="translation-source-anchor" id="syscalls"></span>sistem çağrıları
 
-Farklı sistem çağrısı sınıfları vardır; bunları [**burada bulabilirsiniz**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Farklı syscall sınıfları vardır; [**burada bulabilirsiniz**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Farklı sistem çağrısı sınıfları vardır; bunları [**burada bulabilirsin
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Ardından, her sistem çağrısının numarasını [**bu URL'de bulabilirsiniz**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Ardından, her syscall numarasını [**bu URL'de bulabilirsiniz**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

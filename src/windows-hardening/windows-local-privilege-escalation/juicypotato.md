@@ -21,7 +21,7 @@ _Biraz tatlandırılmış bir sürümü_ [_RottenPotatoNG_](https://github.com/b
 
 ### Özet <a href="#summary" id="summary"></a>
 
-[**Juicy-Potato Readme'den**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**Sulu ve Patates Readme’sinden**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) ve [varyantları](https://github.com/decoder-it/lonelypotato), ayrıcalık yükseltme zincirini şu temele dayanarak kullanır: [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [hizmeti](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) MiTM dinleyicisinin `127.0.0.1:6666` adresinde bulunması ve `SeImpersonate` veya `SeAssignPrimaryToken` ayrıcalıklarına sahip olmanız. Bir Windows derlemesini incelerken `BITS`'in bilerek devre dışı bırakıldığı ve `6666` numaralı bağlantı noktasının kullanımda olduğu bir kurulum bulduk.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Son düşünceler <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**juicy-potato Readme dosyasından**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**Sulu patates Readme dosyasından**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 Kullanıcının `SeImpersonate` veya `SeAssignPrimaryToken` ayrıcalıkları varsa, **SYSTEM** olursunuz.
 

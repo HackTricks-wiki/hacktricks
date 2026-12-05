@@ -6,7 +6,7 @@ Bu kabuklardan herhangi biriyle ilgili sorularınız varsa, bunları [explainshe
 
 ## <span class="translation-source-anchor" id="full-tty"></span>Tam TTY
 
-**Ters kabuk elde ettikten sonra**[ **tam bir TTY edinmek için bu sayfayı okuyun**](full-ttys.md).
+**Ters kabuk elde ettiğinizde**[ **Tam bir TTY elde etmek için bu sayfayı okuyun**](full-ttys.md).
 
 Aşağıda derlenen temel ters kabuk yükleri, HighOn.Coffee ve PayloadsAllTheThings hile sayfalarında da belgelenmiştir; birini seçmeden önce hedef sistemde gerekli yorumlayıcının ve yardımcı programların kullanılabilir olduğunu doğrulayın.<sup>[[1]](#references)[[4]](#references)</sup>
 

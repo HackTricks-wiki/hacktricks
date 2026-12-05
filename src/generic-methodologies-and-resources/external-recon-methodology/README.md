@@ -207,7 +207,7 @@ Ayrıca **sertifika şeffaflığı** günlüklerini doğrudan kullanın:
 - [https://crt.sh/](https://crt.sh/)
 - [https://sslmate.com/certspotter/](https://sslmate.com/certspotter/)
 - [https://search.censys.io/](https://search.censys.io/)
-- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
+- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**kaos istemcisi**](https://github.com/projectdiscovery/chaos-client)
 
 ### <span class="translation-source-anchor" id="mail-dmarc-information"></span>E-posta DMARC bilgileri
 
@@ -244,7 +244,7 @@ Pasif DNS verileri, hâlâ çözümlenen ya da ele geçirilebilecek **eski ve un
 
 Bazı [alan adı devralma](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover) durumlarını kontrol edin. Belki bir şirket **bir alan adı kullanıyordur** ama **sahipliğini kaybetmiştir**. (Yeterince ucuzsa) alan adını kaydedin ve şirkete haber verin.
 
-Varlık keşfinde daha önce bulduklarınızdan **farklı bir IP adresine sahip bir alan adı** bulursanız, Nessus veya OpenVAS kullanarak **temel bir güvenlik açığı taraması** ve [**port taraması**](../pentesting-network/index.html#discovering-hosts-from-the-outside) yapmalı, bunun için **nmap/masscan/shodan** kullanmalısınız. Çalışan hizmetlere bağlı olarak **bu kitapta onlara "saldırmaya" yönelik bazı püf noktaları** bulabilirsiniz.\
+Varlık keşfinde daha önce bulduklarınızdan **farklı bir IP adresine sahip bir alan adı** bulursanız, Nessus veya OpenVAS kullanarak **temel bir güvenlik açığı taraması** ve [**port taraması**](../pentesting-network/index.html#discovering-hosts-from-the-outside) yapmalı, bunun için **nmap/masscan/shodan** kullanmalısınız. Çalışan hizmetlere bağlı olarak, **bu kitapta onlara "saldırmak" için bazı yöntemler bulabilirsiniz**.\
 _Bazen alan adının, istemcinin kontrolünde olmayan ve dolayısıyla kapsam dışında kalan bir IP adresinde barındırıldığını unutmayın; dikkatli olun._
 
 ## <span class="translation-source-anchor" id="subdomains"></span>Alt alan adları
@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** herhangi bir alan adı için AlienVault'un Open Threat Exchange'inden, Wayback Machine'den ve Common Crawl'dan bilinen URL'leri getirir.
+- [**gau**](https://github.com/lc/gau): herhangi bir etki alanı için AlienVault'un Open Threat Exchange, Wayback Machine ve Common Crawl hizmetlerinden bilinen URL'leri getirir.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Açık kaynakları kullanarak ve kaba kuvvet uygulayarak alt alan adlarını bulduktan sonra, daha fazlasını bulmaya çalışmak için bulunan alt alan adlarının varyasyonlarını oluşturabilirsiniz. Bu amaçla çeşitli araçlar yararlıdır:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Alan adları ve alt alan adlarından permütasyonlar oluşturur.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Verilen etki alanları ve alt etki alanlarından permütasyonlar oluşturur.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Alan adları ve alt alan adlarından permütasyonlar oluşturur. Bir permütasyon dosyası belirtilmezse gotator kendi dosyasını kullanır.
+- [**gotator**](https://github.com/Josue87/gotator): Verilen etki alanları ve alt etki alanlarından permütasyonlar oluşturur. Bir permütasyon dosyası belirtilmezse gotator kendi dosyasını kullanır.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Bir alan adını temel alarak, belirtilen kalıplara göre **potansiyel yeni alt alan adları oluşturur** ve daha fazla alt alan adı keşfetmeye çalışır.
+- [**alterx**](https://github.com/projectdiscovery/alterx): Bir alan adına göre, belirtilen kalıpları temel alarak daha fazla alt alan adı keşfetmeye çalışmak için **yeni olası alt alan adı adları oluşturur** .
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Akıllı permütasyon oluşturma
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ , son derece basit ama etkili, DNS yanıtlarına dayalı bir algoritmayla birleştirilmiş bir alt alan adı kaba kuvvet bulucusudur. Özel olarak hazırlanmış bir kelime listesi veya geçmiş DNS/TLS kayıtları gibi sağlanan girdi verilerini kullanarak, karşılık gelen daha fazla alan adını doğru biçimde sentezler ve DNS taraması sırasında toplanan bilgilere dayanarak bunları döngü içinde daha da genişletir.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ , son derece basit ama etkili, DNS yanıtlarıyla yönlendirilen bir algoritmayla birleştirilmiş, alt alan adları için bir kaba kuvvet bulucusudur. Özel olarak hazırlanmış bir kelime listesi veya geçmiş DNS/TLS kayıtları gibi sağlanan girdi verilerini kullanarak, karşılık gelen daha fazla alan adını doğru biçimde sentezler ve DNS taraması sırasında toplanan bilgilere dayanarak bunları döngü içinde daha da genişletir.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Bucket Kaba Kuvveti**
 
-**Alt alan adlarını** ararken bunların herhangi bir tür **bucket'a** **yönlenip yönlenmediğine** dikkat edin, bu durumda [**izinleri kontrol edin**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+**Alt alan adlarını** ararken, bunların herhangi bir **bucket** türüne **yönlendirilip yönlendirilmediğine** dikkat edin, bu durumda [**izinleri kontrol edin**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Ayrıca, bu noktada kapsam içindeki tüm alan adlarını biliyor olacağınızdan, olası bucket adlarını kaba kuvvetle tahmin etmeye ve izinleri kontrol etmeye [**çalışın**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**İzleme**
@@ -617,7 +617,7 @@ Belirli bir IP adresine yönlenen alan adlarını [**hakip2host**](https://githu
 Lütfen bunun **web uygulamalarını keşfetmeye yönelik** olduğunu unutmayın; bu nedenle (kapsam **izin veriyorsa** ) **güvenlik açığı taraması** ve **port taraması** da yapmalısınız.
 
 **Hızlı bir yöntem** bulmak için **açık portları** **web** sunucularıyla ilişkili olarak keşfetmekte kullanarak [**masscan** burada bulunabilir](../pentesting-network/index.html#http-port-discovery).\
-Web sunucularını aramak için kullanabileceğiniz bir diğer kullanışlı araç [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) ve [**httpx**](https://github.com/projectdiscovery/httpx). Yalnızca bir alan adı listesi verin; araç 80 (http) ve 443 (https) bağlantı noktalarına bağlanmayı dener. Ayrıca başka bağlantı noktalarını denemesini de belirtebilirsiniz:
+Web sunucularını aramak için kullanabileceğiniz bir başka kullanışlı araç [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) ve [**httpx**](https://github.com/projectdiscovery/httpx). Yalnızca bir alan adı listesi verin; araç 80 (http) ve 443 (https) bağlantı noktalarına bağlanmayı dener. Ayrıca başka bağlantı noktalarını denemesini de belirtebilirsiniz:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 Kapsam dahilindeki **tüm web sunucularını** (şirkete ait **IP'ler** ile tüm **alan adları** ve **alt alan adları** arasında) keşfettiğinize göre, muhtemelen **nereden başlayacağınızı bilmiyorsunuzdur**. Öyleyse işi basitleştirelim ve hepsinin ekran görüntülerini alarak başlayalım. Yalnızca **ana sayfaya** **göz atarak** , **savunmasız** olma **olasılığı** daha yüksek olan **garip** uç noktaları bulabilirsiniz.
 
-Bu öneriyi uygulamak için [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) veya [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
+Önerilen fikri uygulamak için [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) veya [**webscreenshot**](https://github.com/maaaaz/webscreenshot) kullanabilirsiniz.
 
 Ayrıca, tüm **ekran görüntülerini** tarayıp **hangilerinin muhtemelen güvenlik açıkları içerdiğini** söylemesi için [**eyeballer**](https://github.com/BishopFox/eyeballer) aracını kullanabilirsiniz.
 
@@ -644,7 +644,7 @@ Ayrıca **kovalarda yaygın olarak kullanılan sözcüklerden** oluşan sözcük
 
 Ardından, bu sözcüklerle **permütasyonlar** oluşturun (daha fazla bilgi için [**İkinci Tur DNS Kaba Kuvvet Saldırısı**](#second-dns-bruteforce-round) bölümüne bakın).
 
-Ortaya çıkan sözcük listeleriyle [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **veya** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Elde edilen sözcük listeleriyle [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **veya** [**S3Scanner**](https://github.com/sa7mon/S3Scanner) gibi araçları kullanabilirsiniz.
 
 Bulut varlıklarını ararken **AWS'de yalnızca kovalara bakmamanız** gerektiğini unutmayın.
 
@@ -696,7 +696,7 @@ Kuruluşta arama yapabileceğiniz olası **GitHub dork'ları** için [GitHub dor
 Bazen saldırganlar ya da çalışanlar **şirket içeriğini bir paste sitesinde yayımlar**. Bu içerik **hassas bilgiler** içerebilir de içermeyebilir de; ancak bunu aramak oldukça ilgi çekicidir.\
 Aynı anda 80'den fazla paste sitesinde arama yapmak için [**Pastos**](https://github.com/carlospolop/Pastos) aracını kullanabilirsiniz.
 
-### <span class="translation-source-anchor" id="google-dorks"></span>Google arama hileleri
+### <span class="translation-source-anchor" id="google-dorks"></span>Google Dork'ları
 
 Eskimeyen Google dork'ları, **orada olmaması gereken ifşa edilmiş bilgileri bulmak** için her zaman işe yarar. Tek sorun, [**google-hacking-database**](https://www.exploit-db.com/google-hacking-database) içinde elle çalıştıramayacağınız **binlerce** olası sorgunun bulunması. Bu yüzden en sevdiğiniz 10 tanesini seçebilir ya da **şunun gibi bir araç** [**Gorks**](https://github.com/carlospolop/Gorks) **hepsini çalıştırmak için** kullanabilirsiniz.
 

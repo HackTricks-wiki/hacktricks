@@ -4,7 +4,7 @@
 
 ## <span class="translation-source-anchor" id="methodology"></span>Metodoloji
 
-1. Kurbanı keşfedin
+1. Kurban hakkında keşif yapma
    1. **kurbanın etki alanını** seçin.
    2. Kurbanın kullandığı **oturum açma portallarını arayarak** temel bir web keşfi yapın ve hangisini **taklit** edeceğinize **karar verin**.
    3. **OSINT** kullanarak **e-posta adreslerini bulun**.
@@ -433,7 +433,7 @@ phishing-documents.md
 
 Önceki saldırı oldukça zekicedir; gerçek bir web sitesini taklit eder ve kullanıcının girdiği bilgileri toplarsınız. Ne yazık ki kullanıcı doğru parolayı girmediyse veya taklit ettiğiniz uygulamada 2FA yapılandırılmışsa, **bu bilgiler kandırılan kullanıcıyı taklit etmenizi sağlamaz**.
 
-[**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) gibi araçlar ve [**muraena**](https://github.com/muraenateam/muraena) kullanışlıdır. Bu araç, MitM benzeri bir saldırı gerçekleştirmenizi sağlar. Temel olarak saldırı şu şekilde işler:
+[**evilginx2**](https://github.com/kgretzky/evilginx2) gibi araçlar burada işe yarar: [**CredSniper**](https://github.com/ustayready/CredSniper) ve [**muraena**](https://github.com/muraenateam/muraena). Bu araç, MitM benzeri bir saldırı gerçekleştirmenizi sağlar. Temel olarak saldırı şu şekilde işler:
 
 1. Gerçek web sayfasının giriş formunu **taklit edersiniz** .
 2. Kullanıcı **kimlik bilgilerini** sahte sayfanıza **gönderir** ve araç bunları gerçek web sayfasına ileterek kimlik bilgilerinin işe yarayıp yaramadığını **kontrol eder**.
@@ -631,7 +631,7 @@ fetch("https://llm.example/v1/chat",{method:"POST",body:JSON.stringify({messages
 - Statik yük yoktur; kötü amaçlı JS yalnızca sayfa işlendikten sonra bulunur.
 - Belirlenimci olmayan üretimler, her oturumda **benzersiz** bilgi hırsızları oluşturur.
 
-**Algılama fikirleri**
+**Tespit fikirleri**
 - JS etkinleştirilmiş sanal alanlar çalıştırın; LLM yanıtlarından kaynaklanan **çalışma zamanında `eval`/dinamik betik oluşturma** davranışlarını işaretleyin.
 - LLM API'lerine yapılan ön uç POST isteklerini ve hemen ardından döndürülen metin üzerinde `eval`/`Function` kullanımını araştırın.
 - İstemci trafiğinde izin verilmeyen LLM etki alanlarının ardından kimlik bilgisi POST'ları görülmesi durumunda uyarı verin.

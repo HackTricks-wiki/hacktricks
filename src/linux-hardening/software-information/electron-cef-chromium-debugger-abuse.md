@@ -66,7 +66,7 @@ PAGE_WS=$(curl -s http://127.0.0.1:9222/json/list | jq -r '[.[] | select(.type==
 
 ### Tarayıcılar, WebSocket'ler ve aynı kaynak ilkesi <a href="#browsers-websockets-and-same-origin-policy" id="browsers-websockets-and-same-origin-policy"></a>
 
-Bir web tarayıcısında açılan web siteleri, tarayıcı güvenlik modeli kapsamında WebSocket ve HTTP istekleri gönderebilir. **İlk bir HTTP bağlantısı** , **benzersiz bir hata ayıklama oturumu kimliği edinmek** için gereklidir. **Aynı kaynak ilkesi** , web sitelerinin **bu HTTP bağlantısını** kurmasını **engeller** . Ek güvenlik için [**DNS yeniden bağlama saldırılarına**](https://en.wikipedia.org/wiki/DNS_rebinding)**,** Node.js, bağlantıdaki **'Host' başlıklarının** ya bir **IP adresi** belirtmesini ya da tam olarak **`localhost`** belirtmesini doğrular.<sup>[[4]](#references)</sup>
+Bir web tarayıcısında açılan web siteleri, tarayıcı güvenlik modeli kapsamında WebSocket ve HTTP istekleri gönderebilir. **İlk bir HTTP bağlantısı** , **benzersiz bir hata ayıklama oturumu kimliği edinmek** için gereklidir. **Aynı kaynak ilkesi** , web sitelerinin **bu HTTP bağlantısını** kurmasını **engeller** . [**DNS yeniden bağlama saldırılarına**](https://en.wikipedia.org/wiki/DNS_rebinding) karşı ek güvenlik için, Node.js, bağlantının **'Host' üst bilgilerinin** ya bir **IP adresi** ya da tam olarak **`localhost`** belirttiğini doğrular.<sup>[[4]](#references)</sup>
 
 > [!TIP]
 > Bu **güvenlik önlemi, denetleyicinin** **yalnızca bir HTTP isteği göndererek** istismar edilip kod çalıştırılmasını önler (bu, bir SSRF güvenlik açığı istismar edilerek yapılabilir).<sup>[[4]](#references)</sup>

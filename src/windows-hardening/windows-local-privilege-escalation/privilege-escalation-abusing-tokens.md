@@ -156,7 +156,7 @@ Modern Windows'ta `SeDebugPrivilege`'in genellikle **korumasız SYSTEM süreçle
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>Belleği döküm olarak al
 
-Bir sürecin **belleğini yakalamak** için [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) içindeki [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump)'ı kullanabilirsiniz. Özellikle bu durum, kullanıcı sisteme başarıyla giriş yaptıktan sonra kullanıcı kimlik bilgilerini depolamaktan sorumlu olan **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** işlemi için geçerli olabilir, kullanıcı sisteme başarıyla giriş yaptıktan sonra kullanıcı kimlik bilgilerini depolamaktan sorumludur.
+Bir sürecin **belleğini yakalamak** için [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) içindeki [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump)'ı kullanabilirsiniz. Özellikle bu, bir kullanıcı sisteme başarıyla giriş yaptıktan sonra kullanıcı kimlik bilgilerini depolamaktan sorumlu olan **Yerel Güvenlik Yetkilisi Alt Sistem Hizmeti (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)) işlemi için geçerli olabilir.
 
 Parolaları elde etmek için bu dökümü daha sonra mimikatz ile yükleyebilirsiniz:
 
@@ -173,8 +173,8 @@ mimikatz # sekurlsa::logonpasswords
 
 Bir `NT SYSTEM` kabuğu edinmek istiyorsanız şunları kullanabilirsiniz:
 
-- [**SeDebugPrivilege-Exploit (C++)**](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
-- [**SeDebugPrivilegePoC (C#)**](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
+- [**SeDebugPrivilege Açığı (C++)**](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
+- [**SeDebugPrivilege PoC (C#)**](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
 - [**psgetsys.ps1 (PowerShell betiği)**](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
 
 ```bash
