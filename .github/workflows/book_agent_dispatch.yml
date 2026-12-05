@@ -39,11 +39,22 @@ jobs:
             const feed = {owner: 'HackTricks-wiki', repo: 'HackTricks-Feed'};
             const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
             async function dispatch(workflow_id, number, dry_run = false) {
-              await github.rest.actions.createWorkflowDispatch({
-                ...feed, workflow_id, ref: 'main',
-                inputs: {repo: `${source.owner}/${source.repo}`, pr: String(number), dry_run: String(dry_run)},
-                headers: {authorization: `Bearer ${process.env.FEED_DISPATCH_TOKEN}`}
-              });
+              const response = await fetch(
+                `https://api.github.com/repos/${feed.owner}/${feed.repo}/actions/workflows/${workflow_id}/dispatches`,
+                {
+                  method: 'POST',
+                  headers: {
+                    authorization: `Bearer ${process.env.FEED_DISPATCH_TOKEN}`,
+                    accept: 'application/vnd.github+json',
+                    'x-github-api-version': '2022-11-28'
+                  },
+                  body: JSON.stringify({
+                    ref: 'main',
+                    inputs: {repo: `${source.owner}/${source.repo}`, pr: String(number), dry_run: String(dry_run)}
+                  })
+                }
+              );
+              if (!response.ok) throw new Error(`Feed dispatch failed with HTTP ${response.status}`);
               core.info(`Dispatched ${workflow_id} for ${source.owner}/${source.repo}#${number}`);
             }
             async function inspect(number, waitForMergeability) {
