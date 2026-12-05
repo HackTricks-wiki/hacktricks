@@ -885,7 +885,7 @@ sid-history-injection.md
 
 O contêiner Sites da NC de Configuração inclui informações sobre os sites de todos os computadores associados ao domínio na floresta do AD. Com privilégios SYSTEM em qualquer DC, os invasores podem vincular GPOs aos sites do DC raiz. Essa ação pode comprometer o domínio raiz, manipulando as políticas aplicadas a esses sites.
 
-Para informações detalhadas, consulte pesquisas sobre [Como contornar a filtragem de SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Para informações aprofundadas, pode-se consultar pesquisas sobre [como contornar a filtragem de SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Para um fluxo de trabalho prático de vinculação de sites a partir de um DC filho, consulte [vinculação de GPOs de sites entre domínios](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Comprometer qualquer gMSA na floresta**
 
@@ -1105,4 +1105,5 @@ Se quiser detectar técnicas comuns de ataque a AD, **não confie apenas em arte
 - [17] [Um ACE na manga: projetando backdoors de DACL do Active Directory](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [Código-fonte do módulo pre2k do NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - atributo msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - Pirata do HTB](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf - HTB Pirata](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
