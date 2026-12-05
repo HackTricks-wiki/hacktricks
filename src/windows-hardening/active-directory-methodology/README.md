@@ -885,7 +885,7 @@ sid-history-injection.md
 
 Το κοντέινερ Sites του Configuration NC περιλαμβάνει πληροφορίες για τις τοποθεσίες όλων των υπολογιστών που είναι συνδεδεμένοι σε τομέα μέσα στο δάσος AD. Έχοντας δικαιώματα SYSTEM σε οποιονδήποτε DC, οι εισβολείς μπορούν να συνδέσουν GPO με τις τοποθεσίες του ριζικού DC. Αυτή η ενέργεια μπορεί να θέσει σε κίνδυνο τον ριζικό τομέα, μέσω της τροποποίησης των πολιτικών που εφαρμόζονται σε αυτές τις τοποθεσίες.
 
-Για αναλυτικές πληροφορίες, μπορείτε να εξετάσετε έρευνες σχετικά με την [παράκαμψη του φιλτραρίσματος SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Για πιο εμπεριστατωμένες πληροφορίες, μπορείτε να ανατρέξετε στην έρευνα σχετικά με την [Παράκαμψη του φιλτραρίσματος SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Για μια πρακτική διαδικασία σύνδεσης τοποθεσιών από έναν θυγατρικό DC, ανατρέξτε στη [σύνδεση GPO τοποθεσίας μεταξύ τομέων](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Παραβίαση οποιουδήποτε gMSA στο δάσος**
 
@@ -1105,4 +1105,5 @@ ldap-signing-and-channel-binding.md
 - [17] [Ένας ACE στο μανίκι: Σχεδιασμός κερκόπορτων DACL στο Active Directory](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [Πηγαίος κώδικας της ενότητας pre2k του NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - χαρακτηριστικό msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - HTB Πειρατής](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
