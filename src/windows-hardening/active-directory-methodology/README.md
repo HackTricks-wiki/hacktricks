@@ -885,7 +885,7 @@ Dit is noodsaaklik om te verstaan hoe die Configuration Naming Context (NC) uitg
 
 Die Sites-houer van die Configuration NC bevat inligting oor die werwe van alle domeingekoppelde rekenaars binne die AD-woud. Aanvallers wat met SYSTEM-voorregte op enige DC werk, kan GPO's aan die wortel-DC-werwe koppel. Hierdie handeling kan die worteldomein in gevaar stel deur beleide wat op hierdie werwe toegepas word, te manipuleer.
 
-Vir diepgaande inligting kan jy navorsing oor [Om SID-filtrering te omseil](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) raadpleeg.<sup>[[12]](#references)</sup>
+Vir in-diepte-inligting kan ’n mens navorsing oor [SID-filtering omseil](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) raadpleeg.<sup>[[12]](#references)</sup> Vir ’n praktiese werksvloei vir werfskakels vanaf ’n kind-DC, sien [GPO-skakeling oor domeingrense heen vir werwe](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Kompromitteer enige gMSA in die woud**
 
@@ -1106,3 +1106,4 @@ As jy algemene AD-taktieke wil opspoor, **moenie net staatmaak op artefakte wat 
 - [18] [Bronkode van die NetExec pre2k-module](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - msDS-GroupMSAMembership-kenmerk](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf - HTB Seerower](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}

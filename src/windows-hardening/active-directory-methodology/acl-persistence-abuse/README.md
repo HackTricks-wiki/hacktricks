@@ -323,6 +323,22 @@ Moenie aanneem dat die sinkronisering van ’n rekeningwagwoord na ’n skyndome
 
 Korreleer veranderinge aan `gPCFileSysPath` of `gPLink` met GPO-weergaweveranderinge en nuwe Immediate/Scheduled Task-XML. Ondersoek skakels na onverwagte naamkontekste, UNC-gashere buite die goedgekeurde DC/SYSVOL-stel, DNS-rekords wat masjienrekeningname herlei, LDAP/CIFS-dienskaartjies vir ongewone masjienrekeninge, en veranderinge aan `msDS-SupportedEncryptionTypes` wat RC4 aktiveer.<sup>[[15]](#references)</sup>
 
+### <span class="translation-source-anchor" id="cross-domain-site-gpo-linking-from-a-child-dc"></span>Skakeldomein-werfkoppelings vanaf ’n kind-DC
+
+AD-werfobjekte is in die boswye Configuration-benamingskonteks, nie in ’n domein-OU nie. As jy **SYSTEM op ’n skryfbare kinddomein-DC** beheer, kan jy ’n werf se `gPLink` deur daardie DC se plaaslike Configuration-replika skryf. ’n GPO wat in die kinddomein gehuisves word, kan dan rekenaars in ander domeine bereik wat op die werf geleë is, insluitend ’n worteldomein-DC. Dit berus nie op die inspuiting van SID’s oor die vertrouensverhouding nie. Dit verskil van ’n gedelegeerde `WriteGPLink`-ACE op die werf: ’n kinddomeinadministrateur se token alleen is nie die vereiste sekuriteitskonteks nie.<sup>[[19]](#references)[[20]](#references)</sup>
+
+Bepaal die teiken-DC se werf met `Get-ADDomainController -Filter * -Server root.example | Select-Object HostName,Site`.<sup>[[23]](#references)</sup> Berei ’n kinddomein-GPO voor met ’n **rekenaarkant-** handeling, soos die Onmiddellike taak wat [hierbo](#abuse-gpo---new-gpoimmediatetask) beskryf word. GroupPolicyBackdoor kan ’n taak met ’n rekenaarnaamfilter invoeg, wat beperk watter gashere op die werf dit uitvoer.<sup>[[20]](#references)[[22]](#references)</sup> Bevestig dat die teikenrekenaar **Lees** - en **Pas Groepbeleid toe** -regte op die kinddomein-GPO het en dit via LDAP en SMB by sy GPC/GPT kan uitkom.<sup>[[20]](#references)[[24]](#references)</sup>
+
+Rig vanuit ’n dop wat as SYSTEM loop **op die kind-DC** `New-GPLink` met `-Server` op dieselfde DC. Sonder hierdie oorheersing kan die cmdlet ’n ander DC kontak, waar die kind-DC se plaaslike SYSTEM-SID geen gesag het om na die werf te skryf nie. Spesifiseer `-Domain` sodat die cmdlet die GPO in die kinddomein kan opspoor.<sup>[[19]](#references)[[21]](#references)</sup>
+
+```powershell
+$siteDN = 'CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=root,DC=example'
+New-GPLink -Name 'Controlled-Child-GPO' -Target $siteDN -Domain child.root.example -Server child-dc.child.root.example
+Get-ADObject -Identity $siteDN -Server child-dc.child.root.example -Properties gPLink | Select-Object -ExpandProperty gPLink
+```
+
+Wag vir replikasie van die Configuration-partisie en beleidverversing, en verifieer dan die **resulterende beleid op die teiken-DC**, nie net die `gPLink`-waarde nie. Die pad misluk as die teiken nie toegang tot die kinderdomein-GPO kan kry nie of uitgefiltreer word. Vir die konteks van die vertrouensgrens, sien [eskalering van bosvoorregte](../#exploit-writeable-configuration-nc).<sup>[[19]](#references)[[20]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="writegplink--unc-path-hijacking-arp-spoofing"></span>WriteGPLink + UNC-padkaping (ARP-spoofing)
 
 `WriteGPLink` oor ’n OU/domein laat jou toe om die `gPLink`-kenmerk van die teikenhouer te wysig en **’n bestaande GPO af te dwing** sonder om die GPO self te wysig. Dit raak interessant wanneer die gekoppelde GPO reeds na afgeleë inhoud via **UNC-paaie** verwys (`\\HOST\share\...`), omdat geverifieerde gebruikers **SYSVOL** kan lees en vanlyn na herbruikbare beleide kan soek.<sup>[[11]](#references)</sup>
@@ -469,3 +485,10 @@ Notes:
 - [16] [Synacktiv GPOddity](https://github.com/synacktiv/GPOddity)
 - [17] [Synacktiv OUned](https://github.com/synacktiv/OUned)
 - [18] [HTB: Hercules — OU-beweging en misbruik van geërfde ACL’s](https://0xdf.gitlab.io/2026/09/21/htb-hercules.html)
+- [19] [SID-filter as sekuriteitsgrens tussen domeine? (Deel 4) - GPO-aanval op ’n werf](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [20] [Werf ongekaart: Active Directory-werwe opspoor en aanval](https://www.synacktiv.com/en/publications/site-unseen-enumerating-and-attacking-active-directory-sites)
+- [21] [New-GPLink - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps)
+- [22] [GroupPolicyBackdoor](https://github.com/synacktiv/GroupPolicyBackdoor)
+- [23] [Get-ADDomainController - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller?view=windowsserver2025-ps)
+- [24] [Groepbeleidomvang in Windows - Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+{{#include ../../../banners/hacktricks-training.md}}
