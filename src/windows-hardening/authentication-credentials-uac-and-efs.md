@@ -61,7 +61,7 @@ C:\windows\tracing
   - Zum Beispiel **`<FilePathCondition Path="%OSDRIVE%*\allowed*"/>`** können Sie an beliebiger Stelle einen **Ordner namens `allowed`** erstellen, und er wird zugelassen.
   - Organisationen konzentrieren sich außerdem häufig darauf, die ausführbare Datei **`%System32%\WindowsPowerShell\v1.0\powershell.exe` zu blockieren**, vergessen dabei aber die **anderen** [**Speicherorte ausführbarer PowerShell-Dateien**](https://www.powershelladmin.com/wiki/PowerShell_Executables_File_System_Locations), etwa `%SystemRoot%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe` oder `PowerShell_ISE.exe`.
 - **Die DLL-Erzwingung ist nur sehr selten aktiviert** , da sie ein System zusätzlich belasten kann und umfangreiche Tests erforderlich sind, um sicherzustellen, dass nichts beschädigt wird. Daher können **DLLs als Hintertüren dazu beitragen, AppLocker zu umgehen**.
-- Mit [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) oder [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) können Sie **Powershell** -Code in jedem Prozess ausführen und AppLocker umgehen. Weitere Informationen finden Sie unter: [https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode).<sup>[[1]](#references)</sup>
+- Mit [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) oder [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) können Sie **Powershell** -Code in jedem Prozess ausführen und AppLocker umgehen. Weitere Informationen finden Sie [https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode).<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="credentials-storage"></span>Anmeldeinformationsspeicher
 
@@ -186,7 +186,7 @@ Informationen zur Offline-Ableitung von Kennwörtern nach Offenlegung des KDS-St
 
 ![https://cube0x0.github.io/Relaying-for-gMSA/](../images/asd1.png)<sup>[[3]](#references)</sup>
 
-Dieses Kennwort können Sie mit [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**
+Sie können dieses Passwort mit [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader) auslesen:
 
 ```
 /GMSAPasswordReader --AccountName jkohler

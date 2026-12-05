@@ -383,7 +383,7 @@ Für die Interaktion mit kdebug über einen eigenen Client sind dies üblicherwe
 - Den Puffer mit KERN_KDREADTR auslesen
 - Um jeden Thread seinem Prozess zuzuordnen, KERN_KDTHRMAP aufrufen.
 
-Um diese Informationen zu erhalten, können Sie das Apple-Tool **`trace`** oder das benutzerdefinierte Tool [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html). verwenden.
+Um diese Informationen zu erhalten, kann das Apple-Tool **`trace`** oder das benutzerdefinierte Tool [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html) verwendet werden.
 
 **Beachten Sie, dass Kdebug immer nur einem Nutzer gleichzeitig zur Verfügung steht.** Daher kann immer nur ein Tool mit k-debug-Unterstützung gleichzeitig ausgeführt werden.
 
@@ -665,7 +665,7 @@ Verhindern Sie beim Fuzzing unter macOS, dass der Mac in den Ruhezustand wechsel
 
 Wenn du über eine SSH-Verbindung fuzzst, solltest du sicherstellen, dass die Sitzung nicht abbricht. Ändere dazu die Datei sshd_config wie folgt:
 
-- TCPKeepAlive Yes
+- TCPKeepAlive Ja
 - ClientAliveInterval 0
 - ClientAliveCountMax 0
 

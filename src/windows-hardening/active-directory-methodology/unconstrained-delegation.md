@@ -32,7 +32,7 @@ Rubeus.exe dump
 Rubeus.exe monitor /interval:10 [/filteruser:<username>] #Check every 10s for new TGTs
 ```
 
-Laden Sie das Ticket des Administrators (oder des kompromittierten Benutzers) mit **Mimikatz** oder **Rubeus für** [**Pass the Ticket**](pass-the-ticket.md).\
+Laden Sie das Ticket des Administrators (oder des Opfers) mit **Mimikatz** oder **Rubeus für einen** [**Pass the Ticket**](pass-the-ticket.md) in den Speicher.\
 Weitere Informationen: [https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)<sup>[[2]](#references)</sup>\
 [**Weitere Informationen zur uneingeschränkten Delegierung auf ired.team.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)<sup>[[2]](#references)[[3]](#references)</sup>
 

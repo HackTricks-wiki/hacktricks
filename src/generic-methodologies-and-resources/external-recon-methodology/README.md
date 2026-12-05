@@ -69,7 +69,7 @@ An diesem Punkt kennen wir **alle Assets im Scope**. Wenn es Ihnen erlaubt ist, 
 Außerdem können Sie [**Portscans**](../pentesting-network/index.html#discovering-hosts-from-the-outside) durchführen **oder Dienste wie** Shodan, Censys, oder ZoomEye verwenden, **um** offene Ports **zu finden. Je nachdem, was Sie entdecken, sollten Sie** in diesem Buch nachlesen, wie Sie verschiedene möglicherweise laufende Dienste pentesten.\
 **Erwähnenswert ist außerdem, dass Sie Listen mit** Standardbenutzernamen **und** Passwörtern **erstellen und versuchen können, Dienste mit** [https://github.com/x90skysn3k/brutespray](https://github.com/x90skysn3k/brutespray) durch Brute-Force-Angriffe zu kompromittieren.
 
-## Domains
+## <span class="translation-source-anchor" id="domains"></span>Domänen
 
 > Wir kennen alle Unternehmen im Scope und ihre Assets. Nun ist es an der Zeit, die Domains im Scope zu finden.
 
@@ -77,7 +77,7 @@ _Bitte beachten Sie, dass Sie mit den im Folgenden vorgeschlagenen Techniken auc
 
 Zunächst sollten Sie nach der/den **Hauptdomain(s)** jedes Unternehmens suchen. Bei _Tesla Inc._ wäre das beispielsweise _tesla.com_.
 
-### **Reverse DNS**
+### **Reverse-DNS**
 
 Nachdem Sie die IP-Adressbereiche der Domains ermittelt haben, können Sie für diese IP-Adressen **Reverse-DNS-Abfragen** durchführen, um weitere zum Scope gehörende Domains zu finden. Verwenden Sie einen DNS-Server des Opfers oder einen bekannten DNS-Server (1.1.1.1, 8.8.8.8).
 
@@ -373,7 +373,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** Ruft für eine beliebige Domain bekannte URLs aus AlienVaults Open Threat Exchange, der Wayback Machine und Common Crawl ab.
+- [**gau**](https://github.com/lc/gau): Ruft für eine angegebene Domain bekannte URLs aus AlienVaults Open Threat Exchange, der Wayback Machine und Common Crawl ab.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -473,7 +473,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Nachdem du mithilfe offener Quellen und durch Brute-Force Subdomains gefunden hast, kannst du daraus Varianten generieren, um noch weitere zu entdecken. Dafür eignen sich mehrere Tools:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Erzeugt Permutationen aus Domains und Subdomains.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Erzeugt Permutationen aus den Domains und Subdomains.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -486,7 +486,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Erzeugt anhand der Domains und Subdomains Permutationen. Wenn keine Datei mit Permutationen angegeben ist, verwendet gotator eine eigene.
+- [**gotator**](https://github.com/Josue87/gotator): Erzeugt Permutationen aus den Domains und Subdomains. Wenn keine Datei mit Permutationen angegeben ist, verwendet gotator eine eigene.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -507,7 +507,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Ausgehend von einer Domain **generiert es Namen für mögliche neue Subdomains** , basierend auf angegebenen Mustern, um weitere Subdomains zu entdecken.
+- [**alterx**](https://github.com/projectdiscovery/alterx): Basierend auf einer Domain **generiert es neue potenzielle Subdomain-Namen** , die den angegebenen Mustern entsprechen, um weitere Subdomains zu entdecken.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Intelligente Generierung von Permutationen
 
@@ -519,7 +519,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ ist ein Fuzzer für Subdomain-Brute-Force-Angriffe, gekoppelt mit einem immens einfachen, aber effektiven, durch DNS-Antworten gesteuerten Algorithmus. Es nutzt bereitgestellte Eingabedaten, etwa eine eigens zusammengestellte Wortliste oder historische DNS-/TLS-Datensätze, um weitere passende Domainnamen präzise zu generieren und sie anhand der während des DNS-Scans gesammelten Informationen in einer Schleife weiter auszubauen.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ ist ein Brute-Force-Fuzzer für Subdomains, der mit einem immens einfachen, aber effektiven, DNS-antwortgesteuerten Algorithmus kombiniert wird. Es nutzt bereitgestellte Eingabedaten, etwa eine eigens zusammengestellte Wortliste oder historische DNS-/TLS-Datensätze, um weitere passende Domainnamen präzise zu generieren und sie anhand der während des DNS-Scans gesammelten Informationen in einer Schleife weiter auszubauen.
 
 ```
 echo www | subzuf facebook.com
@@ -575,7 +575,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Bucket-Brute-Force**
 
-Achten Sie bei der Suche nach **Subdomains** darauf, ob sie auf eine Art **Bucket** **verweist**, und prüfen Sie in diesem Fall [**die Berechtigungen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Achte bei der Suche nach **Subdomains** darauf, ob sie auf eine Art von **Bucket** **verweisen** , und [**überprüfe in diesem Fall die Berechtigungen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Da Sie zu diesem Zeitpunkt alle Domains innerhalb des Geltungsbereichs kennen, versuchen Sie, [**mögliche Bucket-Namen per Brute-Force zu ermitteln und die Berechtigungen zu prüfen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**Überwachung**
@@ -616,7 +616,7 @@ Bei den vorherigen Schritten haben Sie wahrscheinlich bereits eine **Aufklärung
 Bitte beachten Sie, dass dies auf die **Suche nach Webanwendungen ausgerichtet** ist. Daher sollten Sie auch **die Schwachstellen** und **offenen Ports** scannen (**sofern der Scope dies erlaubt** ).
 
 Eine **schnelle Methode** , um **offene Ports** von **Web** -Servern zu entdecken, bei der [**masscan** zum Einsatz kommt, finden Sie hier](../pentesting-network/index.html#http-port-discovery).\
-Ein weiteres praktisches Tool zum Auffinden von Webservern ist [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) und [**httpx**](https://github.com/projectdiscovery/httpx). Sie übergeben einfach eine Liste von Domains, und das Tool versucht, eine Verbindung zu Port 80 (HTTP) und 443 (HTTPS) herzustellen. Zusätzlich können Sie weitere Ports angeben, die getestet werden sollen:
+Ein weiteres praktisches Tool zum Auffinden von Webservern ist [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) und [**httpx**](https://github.com/projectdiscovery/httpx). Sie übergeben einfach eine Liste von Domains, und das Tool versucht, eine Verbindung zu Port 80 (HTTP) und 443 (HTTPS) herzustellen. Zusätzlich können Sie weitere Ports angeben, die getestet werden sollen:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -627,7 +627,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 Nachdem Sie **alle Webserver** im Scope gefunden haben (unter den **IPs** des Unternehmens sowie allen **Domains** und **Subdomains**), wissen Sie wahrscheinlich **nicht, wo Sie anfangen sollen**. Machen wir es also einfach und erstellen zunächst von allen Bildschirmfotos. Schon ein **Blick** auf die **Hauptseite** kann **seltsame** Endpunkte aufdecken, die eher **anfällig** für **Schwachstellen** sind.
 
-Um die vorgeschlagene Idee umzusetzen, können Sie [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) oder [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
+Zur Umsetzung der vorgeschlagenen Idee können Sie [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) oder [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
 
 Außerdem können Sie anschließend mit [**eyeballer**](https://github.com/BishopFox/eyeballer) alle **Bildschirmfotos** auswerten lassen, um herauszufinden, **welche wahrscheinlich Schwachstellen enthalten** und welche nicht.
 
@@ -643,7 +643,7 @@ Sie benötigen außerdem Wortlisten mit **häufig in Buckets verwendeten Wörter
 
 Anschließend sollten Sie aus diesen Wörtern **Permutationen** erzeugen (weitere Informationen finden Sie unter [**DNS-Brute-Force in der zweiten Runde**](#second-dns-bruteforce-round)).
 
-Mit den daraus erstellten Wortlisten können Sie Tools wie [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **oder** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Mit den daraus entstandenen Wortlisten können Sie Tools wie [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **oder** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Denken Sie daran: Bei der Suche nach Cloud-Assets sollten Sie **nach mehr als nur Buckets in AWS suchen**.
 

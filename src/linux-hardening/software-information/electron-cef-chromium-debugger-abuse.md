@@ -66,7 +66,7 @@ Stelle beispielsweise mit `websocat "$BROWSER_WS"` eine Verbindung her und sende
 
 ### Browser, WebSockets und Same-Origin-Policy <a href="#browsers-websockets-and-same-origin-policy" id="browsers-websockets-and-same-origin-policy"></a>
 
-Websites, die in einem Webbrowser geöffnet sind, können im Rahmen des Browser-Sicherheitsmodells WebSocket- und HTTP-Anfragen stellen. Eine **initiale HTTP-Verbindung** ist erforderlich, um eine **eindeutige Debugger-Sitzungs-ID abzurufen**. Die **Same-Origin-Policy** **verhindert** , dass Websites **diese HTTP-Verbindung** herstellen können. Zum zusätzlichen Schutz vor [**DNS-Rebinding-Angriffen**](https://en.wikipedia.org/wiki/DNS_rebinding)**,** prüft Node.js, ob die **„Host“-Header** der Verbindung entweder eine **IP-Adresse** angeben oder genau **`localhost`** .<sup>[[4]](#references)</sup>
+Websites, die in einem Webbrowser geöffnet sind, können im Rahmen des Browser-Sicherheitsmodells WebSocket- und HTTP-Anfragen stellen. Eine **initiale HTTP-Verbindung** ist erforderlich, um eine **eindeutige Debugger-Sitzungs-ID abzurufen**. Die **Same-Origin-Policy** **verhindert** , dass Websites **diese HTTP-Verbindung** herstellen können. Für zusätzliche Sicherheit vor [**DNS-Rebinding-Angriffen**](https://en.wikipedia.org/wiki/DNS_rebinding) prüft Node.js, ob die **„Host“-Header** für die Verbindung entweder eine **IP-Adresse** oder exakt **`localhost`** angeben.<sup>[[4]](#references)</sup>
 
 > [!TIP]
 > Diese **Sicherheitsmaßnahme verhindert, dass der Inspector zum Ausführen von Code missbraucht wird** , indem **einfach eine HTTP-Anfrage gesendet wird** (was durch Ausnutzen einer SSRF-Schwachstelle möglich wäre).<sup>[[4]](#references)</sup>

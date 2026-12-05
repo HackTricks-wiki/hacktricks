@@ -6,7 +6,7 @@ Wenn du Fragen zu einer dieser Shells hast, kannst du sie mit [explainshell](htt
 
 ## <span class="translation-source-anchor" id="full-tty"></span>Vollständiges TTY
 
-**Sobald Sie eine Reverse-Shell erhalten haben**[ **lesen Sie diese Seite, um ein vollständiges TTY zu erhalten**](full-ttys.md).
+**Sobald du eine Reverse-Shell erhältst**[ **lies diese Seite, um ein vollständiges TTY zu erhalten**](full-ttys.md).
 
 Die unten zusammengestellten grundlegenden Reverse-Shell-Payloads sind auch in den Cheat Sheets von HighOn.Coffee und PayloadsAllTheThings dokumentiert. Prüfen Sie vor der Auswahl, ob der Interpreter und die benötigten Hilfsprogramme auf dem Zielsystem verfügbar sind.<sup>[[1]](#references)[[4]](#references)</sup>
 

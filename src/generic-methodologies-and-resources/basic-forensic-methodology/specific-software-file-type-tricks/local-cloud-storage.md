@@ -65,7 +65,7 @@ Außerdem benötigen Sie zum Entschlüsseln der Datenbanken noch Folgendes:<sup>
 - Die **DPAPI-Masterschlüssel**: Sie befinden sich in `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - Den **Benutzernamen** und das **Passwort** des Windows-Benutzers
 
-Anschließend können Sie das Tool [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:** verwenden
+Dann können Sie das Tool [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html) verwenden:
 
 ![Google Drive – Dropbox: Anschließend können Sie das Tool DataProtectionDecryptor verwenden](<../../../images/image (443).png>)
 

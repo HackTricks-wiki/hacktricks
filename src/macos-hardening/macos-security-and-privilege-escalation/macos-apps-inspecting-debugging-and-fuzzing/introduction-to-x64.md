@@ -69,7 +69,7 @@ x64-Befehle bieten eine umfangreiche Auswahl, sind mit älteren x86-Befehlen kom
 
 ### <span class="translation-source-anchor" id="syscalls"></span>Systemaufrufe
 
-Es gibt verschiedene Klassen von Systemaufrufen; [**hier findest du sie**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Es gibt verschiedene Klassen von Systemaufrufen. [**Hier findest du sie**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Es gibt verschiedene Klassen von Systemaufrufen; [**hier findest du sie**](https
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Die Nummer jedes Systemaufrufs findest du dann [**unter dieser URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Die Nummer jedes Systemaufrufs findest du dann [**unter dieser URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

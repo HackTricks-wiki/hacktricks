@@ -8,7 +8,7 @@ macOS verwendet das ausführbare Format **Mach-O** . Eine **Universal**- oder Fa
 
 Ein Mach-O-Image besteht aus:
 
-- Header
+- Kopfzeile
 - Ladebefehle
 - Daten
 
@@ -263,7 +263,7 @@ Häufige Segmente, die mit diesem Befehl geladen werden:
 
 - **`__PAGEZERO`:** Weist den Kernel an, die **Adresse null** so **abzubilden** , dass sie **weder gelesen noch beschrieben oder ausgeführt werden kann**. Die Variablen maxprot und minprot in der Struktur werden auf null gesetzt, um anzuzeigen, dass es auf dieser Seite **keine Lese-, Schreib- oder Ausführungsrechte** gibt.
   - Diese Speicherzuweisung ist wichtig, um **Schwachstellen durch Dereferenzierung von NULL-Zeigern zu entschärfen**. Der Grund dafür ist, dass XNU eine strikt geschützte Nullseite erzwingt, sodass die erste Speicherseite (und nur die erste) unzugänglich ist (außer bei i386). Eine Binärdatei kann diese Anforderungen erfüllen, indem sie eine kleine \_\_PAGEZERO erstellt (mit `-pagezero_size`), die die ersten 4k abdeckt, und den restlichen 32-Bit-Speicher sowohl im Benutzer- als auch im Kernelmodus zugänglich macht.
-- **`__TEXT`**: Enthält **ausführbaren** **Code** mit **Lese-** und **Ausführungsrechten** (keine Schreibrechte). Häufige Abschnitte dieses Segments:
+- **`__TEXT`**: Enthält **ausführbaren** **Code** mit **Lese-** und **Ausführungsberechtigungen** (nicht beschreibbar). Häufige Abschnitte dieses Segments:
   - `__text`: Kompilierter Binärcode
   - `__const`: Konstantendaten (schreibgeschützt)
   - `__[c/u/os_log]string`: Zeichenfolgenkonstanten für C, Unicode oder os-Logs
@@ -489,7 +489,7 @@ Im Segment `__DATA` (rw-):
 
 Siehe auch: [Reflektives Mach-O-Laden](../macos-proces-abuse/reflective-mach-o-loading.md#activating-objective-c-metadata).
 
-## Swift
+## <span class="translation-source-anchor" id="swift"></span>Schnell
 
 - `_swift_typeref`, `_swift3_capture`, `_swift3_assocty`, `_swift3_types, _swift3_proto`, `_swift3_fieldmd`, `_swift3_builtin`, `_swift3_reflstr`
 

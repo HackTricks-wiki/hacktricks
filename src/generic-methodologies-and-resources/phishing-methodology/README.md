@@ -4,7 +4,7 @@
 
 ## <span class="translation-source-anchor" id="methodology"></span>Methodik
 
-1. Das Opfer erkunden
+1. Das Opfer auskundschaften
    1. Die **Opferdomain** auswählen.
    2. Eine grundlegende Web-Recherche durchführen, um **nach Anmeldeportalen zu suchen** , die das Opfer verwendet, und **entscheiden** , welches davon Sie **nachahmen** werden.
    3. Mithilfe von **OSINT** **E-Mail-Adressen finden**.
@@ -433,7 +433,7 @@ phishing-documents.md
 
 Der vorherige Angriff ist ziemlich raffiniert, da Sie eine echte Website vortäuschen und die vom Benutzer eingegebenen Informationen erfassen. Wenn der Benutzer jedoch nicht das richtige Passwort eingegeben hat oder die gefälschte Anwendung mit 2FA konfiguriert ist, **ermöglichen Ihnen diese Informationen nicht, sich als der getäuschte Benutzer auszugeben**.
 
-Hier kommen Tools wie [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) und [**muraena**](https://github.com/muraenateam/muraena) zum Einsatz. Mit diesem Tool können Sie einen MitM-ähnlichen Angriff durchführen. Im Wesentlichen funktioniert der Angriff folgendermaßen:
+Hier sind Tools wie [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) und [**muraena**](https://github.com/muraenateam/muraena) nützlich. Mit diesem Tool können Sie einen MitM-ähnlichen Angriff durchführen. Im Wesentlichen funktioniert der Angriff folgendermaßen:
 
 1. Sie **täuschen das Anmeldeformular** der echten Webseite nach.
 2. Der Benutzer **sendet** seine **Anmeldedaten** an Ihre gefälschte Seite. Das Tool sendet diese an die echte Webseite weiter und **prüft, ob die Anmeldedaten gültig sind**.

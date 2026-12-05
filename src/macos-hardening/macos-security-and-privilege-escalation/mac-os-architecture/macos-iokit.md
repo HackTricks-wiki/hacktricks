@@ -4,15 +4,15 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Grundlegende Informationen
 
-Das I/O Kit ist ein quelloffenes, objektorientiertes **Framework für Gerätetreiber** im XNU-Kernel, das **dynamisch geladene Gerätetreiber** verwaltet. Es ermöglicht, dem Kernel zur Laufzeit modularen Code hinzuzufügen, und unterstützt so unterschiedliche Hardware.
+Das I/O Kit ist ein objektorientiertes Open-Source-**Framework für Gerätetreiber** im XNU-Kernel und verarbeitet **dynamisch geladene Gerätetreiber**. Es ermöglicht, dem Kernel zur Laufzeit modularen Code hinzuzufügen, und unterstützt so vielfältige Hardware.
 
-IOKit-Treiber **exportieren Funktionen aus dem Kernel**. Die **Typen** der Funktionsparameter sind **vordefiniert** und werden überprüft. Außerdem ist IOKit, ähnlich wie XPC, lediglich eine weitere Schicht **auf Mach-Nachrichten**.
+IOKit-Treiber **exportieren im Wesentlichen Funktionen aus dem Kernel**. Die **Parametertypen** dieser Funktionen sind **vordefiniert** und werden überprüft. Außerdem ist IOKit, ähnlich wie XPC, einfach eine weitere Ebene **über Mach-Nachrichten**.
 
-Der **IOKit-XNU-Kernel-Code** wird von Apple unter [https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit) als Open Source veröffentlicht. Auch die IOKit-Komponenten im User Space sind unter [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser) als Open Source verfügbar.
+Der **IOKit-XNU-Kernelcode** wurde von Apple als Open Source veröffentlicht unter [https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit). Außerdem sind auch die IOKit-Komponenten im User Space Open Source: [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser).
 
-Allerdings sind **keine IOKit-Treiber** quelloffen. Gelegentlich kann eine Treiberversion dennoch Symbole enthalten, die das Debuggen erleichtern. Hier erfährst du, wie du [**die Treibererweiterungen aus der Firmware extrahierst**](macos-kernel-extensions.md#download)**.**
+Allerdings ist **kein IOKit-Treiber** Open Source. Gelegentlich wird jedoch eine Treiberversion mit Symbolen veröffentlicht, die das Debuggen erleichtern. Hier erfährst du, wie du [**die Treibererweiterungen aus der Firmware erhältst**](macos-kernel-extensions.md#download).
 
-IOKit ist in **C++** geschrieben. Du kannst die Namensdekoration von C++-Symbolen mit Folgendem auflösen:
+Der Code ist in **C++** geschrieben. Mit folgendem Befehl kannst du demanglete C++-Symbole abrufen:
 
 ```bash
 # Get demangled symbols
@@ -25,18 +25,18 @@ IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArguments
 ```
 
 > [!CAUTION]
-> Von IOKit **bereitgestellte Funktionen** können **zusätzliche Sicherheitsprüfungen** durchführen, wenn ein Client versucht, eine Funktion aufzurufen. Beachten Sie jedoch, dass Apps durch die **Sandbox** normalerweise darauf **beschränkt** sind, mit welchen IOKit-Funktionen sie interagieren können.
+> IOKit-**exportierte Funktionen** können **zusätzliche Sicherheitsprüfungen** durchführen, wenn ein Client versucht, eine Funktion aufzurufen. Beachte jedoch, dass Apps durch die **Sandbox** normalerweise darauf **beschränkt** sind, mit welchen IOKit-Funktionen sie interagieren können.
 
 ## <span class="translation-source-anchor" id="drivers"></span>Treiber
 
-Unter macOS befinden sie sich an folgenden Speicherorten:
+Unter macOS befinden sie sich hier:
 
 - **`/System/Library/Extensions`**
-  - KEXT-Dateien, die in das Betriebssystem OS X integriert sind.
+  - In das Betriebssystem OS X integrierte KEXT-Dateien.
 - **`/Library/Extensions`**
-  - KEXT-Dateien, die von Drittanbietersoftware installiert wurden.
+  - Von Drittanbietersoftware installierte KEXT-Dateien
 
-Unter iOS befinden sie sich an folgendem Speicherort:
+Unter iOS befinden sie sich hier:
 
 - **`/System/Library/Extensions`**
 
@@ -60,14 +60,14 @@ Index Refs Address            Size       Wired      Name (Version) UUID <Linked 
 
 Bis einschließlich Nummer 9 sind die aufgeführten Treiber **an Adresse 0 geladen**. Das bedeutet, dass es sich dabei nicht um echte Treiber handelt, sondern dass sie **Teil des Kernels sind und nicht entladen werden können**.
 
-Um bestimmte Erweiterungen zu finden, können Sie Folgendes verwenden:
+Um bestimmte Erweiterungen zu finden, kannst du Folgendes verwenden:
 
 ```bash
 kextfind -bundle-id com.apple.iokit.IOReportFamily #Search by full bundle-id
 kextfind -bundle-id -substring IOR #Search by substring in bundle-id
 ```
 
-Um Kernel-Erweiterungen zu laden und zu entladen, gehen Sie wie folgt vor:
+Kernel-Erweiterungen lädst und entlädst du mit:
 
 ```bash
 kextload com.apple.iokit.IOReportFamily
@@ -76,9 +76,9 @@ kextunload com.apple.iokit.IOReportFamily
 
 ## IORegistry
 
-Die **IORegistry** ist ein wichtiger Bestandteil des IOKit-Frameworks in macOS und iOS und dient als Datenbank, die die Hardwarekonfiguration und den Zustand des Systems abbildet. Sie ist eine **hierarchische Sammlung von Objekten, die sämtliche auf dem System geladenen Hardwarekomponenten und Treiber repräsentieren** und deren Beziehungen zueinander darstellt.
+Die **IORegistry** ist ein wichtiger Bestandteil des IOKit-Frameworks in macOS und iOS. Sie dient als Datenbank zur Darstellung der Hardwarekonfiguration und des Systemzustands. Sie ist eine **hierarchische Sammlung von Objekten, die die gesamte Hardware und die auf dem System geladenen Treiber sowie deren Beziehungen untereinander darstellen** .
 
-Mit dem CLI-Tool **`ioreg`** können Sie die IORegistry abrufen und in der Konsole untersuchen (besonders nützlich für iOS).
+Mit dem CLI-Tool **`ioreg`** kannst du die IORegistry abrufen und in der Konsole untersuchen (besonders nützlich für iOS).
 
 ```bash
 ioreg -l #List all
@@ -86,29 +86,29 @@ ioreg -w 0 #Not cut lines
 ioreg -p <plane> #Check other plane
 ```
 
-Du kannst **`IORegistryExplorer`** aus den **Xcode Additional Tools** von [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) herunterladen und die **macOS IORegistry** über eine **grafische** Oberfläche untersuchen.
+Du kannst **`IORegistryExplorer`** aus den **Xcode Additional Tools** unter [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) herunterladen und die **macOS-IORegistry** über eine **grafische** Oberfläche untersuchen.
 
 <figure><img src="../../../images/image (1167).png" alt="" width="563"><figcaption></figcaption></figure>
 
-In IORegistryExplorer werden „Planes“ verwendet, um die Beziehungen zwischen verschiedenen Objekten in der IORegistry zu organisieren und darzustellen. Jede Plane steht für einen bestimmten Beziehungstyp oder eine bestimmte Ansicht der Hardware- und Treiberkonfiguration des Systems. Hier sind einige der gängigen Planes, auf die du in IORegistryExplorer stoßen könntest:
+In IORegistryExplorer dienen „Ebenen“ dazu, die Beziehungen zwischen verschiedenen Objekten in der IORegistry zu ordnen und darzustellen. Jede Ebene stellt eine bestimmte Art von Beziehung oder eine bestimmte Ansicht der Hardware- und Treiberkonfiguration des Systems dar. Hier sind einige der gängigen Ebenen, denen Sie in IORegistryExplorer begegnen können:
 
-1. **IOService-Plane**: Dies ist die allgemeinste Plane. Sie zeigt die Service-Objekte an, die Treiber und Nubs (Kommunikationskanäle zwischen Treibern) repräsentieren. Sie zeigt die Provider-Client-Beziehungen zwischen diesen Objekten.
-2. **IODeviceTree-Plane**: Diese Plane stellt die physischen Verbindungen zwischen Geräten dar, so wie sie an das System angeschlossen sind. Sie wird häufig verwendet, um die Hierarchie von Geräten zu visualisieren, die über Busse wie USB oder PCI verbunden sind.
-3. **IOPower-Plane**: Zeigt Objekte und ihre Beziehungen im Hinblick auf die Energieverwaltung an. Sie kann zeigen, welche Objekte den Energiezustand anderer beeinflussen, was bei der Fehlersuche bei Problemen mit der Energieverwaltung hilfreich ist.
-4. **IOUSB-Plane**: Diese Plane konzentriert sich speziell auf USB-Geräte und ihre Beziehungen und zeigt die Hierarchie von USB-Hubs und angeschlossenen Geräten.
-5. **IOAudio-Plane**: Diese Plane dient dazu, Audiogeräte und ihre Beziehungen innerhalb des Systems darzustellen.
+1. **IOService-Ebene**: Dies ist die allgemeinste Ebene. Sie zeigt die Dienstobjekte an, die Treiber und Nubs (Kommunikationskanäle zwischen Treibern) darstellen. Sie zeigt die Provider-Client-Beziehungen zwischen diesen Objekten.
+2. **IODeviceTree-Ebene**: Diese Ebene stellt die physischen Verbindungen zwischen Geräten dar, so wie sie an das System angeschlossen sind. Sie wird häufig verwendet, um die Hierarchie der über Busse wie USB oder PCI verbundenen Geräte zu visualisieren.
+3. **IOPower-Ebene**: Zeigt Objekte und ihre Beziehungen im Hinblick auf die Energieverwaltung an. Sie kann zeigen, welche Objekte den Energiezustand anderer beeinflussen, was bei der Fehlersuche im Zusammenhang mit der Energieversorgung nützlich ist.
+4. **IOUSB-Ebene**: Diese Ebene konzentriert sich speziell auf USB-Geräte und ihre Beziehungen und zeigt die Hierarchie der USB-Hubs und angeschlossenen Geräte.
+5. **IOAudio-Ebene**: Diese Ebene dient der Darstellung von Audiogeräten und ihren Beziehungen innerhalb des Systems.
 6. ...
 
-## <span class="translation-source-anchor" id="driver-comm-code-example"></span>Codebeispiel für die Kommunikation mit einem Treiber
+## <span class="translation-source-anchor" id="driver-comm-code-example"></span>Beispiel für Treiber-Kommunikationscode
 
-Der folgende Code verbindet sich mit dem IOKit-Service `YourServiceNameHere` und ruft Selektor 0 auf:
+Der folgende Code stellt eine Verbindung zum IOKit-Dienst `YourServiceNameHere` her und ruft Selektor 0 auf:
 
-- Zuerst ruft er **`IOServiceMatching`** und **`IOServiceGetMatchingServices`** auf, um den Service abzurufen.
+- Zunächst ruft er **`IOServiceMatching`** und **`IOServiceGetMatchingServices`** auf, um den Dienst abzurufen.
 - Anschließend stellt er durch den Aufruf von **`IOServiceOpen`** eine Verbindung her.
-- Schließlich ruft er mit **`IOConnectCallScalarMethod`** eine Funktion auf und gibt dabei Selektor 0 an (der Selektor ist die Nummer, die der Funktion zugewiesen wurde, die du aufrufen möchtest).
+- Schließlich ruft er mit **`IOConnectCallScalarMethod`** eine Funktion auf und gibt dabei den Selektor 0 an (der Selektor ist die Nummer, die der aufzurufenden Funktion zugewiesen ist).
 
 <details>
-<summary>Beispiel für einen Aufruf eines Treiberselektors aus dem Userspace</summary>
+<summary>Beispiel für einen Aufruf eines Treiber-Selektors aus dem User-Space</summary>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -167,31 +167,31 @@ int main(int argc, const char * argv[]) {
 
 </details>
 
-Es gibt **weitere** Funktionen, mit denen sich IOKit-Funktionen aufrufen lassen, neben **`IOConnectCallScalarMethod`** beispielsweise **`IOConnectCallMethod`**, **`IOConnectCallStructMethod`** ...
+Es gibt **weitere** Funktionen, mit denen sich IOKit-Funktionen aufrufen lassen, neben **`IOConnectCallScalarMethod`** , zum Beispiel **`IOConnectCallMethod`**, **`IOConnectCallStructMethod`**...
 
-## <span class="translation-source-anchor" id="reversing-driver-entrypoint"></span>Einstiegspunkt des Treibers analysieren
+## <span class="translation-source-anchor" id="reversing-driver-entrypoint"></span>Den Einstiegspunkt eines Treibers rückentwickeln
 
-Diese könnten Sie beispielsweise aus einem [**Firmware-Image (ipsw)**](macos-kernel-extensions.md#download) beziehen. Laden Sie es anschließend in den Decompiler Ihrer Wahl.
+Sie könnten diese beispielsweise aus einem [**Firmware-Image (ipsw)**](macos-kernel-extensions.md#download) beziehen. Laden Sie es anschließend in Ihren bevorzugten Decompiler.
 
-Sie könnten zunächst die Funktion **`externalMethod`** dekompilieren, da diese Treiberfunktion den Aufruf entgegennimmt und die passende Funktion aufruft:
+Sie könnten mit dem Dekompilieren der Funktion **`externalMethod`** beginnen, da dies die Treiberfunktion ist, die den Aufruf empfängt und die richtige Funktion aufruft:
 
 <figure><img src="../../../images/image (1168).png" alt="" width="315"><figcaption></figcaption></figure>
 
 <figure><img src="../../../images/image (1169).png" alt=""><figcaption></figcaption></figure>
 
-Dieser schreckliche Aufruf bedeutet nach dem Demangling:
+Dieser schreckliche demanglete Aufruf bedeutet:
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
 
-Beachten Sie, dass in der vorherigen Definition der Parameter **`self`** fehlt; die korrekte Definition wäre:
+Beachten Sie, dass in der vorherigen Definition der Parameter **`self`** fehlt. Die korrekte Definition wäre:
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(self, unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
 
-Tatsächlich findest du die eigentliche Definition unter [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388):
+Tatsächlich können Sie die echte Definition hier finden: [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388):
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgumentsOpaque *arguments,
@@ -199,7 +199,7 @@ IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgu
     OSObject * target, void * reference)
 ```
 
-Mit diesen Informationen kannst du Ctrl+Right -> `Edit function signature` neu schreiben und die bekannten Typen festlegen:
+Mit diesen Informationen können Sie über Strg+Rechtsklick -> `Edit function signature` die bekannten Typen festlegen:
 
 <figure><img src="../../../images/image (1174).png" alt=""><figcaption></figcaption></figure>
 
@@ -207,42 +207,42 @@ Der neu dekompilierte Code sieht dann so aus:
 
 <figure><img src="../../../images/image (1175).png" alt=""><figcaption></figcaption></figure>
 
-Für den nächsten Schritt muss die Struktur **`IOExternalMethodDispatch2022`** definiert sein. Sie ist Open Source und unter [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176) verfügbar. Du kannst sie so definieren:
+Für den nächsten Schritt muss die Struktur **`IOExternalMethodDispatch2022`** definiert sein. Sie ist als Open-Source-Code unter [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176) verfügbar; Sie können sie definieren:
 
 <figure><img src="../../../images/image (1170).png" alt=""><figcaption></figcaption></figure>
 
-Wenn du nun `(IOExternalMethodDispatch2022 *)&sIOExternalMethodArray` folgst, siehst du viele Daten:
+Wenn Sie nun `(IOExternalMethodDispatch2022 *)&sIOExternalMethodArray` folgen, sehen Sie eine Menge Daten:
 
 <figure><img src="../../../images/image (1176).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Ändere den Datentyp zu **`IOExternalMethodDispatch2022:`**
+Ändere den Datentyp in **`IOExternalMethodDispatch2022:`**
 
 <figure><img src="../../../images/image (1177).png" alt="" width="375"><figcaption></figcaption></figure>
 
-Nach der Änderung:
+nach der Änderung:
 
 <figure><img src="../../../images/image (1179).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Da sich dort, wie wir jetzt wissen, ein **Array mit 7 Elementen** befindet (siehe den endgültigen dekompilierten Code), klicke, um ein Array mit 7 Elementen zu erstellen:
+Da wir jetzt darin ein **Array mit 7 Elementen** haben (siehe den endgültig dekompilierten Code), klicke, um ein Array mit 7 Elementen zu erstellen:
 
 <figure><img src="../../../images/image (1180).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Nachdem das Array erstellt wurde, kannst du alle exportierten Funktionen sehen:
+Nachdem das Array erstellt wurde, siehst du alle exportierten Funktionen:
 
 <figure><img src="../../../images/image (1181).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> Wie du dich vielleicht erinnerst, müssen wir zum **Aufrufen** einer **exportierten** Funktion aus dem User Space nicht den Namen der Funktion angeben, sondern die **Selektornummer**. Hier siehst du, dass Selektor **0** zur Funktion **`initializeDecoder`** gehört, Selektor **1** zu **`startDecoder`** und Selektor **2** zu **`initializeEncoder`** ...
+> Wenn du dich erinnerst: Um eine **exportierte** Funktion aus dem Userspace **aufzurufen** , müssen wir nicht den Namen der Funktion aufrufen, sondern die **Selektornummer**. Hier siehst du, dass der Selektor **0** der Funktion **`initializeDecoder`** entspricht, der Selektor **1** **`startDecoder`** entspricht und der Selektor **2** **`initializeEncoder`** entspricht …
 
 ## <span class="translation-source-anchor" id="recent-iokit-attack-surface-20232025"></span>Aktuelle IOKit-Angriffsfläche (2023–2025)
 
-- **Erfassung von Tastatureingaben über IOHIDFamily** – CVE-2024-27799 (14.5) zeigte, dass ein Client mit zu weitreichenden Berechtigungen für `IOHIDSystem` HID-Ereignisse selbst bei aktivierter sicherer Eingabe abgreifen konnte; stelle sicher, dass `externalMethod`-Handler Entitlements prüfen, statt sich nur auf den User-Client-Typ zu verlassen.<sup>[[2]](#references)</sup>
-- **Speicherbeschädigung in IOGPUFamily** – CVE-2024-44197 und CVE-2025-24257 behoben OOB-Schreibzugriffe, die von Sandbox-Apps aus erreichbar waren, wenn diese fehlerhafte Daten variabler Länge an GPU-User-Clients übergaben; die übliche Fehlerursache sind unzureichende Bounds-Checks für `IOConnectCallStructMethod`-Argumente.<sup>[[1]](#references)</sup>
-- **Ältere Überwachung von Tastatureingaben** – CVE-2023-42891 (14.2) bestätigte, dass HID-User-Clients weiterhin ein Vektor für Sandbox-Escapes sind; teste jeden Treiber per Fuzzing, der Tastatur- oder Ereigniswarteschlangen bereitstellt.<sup>[[3]](#references)</sup>
+- **Tastatureingaben über IOHIDFamily abfangen** – CVE-2024-27799 (14.5) zeigte, dass ein freizügig konfigurierter `IOHIDSystem`-Client selbst bei aktivierter sicherer Eingabe HID-Ereignisse abgreifen konnte. Stelle sicher, dass `externalMethod`-Handler Berechtigungen erzwingen und sich nicht nur auf den User-Client-Typ verlassen.<sup>[[2]](#references)</sup>
+- **Speicherbeschädigung in IOGPUFamily** – CVE-2024-44197 und CVE-2025-24257 behoben OOB-Schreibzugriffe, die aus Sandbox-Apps erreichbar waren, wenn diese fehlerhafte Daten variabler Länge an GPU-User-Clients übermittelten. Häufig liegt der Fehler in unzureichenden Bereichsprüfungen für Argumente von `IOConnectCallStructMethod`.<sup>[[1]](#references)</sup>
+- **Ältere Methoden zur Tastaturüberwachung** – CVE-2023-42891 (14.2) bestätigte, dass HID-User-Clients weiterhin einen Vektor zum Entkommen aus der Sandbox darstellen. Führe Fuzzing für alle Treiber durch, die Tastatur- oder Ereigniswarteschlangen bereitstellen.<sup>[[3]](#references)</sup>
 
-### <span class="translation-source-anchor" id="quick-triage--fuzzing-tips"></span>Tipps zur schnellen Triage und zum Fuzzing
+### <span class="translation-source-anchor" id="quick-triage--fuzzing-tips"></span>Tipps für schnelles Triage und Fuzzing
 
-- Ermittle alle externen Methoden eines User-Clients aus dem Userland, um einen Fuzzer mit Ausgangsdaten zu versorgen:
+- Enumeriere alle externen Methoden eines User-Clients aus dem Userspace, um einen Fuzzer damit zu initialisieren:
 
 ```bash
 # list selectors for a service
@@ -256,15 +256,15 @@ for sel, name in obj.external_methods():
 PY
 ```
 
-- Achte beim Reverse Engineering auf die Anzahl der `IOExternalMethodDispatch2022`-Elemente. Ein häufiges Fehlermuster in neueren CVEs sind widersprüchliche `structureInputSize`/`structureOutputSize`-Werte im Vergleich zur tatsächlichen Länge von `copyin`, was zu einem Heap-OOB in `IOConnectCallStructMethod` führt.
-- Ob ein Ziel aus der Sandbox erreichbar ist, hängt weiterhin von den Entitlements ab. Bevor du Zeit in ein Ziel investierst, prüfe, ob der Zugriff für eine Drittanbieter-App erlaubt ist:
+- Achte beim Reverse Engineering auf die Anzahl der `IOExternalMethodDispatch2022`-Einträge. Ein häufiges Fehlermuster in aktuellen CVEs ist die Inkonsistenz zwischen `structureInputSize`/`structureOutputSize` und der tatsächlichen `copyin`-Länge, die zu einem Heap-OOB bei `IOConnectCallStructMethod` führt.
+- Ob ein Ziel aus der Sandbox erreichbar ist, hängt weiterhin von Berechtigungen ab. Prüfe, ob der Client von einer Drittanbieter-App aus verwendet werden darf, bevor du Zeit in ein Ziel investierst:
 
 ```bash
 strings /System/Library/Extensions/IOHIDFamily.kext/Contents/MacOS/IOHIDFamily | \
   grep -E "^com\.apple\.(driver|private)"
 ```
 
-- Bei GPU-/iomfb-Bugs reicht es oft aus, übergroße Arrays über `IOConnectCallMethod` zu übergeben, um fehlerhafte Grenzprüfungen auszulösen. Minimaler Test-Harness (Selector X), um eine Größenverwechslung auszulösen:
+- Bei Fehlern in GPU/iomfb reicht es oft aus, über `IOConnectCallMethod` übergroße Arrays zu übergeben, um fehlerhafte Bereichsprüfungen auszulösen. Minimales Harness (Selektor X), um eine Größenverwechslung auszulösen:
 
 ```c
 uint8_t buf[0x1000];
@@ -274,23 +274,23 @@ IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &outSz);
 
 
 
-## <span class="translation-source-anchor" id="driverkit--user-space-drivers"></span>DriverKit — Treiber im Benutzerraum
+## <span class="translation-source-anchor" id="driverkit--user-space-drivers"></span>DriverKit — Treiber im Userspace
 
 ### <span class="translation-source-anchor" id="driverkit-basics"></span>Grundlagen von DriverKit
 
-**DriverKit** ist Apples Ersatz für Kernel-Erweiterungen (kexts) im Benutzerraum und wurde mit macOS 10.15 eingeführt. DriverKit-Binärdateien (`.dext`-Bundles) laufen als Prozesse im Benutzerraum, kommunizieren aber über eine privilegierte IOKit-Schnittstelle direkt mit dem Kernel.<sup>[[4]](#references)</sup>
+**DriverKit** ist Apples Ersatz für Kernel-Erweiterungen (Kexts) im Userspace und wurde mit macOS 10.15 eingeführt. DriverKit-Binärdateien (`.dext`-Bundles) laufen als Prozesse im Userspace, kommunizieren jedoch über eine privilegierte IOKit-Schnittstelle direkt mit dem Kernel.<sup>[[4]](#references)</sup>
 
-DriverKit-Erweiterungen verwalten Hardware:
-- **USB**-Controller und -Geräte
-- **Thunderbolt**- / PCIe-Geräte
+DriverKit-Erweiterungen verwalten folgende Hardware:
+- **USB** -Controller und -Geräte
+- **Thunderbolt** - / PCIe-Geräte
 - **HID** (Tastaturen, Mäuse, Gamecontroller)
-- **Audio**-Hardware
-- **Netzwerk**schnittstellen
-- **Serielle** Geräte und **Blockspeicher**geräte
+- **Audio** -Hardware
+- **Netzwerkschnittstellen**
+- **Serielle** und **Blockspeicher** -Geräte
 
-Anders als kexts (die einen Start mit deaktivierter SIP oder eine Notarisierung erforderten) werden DriverKit-Erweiterungen über `SystemExtensions.framework` installiert und benötigen nur eine **einmalige Zustimmung des Benutzers**.<sup>[[5]](#references)</sup>
+Im Gegensatz zu Kexts (für die ein Start mit deaktiviertem SIP oder eine Beglaubigung erforderlich war) werden DriverKit-Erweiterungen über `SystemExtensions.framework` installiert und erfordern lediglich eine **einmalige Benutzerfreigabe**.<sup>[[5]](#references)</sup>
 
-### <span class="translation-source-anchor" id="discovery--enumeration"></span>Erkennung und Auflistung
+### <span class="translation-source-anchor" id="discovery--enumeration"></span>Erkennung und Aufzählung
 
 ```bash
 # List all installed system extensions (includes DriverKit)
@@ -315,13 +315,13 @@ codesign -d --entitlements - /path/to/binary.dext/binary 2>&1 | grep driverkit
 ### <span class="translation-source-anchor" id="security-implications"></span>Sicherheitsauswirkungen
 
 > [!WARNING]
-> DriverKit-Binärdateien haben einen **direkten Kommunikationskanal zum Kernel**. Fehlerhaft formatierte Nachrichten über diesen Kanal können Kernel-Schwachstellen auslösen. Jeder Treiber registriert bestimmte User-Client-Klassen, und fehlerhafte `IOConnectCallMethod`-Aufrufe können den Kernel-Speicher beschädigen.
+> DriverKit-Binärdateien verfügen über einen **direkten Kommunikationskanal zum Kernel**. Das Senden fehlerhafter Nachrichten über diesen Kanal kann Kernel-Schwachstellen auslösen. Jeder Treiber registriert bestimmte User-Client-Klassen, und fehlerhafte Aufrufe von `IOConnectCallMethod` können zu einer Beschädigung des Kernel-Speichers führen.
 
 **Angriffsfläche:**
-1. **Fuzzing von Kernel-IOKit-Nachrichten** — Jeder DriverKit-User-Client stellt Selektoren bereit, die aus dem User Space aufgerufen werden können. Fehlerhafte Argumente können Kernel-Fehler auslösen.
-2. **USB-Geräte-Spoofing** — Eine kompromittierte USB-DriverKit-Binärdatei kann ein bösartiges USB-Geräteprofil bereitstellen (z. B. eine Tastatur für HID-Injection emulieren).
-3. **DMA-Angriffe** — PCIe-/Thunderbolt-DriverKit-Erweiterungen haben potenziell per DMA Zugriff auf den physischen Speicher.
-4. **Persistenz** — Nach der Installation als Systemerweiterung bleiben DriverKit-Binärdateien auch nach Neustarts und App-Updates bestehen.
+1. **Fuzzing von Kernel-IOKit-Nachrichten** — Jeder DriverKit-User-Client stellt Selektoren bereit, die aus dem Userspace aufgerufen werden können. Fehlerhafte Argumente lösen Kernel-Fehler aus.
+2. **USB-Geräte-Spoofing** — Eine kompromittierte USB-DriverKit-Binärdatei kann ein bösartiges USB-Geräteprofil präsentieren (z. B. eine Tastatur zur HID-Injektion emulieren).
+3. **DMA-Angriffe** — PCIe-/Thunderbolt-DriverKit-Erweiterungen können potenziell per DMA auf den physischen Speicher zugreifen.
+4. **Persistenz** — Nach der Installation als Systemerweiterung bleiben DriverKit-Binärdateien über Neustarts und App-Updates hinweg bestehen.
 
 ### <span class="translation-source-anchor" id="driverkit-iokit-user-client-fuzzing"></span>Fuzzing von DriverKit-IOKit-User-Clients
 
@@ -357,16 +357,16 @@ kern_return_t kr = IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &ou
 
 | CVE | Beschreibung |
 |---|---|
-| CVE-2022-26766 | Schwachstelle im DriverKit-USB-Stack — Ausführung von Code im Kernel |
+| CVE-2022-26766 | Schwachstelle im DriverKit-USB-Stack — Kernel-Codeausführung |
 | CVE-2021-30838 | Typverwechslung bei IOKit-User-Clients in Grafiktreibern |
-| CVE-2024-44197 | OOB-Schreibzugriff in IOGPUFamily durch fehlerhafte DriverKit-Argumente |
+| CVE-2024-44197 | IOGPUFamily-OOB-Schreibzugriff durch fehlerhafte DriverKit-Argumente |
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [Apple-Sicherheitsupdates – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
+- [1] [Sicherheitsupdates von Apple – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
 - [2] [Rapid7 – Zusammenfassung zu IOHIDFamily CVE-2024-27799](https://www.rapid7.com/db/vulnerabilities/apple-osx-iohidfamily-cve-2024-27799/)
-- [3] [Apple-Sicherheitsupdates - macOS Sonoma 14.2 (CVE-2023-42891 IOKit)](https://support.apple.com/en-us/120879)
-- [4] [Apple Developer — DriverKit](https://developer.apple.com/documentation/driverkit)
+- [3] [Sicherheitsupdates von Apple – macOS Sonoma 14.2 (CVE-2023-42891 IOKit)](https://support.apple.com/en-us/120879)
+- [4] [Apple Developer – DriverKit](https://developer.apple.com/documentation/driverkit)
 - [5] [Apple Developer — Systemerweiterungen](https://developer.apple.com/documentation/systemextensions)
 
 {{#include ../../../banners/hacktricks-training.md}}

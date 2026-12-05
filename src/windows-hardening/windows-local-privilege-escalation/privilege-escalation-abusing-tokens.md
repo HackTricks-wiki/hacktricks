@@ -156,7 +156,7 @@ Bei modernen Windows-Versionen reicht `SeDebugPrivilege` in der Regel aus, um **
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>Speicherabbild erstellen
 
-Mit [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) aus der [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) kannst du den **Speicher eines Prozesses erfassen**. Insbesondere kann dies auf den Prozess **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** zutreffen, der dafür verantwortlich ist, Benutzeranmeldeinformationen zu speichern, sobald sich ein Benutzer erfolgreich an einem System angemeldet hat.
+Mit [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) aus der [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) kannst du den **Speicher eines Prozesses erfassen**. Dies kann insbesondere für den Prozess **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)) gelten, der dafür zuständig ist, Benutzeranmeldeinformationen zu speichern, sobald sich ein Benutzer erfolgreich an einem System angemeldet hat.
 
 Anschließend können Sie diesen Dump in mimikatz laden, um Passwörter zu erhalten:
 

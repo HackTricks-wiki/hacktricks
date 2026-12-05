@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron: Skript mit einem Platzhalter verwenden (Wildcard Injection)
 
-Wenn ein von Root ausgeführtes Skript in einem Befehl ein „**\***“ enthält, können Sie das ausnutzen, um unerwartete Aktionen auszuführen (z. B. eine Rechteausweitung). Beispiel:
+Wenn ein von Root ausgeführtes Skript ein „\*“ innerhalb eines Befehls enthält, könntest du das ausnutzen, um unerwartete Dinge zu bewirken (z. B. eine Rechteausweitung). Beispiel:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Wenn dem Platzhalter ein Pfad vorangestellt ist, etwa** _**/some/path/\***_ **, ist es nicht anfällig (auch** _**./\***_ **nicht).**
+**Wenn dem Platzhalter ein Pfad vorangestellt ist, etwa** _**/some/path/\***_ **, ist es nicht anfällig (auch** _./\*_ **ist es nicht).**
 
 Auf der folgenden Seite finden Sie weitere Tricks zum Ausnutzen von Platzhaltern:
 

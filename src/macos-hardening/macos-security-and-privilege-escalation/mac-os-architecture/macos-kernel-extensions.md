@@ -167,7 +167,7 @@ Prüfe es mit folgendem Befehl auf Symbole:
 nm -a ~/Downloads/Sandbox.kext/Contents/MacOS/Sandbox | wc -l
 ```
 
-- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x)**,** [**ipsw.me**](https://ipsw.me/)**,** [**theiphonewiki.com**](https://www.theiphonewiki.com/)
+- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x), [**ipsw.me**](https://ipsw.me/), [**theiphonewiki.com**](https://www.theiphonewiki.com/)
 
 Manchmal veröffentlicht Apple **kernelcache** mit **Symbolen**. Einige Firmware-Versionen mit Symbolen können über die Links auf diesen Seiten heruntergeladen werden. Die Firmware enthält neben anderen Dateien auch den **kernelcache** .
 
@@ -192,13 +192,13 @@ Eine weitere Möglichkeit, die Dateien zu **extrahieren** , besteht darin, zunä
 
 Nach dem Extrahieren der Firmware erhalten Sie eine Datei wie: **`kernelcache.release.iphone14`**. Sie liegt im Format **IMG4** vor; die relevanten Informationen können Sie mit folgendem Befehl extrahieren:
 
-[**pyimg4**](https://github.com/m1stadev/PyIMG4)**:**
+[**pyimg4**](https://github.com/m1stadev/PyIMG4)]:
 
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+[**img4tool**](https://github.com/tihmstar/img4tool)]:
 
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
@@ -208,7 +208,7 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+[**img4tool**](https://github.com/tihmstar/img4tool)]:
 
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e

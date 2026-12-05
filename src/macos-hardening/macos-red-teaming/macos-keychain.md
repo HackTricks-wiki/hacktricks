@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Weitere API-Endpunkte finden sich im Quellcode von [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Mit dem **Security Framework** lassen sich **Informationen** zu jedem Schlüsselbund-Eintrag auflisten und abrufen. Alternativ können Sie auch das Open-Source-CLI-Tool von Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Einige API-Beispiele:<sup>[[1]](#references)</sup>
+Jeden Schlüsselbundeintrag auflisten und **Informationen** dazu abrufen – mit dem **Security Framework** oder auch mit Apples Open-Source-CLI-Tool [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Einige API-Beispiele:<sup>[[1]](#references)</sup>
 
 - Die API **`SecItemCopyMatching`** liefert Informationen zu jedem Eintrag. Bei ihrer Verwendung können Sie einige Attribute festlegen:
   - **`kSecReturnData`**: Wenn „true“, wird versucht, die Daten zu entschlüsseln (auf „false“ setzen, um mögliche Pop-ups zu vermeiden).
@@ -117,7 +117,7 @@ Dies sind die **Voraussetzungen** , um ein Geheimnis **ohne Rückfrage exportier
 
 - Wenn **mindestens eine vertrauenswürdige App** aufgeführt ist:
   - Die entsprechenden **Berechtigungen** sind erforderlich (**`Nil`** oder die **Zugehörigkeit** zur Liste der Apps, denen in der Berechtigung der Zugriff auf die geheimen Informationen erlaubt ist).
-  - Die Codesignatur muss mit der **PartitionID** übereinstimmen.
+  - Die Codesignatur muss mit der **PartitionID** übereinstimmen
   - Die Codesignatur muss mit der einer **vertrauenswürdigen App** übereinstimmen (oder der Code muss Mitglied der richtigen KeychainAccessGroup sein).
 - Wenn **allen Apps vertraut wird**:
   - Die entsprechenden **Berechtigungen** sind erforderlich

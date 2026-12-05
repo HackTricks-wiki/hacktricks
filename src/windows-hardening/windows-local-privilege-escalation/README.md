@@ -441,7 +441,7 @@ Write-UserAddMSI
 
 Führen Sie einfach die erstellte Binärdatei aus, um Ihre Berechtigungen auszuweiten.
 
-### MSI Wrapper
+### MSI-Wrapper
 
 Lesen Sie dieses Tutorial, um zu erfahren, wie Sie mit diesem Tool einen MSI-Wrapper erstellen. Beachten Sie, dass Sie eine „**.bat**“-Datei einbinden können, wenn Sie **nur** **Befehlszeilen** **ausführen** möchten.
 
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Berechtigungen der Ordner der Prozessdateien überprüfen (**[**DLL-Hijacking**](dll-hijacking/index.html)**)**
+**Berechtigungen der Ordner der Prozessbinärdateien prüfen (**[**DLL-Hijacking**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Zur Erkennung und Ausnutzung dieser Sicherheitslücke kann _exploit/windows/loca
 
 Wenn ein Dienst als **`LocalSystem`**, **`LocalService`**, **`NetworkService`** oder unter einem privilegierten Domänenkonto ausgeführt wird, aber **Benutzer mit geringen Berechtigungen die EXE-Datei des Dienstes oder deren übergeordneten Ordner ändern können**, kann der Dienst häufig gekapert werden, indem **die Binärdatei ersetzt und der Dienst neu gestartet wird**.
 
-**Prüfen Sie, ob Sie die vom Dienst ausgeführte Binärdatei ändern können** oder ob Sie **Schreibberechtigungen für den Ordner** haben, in dem sich die Binärdatei befindet ([**DLL-Hijacking**](dll-hijacking/index.html)).\
+**Prüfen Sie, ob Sie die von einem Dienst ausgeführte Binärdatei ändern können** oder ob Sie **Schreibberechtigungen für den Ordner** haben, in dem sich die Binärdatei befindet ([**DLL-Hijacking**](dll-hijacking/index.html)).\
 Mit **wmic** (nicht in system32) können Sie alle von einem Dienst ausgeführten Binärdateien ermitteln und Ihre Berechtigungen mit **icacls** prüfen:
 
 ```bash
@@ -1620,7 +1620,7 @@ function Get-ApplicationHost {
 ### SCClient / SCCM
 
 Prüfen Sie, ob `C:\Windows\CCM\SCClient.exe` vorhanden ist.\
-Installationsprogramme werden **mit SYSTEM-Berechtigungen ausgeführt**, viele sind anfällig für **DLL-Sideloading (Informationen von** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Installationsprogramme werden mit SYSTEM-Berechtigungen**ausgeführt**, viele sind anfällig für **DLL-Sideloading (Informationen von** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2561,13 +2561,13 @@ In einem Prozess mit hoher Integrität könntest du versuchen, die **Registrieru
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>Hohe Integrität + SeImpersonate-Recht zu SYSTEM
 
-**Du kannst den** [**Code hier finden**](seimpersonate-from-high-to-system.md).
+**Du kannst den Code** [**hier finden**](seimpersonate-from-high-to-system.md).
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>Von SeDebug + SeImpersonate zu vollständigen Token-Rechten
 
 Wenn du über diese Token-Rechte verfügst (wahrscheinlich findest du sie in einem Prozess mit bereits hoher Integrität), kannst du mit dem SeDebug-Recht **fast jeden Prozess öffnen** (ausgenommen geschützte Prozesse), **das Token kopieren** und mit diesem Token einen **beliebigen Prozess erstellen**.\
 Bei dieser Technik wird normalerweise **ein beliebiger Prozess ausgewählt, der als SYSTEM mit allen Token-Rechten ausgeführt wird** (_ja, du kannst SYSTEM-Prozesse finden, die nicht über alle Token-Rechte verfügen_).\
-**Ein** [**Codebeispiel, das die vorgeschlagene Technik ausführt, findest du hier**](sedebug-+-seimpersonate-copy-token.md).
+**Du findest ein** [**Beispiel für Code, der die vorgeschlagene Technik ausführt, hier**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Benannte Pipes**
 
@@ -2578,7 +2578,7 @@ Wenn Sie ein Beispiel dazu lesen möchten, [**wie man mithilfe benannter Pipes v
 ### DLL-Hijacking
 
 Wenn es Ihnen gelingt, eine **DLL zu hijacken** , die von einem als **ausgeführt** en **Prozess** mit **SYSTEM** -Berechtigungen geladen wird, können Sie beliebigen Code mit diesen Berechtigungen ausführen. Daher eignet sich DLL-Hijacking auch für diese Art der Rechteausweitung. Außerdem ist es **von einem Prozess mit hoher Integrität aus viel einfacher zu erreichen** , da dieser **Schreibberechtigungen** für die Ordner hat, aus denen DLLs geladen werden.\
-**Hier können Sie** [**mehr über DLL-Hijacking erfahren**](dll-hijacking/index.html).
+**Du kannst** [**hier mehr über DLL-Hijacking erfahren**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Vom Administrator oder Network Service zu System**
 
@@ -2602,7 +2602,7 @@ Wenn es Ihnen gelingt, eine **DLL zu hijacken** , die von einem als **ausgeführ
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Sucht nach Fehlkonfigurationen und sensiblen Dateien (**[**hier nachsehen**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Erkannt.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Sucht nach möglichen Fehlkonfigurationen und sammelt Informationen (**[**hier nachsehen**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **– Suche nach möglichen Fehlkonfigurationen und sammle Informationen (**[**hier nachsehen**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Sucht nach Fehlkonfigurationen**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Extrahiert gespeicherte Sitzungsinformationen aus PuTTY, WinSCP, SuperPuTTY, FileZilla und RDP. Lokal mit -Thorough verwenden.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Extrahiert Anmeldedaten aus dem Anmeldeinformations-Manager. Erkannt.**\
@@ -2615,7 +2615,7 @@ Wenn es Ihnen gelingt, eine **DLL zu hijacken** , die von einem als **ausgeführ
 **Exe**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Suche nach bekannten Schwachstellen zur Rechteausweitung (muss mit Visual Studio kompiliert werden) ([**vorkompiliert**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Durchsucht den Host nach Fehlkonfigurationen (eher ein Tool zum Sammeln von Informationen als zur Rechteausweitung) (muss kompiliert werden) **(**[**vorkompiliert**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) – Durchsucht den Host nach Fehlkonfigurationen (eher ein Tool zur Informationsbeschaffung als zur Rechteausweitung) (muss kompiliert werden) ([**vorkompiliert**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Extrahiert Zugangsdaten aus zahlreichen Programmen (vorkompilierte EXE auf GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Portierung von PowerUp nach C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Prüft auf Fehlkonfigurationen (vorkompilierte ausführbare Datei auf GitHub). Nicht empfohlen. Es funktioniert unter Win10 nicht gut.\
