@@ -1024,7 +1024,7 @@ Quebra de hashes de aplicativos comuns
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Por dentro do GoBruteforcer: padrões de servidor gerados por IA, senhas fracas e campanhas focadas em criptomoedas](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John, o Estripador: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [Código-fonte do conversor `office2john.py` do John the Ripper](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Hashes de exemplo e modos do Microsoft Office no Hashcat](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Ataque combinador do Hashcat](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [Planejamento patrimonial de credenciais](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
