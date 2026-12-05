@@ -143,7 +143,7 @@ legba scylla --username cassandra --password wordlists/passwords.txt --target lo
 
 ### ClickHouse
 
-[bruter](https://github.com/vflame6/bruter)
+[kaba kuvvet aracı](https://github.com/vflame6/bruter)
 
 ```bash
 bruter clickhouse -u default -p passwords.txt localhost:9000
@@ -563,7 +563,7 @@ set RHOSTS <ip>
 set PASS_FILE /usr/share/metasploit-framework/data/wordlists/passwords.lst
 ```
 
-### Winrm
+### WinRM
 
 ```bash
 crackmapexec winrm <IP> -d <Domain Name> -u usernames.txt -p passwords.txt
@@ -1024,7 +1024,7 @@ Yaygın uygulama karmalarını kırma
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [GoBruteforcer’ın iç yüzü: Yapay zekâ tarafından oluşturulan sunucu varsayılanları, zayıf parolalar ve kripto odaklı kampanyalar](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John the Ripper için: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [John the Ripper `office2john.py` dönüştürücüsünün kaynak kodu](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Hashcat örnek karmaları ve Microsoft Office modları](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Hashcat birleştirici saldırısı](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [Kimlik bilgileri için varlık planlaması](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
