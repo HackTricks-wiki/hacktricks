@@ -133,6 +133,9 @@ hash-files = false
 
 "/todo/more-tools.html" = "../generic-methodologies-and-resources/third-party-tools-and-resources.html"
 
+"/network-services-pentesting/pentesting-web/swagger-openapi-ui.html" = "../../pentesting-web/swagger-openapi-ui.html"
+"/network-services-pentesting/pentesting-web/dotnet-soap-wsdl-client-exploitation.html" = "../../pentesting-web/dotnet-soap-wsdl-client-exploitation.html"
+
 [output.html.fold]
 enable = true # whether or not to enable section folding
 level = 0     # the depth to start folding
