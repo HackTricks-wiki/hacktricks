@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**Hierdie bladsy is oorspronklik geskryf deur** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**Hierdie bladsy is oorspronklik geskryf deur** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Deaktiveer Defender
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): Die doel van hierdie projek is om ’n oopbronvurk van die [LLVM](http://www.llvm.org/)-samestellingsuite te bied wat verbeterde sagtewaresekuriteit kan verskaf deur middel van [kodeverdoeseling](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) en beskerming teen peuterwerk.
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator demonstreer hoe die `C++11/14`-taal gebruik kan word om tydens samestelling verdoeselde kode te genereer sonder enige eksterne nutsmiddel en sonder om die samesteller te wysig.
 - [**obfy**](https://github.com/fritzone/obfy): Voeg ’n laag verdoeselde bewerkings by wat deur die C++-sjabloonmetaprogrammeringsraamwerk gegenereer word, wat die lewe vir iemand wat die toepassing wil kraak ’n bietjie moeiliker maak.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz is ’n x64-binêre verdoeselaar wat verskeie PE-lêers, waaronder .exe, .dll en .sys, kan verdoesel.
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Alcatraz is ’n x64-binêre verduisteraar wat verskeie PE-lêers kan verduister, insluitend: .exe, .dll, .sys
 - [**metame**](https://github.com/a0rtega/metame): Metame is ’n eenvoudige metamorfiese kode-enjin vir arbitrêre uitvoerbare lêers.
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator is ’n fynkorrelige kodeverdoeselingsraamwerk vir LLVM-ondersteunde tale wat ROP (return-oriented programming) gebruik. ROPfuscator verdoesel ’n program op die samestellingskodeniveau deur gewone instruksies in ROP-kettings om te skakel, wat ons natuurlike begrip van normale beheervloei verydel.
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt is ’n .NET PE-kripeerder wat in Nim geskryf is.
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor kan bestaande EXE/DLL-lêers na dopkode omskakel en dit dan laai.
+- [**inceptor**](https://github.com/klezVirus/inceptor): Inceptor kan bestaande EXE/DLL-lêers na shellcode omskakel en dit dan laai
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>LLVM-samestellerondersteunde selfmaskering per funksie
 

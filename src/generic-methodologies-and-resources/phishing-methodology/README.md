@@ -433,7 +433,7 @@ phishing-documents.md
 
 Die vorige aanval is taamlik slim, aangesien jy ’n regte webwerf namaak en die inligting versamel wat deur die gebruiker ingevoer is. Ongelukkig sal **hierdie inligting jou nie toelaat om jou as die misleide gebruiker voor te doen nie** as die gebruiker nie die korrekte wagwoord ingevoer het nie, of as die toepassing wat jy nageboots het met 2FA opgestel is.
 
-Dit is waar hulpmiddels soos [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) en [**muraena**](https://github.com/muraenateam/muraena) nuttig is. Met hierdie hulpmiddel kan jy ’n aanval soos ’n MitM uitvoer. Basies werk die aanvalle soos volg:
+Dit is waar nutsmiddels soos [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) en [**muraena**](https://github.com/muraenateam/muraena) nuttig is. Met hierdie hulpmiddel kan jy ’n aanval soos ’n MitM uitvoer. Basies werk die aanvalle soos volg:
 
 1. Jy **boots die aanmeldvorm na** van die regte webblad.
 2. Die gebruiker **stuur** sy **aanmeldbewyse** na jou vals bladsy, en die hulpmiddel stuur dit na die regte webblad, **en kyk of die aanmeldbewyse werk**.

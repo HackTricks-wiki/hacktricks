@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** haal bekende URL’s vir enige gegewe domein uit AlienVault se Open Threat Exchange, die Wayback Machine en Common Crawl.
+- [**haal**](https://github.com/lc/gau): haal bekende URL’s op vanaf AlienVault se Open Threat Exchange, die Wayback Machine en Common Crawl vir enige gegewe domein.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Nadat jy subdomeine met behulp van oop bronne en bruteforsering gevind het, kan jy variasies van die gevonde subdomeine genereer om nog meer te probeer vind. Verskeie nutsgoed is hiervoor nuttig:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Genereer permutasies op grond van die domeine en subdomeine.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Genereer permutasies gegee die domeine en subdomeine.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Genereer permutasies gegewe die domeine en subdomeine. As geen permutasielêer aangedui word nie, sal gotator sy eie een gebruik.
+- [**gotator**](https://github.com/Josue87/gotator): Genereer permutasies gegee die domeine en subdomeine. As geen permutasielêer aangedui word nie, sal gotator sy eie een gebruik.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Op grond van ’n domein **genereer dit moontlike nuwe subdomeinname** volgens aangeduide patrone om meer subdomeine te probeer ontdek.
+- [**alterx**](https://github.com/projectdiscovery/alterx): Op grond van ’n domein **genereer dit nuwe moontlike subdomeinname** volgens aangeduide patrone om meer subdomeine te probeer ontdek.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Slim generering van permutasies
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ is ’n subdomein-bruteforce-fuzzer wat gekoppel is aan ’n geweldig eenvoudige, maar doeltreffende DNS-reaksiegeleide algoritme. Dit gebruik ’n verskafte stel invoerdata, soos ’n pasgemaakte woordelys of historiese DNS/TLS-rekords, om akkuraat meer ooreenstemmende domeinname saam te stel en dit verder uit te brei in ’n lus, gebaseer op inligting wat tydens die DNS-skandering versamel is.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ is ’n subdomein-bruteforce-fuzzer gekoppel aan ’n uiters eenvoudige maar doeltreffende DNS-antwoordgeleide algoritme. Dit gebruik ’n verskafte stel invoerdata, soos ’n pasgemaakte woordelys of historiese DNS/TLS-rekords, om akkuraat meer ooreenstemmende domeinname saam te stel en dit verder uit te brei in ’n lus, gebaseer op inligting wat tydens die DNS-skandering versamel is.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Brute force van buckets**
 
-Terwyl jy na **subdomeine** soek, hou dop of dit na enige soort **emmer** **verwys**, en in daardie geval [**gaan die toestemmings na**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Hou ’n oog op **subdomeine** om te sien of hulle na enige soort **bucket** **verwys** , en [**kontroleer in daardie geval die toestemmings**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Aangesien jy teen hierdie tyd al die domeine binne die bestek sal ken, probeer om [**moontlike emmername met brute force te probeer en die toestemmings na te gaan**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**Monitering**
@@ -617,7 +617,7 @@ In die vorige stappe het jy waarskynlik reeds ’n bietjie **verkenning van die 
 Let asseblief daarop dat dit **gerig sal wees op die ontdekking van webtoepassings**, dus moet jy ook **kwesbaarhede** en **poorte skandeer** (**indien die omvang dit toelaat** ).
 
 ’n **vinnige metode** om **oop poorte** op **web** bedieners te ontdek deur [**masscan** te gebruik, kan hier gevind word](../pentesting-network/index.html#http-port-discovery).\
-Nog ’n handige hulpmiddel om na webbedieners te soek, is [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) en [**httpx**](https://github.com/projectdiscovery/httpx). Jy hoef net ’n lys domeine deur te gee, en dit sal probeer om aan poort 80 (http) en 443 (https) te koppel. Daarbenewens kan jy aandui dat dit ander poorte moet probeer:
+Nog ’n handige hulpmiddel om na webbedieners te soek, is [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) en [**httpx**](https://github.com/projectdiscovery/httpx). Jy hoef net ’n lys domeine deur te gee, en dit sal probeer om aan poort 80 (http) en 443 (https) te koppel. Daarbenewens kan jy aandui dat dit ander poorte moet probeer:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -644,7 +644,7 @@ Jy sal ook woordlyste nodig hê met **algemene woorde wat in buckets gebruik wor
 
 Genereer dan **permutasies** met daardie woorde (sien [**DNS-bruteforsering in die tweede rondte**](#second-dns-bruteforce-round) vir meer inligting).
 
-Met die gevolglike woordlyste kan jy hulpmiddels soos [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **of** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Met die resulterende woordelyste kan jy nutsmiddels soos [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **of** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Onthou dat wanneer jy na wolkbates soek, jy **na meer as net buckets in AWS moet soek**.
 

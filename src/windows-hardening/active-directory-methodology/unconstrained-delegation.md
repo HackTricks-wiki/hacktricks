@@ -32,7 +32,7 @@ Rubeus.exe dump
 Rubeus.exe monitor /interval:10 [/filteruser:<username>] #Check every 10s for new TGTs
 ```
 
-Laai die kaartjie van Administrator (of die slagoffergebruiker) met **Mimikatz** in die geheue, of **Rubeus om ’n** [**kaartjie deur te gee**](pass-the-ticket.md).\
+Laai die Administrateur se (of die slagoffer se gebruiker se) kaartjie in die geheue met **Mimikatz** of **Rubeus vir ’n** [**Gee die kaartjie deur**](pass-the-ticket.md).\
 Meer inligting: [https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)<sup>[[2]](#references)</sup>\
 [**Meer inligting oor onbeperkte delegering by ired.team.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)<sup>[[2]](#references)[[3]](#references)</sup>
 

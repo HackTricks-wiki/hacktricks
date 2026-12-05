@@ -6,7 +6,7 @@ As jy vrae het oor enige van hierdie skulpe, kan jy dit met [explainshell](https
 
 ## <span class="translation-source-anchor" id="full-tty"></span>Volledige TTY
 
-**Sodra jy ’n omgekeerde dop verkry het**[ **lees hierdie bladsy om ’n volledige TTY te kry**](full-ttys.md).
+**Sodra jy ’n omgekeerde dop kry**[ **lees hierdie bladsy om ’n volledige TTY te verkry**](full-ttys.md).
 
 Die basiese loonvragte vir omgekeerde doppe wat hieronder versamel is, word ook in die HighOn.Coffee- en PayloadsAllTheThings-bedrogvelle gedokumenteer; bevestig dat die nodige interpreteerder en nutsprogramme op die teiken beskikbaar is voordat jy een kies.<sup>[[1]](#references)[[4]](#references)</sup>
 

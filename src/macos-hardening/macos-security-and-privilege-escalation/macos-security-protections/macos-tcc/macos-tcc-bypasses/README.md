@@ -546,7 +546,7 @@ By verskeie geleenthede stoor lêers sensitiewe inligting soos e-posse, telefoon
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Gesimuleerde klikke
 
-Dit werk nie meer nie, maar dit [**het in die verlede gewerk**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Dit werk nie meer nie, maar dit [**het in die verlede gewerk**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

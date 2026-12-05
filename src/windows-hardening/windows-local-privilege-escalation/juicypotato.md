@@ -21,7 +21,7 @@ _'n Versoete weergawe van_ [_RottenPotatoNG_](https://github.com/breenmachine/Ro
 
 ### Opsomming <a href="#summary" id="summary"></a>
 
-[**Uit juicy-potato se Leesmij**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**Uit die juicy-potato-leesmy**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) en sy [variante](https://github.com/decoder-it/lonelypotato) benut die voorreg-eskalasieketting wat op [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>)-[diens](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) wat die MiTM-luisteraar op `127.0.0.1:6666` laat loop, en wanneer jy `SeImpersonate`- of `SeAssignPrimaryToken`-voorregte het. Tydens 'n hersiening van 'n Windows-bou het ons 'n opstelling gevind waar `BITS` doelbewus gedeaktiveer was en poort `6666` reeds gebruik is.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Slotgedagtes <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**Uit die juicy-potato Readme**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**Uit die sappige-aartappel-Readme**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 As die gebruiker `SeImpersonate`- of `SeAssignPrimaryToken`-voorregte het, is jy **SYSTEM**.
 

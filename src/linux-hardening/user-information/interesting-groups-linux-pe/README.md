@@ -18,7 +18,7 @@
 
 Dit beteken dat enige gebruiker wat deur een van die inskrywings ooreenstem, enige opdrag as enige teikengebruiker deur `sudo` kan uitvoer (onderhewig aan die res van die beleid).<sup>[[3]](#references)</sup>
 
-As dit die geval is, kan jy **root word deur eenvoudig** die volgende uit te voer:
+As dit die geval is, kan jy **root word deur bloot die volgende uit te voer**:
 
 ```
 sudo su
@@ -279,7 +279,7 @@ Ten slotte, as jy nie van enige van die vorige voorstelle hou nie, of hulle om e
 ../../containers-namespaces/container-security/
 {{#endref}}
 
-As jy skryftoestemmings op die Docker-sokkel het, lees [**hierdie plasing oor hoe om voorregte te eskaleer deur die Docker-sokkel te misbruik**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket).
+As jy skryftoestemmings oor die Docker-sok het, lees [**hierdie plasing oor hoe om voorregte te verhoog deur die Docker-sok te misbruik**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket).
 
 {{#ref}}
 https://github.com/KrustyHack/docker-privilege-escalation

@@ -84,7 +84,7 @@ csrutil enable --without debug
 - **Verhinder ontfouting** van macOS-stelselprosesse en beskerm kernstelselkomponente teen ongemagtigde toegang en wysiging.
 - **Verhinder nutsgoed** soos dtrace om stelselprosesse te ondersoek en beskerm sodoende die integriteit van die stelsel se werking verder.
 
-[**Kom meer te wete oor SIP in hierdie praatjie**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship).<sup>[[1]](#references)</sup>
+[**Kom meer te wete oor SIP-inligting in hierdie praatjie**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship).<sup>[[1]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**SIP-verwante toestemmingsregte**
 

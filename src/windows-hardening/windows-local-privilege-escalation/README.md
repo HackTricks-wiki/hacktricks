@@ -441,7 +441,7 @@ Write-UserAddMSI
 
 Voer die geskepte binêre lêer uit om voorregte te verhoog.
 
-### MSI Wrapper
+### <span class="translation-source-anchor" id="msi-wrapper"></span>MSI-omhulsel
 
 Lees hierdie tutoriaal om te leer hoe om ’n MSI-omhulsel met hierdie nutsding te skep. Let daarop dat jy ’n “**.bat**”-lêer kan omhul as jy **net** **opdragreëls** wil **uitvoer** .
 
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Kontroleer toestemmings vir die vouers van die prosesse se binêre lêers (**[**DLL-kaping**](dll-hijacking/index.html)**)**
+**Kontroleer toestemmings vir die vouers van die prosesse se binaries (**[**DLL-kaping**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Vir die opsporing en uitbuiting van hierdie kwesbaarheid kan _exploit/windows/lo
 
 As ’n diens as **`LocalSystem`**, **`LocalService`**, **`NetworkService`** of ’n bevoorregte domeinrekening loop, maar **gebruikers met lae voorregte die diens se EXE-lêer of sy ouergids kan wysig**, kan die diens dikwels gekaap word deur **die binêre lêer te vervang en die diens te herbegin**.
 
-**Kontroleer of jy die binêre lêer wat deur ’n diens uitgevoer word, kan wysig** of **skryftoestemmings op die gids het** waar die binêre lêer geleë is ([**DLL-kaping**](dll-hijacking/index.html)).\
+**Kyk of jy die binêre lêer wat deur ’n diens uitgevoer word, kan wysig** of of jy **skryftoestemmings op die vouer het** waar die binêre lêer geleë is ([**DLL-kaping**](dll-hijacking/index.html)).\
 Jy kan elke binêre lêer wat deur ’n diens uitgevoer word met **wmic** (nie in system32 nie) opspoor en jou toestemmings met **icacls** nagaan:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-Kyk of `C:\Windows\CCM\SCClient.exe` bestaan.\
-Installeerders word **met SYSTEM-voorregte uitgevoer**, baie is kwesbaar vir **DLL-sylaai (inligting van** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Kontroleer of `C:\Windows\CCM\SCClient.exe` bestaan.\
+Installeerders word **met SYSTEM-regte uitgevoer**; baie is kwesbaar vir **DLL-sydelaaiing (inligting van** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2567,7 +2567,7 @@ Vanuit ’n proses met hoë integriteit kan jy probeer om **die AlwaysInstallEle
 
 As jy daardie tokenregte het (jy sal dit waarskynlik in ’n proses met reeds hoë integriteit aantref), sal jy met die SeDebug-reg kan **byna enige proses oopmaak** (behalwe beskermde prosesse), **kopieer die token** van die proses, en skep ’n **willekeurige proses met daardie token**.\
 Met hierdie tegniek word gewoonlik **enige proses gekies wat as SYSTEM loop en al die tokenregte het** (_ja, jy kan SYSTEM-prosesse vind wat nie al die tokenregte het nie_).\
-**Jy kan ’n** [**kodevoorbeeld van die voorgestelde tegniek hier vind**](sedebug-+-seimpersonate-copy-token.md).
+**Jy kan ’n** [**voorbeeld van kode wat die voorgestelde tegniek uitvoer hier vind**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Genoemde pype**
 
@@ -2578,7 +2578,7 @@ As jy 'n voorbeeld wil lees van [**hoe om met benoemde pype van hoë integriteit
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>DLL-kaping
 
 As jy daarin slaag om 'n DLL te **kaap** wat deur 'n **proses** wat as **SYSTEM** loop, **gelaai** word, sal jy willekeurige kode met daardie regte kan uitvoer. Daarom is DLL-kaping ook nuttig vir hierdie soort regte-eskalasie, en boonop is dit **baie makliker om vanaf 'n proses met hoë integriteit te doen** , aangesien dit **skryftoestemmings** het op die vouers wat gebruik word om DLL's te laai.\
-**Jy kan** [**hier meer oor DLL-kaping leer**](dll-hijacking/index.html).
+**Jy kan** [**hier meer oor Dll-kaping leer**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Van Administrator of Network Service na System**
 
@@ -2602,7 +2602,7 @@ As jy daarin slaag om 'n DLL te **kaap** wat deur 'n **proses** wat as **SYSTEM*
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Kontroleer vir verkeerde konfigurasies en sensitiewe lêers (**[**kyk hier**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Bespeur.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Kontroleer vir moontlike verkeerde konfigurasies en versamel inligting (**[**kyk hier**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Kyk vir moontlike verkeerde konfigurasies en versamel inligting (**[**kyk hier**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Kontroleer vir verkeerde konfigurasies**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Dit onttrek gestoorde sessie-inligting uit PuTTY, WinSCP, SuperPuTTY, FileZilla en RDP. Gebruik -Thorough plaaslik.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Onttrek geloofsbriewe uit Credential Manager. Bespeur.**\
@@ -2615,13 +2615,13 @@ As jy daarin slaag om 'n DLL te **kaap** wat deur 'n **proses** wat as **SYSTEM*
 **Voer uit**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Soek na bekende kwesbaarhede vir voorregverhoging (moet met VisualStudio saamgestel word) ([**vooraf saamgestel**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Deursoek die gasheer vir verkeerde konfigurasies (meer ’n hulpmiddel om inligting in te samel as vir voorregverhoging) (moet saamgestel word) **(**[**vooraf saamgestel**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Deursoek die gasheer vir wanopstellings (meer ’n hulpmiddel om inligting in te samel as een vir voorregte-eskalasie) (moet saamgestel word) ([**vooraf saamgestel**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Onttrek aanmeldbewyse uit baie sagteware (vooraf saamgestelde exe op GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Oordrag van PowerUp na C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Kontroleer vir verkeerde konfigurasies (uitvoerbare lêer vooraf saamgestel op GitHub). Nie aanbeveel nie. Dit werk nie goed in Win10 nie.\
 [~~**Windows-Privesc-Check**~~](https://github.com/pentestmonkey/windows-privesc-check) -- Kontroleer vir moontlike verkeerde konfigurasies (exe vanaf Python). Nie aanbeveel nie. Dit werk nie goed in Win10 nie.
 
-**Bat**
+**Vlermuis**
 
 [**winPEASbat** ](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)-- Hulpmiddel wat op grond van hierdie plasing geskep is (dit het nie accesschk nodig om behoorlik te werk nie, maar kan dit gebruik).
 

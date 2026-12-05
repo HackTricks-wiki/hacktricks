@@ -69,7 +69,7 @@ x64-instruksies het ’n uitgebreide stel, behou versoenbaarheid met vroeëre x8
 
 ### <span class="translation-source-anchor" id="syscalls"></span>stelseloproepe
 
-Daar is verskillende klasse stelseloproepe; jy kan [**hulle hier vind**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Daar is verskillende klasse stelseloproepe; jy kan [**hulle hier vind**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Daar is verskillende klasse stelseloproepe; jy kan [**hulle hier vind**](https:/
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Daarna kan jy elke stelseloproep se nommer [**by hierdie URL vind**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Dan kan jy elke stelseloproep se nommer [**in hierdie URL vind**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

@@ -66,7 +66,7 @@ Koppel byvoorbeeld met `websocat "$BROWSER_WS"` en stuur `{"id":1,"method":"Targ
 
 ### Blaaiers, WebSockets en dieselfde-oorsprongbeleid <a href="#browsers-websockets-and-same-origin-policy" id="browsers-websockets-and-same-origin-policy"></a>
 
-Webwerwe wat in ’n webblaaier oop is, kan volgens die blaaier se sekuriteitsmodel WebSocket- en HTTP-versoeke maak. ’n **Aanvanklike HTTP-verbinding** is nodig om ’n **unieke ontfoutingsessie-ID te verkry**. Die **dieselfde-oorsprongbeleid** **verhoed** dat webwerwe **hierdie HTTP-verbinding** kan maak. Vir bykomende sekuriteit teen [**DNS-herbindingsaanvalle**](https://en.wikipedia.org/wiki/DNS_rebinding)**,** verifieer Node.js dat die **'Host'-opskrifte** vir die verbinding óf ’n **IP-adres** spesifiseer óf presies **`localhost`** .<sup>[[4]](#references)</sup>
+Webwerwe wat in ’n webblaaier oop is, kan volgens die blaaier se sekuriteitsmodel WebSocket- en HTTP-versoeke maak. ’n **Aanvanklike HTTP-verbinding** is nodig om ’n **unieke ontfoutingsessie-ID te verkry**. Die **dieselfde-oorsprongbeleid** **verhoed** dat webwerwe **hierdie HTTP-verbinding** kan maak. Vir bykomende sekuriteit teen [**DNS-herbindingsaanvalle**](https://en.wikipedia.org/wiki/DNS_rebinding), verifieer Node.js dat die **'Host'-opskrifte** vir die verbinding óf ’n **IP-adres** óf **`localhost`** presies spesifiseer.<sup>[[4]](#references)</sup>
 
 > [!TIP]
 > Hierdie **sekuriteitsmaatreëls verhoed dat die inspekteur uitgebuit word** om kode uit te voer deur **bloot ’n HTTP-versoek te stuur** (wat gedoen kan word deur ’n SSRF-kwesbaarheid uit te buit).<sup>[[4]](#references)</sup>

@@ -43,7 +43,7 @@ Grafiese SSH-verbinding (X)
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### <span class="translation-source-anchor" id="remote-port2port"></span>Afgeleë poort-na-poort
+### <span class="translation-source-anchor" id="remote-port2port"></span>Afgeleë Port2Port
 
 Maak nuwe poort op SSH-bediener oop --> Ander poort
 
@@ -57,7 +57,7 @@ ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in
 ssh -R 0.0.0.0:10521:10.0.0.1:1521 user@10.0.0.1 #Remote port 1521 accessible in port 10521 from everywhere
 ```
 
-### Poort-na-poort
+### Port2Port
 
 Plaaslike poort --> Gekompromitteerde gasheer (SSH) --> Derde_boks:Poort
 
@@ -552,7 +552,7 @@ echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0
 
 ## Windows netsh
 
-### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
+### Port2Port
 
 Gebruik ’n konteks met die toestemmings wat die gasheer vereis wanneer jy aanhoudende `portproxy`-reëls skep of verander. Microsoft dokumenteer die `v4tov4`-vorme vir byvoeging, vertoon en verwydering wat hieronder gebruik word.<sup>[[24]](#references)</sup>
 

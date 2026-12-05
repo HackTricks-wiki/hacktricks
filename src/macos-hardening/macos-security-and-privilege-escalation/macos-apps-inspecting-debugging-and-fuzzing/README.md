@@ -383,7 +383,7 @@ Om met ’n pasgemaakte kliënt met kdebug te kommunikeer, is dit gewoonlik die 
 - Lees die buffer deur KERN_KDREADTR aan te roep
 - Om elke draad aan sy proses te koppel, roep KERN_KDTHRMAP aan.
 
-Om hierdie inligting te kry, kan jy die Apple-nutsding **`trace`** of die pasgemaakte nutsding [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html). gebruik.
+Om hierdie inligting te verkry, kan jy die Apple-nutsding **`trace`** of die pasgemaakte nutsding [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html) gebruik.
 
 **Let daarop dat Kdebug slegs vir 1 klant op ’n slag beskikbaar is.** Daarom kan slegs een Kdebug-aangedrewe nutsding op dieselfde tyd uitgevoer word.
 

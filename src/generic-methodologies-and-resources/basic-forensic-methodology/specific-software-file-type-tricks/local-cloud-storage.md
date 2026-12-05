@@ -65,7 +65,7 @@ Afgesien van daardie inligting, het jy steeds die volgende nodig om die databasi
 - Die **DPAPI-hoofsleutels**: Dit kan gevind word in `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - Die **gebruikersnaam** en **wagwoord** van die Windows-gebruiker
 
-Dan kan jy die hulpmiddel [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:** gebruik
+Dan kan jy die nutsmiddel [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html) gebruik:
 
 ![Google Drive - Dropbox: Dan kan jy die hulpmiddel DataProtectionDecryptor gebruik](<../../../images/image (443).png>)
 

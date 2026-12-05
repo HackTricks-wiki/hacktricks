@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Ander API-eindpunte kan in die [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html)-bronkode gevind word.
 
-Lys en kry **inligting** oor elke sleutelkettinginskrywing met die **Sekuriteitsraamwerk** , of kyk ook na Apple se oopbron-opdragreëlnutsding [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Enkele API-voorbeelde:<sup>[[1]](#references)</sup>
+Lys en kryg **inligting** oor elke sleutelhouerinskrywing deur die **Sekuriteitsraamwerk** te gebruik, of kyk ook na Apple se oopbron-CLI-nutsding [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Enkele API-voorbeelde:<sup>[[1]](#references)</sup>
 
 - Die API **`SecItemCopyMatching`** verskaf inligting oor elke inskrywing, en daar is ’n paar eienskappe wat jy kan instel wanneer jy dit gebruik:
   - **`kSecReturnData`**: Indien dit waar is, sal dit probeer om die data te dekripteer (stel dit op vals om moontlike opspringvensters te vermy)
