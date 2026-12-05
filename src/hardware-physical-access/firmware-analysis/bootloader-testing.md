@@ -192,9 +192,9 @@ Defensive/triage notes:
 
 ## Samsung S-LK compressed-download callback overwrite and KEY2 fusing
 
-The S-LK PoC implements this local USB path for Exynos `s5e8825` and `s5e9925`; a model name alone is not enough to establish compatibility.<sup>[[17]](#references)</sup> It stages a loader through the Odin download protocol, advances the compressed-download output until the USB response callback is reachable, and replaces that callback with a pointer into staged code.<sup>[[19]](#references)</sup> Its resolver derives the callback, buffer layout, block-I/O routines and executable mapping from the target's **exact LK image**, rejecting unexpected layouts.<sup>[[18]](#references)</sup> This differs from an unfused BootROM download mode: the attacker first obtains code execution inside the running bootloader, then changes its trust state.<sup>[[19]](#references)[[21]](#references)</sup>
+The S-LK PoC implements this local USB path for Exynos `s5e8825` and `s5e9925`; a model name alone is not enough to establish compatibility.<sup>[[17]](#references)</sup> It stages a loader through the Odin download protocol, advances the compressed-download output until the USB response callback is reachable, and replaces that callback with a pointer into staged code.<sup>[[19]](#references)</sup> Its resolver derives the callback, buffer layout, block-I/O routines and executable mapping from the supplied LK image and rejects unexpected layouts, but it cannot confirm that the device runs that same image.<sup>[[18]](#references)</sup> Unlike an unfused BootROM download path, this approach first obtains code execution inside the running bootloader and then changes its trust state.<sup>[[19]](#references)[[21]](#references)</sup>
 
-Use a matching stock bootloader archive and device PIT, with the signing material expected by `sign_bl.py`. The signer checks the BL/PIT product identity and partition sizes before writing re-signed outputs.<sup>[[20]](#references)</sup> The build script invokes the offset resolver and packages the bootloader and PIT for its loader; do not reuse offsets or a bundle from another build.<sup>[[22]](#references)</sup> With libusb access to the phone in Odin mode, the documented workflow is:<sup>[[17]](#references)</sup>
+Use a matching stock bootloader archive and device PIT, with the signing material expected by `sign_bl.py`.<sup>[[20]](#references)</sup> The signer checks the BL/PIT product identity and partition sizes before writing re-signed outputs.<sup>[[20]](#references)</sup> Build the repository's Rust Android resigner with Cargo before using the signing workflow.<sup>[[17]](#references)</sup> The build script invokes the offset resolver and packages the bootloader and PIT for its loader; do not reuse offsets or a bundle from another build.<sup>[[22]](#references)</sup> With libusb access to the phone in Odin mode, the documented workflow is:<sup>[[17]](#references)</sup>
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -240,5 +240,3 @@ Be cautious when interacting with SPI/NAND flash during early boot (e.g., ground
 - [20] [S-LK bootloader and PIT signing workflow](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/sign_bl.py)
 - [21] [S-LK loader payload](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/loader/payload.c)
 - [22] [S-LK loader build script](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/build_loader.sh)
-
-{{#include ../../banners/hacktricks-training.md}}
