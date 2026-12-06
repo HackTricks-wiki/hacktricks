@@ -1,19 +1,21 @@
-# Uchambuzi wa Faili za Video na Audio
+# <span class="translation-source-anchor" id="video-and-audio-file-analysis"></span>Uchambuzi wa Faili za Video na Sauti
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**Ubadilishaji wa faili za audio na video** ni mbinu ya kawaida katika **CTF forensics challenges**, ikitumia **steganography** na uchambuzi wa metadata kuficha au kufichua ujumbe wa siri. Tools kama **[mediainfo](https://mediaarea.net/en/MediaInfo)** na **`exiftool`** ni muhimu kwa kukagua metadata ya faili na kutambua aina za maudhui.<sup>[[1]](#references)</sup>
+**Uchakataji wa faili za sauti na video** ni sehemu muhimu ya **changamoto za uchunguzi wa kidijitali za CTF**, unaotumia **steganografia** na uchanganuzi wa metadata kuficha au kufichua ujumbe wa siri. Zana kama vile **[mediainfo](https://mediaarea.net/en/MediaInfo)** na **`exiftool`** ni muhimu kwa kukagua metadata ya faili na kutambua aina za maudhui.<sup>[[1]](#references)</sup>
 
-Kwa challenges za audio, **[Audacity](http://www.audacityteam.org/)** ni tool bora ya kutazama waveforms na kuchambua spectrograms, ambayo ni muhimu kwa kufichua maandishi yaliyosimbwa kwenye audio. **[Sonic Visualiser](http://www.sonicvisualiser.org/)** inapendekezwa sana kwa uchambuzi wa kina wa spectrogram. **Audacity** huruhusu manipulation ya audio, kama kupunguza kasi au kugeuza tracks, ili kutambua ujumbe uliofichwa. **[Sox](http://sox.sourceforge.net/)**, utility ya command-line, ni bora katika kubadilisha na kuhariri faili za audio.<sup>[[1]](#references)</sup>
+Kwa changamoto za sauti, **[Audacity](http://www.audacityteam.org/)** ni zana bora ya kutazama maumbo ya mawimbi na kuchanganua spektrogramu, jambo muhimu katika kugundua maandishi yaliyosimbwa ndani ya sauti. **[Sonic Visualiser](http://www.sonicvisualiser.org/)** inapendekezwa sana kwa uchanganuzi wa kina wa spektrogramu. **Audacity** huruhusu uchakataji wa sauti, kama vile kupunguza kasi au kurudisha nyuma nyimbo, ili kugundua ujumbe uliofichwa. **[Sox](http://sox.sourceforge.net/)**, zana ya kutumia kwenye mstari wa amri, ni bora katika kubadilisha na kuhariri faili za sauti.<sup>[[1]](#references)</sup>
 
-Manipulation ya **Least Significant Bits (LSB)** ni technique ya kawaida katika audio na video steganography, ikitumia chunks zenye ukubwa maalum wa media files ili ku-embed data kwa siri. **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** ni muhimu kwa ku-decode ujumbe uliofichwa kama **DTMF tones** au **Morse code**.<sup>[[1]](#references)</sup>
+Uchakataji wa **biti zenye umuhimu mdogo zaidi (LSB)** ni mbinu ya kawaida katika steganografia ya sauti na video, inayotumia vipande vya ukubwa usiobadilika vya faili za midia kupachika data kwa siri. **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** ni muhimu kwa kusimbua ujumbe uliofichwa kama **toni za DTMF** au **msimbo wa Morse**.<sup>[[1]](#references)</sup>
 
-Challenges za video mara nyingi huhusisha container formats zinazounganisha audio na video streams. **[FFmpeg](http://ffmpeg.org/)** ndiyo tool kuu ya kuchambua na ku-manipulate formats hizi, ikiwa na uwezo wa ku-de-multiplex na kucheza content. Kwa developers, **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** huunganisha uwezo wa FFmpeg na Python kwa interactions za hali ya juu zinazoweza kuandikwa kwa scripts.<sup>[[1]](#references)</sup>
+Kwa taratibu za uchimbaji wa spektrogramu mahususi za sauti, LSB za WAV na DTMF, tazama [Steganografia ya Sauti](../../../stego/audio/README.md).
 
-Mkusanyiko huu wa tools unaonyesha versatility inayohitajika katika CTF challenges, ambapo washiriki lazima watumie mbinu mbalimbali za uchambuzi na manipulation ili kufichua data iliyofichwa ndani ya faili za audio na video.
+Changamoto za video mara nyingi huhusisha miundo ya kontena inayounganisha mitiririko ya sauti na video. **[FFmpeg](http://ffmpeg.org/)** ndiyo zana inayopendelewa kwa kuchanganua na kuchakata miundo hii, na inaweza kutenganisha mitiririko na kucheza maudhui. Kwa wasanidi programu, **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** huunganisha uwezo wa FFmpeg katika Python kwa mwingiliano wa hali ya juu unaoweza kuandikwa kama hati.<sup>[[1]](#references)</sup>
+
+Wingi huu wa zana unaonyesha uwezo mbalimbali unaohitajika katika changamoto za CTF, ambapo washiriki lazima watumie mbinu mbalimbali za uchanganuzi na uchakataji ili kugundua data iliyofichwa ndani ya faili za sauti na video.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Uchambuzi wa faili za Video na Audio – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
+- [1] [Uchambuzi wa faili za Video na Sauti – Mwongozo wa CTF wa Trail of Bits](https://trailofbits.github.io/ctf/forensics/)
 
 {{#include ../../../banners/hacktricks-training.md}}

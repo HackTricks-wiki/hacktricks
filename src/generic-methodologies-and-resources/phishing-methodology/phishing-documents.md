@@ -359,7 +359,7 @@ Vidokezo
 Tazama pia zana za steganografia na mbinu za kuchopoa:
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="jsvbs-droppers--base64-powershell-staging"></span>Vitelekezaji vya JS/VBS → uwekaji wa hatua ya PowerShell kupitia Base64
