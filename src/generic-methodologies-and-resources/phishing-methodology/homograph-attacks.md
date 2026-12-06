@@ -21,6 +21,25 @@
    * 超链接文本或完全限定域名
 4. **重定向链** – 受害者会被引导经过看似无害的网站或 URL 缩短服务，最终抵达用于窃取凭据／投放恶意软件的恶意主机。<sup>[[1]](#references)</sup>
 
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>类似分隔符的主机名
+
+视觉上类似分隔符的字符可能会让攻击者控制的**子域**看起来像是受信任的主机后面跟着一段路径。在某些字体中，平假名`ん`（U+3093）看起来像`/n`或`/~`。与`/`不同，它仍属于 DNS 标签的一部分。这可能会让主机名左侧看起来像是受信任域名下的路径，而实际可注册域名却位于右侧。<sup>[[7]](#references)</sup>
+
+在经授权的钓鱼测试中，请将受信任的主机名和看似路径的部分放在你控制的域名**之前**。示例`https://login.example.comんverify.attacker.invalid/`看起来可能像是`login.example.com`下的一段路径，但`attacker.invalid`才是可注册域名的占位符。为完整主机名配置 DNS 和 TLS，然后在预期使用的邮件客户端和浏览器中测试链接：IDN 显示规则可能会显示编码后的`xn--`标签，而不是 Unicode。<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+看似是`verify`的部分**不**属于`parts.path`；它位于主机名中。有关更广泛的活动设置，请参阅[钓鱼方法](./)；有关仿冒域名监控，请参阅[检测钓鱼攻击](detecting-phising.md)。
+
 ## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>常被滥用的 Unicode 范围
 
 以下示例列出了包含常用于创建跨文字系统相似字符的 Unicode 区块。<sup>[[2]](#references)[[3]](#references)</sup>
@@ -101,6 +120,8 @@ print(puny)  # xn--ypal-9nd08d.com
 
 这些样本源自 Unit 42 于 2025 年 7 月开展的研究，展示了攻击者如何将同形异义字滥用与 URL 重定向和 CAPTCHA 绕过结合起来，以规避自动化分析。<sup>[[1]](#references)</sup>
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [同形异义字的错觉：并非一切都如表面所见](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ print(puny)  # xn--ypal-9nd08d.com
 - [4] [dnstwist – 域名变体生成引擎](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – 域名拼写错误及变体生成器](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890：应用程序国际化域名（IDNA）：定义与文档框架](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [深入平假名陷阱：揭開新一波仿冒網域的面紗](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Google Chrome 中的國際化網域名稱（IDN）](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
