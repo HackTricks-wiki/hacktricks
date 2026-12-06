@@ -1,19 +1,21 @@
-# Video ve Audio File Analysis
+# <span class="translation-source-anchor" id="video-and-audio-file-analysis"></span>Video ve Ses Dosyası Analizi
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**Audio ve video file manipulation**, **steganography** ve metadata analizinden yararlanarak gizli mesajları sakladığı veya ortaya çıkardığı için **CTF forensics challenges** alanının temel unsurlarındandır. **[mediainfo](https://mediaarea.net/en/MediaInfo)** ve **`exiftool`** gibi araçlar, file metadata'sını incelemek ve content types'ı belirlemek için gereklidir.<sup>[[1]](#references)</sup>
+**Ses ve video dosyalarının işlenmesi** , **CTF adli bilişim yarışmalarında** sıkça karşılaşılan bir konudur; gizli mesajları saklamak veya ortaya çıkarmak için **steganografi** ve meta veri analizinden yararlanılır. Dosya meta verilerini incelemek ve içerik türlerini belirlemek için **[mediainfo](https://mediaarea.net/en/MediaInfo)** ve **`exiftool`** gibi araçlar gereklidir.<sup>[[1]](#references)</sup>
 
-Audio challenges için **[Audacity](http://www.audacityteam.org/)**, waveforms görüntüleme ve audio'da kodlanmış metinleri ortaya çıkarmak için gerekli olan spectrograms analizinde öne çıkan bir araçtır. Ayrıntılı spectrogram analizi için **[Sonic Visualiser](http://www.sonicvisualiser.org/)** kesinlikle önerilir. **Audacity**, gizli mesajları tespit etmek için tracks'leri yavaşlatma veya tersine çevirme gibi audio manipulation işlemlerine olanak tanır. Bir command-line utility olan **[Sox](http://sox.sourceforge.net/)**, audio files'ı dönüştürme ve düzenleme konusunda başarılıdır.<sup>[[1]](#references)</sup>
+Sesle ilgili görevlerde **[Audacity](http://www.audacityteam.org/)** , dalga biçimlerini görüntülemek ve ses içine kodlanmış metni ortaya çıkarmak için gerekli olan spektrogramları analiz etmekte öne çıkan bir araçtır. Ayrıntılı spektrogram analizi için **[Sonic Visualiser](http://www.sonicvisualiser.org/)** özellikle tavsiye edilir. **Audacity** , gizli mesajları tespit etmek için parçaları yavaşlatmak veya tersine çevirmek gibi ses düzenleme işlemlerine olanak tanır. Bir komut satırı aracı olan **[Sox](http://sox.sourceforge.net/)**, ses dosyalarını dönüştürme ve düzenleme konusunda oldukça başarılıdır.<sup>[[1]](#references)</sup>
 
-**Least Significant Bits (LSB)** manipulation, media files'ın sabit boyutlu chunks'larından yararlanarak verileri fark edilmeden gömmek için audio ve video steganography'de kullanılan yaygın bir tekniktir. **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)**, **DTMF tones** veya **Morse code** olarak gizlenmiş mesajların decode edilmesi için kullanışlıdır.<sup>[[1]](#references)</sup>
+**En Az Anlamlı Bit (LSB)** manipülasyonu, verileri gizlice yerleştirmek için medya dosyalarının sabit boyutlu parçalarından yararlanan, ses ve video steganografisinde yaygın bir tekniktir. **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** , **DTMF tonları** veya **Mors kodu** olarak gizlenmiş mesajların kodunu çözmek için kullanışlıdır.<sup>[[1]](#references)</sup>
 
-Video challenges genellikle audio ve video streams'lerini bir araya getiren container formats'ı içerir. **[FFmpeg](http://ffmpeg.org/)**, bu formats'ları analiz etmek ve manipulate etmek için başvurulan araçtır; içeriği de-multiplex etme ve oynatma yeteneğine sahiptir. Developers için **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)**, gelişmiş scriptable interactions için FFmpeg'in yeteneklerini Python'a entegre eder.<sup>[[1]](#references)</sup>
+Ses özelindeki spektrogram, WAV LSB ve DTMF çıkarma işlemleri için [Ses Steganografisi](../../../stego/audio/README.md) bölümüne bakın.
 
-Bu araçlar dizisi, CTF challenges'larında gereken versatility'yi vurgular; katılımcılar audio ve video files içindeki gizli verileri ortaya çıkarmak için geniş bir analiz ve manipulation teknikleri yelpazesi kullanmalıdır.
+Video görevlerinde genellikle ses ve video akışlarını bir araya getiren kapsayıcı biçimler kullanılır. Bu biçimleri analiz etmek ve düzenlemek için başvurulan araç **[FFmpeg](http://ffmpeg.org/)** 'dir; içerikleri çoklayıcılara ayırabilir ve oynatabilir. Geliştiriciler için **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** , gelişmiş ve betiklerle kontrol edilebilir etkileşimler sağlamak üzere FFmpeg'in yeteneklerini Python'a taşır.<sup>[[1]](#references)</sup>
+
+Bu araç çeşitliliği, katılımcıların ses ve video dosyalarındaki gizli verileri ortaya çıkarmak için geniş bir analiz ve düzenleme tekniği yelpazesinden yararlanmasını gerektiren CTF görevlerinde ihtiyaç duyulan çok yönlülüğü gösterir.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Video ve Audio file analysis – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
+- [1] [Video ve Ses Dosyası Analizi – Trail of Bits CTF Saha Rehberi](https://trailofbits.github.io/ctf/forensics/)
 
 {{#include ../../../banners/hacktricks-training.md}}
