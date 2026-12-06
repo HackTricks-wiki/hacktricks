@@ -1,33 +1,33 @@
-# Metodología básica de análisis forense
+# <span class="translation-source-anchor" id="basic-forensic-methodology"></span>Metodología forense básica
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Crear y montar una imagen
+## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Creación y montaje de una imagen
 
 
 {{#ref}}
 ../../generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md
 {{#endref}}
 
-## Análisis de malware
+## <span class="translation-source-anchor" id="malware-analysis"></span>Análisis de malware
 
-**No es necesariamente el primer paso que hay que realizar una vez que tienes la imagen**. Pero puedes aplicar estas técnicas de análisis de malware de forma independiente si tienes un archivo, una imagen del sistema de archivos, una imagen de memoria, un pcap... así que es bueno **tener presentes estas acciones**:
+Esto **no es necesariamente el primer paso que hay que realizar una vez que se tiene la imagen**. Pero puedes usar estas técnicas de análisis de malware de forma independiente si tienes un archivo, una imagen del sistema de archivos, una imagen de memoria, un archivo pcap... así que es buena idea **tener presentes estas acciones**:
 
 
 {{#ref}}
 malware-analysis.md
 {{#endref}}
 
-## Inspeccionar una imagen
+## <span class="translation-source-anchor" id="inspecting-an-image"></span>Inspección de una imagen
 
-Si te proporcionan una **imagen forense** de un dispositivo, puedes empezar **analizando las particiones y el sistema de archivos** utilizados, y **recuperando** posibles **archivos interesantes** (incluso los eliminados). Aprende cómo hacerlo en:
+si te dan una **imagen forense** de un dispositivo, puedes empezar a **analizar las particiones y el sistema de archivos** utilizados y a **recuperar** posibles **archivos interesantes** (incluso los eliminados). Aprende cómo hacerlo en:
 
 
 {{#ref}}
 partitions-file-systems-carving/
 {{#endref}}
 
-Según los sistemas operativos y las plataformas utilizados, puede ser interesante buscar distintos artefactos:
+Según los sistemas operativos utilizados e incluso la plataforma, se deben buscar distintos artefactos de interés:
 
 
 {{#ref}}
@@ -49,17 +49,19 @@ docker-forensics.md
 ios-backup-forensics.md
 {{#endref}}
 
-Para obtener información sobre la adquisición de datos de un dispositivo Android bloqueado, las rutas de adquisición y la creación de imágenes de memoria, consulta [análisis forense de Android](android-forensics.md).
+Para obtener información sobre la adquisición de un dispositivo Android bloqueado y la creación de imágenes de memoria, consulta [análisis forense de Android](android-forensics.md).
 
-## Inspección detallada de tipos de archivo y software específicos
+## <span class="translation-source-anchor" id="deep-inspection-of-specific-file-types-and-software"></span>Inspección profunda de tipos de archivos y software específicos
 
-Si tienes un **archivo** muy **sospechoso**, puede que te resulten útiles varios **trucos**, **según el tipo de archivo y el software** que lo haya creado.\
-Lee la siguiente página para aprender algunos trucos interesantes:
+Si tienes un **archivo** muy **sospechoso**, entonces, **según el tipo de archivo y el software** que lo haya creado, pueden resultar útiles varios **trucos** .\
+Lee la siguiente página para conocer algunos trucos interesantes:
 
 
 {{#ref}}
 specific-software-file-type-tricks/
 {{#endref}}
+
+Para una imagen, audio, documento u otro archivo recuperado que pueda ocultar datos, utiliza el [flujo de trabajo de triaje de esteganografía](../../stego/workflow/README.md#quick-triage-checklist) antes de realizar la extracción específica del formato.
 
 Quiero hacer una mención especial a la página:
 
@@ -68,21 +70,21 @@ Quiero hacer una mención especial a la página:
 specific-software-file-type-tricks/browser-artifacts.md
 {{#endref}}
 
-## Inspección de volcados de memoria
+## <span class="translation-source-anchor" id="memory-dump-inspection"></span>Inspección de volcados de memoria
 
 
 {{#ref}}
 memory-dump-analysis/
 {{#endref}}
 
-## Inspección de Pcap
+## <span class="translation-source-anchor" id="pcap-inspection"></span>Inspección de archivos pcap
 
 
 {{#ref}}
 pcap-inspection/
 {{#endref}}
 
-## **Técnicas antiforenses**
+## <span class="translation-source-anchor" id="anti-forensic-techniques"></span>**Técnicas antiforenses**
 
 Ten en cuenta el posible uso de técnicas antiforenses:
 
@@ -91,7 +93,7 @@ Ten en cuenta el posible uso de técnicas antiforenses:
 anti-forensic-techniques.md
 {{#endref}}
 
-## Caza de amenazas
+## <span class="translation-source-anchor" id="threat-hunting"></span>Búsqueda de amenazas
 
 
 {{#ref}}
