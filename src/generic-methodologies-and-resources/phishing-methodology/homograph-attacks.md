@@ -21,6 +21,25 @@ Omdat elke glief intern aan die hand van sy **Unicode-kodepunt** geïdentifiseer
    * Hiperskakelteks of volledig gekwalifiseerde domeinnaam
 4. **Aanstuuropeenvolging** – Die slagoffer word deur skynbaar onskadelike webwerwe of URL-verkorters herlei voordat hy/sy by die kwaadwillige gasheer beland, wat aanmeldbesonderhede insamel/wanware aflewer.<sup>[[1]](#references)</sup>
 
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>Skeiding-nabootsende gasheername
+
+’n Visuele skeidingsteken kan ’n aanvaller-beheerde **subdomein** soos ’n vertroude gasheer laat lyk, gevolg deur ’n pad. In sommige lettertipes lyk Hiragana `ん` (U+3093) soos `/n` of `/~`. Anders as `/`, bly dit deel van ’n DNS-etiket. Dit kan die linkerkant van ’n gasheernaam soos ’n pad onder ’n vertroude domein laat lyk, terwyl die werklike registreerbare domein aan die regterkant is.<sup>[[7]](#references)</sup>
+
+Plaas vir ’n gemagtigde uitvissingstoets die vertroude gasheernaam en ’n skynbare pad **voor** ’n domein wat jy beheer. Die voorbeeld `https://login.example.comんverify.attacker.invalid/` kan soos ’n pad onder `login.example.com` lyk, maar `attacker.invalid` is die plekhouer vir die registreerbare domein. Stel DNS en TLS vir die volledige gasheernaam op, en toets dan die skakel in die beoogde e-poskliënt en blaaier: IDN-vertoonreëls kan die geënkodeerde `xn--`-etiket in plaas van Unicode vertoon.<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+Die skynbare `verify`-segment is **nie** in `parts.path` nie; dit is binne die gasheernaam. Sien [Uitvissingmetodologie](./) vir ’n breër veldtogopstelling, en [Opsporing van uitvissing](detecting-phising.md) vir monitering van domeine wat soos ander lyk.
+
 ## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Unicode-reekse wat algemeen misbruik word
 
 Die volgende voorbeelde is Unicode-blokke wat karakters bevat wat algemeen gebruik word om ooreenstemmende karakters uit verskillende skrifstelsels te skep.<sup>[[2]](#references)[[3]](#references)</sup>
@@ -101,6 +120,8 @@ Gereedskap soos **dnstwist** (`--fuzzers homoglyph`) of **urlcrazy** kan domeinv
 
 Hierdie voorbeelde kom uit Unit 42 se navorsing (Julie 2025) en wys hoe homograafmisbruik gekombineer word met URL-herleiding en CAPTCHA-ontduiking om outomatiese ontleding te omseil.<sup>[[1]](#references)</sup>
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Die homograaf-illusie: nie alles is soos dit lyk nie](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ Hierdie voorbeelde kom uit Unit 42 se navorsing (Julie 2025) en wys hoe homograa
 - [4] [dnstwist – enjin vir domeinpermutasies](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – generator vir domeintikfoute en -variasies](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Geïnternasionaliseerde domeinname vir toepassings (IDNA): definisies en dokumentraamwerk](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [Af in die Hiragana-gat: Ontmaskering van ’n nuwe vlaag domeine wat soos ander lyk](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Geïnternasionaliseerde domeinname (IDN) in Google Chrome](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
