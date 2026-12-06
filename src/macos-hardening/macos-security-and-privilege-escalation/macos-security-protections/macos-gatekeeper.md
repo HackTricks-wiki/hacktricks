@@ -431,6 +431,8 @@ XProtectに関連する別のAppが **`/Library/Apple/System/Library/CoreService
 
 しかし現在は、macOSがアプリケーションバンドル内のファイルの**変更を防ぐ**ため、これはできません。そのため、[Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md)攻撃を試しても、悪用できなくなったことがわかるでしょう。Gatekeeperにキャッシュさせるためにアプリを実行した後は、バンドルを変更できないからです。また、たとえば（エクスプロイトに記載されているように）Contentsディレクトリの名前をNotConに変更し、その後Gatekeeperにキャッシュさせるためにアプリのメインバイナリを実行すると、エラーが発生して実行されません。
 
+外部相対パスの保持が必要な、ダウンロードしたアプリの dylib ハイジャックテストについては、[シンボリックリンクされた実行ファイルと App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation)を参照してください。
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Gatekeeperのバイパス
 
 Gatekeeperが禁止すべき状況で、ユーザーに何かをダウンロードさせて実行させるなど、Gatekeeperを回避する方法はmacOSの脆弱性と見なされます。過去にGatekeeperの回避を可能にした手法に割り当てられたCVEを以下に示します：
