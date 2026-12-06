@@ -113,6 +113,26 @@ macho 二进制文件可以使用 **4 种不同的头部命令**来加载库：
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
+### <span class="translation-source-anchor" id="symlinked-executable-and-app-translocation"></span>符号链接的可执行文件与 App Translocation
+
+首次从下载的磁盘映像或 ZIP 文件启动时，[App Translocation](../../macos-security-protections/macos-gatekeeper.md) 通常会从随机生成的只读位置运行应用。因此，无法访问相对于原始应用程序包指定的外部文件。<sup>[[6]](#references)</sup>在 macOS 26 的演示中，打开指向应用可执行文件的**符号链接**（而不是 `.app`）后，应用从磁盘映像的原始路径启动。这使得外部相对 dylib 路径仍可访问，从而为原本有效的劫持提供条件。<sup>[[5]](#references)</sup>
+
+要测试此变体，请先找到一个会相对路径查找外部 dylib 的可信应用，并检查[库验证](#library-validation)条件。保持已签名的应用不变。将候选 dylib 放在加载器先前会搜索的路径，然后在打包测试容器之前，创建指向应用 `Contents/MacOS` 可执行文件的相对符号链接。下载并装载容器后，在 Finder 中打开该符号链接，并检查进程路径和已加载的映像；如果路径位于 `AppTranslocation` 下，则表示绕过未成功。如需匹配的库版本和导出项，请参阅[劫持器构造示例](macos-dyld-hijacking-and-dyld_insert_libraries.md#dyld-hijacking-example)。<sup>[[5]](#references)</sup>
+
+```bash
+STAGE=/path/to/staging-directory
+BIN="$STAGE/Trusted.app/Contents/MacOS/Trusted"
+otool -l "$BIN" | grep -A3 -E 'LC_RPATH|LC_LOAD_(WEAK_)?DYLIB'
+codesign -dv --verbose=4 "$BIN" 2>&1 | grep -E 'flags=|TeamIdentifier='
+codesign -d --entitlements :- "$BIN" 2>/dev/null | grep 'disable-library-validation'
+ln -s 'Trusted.app/Contents/MacOS/Trusted' "$STAGE/Launch Trusted"
+# After packaging/download, open the symlink in Finder and inspect its PID:
+ps -p <pid> -o command=
+lsof -p <pid> | grep '\.dylib'
+```
+
+这只能解决转移问题。Gatekeeper 评估、公证和库验证仍可能拒绝该应用或 dylib；在 `ps` 中看不到 `AppTranslocation`，并不能证明劫持器已加载。<sup>[[5]](#references)[[6]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="dlopen-hijacking"></span>Dlopen 劫持
 
 > [!CAUTION]
@@ -161,7 +181,7 @@ macos-dyld-hijacking-and-dyld_insert_libraries.md
 > [!TIP]
 > 注意：**没有**配置文件用于**控制 dlopen 搜索**。
 >
-> 注意：如果主可执行文件是**set\[ug]id 二进制文件，或经过带有权利的代码签名**，那么**所有环境变量都会被忽略**， 而且只能使用完整路径（如需了解更多详情，请[查看 DYLD_INSERT_LIBRARIES 限制](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions)）
+> 注意：setuid/setgid 可执行文件或 AMFI 视为受限的其他进程，其 **`DYLD_*` 变量会被清除**，而非所有环境变量。仅凭权利声明并不意味着存在此限制；请分别检查 [AMFI 清除机制](#prune-dyld_-env-variables)和[库验证](#library-validation)。<sup>[[1]](#references)</sup>
 >
 > 注意：Apple 平台使用“通用”文件来合并 32 位和 64 位库。这意味着**不存在单独的 32 位和 64 位搜索路径**。
 >
@@ -366,5 +386,7 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello-signed # Won't work
 - [2] [dyld — `mach_o/UnsafeHeader.cpp`（`isRestricted()` / `__RESTRICT` 检查）](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
 - [3] [Apple 开发者 — `com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
 - [4] [dyld — `dyld/dyldMain.cpp`（进程启动和库插入）](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [5] [Patrick Wardle — macOS 上的动态库劫持：已死还是仍然有效？](https://speakerdeck.com/patrickwardle/dylib-hijacking-on-macos-dead-or-alive-66e98af6-a27a-4bcc-b749-fd0f22f7e2c6)
+- [6] [Apple Developer — 打包 Mac 软件以供分发](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution.md)
 
 {{#include ../../../../banners/hacktricks-training.md}}

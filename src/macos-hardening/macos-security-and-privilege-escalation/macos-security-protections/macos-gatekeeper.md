@@ -431,6 +431,8 @@ XProtect 位于受 SIP 保护的位置 **/Library/Apple/System/Library/CoreServi
 
 不过，现在这已不可能，因为 macOS **会阻止修改**应用程序包中的文件。所以，如果你尝试[Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md)攻击，就会发现这种攻击已无法奏效：在执行 App 让 Gatekeeper 将其缓存后，你将无法修改应用程序包。此外，如果你例如将 Contents 目录改名为 NotCon（如漏洞利用中所示），然后执行 App 的主二进制文件，让 Gatekeeper 将其缓存，就会触发错误，且无法执行。
 
+对于依赖保留外部相对路径的已下载应用 dylib 劫持测试，请参阅[符号链接可执行文件与 App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation)。
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>绕过 Gatekeeper
 
 任何绕过 Gatekeeper 的方法（设法让用户下载某些内容并在 Gatekeeper 本应禁止的情况下执行它）都被视为 macOS 漏洞。以下是过去被用于绕过 Gatekeeper 的技术所对应的一些 CVE：
