@@ -431,6 +431,8 @@ XProtect와 관련은 있지만 Gatekeeper 프로세스에는 관여하지 않�
 
 하지만 이제 macOS가 애플리케이션 번들 내의 파일 수정을 **방지하므로** 더 이상 불가능합니다. 따라서 [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md) 공격을 시도해도 더 이상 악용할 수 없습니다. 앱을 실행해 Gatekeeper의 검사를 통과한 상태로 캐시한 후에는 번들을 수정할 수 없기 때문입니다. 예를 들어 Contents 디렉터리의 이름을 NotCon으로 변경한 다음(익스플로잇에 나온 것처럼) Gatekeeper의 검사를 통과한 상태로 캐시하기 위해 앱의 주 바이너리를 실행하면 오류가 발생하고 실행되지 않습니다.
 
+외부 상대 경로를 유지해야 하는 다운로드 앱의 dylib 하이재킹 테스트는 [심볼릭 링크된 실행 파일 및 App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation)을 참조하세요.
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Gatekeeper 우회
 
 Gatekeeper가 차단해야 하는 파일을 사용자가 다운로드해 실행하도록 만드는 등 Gatekeeper를 우회하는 방법은 무엇이든 macOS의 취약점으로 간주됩니다. 과거 Gatekeeper 우회를 가능하게 했던 기법에 할당된 CVE는 다음과 같습니다:
