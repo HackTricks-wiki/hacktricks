@@ -8,6 +8,8 @@ For audio challenges, **[Audacity](http://www.audacityteam.org/)** stands out as
 
 **Least Significant Bits (LSB)** manipulation is a common technique in audio and video steganography, exploiting the fixed-size chunks of media files to embed data discreetly. **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** is useful for decoding messages hidden as **DTMF tones** or **Morse code**.<sup>[[1]](#references)</sup>
 
+For audio-specific spectrogram, WAV LSB, and DTMF extraction procedures, see [Audio Steganography](../../../stego/audio/README.md).
+
 Video challenges often involve container formats that bundle audio and video streams. **[FFmpeg](http://ffmpeg.org/)** is the go-to for analyzing and manipulating these formats, capable of de-multiplexing and playing back content. For developers, **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** integrates FFmpeg's capabilities into Python for advanced scriptable interactions.<sup>[[1]](#references)</sup>
 
 This array of tools underscores the versatility required in CTF challenges, where participants must employ a broad spectrum of analysis and manipulation techniques to uncover hidden data within audio and video files.

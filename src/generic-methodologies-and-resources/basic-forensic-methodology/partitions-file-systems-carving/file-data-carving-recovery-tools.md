@@ -159,6 +159,8 @@ Check the [code](https://code.google.com/archive/p/binvis/) and the [web page to
 
 BinVis is a great **start-point to get familiar with an unknown target** in a black-boxing scenario.
 
+After recovering a suspicious file, follow the [steganography triage workflow](../../../stego/workflow/README.md#quick-triage-checklist) to distinguish embedded files or appended bytes from content-level hiding.
+
 ## Specific Data Carving Tools
 
 ### FindAES

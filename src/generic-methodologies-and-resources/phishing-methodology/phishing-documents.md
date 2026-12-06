@@ -359,7 +359,7 @@ Notes
 See also stego tools and carving techniques:
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## JS/VBS droppers → Base64 PowerShell staging

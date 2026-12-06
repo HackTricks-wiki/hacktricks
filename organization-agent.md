@@ -3,8 +3,8 @@
 ## Principles
 
 - One home per mechanism; link entry points; split by task.
-- Main owns general techniques; Cloud provider/IAM; link by public URL.
-- Removed chapters need content preservation and redirects.
+- Main owns general techniques; Cloud provider/IAM; use public URLs.
+- Preserve content before removing chapters; redirect old whole-page routes.
 
 ## Canonical boundaries
 
@@ -15,25 +15,25 @@
 - Rlogin/Rsh trusted-host → `src/network-services-pentesting/pentesting-rlogin.md`; Rexec separate.
 - SCMR execution (PsExec, WinExec, SMBExec, SCMExec, SharpMove) → `src/windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
 - POSIX CPU timer TOCTOU/ptrace → `src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
-- AI serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → `src/pentesting-web/burp-mcp.md`; MCP server testing stays AI.
+- AI serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → `src/pentesting-web/burp-mcp.md`; MCP testing stays AI.
 - WebRTC media-server DTLS/ICE race DoS → `src/network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
 - OT safety → `src/industrial-control-systems/README.md`; Modbus → `src/network-services-pentesting/pentesting-modbus.md`; OPC UA/BACnet in Network.
-- Android acquisition/imaging/LiME → `src/generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md`; Mobile owns app testing; malware separate.
+- Android imaging/LiME → `src/generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md`; Mobile owns app tests; malware separate.
 - Firmware acquisition/decryption/updates/boot → `src/hardware-physical-access/firmware-analysis/README.md`; XFlash Carbonara and Synology PAT/SPK stay.
 - Referer leakage/Referrer-Policy → `src/pentesting-web/referer-header-and-referrer-policy.md`; OAuth links there.
 - UTF-16 script/ICO sniffing → `src/pentesting-web/xs-search/README.md#content-sniffing-leaks-utf-16-scripts-and-ico-image-widths`; XSSI/headers/exfiltration link there; old URL redirects; citations remain.
 - XSS exfiltration script → `src/pentesting-web/xss-cross-site-scripting/xss-information-exfiltration-payload.md`.
 - Blockchain → top-level Blockchain; Bitcoin P2P stays in Network, DApp tests in Web, cryptocurrency privacy in Privacy.
 - Editor execution (VSIX, MSBuild) → `src/desktop-application-security/`; Electron webview escapes stay Electron; OS plugin/DLL hijacking stays Windows.
-- Electron renderer/IPC → `src/desktop-application-security/electron-desktop-apps/README.md` and siblings; updater/local ASAR-snapshot separate; OS injection stays with OS; 80/443 is client pivot.
+- Electron renderer/IPC → `src/desktop-application-security/electron-desktop-apps/README.md`; updater/ASAR separate; OS injection stays with OS.
 - VM guest surfaces → `src/binary-exploitation/vm-escape-and-hypervisor-exploitation.md` (QEMU/KVM, VirtualBox, VMware); Slirp allocator stays in `libc-heap/`, listed with guest-to-host cases.
-- Web APIs → `src/pentesting-web/web-api-pentesting.md`; Swagger UI/OpenAPI and .NET WSDL client proxy are separate children; GraphQL/Firebase siblings. 80/443 links directly; Cloud owns provider APIs.
+- Web APIs → `src/pentesting-web/web-api-pentesting.md`; Swagger/WSDL children; GraphQL/Firebase siblings; Cloud owns provider APIs.
 - Firebase RTDB rules/REST → `src/pentesting-web/firebase-realtime-database.md` under Web APIs; buckets stay Cloud; legacy URLs redirect.
 - Go `ServeMux` `CONNECT` path mismatch → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; 80/443 and TiDB link there.
 - RDPexec → `src/network-services-pentesting/pentesting-rdp.md#remote-command-execution-with-an-authenticated-rdp-session`; Windows Lateral Movement links directly there, avoiding a procedure-free stub.
 - Python `venv`/wheels → `src/generic-methodologies-and-resources/python/basic-python.md#virtual-environments-and-wheel-builds-venv`.
-- 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other request/response behavior → `src/pentesting-web/special-http-headers.md`. 80/443 links both; old routes redirect.
-- PHP temp-upload LFI race/crash variant → `src/pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; phpinfo, session progress and filters stay distinct.
+- 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other HTTP behavior → `src/pentesting-web/special-http-headers.md`.
+- PHP temp-upload LFI crash variant → `src/pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; other LFI variants stay distinct.
 - Chosen-input MD5 suffix/`0e` search → `src/crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type-juggling/version caveats → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct, cross-linked.
 - AI fuzzing/PoV/patching → `src/AI/AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md`; review → `src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md`.
 - Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `src/AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE is the overview. Python/Linux sudo link to the deep dive.
@@ -61,6 +61,7 @@
 - AD CS overview/enrollment/PKINIT/Schannel/hardening → `src/windows-hardening/active-directory-methodology/ad-certificates.md`; ESC exploitation/theft/persistence in siblings; old URL redirects.
 - Cross-surface tools → `src/generic-methodologies-and-resources/third-party-tools-and-resources.md`.
 - SQLMap flags/`--eval`/tamper → `src/pentesting-web/sql-injection/sqlmap.md`; delayed stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
+- Disk-image carving stays in Forensics; recovered-file hidden-data triage → `src/stego/workflow/README.md`; audio extraction → `src/stego/audio/README.md`. Link by starting artifact; forensic media analysis retains video context.
 
 ## Lookup terms
 
