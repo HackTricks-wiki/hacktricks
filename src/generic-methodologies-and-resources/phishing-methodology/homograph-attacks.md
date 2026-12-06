@@ -21,13 +21,32 @@
    * 하이퍼링크 텍스트 또는 정규화된 도메인 이름
 4. **리디렉션 체인** – 피해자는 자격 증명을 탈취하거나 악성코드를 전달하는 악성 호스트에 도달하기 전에 겉보기에 무해한 웹사이트나 URL 단축 서비스를 거쳐 이동합니다.<sup>[[1]](#references)</sup>
 
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>구분자처럼 보이는 호스트 이름
+
+시각적 구분자를 사용하면 공격자가 소유한 **하위 도메인**이 신뢰할 수 있는 호스트 뒤에 경로가 이어지는 것처럼 보일 수 있습니다. 일부 글꼴에서는 히라가나 `ん`(U+3093)이 `/n` 또는 `/~`처럼 보입니다. `/`와 달리, 이 문자는 DNS 레이블의 일부로 남습니다. 따라서 호스트 이름의 왼쪽 부분이 신뢰할 수 있는 도메인 아래의 경로처럼 보일 수 있지만, 실제 등록 가능 도메인은 오른쪽에 있습니다.<sup>[[7]](#references)</sup>
+
+승인된 피싱 테스트에서는 신뢰할 수 있는 호스트 이름과 경로처럼 보이는 문자열을 사용자가 제어하는 도메인 **앞에** 배치하세요. 예시 `https://login.example.comんverify.attacker.invalid/`는 `login.example.com` 아래의 경로처럼 보일 수 있지만, `attacker.invalid`가 등록 가능 도메인을 나타내는 자리표시자입니다. 전체 호스트 이름에 대해 DNS와 TLS를 구성한 다음, 링크를 사용할 메일 클라이언트와 브라우저에서 테스트하세요. IDN 표시 규칙에 따라 유니코드 대신 인코딩된 `xn--` 레이블이 표시될 수 있습니다.<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+경로처럼 보이는 `verify` 세그먼트는 `parts.path`에 포함된 것이 **아닙니다** . 호스트 이름 안에 있습니다. 전반적인 캠페인 설정은 [피싱 방법론](./)을, 유사 도메인 모니터링은 [피싱 탐지](detecting-phising.md)를 참조하세요.
+
 ## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>흔히 악용되는 유니코드 범위
 
 다음 예시는 문자 체계를 넘나드는 비슷한 문자를 만드는 데 흔히 사용되는 문자를 포함하는 유니코드 블록입니다.<sup>[[2]](#references)[[3]](#references)</sup>
 
 | 문자 체계 | 범위 | 예시 글리프 | 비슷하게 보이는 문자 |
 |--------|-------|---------------|------------|
-| 그리스어  | U+0370-03FF | `Η` (U+0397) | 라틴 문자 `H` |
+| 그리스 문자  | U+0370-03FF | `Η` (U+0397) | 라틴 문자 `H` |
 | 그리스 문자  | U+0370-03FF | `ρ` (U+03C1) | 라틴 문자 `p` |
 | 키릴 문자 | U+0400-04FF | `а` (U+0430) | 라틴 문자 `a` |
 | 키릴 문자 | U+0400-04FF | `е` (U+0435) | 라틴 문자 `e` |
@@ -101,6 +120,8 @@ print(puny)  # xn--ypal-9nd08d.com
 
 이 사례는 Unit 42의 2025년 7월 연구에서 가져온 것으로, 동형이의 문자 악용이 URL 리디렉션 및 CAPTCHA 우회와 결합되어 자동 분석을 회피하는 방식을 보여 줍니다.<sup>[[1]](#references)</sup>
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [동형이의 문자 착시: 보이는 것이 전부는 아니다](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ print(puny)  # xn--ypal-9nd08d.com
 - [4] [dnstwist – 도메인 변형 엔진](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – 도메인 오타 및 변형 생성기](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: 애플리케이션용 국제화 도메인 이름(IDNA): 정의 및 문서 프레임워크](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [히라가나 구멍 속으로: 새로운 유사 도메인 물결 파헤치기](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Google Chrome의 국제화 도메인 이름(IDN)](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
