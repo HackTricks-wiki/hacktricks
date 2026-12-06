@@ -113,6 +113,26 @@ The way to **escalate privileges** abusing this functionality would be in the ra
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
+### Symlinked executable and App Translocation
+
+On first launch from a downloaded disk image or ZIP, [App Translocation](../../macos-security-protections/macos-gatekeeper.md) normally runs the app from a randomized, read-only location. External files addressed relative to the original bundle are then unavailable.<sup>[[6]](#references)</sup> In a macOS 26 demonstration, opening a **symlink to the app executable** instead of the `.app` launched it from the original disk-image path. This keeps an external relative dylib location reachable for an otherwise valid hijack.<sup>[[5]](#references)</sup>
+
+To test this variant, first identify a trusted app with a relative external dylib lookup and check the [library-validation](#library-validation) conditions. Keep the signed app unchanged. Stage the candidate dylib at the earlier path the loader will search, then create a relative symlink to the app's `Contents/MacOS` executable before packaging the test container. After downloading and mounting the container, open that symlink in Finder and inspect the process path and loaded images; a path under `AppTranslocation` means the bypass did not occur. Use the [hijacker construction example](macos-dyld-hijacking-and-dyld_insert_libraries.md#dyld-hijacking-example) for matching library versions and exports.<sup>[[5]](#references)</sup>
+
+```bash
+STAGE=/path/to/staging-directory
+BIN="$STAGE/Trusted.app/Contents/MacOS/Trusted"
+otool -l "$BIN" | grep -A3 -E 'LC_RPATH|LC_LOAD_(WEAK_)?DYLIB'
+codesign -dv --verbose=4 "$BIN" 2>&1 | grep -E 'flags=|TeamIdentifier='
+codesign -d --entitlements :- "$BIN" 2>/dev/null | grep 'disable-library-validation'
+ln -s 'Trusted.app/Contents/MacOS/Trusted' "$STAGE/Launch Trusted"
+# After packaging/download, open the symlink in Finder and inspect its PID:
+ps -p <pid> -o command=
+lsof -p <pid> | grep '\.dylib'
+```
+
+This only addresses translocation. Gatekeeper assessment, notarization and library validation can still reject the app or dylib; absence of `AppTranslocation` in `ps` is not proof that the hijacker loaded.<sup>[[5]](#references)[[6]](#references)</sup>
+
 ## Dlopen Hijacking
 
 > [!CAUTION]
@@ -161,7 +181,7 @@ From **`man dlopen`**:
 > [!TIP]
 > Note: There are **no** configuration files to **control dlopen searching**.
 >
-> Note: If the main executable is a **set\[ug]id binary or codesigned with entitlements**, then **all environment variables are ignored**, and only a full path can be used ([check DYLD_INSERT_LIBRARIES restrictions](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions) for more detailed info)
+> Note: A setuid/setgid executable or another process that AMFI treats as restricted has **`DYLD_*` variables pruned**, not all environment variables. Entitlements alone do not imply this restriction; check [AMFI pruning](#prune-dyld_-env-variables) and [library validation](#library-validation) separately.<sup>[[1]](#references)</sup>
 >
 > Note: Apple platforms use "universal" files to combine 32-bit and 64-bit libraries. This means there are **no separate 32-bit and 64-bit search paths**.
 >
@@ -366,5 +386,7 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello-signed # Won't work
 - [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / `__RESTRICT` check)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
 - [3] [Apple Developer — `com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
 - [4] [dyld — `dyld/dyldMain.cpp` (process startup and library insertion)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [5] [Patrick Wardle — Dylib Hijacking on macOS: Dead or Alive?](https://speakerdeck.com/patrickwardle/dylib-hijacking-on-macos-dead-or-alive-66e98af6-a27a-4bcc-b749-fd0f22f7e2c6)
+- [6] [Apple Developer — Packaging Mac software for distribution](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution.md)
 
 {{#include ../../../../banners/hacktricks-training.md}}
