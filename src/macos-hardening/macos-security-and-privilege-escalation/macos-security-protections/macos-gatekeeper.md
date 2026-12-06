@@ -431,6 +431,8 @@ Daarom was dit voorheen moontlik om ’n toepassing uit te voer sodat Gatekeeper
 
 Dit is egter nou nie meer moontlik nie, omdat macOS **verhoed dat lêers** binne toepassingsbundels gewysig word. As jy dus die [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md)-aanval probeer, sal jy vind dat dit nie meer misbruik kan word nie, want nadat jy die toepassing uitgevoer het sodat Gatekeeper dit kas, sal jy nie die bundel kan wysig nie. En as jy byvoorbeeld die naam van die Contents-gids na NotCon verander (soos in die ontginning aangedui), en dan die hoofbinêre lêer van die toepassing uitvoer sodat Gatekeeper dit kas, sal dit ’n fout veroorsaak en nie uitgevoer word nie.
 
+Vir ’n dylib-kapingtoets met ’n afgelaaide toepassing wat daarvan afhanklik is dat eksterne relatiewe paaie behoue bly, sien [gesimboliseerde uitvoerbare lêer en App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Gatekeeper-omseilings
 
 Enige manier om Gatekeeper te omseil (dit regkry om die gebruiker iets te laat aflaai en dit uit te voer wanneer Gatekeeper dit behoort te verhoed) word as ’n kwesbaarheid in macOS beskou. Hier is ’n paar CVE’s wat toegeken is aan tegnieke waarmee Gatekeeper in die verlede omseil kon word:
