@@ -1,19 +1,21 @@
-# Video और Audio File Analysis
+# <span class="translation-source-anchor" id="video-and-audio-file-analysis"></span>वीडियो और ऑडियो फ़ाइल का विश्लेषण
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**Audio और video file manipulation** **CTF forensics challenges** में एक मुख्य तकनीक है, जिसमें गुप्त संदेशों को छिपाने या उजागर करने के लिए **steganography** और metadata analysis का उपयोग किया जाता है। **[mediainfo](https://mediaarea.net/en/MediaInfo)** और **`exiftool`** जैसे Tools file metadata का निरीक्षण करने और content types की पहचान करने के लिए आवश्यक हैं।<sup>[[1]](#references)</sup>
+**ऑडियो और वीडियो फ़ाइलों में हेरफेर** , **CTF फोरेंसिक्स चुनौतियों** का एक अहम हिस्सा है। इसमें गुप्त संदेश छिपाने या उजागर करने के लिए **स्टेगनोग्राफ़ी** और मेटाडेटा विश्लेषण का उपयोग किया जाता है। फ़ाइल मेटाडेटा की जाँच करने और सामग्री के प्रकारों की पहचान करने के लिए **[mediainfo](https://mediaarea.net/en/MediaInfo)** और **`exiftool`** जैसे टूल आवश्यक हैं।<sup>[[1]](#references)</sup>
 
-Audio challenges के लिए, **[Audacity](http://www.audacityteam.org/)** waveforms देखने और spectrograms का analysis करने का एक प्रमुख Tool है, जो audio में encoded text को खोजने के लिए आवश्यक है। विस्तृत spectrogram analysis के लिए **[Sonic Visualiser](http://www.sonicvisualiser.org/)** की अत्यधिक अनुशंसा की जाती है। **Audacity** hidden messages का पता लगाने के लिए tracks को धीमा करने या reverse करने जैसे audio manipulation कार्यों की अनुमति देता है। **[Sox](http://sox.sourceforge.net/)**, एक command-line utility, audio files को convert और edit करने में उत्कृष्ट है।<sup>[[1]](#references)</sup>
+ऑडियो चुनौतियों में, वेवफ़ॉर्म देखने और स्पेक्ट्रोग्राम का विश्लेषण करने के लिए **[Audacity](http://www.audacityteam.org/)** एक बेहतरीन टूल है। ऑडियो में एन्कोड किए गए पाठ को खोजने के लिए यह ज़रूरी है। विस्तृत स्पेक्ट्रोग्राम विश्लेषण के लिए **[Sonic Visualiser](http://www.sonicvisualiser.org/)** की विशेष रूप से अनुशंसा की जाती है। छिपे हुए संदेशों का पता लगाने के लिए **Audacity** से ऑडियो में बदलाव किए जा सकते हैं, जैसे ट्रैक को धीमा करना या उल्टा चलाना। कमांड-लाइन यूटिलिटी **[Sox](http://sox.sourceforge.net/)** ऑडियो फ़ाइलों को बदलने और संपादित करने में बेहतरीन है।<sup>[[1]](#references)</sup>
 
-**Least Significant Bits (LSB)** manipulation audio और video steganography में एक सामान्य technique है, जो data को discreetly embed करने के लिए media files के fixed-size chunks का उपयोग करती है। **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** **DTMF tones** या **Morse code** के रूप में छिपे messages को decode करने के लिए उपयोगी है।<sup>[[1]](#references)</sup>
+**न्यूनतम महत्व वाले बिट्स (LSB)** में हेरफेर करना, ऑडियो और वीडियो स्टेगनोग्राफ़ी की एक आम तकनीक है। इसमें डेटा को गुप्त रूप से एम्बेड करने के लिए मीडिया फ़ाइलों के निश्चित आकार वाले खंडों का फ़ायदा उठाया जाता है। **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** , **DTMF टोन** या **मोर्स कोड** के रूप में छिपे संदेशों को डिकोड करने में उपयोगी है।<sup>[[1]](#references)</sup>
 
-Video challenges में अक्सर container formats शामिल होते हैं, जो audio और video streams को एक साथ bundle करते हैं। **[FFmpeg](http://ffmpeg.org/)** इन formats का analysis और manipulation करने के लिए प्रमुख Tool है, जो content को de-multiplex और playback करने में सक्षम है। Developers के लिए, **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** advanced scriptable interactions के लिए FFmpeg की capabilities को Python में integrate करता है।<sup>[[1]](#references)</sup>
+ऑडियो-विशिष्ट स्पेक्ट्रोग्राम, WAV LSB और DTMF निकालने की प्रक्रियाओं के लिए, [ऑडियो स्टेगनोग्राफ़ी](../../../stego/audio/README.md) देखें।
 
-Tools की यह array CTF challenges में आवश्यक versatility को दर्शाती है, जहाँ participants को audio और video files के भीतर छिपे data को uncover करने के लिए analysis और manipulation techniques की एक व्यापक range का उपयोग करना पड़ता है।
+वीडियो चुनौतियों में अक्सर ऐसे कंटेनर फ़ॉर्मैट शामिल होते हैं, जिनमें ऑडियो और वीडियो स्ट्रीम एक साथ रखी जाती हैं। इन फ़ॉर्मैट का विश्लेषण और उनमें हेरफेर करने के लिए **[FFmpeg](http://ffmpeg.org/)** सबसे उपयुक्त टूल है; यह सामग्री को डीमल्टीप्लेक्स करके चला सकता है। डेवलपर, उन्नत स्क्रिप्ट-आधारित इंटरैक्शन के लिए FFmpeg की क्षमताओं को Python में जोड़ने हेतु **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** का उपयोग कर सकते हैं।<sup>[[1]](#references)</sup>
+
+टूल्स की यह विविधता CTF चुनौतियों में आवश्यक बहुमुखी प्रतिभा को दर्शाती है। इनमें प्रतिभागियों को ऑडियो और वीडियो फ़ाइलों में छिपे डेटा को खोजने के लिए विश्लेषण और हेरफेर की व्यापक तकनीकों का इस्तेमाल करना होता है।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Video और Audio file analysis – Trail of Bits CTF Field Guide](https://trailofbits.github.io/ctf/forensics/)
+- [1] [वीडियो और ऑडियो फ़ाइल का विश्लेषण – Trail of Bits CTF फ़ील्ड गाइड](https://trailofbits.github.io/ctf/forensics/)
 
 {{#include ../../../banners/hacktricks-training.md}}
