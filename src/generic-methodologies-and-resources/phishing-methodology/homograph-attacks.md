@@ -21,13 +21,32 @@
    * Текст гіперпосилання або повне доменне ім’я
 4. **Ланцюжок перенаправлень** — жертва переходить через на перший погляд нешкідливі вебсайти або скорочувачі URL, перш ніж потрапити на шкідливий хост, який викрадає облікові дані або доставляє шкідливе ПЗ.<sup>[[1]](#references)</sup>
 
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>Домени, схожі на роздільники
+
+Візуальний роздільник може створити враження, що **піддомен** , який контролює зловмисник, — це довірений хост, за яким іде шлях. У деяких шрифтах хіраґана `ん` (U+3093) нагадує `/n` або `/~`. На відміну від `/`, цей символ залишається частиною мітки DNS. Через це ліва частина імені хоста може здаватися шляхом у межах довіреного домену, хоча фактичний реєстрований домен розташований праворуч.<sup>[[7]](#references)</sup>
+
+Для авторизованого тестування фішингу розмістіть довірене ім’я хоста та уявний шлях **перед** доменом, який ви контролюєте. Приклад `https://login.example.comんverify.attacker.invalid/` може виглядати як шлях у межах `login.example.com`, але `attacker.invalid` — це заповнювач реєстрованого домену. Налаштуйте DNS і TLS для повного імені хоста, а потім перевірте посилання в цільовому поштовому клієнті та браузері: правила відображення IDN можуть показувати мітку в кодуванні `xn--` замість Unicode.<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+Уявний сегмент `verify` **не** входить до `parts.path`; він є частиною імені хоста. Докладніше про налаштування кампанії див. у розділі [Методологія фішингу](./), а про моніторинг доменів-двійників — у розділі [Виявлення фішингу](detecting-phising.md).
+
 ## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Діапазони Unicode, які часто використовують зловмисники
 
 Нижче наведено приклади блоків Unicode, що містять символи, які часто використовують для створення схожих на вигляд символів з різних писемностей.<sup>[[2]](#references)[[3]](#references)</sup>
 
 | Скрипт | Діапазон | Приклад гліфа | Схожий на |
 |--------|-------|---------------|------------|
-| Грецька писемність  | U+0370-03FF | `Η` (U+0397) | Латинська `H` |
+| Грецька  | U+0370-03FF | `Η` (U+0397) | Латинська `H` |
 | Грецька  | U+0370-03FF | `ρ` (U+03C1) | Латинська `p` |
 | Кирилиця | U+0400-04FF | `а` (U+0430) | Латинська `a` |
 | Кирилиця | U+0400-04FF | `е` (U+0435) | Латинська `e` |
@@ -101,6 +120,8 @@ print(puny)  # xn--ypal-9nd08d.com
 
 Ці приклади взято з дослідження Unit 42 (липень 2025 року). Вони показують, як зловживання омоформами поєднують із перенаправленням URL і обходом CAPTCHA, щоб уникнути автоматизованого аналізу.<sup>[[1]](#references)</sup>
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Ілюзія омоформ: не все є таким, яким здається](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ print(puny)  # xn--ypal-9nd08d.com
 - [4] [dnstwist — механізм генерації варіантів доменів](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy — генератор помилок і варіантів написання доменів](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: інтернаціоналізовані доменні імена для застосунків (IDNA): визначення та структура документа](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [У нірку хіраґани: викриття нової хвилі схожих доменів](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Інтернаціоналізовані доменні імена (IDN) у Google Chrome](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
