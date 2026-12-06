@@ -359,7 +359,7 @@ $null = $method.Invoke($null, @($C2, $env:PROCESSOR_ARCHITECTURE))
 스테가노그래피 도구 및 추출 기법도 참조하세요:
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="jsvbs-droppers--base64-powershell-staging"></span>JS/VBS 드로퍼 → Base64 PowerShell 스테이징
