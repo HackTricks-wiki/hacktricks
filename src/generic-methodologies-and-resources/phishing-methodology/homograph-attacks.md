@@ -21,6 +21,25 @@ Da jede Glyphe intern durch ihren **Unicode-Codepoint** identifiziert wird, reic
    * Hyperlinktext oder vollständig qualifizierter Domainname
 4. **Weiterleitungskette** – Das Opfer wird über scheinbar harmlose Websites oder URL-Verkürzer geleitet, bevor es beim schädlichen Host landet, der Zugangsdaten abgreift bzw. Malware ausliefert.<sup>[[1]](#references)</sup>
 
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>Hostnamen mit separatorähnlichen Zeichen
+
+Ein optisch trennendes Zeichen kann eine vom Angreifer kontrollierte **Subdomain** wie einen vertrauenswürdigen Hostnamen gefolgt von einem Pfad aussehen lassen. In manchen Schriftarten ähnelt das Hiragana-Zeichen `ん` (U+3093) `/n` oder `/~`. Im Gegensatz zu `/` bleibt es Teil eines DNS-Labels. Dadurch kann die linke Seite eines Hostnamens wie ein Pfad unter einer vertrauenswürdigen Domain wirken, obwohl sich die tatsächlich registrierbare Domain rechts befindet.<sup>[[7]](#references)</sup>
+
+Fügen Sie bei einem autorisierten Phishing-Test den vertrauenswürdigen Hostnamen und einen scheinbaren Pfad **vor** einer Domain ein, die Sie kontrollieren. Das Beispiel `https://login.example.comんverify.attacker.invalid/` kann wie ein Pfad unter `login.example.com` wirken, aber `attacker.invalid` ist der Platzhalter für die registrierbare Domain. Konfigurieren Sie DNS und TLS für den vollständigen Hostnamen und testen Sie anschließend den Link im vorgesehenen E-Mail-Client und Browser: Aufgrund der IDN-Anzeigeregeln wird möglicherweise das codierte Label `xn--` anstelle von Unicode angezeigt.<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+Das scheinbare Segment `verify` befindet sich **nicht** in `parts.path`, sondern innerhalb des Hostnamens. Weitere Informationen zur Einrichtung umfassender Kampagnen finden Sie unter [Phishing-Methodik](./); zur Überwachung ähnlich aussehender Domains siehe [Phishing erkennen](detecting-phising.md).
+
 ## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Häufig missbrauchte Unicode-Bereiche
 
 Die folgenden Beispiele zeigen Unicode-Blöcke mit Zeichen, die häufig verwendet werden, um skriptübergreifend ähnlich aussehende Zeichen zu erzeugen.<sup>[[2]](#references)[[3]](#references)</sup>
@@ -101,6 +120,8 @@ Tools wie **dnstwist** (`--fuzzers homoglyph`) oder **urlcrazy** können visuell
 
 Diese Beispiele stammen aus der Forschung von Unit 42 (Juli 2025) und veranschaulichen, wie der Missbrauch von Homographen mit URL-Weiterleitungen und CAPTCHA-Umgehung kombiniert wird, um automatisierte Analysen zu umgehen.<sup>[[1]](#references)</sup>
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Die Homographen-Illusion: Nicht alles ist, wie es scheint](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ Diese Beispiele stammen aus der Forschung von Unit 42 (Juli 2025) und veranschau
 - [4] [dnstwist – Engine zur Domain-Variantenbildung](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – Generator für Domain-Tippfehler und Varianten](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Internationalisierte Domainnamen für Anwendungen (IDNA): Definitionen und Dokumentrahmen](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [Im Kaninchenbau der Hiragana: Eine neue Welle ähnlich aussehender Domains aufdecken](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Internationalisierte Domainnamen (IDN) in Google Chrome](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
