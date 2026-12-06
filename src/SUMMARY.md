@@ -1103,6 +1103,7 @@
 - [FreeBSD Kernel Exploitation and VNET Jail Escape](binary-exploitation/freebsd-kernel-exploitation-vnet-jail-escape.md)
 - [VM Escape and Hypervisor Exploitation](binary-exploitation/vm-escape-and-hypervisor-exploitation.md)
   - [QEMU/KVM VM Escape Chains](binary-exploitation/qemu-kvm-vm-escape-chains.md)
+  - [KVM_RUN Saved-Frame Hijack from a Guest](binary-exploitation/kvm-run-saved-frame-hijack.md)
   - [VirtualBox Slirp NAT Packet Heap Exploitation](binary-exploitation/libc-heap/virtualbox-slirp-nat-packet-heap-exploitation.md)
   - [VirtualBox VMSVGA COTable UAF Escape](binary-exploitation/virtualbox-vmsvga-cotable-uaf-escape.md)
   - [VMware HGFS OOB Read to VMX ASLR Bypass](binary-exploitation/vmware-hgfs-oob-read-aslr-bypass.md)
