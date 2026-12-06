@@ -359,7 +359,7 @@ Note
 Vedi anche gli strumenti steganografici e le tecniche di estrazione:
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="jsvbs-droppers--base64-powershell-staging"></span>Dropper JS/VBS → staging PowerShell tramite Base64

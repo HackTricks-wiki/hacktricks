@@ -1,22 +1,22 @@
-# Strumenti di carving e recupero di file/dati
+# <span class="translation-source-anchor" id="filedata-carving--recovery-tools"></span>Strumenti di carving e recupero di file/dati
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Strumenti di carving e recupero
+## <span class="translation-source-anchor" id="carving--recovery-tools"></span>Strumenti di carving e recupero
 
-Esegui sempre il carving su una **copia verificata**, mai sul dispositivo originale. Consulta [Image Acquisition & Mount](../image-acquisition-and-mount.md) per le procedure di acquisizione in sola lettura e hashing.
+Esegui sempre il carving di una **copia verificata**, non del dispositivo originale. Consulta [Acquisizione e montaggio delle immagini](../image-acquisition-and-mount.md) per i flussi di lavoro di acquisizione in sola lettura e hashing.
 
-Altri strumenti su [https://github.com/Claudio-C/awesome-datarecovery](https://github.com/Claudio-C/awesome-datarecovery)
+Altri strumenti in [https://github.com/Claudio-C/awesome-datarecovery](https://github.com/Claudio-C/awesome-datarecovery)
 
 ### Autopsy
 
-Lo strumento più comune usato in forensics per estrarre file dalle immagini è [**Autopsy**](https://www.autopsy.com/download/). Scaricalo, installalo e fagli analizzare il file per trovare file "nascosti". Tieni presente che Autopsy è progettato per supportare immagini disco e altri tipi di immagini, ma non file semplici.
+Lo strumento più comunemente usato in ambito forense per estrarre file dalle immagini è [**Autopsy**](https://www.autopsy.com/download/). Scaricalo, installalo e fagli acquisire il file per trovare i file «nascosti». Tieni presente che Autopsy è progettato per supportare immagini disco e altri tipi di immagini, ma non file semplici.
 
 ### Binwalk <a href="#binwalk" id="binwalk"></a>
 
-**Binwalk** è uno strumento per analizzare file binari e trovare contenuti incorporati. **Binwalk v3** è una riscrittura in Rust che offre estrazione automatica (`-e`), carving raw di oggetti noti e sconosciuti (`-c`), scansione ricorsiva/Matrioska (`-M`) e thread worker configurabili. Il progetto consiglia la versione Docker quando servono tutti gli estrattori esterni; `cargo install binwalk` installa la CLI Rust, ma non quelle dipendenze esterne.<sup>[[11]](#references)</sup>
+**Binwalk** è uno strumento che analizza file binari per individuare contenuti incorporati. **Binwalk v3** è una riscrittura in Rust con estrazione automatica (`-e`), carving grezzo di oggetti noti e sconosciuti (`-c`), scansione ricorsiva/Matryoshka (`-M`) e thread di lavoro configurabili. Il progetto consiglia la versione Docker quando sono necessari tutti gli estrattori esterni; `cargo install binwalk` installa la CLI Rust, ma non tali dipendenze esterne.<sup>[[11]](#references)</sup>
 
-**Comandi utili della v3**:
+**Comandi utili di v3**:
 
 ```bash
 cargo install binwalk                 # CLI only; install extractors separately
@@ -27,13 +27,13 @@ binwalk -Me -d extracted firmware.bin # Extract and recursively scan results
 binwalk -e -l results.json firmware.bin
 ```
 
-La ricetta legacy v2 `--dd='.*'` **non** è l'equivalente v3 di `-c`; quando segui i vecchi comandi di CTF/write-up, controlla prima `binwalk --version`.<sup>[[11]](#references)</sup>
+La ricetta legacy di v2 `--dd='.*'` **non** è l'equivalente di `-c` in v3; quando segui vecchi comandi di CTF o write-up, controlla prima `binwalk --version`.<sup>[[11]](#references)</sup>
 
-⚠️  **Nota sulla sicurezza** – Le versioni dalla **2.1.2b alla 2.3.3** sono affette da una vulnerabilità di **Path Traversal** (CVE-2022-4510); l'advisory non indica alcuna versione di pip corretta. Evita di estrarre campioni non attendibili con le versioni affette oppure isola lo strumento usando un container/UID non privilegiato.<sup>[[4]](#references)</sup>
+⚠️  **Nota sulla sicurezza** – Le versioni dalla **2.1.2b alla 2.3.3** sono interessate da una vulnerabilità di **Path Traversal** (CVE-2022-4510); l'avviso non indica alcuna versione di pip corretta. Evita di estrarre campioni non attendibili con le versioni interessate oppure isola lo strumento in un container o con un UID non privilegiato.<sup>[[4]](#references)</sup>
 
 ### Foremost
 
-Un altro strumento comune per trovare file nascosti è **foremost**. Puoi trovare il file di configurazione di foremost in `/etc/foremost.conf`. Se vuoi cercare solo alcuni file specifici, rimuovi il commento dalle relative righe. Se non rimuovi alcun commento, foremost cercherà i tipi di file configurati per impostazione predefinita.
+Un altro strumento comune per trovare file nascosti è **foremost**. Il file di configurazione di foremost si trova in `/etc/foremost.conf`. Se vuoi cercare solo alcuni file specifici, rimuovi il commento dalle relative voci. Se non rimuovi alcun commento, foremost cercherà i tipi di file configurati per impostazione predefinita.
 
 ```bash
 sudo apt-get install foremost
@@ -43,16 +43,16 @@ foremost -v -i file.img -o output
 
 ### **Scalpel**
 
-**Scalpel** è un altro strumento che può essere usato per trovare ed estrarre **file incorporati in un file**. In questo caso, dovrai rimuovere il commento dalle righe del file di configurazione (_/etc/scalpel/scalpel.conf_) relative ai tipi di file che vuoi estrarre.
+**Scalpel** è un altro strumento che può essere usato per trovare ed estrarre **file incorporati in un file**. In questo caso, dovrai rimuovere il commento dal file di configurazione (_/etc/scalpel/scalpel.conf_) per i tipi di file che vuoi estrarre.
 
 ```bash
 sudo apt-get install scalpel
 scalpel file.img -o output
 ```
 
-### Ricostruzione di file frammentati con Scalpel3
+### <span class="translation-source-anchor" id="scalpel3-fragmented-carving"></span>Carving di frammenti con Scalpel3
 
-Quando il recupero basato prima sui metadati e i carver per file contigui non riescono a recuperare file suddivisi, **Scalpel3** può riassemblare i formati supportati usando validator per file/blocchi. È una codebase diversa dal comando legacy `scalpel` menzionato sopra. Per prima cosa, crea il blockmap richiesto usando la **stessa dimensione dei blocchi** impiegata per il carving; se nota, usa la dimensione dei cluster del filesystem indicata da `fsstat`, oppure stabilisci un valore giustificabile prima di analizzare un’immagine di partizione. Esegui l’operazione solo su una copia verificata e salva l’output su un volume separato.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
+Quando il recupero basato prima sui metadati e i carver per dati contigui non riescono a ricostruire completamente i file suddivisi, **Scalpel3** può riassemblare i formati supportati usando validatori di file e blocchi. La sua base di codice è diversa da quella del comando legacy `scalpel` riportato sopra. Per prima cosa, crea la mappa dei blocchi richiesta usando la **stessa dimensione dei blocchi** usata per il carving; se nota, usa la dimensione del cluster del filesystem indicata da `fsstat`, oppure stabilisci un valore giustificabile prima di eseguire la scansione di un'immagine di partizione. Esegui l'operazione solo su una copia verificata e salva l'output su un volume separato.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
 
 ```bash
 git clone https://github.com/nolaforensix/scalpel3-release.git
@@ -62,15 +62,15 @@ cd scalpel3-release && ./init_scalpel3.sh && cd src
   /evidence/partition.img /analysis/partition.blockmap
 ```
 
-Sostituisci `4096` con la dimensione del blocco selezionata. `-w` conserva i candidati **PROMISING** oltre a quelli convalidati, mentre `-b` scrive i blockvectors per facilitare la verifica dei layout ricostruiti. Un file in stato PROMISING, o con un'estensione familiare, non dimostra che il recupero sia completo; convalida il contenuto prima di usarlo.<sup>[[13]](#references)[[14]](#references)</sup> Per individuare partizioni eliminate o spazi vuoti prima del carving, vedi [Finding data outside listed partitions](./#finding-data-outside-listed-partitions).
+Sostituisci `4096` con la dimensione del blocco selezionata. `-w` conserva i candidati **PROMISING** oltre a quelli convalidati, mentre `-b` scrive i vettori di blocchi per facilitare la verifica delle disposizioni ricostruite. Un file in PROMISING, o con un'estensione familiare, non dimostra che il recupero sia completo; convalida il contenuto prima di usarlo.<sup>[[13]](#references)[[14]](#references)</sup> Per individuare partizioni eliminate o spazi vuoti prima del carving, consulta [Individuare dati al di fuori delle partizioni elencate](./#finding-data-outside-listed-partitions).
 
 ### Bulk Extractor 2.x   
 
-Questo tool è incluso in kali, ma puoi trovarlo qui: <https://github.com/simsong/bulk_extractor>
+Questo strumento è incluso in Kali, ma puoi trovarlo qui: <https://github.com/simsong/bulk_extractor>
 
-Bulk Extractor può analizzare un'immagine forense ed eseguire il carving di **frammenti pcap**, **artefatti di rete (URL, domini, IP, MAC, e-mail)** e molti altri oggetti **in parallelo usando più scanner**.
+Bulk Extractor può analizzare un'immagine forense ed estrarre **frammenti pcap**, **artefatti di rete (URL, domini, IP, MAC, e-mail)** e molti altri oggetti **in parallelo, usando più scanner**.
 
-La release v2.1.1 documenta una build Autotools e l'impostazione `-S jpeg_carve_mode=2` per eseguire il carving di tutti i JPEG contigui.<sup>[[2]](#references)</sup>
+La versione 2.1.1 documenta una compilazione Autotools e l'impostazione `-S jpeg_carve_mode=2` per estrarre tutti i JPEG contigui.<sup>[[2]](#references)</sup>
 
 ```bash
 # Build from source – v2.1.1 (April 2024) requires C++17
@@ -85,19 +85,19 @@ sudo make install
 bulk_extractor -o out_folder -S jpeg_carve_mode=2 /evidence/disk.img
 ```
 
-Il `bulk_diff.py` incluso confronta due esecuzioni di bulk_extractor, mentre `bulk_extractor_reader.py` legge i file di report e delle feature.<sup>[[3]](#references)</sup>
+Lo script incluso `bulk_diff.py` confronta due esecuzioni di bulk_extractor, mentre `bulk_extractor_reader.py` legge i file di report e delle funzionalità.<sup>[[3]](#references)</sup>
 
 ### PhotoRec
 
-Puoi trovarlo su <https://www.cgsecurity.org/wiki/TestDisk_Download>
+Puoi trovarlo in <https://www.cgsecurity.org/wiki/TestDisk_Download>
 
-È disponibile in versione GUI e CLI. Puoi selezionare i **tipi di file** che vuoi far cercare a PhotoRec.
+È disponibile in versione GUI e CLI. Puoi selezionare i **tipi di file** che vuoi che PhotoRec cerchi.
 
-![Esegui tutti gli scanner, esegui carving aggressivo dei JPEG e genera un bodyfile - PhotoRec: è disponibile in versione GUI e CLI. Puoi selezionare i tipi di file che vuoi far cercare a PhotoRec](<../../../images/image (242).png>)
+![Esegui ogni scanner, estrai i JPEG in modo aggressivo e genera un bodyfile - PhotoRec: è disponibile in versione GUI e CLI. Puoi selezionare i tipi di file che vuoi che PhotoRec cerchi](<../../../images/image (242).png>)
 
-### The Sleuth Kit `tsk_recover` (prima i metadati)
+### <span class="translation-source-anchor" id="the-sleuth-kit-tsk_recover-metadata-first"></span>The Sleuth Kit `tsk_recover` (prima i metadati)
 
-Prima di eseguire il carving delle firme raw, prova il recupero basato sul filesystem quando i metadati del volume sono ancora analizzabili. Per impostazione predefinita, `tsk_recover` esporta solo i file non allocati; `-a` seleziona i file allocati e `-e` esporta entrambi. Per un'immagine dell'intero disco, passa a `-o` il **settore iniziale** della partizione indicato da `mmls` (non convertirlo in byte). Se l'input è già un'immagine della partizione, ometti `-o`.<sup>[[12]](#references)</sup>
+Prima di tentare l'estrazione basata sulle firme grezze, prova il ripristino consapevole del file system se i metadati del volume sono ancora analizzabili. Per impostazione predefinita, `tsk_recover` esporta solo i file non allocati; `-a` seleziona i file allocati e `-e` esporta entrambi. Per un'immagine dell'intero disco, passa a `-o` il **settore iniziale** della partizione indicato da `mmls` (non convertirlo in byte). Se l'input è già un'immagine di partizione, ometti `-o`.<sup>[[12]](#references)</sup>
 
 ```bash
 sudo apt install sleuthkit
@@ -107,11 +107,11 @@ tsk_recover -o 2048 disk.img recovered-deleted/
 tsk_recover -e -o 2048 disk.img recovered-all/
 ```
 
-Questo passaggio può preservare nomi e percorsi derivati dal filesystem, cosa che il carving di header/footer non può fare; esegui Foremost, Scalpel o PhotoRec in seguito per le voci con metadati mancanti o inutilizzabili.<sup>[[12]](#references)</sup>
+Questa fase può conservare i nomi e i percorsi derivati dal file system, cosa che l'estrazione basata su header/footer non può fare; esegui successivamente Foremost, Scalpel o PhotoRec per le voci i cui metadati sono mancanti o inutilizzabili.<sup>[[12]](#references)</sup>
 
-### ddrescue + ddrescueview (creazione di immagini di unità danneggiate)
+### <span class="translation-source-anchor" id="ddrescue--ddrescueview-imaging-failing-drives"></span>ddrescue + ddrescueview (creazione di immagini da unità guaste)
 
-Quando un'unità fisica è instabile, è buona norma **crearne prima un'immagine** ed eseguire gli strumenti di carving solo sull'immagine. `ddrescue` (progetto GNU) è progettato per copiare in modo affidabile dischi danneggiati mantenendo un log dei settori illeggibili.
+Quando un'unità fisica è instabile, è buona norma **crearne prima un'immagine** ed eseguire gli strumenti di estrazione solo sull'immagine. `ddrescue` (progetto GNU) è progettato per copiare in modo affidabile i dischi danneggiati, mantenendo un registro dei settori illeggibili.
 
 ```bash
 sudo apt install gddrescue ddrescueview   # On Debian-based systems
@@ -124,11 +124,11 @@ sudo ddrescue -d -r3 /dev/sdX suspect.img suspect.log
  ddrescueview suspect.log
 ```
 
-L'opzione **`--cluster-size`** controlla quanti settori vengono copiati alla volta; valori più piccoli possono essere utili con unità lente.<sup>[[7]](#references)</sup>
+L'opzione **`--cluster-size`** controlla quanti settori vengono copiati alla volta; valori più bassi possono essere utili con le unità lente.<sup>[[7]](#references)</sup>
 
-### Extundelete / Ext4magic (recupero di file eliminati da EXT 3/4)
+### <span class="translation-source-anchor" id="extundelete--ext4magic-ext-34-undelete"></span>Extundelete / Ext4magic (recupero di file eliminati da EXT 3/4)
 
-Se il file system di origine è basato su Linux EXT, potresti riuscire a recuperare i file eliminati di recente **senza eseguire un carving completo**; questi strumenti basati sul journal funzionano su un file system non montato o su un'immagine in sola lettura.<sup>[[8]](#references)[[9]](#references)</sup>
+Se il file system di origine è basato su Linux EXT, potresti riuscire a recuperare i file eliminati di recente **senza un'estrazione completa**; questi strumenti basati sul journal funzionano su un file system smontato o su un'immagine di sola lettura.<sup>[[8]](#references)[[9]](#references)</sup>
 
 ```bash
 # Attempt journal-based undelete (metadata must still be present)
@@ -138,48 +138,50 @@ extundelete disk.img --restore-all
 ext4magic disk.img -M -d ./recovered
 ```
 
-> **Nota sulla compatibilità** – ext4magic è abbandonato; la pagina del progetto avverte che i file system attuali non sono più compatibili con esso.<sup>[[10]](#references)</sup>
+> **Nota sulla compatibilità** – ext4magic è abbandonato; la pagina del progetto avverte che i file system attuali non sono più compatibili.<sup>[[10]](#references)</sup>
 
-> 🛈 Se il file system è stato montato dopo l’eliminazione, i blocchi di dati potrebbero essere già stati riutilizzati: in tal caso è comunque necessario eseguire un carving appropriato (Foremost/Scalpel).
+> 🛈 Se il file system è stato montato dopo l'eliminazione, i blocchi di dati potrebbero essere già stati riutilizzati: in tal caso è comunque necessario eseguire un'estrazione vera e propria (Foremost/Scalpel).
 
 ### binvis
 
-Controlla il [codice](https://code.google.com/archive/p/binvis/) e lo [strumento web](https://binvis.io/#/).
+Consulta il [codice](https://code.google.com/archive/p/binvis/) e lo [strumento web](https://binvis.io/#/).
 
-#### Funzionalità di BinVis
+#### <span class="translation-source-anchor" id="features-of-binvis"></span>Funzionalità di BinVis
 
-- **Visualizzatore di strutture** visivo e interattivo
-- Diversi grafici per punti di interesse differenti
-- Analisi di porzioni di un campione
-- **Visualizzazione di stringhe e risorse**, ad esempio negli eseguibili PE o ELF
-- Individuazione di **pattern** utili per la crittoanalisi dei file
-- **Rilevamento** di algoritmi di packing o codifica
-- **Identificazione** della steganografia tramite pattern
-- **Diffing** binario visivo
+- Visualizzatore di **strutture** interattivo e visivo
+- Grafici multipli per diversi punti di interesse
+- Esaminare porzioni di un campione
+- **Individuare stringhe e risorse**, ad esempio negli eseguibili PE o ELF
+- Individuare **pattern** nei file per la crittoanalisi
+- **Riconoscere** algoritmi di packing o codifica
+- **Identificare** la steganografia tramite pattern
+- Confronto binario **visivo**
 
-BinVis è un ottimo **punto di partenza per familiarizzare con un target sconosciuto** in uno scenario black-box.
+BinVis è un ottimo **punto di partenza per familiarizzare con un obiettivo sconosciuto** in uno scenario black-box.
 
-## Strumenti specifici per il carving dei dati
+Dopo aver recuperato un file sospetto, segui il [flusso di lavoro di triage della steganografia](../../../stego/workflow/README.md#quick-triage-checklist) per distinguere i file incorporati o i byte aggiunti dai contenuti nascosti a livello di contenuto.
+
+## <span class="translation-source-anchor" id="specific-data-carving-tools"></span>Strumenti specifici per il carving dei dati
 
 ### FindAES
 
-Cerca chiavi AES individuandone gli schedule. È in grado di trovare chiavi a 128, 192 e 256 bit, come quelle usate da TrueCrypt e BitLocker.
+Cerca chiavi AES individuando i relativi key schedule. È in grado di trovare chiavi a 128, 192 e 256 bit, come quelle usate da TrueCrypt e BitLocker.
 
-Scaricalo [qui](https://sourceforge.net/projects/findaes/).
+Scarica [qui](https://sourceforge.net/projects/findaes/).
 
-### YARA-X (triage degli artefatti estratti)
+### <span class="translation-source-anchor" id="yara-x-triaging-carved-artefacts"></span>YARA-X (triage degli artefatti estratti)
 
-[YARA-X](https://github.com/VirusTotal/yara-x) è una riscrittura di YARA in Rust, introdotta nel 2024; VirusTotal riferisce che alcune regole con espressioni regolari e cicli complessi possono essere eseguite molto più velocemente.<sup>[[5]](#references)</sup> La sua CLI si chiama `yr` e il comando `scan` supporta scansioni ricorsive, l’impostazione del numero di thread e l’output dei metadati.<sup>[[6]](#references)</sup>
+[YARA-X](https://github.com/VirusTotal/yara-x) è una riscrittura di YARA in Rust, introdotta nel 2024; VirusTotal segnala che alcune regole con espressioni regolari e cicli complessi possono essere eseguite molto più rapidamente.<sup>[[5]](#references)</sup> La sua CLI si chiama `yr`, e il comando `scan` supporta scansioni ricorsive, l'impostazione del numero di thread e l'output dei metadati.<sup>[[6]](#references)</sup>
 
 ```bash
 # Scan every carved object produced by bulk_extractor
 yr scan --recursive --threads 8 --print-meta rules/index.yar out_folder/
 ```
 
-## Strumenti complementari
+## <span class="translation-source-anchor" id="complementary-tools"></span>Strumenti complementari
 
 Puoi usare [**viu** ](https://github.com/atanunq/viu)per visualizzare immagini dal terminale.  \
-Puoi usare lo strumento da riga di comando di Linux **pdftotext** per convertire un PDF in testo e leggerlo.
+Puoi usare lo strumento da riga di comando Linux **pdftotext** per convertire un PDF in testo e leggerlo.
 
 
 
@@ -203,5 +205,5 @@ Puoi usare lo strumento da riga di comando di Linux **pdftotext** per convertire
 - [12] [The Sleuth Kit: manuale di tsk_recover](https://sleuthkit.org/sleuthkit/man/tsk_recover.html)
 - [13] [README di Scalpel3](https://github.com/nolaforensix/scalpel3-release/blob/main/README.md)
 - [14] [Manuale di Scalpel3](https://github.com/nolaforensix/scalpel3-release/blob/main/man/scalpel3.1)
-- [15] [Workflow di test di Scalpel3](https://github.com/nolaforensix/scalpel3-release/blob/main/src/TESTS/cmdline.test)
+- [15] [Flusso di lavoro di test di Scalpel3](https://github.com/nolaforensix/scalpel3-release/blob/main/src/TESTS/cmdline.test)
 {{#include ../../../banners/hacktricks-training.md}}
