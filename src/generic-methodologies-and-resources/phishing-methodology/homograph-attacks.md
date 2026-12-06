@@ -1,52 +1,71 @@
-# <span class="translation-source-anchor" id="homograph--homoglyph-attacks-in-phishing"></span>Mashambulizi ya Homografia / Homoglifu katika Ulaghai wa Hadaa
+# <span class="translation-source-anchor" id="homograph--homoglyph-attacks-in-phishing"></span>Mashambulizi ya Homografia / Homoglyph katika Hadaa
 
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="overview"></span>Muhtasari
 
-Shambulio la homografia (pia huitwa shambulio la homoglifu) hutumia ukweli kwamba **alama nyingi za msimbo za Unicode kutoka hati zisizo za Kilatini zinafanana kabisa au zinafanana sana kwa mwonekano na herufi za ASCII**. Kwa kubadilisha herufi moja au zaidi za Kilatini na herufi zinazofanana nazo kutoka hati nyingine, mshambuliaji anaweza kuunda:
+Shambulizi la homografia (pia huitwa homoglyph) hutumia ukweli kwamba **alama nyingi za Unicode kutoka hati zisizo za Kilatini zinafanana kabisa au karibu sana kwa mwonekano na herufi za ASCII**. Kwa kubadilisha herufi moja au zaidi za Kilatini na zinazofanana nazo, mshambuliaji anaweza kuunda:
 
-* Majina ya kuonyesha, mada au maudhui ya ujumbe yanayoonekana kuwa halali kwa jicho la binadamu lakini yanakwepa mifumo ya utambuzi inayotegemea maneno muhimu.
-* Vikoa, vikoa vidogo au njia za URL zinazowadanganya waathiriwa waamini kwamba wanatembelea tovuti inayoaminika.<sup>[[1]](#references)</sup>
+* Majina ya kuonyesha, mada au sehemu za ujumbe zinazoonekana kuwa halali kwa mtu lakini kukwepa ugunduzi unaotegemea maneno muhimu.
+* Vikoa, vikoa vidogo au njia za URL zinazowahadaa wahasiriwa waamini kuwa wanatembelea tovuti inayoaminika.<sup>[[1]](#references)</sup>
 
-Kwa kuwa kila glyph hutambuliwa ndani ya mfumo kwa **alama yake ya msimbo ya Unicode**, kubadilisha herufi moja tu kunatosha kushinda ulinganishaji wa mfuatano wa herufi usio wa kisasa (kwa mfano, `"Παypal.com"` dhidi ya `"Paypal.com"`).<sup>[[1]](#references)[[3]](#references)</sup>
+Kwa kuwa kila glyph hutambuliwa ndani ya mfumo kwa **alama yake ya msimbo ya Unicode**, herufi moja iliyobadilishwa inatosha kushinda ulinganishaji rahisi wa mifuatano (kwa mfano, `"Παypal.com"` dhidi ya `"Paypal.com"`).<sup>[[1]](#references)[[3]](#references)</sup>
 
-## <span class="translation-source-anchor" id="mtiririko-wa-kawaida-wa-phishing"></span><span class="translation-source-anchor" id="typical-phishing-workflow"></span>Mtiririko wa Kawaida wa Ulaghai wa Hadaa
+## <span class="translation-source-anchor" id="typical-phishing-workflow"></span>Mtiririko wa Kawaida wa Hadaa
 
-1. **Tunga maudhui ya ujumbe** – Badilisha herufi maalum za Kilatini katika chapa / neno muhimu linaloigizwa kwa kutumia herufi zinazofanana kabisa kwa mwonekano kutoka hati nyingine (Kigiriki, Kisirilia, Kiarmenia, Kicherokee, n.k.).
-2. **Sajili miundombinu saidizi** – Kwa hiari, sajili kikoa cha homoglifu na upate cheti cha TLS (CA nyingi hazikagui kufanana kwa mwonekano).
-3. **Tuma barua pepe / SMS** – Ujumbe una homoglifu katika sehemu moja au zaidi kati ya zifuatazo:
-   * Jina la kuonyesha la mtumaji (kwa mfano, `Ηеlрdеѕk`)
+1. **Tengeneza maudhui ya ujumbe** – Badilisha herufi mahususi za Kilatini katika chapa / neno muhimu linaloigwa na herufi zinazofanana kabisa kwa mwonekano kutoka hati nyingine (Kigiriki, Kisirili, Kiarmenia, Kicherokee, n.k.).
+2. **Sajili miundombinu saidizi** – Kwa hiari, sajili kikoa cha homoglyph na upate cheti cha TLS (mamlaka nyingi za vyeti hazifanyi ukaguzi wa kufanana kwa mwonekano).
+3. **Tuma barua pepe / SMS** – Ujumbe una homoglyph katika mojawapo au zaidi ya maeneo yafuatayo:
+   * Jina la mtumaji linaloonyeshwa (kwa mfano, `Ηеlрdеѕk`)
    * Mstari wa mada (`Urgеnt Аctіon Rеquіrеd`)
    * Maandishi ya kiungo au jina la kikoa lililohitimu kikamilifu
-4. **Mlolongo wa uelekezaji upya** – Mwathiriwa hupelekwa kupitia tovuti zinazoonekana zisizo na madhara au vifupishaji vya URL kabla ya kufika kwenye seva pangishi hasidi inayokusanya vitambulisho / kusambaza programu hasidi.<sup>[[1]](#references)</sup>
+4. **Mlolongo wa uelekezaji upya** – Mhasiriwa hupitishwa kwenye tovuti zinazoonekana kuwa zisizo na madhara au vifupisho vya URL kabla ya kutua kwenye seva pangishi hasidi inayokusanya vitambulisho / kusambaza programu hasidi.<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="unicode-ranges-zinazotumiwa-vibaya-mara-nyingi"></span><span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Masafa ya Unicode Yanayotumiwa Vibaya Mara kwa Mara
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>Majina ya seva pangishi yanayofanana na vitenganishi
 
-Mifano ifuatayo ni vizuizi vya Unicode vyenye herufi zinazotumiwa mara kwa mara kuunda herufi zinazofanana kwa mwonekano kutoka hati tofauti.<sup>[[2]](#references)[[3]](#references)</sup>
+Kitegenganishi cha mwonekano kinaweza kufanya **kikoa kidogo** kinachomilikiwa na mshambuliaji kionekane kama seva pangishi inayoaminika ikifuatiwa na njia. Katika baadhi ya fonti, Hiragana `ん` (U+3093) hufanana na `/n` au `/~`. Tofauti na `/`, hubaki kuwa sehemu ya lebo ya DNS. Hii inaweza kufanya upande wa kushoto wa jina la seva pangishi uonekane kama njia iliyo chini ya kikoa kinachoaminika, ilhali kikoa halisi kinachoweza kusajiliwa kiko upande wa kulia.<sup>[[7]](#references)</sup>
 
-| Hati | Masafa | Mfano wa glyph | Inafanana na |
+Kwa jaribio la hadaa lililoidhinishwa, weka jina la seva pangishi linaloaminika na njia inayoonekana kuwa ya kawaida **kabla ya** kikoa unachodhibiti. Mfano `https://login.example.comんverify.attacker.invalid/` unaweza kuonekana kama njia iliyo chini ya `login.example.com`, lakini `attacker.invalid` ni kishikilia nafasi cha kikoa kinachoweza kusajiliwa. Sanidi DNS na TLS kwa jina kamili la seva pangishi, kisha jaribu kiungo katika programu ya barua na kivinjari kinacholengwa: kanuni za uonyeshaji wa IDN zinaweza kuonyesha lebo iliyosimbwa ya `xn--` badala ya Unicode.<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+Sehemu inayoonekana ya `verify` **siyo** katika `parts.path`; iko ndani ya jina la seva pangishi. Kwa maelezo zaidi kuhusu usanidi wa kampeni, angalia [Mbinu za Hadaa](./), na kwa ufuatiliaji wa vikoa vinavyofanana, angalia [Kugundua Hadaa](detecting-phising.md).
+
+## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Masafa ya Unicode Yanayotumiwa Vibaya Mara kwa Mara
+
+Mifano ifuatayo ni vizuizi vya Unicode vyenye herufi zinazotumiwa mara kwa mara kuunda herufi zinazofanana kati ya hati tofauti.<sup>[[2]](#references)[[3]](#references)</sup>
+
+| Hati | Masafa | Mchoro wa mfano | Inaonekana kama |
 |--------|-------|---------------|------------|
 | Kigiriki  | U+0370-03FF | `Η` (U+0397) | Kilatini `H` |
 | Kigiriki  | U+0370-03FF | `ρ` (U+03C1) | Kilatini `p` |
-| Kisirilia | U+0400-04FF | `а` (U+0430) | Kilatini `a` |
-| Kisirilia | U+0400-04FF | `е` (U+0435) | Kilatini `e` |
+| Kiriliki | U+0400-04FF | `а` (U+0430) | Kilatini `a` |
+| Kiriliki | U+0400-04FF | `е` (U+0435) | Kilatini `e` |
 | Kiarmenia | U+0530-058F | `օ` (U+0585) | Kilatini `o` |
 | Kicherokee | U+13A0-13FF | `Ꭲ` (U+13A2) | Kilatini `T` |
 
-> Kidokezo: Tumia chati za misimbo za Unicode kutafuta vizuizi na alama za misimbo.
+> Kidokezo: Tumia chati za misimbo ya Unicode kutafuta vitalu na nukta za misimbo.
 
-## <span class="translation-source-anchor" id="mbinu-za-detection"></span><span class="translation-source-anchor" id="detection-techniques"></span>Mbinu za Utambuzi
+## <span class="translation-source-anchor" id="detection-techniques"></span>Mbinu za Ugunduzi
 
-### <span class="translation-source-anchor" id="1-mixed-script-inspection"></span>1. Ukaguzi wa Hati Mchanganyiko
+### <span class="translation-source-anchor" id="1-mixed-script-inspection"></span>1. Ukaguzi wa Mchanganyiko wa Mifumo ya Uandishi
 
-Barua pepe za ulaghai wa hadaa zinazolenga shirika linalozungumza Kiingereza hazipaswi mara nyingi kuchanganya herufi kutoka hati nyingi.  Mbinu rahisi lakini yenye ufanisi ni:
+Barua pepe za ulaghai zinazolenga shirika linalozungumza Kiingereza hazipaswi kuchanganya herufi kutoka mifumo mingi ya uandishi mara chache. Heuristiki rahisi lakini yenye manufaa ni:
 
-1. Pitia kila herufi katika mfuatano unaokaguliwa.
-2. Bainisha jina la hati au kizuizi cha Unicode kinachohusiana na alama hiyo ya msimbo.
-3. Toa tahadhari ikiwa kuna zaidi ya hati moja **au** ikiwa hati zisizo za Kilatini zinatumiwa mahali ambapo hazitarajiwi (jina la kuonyesha, kikoa, mada, URL, n.k.).<sup>[[3]](#references)</sup>
+1. Pitisha kila herufi katika mfuatano unaokaguliwa.
+2. Tambua jina la mfumo wa uandishi au kizuizi cha Unicode kwa kila nukta ya msimbo.
+3. Toa tahadhari ikiwa kuna zaidi ya mfumo mmoja wa uandishi **au** ikiwa mifumo isiyo ya Kilatini inaonekana mahali ambapo haitarajiwi (jina la kuonyesha, kikoa, mada, URL, n.k.).<sup>[[3]](#references)</sup>
 
-Uthibitisho wa dhana wa Python:
+Mfano wa uthibitisho wa dhana kwa Python:
 
 ```python
 import unicodedata as ud
@@ -73,7 +92,7 @@ for field, value in SUSPECT_FIELDS.items():
 
 ### <span class="translation-source-anchor" id="2-punycode-normalisation-domains"></span>2. Urekebishaji wa Punycode (Vikoa)
 
-Majina ya Vikoa ya Kimataifa (IDN) yana umbo la Unicode na umbo la **Punycode** linalooana na ASCII, ambalo huanza na `xn--`. Badilisha majina ya wapangishi kuwa umbo la IDNA/Punycode kabla ya kuyaweka kwenye orodha ya kuruhusiwa au kuyalinganisha, huku ukihifadhi umbo la Unicode kwa ajili ya kuonyeshwa.<sup>[[6]](#references)</sup>
+Majina ya Vikoa vya Kimataifa (IDN) yana umbo la Unicode na umbo linalooana na ASCII la **Punycode** , lililo na kiambishi awali `xn--`. Badilisha majina ya wapangishaji kuwa umbo la IDNA/Punycode kabla ya kuyaongeza kwenye orodha ya kuruhusiwa au kuyalinganisha, huku ukihifadhi umbo la Unicode kwa ajili ya kuonyesha.<sup>[[6]](#references)</sup>
 
 ```python
 import idna
@@ -82,32 +101,35 @@ puny = idna.encode(hostname).decode()
 print(puny)  # xn--ypal-9nd08d.com
 ```
 
-### <span class="translation-source-anchor" id="3-homoglyph-dictionaries--algorithms"></span>3. Kamusi za Homoglifu / Algoriti
+### <span class="translation-source-anchor" id="3-homoglyph-dictionaries--algorithms"></span>3. Kamusi/Algoriti za Herufi Zinazofanana
 
-Zana kama **dnstwist** (`--fuzzers homoglyph`) au **urlcrazy** zinaweza kuorodhesha vibadala vya vikoa vinavyofanana kwa mwonekano, na zinafaa kwa ufuatiliaji au kuondoa tovuti hasidi kabla hazijaleta madhara.<sup>[[4]](#references)[[5]](#references)</sup>
+Zana kama **dnstwist** (`--fuzzers homoglyph`) au **urlcrazy** zinaweza kuorodhesha mabadiliko ya vikoa yanayofanana kwa mwonekano na ni muhimu kwa hatua za kuondoa mapema / ufuatiliaji.<sup>[[4]](#references)[[5]](#references)</sup>
 
-## <span class="translation-source-anchor" id="prevention--mitigation"></span>Kinga na Upunguzaji wa Madhara
+## <span class="translation-source-anchor" id="prevention--mitigation"></span>Kuzuia na Kupunguza Athari
 
 * Tekeleza sera kali za DMARC/DKIM/SPF – zuia ughushi kutoka kwa vikoa visivyoidhinishwa.
-* Tekeleza mantiki ya ugunduzi iliyo hapo juu katika **Secure Email Gateways** na playbook za **SIEM/XSOAR**.
-* Weka alama au weka karantini ujumbe ambao kikoa cha jina linaloonyeshwa ≠ kikoa cha mtumaji.
-* Waelimishe watumiaji: nakili na ubandike maandishi yanayotiliwa shaka kwenye kichanganuzi cha Unicode, elekeza kishale juu ya viungo, na usiamini kamwe vifupisho vya URL.
+* Tekeleza mantiki ya ugunduzi iliyo hapo juu katika vitovu vya **Secure Email Gateways** na vitabu vya michezo vya **SIEM/XSOAR** .
+* Weka alama au tenga karantini ujumbe ambao kikoa cha jina la kuonyesha ≠ kikoa cha mtumaji.
+* Waelimishe watumiaji: nakili na ubandike maandishi yanayotiliwa shaka kwenye kikagua Unicode, elekeza kishale kwenye viungo, usiamini kamwe vifupisho vya URL.
 
-## <span class="translation-source-anchor" id="real-world-examples"></span>Mifano ya Ulimwengu Halisi
+## <span class="translation-source-anchor" id="real-world-examples"></span>Mifano Halisi
 
-* Jina linaloonyeshwa: `Сonfidеntiаl Ꭲiꮯkеt` (`С`, `е`, `а` za Kicyrillic; `Ꭲ` ya Kicherokee; `ꮯ` herufi ndogo kubwa ya Kilatini).
-* Mnyororo wa vikoa: `bestseoservices.com` ➜ saraka ya manispaa ya `/templates` ➜ `kig.skyvaulyt.ru` ➜ ukurasa bandia wa kuingia wa Microsoft katika `mlcorsftpsswddprotcct.approaches.it.com` unaolindwa na CAPTCHA maalum ya OTP.
-* Kujifanya Spotify: mtumaji wa `Sρօtifս` aliye na kiungo kilichofichwa nyuma ya `redirects.ca`.
+* Jina la kuonyesha: `Сonfidеntiаl Ꭲiꮯkеt` (Kiriliki `С`, `е`, `а`; Kicherokee `Ꭲ`; herufi ndogo kubwa ya Kilatini `ꮯ`).
+* Mnyororo wa kikoa: `bestseoservices.com` ➜ saraka ya manispaa ya `/templates` ➜ `kig.skyvaulyt.ru` ➜ ukurasa bandia wa kuingia wa Microsoft kwenye `mlcorsftpsswddprotcct.approaches.it.com` unaolindwa na CAPTCHA maalum ya OTP.
+* Uigaji wa Spotify: mtumaji wa `Sρօtifս` aliye na kiungo kilichofichwa nyuma ya `redirects.ca`.
 
-Sampuli hizi zimetokana na utafiti wa Unit 42 (Julai 2025) na zinaonyesha jinsi matumizi mabaya ya homoglifu yanavyounganishwa na uelekezaji upya wa URL na ukwepaji wa CAPTCHA ili kupita uchanganuzi wa kiotomatiki.<sup>[[1]](#references)</sup>
+Mifano hii imetokana na utafiti wa Unit 42 (Julai 2025) na inaonyesha jinsi matumizi mabaya ya homografia yanavyochanganywa na uelekezaji upya wa URL na kukwepa CAPTCHA ili kupita uchanganuzi wa kiotomatiki.<sup>[[1]](#references)</sup>
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Udanganyifu wa Homoglifu: Si Kila Kitu Kilivyo Kama Kinavyoonekana](https://unit42.paloaltonetworks.com/homograph-attacks/)
+- [1] [Udanganyifu wa Homografia: Si Kila Kitu Kilivyo Kinavyoonekana](https://unit42.paloaltonetworks.com/homograph-attacks/)
 - [2] [Chati za Misimbo ya Herufi za Unicode](https://www.unicode.org/charts/)
 - [3] [Kiwango cha Kiufundi cha Unicode #39: Mbinu za Usalama za Unicode](https://unicode.org/reports/tr39/)
-- [4] [dnstwist – injini ya vibadala vya vikoa](https://github.com/elceef/dnstwist)
-- [5] [URLCrazy – jenereta ya makosa ya uandishi na vibadala vya vikoa](https://github.com/urbanadventurer/urlcrazy)
+- [4] [dnstwist – injini ya ubadilishaji wa vikoa](https://github.com/elceef/dnstwist)
+- [5] [URLCrazy – zana ya kutengeneza makosa ya tahajia na vibadala vya vikoa](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Majina ya Vikoa vya Kimataifa kwa Programu (IDNA): Ufafanuzi na Mfumo wa Hati](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [Ndani ya Shimo la Hiragana: Kufichua Wimbi Jipya la Vikoa Vinavyofanana](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Majina ya Vikoa vya Kimataifa (IDN) katika Google Chrome](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
