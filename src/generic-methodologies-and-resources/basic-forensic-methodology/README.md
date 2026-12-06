@@ -61,6 +61,8 @@ Read the following page to learn some interesting tricks:
 specific-software-file-type-tricks/
 {{#endref}}
 
+For an image, audio, document, or other recovered file that may hide data, use the [steganography triage workflow](../../stego/workflow/README.md#quick-triage-checklist) before format-specific extraction.
+
 I want to do a special mention to the page:
 
 

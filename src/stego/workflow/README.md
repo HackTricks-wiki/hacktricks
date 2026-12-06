@@ -46,6 +46,8 @@ binwalk -e target
 
 If extraction fails but signatures are reported, manually carve offsets with `dd` and re-run `file` on the carved region.
 
+If the starting point is a disk image rather than a recovered file, first use the [forensic file-carving and recovery tools](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md) to recover candidate files; then continue this workflow on each file.
+
 #### 4) If image
 
 - Inspect anomalies: `magick identify -verbose file`
