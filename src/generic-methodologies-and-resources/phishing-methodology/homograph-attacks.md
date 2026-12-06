@@ -21,6 +21,25 @@ Pošto se svaki glif interno identifikuje svojom **Unicode kodnom tačkom**, dov
    * Tekst hiperveze ili potpuno kvalifikovani naziv domena
 4. **Lanac preusmeravanja** – Žrtva se preusmerava preko naizgled bezazlenih sajtova ili servisa za skraćivanje URL-ova, pre nego što stigne do zlonamernog hosta koji prikuplja akreditive/prenosi zlonamerni softver.<sup>[[1]](#references)</sup>
 
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>Imena hostova nalik separatorima
+
+Vizuelni separator može učiniti da **poddomen** u vlasništvu napadača izgleda kao pouzdan host iza kog sledi putanja. U nekim fontovima, hiragana znak `ん` (U+3093) podseća na `/n` ili `/~`. Za razliku od znaka `/`, on ostaje deo DNS oznake. Zbog toga leva strana imena hosta može izgledati kao putanja u okviru pouzdanog domena, dok se stvarni domen koji se može registrovati nalazi desno.<sup>[[7]](#references)</sup>
+
+Za ovlašćeni test fišinga, navedite pouzdano ime hosta i prividnu putanju **pre** domena koji kontrolišete. Primer `https://login.example.comんverify.attacker.invalid/` može izgledati kao putanja u okviru `login.example.com`, ali `attacker.invalid` je zamenski tekst za domen koji se može registrovati. Konfigurišite DNS i TLS za celo ime hosta, a zatim testirajte vezu u predviđenom klijentu e-pošte i pregledaču: pravila za prikaz IDN-a mogu prikazati kodiranu oznaku `xn--` umesto Unicode znakova.<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+Prividni segment `verify` **nije** u `parts.path`; nalazi se unutar imena hosta. Za šire podešavanje kampanje pogledajte [Metodologija fišinga](./), a za praćenje domena sličnih legitimnim pogledajte [Otkrivanje fišinga](detecting-phising.md).
+
 ## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Unicode opsezi koji se često zloupotrebljavaju
 
 Sledeći primeri su Unicode blokovi koji sadrže znakove koji se često koriste za stvaranje vizuelno sličnih znakova iz različitih pisama.<sup>[[2]](#references)[[3]](#references)</sup>
@@ -101,6 +120,8 @@ Alati kao što su **dnstwist** (`--fuzzers homoglyph`) ili **urlcrazy** mogu da 
 
 Ovi primeri potiču iz istraživanja Unit 42 (jul 2025) i pokazuju kako se zloupotreba homografa kombinuje sa preusmeravanjem URL-ova i zaobilaženjem CAPTCHA provere kako bi se izbegla automatizovana analiza.<sup>[[1]](#references)</sup>
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Iluzija homografa: nije sve onako kako izgleda](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ Ovi primeri potiču iz istraživanja Unit 42 (jul 2025) i pokazuju kako se zloup
 - [4] [dnstwist – alat za generisanje permutacija domena](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – generator grešaka u kucanju i varijacija domena](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Međunarodna imena domena za aplikacije (IDNA): definicije i okvir dokumenta](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [Низ зечје рупе хирагане: откривање новог таласа домена сличног изгледа](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Интернационализована имена домена (IDN) у прегледачу Google Chrome](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
