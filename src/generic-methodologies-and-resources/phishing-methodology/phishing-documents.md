@@ -359,7 +359,7 @@ $null = $method.Invoke($null, @($C2, $env:PROCESSOR_ARCHITECTURE))
 Δείτε επίσης εργαλεία stego και τεχνικές απομόνωσης:
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="jsvbs-droppers--base64-powershell-staging"></span>Droppers JS/VBS → προετοιμασία PowerShell μέσω Base64

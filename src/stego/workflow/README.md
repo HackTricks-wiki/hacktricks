@@ -1,28 +1,28 @@
-# Stego Ροή εργασίας
+# <span class="translation-source-anchor" id="stego-workflow"></span>Ροή εργασίας Stego
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Τα περισσότερα προβλήματα stego λύνονται πιο γρήγορα με συστηματική αρχική αξιολόγηση παρά με τη δοκιμή τυχαίων εργαλείων.
+Τα περισσότερα προβλήματα stego λύνονται γρηγορότερα με συστηματική διαλογή παρά με τη δοκιμή τυχαίων εργαλείων.
 
-## Βασική ροή
+## <span class="translation-source-anchor" id="core-flow"></span>Βασική ροή
 
-### Γρήγορη λίστα ελέγχου αρχικής αξιολόγησης
+### <span class="translation-source-anchor" id="quick-triage-checklist"></span>Λίστα γρήγορου ελέγχου
 
-Στόχος είναι να απαντηθούν αποτελεσματικά δύο ερωτήματα:
+Στόχος είναι να απαντήσετε αποτελεσματικά σε δύο ερωτήσεις:
 
-1. Ποιος είναι ο πραγματικός container/format;
-2. Βρίσκεται το payload στα metadata, σε bytes που έχουν προστεθεί, σε ενσωματωμένα αρχεία ή σε stego επιπέδου περιεχομένου;
+1. Ποιος είναι ο πραγματικός περιέκτης/μορφότυπος;
+2. Βρίσκεται το ωφέλιμο φορτίο στα μεταδεδομένα, σε προσαρτημένα byte, σε ενσωματωμένα αρχεία ή σε stego στο επίπεδο του περιεχομένου;
 
-#### 1) Αναγνώριση του container
+#### <span class="translation-source-anchor" id="1-identify-the-container"></span>1) Αναγνωρίστε τον περιέκτη
 
 ```bash
 file target
 ls -lah target
 ```
 
-Αν το `file` και η επέκταση διαφωνούν, εξετάστε την υπογραφή αντί να εμπιστευτείτε την κατάληξη. Το `file` βασίζεται επίσης σε ευρετικές μεθόδους και μπορεί να ξεγελαστεί από κακοσχηματισμένα ή πολυγλωσσικά δεδομένα εισόδου. Αντιμετωπίστε τις συνήθεις μορφές ως containers όταν χρειάζεται (για παράδειγμα, τα έγγραφα OOXML είναι πακέτα ZIP).<sup>[[2]](#references)</sup>
+Αν το `file` διαφωνεί με την επέκταση, εξετάστε την υπογραφή αντί να εμπιστευτείτε την κατάληξη. Το `file` βασίζεται επίσης σε ευρετικές μεθόδους και μπορεί να παραπλανηθεί από κακοσχηματισμένες εισόδους ή εισόδους πολυγλωσσικού τύπου. Όπου αρμόζει, αντιμετωπίστε τις κοινές μορφές ως περιέκτες (για παράδειγμα, τα έγγραφα OOXML είναι πακέτα ZIP).<sup>[[2]](#references)</sup>
 
-#### 2) Αναζητήστε μεταδεδομένα και εμφανείς συμβολοσειρές
+#### <span class="translation-source-anchor" id="2-look-for-metadata-and-obvious-strings"></span>2) Αναζητήστε μεταδεδομένα και προφανείς συμβολοσειρές
 
 ```bash
 exiftool target
@@ -37,31 +37,33 @@ strings -e l -n 6 target | head
 strings -e b -n 6 target | head
 ```
 
-#### 3) Έλεγχος για προσαρτημένα δεδομένα / ενσωματωμένα αρχεία
+#### <span class="translation-source-anchor" id="3-check-for-appended-data--embedded-files"></span>3) Ελέγξτε για προσαρτημένα δεδομένα / ενσωματωμένα αρχεία
 
 ```bash
 binwalk target
 binwalk -e target
 ```
 
-Αν η εξαγωγή αποτύχει, αλλά αναφέρονται signatures, κάντε χειροκίνητα carve στα offsets με `dd` και εκτελέστε ξανά το `file` στην περιοχή που απομονώθηκε.
+Αν η εξαγωγή αποτύχει, αλλά αναφέρονται υπογραφές, εξαγάγετε χειροκίνητα τα δεδομένα από τις θέσεις μετατόπισης με το `dd` και εκτελέστε ξανά το `file` στην εξαγμένη περιοχή.
 
-#### 4) Αν πρόκειται για εικόνα
+Αν το αρχικό στοιχείο είναι εικόνα δίσκου και όχι ανακτημένο αρχείο, χρησιμοποιήστε πρώτα τα [εργαλεία εγκληματολογικής ανάκτησης και εξαγωγής αρχείων](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md) για να ανακτήσετε πιθανά αρχεία· έπειτα συνεχίστε αυτή τη ροή εργασίας για κάθε αρχείο.
 
-- Ελέγξτε για ανωμαλίες: `magick identify -verbose file`
-- Αν είναι PNG/BMP, εξετάστε τα bit-planes/LSB: `zsteg -a file.png`
+#### <span class="translation-source-anchor" id="4-if-image"></span>4) Αν πρόκειται για εικόνα
+
+- Εξετάστε τις ανωμαλίες: `magick identify -verbose file`
+- Αν είναι PNG/BMP, απαριθμήστε τα επίπεδα bit/LSB: `zsteg -a file.png`
 - Επικυρώστε τη δομή PNG: `pngcheck -v file.png`
-- Χρησιμοποιήστε οπτικά φίλτρα (Stegsolve / StegoVeritas) όταν το περιεχόμενο μπορεί να αποκαλυφθεί με μετασχηματισμούς καναλιών/plane
+- Χρησιμοποιήστε οπτικά φίλτρα (Stegsolve / StegoVeritas) όταν το περιεχόμενο μπορεί να αποκαλυφθεί μέσω μετασχηματισμών καναλιών/επιπέδων
 
-#### 5) Αν πρόκειται για ήχο
+#### <span class="translation-source-anchor" id="5-if-audio"></span>5) Αν πρόκειται για ήχο
 
-- Ξεκινήστε με spectrogram (Sonic Visualiser)
-- Αποκωδικοποιήστε/επιθεωρήστε τα streams: `ffmpeg -v info -i file -f null -`
-- Αν ο ήχος θυμίζει δομημένους τόνους, δοκιμάστε αποκωδικοποίηση DTMF
+- Ξεκινήστε με το φασματογράφημα (Sonic Visualiser)
+- Αποκωδικοποιήστε/επιθεωρήστε τις ροές: `ffmpeg -v info -i file -f null -`
+- Αν ο ήχος μοιάζει με δομημένους τόνους, δοκιμάστε αποκωδικοποίηση DTMF
 
-### Βασικά εργαλεία
+### <span class="translation-source-anchor" id="bread-and-butter-tools"></span>Βασικά εργαλεία
 
-Αυτά εντοπίζουν συχνές περιπτώσεις σε επίπεδο container: payloads στα metadata, bytes που έχουν προστεθεί στο τέλος και ενσωματωμένα αρχεία που κρύβονται με παραπλανητική επέκταση.<sup>[[1]](#references)[[3]](#references)</sup>
+Εντοπίζουν συνηθισμένες περιπτώσεις σε επίπεδο κοντέινερ: μεταδεδομένα, προσαρτημένα bytes και ενσωματωμένα αρχεία που μεταμφιέζονται μέσω της επέκτασης.<sup>[[1]](#references)[[3]](#references)</sup>
 
 #### Binwalk
 
@@ -101,13 +103,13 @@ strings -n 6 file
 cmp original.jpg stego.jpg -b -l
 ```
 
-### Containers, appended data, and polyglot tricks
+### <span class="translation-source-anchor" id="containers-appended-data-and-polyglot-tricks"></span>Κοντέινερ, προσαρτημένα δεδομένα και τεχνάσματα πολυγλωσσικών αρχείων
 
-Πολλές προκλήσεις στεγανογραφίας περιλαμβάνουν επιπλέον bytes μετά από ένα έγκυρο αρχείο ή embedded archives που μεταμφιέζονται μέσω της επέκτασης αρχείου.
+Πολλές προκλήσεις στεγανογραφίας αφορούν επιπλέον bytes μετά από ένα έγκυρο αρχείο ή ενσωματωμένα αρχεία αρχειοθέτησης που μεταμφιέζονται μέσω της επέκτασης.
 
-#### Appended payloads
+#### <span class="translation-source-anchor" id="appended-payloads"></span>Προσαρτημένα δεδομένα
 
-Πολλές μορφές αρχείων αγνοούν τα bytes στο τέλος. Ένα ZIP/PDF/script μπορεί να προσαρτηθεί σε ένα image/audio container.
+Πολλές μορφές αγνοούν τα bytes που ακολουθούν. Ένα ZIP/PDF/σενάριο μπορεί να προσαρτηθεί σε ένα κοντέινερ εικόνας/ήχου.
 
 Γρήγοροι έλεγχοι:
 
@@ -116,58 +118,58 @@ binwalk file
 tail -c 200 file | xxd
 ```
 
-Αν γνωρίζετε ένα offset, κάντε carving με `dd`:
+Αν γνωρίζετε τη θέση, εξαγάγετε τα δεδομένα με `dd`:
 
 ```bash
 dd if=file of=carved.bin bs=1 skip=<offset>
 file carved.bin
 ```
 
-#### Magic bytes
+#### <span class="translation-source-anchor" id="magic-bytes"></span>Μαγικά bytes
 
-Όταν το `file` μπερδεύεται, αναζήτησε magic bytes με το `xxd` και σύγκρινέ τα με γνωστές υπογραφές:
+Όταν το `file` μπερδεύεται, αναζητήστε μαγικά bytes με το `xxd` και συγκρίνετέ τα με γνωστές υπογραφές:
 
 ```bash
 xxd -g 1 -l 32 file
 ```
 
-#### Zip-in-disguise
+#### <span class="translation-source-anchor" id="zip-in-disguise"></span>ZIP σε μεταμφίεση
 
-Δοκιμάστε `7z` και `unzip`, ακόμα κι αν η επέκταση δεν λέει ότι είναι zip:
+Δοκιμάστε τα `7z` και `unzip`, ακόμη κι αν η επέκταση δεν υποδεικνύει ZIP:
 
 ```bash
 7z l file
 unzip -l file
 ```
 
-### Παράδοξα κοντά στο stego
+### <span class="translation-source-anchor" id="near-stego-oddities"></span>Παράδοξα κοντά στη στεγανογραφία
 
-Γρήγοροι σύνδεσμοι για μοτίβα που εμφανίζονται συχνά δίπλα στο stego (QR από δυαδικά δεδομένα, braille κ.λπ.).
+Σύνδεσμοι για μοτίβα που εμφανίζονται συχνά δίπλα στη στεγανογραφία (QR από δυαδικά δεδομένα, Μπράιγ κ.λπ.).
 
-#### QR codes από δυαδικά δεδομένα
+#### <span class="translation-source-anchor" id="qr-codes-from-binary"></span>Κωδικοί QR από δυαδικά δεδομένα
 
-Αν το μήκος ενός blob είναι τέλειο τετράγωνο, μπορεί να είναι ακατέργαστα pixels για εικόνα/QR.
+Αν το μήκος ενός blob είναι τέλειο τετράγωνο, μπορεί να περιέχει ακατέργαστα pixel για μια εικόνα/έναν κωδικό QR.
 
 ```python
 import math
 math.isqrt(2500)  # 50
 ```
 
-Βοηθητικό εργαλείο μετατροπής δυαδικών δεδομένων σε εικόνα:
+Εργαλείο μετατροπής δυαδικών δεδομένων σε εικόνα:
 
-- Βοηθητικό εργαλείο δυαδικής εικόνας του dCode.<sup>[[5]](#references)</sup>
+- Βοηθητικό εργαλείο δυαδικών εικόνων dCode.<sup>[[5]](#references)</sup>
 
-#### Μπράιγ
+#### <span class="translation-source-anchor" id="braille"></span>Μπράιγ
 
-- Μεταφραστής Μπράιγ της Branah.<sup>[[6]](#references)</sup>
+- Μεταφραστής Μπράιγ Branah.<sup>[[6]](#references)</sup>
 
-Για ευρύτερες συλλογές εργαλείων στεγανογραφίας και πόρους για συγκεκριμένες τεχνικές, δείτε το ενσωματωμένο stego-toolkit και την επιμελημένη λίστα του 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
+Για ευρύτερες συλλογές εργαλείων στεγανογραφίας και πόρους για συγκεκριμένες τεχνικές, δείτε το πακέτο stego-toolkit και την επιμελημένη λίστα του 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [DominicBreuker/stego-toolkit - Εικόνα Docker με τα δημοφιλέστερα εργαλεία στεγανογραφίας σε ένα πακέτο](https://github.com/DominicBreuker/stego-toolkit)
+- [1] [DominicBreuker/stego-toolkit - Εικόνα Docker με τα δημοφιλέστερα εργαλεία στεγανογραφίας συγκεντρωμένα σε ένα πακέτο](https://github.com/DominicBreuker/stego-toolkit)
 - [2] [Daston et al. — Συμβάσεις ανοιχτής συσκευασίας ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)
-- [3] [korczis/foremost](https://github.com/ReFirmLabs/binwalk)
+- [3] [ReFirmLabs/binwalk](https://github.com/ReFirmLabs/binwalk)
 - [4] [korczis/foremost](https://github.com/korczis/foremost)
 - [5] [dCode — Δυαδική εικόνα](https://www.dcode.fr/binary-image)
 - [6] [Branah — Μεταφραστής Μπράιγ](https://www.branah.com/braille-translator)
