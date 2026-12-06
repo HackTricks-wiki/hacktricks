@@ -359,7 +359,7 @@ $null = $method.Invoke($null, @($C2, $env:PROCESSOR_ARCHITECTURE))
 另请参阅隐写工具和提取技术：
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="jsvbs-droppers--base64-powershell-staging"></span>JS/VBS 投放器 → Base64 PowerShell 暂存

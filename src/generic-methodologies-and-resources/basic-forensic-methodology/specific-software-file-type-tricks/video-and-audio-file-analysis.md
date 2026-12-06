@@ -8,6 +8,8 @@
 
 **最低有效位（LSB）** 处理是音频和视频隐写术中的常见技术，它利用媒体文件固定大小的数据块来隐蔽地嵌入数据。**[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** 可用于解码隐藏在**DTMF 音调**或**摩斯电码**中的信息。<sup>[[1]](#references)</sup>
 
+有关音频专用频谱图、WAV LSB 和 DTMF 提取步骤，请参阅[音频隐写术](../../../stego/audio/README.md)。
+
 视频挑战通常涉及将音频流和视频流打包在一起的容器格式。**[FFmpeg](http://ffmpeg.org/)** 是分析和处理这些格式的首选工具，能够对内容进行解复用和播放。对于开发者，**[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** 可将 FFmpeg 的功能集成到 Python 中，以便通过脚本进行高级交互。<sup>[[1]](#references)</sup>
 
 这些工具充分体现了 CTF 挑战所需的多面性：参与者必须运用广泛的分析和处理技术，才能从音频和视频文件中发现隐藏数据。
