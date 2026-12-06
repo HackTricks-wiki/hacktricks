@@ -21,6 +21,25 @@ Because every glyph is identified internally by its **Unicode code point**, a si
    * Hyperlink text or fully qualified domain name
 4. **Redirect chain** – Victim is bounced through seemingly benign websites or URL shorteners before landing on the malicious host that harvests credentials / delivers malware.<sup>[[1]](#references)</sup>
 
+## Separator-lookalike hostnames
+
+A visual separator can make an attacker-owned **subdomain** look like a trusted host followed by a path. In some fonts, Hiragana `ん` (U+3093) resembles `/n` or `/~`. Unlike `/`, it remains part of a DNS label. This can make the left side of a hostname appear to be a path under a trusted domain, while the actual registrable domain is on the right.<sup>[[7]](#references)</sup>
+
+For an authorised phishing test, place the trusted hostname and an apparent path **before** a domain you control. The example `https://login.example.comんverify.attacker.invalid/` may look like a path under `login.example.com`, but `attacker.invalid` is the registrable-domain placeholder. Configure DNS and TLS for the complete hostname, then test the link in the intended mail client and browser: IDN display rules may show the encoded `xn--` label instead of Unicode.<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+The apparent `verify` segment is **not** in `parts.path`; it is inside the hostname. For wider campaign setup see [Phishing Methodology](./), and for lookalike-domain monitoring see [Detecting Phishing](detecting-phising.md).
+
 ## Unicode Ranges Commonly Abused
 
 The following examples are Unicode blocks that contain characters commonly used to create cross-script look-alikes.<sup>[[2]](#references)[[3]](#references)</sup>
@@ -101,6 +120,8 @@ Tools such as **dnstwist** (`--fuzzers homoglyph`) or **urlcrazy** can enumerate
 
 These samples originate from Unit 42 research (July 2025) and illustrate how homograph abuse is combined with URL redirection and CAPTCHA evasion to bypass automated analysis.<sup>[[1]](#references)</sup>
 
+
+
 ## References
 
 - [1] [The Homograph Illusion: Not Everything Is As It Seems](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ These samples originate from Unit 42 research (July 2025) and illustrate how hom
 - [4] [dnstwist – domain permutation engine](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – domain typo and variation generator](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Internationalized Domain Names for Applications (IDNA): Definitions and Document Framework](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [Down the Hiragana Hole: Uncovering a New Wave of Lookalike Domains](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Internationalized Domain Names (IDN) in Google Chrome](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
