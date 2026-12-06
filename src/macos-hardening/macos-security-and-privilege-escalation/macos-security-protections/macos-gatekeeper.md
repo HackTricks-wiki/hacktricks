@@ -431,6 +431,8 @@ Dlatego wcześniej można było uruchomić aplikację, aby Gatekeeper zapisał j
 
 Jednak obecnie nie jest to możliwe, ponieważ macOS **uniemożliwia modyfikowanie plików** wewnątrz pakietów aplikacji. Jeśli więc spróbujesz ataku [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md), przekonasz się, że nie można go już wykorzystać, ponieważ po uruchomieniu aplikacji, aby Gatekeeper zapisał ją w pamięci podręcznej, nie będzie można zmodyfikować pakietu. A jeśli na przykład zmienisz nazwę katalogu Contents na NotCon (jak wskazano w exploicie), a następnie uruchomisz główny plik binarny aplikacji, aby Gatekeeper zapisał ją w pamięci podręcznej, spowoduje to błąd i aplikacja nie zostanie uruchomiona.
 
+Informacje o teście dylib-hijack dla pobranej aplikacji, który wymaga zachowania zewnętrznych ścieżek względnych, znajdziesz w sekcji [dowiązany plik wykonywalny i App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Obejścia Gatekeepera
 
 Każdy sposób obejścia Gatekeepera (nakłonienie użytkownika do pobrania i uruchomienia czegoś, na co Gatekeeper powinien nie zezwolić) jest uznawany za lukę w systemie macOS. Oto niektóre CVE przypisane technikom, które w przeszłości pozwalały obejść Gatekeepera:
