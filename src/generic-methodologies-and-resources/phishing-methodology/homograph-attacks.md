@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="overview"></span>Genel bakış
+## <span class="translation-source-anchor" id="overview"></span>Genel Bakış
 
 Homograf (diğer adıyla homoglif) saldırısı, **Latin dışı alfabelerdeki birçok Unicode kod noktasının ASCII karakterleriyle görsel olarak aynı ya da son derece benzer olmasından** yararlanır. Saldırgan, bir veya daha fazla Latin karakterini benzer görünümlü karşılıklarıyla değiştirerek şunları oluşturabilir:
 
@@ -21,6 +21,25 @@ Her glif dahili olarak **Unicode kod noktasıyla** tanımlandığından, tek bir
    * Köprü metni veya tam nitelikli etki alanı adı
 4. **Yönlendirme zinciri** – Kurban, kimlik bilgilerini ele geçiren / kötü amaçlı yazılım sunan zararlı sunucuya ulaşmadan önce görünüşte zararsız web siteleri veya URL kısaltıcılar üzerinden yönlendirilir.<sup>[[1]](#references)</sup>
 
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>Ayırıcıya benzeyen ana bilgisayar adları
+
+Görsel bir ayırıcı, saldırganın sahip olduğu bir **alt alan adını** , ardından bir yol gelen güvenilir bir ana bilgisayar gibi gösterebilir. Bazı yazı tiplerinde Hiragana `ん` (U+3093), `/n` veya `/~` karakterlerine benzer. `/` karakterinden farklı olarak DNS etiketinin bir parçası olarak kalır. Bu, ana bilgisayar adının sol tarafının güvenilir bir alan adının altındaki yol gibi görünmesine, gerçek kayıt edilebilir alan adının ise sağ tarafta bulunmasına yol açabilir.<sup>[[7]](#references)</sup>
+
+Yetkili bir kimlik avı testi için, güvenilir ana bilgisayar adını ve görünürdeki bir yolu kontrolünüzdeki bir alan adının **önüne** yerleştirin. `https://login.example.comんverify.attacker.invalid/` örneği, `login.example.com` altındaki bir yol gibi görünebilir; ancak `attacker.invalid`, kayıt edilebilir alan adı yer tutucusudur. Tam ana bilgisayar adı için DNS ve TLS'yi yapılandırın, ardından bağlantıyı hedeflenen e-posta istemcisinde ve tarayıcıda test edin: IDN görüntüleme kuralları, Unicode yerine kodlanmış `xn--` etiketini gösterebilir.<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+Görünürdeki `verify` segmenti `parts.path` içinde **değildir** ; ana bilgisayar adının içindedir. Daha kapsamlı kampanya kurulumu için [Kimlik Avı Metodolojisi](./), benzer alan adlarını izleme içinse [Kimlik Avını Tespit Etme](detecting-phising.md) konusuna bakın.
+
 ## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Sıklıkla Kötüye Kullanılan Unicode Aralıkları
 
 Aşağıdaki örnekler, alfabeler arası benzer görünümlü karakterler oluşturmak için sıkça kullanılan karakterleri içeren Unicode bloklarıdır.<sup>[[2]](#references)[[3]](#references)</sup>
@@ -28,10 +47,10 @@ Aşağıdaki örnekler, alfabeler arası benzer görünümlü karakterler oluşt
 | Betik | Aralık | Örnek glif | Şuna benzer |
 |--------|-------|---------------|------------|
 | Yunanca  | U+0370-03FF | `Η` (U+0397) | Latince `H` |
-| Yunanca  | U+0370-03FF | `ρ` (U+03C1) | Latin `p` |
-| Kiril alfabesi | U+0400-04FF | `а` (U+0430) | Latin `a` |
-| Kiril alfabesi | U+0400-04FF | `е` (U+0435) | Latin `e` |
-| Ermenice | U+0530-058F | `օ` (U+0585) | Latin `o` |
+| Yunanca  | U+0370-03FF | `ρ` (U+03C1) | Latince `p` |
+| Kiril alfabesi | U+0400-04FF | `а` (U+0430) | Latince `a` |
+| Kiril alfabesi | U+0400-04FF | `е` (U+0435) | Latince `e` |
+| Ermenice | U+0530-058F | `օ` (U+0585) | Latince `o` |
 | Çerokice | U+13A0-13FF | `Ꭲ` (U+13A2) | Latin `T` |
 
 > İpucu: Blokları ve kod noktalarını aramak için Unicode kod çizelgelerini kullanın.
@@ -101,6 +120,8 @@ print(puny)  # xn--ypal-9nd08d.com
 
 Bu örnekler, Unit 42'nin Temmuz 2025 tarihli araştırmasından alınmıştır ve homograf kötüye kullanımının otomatik analizi atlatmak için URL yönlendirme ve CAPTCHA atlatma yöntemleriyle nasıl birleştirildiğini gösterir.<sup>[[1]](#references)</sup>
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Homograf Yanılsaması: Her Şey Göründüğü Gibi Değil](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ Bu örnekler, Unit 42'nin Temmuz 2025 tarihli araştırmasından alınmıştır 
 - [4] [dnstwist – alan adı varyasyonları oluşturma aracı](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – alan adı yazım hataları ve varyasyonları oluşturma aracı](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: Uygulamalar için Uluslararasılaştırılmış Alan Adları (IDNA): Tanımlar ve Belge Çerçevesi](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [Hiragana Deliğine Düşüş: Yeni Bir Benzer Alan Adı Dalgasını Keşfetmek](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Google Chrome’da Uluslararasılaştırılmış Alan Adları (IDN)](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
