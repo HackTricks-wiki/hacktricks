@@ -1,33 +1,33 @@
-# Basiese Forensiese Metodologie
+# <span class="translation-source-anchor" id="basic-forensic-methodology"></span>Basiese forensiese metodologie
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Skep en Monteer ’n Beeld
+## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Skep en monteer ’n beeld
 
 
 {{#ref}}
 ../../generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md
 {{#endref}}
 
-## Malware-ontleding
+## <span class="translation-source-anchor" id="malware-analysis"></span>Wanware-analise
 
-Dit is **nie noodwendig die eerste stap wat jy moet uitvoer nadat jy die beeld gekry het nie**. Maar jy kan hierdie malware-ontledingstegnieke onafhanklik gebruik as jy ’n lêer, ’n lêerstelselbeeld, ’n geheuebeeld, ’n pcap... het, dus is dit goed om **hierdie stappe in gedagte te hou**:
+Dit **is nie noodwendig die eerste stap wat jy moet uitvoer sodra jy die beeld het nie**. Maar jy kan hierdie wanware-ontledingstegnieke onafhanklik gebruik as jy ’n lêer, ’n lêerstelselbeeld, ’n geheuebeeld, ’n pcap... het, daarom is dit goed om **hierdie aksies in gedagte te hou**:
 
 
 {{#ref}}
 malware-analysis.md
 {{#endref}}
 
-## Ondersoek ’n Beeld
+## <span class="translation-source-anchor" id="inspecting-an-image"></span>Inspekteer ’n beeld
 
-As jy ’n **forensiese beeld** van ’n toestel kry, kan jy begin om die gebruikte **partisies en lêerstelsel te ontleed** en moontlik **interessante lêers** te **herwin** (selfs geskrapte lêers). Leer hoe op:
+as jy ’n **forensiese beeld** van ’n toestel kry, kan jy begin om die partisies en lêerstelsel wat gebruik word te **ontleed** en moontlik **te herwin** **interessante lêers** (selfs dié wat uitgevee is). Lees hoe by:
 
 
 {{#ref}}
 partitions-file-systems-carving/
 {{#endref}}
 
-Afhangend van die gebruikte OS'e en selfs platform, moet daar na verskillende interessante artefakte gesoek word:
+Afhangend van die bedryfstelsels en selfs die platform, moet daar na verskillende interessante artefakte gesoek word:
 
 
 {{#ref}}
@@ -49,40 +49,42 @@ docker-forensics.md
 ios-backup-forensics.md
 {{#endref}}
 
-Sien [Android-forensika](android-forensics.md) vir ’n geslote Android-toestel, verkrygingsroetes en geheuebeelding.
+Vir ’n geslote Android-toestel, verkrygingsroetes en geheuebeelding, sien [Android-forensiese ondersoek](android-forensics.md).
 
-## Diep Ondersoek van Spesifieke Lêertipes en Sagteware
+## <span class="translation-source-anchor" id="deep-inspection-of-specific-file-types-and-software"></span>Diepgaande ondersoek van spesifieke lêertipes en sagteware
 
-As jy ’n baie **verdagte** **lêer** het, kan verskeie **truuks** nuttig wees, **afhangend van die lêertipe en die sagteware** wat dit geskep het.\
-Lees die volgende bladsy om van die interessante truuks te leer:
+As jy ’n baie **verdagte** **lêer** het, kan verskeie **truuks** nuttig wees, **afhangend van die lêertipe en sagteware** waarmee dit geskep is.\
+Lees die volgende bladsy om ’n paar interessante truuks te leer:
 
 
 {{#ref}}
 specific-software-file-type-tricks/
 {{#endref}}
 
-Ek wil spesiale melding maak van die bladsy:
+Vir ’n beeld, oudiolêer, dokument of ander herwinde lêer wat moontlik data versteek, gebruik die [triage-werkvloei vir steganografie](../../stego/workflow/README.md#quick-triage-checklist) voordat jy formaatspesifieke onttrekking uitvoer.
+
+Ek wil spesiale vermelding maak van die bladsy:
 
 
 {{#ref}}
 specific-software-file-type-tricks/browser-artifacts.md
 {{#endref}}
 
-## Ondersoek van Geheuestortings
+## <span class="translation-source-anchor" id="memory-dump-inspection"></span>Inspeksie van geheuestorting
 
 
 {{#ref}}
 memory-dump-analysis/
 {{#endref}}
 
-## Pcap-ondersoek
+## <span class="translation-source-anchor" id="pcap-inspection"></span>Pcap-inspeksie
 
 
 {{#ref}}
 pcap-inspection/
 {{#endref}}
 
-## **Anti-Forensiese Tegnieke**
+## <span class="translation-source-anchor" id="anti-forensic-techniques"></span>**Anti-forensiese tegnieke**
 
 Hou die moontlike gebruik van anti-forensiese tegnieke in gedagte:
 
@@ -91,7 +93,7 @@ Hou die moontlike gebruik van anti-forensiese tegnieke in gedagte:
 anti-forensic-techniques.md
 {{#endref}}
 
-## Bedreigingsjag
+## <span class="translation-source-anchor" id="threat-hunting"></span>Bedreigingsjag
 
 
 {{#ref}}

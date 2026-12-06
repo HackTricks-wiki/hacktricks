@@ -359,7 +359,7 @@ Notas
 Sien ook stego-nutsmiddels en kerftegnieke:
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="jsvbs-droppers--base64-powershell-staging"></span>JS/VBS-droppers → Base64-PowerShell-stager
