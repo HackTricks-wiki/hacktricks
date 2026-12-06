@@ -431,6 +431,8 @@ Therefore, previously it was possible to execute an app to cache it with Gatekee
 
 However, now this is not possible because macOS **prevents modifying files** inside applications bundles. So, if you try the [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md) attack, you will find that it's not longer possible to abuse it because after executing the app to cache it with Gatekeeper, you won't be able to modify the bundle. And if you change for example the name of the Contents directory to NotCon (as indicated in the exploit), and then execute the main binary of the app to cache it with Gatekeeper, it will trigger an error and won't execute.
 
+For a downloaded-app dylib-hijack test that depends on preserving external relative paths, see [symlinked executable and App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
+
 ## Gatekeeper Bypasses
 
 Any way to bypass Gatekeeper (manage to make the user download something and execute it when Gatekeeper should disallow it) is considered a vulnerability in macOS. These are some CVEs assigned to techniques that allowed to bypass Gatekeeper in the past:
