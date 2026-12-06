@@ -1,16 +1,18 @@
-# Analyse von Video- und Audiodateien
+# <span class="translation-source-anchor" id="video-and-audio-file-analysis"></span>Analyse von Video- und Audiodateien
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**Die Manipulation von Audio- und Videodateien** ist ein fester Bestandteil von **CTF-Forensik-Challenges** und nutzt **Steganography** sowie die Metadatenanalyse, um geheime Nachrichten zu verbergen oder aufzudecken. Tools wie **[mediainfo](https://mediaarea.net/en/MediaInfo)** und **`exiftool`** sind unverzichtbar, um Dateimetadaten zu untersuchen und Inhaltstypen zu identifizieren.<sup>[[1]](#references)</sup>
+**Die Bearbeitung von Audio- und Videodateien** ist ein fester Bestandteil von **CTF-Forensik-Challenges**, bei denen **Steganografie** und Metadatenanalysen eingesetzt werden, um geheime Nachrichten zu verbergen oder aufzudecken. Tools wie **[mediainfo](https://mediaarea.net/en/MediaInfo)** und **`exiftool`** sind unverzichtbar, um Dateimetadaten zu untersuchen und Inhaltstypen zu identifizieren.<sup>[[1]](#references)</sup>
 
-Für Audio-Challenges ist **[Audacity](http://www.audacityteam.org/)** ein herausragendes Tool zum Anzeigen von Wellenformen und Analysieren von Spektrogrammen, was entscheidend ist, um in Audio codierten Text aufzudecken. **[Sonic Visualiser](http://www.sonicvisualiser.org/)** wird für detaillierte Spektrogrammanalysen dringend empfohlen. **Audacity** ermöglicht die Audiomanipulation, etwa das Verlangsamen oder Umkehren von Tracks, um versteckte Nachrichten zu erkennen. **[Sox](http://sox.sourceforge.net/)**, ein Kommandozeilenprogramm, eignet sich hervorragend zum Konvertieren und Bearbeiten von Audiodateien.<sup>[[1]](#references)</sup>
+Bei Audio-Challenges ist **[Audacity](http://www.audacityteam.org/)** ein herausragendes Tool zum Anzeigen von Wellenformen und Analysieren von Spektrogrammen – entscheidend, um in Audiodateien codierte Texte aufzudecken. **[Sonic Visualiser](http://www.sonicvisualiser.org/)** wird für die detaillierte Spektrogrammanalyse dringend empfohlen. Mit **Audacity** lassen sich Audiodateien bearbeiten, etwa indem man Tracks verlangsamt oder umkehrt, um versteckte Nachrichten zu entdecken. **[Sox](http://sox.sourceforge.net/)**, ein Kommandozeilenprogramm, eignet sich hervorragend zum Konvertieren und Bearbeiten von Audiodateien.<sup>[[1]](#references)</sup>
 
-Die Manipulation der **Least Significant Bits (LSB)** ist eine gängige Technik in der Audio- und Video-Steganography, bei der die Blöcke fester Größe von Mediendateien ausgenutzt werden, um Daten unauffällig einzubetten. **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** eignet sich zum Decodieren von Nachrichten, die als **DTMF-Töne** oder **Morsecode** verborgen sind.<sup>[[1]](#references)</sup>
+Die Bearbeitung der **Least Significant Bits (LSB)** ist eine gängige Technik in der Audio- und Videosteganografie. Dabei werden die Daten in den festen Datenblöcken von Mediendateien unauffällig eingebettet. **[Multimon-ng](http://tools.kali.org/wireless-attacks/multimon-ng)** eignet sich zum Dekodieren von Nachrichten, die als **DTMF-Töne** oder **Morsecode** verborgen sind.<sup>[[1]](#references)</sup>
 
-Video-Challenges beinhalten häufig Containerformate, die Audio- und Videostreams bündeln. **[FFmpeg](http://ffmpeg.org/)** ist das Standardtool zum Analysieren und Bearbeiten dieser Formate und kann Inhalte demultiplexen und wiedergeben. Für Entwickler integriert **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** die Funktionen von FFmpeg in Python und ermöglicht fortgeschrittene, skriptbasierte Interaktionen.<sup>[[1]](#references)</sup>
+Verfahren zur Extraktion von audio-spezifischen Spektrogrammen, WAV-LSBs und DTMF finden Sie unter [Audio-Steganografie](../../../stego/audio/README.md).
 
-Diese Auswahl an Tools verdeutlicht die erforderliche Vielseitigkeit bei CTF-Challenges, bei denen Teilnehmer ein breites Spektrum an Analyse- und Manipulationstechniken einsetzen müssen, um versteckte Daten in Audio- und Videodateien aufzudecken.
+Bei Video-Challenges kommen häufig Containerformate zum Einsatz, die Audio- und Videostreams bündeln. **[FFmpeg](http://ffmpeg.org/)** ist das Mittel der Wahl für die Analyse und Bearbeitung dieser Formate und kann Inhalte demultiplexen und wiedergeben. Für Entwickler integriert **[ffmpy](http://ffmpy.readthedocs.io/en/latest/examples.html)** die Funktionen von FFmpeg in Python und ermöglicht so fortgeschrittene, skriptgesteuerte Interaktionen.<sup>[[1]](#references)</sup>
+
+Diese vielfältige Auswahl an Tools verdeutlicht, wie vielseitig man bei CTF-Challenges vorgehen muss: Teilnehmer benötigen ein breites Spektrum an Analyse- und Bearbeitungstechniken, um verborgene Daten in Audio- und Videodateien aufzudecken.
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 

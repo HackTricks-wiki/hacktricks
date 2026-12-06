@@ -2,27 +2,27 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Die meisten Stego-Probleme lassen sich durch systematische Triage schneller lösen als durch das Ausprobieren zufälliger Tools.
+Die meisten Stego-Aufgaben lassen sich durch systematische Eingrenzung schneller lösen als durch das Ausprobieren zufälliger Tools.
 
-## Kernablauf
+## <span class="translation-source-anchor" id="core-flow"></span>Grundlegender Ablauf
 
-### Schnelle Triage-Checkliste
+### <span class="translation-source-anchor" id="quick-triage-checklist"></span>Checkliste zur schnellen Ersteinschätzung
 
-Das Ziel ist, effizient zwei Fragen zu beantworten:
+Ziel ist es, zwei Fragen effizient zu beantworten:
 
-1. Was ist der tatsächliche Container/das tatsächliche Format?
-2. Befindet sich der Payload in den Metadaten, in angehängten Bytes, eingebetteten Dateien oder in Content-Level-Stego?
+1. Was ist der tatsächliche Container bzw. das tatsächliche Format?
+2. Befindet sich die Nutzlast in Metadaten, angehängten Bytes, eingebetteten Dateien oder in steganografischen Inhalten?
 
-#### 1) Den Container identifizieren
+#### <span class="translation-source-anchor" id="1-identify-the-container"></span>1) Container identifizieren
 
 ```bash
 file target
 ls -lah target
 ```
 
-Wenn `file` und die Dateiendung nicht übereinstimmen, untersuche die Signatur, anstatt der Endung zu vertrauen. Auch `file` arbeitet heuristisch und kann durch fehlerhafte oder polyglotte Eingaben getäuscht werden. Behandle gängige Formate gegebenenfalls als Container (zum Beispiel sind OOXML-Dokumente ZIP-Pakete).<sup>[[2]](#references)</sup>
+Wenn `file` und die Dateiendung nicht übereinstimmen, untersuche die Signatur, statt der Endung zu vertrauen. `file` arbeitet ebenfalls mit Heuristiken und kann durch fehlerhafte oder polyglotte Eingaben getäuscht werden. Behandle gängige Formate bei Bedarf als Container (OOXML-Dokumente sind beispielsweise ZIP-Pakete).<sup>[[2]](#references)</sup>
 
-#### 2) Suche nach Metadaten und offensichtlichen Zeichenfolgen
+#### <span class="translation-source-anchor" id="2-look-for-metadata-and-obvious-strings"></span>2) Nach Metadaten und offensichtlichen Zeichenfolgen suchen
 
 ```bash
 exiftool target
@@ -37,31 +37,33 @@ strings -e l -n 6 target | head
 strings -e b -n 6 target | head
 ```
 
-#### 3) Auf angehängte Daten / eingebettete Dateien prüfen
+#### <span class="translation-source-anchor" id="3-check-for-appended-data--embedded-files"></span>3) Nach angehängten Daten und eingebetteten Dateien suchen
 
 ```bash
 binwalk target
 binwalk -e target
 ```
 
-Wenn die Extraktion fehlschlägt, aber Signaturen gemeldet werden, die Offsets manuell mit `dd` ausschneiden und `file` erneut auf den ausgeschnittenen Bereich anwenden.
+Wenn die Extraktion fehlschlägt, aber Signaturen gemeldet werden, extrahiere die Daten manuell anhand der Offsets mit `dd` und führe `file` erneut auf dem extrahierten Bereich aus.
 
-#### 4) Bei Bildern
+Wenn die Ausgangsdatei ein Datenträgerabbild und keine wiederhergestellte Datei ist, verwende zunächst die [forensischen Tools zur Dateisignatur-basierten Extraktion und Wiederherstellung](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md), um mögliche Dateien wiederherzustellen; fahre dann für jede Datei mit diesem Workflow fort.
+
+#### <span class="translation-source-anchor" id="4-if-image"></span>4) Bei Bildern
 
 - Anomalien untersuchen: `magick identify -verbose file`
-- Bei PNG/BMP Bit-Ebenen/LSB aufzählen: `zsteg -a file.png`
+- Bei PNG/BMP die Bit-Ebenen und LSBs auflisten: `zsteg -a file.png`
 - PNG-Struktur überprüfen: `pngcheck -v file.png`
-- Visuelle Filter (Stegsolve / StegoVeritas) verwenden, wenn Inhalte durch Kanal-/Ebenentransformationen sichtbar werden könnten
+- Visuelle Filter (Stegsolve / StegoVeritas) verwenden, wenn sich Inhalte möglicherweise durch Transformationen von Kanälen oder Ebenen sichtbar machen lassen
 
-#### 5) Bei Audio
+#### <span class="translation-source-anchor" id="5-if-audio"></span>5) Bei Audiodateien
 
-- Zuerst ein Spektrogramm erstellen (Sonic Visualiser)
-- Streams decodieren/untersuchen: `ffmpeg -v info -i file -f null -`
-- Wenn das Audio strukturierten Tönen ähnelt, die DTMF-Decodierung testen
+- Zuerst das Spektrogramm untersuchen (Sonic Visualiser)
+- Streams dekodieren/untersuchen: `ffmpeg -v info -i file -f null -`
+- Wenn das Audio wie strukturierte Töne klingt, DTMF-Dekodierung ausprobieren
 
-### Bewährte Werkzeuge
+### <span class="translation-source-anchor" id="bread-and-butter-tools"></span>Grundlegende Werkzeuge
 
-Diese erkennen häufige Fälle auf Containerebene: Metadaten-Payloads, angehängte Bytes und eingebettete Dateien mit irreführenden Dateiendungen.<sup>[[1]](#references)[[3]](#references)</sup>
+Diese decken häufige Fälle auf Containerebene ab: Metadaten-Payloads, angehängte Bytes und eingebettete Dateien, die durch ihre Dateiendung getarnt werden.<sup>[[1]](#references)[[3]](#references)</sup>
 
 #### Binwalk
 
@@ -71,7 +73,7 @@ binwalk -e file
 binwalk --dd '.*' file
 ```
 
-Repo: https://github.com/ReFirmLabs/binwalk
+Repository: https://github.com/ReFirmLabs/binwalk
 
 #### Foremost
 
@@ -88,7 +90,7 @@ exiftool file
 exiv2 file
 ```
 
-#### Datei / Zeichenketten
+#### <span class="translation-source-anchor" id="file--strings"></span>Datei / Zeichenfolgen
 
 ```bash
 file file
@@ -101,13 +103,13 @@ strings -n 6 file
 cmp original.jpg stego.jpg -b -l
 ```
 
-### Container, angehängte Daten und Polyglot-Tricks
+### <span class="translation-source-anchor" id="containers-appended-data-and-polyglot-tricks"></span>Container, angehängte Daten und Polyglott-Tricks
 
-Bei vielen Steganografie-Challenges handelt es sich um zusätzliche Bytes nach einer gültigen Datei oder um eingebettete Archive, die durch ihre Dateiendung getarnt werden.
+Bei vielen Steganografie-Herausforderungen handelt es sich um zusätzliche Bytes nach einer gültigen Datei oder um eingebettete Archive, die durch ihre Dateiendung getarnt werden.
 
-#### Angehangene Payloads
+#### <span class="translation-source-anchor" id="appended-payloads"></span>Angehängte Payloads
 
-Viele Formate ignorieren nachgestellte Bytes. Ein ZIP/PDF/Skript kann an einen Bild-/Audio-Container angehängt werden.
+Viele Formate ignorieren nachgestellte Bytes. An einen Bild-/Audio-Container kann eine ZIP-Datei, PDF-Datei oder ein Skript angehängt werden.
 
 Schnellprüfungen:
 
@@ -116,61 +118,61 @@ binwalk file
 tail -c 200 file | xxd
 ```
 
-Wenn du einen Offset kennst, extrahiere mit `dd`:
+Wenn du den Offset kennst, kannst du die Daten mit `dd` extrahieren:
 
 ```bash
 dd if=file of=carved.bin bs=1 skip=<offset>
 file carved.bin
 ```
 
-#### Magic bytes
+#### Magic Bytes
 
-Wenn `file` keine eindeutige Aussage liefert, suchen Sie mit `xxd` nach Magic Bytes und vergleichen Sie sie mit bekannten Signaturen:
+Wenn `file` überfordert ist, suche mit `xxd` nach Magic Bytes und vergleiche sie mit bekannten Signaturen:
 
 ```bash
 xxd -g 1 -l 32 file
 ```
 
-#### ZIP im Tarngewand
+#### <span class="translation-source-anchor" id="zip-in-disguise"></span>Als ZIP getarnt
 
-Probiere `7z` und `unzip` aus, auch wenn die Dateiendung nicht auf eine ZIP-Datei hinweist:
+Versuche es mit `7z` und `unzip`, auch wenn die Dateiendung nicht auf ZIP hindeutet:
 
 ```bash
 7z l file
 unzip -l file
 ```
 
-### Stego-nahe Merkwürdigkeiten
+### <span class="translation-source-anchor" id="near-stego-oddities"></span>Stego-nahe Auffälligkeiten
 
-Schnelllinks zu Mustern, die regelmäßig im Zusammenhang mit Stego auftreten (QR aus Binärdaten, Braille usw.).
+Schnellzugriffe auf Muster, die häufig im Umfeld von Stego auftauchen (QR-Codes aus Binärdaten, Braille usw.).
 
-#### QR-Codes aus Binärdaten
+#### <span class="translation-source-anchor" id="qr-codes-from-binary"></span>QR-Codes aus Binärdaten
 
-Wenn die Länge eines Blobs eine perfekte Quadratzahl ist, könnte es sich um rohe Pixel für ein Bild/QR-Code handeln.
+Wenn die Länge eines Datenblocks eine perfekte Quadratzahl ist, könnte es sich um rohe Pixel für ein Bild oder einen QR-Code handeln.
 
 ```python
 import math
 math.isqrt(2500)  # 50
 ```
 
-Binär-zu-Bild-Hilfsprogramm:
+Hilfsprogramm zur Umwandlung von Binärdaten in Bilder:
 
-- dCode-Hilfsprogramm für Binärbilder.<sup>[[5]](#references)</sup>
+- dCode-Helfer für Binärbilder.<sup>[[5]](#references)</sup>
 
-#### Brailleschrift
+#### <span class="translation-source-anchor" id="braille"></span>Blindenschrift
 
-- Branah-Braille-Übersetzer.<sup>[[6]](#references)</sup>
+- Braille-Übersetzer von Branah.<sup>[[6]](#references)</sup>
 
-Weitere Sammlungen von Steganografie-Hilfsprogrammen und technikspezifischen Ressourcen findest du im gebündelten stego-toolkit und in der kuratierten Liste von 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
+Eine größere Sammlung von Steganografie-Tools und ressourcenspezifischen Informationen zu einzelnen Techniken finden Sie im gebündelten Stego-Toolkit und in der kuratierten Liste von 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [DominicBreuker/stego-toolkit – Docker-Image mit den beliebtesten gebündelten Steganografie-Tools](https://github.com/DominicBreuker/stego-toolkit)
-- [2] [Daston et al. — ECMA-376: Open Packaging Conventions](https://ecma-international.org/publications-and-standards/standards/ecma-376/)
+- [1] [DominicBreuker/stego-toolkit – Docker-Image mit den beliebtesten Steganografie-Tools in einem Paket](https://github.com/DominicBreuker/stego-toolkit)
+- [2] [Daston et al. — Offene Paketierungskonventionen gemäß ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)
 - [3] [ReFirmLabs/binwalk](https://github.com/ReFirmLabs/binwalk)
 - [4] [korczis/foremost](https://github.com/korczis/foremost)
 - [5] [dCode — Binärbild](https://www.dcode.fr/binary-image)
 - [6] [Branah — Braille-Übersetzer](https://www.branah.com/braille-translator)
-- [7] [0xRick – Steganografie-Ressourcen](https://0xrick.github.io/lists/stego/)
+- [7] [0xRick – Ressourcen zur Steganografie](https://0xrick.github.io/lists/stego/)
 
 {{#include ../../banners/hacktricks-training.md}}
