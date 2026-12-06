@@ -46,6 +46,8 @@ binwalk -e target
 
 Jeśli ekstrakcja się nie powiedzie, ale zostaną zgłoszone sygnatury, ręcznie wyodrębnij fragmenty od wskazanych przesunięć za pomocą `dd`, a następnie ponownie uruchom `file` dla wyodrębnionego fragmentu.
 
+Jeśli punktem wyjścia jest obraz dysku, a nie odzyskany plik, najpierw użyj [narzędzi do analizy kryminalistycznej, wycinania i odzyskiwania plików](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md), aby odzyskać pliki-kandydatów; następnie kontynuuj ten proces dla każdego pliku.
+
 #### <span class="translation-source-anchor" id="4-if-image"></span>4) W przypadku obrazu
 
 - Sprawdź anomalie: `magick identify -verbose file`
@@ -157,7 +159,7 @@ Narzędzie do konwersji danych binarnych na obraz:
 
 - Narzędzie dCode do konwersji danych binarnych na obraz.<sup>[[5]](#references)</sup>
 
-#### Braille
+#### <span class="translation-source-anchor" id="braille"></span>Brajl
 
 - Tłumacz alfabetu Braille’a Branah.<sup>[[6]](#references)</sup>
 

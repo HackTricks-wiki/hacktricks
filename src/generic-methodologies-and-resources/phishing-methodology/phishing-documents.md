@@ -359,7 +359,7 @@ Uwagi
 Zobacz także narzędzia steganograficzne i techniki wyodrębniania danych:
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="jsvbs-droppers--base64-powershell-staging"></span>Droppery JS/VBS → etapowanie PowerShell przez Base64

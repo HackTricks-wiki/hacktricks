@@ -1,26 +1,26 @@
-# Podstawowa metodyka informatyki śledczej
+# <span class="translation-source-anchor" id="basic-forensic-methodology"></span>Podstawowa metodologia kryminalistyczna
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Tworzenie i montowanie obrazu
+## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Tworzenie i montowanie obrazu
 
 
 {{#ref}}
 ../../generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md
 {{#endref}}
 
-## Analiza malware
+## <span class="translation-source-anchor" id="malware-analysis"></span>Analiza złośliwego oprogramowania
 
-**Nie musi to być pierwszy krok po uzyskaniu obrazu**. Możesz jednak stosować te techniki analizy malware niezależnie, jeśli masz plik, obraz systemu plików, obraz pamięci, pcap... Warto więc **mieć te działania na uwadze**:
+To **nie musi być pierwszy krok po uzyskaniu obrazu**. Możesz jednak stosować te techniki analizy złośliwego oprogramowania niezależnie, jeśli masz plik, obraz systemu plików, obraz pamięci, plik PCAP... warto więc **zapamiętać te działania**:
 
 
 {{#ref}}
 malware-analysis.md
 {{#endref}}
 
-## Analiza obrazu
+## <span class="translation-source-anchor" id="inspecting-an-image"></span>Analiza obrazu
 
-Jeśli otrzymasz **obraz kryminalistyczny** urządzenia, możesz zacząć **analizować partycje i użyty system plików**, a także **odzyskiwać** potencjalnie **interesujące pliki** (również usunięte). Dowiedz się, jak to zrobić:
+jeśli otrzymasz **obraz kryminalistyczny** urządzenia, możesz zacząć **analizować partycje i użyty system plików** oraz **odzyskiwać** potencjalnie **interesujące pliki** (nawet usunięte). Dowiedz się, jak to zrobić:
 
 
 {{#ref}}
@@ -49,49 +49,51 @@ docker-forensics.md
 ios-backup-forensics.md
 {{#endref}}
 
-Informacje o zablokowanym urządzeniu Android, metodach pozyskiwania danych i tworzeniu obrazu pamięci znajdziesz w sekcji [Android forensics](android-forensics.md).
+Informacje o ścieżkach pozyskiwania danych z zablokowanego urządzenia z Androidem i tworzeniu obrazów pamięci znajdziesz w artykule [Analiza kryminalistyczna Androida](android-forensics.md).
 
-## Szczegółowa analiza określonych typów plików i oprogramowania
+## <span class="translation-source-anchor" id="deep-inspection-of-specific-file-types-and-software"></span>Szczegółowa analiza określonych typów plików i oprogramowania
 
-Jeśli masz **podejrzany plik**, w zależności od **jego typu i oprogramowania**, które go utworzyło, przydatnych może być kilka **sztuczek**.\
-Na poniższej stronie znajdziesz kilka ciekawych sztuczek:
+Jeśli masz bardzo **podejrzany** **plik**, to **w zależności od typu pliku i oprogramowania** , które go utworzyło, przydatnych może być kilka **sztuczek** .\
+Przeczytaj poniższą stronę, aby poznać kilka interesujących sztuczek:
 
 
 {{#ref}}
 specific-software-file-type-tricks/
 {{#endref}}
 
-Chcę szczególnie zwrócić uwagę na stronę:
+W przypadku obrazu, pliku audio, dokumentu lub innego odzyskanego pliku, który może ukrywać dane, przed ekstrakcją właściwą dla danego formatu skorzystaj z [procedury wstępnej analizy steganograficznej](../../stego/workflow/README.md#quick-triage-checklist).
+
+Chcę szczególnie wyróżnić stronę:
 
 
 {{#ref}}
 specific-software-file-type-tricks/browser-artifacts.md
 {{#endref}}
 
-## Analiza zrzutu pamięci
+## <span class="translation-source-anchor" id="memory-dump-inspection"></span>Analiza zrzutu pamięci
 
 
 {{#ref}}
 memory-dump-analysis/
 {{#endref}}
 
-## Analiza pcap
+## <span class="translation-source-anchor" id="pcap-inspection"></span>Analiza pliku PCAP
 
 
 {{#ref}}
 pcap-inspection/
 {{#endref}}
 
-## **Techniki antyforensyczne**
+## <span class="translation-source-anchor" id="anti-forensic-techniques"></span>**Techniki antykryminalistyczne**
 
-Pamiętaj o możliwości zastosowania technik antyforensycznych:
+Pamiętaj o możliwości zastosowania technik antykryminalistycznych:
 
 
 {{#ref}}
 anti-forensic-techniques.md
 {{#endref}}
 
-## Hunting zagrożeń
+## <span class="translation-source-anchor" id="threat-hunting"></span>Poszukiwanie zagrożeń
 
 
 {{#ref}}
