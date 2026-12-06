@@ -21,6 +21,25 @@
    * हाइपरलिंक का टेक्स्ट या पूरी तरह योग्य डोमेन नाम
 4. **रीडायरेक्ट श्रृंखला** – पीड़ित को ऐसे दिखने में हानिरहित वेबसाइटों या URL शॉर्टनर के ज़रिए आगे भेजा जाता है, जिसके बाद वह उस दुर्भावनापूर्ण होस्ट पर पहुँचता है जो लॉगिन जानकारी चुराता है / मैलवेयर पहुँचाता है।<sup>[[1]](#references)</sup>
 
+## <span class="translation-source-anchor" id="separator-lookalike-hostnames"></span>सेपरेटर-जैसे होस्टनेम
+
+दिखने में विभाजक जैसा कोई चिह्न, हमलावर के स्वामित्व वाले **सबडोमेन** को ऐसा दिखा सकता है मानो वह किसी विश्वसनीय होस्ट के बाद आने वाला पाथ हो। कुछ फ़ॉन्ट में, हिरागाना `ん` (U+3093), `/n` या `/~` जैसा दिखता है। `/` के विपरीत, यह DNS लेबल का हिस्सा बना रहता है। इससे होस्टनेम का बायाँ हिस्सा किसी विश्वसनीय डोमेन के अंतर्गत पाथ जैसा दिखाई दे सकता है, जबकि वास्तविक रजिस्ट्रेबल डोमेन दाईं ओर होता है।<sup>[[7]](#references)</sup>
+
+अधिकृत फ़िशिंग परीक्षण के लिए, विश्वसनीय होस्टनेम और दिखने में पाथ जैसा हिस्सा अपने नियंत्रण वाले डोमेन से **पहले** रखें। उदाहरण `https://login.example.comんverify.attacker.invalid/`, `login.example.com` के अंतर्गत पाथ जैसा दिख सकता है, लेकिन `attacker.invalid` रजिस्ट्रेबल डोमेन का प्लेसहोल्डर है। पूरे होस्टनेम के लिए DNS और TLS कॉन्फ़िगर करें, फिर इच्छित मेल क्लाइंट और ब्राउज़र में लिंक का परीक्षण करें: IDN प्रदर्शन नियम यूनिकोड के बजाय एन्कोड किया हुआ `xn--` लेबल दिखा सकते हैं।<sup>[[7]](#references)[[8]](#references)</sup>
+
+```python
+from urllib.parse import urlsplit
+import idna
+
+url = "https://login.example.comんverify.attacker.invalid/"
+parts = urlsplit(url)
+print(parts.hostname)                 # login.example.comんverify.attacker.invalid
+print(idna.encode(parts.hostname).decode())  # login.example.xn--comverify-nq4h.attacker.invalid
+print(parts.path)                     # /
+```
+
+दिखने वाला `verify` सेगमेंट `parts.path` में **नहीं** है; यह होस्टनेम के भीतर है। व्यापक अभियान सेटअप के लिए [फ़िशिंग कार्यप्रणाली](./) देखें, और मिलते-जुलते डोमेन की निगरानी के लिए [फ़िशिंग का पता लगाना](detecting-phising.md) देखें।
+
 ## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>आम तौर पर दुरुपयोग की जाने वाली Unicode रेंज
 
 निम्नलिखित उदाहरण Unicode ब्लॉक हैं जिनमें ऐसे वर्ण होते हैं जिनका इस्तेमाल आम तौर पर अलग-अलग लिपियों के मिलते-जुलते वर्ण बनाने के लिए किया जाता है।<sup>[[2]](#references)[[3]](#references)</sup>
@@ -101,6 +120,8 @@ print(puny)  # xn--ypal-9nd08d.com
 
 ये नमूने Unit 42 के शोध (जुलाई 2025) से लिए गए हैं और दिखाते हैं कि स्वचालित विश्लेषण को चकमा देने के लिए होमोग्राफ़ का दुरुपयोग URL रीडायरेक्शन और CAPTCHA से बच निकलने के तरीकों के साथ कैसे किया जाता है।<sup>[[1]](#references)</sup>
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [होमोग्राफ़ का भ्रम: हर चीज़ वैसी नहीं होती जैसी दिखती है](https://unit42.paloaltonetworks.com/homograph-attacks/)
@@ -109,5 +130,6 @@ print(puny)  # xn--ypal-9nd08d.com
 - [4] [dnstwist – डोमेन के विभिन्न रूप बनाने वाला इंजन](https://github.com/elceef/dnstwist)
 - [5] [URLCrazy – डोमेन टाइपो और विविध रूप जनरेटर](https://github.com/urbanadventurer/urlcrazy)
 - [6] [RFC 5890: अनुप्रयोगों के लिए अंतरराष्ट्रीयकृत डोमेन नाम (IDNA): परिभाषाएँ और दस्तावेज़ ढाँचा](https://www.rfc-editor.org/rfc/rfc5890)
-
+- [7] [हिरागाना के जाल में: मिलते-जुलते डोमेन की नई लहर का पर्दाफ़ाश](https://www.netcraft.com/blog/down-the-hiragana-hole-uncovering-a-new-wave-of-lookalike-domains)
+- [8] [Google Chrome में अंतरराष्ट्रीयकृत डोमेन नाम (IDN)](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/idn.md)
 {{#include ../../banners/hacktricks-training.md}}
