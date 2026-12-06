@@ -4,6 +4,7 @@
   "segment_outputs": {
     "src/AI/AI-Models-RCE.md": "43012882dc7563c3faf4adfc3b623506284abe41",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "c64bd582d1e5a3a7a84d7a14ded8c8c0d99af6ef",
+    "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "b55bff981d8cfc246fdb0921dec91227e14849a7",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "cf3a53eb2f8d4d3772b398c3507437341e871838",
     "src/binary-exploitation/basic-stack-binary-exploitation-methodology/README.md": "3a6a05dddbb496906f797f4b9c988749eaa24284",
     "src/binary-exploitation/libc-heap/fast-bin-attack.md": "aa831196b674a590c7d2da6f2d74ac5e13fca64f",
@@ -122,7 +123,7 @@
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "119287cd93cbe5c3f669fb599de0bc5ff8a4c57a",
     "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
     "src/AI/README.md": "5ba73e15fa1f03c93306b676f5cf1c201421b9f1",
-    "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "ace612676435f0d6f4d54e45999ff50af5cd42af",
+    "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "800dfb51d1cd51f4884083ea7a3c2e82e79f15ba",
     "src/AI/keras-model-deserialization-rce-and-gadget-hunting.md": "468b2daafbd877d8ce11f53c9ceb97205b5cc2a3",
     "src/SUMMARY.md": "a6b4755ab5a04b03922598ebc9a599e2c358cb0f",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "189b305df5d2c83fd97d4e97555810afd4313df0",
