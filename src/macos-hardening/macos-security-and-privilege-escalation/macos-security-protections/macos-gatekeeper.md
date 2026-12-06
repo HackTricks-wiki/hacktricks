@@ -431,6 +431,8 @@ XProtect se nalazi na lokaciji zaštićenoj SIP-om, **/Library/Apple/System/Libr
 
 Међутим, то сада није могуће јер macOS **спречава измену датотека** унутар пакета апликација. Дакле, ако испробате напад [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md), видећете да више није могуће злоупотребити га јер након покретања апликације да би је Gatekeeper кеширао, нећете моћи да измените пакет. А ако, на пример, промените назив директоријума Contents у NotCon (као што је наведено у експлоиту), а затим покренете главни бинарни фајл апликације да би га Gatekeeper кеширао, то ће изазвати грешку и неће се покренути.
 
+Za test otmice dylib biblioteke u preuzetoj aplikaciji koji zavisi od očuvanja relativnih putanja ka spoljnim resursima, pogledajte [simb olički link ka izvršnoj datoteci i App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Заобилажења Gatekeeper-а
 
 Свако заобилажење Gatekeeper-а (успети да се корисник наведе да преузме нешто и покрене то иако би Gatekeeper то требало да спречи) сматра се рањивошћу у macOS-у. Ово су неки CVE-ови додељени техникама којима је у прошлости било могуће заобићи Gatekeeper:
