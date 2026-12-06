@@ -1,13 +1,13 @@
-# <span class="translation-source-anchor" id="macos-library-injection"></span>macOS Kütüphane Enjeksiyonu
+# <span class="translation-source-anchor" id="macos-library-injection"></span>macOS Kitaplık Enjeksiyonu
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
 > [!CAUTION]
-> **dyld'nin kaynak kodu açıktır** ve [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/) adresinde bulunabilir; ayrıca **şu tür bir URL** kullanılarak tar arşivi olarak indirilebilir: [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+>  **dyld'nin kaynak kodu açıktır** ve [https://opensource.apple.com/source/dyld/](https://opensource.apple.com/source/dyld/) adresinde bulunabilir; ayrıca **şu tür bir URL** kullanılarak tar arşivi indirilebilir: [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
 ## <span class="translation-source-anchor" id="dyld-process"></span>**Dyld Süreci**
 
-Dyld'nin kütüphaneleri ikili dosyalara nasıl yüklediğine şuradan göz atın:
+Dyld'nin ikili dosyaların içindeki kitaplıkları nasıl yüklediğine göz atın:
 
 
 {{#ref}}
@@ -18,67 +18,67 @@ Ayrıca bkz.: [Yansıtmalı Mach-O Yükleme](../reflective-mach-o-loading.md).
 
 ## **DYLD_INSERT_LIBRARIES**
 
-Bu, Linux'taki [**LD_PRELOAD**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload) gibidir. Çalıştırılacak bir sürece, belirli bir yoldaki kütüphaneyi yüklemesini belirtmeyi sağlar (ortam değişkeni etkinse)<sup>[[4]](#references)</sup>
+Bu, [**Linux'taki LD_PRELOAD**](../../../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#ld_preload) gibidir. Bir sürecin çalıştırılacağını ve bir yoldaki belirli bir kitaplığı yükleyeceğini belirtmeye olanak tanır (ortam değişkeni etkinse)<sup>[[4]](#references)</sup>
 
-Bu teknik, **bir ASEP tekniği olarak da kullanılabilir**; çünkü yüklü her uygulamanın, `LSEnvironmental` adlı bir anahtar kullanarak **ortam değişkenlerinin atanmasına** olanak tanıyan "Info.plist" adlı bir plist dosyası vardır.
+Bu teknik, **ASEP tekniği olarak da kullanılabilir** ; çünkü yüklenen her uygulamanın, `LSEnvironmental` adlı bir anahtar aracılığıyla **ortam değişkenlerinin atanmasına** olanak tanıyan "Info.plist" adlı bir plist dosyası vardır.
 
 > [!TIP]
-> Apple, 2012'den beri **`DYLD_INSERT_LIBRARIES`** değişkeninin **etkisini önemli ölçüde azaltmıştır**. Aşağıdaki durumlardan herhangi biri geçerliyse bir süreç **kısıtlanmış** kabul edilir; bu durumda `dyld`, ortamındaki tüm `DYLD_*` değişkenlerini siler:
+> 2012'den beri **`DYLD_INSERT_LIBRARIES`**'ın **gücünü Apple büyük ölçüde azalttı** . Aşağıdakilerden herhangi biri geçerliyse süreç **kısıtlanmış** sayılır ve `dyld` ortamından her `DYLD_*` değişkenini siler:
 >
-> - İkili dosya `setuid/setgid`
-> - Mach-O dosyasında bir **`__RESTRICT/__restrict`** bölümü bulunur
-> - İkili dosya hardened runtime ile imzalanmıştır ve AMFI ona "path/print variables" izinlerini vermemiştir; yani [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)<sup>[[3]](#references)</sup> bulunmaz
->   - Bir ikili dosyanın **entitlement'larını** şu komutla kontrol edin: `codesign -dv --entitlements :- </path/to/bin>`
+> - İkili dosya `setuid/setgid` olarak ayarlanmıştır
+> - Mach-O'da **`__RESTRICT/__restrict`** bölümü bulunur
+> - İkili dosya güçlendirilmiş çalışma zamanı ile imzalanmıştır ve AMFI ona "path/print variables" izinlerini vermez; yani [`com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables) yetkisi yoktur<sup>[[3]](#references)</sup>
+>   - Bir ikili dosyanın **yetkilerini** şu komutla kontrol edin: `codesign -dv --entitlements :- </path/to/bin>`
 >
-> Güncel `dyld` sürümünde buna artık yalnızca `dyld` karar vermez: `ProcessConfig::Security::Security()`, `amfi_check_dyld_policy_self()` aracılığıyla **AMFI**'ye danışır ve ardından `pruneEnvVars()` çağrısını yapar. Kodun ayrıntıları aşağıdaki [`DYLD_*` ortam değişkenlerini temizleme](#prune-dyld_-env-variables) bölümünde adım adım incelenmektedir.
+> Mevcut `dyld` sürümünde buna artık yalnızca `dyld` karar vermez: `ProcessConfig::Security::Security()`, `amfi_check_dyld_policy_self()` aracılığıyla **AMFI** 'ye danışır ve ardından `pruneEnvVars()` işlevini çağırır. Tam kod akışı aşağıda, [`DYLD_*` ortam değişkenlerini budama](#prune-dyld_-env-variables) bölümünde ele alınmaktadır.
 
-### <span class="translation-source-anchor" id="library-validation"></span>Kütüphane Doğrulaması
+### <span class="translation-source-anchor" id="library-validation"></span>Kitaplık Doğrulaması
 
-İkili dosya **`DYLD_INSERT_LIBRARIES`** ortam değişkenine izin verse bile kütüphanenin imzasını doğruluyorsa özel bir kütüphaneyi yüklemez.
+İkili dosya **`DYLD_INSERT_LIBRARIES`** ortam değişkenine izin verse bile, kitaplığın imzasını doğruluyorsa özel bir kitaplığı yüklemez.
 
-Özel bir kütüphanenin yüklenebilmesi için ikili dosyanın **aşağıdaki entitlement'lardan birine** sahip olması gerekir:
+Özel bir kitaplık yüklemek için ikili dosyanın **aşağıdaki yetkilerden birine** sahip olması gerekir:
 
 - [`com.apple.security.cs.disable-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.security.cs.disable-library-validation)
 - [`com.apple.private.security.clear-library-validation`](../../macos-security-protections/macos-dangerous-entitlements.md#com.apple.private.security.clear-library-validation)
 
-veya ikili dosya **hardened runtime bayrağına** ya da **library validation bayrağına** sahip **olmamalıdır**.
+ya da ikili dosyada **güçlendirilmiş çalışma zamanı bayrağı** veya **kitaplık doğrulama bayrağı** **bulunmamalıdır** .
 
-Bir ikili dosyada **hardened runtime** olup olmadığını şu yöntemle kontrol edebilirsiniz: `codesign --display --verbose <bin>` çalışma zamanı bayrağını **`CodeDirectory`** içinde kontrol ederek görebilirsiniz. Örneğin: **`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
+Bir ikili dosyanın **güçlendirilmiş çalışma zamanına** sahip olup olmadığını, `codesign --display --verbose <bin>` **`CodeDirectory`** içindeki çalışma zamanı işaretini şu şekilde kontrol ederek öğrenebilirsiniz: **`CodeDirectory v=20500 size=767 flags=0x10000(runtime) hashes=13+7 location=embedded`**
 
-Bir kütüphane, **binary ile aynı sertifikayla imzalanmışsa** onu da yükleyebilirsiniz.
+Bir kitaplığı, **ikili dosyayla aynı sertifikayla imzalanmışsa** da yükleyebilirsiniz.
 
-Bunun nasıl kötüye kullanılabileceğine dair bir örnek bulun ve şu konudaki kısıtlamaları inceleyin:
+Bunun nasıl (kötüye) kullanılacağına dair bir örnek bulun ve kısıtlamaları şu bölümde inceleyin:
 
 
 {{#ref}}
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-## Dylib Hijacking
+## <span class="translation-source-anchor" id="dylib-hijacking"></span>Dylib korsanlığı
 
 > [!CAUTION]
-> Dylib hijacking saldırıları gerçekleştirmek için **önceki Library Validation kısıtlamalarının da geçerli olduğunu** unutmayın.
+> Dylib korsanlığı saldırıları gerçekleştirmek için **önceki Library Validation kısıtlamalarının da geçerli olduğunu** unutmayın.
 
-Windows'ta olduğu gibi macOS'te de **uygulamaların rastgele kod yürütmesini sağlamak** için **dylib'leri hijack edebilirsiniz**. Normal bir kullanıcı hesabıyla bu mümkün olmayabilir, çünkü bir yere yazmak `.app` bir kütüphaneyi ele geçirmek için kullanılan bir bundle, TCC izni gerektirebilir.\
-Ancak **macOS** uygulamalarının kütüphaneleri **yükleme** biçimi, Windows'a göre **daha kısıtlıdır**. Kötü amaçlı yazılım geliştiricileri bu tekniği **gizlenmek** için hâlâ kullanabilir, ancak ayrıcalıkları yükseltmek amacıyla kötüye kullanılması çok daha düşük bir olasılıktır.
+Windows'ta olduğu gibi macOS'te de **dylib'leri ele geçirerek** **uygulamaların rastgele kod çalıştırmasını** sağlayabilirsiniz. Normal bir kullanıcı hesabından bu mümkün olmayabilir; çünkü bir kitaplığı ele geçirmek için `.app` paketinin içine yazmak TCC izni gerektirebilir.\
+Ancak **macOS** uygulamalarının kitaplıkları **yükleme** biçimi, Windows'a kıyasla **daha kısıtlıdır** . Kötü amaçlı yazılım geliştiricileri bu tekniği yine de **gizlenmek** için kullanabilir, ancak ayrıcalıkları yükseltmek amacıyla kötüye kullanılması çok daha düşük bir olasılıktır.
 
-Her şeyden önce, yüklenecek kütüphanelerin **tam yolunun belirtilmesi**, **MacOS ikili dosyalarında daha yaygındır**. İkincisi, **MacOS hiçbir zaman** kütüphaneleri **$PATH** klasörlerinde aramaz.
+İlk olarak, **daha yaygın olan** durum, **MacOS ikili dosyalarının yüklenecek kitaplıkların tam yolunu belirtmesidir** . İkinci olarak, kitaplıklar için **$PATH** klasörlerinde **MacOS asla arama yapmaz** .
 
-Bu işlevsellikle ilgili **ana** **kod**, **`ImageLoader::recursiveLoadLibraries`** içinde, `ImageLoader.cpp` dosyasında bulunur.
+Bu işlevle ilgili **kodun** **ana** bölümü, `ImageLoader.cpp` içindeki **`ImageLoader::recursiveLoadLibraries`** işlevindedir.
 
-Bir macho ikili dosyasının kütüphaneleri yüklemek için kullanabileceği **4 farklı başlık komutu** vardır:
+Bir Mach-O ikili dosyasının kitaplıkları yüklemek için kullanabileceği **4 farklı başlık komutu** vardır:
 
-- **`LC_LOAD_DYLIB`** komutu, bir dylib yüklemek için yaygın olarak kullanılan komuttur.
-- **`LC_LOAD_WEAK_DYLIB`** komutu önceki komut gibi çalışır, ancak dylib bulunamazsa yürütme herhangi bir hata olmadan devam eder.
-- **`LC_REEXPORT_DYLIB`** komutuyla sembolleri başka bir kütüphaneden proxy’ler (veya yeniden dışa aktarır).
-- **`LC_LOAD_UPWARD_DYLIB`** komutu, iki kütüphane birbirine bağımlı olduğunda kullanılır (buna _yukarı yönlü bağımlılık_ denir).
+- **`LC_LOAD_DYLIB`** komutu, bir dylib yüklemek için kullanılan yaygın komuttur.
+- **`LC_LOAD_WEAK_DYLIB`** komutu önceki gibi çalışır, ancak dylib bulunamazsa yürütme herhangi bir hata olmadan devam eder.
+- **`LC_REEXPORT_DYLIB`** komutu, farklı bir kitaplıktaki sembolleri vekil olarak sunar (veya yeniden dışa aktarır).
+- **`LC_LOAD_UPWARD_DYLIB`** komutu, iki kitaplık birbirine bağlı olduğunda kullanılır (buna _yukarı yönlü bağımlılık_ denir).
 
-Ancak **2 tür dylib hijacking** vardır:
+Ancak **2 tür dylib korsanlığı** vardır:
 
-- **Eksik zayıf bağlantılı kütüphaneler**: Bu, uygulamanın **LC_LOAD_WEAK_DYLIB** ile yapılandırılmış ancak mevcut olmayan bir kütüphaneyi yüklemeye çalışacağı anlamına gelir. Dolayısıyla, **bir saldırgan beklenen konuma bir dylib yerleştirirse bu dylib yüklenir**.
-  - Bağlantının "zayıf" olması, kütüphane bulunmasa bile uygulamanın çalışmaya devam edeceği anlamına gelir.
-  - Bununla **ilgili kod** şu fonksiyondadır `ImageLoaderMachO::doGetDependentLibraries` -in `ImageLoaderMachO.cpp` nerede `lib->required` yalnızca budur `false` ne zaman `LC_LOAD_WEAK_DYLIB` doğrudur.
-  - İkili dosyalardaki **zayıf bağlantılı kütüphaneleri bulun** (ileride hijacking kütüphanelerinin nasıl oluşturulacağına dair bir örnek bulacaksınız):
+- **Eksik zayıf bağlantılı kitaplıklar**: Bu, uygulamanın **LC_LOAD_WEAK_DYLIB** ile yapılandırılmış ancak mevcut olmayan bir kitaplığı yüklemeye çalışacağı anlamına gelir. Ardından, **saldırgan beklenen konuma bir dylib yerleştirirse, bu dylib yüklenir**.
+  - Bağlantının "zayıf" olması, kitaplık bulunmasa bile uygulamanın çalışmaya devam edeceği anlamına gelir.
+  - Bununla **ilgili kod** , `ImageLoaderMachO.cpp` dosyasındaki `ImageLoaderMachO::doGetDependentLibraries` işlevindedir; burada `lib->required` yalnızca `LC_LOAD_WEAK_DYLIB` doğru olduğunda `false` olur.
+  - İkili dosyalardaki **zayıf bağlantılı kitaplıkları** bulmak için şunu kullanın (korsanlık için kitaplık oluşturma örneğini ileride göreceksiniz):
     - ```bash
       otool -l </path/to/bin> | grep LC_LOAD_WEAK_DYLIB -A 5 cmd LC_LOAD_WEAK_DYLIB
       cmdsize 56
@@ -87,24 +87,24 @@ Ancak **2 tür dylib hijacking** vardır:
       current version 1.0.0
       compatibility version 1.0.0
       ```
-- **@rpath ile yapılandırılmış**: Mach-O ikili dosyaları şu komutları içerebilir: **`LC_RPATH`** ve **`LC_LOAD_DYLIB`**. Bu komutların **değerlerine** bağlı olarak **kütüphaneler**, **farklı dizinlerden** **yüklenecek**.
-  - **`LC_RPATH`** binary tarafından kütüphaneleri yüklemek için kullanılan bazı klasörlerin yollarını içerir.
-  - **`LC_LOAD_DYLIB`** yüklenecek belirli kütüphanelerin yollarını içerir. Bu yollar **`@rpath`** içerebilir; bu ifade **değiştirilerek** **`LC_RPATH`** değerleri kullanılır. Birden fazla **`LC_RPATH`** yolu varsa her biri kütüphaneyi aramak için kullanılır. Örnek:
-    - **`LC_LOAD_DYLIB`** içinde `@rpath/library.dylib` ve **`LC_RPATH`** içinde `/application/app.app/Contents/Framework/v1/` ile `/application/app.app/Contents/Framework/v2/` varsa, `library.dylib` yüklenirken her iki klasör de aranır. Kütüphane `[...]/v1/` içinde yoksa saldırgan onu buraya yerleştirerek `[...]/v2/` içindeki gerçek kütüphanenin yüklenmesini ele geçirebilir; **`LC_LOAD_DYLIB`** içindeki yol sırası izlenir.
-  - İkili dosyalardaki **rpath yollarını ve kütüphaneleri bulun**: `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
+- **@rpath ile yapılandırılmış**: Mach-O ikili dosyalarında **`LC_RPATH`** ve **`LC_LOAD_DYLIB`** komutları bulunabilir. Bu komutların **değerlerine** bağlı olarak **kitaplıklar** **farklı dizinlerden** **yüklenir** .
+  - **`LC_RPATH`** , ikili dosyanın kitaplıkları yüklemek için kullandığı bazı klasörlerin yollarını içerir.
+  - **`LC_LOAD_DYLIB`** , yüklenecek belirli kitaplıkların yolunu içerir. Bu yollarda **`@rpath`** bulunabilir; bu ifade, **`LC_RPATH`** içindeki değerlerle **değiştirilir** . **`LC_RPATH`** içinde birden fazla yol varsa kitaplığın aranmasında bunların her biri kullanılır. Örnek:
+    - Eğer **`LC_LOAD_DYLIB`** `@rpath/library.dylib` içeriyorsa ve **`LC_RPATH`** `/application/app.app/Contents/Framework/v1/` ile `/application/app.app/Contents/Framework/v2/` yollarını içeriyorsa. Her iki klasör de `library.dylib` yüklenirken kullanılacaktır. Yol sırası **`LC_LOAD_DYLIB`** içinde izleneceğinden, kitaplık `[...]/v1/` içinde yoksa ve saldırgan buraya bir kitaplık yerleştirebilirse, `[...]/v2/` içindeki kitaplığın yüklenmesini ele geçirebilir.
+  - İkili dosyalardaki **rpath yollarını ve kitaplıkları şu komutla bulun** : `otool -l </path/to/binary> | grep -E "LC_RPATH|LC_LOAD_DYLIB" -A 5`
 
-> [!NOTE] > **`@executable_path`**: **Ana yürütülebilir dosyayı** içeren dizinin **yoludur**.
+> [!NOTE] > **`@executable_path`**: **ana yürütülebilir dosyanın** bulunduğu dizinin **yoludur** .
 >
-> **`@loader_path`**: Yükleme komutunu içeren **Mach-O ikili dosyasının** bulunduğu **dizinin** **yoludur**.
+> **`@loader_path`**: Yükleme komutunu içeren **Mach-O ikili dosyasının** bulunduğu **dizinin** **yoludur** .
 >
-> - Bir yürütülebilir dosyada kullanıldığında, **`@loader_path`** pratikte **aynı** şeydir **`@executable_path`**.
-> - Bir **dylib** içinde kullanıldığında, **`@loader_path`** **dylib** dosyasının **yolunu** verir.
+> - Bir yürütülebilir dosyada kullanıldığında, **`@loader_path`** **`@executable_path`** ile işlevsel olarak **aynıdır** .
+> - Bir **dylib** içinde kullanıldığında, **`@loader_path`** **dylib'in** **yolunu** verir.
 
-Bu işlevi kötüye kullanarak **ayrıcalıkları yükseltmek**, **root** **tarafından** çalıştırılan bir **uygulamanın**, **saldırganın yazma iznine sahip olduğu bir klasördeki kütüphaneyi** **aradığı** nadir durumda mümkündür.
+Bu işlevselliği kötüye kullanarak **ayrıcalıkları yükseltmenin** yolu, nadir görülen bir durumda, **root** tarafından **çalıştırılan** bir **uygulamanın** **aradığı** bir saldırganın yazma iznine sahip olduğu bir klasördeki **kitaplığı aramasıdır.**
 
 > [!TIP]
-> Uygulamalardaki **eksik kütüphaneleri** bulmak için kullanışlı bir **tarayıcı**: [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) veya bir [**CLI sürümü**](https://github.com/pandazheng/DylibHijack).\
-> Bu teknik hakkında **teknik ayrıntılar içeren güzel bir rapor** [**burada**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x).
+> Uygulamalardaki **eksik kitaplıkları** bulmak için iyi bir **tarayıcı** , [**Dylib Hijack Scanner**](https://objective-see.com/products/dhs.html) veya [**CLI sürümüdür**](https://github.com/pandazheng/DylibHijack).\
+> Bu teknik hakkında **teknik ayrıntılar içeren güzel bir rapora** [**buradan**](https://www.virusbulletin.com/virusbulletin/2015/03/dylib-hijacking-os-x) ulaşabilirsiniz.
 
 **Örnek**
 
@@ -113,63 +113,83 @@ Bu işlevi kötüye kullanarak **ayrıcalıkları yükseltmek**, **root** **tara
 macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
+### <span class="translation-source-anchor" id="symlinked-executable-and-app-translocation"></span>Sembolik Bağlantı Verilmiş Yürütülebilir Dosya ve Uygulama Taşıması
+
+İndirilen bir disk görüntüsünden veya ZIP dosyasından ilk kez başlatıldığında [App Translocation](../../macos-security-protections/macos-gatekeeper.md), uygulamayı normalde rastgele belirlenen salt okunur bir konumdan çalıştırır. Özgün pakete göreli olarak adreslenen harici dosyalara artık erişilemez.<sup>[[6]](#references)</sup> macOS 26'daki bir gösterimde, `.app` yerine **uygulamanın yürütülebilir dosyasına yönelik bir sembolik bağlantı** açıldığında uygulama özgün disk görüntüsü yolundan başlatıldı. Bu, aksi hâlde geçerli olacak bir ele geçirme saldırısı için harici göreli dylib konumunun erişilebilir kalmasını sağlar.<sup>[[5]](#references)</sup>
+
+Bu varyantı sınamak için önce harici bir dylib'i göreli yoldan arayan güvenilir bir uygulama belirleyin ve [kitaplık doğrulaması](#library-validation) koşullarını kontrol edin. İmzalı uygulamada değişiklik yapmayın. Aday dylib'i yükleyicinin arayacağı daha önceki yola yerleştirin, ardından test kapsayıcısını paketlemeden önce uygulamanın `Contents/MacOS` yürütülebilir dosyasına göreli bir sembolik bağlantı oluşturun. Kapsayıcıyı indirip bağladıktan sonra Finder'da bu sembolik bağlantıyı açın ve işlem yoluyla yüklenen görüntüleri inceleyin; `AppTranslocation` altındaki bir yol, atlatmanın gerçekleşmediği anlamına gelir. Kitaplık sürümlerini ve dışa aktarımları eşleştirmek için [ele geçirme oluşturma örneğini](macos-dyld-hijacking-and-dyld_insert_libraries.md#dyld-hijacking-example) kullanın.<sup>[[5]](#references)</sup>
+
+```bash
+STAGE=/path/to/staging-directory
+BIN="$STAGE/Trusted.app/Contents/MacOS/Trusted"
+otool -l "$BIN" | grep -A3 -E 'LC_RPATH|LC_LOAD_(WEAK_)?DYLIB'
+codesign -dv --verbose=4 "$BIN" 2>&1 | grep -E 'flags=|TeamIdentifier='
+codesign -d --entitlements :- "$BIN" 2>/dev/null | grep 'disable-library-validation'
+ln -s 'Trusted.app/Contents/MacOS/Trusted' "$STAGE/Launch Trusted"
+# After packaging/download, open the symlink in Finder and inspect its PID:
+ps -p <pid> -o command=
+lsof -p <pid> | grep '\.dylib'
+```
+
+Bu yalnızca taşıma sorununu ele alır. Gatekeeper değerlendirmesi, noter tasdiki ve kitaplık doğrulaması uygulamayı veya dylib'i hâlâ reddedebilir; `ps` çıktısında `AppTranslocation` bulunmaması, ele geçiren kitaplığın yüklendiğini kanıtlamaz.<sup>[[5]](#references)[[6]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="dlopen-hijacking"></span>Dlopen Ele Geçirme
 
 > [!CAUTION]
-> Dlopen hijacking saldırılarını gerçekleştirmek için **önceki Library Validation kısıtlamalarının da geçerli olduğunu** unutmayın.
+> Dlopen ele geçirme saldırılarını gerçekleştirmek için **önceki Kitaplık Doğrulama kısıtlamalarının da geçerli olduğunu** unutmayın.
 
-Şuradan **`man dlopen`**:
+**`man dlopen`**'dan:
 
-- Yol **eğik çizgi karakteri içermiyorsa** (yani yalnızca bir dosya adından oluşuyorsa), **dlopen() arama yapar**. Başlatma sırasında **`$DYLD_LIBRARY_PATH`** ayarlanmışsa dyld önce **o dizinde arama yapar**. Ardından, çağrıyı yapan mach-o dosyası veya ana yürütülebilir dosya bir **`LC_RPATH`** belirtiyorsa dyld **bu dizinlerde arama yapar**. Sonra, süreç **kısıtlanmamışsa** dyld **geçerli çalışma dizininde** arama yapar. Son olarak dyld, eski ikili dosyalar için bazı alternatif konumları dener. Başlatma sırasında **`$DYLD_FALLBACK_LIBRARY_PATH`** ayarlanmışsa dyld **bu dizinlerde** arama yapar; aksi hâlde dyld önce **`/usr/local/lib/`** içinde (süreç kısıtlanmamışsa), ardından **`/usr/lib/`** içinde arama yapar (bu bilgi **`man dlopen`** kaynağından alınmıştır).
+- Yol **eğik çizgi karakteri içermiyorsa** (yani yalnızca bir yaprak adından ibaretse), **dlopen() arama yapar**. **`$DYLD_LIBRARY_PATH`** başlatma sırasında ayarlanmışsa, dyld önce o **dizinde arama yapar**. Ardından, çağıran mach-o dosyası veya ana çalıştırılabilir dosya bir **`LC_RPATH`** belirtiyorsa, dyld **bu dizinlerde arama yapar** . Ardından, süreç **kısıtlanmamışsa**, dyld **geçerli çalışma dizininde** arama yapar. Son olarak, eski ikili dosyalar için dyld bazı yedek konumları dener. **`$DYLD_FALLBACK_LIBRARY_PATH`** başlatma sırasında ayarlanmışsa, dyld **bu dizinlerde** arama yapar; aksi hâlde (süreç kısıtlanmamışsa) **`/usr/local/lib/`** konumuna bakar, ardından **`/usr/lib/`** konumuna bakar (bu bilgi **`man dlopen`**'dan alınmıştır).
   1. `$DYLD_LIBRARY_PATH`
   2. `LC_RPATH`
-  3. `CWD`(kısıtlanmamışsa)
+  3. `CWD` (kısıtlanmamışsa)
   4. `$DYLD_FALLBACK_LIBRARY_PATH`
   5. `/usr/local/lib/` (kısıtlanmamışsa)
   6. `/usr/lib/`
 
 > [!CAUTION]
-> Adında eğik çizgi yoksa ele geçirme için 2 yol vardır:
+> Ad içinde eğik çizgi yoksa, ele geçirme için iki yol vardır:
 >
-> - Herhangi bir **`LC_RPATH`** **yazılabilir durumdaysa** (ancak imza kontrol edilir; dolayısıyla bunun için ikili dosyanın da kısıtlanmamış olması gerekir)
-> - İkili dosya **kısıtlanmamışsa** CWD'den bir şey yüklemek (veya belirtilen ortam değişkenlerinden birini kötüye kullanmak) mümkündür
+> - Herhangi bir **`LC_RPATH`** **yazılabilir** durumdaysa (ancak imza denetlendiğinden, bunun için ikili dosyanın da kısıtlanmamış olması gerekir)
+> - İkili dosya **kısıtlanmamışsa** , geçerli çalışma dizininden (CWD) bir şey yüklemek veya belirtilen ortam değişkenlerinden birini kötüye kullanmak mümkündür.
 
-- Yol **bir framework yoluna benziyorsa** (ör. `/stuff/foo.framework/foo`), başlatma sırasında **`$DYLD_FRAMEWORK_PATH`** ayarlanmışsa dyld önce **framework yolunun kalan kısmını** (ör. `foo.framework/foo`) bu dizinde arar. Ardından dyld **belirtilen yolu olduğu gibi** dener (göreli yollar için geçerli çalışma dizinini kullanarak). Son olarak dyld, eski ikili dosyalar için bazı alternatif konumları dener. Başlatma sırasında **`$DYLD_FALLBACK_FRAMEWORK_PATH`** ayarlanmışsa dyld bu dizinlerde arama yapar. Aksi hâlde önce **`/Library/Frameworks`** içinde (macOS'te süreç kısıtlanmamışsa), ardından **`/System/Library/Frameworks`** içinde arama yapar.
+- Yol **bir framework yoluna benziyorsa** (ör. `/stuff/foo.framework/foo`) ve **`$DYLD_FRAMEWORK_PATH`** başlatma sırasında ayarlanmışsa, dyld önce **framework kısmi yolunu** (ör. `foo.framework/foo`) bu dizinde arar. Ardından, dyld **sağlanan yolu olduğu gibi** dener (göreli yollar için geçerli çalışma dizinini kullanır). Son olarak, eski ikili dosyalar için dyld bazı yedek konumları dener. **`$DYLD_FALLBACK_FRAMEWORK_PATH`** başlatma sırasında ayarlanmışsa, dyld bu dizinlerde arama yapar. Aksi hâlde önce (süreç kısıtlanmamışsa macOS'ta) **`/Library/Frameworks`** , ardından **`/System/Library/Frameworks`** konumunda arama yapar.
   1. `$DYLD_FRAMEWORK_PATH`
-  2. belirtilen yol (kısıtlanmamışsa göreli yollar için geçerli çalışma dizinini kullanarak)
+  2. sağlanan yol (kısıtlanmamışsa göreli yollar için geçerli çalışma dizinini kullanır)
   3. `$DYLD_FALLBACK_FRAMEWORK_PATH`
   4. `/Library/Frameworks` (kısıtlanmamışsa)
   5. `/System/Library/Frameworks`
 
 > [!CAUTION]
-> Bir framework yolu söz konusuysa onu ele geçirmenin yolu şudur:
+> Yol bir framework yoluyla ilgiliyse, ele geçirme yöntemi şöyle olur:
 >
-> - Süreç **kısıtlanmamışsa**, **CWD'den başlayan göreli yolu** veya belirtilen ortam değişkenlerini kötüye kullanmak (belgelerde belirtilmese de süreç kısıtlanmışsa DYLD\_\* ortam değişkenleri kaldırılır)
+> - Süreç **kısıtlanmamışsa**, belirtilen ortam değişkenlerinden yararlanarak **geçerli çalışma dizinine (CWD) göreli yolu** kötüye kullanmak (süreç kısıtlıysa ortam değişkenlerinin belgelerde belirtilmemiş olsa bile DYLD\_\* kaldırıldığını unutmayın)
 
-- Yol **eğik çizgi içeriyorsa ancak bir framework yolu değilse** (yani bir dylib’e giden tam veya kısmi bir yolsa), dlopen() önce (ayarlanmışsa) **`$DYLD_LIBRARY_PATH`** içinde arar (yolun son bileşenini kullanarak). Ardından dyld **sağlanan yolu dener** (göreli yollar için geçerli çalışma dizinini kullanır; ancak bunu yalnızca kısıtlanmamış süreçlerde yapar). Son olarak, eski ikili dosyalar için dyld alternatif konumları dener. Başlatma sırasında **`$DYLD_FALLBACK_LIBRARY_PATH`** ayarlanmışsa dyld bu dizinlerde arama yapar; aksi takdirde dyld **`/usr/local/lib/`** içinde (süreç kısıtlanmamışsa), ardından **`/usr/lib/`** içinde arama yapar.
+- Yol **bir eğik çizgi içeriyor ancak framework yolu değilse** (yani bir dylib'e giden tam veya kısmi bir yolsa), dlopen() önce (ayarlanmışsa) **`$DYLD_LIBRARY_PATH`** konumuna bakar (yoldaki yaprak kısmını kullanarak). Ardından dyld **sağlanan yolu dener** (göreli yollar için geçerli çalışma dizinini kullanır; ancak yalnızca kısıtlanmamış süreçlerde). Son olarak, eski ikili dosyalar için dyld yedek konumları dener. **`$DYLD_FALLBACK_LIBRARY_PATH`** başlatma sırasında ayarlanmışsa, dyld bu dizinlerde arama yapar; aksi hâlde (süreç kısıtlanmamışsa) **`/usr/local/lib/`** konumuna, ardından **`/usr/lib/`** konumuna bakar.
   1. `$DYLD_LIBRARY_PATH`
-  2. sağlanan yol (kısıtlanmamışsa göreli yollar için geçerli çalışma dizinini kullanarak)
+  2. sağlanan yol (kısıtlanmamışsa göreli yollar için geçerli çalışma dizinini kullanır)
   3. `$DYLD_FALLBACK_LIBRARY_PATH`
-  4. `/usr/local/lib/` (kısıtlanmamışsa)
+  4. `/usr/local/lib/` (sınırsızsa)
   5. `/usr/lib/`
 
 > [!CAUTION]
-> Ad eğik çizgiler içeriyorsa ve bir framework değilse, bunu ele geçirmenin yolu şudur:
+> Adında eğik çizgiler varsa ve bir framework değilse, ele geçirmenin yolu şöyle olur:
 >
-> - İkili dosya **kısıtlanmamışsa**, geçerli çalışma dizininden veya `/usr/local/lib` konumundan bir şey yüklemek mümkündür (ya da belirtilen ortam değişkenlerinden biri kötüye kullanılabilir).
+> - İkili dosya **sınırsızsa** , CWD'den veya `/usr/local/lib` dizininden bir şey yüklemek (ya da belirtilen ortam değişkenlerinden birini kötüye kullanmak) mümkündür.
 
 > [!TIP]
-> Not: **dlopen aramasını kontrol etmek** için **hiçbir** yapılandırma dosyası yoktur.
+> Not: **dlopen aramasını denetlemek** için **hiçbir** yapılandırma dosyası yoktur.
 >
-> Not: Ana yürütülebilir dosya bir **set\[ug]id ikili dosyasıysa veya yetkilerle kod imzalanmışsa**, **tüm ortam değişkenleri yok sayılır** ve yalnızca tam yol kullanılabilir (daha ayrıntılı bilgi için [DYLD_INSERT_LIBRARIES kısıtlamalarına bakın](macos-dyld-hijacking-and-dyld_insert_libraries.md#check-dyld_insert_librery-restrictions)).
+> Not: Setuid/setgid çalıştırılabilir dosyalarında veya AMFI'nin kısıtlı kabul ettiği başka bir süreçte **`DYLD_*` değişkenleri ayıklanır**; tüm ortam değişkenleri değil. Yalnızca yetkilendirmeler bu kısıtlamanın uygulandığı anlamına gelmez; [AMFI ayıklamasını](#prune-dyld_-env-variables) ve [kitaplık doğrulamasını](#library-validation) ayrı ayrı kontrol edin.<sup>[[1]](#references)</sup>
 >
-> Not: Apple platformları, 32 bit ve 64 bit kütüphaneleri birleştirmek için “universal” dosyalar kullanır. Bu, **ayrı 32 bit ve 64 bit arama yolları olmadığı** anlamına gelir.
+> Not: Apple platformları, 32 bit ve 64 bit kitaplıkları birleştirmek için "evrensel" dosyalar kullanır. Bu, **32 bit ve 64 bit için ayrı arama yolları olmadığı** anlamına gelir.
 >
-> Not: Apple platformlarında işletim sistemi dylib’lerinin çoğu **dyld önbelleğinde birleştirilmiştir** ve diskte bulunmaz. Bu nedenle, bir işletim sistemi dylib’inin varlığını önceden kontrol etmek için **`stat()`** çağırmak **işe yaramaz**. Ancak **`dlopen_preflight()`**, uyumlu bir mach-o dosyası bulmak için **`dlopen()`** ile aynı adımları kullanır.
+> Not: Apple platformlarında çoğu işletim sistemi dylib'i **dyld önbelleğinde birleştirilir** ve diskte bulunmaz. Bu nedenle, bir işletim sistemi dylib'inin mevcut olup olmadığını önceden kontrol etmek için **`stat()`** çağırmak **işe yaramaz**. Ancak **`dlopen_preflight()`** , uyumlu bir mach-o dosyasını bulmak için **`dlopen()`** ile aynı adımları kullanır.
 
-**Yolları kontrol etme**
+**Yolları kontrol edin**
 
-Aşağıdaki kodla tüm seçenekleri kontrol edelim:
+Tüm seçenekleri aşağıdaki kodla inceleyelim:
 
 ```c
 // gcc dlopentest.c -o dlopentest -Wl,-rpath,/tmp/test
@@ -214,19 +234,19 @@ int main(void)
 }
 ```
 
-Derleyip çalıştırırsanız, **her kütüphanenin nerede arandığını ancak bulunamadığını** görebilirsiniz. Ayrıca **FS günlüklerini filtreleyebilirsiniz**:
+Derleyip çalıştırdığınızda, **her kitaplığın hangi konumlarda bulunmaya çalışıldığını ancak başarılı olunamadığını** görebilirsiniz. Ayrıca, **FS günlüklerini filtreleyebilirsiniz**:
 
 ```bash
 sudo fs_usage | grep "dlopentest"
 ```
 
-## <span class="translation-source-anchor" id="göreli-yolun-ele-geçirilmesi"></span><span class="translation-source-anchor" id="relative-path-hijacking"></span>Göreli Yol Ele Geçirme
+## <span class="translation-source-anchor" id="relative-path-hijacking"></span>Göreli Yolun Ele Geçirilmesi
 
-**Ayrıcalıklı bir ikili dosya/uygulama** (örneğin bir SUID veya güçlü yetkilere sahip bir ikili dosya) **göreli bir yoldan** kütüphane yüklüyorsa (örneğin ... kullanarak `@executable_path` veya `@loader_path`) ve **Library Validation devre dışıysa**, ikili dosyayı saldırganın **göreli yoldan yüklenen kütüphaneyi değiştirebileceği** bir konuma taşımak ve bunu kullanarak sürece kod enjekte etmek mümkün olabilir.
+**ayrıcalıklı bir ikili dosya/uygulama** (SUID’li veya güçlü yetkilere sahip bir ikili dosya gibi) bir kitaplığı **göreli bir yoldan yüklüyorsa** (örneğin `@executable_path` ya da `@loader_path` kullanarak) ve **Kitaplık Doğrulaması devre dışıysa**, ikili dosyayı, saldırganın **göreli yol üzerinden yüklenen kitaplığı değiştirebileceği** bir konuma taşımak ve bunu sürece kod enjekte etmek için kötüye kullanmak mümkün olabilir.
 
-## <span class="translation-source-anchor" id="prune-dyld_-ortam-değişkenleri"></span><span class="translation-source-anchor" id="prune-dyld_-env-variables"></span>Prune `DYLD_*` env değişkenleri
+## <span class="translation-source-anchor" id="prune-dyld_-env-variables"></span>`DYLD_*` ortam değişkenlerini ayıklama
 
-Daha eski `dyld` sürümler (`dyld2.cpp`) buna süreç içinde şununla karar verdi `issetugid()`, `hasRestrictedSegment()` ve `csops(CS_OPS_STATUS)`. **mevcut durumda `dyld` karar AMFI'ye bırakılır**, ve kod şurada bulunur `ProcessConfig::Security::Security()` içinde `dyld/DyldProcessConfig.cpp`:<sup>[[1]](#references)</sup>
+Eski `dyld` sürümleri (`dyld2.cpp`) bu kararı süreç içinde `issetugid()`, `hasRestrictedSegment()` ve `csops(CS_OPS_STATUS)` ile veriyordu. **Güncel `dyld` sürümünde bu karar AMFI'ye devredilmiştir** ve kod, `dyld/DyldProcessConfig.cpp` dosyasındaki `ProcessConfig::Security::Security()` içinde yer alır:<sup>[[1]](#references)</sup>
 
 ```cpp
     const uint64_t amfiFlags = getAMFI(process, syscall);
@@ -260,15 +280,15 @@ Daha eski `dyld` sürümler (`dyld2.cpp`) buna süreç içinde şununla karar ve
 
 Buradan çıkarılması gereken iki nokta var:
 
-- Ayıklama yalnızca **macOS / Mac Catalyst / DriverKit** üzerinde ve AMFI `allowEnvVarsPrint`, `allowEnvVarsPath`, `allowEnvVarsSharedCache` öğelerinin **hiçbirini** vermediğinde gerçekleşir.
-- AMFI sorgusuna yürütülebilir dosyanın kendi özellikleri sağlanır:
+- Ayıklama yalnızca **macOS / Mac Catalyst / DriverKit** üzerinde gerçekleşir ve yalnızca AMFI `allowEnvVarsPrint`, `allowEnvVarsPath`, `allowEnvVarsSharedCache` seçeneklerinin **hiçbirine** izin vermediğinde uygulanır.
+- AMFI sorgusunda çalıştırılabilir dosyanın kendi özellikleri kullanılır:
 
 ```cpp
 uint64_t amfiFlags = sys.amfiFlags(proc.mainExecutableHdr->isRestricted(),
                                    proc.mainExecutableHdr->isFairPlayEncrypted(fpTextOffset, fpSize));
 ```
 
-burada `isRestricted()` kelimenin tam anlamıyla `__RESTRICT` segment kontrolüdür (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
+burada `isRestricted()`, doğrudan `__RESTRICT` segmenti kontrolüdür (`mach_o/UnsafeHeader.cpp`):<sup>[[2]](#references)</sup>
 
 ```cpp
 bool UnsafeHeader::isRestricted() const
@@ -277,7 +297,7 @@ bool UnsafeHeader::isRestricted() const
 }
 ```
 
-`pruneEnvVars()` ardından adı `DYLD_` ile başlayan **her** değişkeni kaldırır ve `apple[]` parametrelerini aşağı kaydırır; böylece kısıtlanmış bir işlemin alt işlemleri de bunları devralmaz:
+Ardından `pruneEnvVars()`, adı `DYLD_` ile başlayan **tüm** değişkenleri kaldırır ve `apple[]` parametrelerini aşağı kaydırır; böylece kısıtlı bir sürecin alt süreçleri de bunları devralmaz:
 
 ```cpp
     // For security, setuid programs ignore DYLD_* environment variables.
@@ -291,9 +311,9 @@ bool UnsafeHeader::isRestricted() const
 ```
 
 > [!TIP]
-> Pratik sonuç: **`DYLD_*`**, süreç kısıtlandığında ayıklanır — setuid/setgid, bir `__RESTRICT/__restrict` bölümü veya AMFI'nin path/print bayraklarını vermeyi reddettiği hardened-runtime/entitlement sahibi ikili dosyalar söz konusu olduğunda. Süreçte bunun yerine yalnızca **library validation** (`CS_REQUIRE_LV`) varsa değişkenler korunur, ancak eklenen dylib'in **aynı Team ID** ile (veya Apple tarafından) imzalanmış olması gerekir; dolayısıyla kodu gerçekten yerleştirmek için library validation'ı devre dışı bırakan entitlement'lardan birine ihtiyacınız vardır.
+> Pratik sonuç: **`DYLD_*`, işlem kısıtlandığında budanır** — setuid/setgid, `__RESTRICT/__restrict` bölümü veya AMFI'nin yol/yazdırma işaretlerini vermeyi reddettiği, güçlendirilmiş çalışma zamanı/entitlement içeren ikililer. Bunun yerine işlemde yalnızca **kitaplık doğrulaması** (`CS_REQUIRE_LV`) varsa değişkenler korunur, ancak eklenen dylib'in **aynı Team ID** ile (veya Apple tarafından) imzalanmış olması gerekir; dolayısıyla kodu gerçekten yüklemek için kitaplık doğrulamasını devre dışı bırakan entitlement'lardan birine ihtiyacınız vardır.
 
-Karar artık AMFI'ye ait olduğundan, belirli bir ikili dosyanın hangi izinleri alacağını öğrenmenin en hızlı yolu `dyld` dosyasının kendisine bakmak değil, AMFI'nin karar verirken esas aldığı entitlement'lara ve imzalama bayraklarına bakmaktır:
+Kararı artık AMFI verdiğinden, belirli bir ikilinin ne alacağını öğrenmenin en hızlı yolu `dyld`'in kendisine değil, AMFI'nin dayandığı şeylere — entitlement'lara ve imzalama işaretlerine — bakmaktır:
 
 ```bash
 BIN=/path/to/bin
@@ -303,7 +323,7 @@ codesign -dvvv "$BIN" 2>&1 | egrep "flags=|TeamIdentifier="
 otool -l "$BIN" | grep -A2 __RESTRICT
 ```
 
-## <span class="translation-source-anchor" id="check-restrictions"></span>Kısıtlamaları Kontrol Etme
+## <span class="translation-source-anchor" id="check-restrictions"></span>Kısıtlamaları denetle
 
 ### <span class="translation-source-anchor" id="suid--sgid"></span>SUID ve SGID
 
@@ -318,16 +338,16 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello
 sudo chmod -s hello
 ```
 
-### <span class="translation-source-anchor" id="bölüm-__restrict-__restrict-segmentiyle-birlikte"></span><span class="translation-source-anchor" id="section-__restrict-with-segment-__restrict"></span>Bölüm `__RESTRICT`, `__restrict` segmentiyle
+### <span class="translation-source-anchor" id="section-__restrict-with-segment-__restrict"></span>`__RESTRICT` bölümü ve `__restrict` segmenti
 
 ```bash
 gcc -sectcreate __RESTRICT __restrict /dev/null hello.c -o hello-restrict
 DYLD_INSERT_LIBRARIES=inject.dylib ./hello-restrict
 ```
 
-### Hardened runtime
+### <span class="translation-source-anchor" id="hardened-runtime"></span>Güçlendirilmiş çalışma zamanı
 
-Keychain'de yeni bir sertifika oluşturun ve binary'yi imzalamak için kullanın:
+Keychain'de yeni bir sertifika oluşturun ve ikiliyi imzalamak için kullanın:
 
 ```bash
 # Apply runtime protection
@@ -350,21 +370,23 @@ DYLD_INSERT_LIBRARIES=inject.dylib ./hello-signed # Won't work
 ```
 
 > [!CAUTION]
-> **`0x0(none)`** bayraklarıyla imzalanmış binary'ler bile çalıştırıldıklarında dinamik olarak **`CS_RESTRICT`** bayrağını alabilir; bu nedenle bu teknik onlarda işe yaramaz.
+> İşaretleri **`0x0(none)`** olan ikililer bulunsa bile, çalıştırıldıklarında dinamik olarak **`CS_RESTRICT`** işaretini alabileceklerini ve bu nedenle bu tekniğin bunlarda işe yaramayacağını unutmayın.
 >
-> Bir proc'un bu bayrağa sahip olup olmadığını kontrol edebilirsiniz ([**csops'u buradan edinin**](https://github.com/axelexic/CSOps)):
+> Bir sürecin bu işarete sahip olup olmadığını [**buradaki csops**](https://github.com/axelexic/CSOps) ile denetleyebilirsiniz:
 >
 > ```bash
 > csops -status <pid>
 > ```
 >
-> ve ardından 0x800 bayrağının etkin olup olmadığını kontrol edin.
+> ardından 0x800 işaretinin etkin olup olmadığını denetleyin.
 
-## <span class="translation-source-anchor" id="kaynaklar"></span>References
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [dyld — `dyld/DyldProcessConfig.cpp` (`ProcessConfig::Security`, `getAMFI`, `pruneEnvVars`)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
 - [2] [dyld — `mach_o/UnsafeHeader.cpp` (`isRestricted()` / `__RESTRICT` denetimi)](https://github.com/apple-oss-distributions/dyld/blob/main/mach_o/UnsafeHeader.cpp)
 - [3] [Apple Developer — `com.apple.security.cs.allow-dyld-environment-variables`](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
-- [4] [dyld — `dyld/dyldMain.cpp` (süreç başlatma ve kütüphane ekleme)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [4] [dyld — `dyld/dyldMain.cpp` (işlem başlatma ve kitaplık ekleme)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [5] [Patrick Wardle — macOS'ta Dylib Ele Geçirme: Öldü mü, Yaşıyor mu?](https://speakerdeck.com/patrickwardle/dylib-hijacking-on-macos-dead-or-alive-66e98af6-a27a-4bcc-b749-fd0f22f7e2c6)
+- [6] [Apple Developer — Mac yazılımlarını dağıtım için paketleme](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution.md)
 
 {{#include ../../../../banners/hacktricks-training.md}}

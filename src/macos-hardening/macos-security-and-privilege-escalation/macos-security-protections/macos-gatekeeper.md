@@ -431,6 +431,8 @@ Bu nedenle, geçmişte bir uygulamayı Gatekeeper'da önbelleğe almak için ça
 
 Ancak artık bu mümkün değil, çünkü macOS uygulama paketlerinin içindeki dosyaların **değiştirilmesini engelliyor** . Dolayısıyla [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md) saldırısını denerseniz, artık bundan yararlanmanın mümkün olmadığını görürsünüz; çünkü uygulamayı Gatekeeper'da önbelleğe almak için çalıştırdıktan sonra paketi değiştiremezsiniz. Örneğin Contents dizininin adını istismarda belirtildiği gibi NotCon olarak değiştirip ardından uygulamanın ana ikilisini Gatekeeper'da önbelleğe almak için çalıştırırsanız, bu bir hatayı tetikler ve uygulama çalıştırılmaz.
 
+Harici göreli yolların korunmasına bağlı indirilen bir uygulama dylib-hijack testi için [sembolik bağlantılı yürütülebilir dosya ve App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation) bölümüne bakın.
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Gatekeeper Atlatmaları
 
 Gatekeeper'ı atlamanın herhangi bir yolu (kullanıcıya bir şey indirip Gatekeeper'ın buna izin vermemesi gerekirken onu çalıştırmasını sağlamak), macOS'te güvenlik açığı sayılır. Geçmişte Gatekeeper'ı atlatmaya imkân veren tekniklere atanmış bazı CVE'ler şunlardır:
