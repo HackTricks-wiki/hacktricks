@@ -1,33 +1,33 @@
-# macOS Gatekeeper / Quarantine / XProtect
+# <span class="translation-source-anchor" id="macos-gatekeeper--quarantine--xprotect"></span>macOS Gatekeeper / Karantini / XProtect
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 
 ## Gatekeeper
 
-**Gatekeeper** ni kipengele cha usalama kilichotengenezwa kwa mifumo ya uendeshaji ya Mac, kilichoundwa kuhakikisha kuwa watumiaji **wanaendesha programu zinazoaminika pekee** kwenye mifumo yao. Hufanya kazi kwa **kuthibitisha programu** ambazo mtumiaji anapakua na kujaribu kufungua kutoka **vyanzo vilivyo nje ya App Store**, kama vile app, plug-in au kifurushi cha kisakinishi.
+**Gatekeeper** ni kipengele cha usalama kilichoundwa kwa ajili ya mifumo ya uendeshaji ya Mac, kinacholenga kuhakikisha kuwa watumiaji **wanaendesha programu zinazoaminika pekee** kwenye mifumo yao. Hufanya kazi kwa **kuthibitisha programu** ambayo mtumiaji amepakua na anajaribu kufungua kutoka **vyanzo vilivyo nje ya App Store**, kama vile programu, programu-jalizi au kifurushi cha kisakinishi.
 
-Utaratibu mkuu wa Gatekeeper ni mchakato wake wa **uthibitishaji**. Hukagua kama programu iliyopakuliwa **imesainiwa na msanidi anayetambulika**, ili kuhakikisha uhalisi wa programu. Pia huthibitisha kama programu **imeidhinishwa na Apple (notarised)**, ikihakikisha kuwa haina maudhui hasidi yanayojulikana na haijabadilishwa baada ya kuidhinishwa.
+Utaratibu mkuu wa Gatekeeper ni mchakato wake wa **uthibitishaji** . Hukagua ikiwa programu iliyopakuliwa **imesainiwa na msanidi programu anayetambulika**, ili kuhakikisha uhalisi wake. Zaidi ya hayo, huthibitisha ikiwa programu **imeidhinishwa na Apple**, na kuhakikisha kuwa haina maudhui hasidi yanayojulikana na haijabadilishwa baada ya kuidhinishwa.
 
-Zaidi ya hayo, Gatekeeper huimarisha udhibiti wa mtumiaji na usalama kwa **kuwaomba watumiaji waidhinishe kufunguliwa** kwa programu iliyopakuliwa mara ya kwanza. Kinga hii husaidia kuzuia watumiaji kuendesha bila kukusudia code inayoweza kudhuru, ambayo huenda waliidhani kimakosa kuwa faili ya data isiyo na madhara.
+Aidha, Gatekeeper huimarisha udhibiti na usalama wa mtumiaji kwa **kuwaomba watumiaji waidhinishe kufungua** programu iliyopakuliwa mara ya kwanza. Kinga hii husaidia kuzuia watumiaji kuendesha kimakosa msimbo unaoweza kuwa hatari, ambao huenda waliudhani kuwa ni faili ya data isiyo na madhara.
 
-### Application Signatures
+### <span class="translation-source-anchor" id="application-signatures"></span>Sahihi za Programu
 
-Saini za programu, zinazojulikana pia kama saini za code, ni sehemu muhimu ya miundombinu ya usalama ya Apple. Hutumika **kuthibitisha utambulisho wa mwandishi wa programu** (msanidi) na kuhakikisha kuwa code haijabadilishwa tangu iliposainiwa mara ya mwisho.
+Sahihi za programu, zinazojulikana pia kama sahihi za msimbo, ni sehemu muhimu ya miundombinu ya usalama ya Apple. Hutumika **kuthibitisha utambulisho wa mwandishi wa programu** (msanidi programu) na kuhakikisha kuwa msimbo haujabadilishwa tangu uliposainiwa mara ya mwisho.
 
 Hivi ndivyo inavyofanya kazi:
 
-1. **Kusaini Application:** Msanidi anapokuwa tayari kusambaza application yake, **husaini application kwa kutumia ufunguo binafsi**. Ufunguo huu binafsi unahusishwa na **cheti ambacho Apple humpa msanidi** anapojiandikisha kwenye Apple Developer Program. Mchakato wa kusaini huhusisha kuunda hash ya kriptografia ya sehemu zote za app na kusimba hash hiyo kwa ufunguo binafsi wa msanidi.
-2. **Kusambaza Application:** Kisha application iliyosainiwa husambazwa kwa watumiaji pamoja na cheti cha msanidi, ambacho kina ufunguo wa umma unaolingana.
-3. **Kuthibitisha Application:** Mtumiaji anapopakua na kujaribu kuendesha application, mfumo wa uendeshaji wa Mac hutumia ufunguo wa umma kutoka kwenye cheti cha msanidi kusimbua hash. Kisha hukokotoa upya hash kulingana na hali ya sasa ya application na kuilinganisha na hash iliyosimbuliwa. Zikilingana, inamaanisha **application haijabadilishwa** tangu msanidi aliposisaini, na mfumo huruhusu application kuendeshwa.
+1. **Kusaini Programu:** Msanidi programu anapokuwa tayari kusambaza programu yake, **huisaini programu hiyo kwa kutumia ufunguo wa faragha**. Ufunguo huu wa faragha unahusishwa na **cheti ambacho Apple humpa msanidi programu** anapojiandikisha katika Apple Developer Program. Mchakato wa kusaini huhusisha kuunda heshi ya kriptografia ya sehemu zote za programu na kusimba heshi hiyo kwa kutumia ufunguo wa faragha wa msanidi programu.
+2. **Kusambaza Programu:** Kisha programu iliyosainiwa husambazwa kwa watumiaji pamoja na cheti cha msanidi programu, ambacho kina ufunguo wa umma unaolingana.
+3. **Kuthibitisha Programu:** Mtumiaji anapopakua programu na kujaribu kuiendesha, mfumo wa uendeshaji wa Mac hutumia ufunguo wa umma kutoka kwenye cheti cha msanidi programu kusimbua heshi. Kisha hukokotoa upya heshi kulingana na hali ya sasa ya programu na kuilinganisha na heshi iliyosimbuliwa. Zikilingana, inamaanisha kuwa **programu haijabadilishwa** tangu msanidi programu alipoiweka sahihi, na mfumo huruhusu programu hiyo kufanya kazi.
 
-Saini za application ni sehemu muhimu ya teknolojia ya Gatekeeper ya Apple. Mtumiaji anapojaribu **kufungua application iliyopakuliwa kutoka kwenye intaneti**, Gatekeeper huthibitisha saini ya application. Ikiwa imesainiwa kwa cheti kilichotolewa na Apple kwa msanidi anayejulikana, na code haijabadilishwa, Gatekeeper huruhusu application kuendeshwa. Vinginevyo, huzuia application na kumtahadharisha mtumiaji.
+Sahihi za programu ni sehemu muhimu ya teknolojia ya Gatekeeper ya Apple. Mtumiaji anapojaribu **kufungua programu iliyopakuliwa kutoka kwenye intaneti**, Gatekeeper huthibitisha sahihi ya programu hiyo. Ikiwa imesainiwa kwa cheti kilichotolewa na Apple kwa msanidi programu anayejulikana na msimbo haujabadilishwa, Gatekeeper huruhusu programu hiyo kufanya kazi. La sivyo, huizuia programu na kumtahadharisha mtumiaji.
 
-Kuanzia macOS Catalina, **Gatekeeper hukagua pia kama application imeidhinishwa na Apple**, na kuongeza safu nyingine ya usalama. Mchakato wa kuidhinisha hukagua application ili kubaini matatizo ya usalama yanayojulikana na code hasidi. Ukaguzi huu ukifaulu, Apple huongeza tiketi kwenye application ambayo Gatekeeper inaweza kuthibitisha.
+Kuanzia macOS Catalina, **Gatekeeper pia hukagua ikiwa programu imeidhinishwa** na Apple, na hivyo kuongeza safu nyingine ya usalama. Mchakato wa uidhinishaji hukagua programu ili kubaini matatizo ya usalama yanayojulikana na msimbo hasidi; ikiwa programu itafaulu ukaguzi huu, Apple huongeza tiketi kwenye programu ambayo Gatekeeper inaweza kuthibitisha.
 
-#### Check Signatures
+#### <span class="translation-source-anchor" id="check-signatures"></span>Kagua Sahihi
 
-Unapokagua **sampuli ya malware**, unapaswa **kukagua saini** ya binary kila mara, kwa kuwa **msanidi** aliyeisaini anaweza kuwa tayari **anahusishwa** na **malware**.
+Unapokagua **sampuli ya programu hasidi** , unapaswa kila mara **kukagua saini** ya faili jozi, kwa kuwa **msanidi** aliyeisaini huenda tayari **anahusishwa** na **programu hasidi.**
 
 ```bash
 # Get signer
@@ -46,20 +46,20 @@ spctl --assess --verbose /Applications/Safari.app
 codesign -s <cert-name-keychain> toolsdemo
 ```
 
-### Uthibitishaji wa Apple
+### <span class="translation-source-anchor" id="notarization"></span>Uthibitishaji wa Notari
 
-Mchakato wa Apple wa notarization ni kinga ya ziada inayolinda watumiaji dhidi ya programu zinazoweza kuwa hatari. Unahusisha **msanidi kuwasilisha programu yake ichunguzwe** na **Apple's Notary Service**, ambayo haipaswi kuchanganywa na App Review. Huduma hii ni **mfumo wa kiotomatiki** unaokagua programu iliyowasilishwa ili kubaini kama ina **maudhui hasidi** au matatizo yoyote yanayoweza kuhusiana na kusaini msimbo.
+Mchakato wa Apple wa uthibitishaji wa notari hutumika kama kinga ya ziada ili kuwalinda watumiaji dhidi ya programu zinazoweza kuwa hatari. Huhusisha **msanidi kuwasilisha programu yake ichunguzwe** na **Huduma ya Notari ya Apple**, ambayo haipaswi kuchanganywa na Ukaguzi wa Programu. Huduma hii ni **mfumo wa kiotomatiki** unaochunguza programu iliyowasilishwa ili kubaini kuwepo kwa **maudhui hasidi** na matatizo yoyote yanayoweza kuhusiana na kutia sahihi msimbo.
 
-Programu **ikifaulu** ukaguzi huu bila kubainika kuwa na tatizo lolote, Notary Service hutengeneza tiketi ya notarization. Kisha msanidi anatakiwa **kuambatisha tiketi hii kwenye programu yake**; mchakato huu huitwa 'stapling.' Zaidi ya hayo, tiketi ya notarization huchapishwa pia mtandaoni, ambako Gatekeeper, teknolojia ya usalama ya Apple, inaweza kuipata.
+Ikiwa programu **itafaulu** ukaguzi huu bila kuibua wasiwasi wowote, Huduma ya Notari hutengeneza tiketi ya uthibitishaji wa notari. Kisha msanidi anatakiwa **kuambatisha tiketi hii kwenye programu yake**, mchakato unaojulikana kama 'stapling' (kuibandika). Zaidi ya hayo, tiketi ya uthibitishaji wa notari pia huchapishwa mtandaoni ili Gatekeeper, teknolojia ya usalama ya Apple, iweze kuifikia.
 
-Mtumiaji anaposakinisha au kutekeleza programu kwa mara ya kwanza, kuwepo kwa tiketi ya notarization — iwe imeambatishwa kwenye faili inayotekelezeka au imepatikana mtandaoni — **huifahamisha Gatekeeper kwamba Apple imefanya notarization ya programu hiyo**. Kwa hiyo, Gatekeeper huonyesha ujumbe wa maelezo katika kisanduku cha mazungumzo cha uzinduzi wa kwanza, unaoonyesha kwamba Apple imekagua programu hiyo ili kubaini maudhui hasidi. Mchakato huu huongeza imani ya watumiaji kuhusu usalama wa programu wanazosakinisha au kuendesha kwenye mifumo yao.
+Mara ya kwanza mtumiaji anaposakinisha au kuendesha programu, kuwepo kwa tiketi ya uthibitishaji wa notari—iwe imebandikwa kwenye faili inayotekelezeka au inapatikana mtandaoni—**huijulisha Gatekeeper kwamba programu imepitia uthibitishaji wa notari wa Apple**. Kwa hivyo, Gatekeeper huonyesha ujumbe wenye maelezo katika kidirisha cha uzinduzi wa kwanza, unaoonyesha kwamba Apple imekagua programu ili kubaini maudhui hasidi. Hivyo basi, mchakato huu huongeza imani ya watumiaji katika usalama wa programu wanazosakinisha au kuendesha kwenye mifumo yao.
 
-### spctl & syspolicyd
+### <span class="translation-source-anchor" id="spctl--syspolicyd"></span>spctl na syspolicyd
 
 > [!CAUTION]
-> Kumbuka kwamba kuanzia toleo la Sequoia, **`spctl`** hairuhusu tena kurekebisha usanidi wa Gatekeeper.
+> Kumbuka kuwa kuanzia toleo la Sequoia, **`spctl`** hairuhusu tena kubadilisha usanidi wa Gatekeeper.
 
-**`spctl`** ni zana ya CLI ya kuorodhesha na kuingiliana na Gatekeeper (kupitia daemon ya `syspolicyd` kwa kutumia ujumbe wa XPC). Kwa mfano, inawezekana kuona **hali** ya GateKeeper kwa kutumia:
+**`spctl`** ni zana ya CLI ya kuorodhesha na kuwasiliana na Gatekeeper (pamoja na daemon ya `syspolicyd` kupitia ujumbe wa XPC). Kwa mfano, inawezekana kuona **hali** ya GateKeeper kwa kutumia:
 
 ```bash
 # Check the status
@@ -67,15 +67,15 @@ spctl --status
 ```
 
 > [!CAUTION]
-> Kumbuka kuwa ukaguzi wa sahihi wa GateKeeper hufanywa tu kwa **faili zenye sifa ya Quarantine**, si kwa kila faili.
+> Kumbuka kuwa ukaguzi wa sahihi wa GateKeeper hufanywa kwa **faili zilizo na sifa ya Quarantine** pekee, si kwa kila faili.
 
-GateKeeper itaangalia ikiwa binary inaweza kutekelezwa kulingana na **mapendeleo na sahihi**:
+GateKeeper hukagua ikiwa, kulingana na **mapendeleo na sahihi** , faili jozi inaweza kutekelezwa:
 
 <figure><img src="../../../images/image (1150).png" alt=""><figcaption></figcaption></figure>
 
-**`syspolicyd`** ndiyo daemon kuu inayohusika na kutekeleza Gatekeeper. Hudumisha database iliyo katika `/var/db/SystemPolicy`, na inawezekana kupata code inayotumika kusaidia [database hapa](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/policydb.cpp) na [kiolezo cha SQL hapa](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/syspolicy.sql). Kumbuka kuwa database hii haizuiliwi na SIP na inaweza kuandikwa na root, na database `/var/db/.SystemPolicy-default` hutumika kama nakala rudufu ya awali endapo nyingine itaharibika.
+**`syspolicyd`** ndiyo daemon kuu inayohusika na kutekeleza sera za Gatekeeper. Hudumisha hifadhidata iliyo katika `/var/db/SystemPolicy` na msimbo unaosaidia [hifadhidata unapatikana hapa](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/policydb.cpp) na [kiolezo cha SQL kinapatikana hapa](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/syspolicy.sql). Kumbuka kuwa SIP haiizuii hifadhidata hii, na mtumiaji root anaweza kuiandikia. Hifadhidata `/var/db/.SystemPolicy-default` hutumika kama nakala asili ya akiba endapo hifadhidata nyingine itaharibika.
 
-Zaidi ya hayo, bundle **`/var/db/gke.bundle`** na **`/var/db/gkopaque.bundle`** zina faili zenye sheria zinazoingizwa kwenye database. Unaweza kuangalia database hii kama root kwa kutumia:
+Zaidi ya hayo, vifurushi **`/var/db/gke.bundle`** na **`/var/db/gkopaque.bundle`** vina faili zenye sheria ambazo huingizwa kwenye hifadhidata. Unaweza kuangalia hifadhidata hii ukiwa root kwa kutumia:
 
 ```bash
 # Open database
@@ -91,12 +91,12 @@ anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists an
 [...]
 ```
 
-**`syspolicyd`** pia hutoa seva ya XPC yenye shughuli mbalimbali kama `assess`, `update`, `record` na `cancel`, ambazo pia zinaweza kufikiwa kwa kutumia API za **`Security.framework`'s `SecAssessment*`**; na **`spctl`** kwa hakika huwasiliana na **`syspolicyd`** kupitia XPC.
+**`syspolicyd`** pia hutoa seva ya XPC yenye shughuli mbalimbali kama vile `assess`, `update`, `record` na `cancel`, ambazo pia zinaweza kufikiwa kupitia API za **`Security.framework`'s `SecAssessment*`** na **`spctl`** huwasiliana na **`syspolicyd`** kupitia XPC.
 
-Kumbuka kwamba sheria ya kwanza iliishia kwa "**App Store**" na ya pili kwa "**Developer ID**", na kwamba katika picha iliyotangulia ilikuwa **imewezeshwa kutekeleza programu kutoka App Store na za wasanidi waliotambuliwa**.\
-Uk**ibadilisha** mpangilio huo kuwa App Store, sheria za "**Notarized Developer ID" zitatoweka**.
+Angalia jinsi kanuni ya kwanza inavyoishia kwa "**Duka la App**" na ya pili kwa "**Kitambulisho cha Msanidi Programu**" na kwamba katika picha iliyotangulia ilikuwa **imewezeshwa kutekeleza programu kutoka Duka la App na za wasanidi waliotambuliwa**.\
+Ukibadilisha **marekebisho** mpangilio huo kuwa Duka la App, kanuni za "**Kitambulisho cha Msanidi Programu Kilichothibitishwa na Notarization" zitatoweka**.
 
-Pia kuna maelfu ya sheria za **aina ya GKE** :
+Pia kuna maelfu ya kanuni za **aina ya GKE** :
 
 ```bash
 SELECT requirement,allow,disabled,label from authority where label = 'GKE' limit 5;
@@ -107,19 +107,19 @@ cdhash H"0a71962e7a32f0c2b41ddb1fb8403f3420e1d861"|1|0|GKE
 cdhash H"8d0d90ff23c3071211646c4c9c607cdb601cb18f"|1|0|GKE
 ```
 
-Hizi ni hashes zinazotoka kwenye:
+Hizi ni heshi zinazotoka:
 
 - `/var/db/SystemPolicyConfiguration/gke.bundle/Contents/Resources/gke.auth`
 - `/var/db/gke.bundle/Contents/Resources/gk.db`
 - `/var/db/gkopaque.bundle/Contents/Resources/gkopaque.db`
 
-Au unaweza kuorodhesha maelezo yaliyotangulia kwa kutumia:
+Au unaweza kuorodhesha maelezo yaliyotangulia kwa:
 
 ```bash
 sudo spctl --list
 ```
 
-Chaguo **`--master-disable`** na **`--global-disable`** za **`spctl`** **huzima** kabisa ukaguzi huu wa sahihi:
+Chaguo za **`--master-disable`** na **`--global-disable`** za **`spctl`** zitazima kabisa **ukaguzi** huu wa sahihi:
 
 ```bash
 # Disable GateKeeper
@@ -131,17 +131,17 @@ spctl --global-enable
 spctl --master-enable
 ```
 
-Ikiwashwa kikamilifu, chaguo jipya litaonekana:
+Zikiwezeshwa kikamilifu, chaguo jipya litaonekana:
 
 <figure><img src="../../../images/image (1151).png" alt=""><figcaption></figcaption></figure>
 
-Inawezekana **kuangalia ikiwa App itaruhusiwa na GateKeeper** kwa kutumia:
+Inawezekana **kuangalia kama programu itaruhusiwa na GateKeeper** kwa kutumia:
 
 ```bash
 spctl --assess -v /Applications/App.app
 ```
 
-Kwenye macOS 14 na matoleo ya baadaye, **`syspolicy_check`** ni ukaguzi muhimu wa kiwango cha juu kabla ya kusambaza bundle ya programu. Hutoa uchunguzi wa trusted-execution unaoweza kuchukuliwa hatua kwa urahisi zaidi kuliko matokeo ya kawaida ya `spctl`, ingawa Apple bado inapendekeza kujaribu mchakato halisi wa kupakua/kutoa faili/kuanzisha kwa mara ya kwanza, kwa sababu hilo pia hujaribu usambazaji wa quarantine.<sup>[[14]](#references)</sup>
+Kwenye macOS 14 na matoleo ya baadaye, **`syspolicy_check`** ni ukaguzi muhimu wa kiwango cha juu kabla ya kusambaza kifurushi cha programu. Hutoa uchunguzi unaosaidia zaidi kuchukua hatua kuhusu utekelezaji unaoaminika kuliko matokeo ya kawaida ya `spctl`, ingawa Apple bado inapendekeza kujaribu mchakato halisi wa kupakua/kufungua faili/kuanzisha programu kwa mara ya kwanza kwa sababu hilo pia hupima uenezaji wa alama ya karantini.<sup>[[14]](#references)</sup>
 
 ```bash
 # Check the complete app bundle before distribution
@@ -151,7 +151,7 @@ syspolicy_check distribution /path/to/App.app
 spctl --assess --type execute -vv /path/to/App.app
 ```
 
-Inawezekana kuongeza sheria mpya katika GateKeeper ili kuruhusu utekelezaji wa programu fulani kwa kutumia:
+Inawezekana kuongeza kanuni mpya katika GateKeeper ili kuruhusu utekelezaji wa programu fulani kwa kutumia:
 
 ```bash
 # Check if allowed - nop
@@ -168,17 +168,17 @@ spctl --assess -v /Applications/App.app
 /Applications/App.app: accepted
 ```
 
-Kuhusu **kernel extensions**, folda `/var/db/SystemPolicyConfiguration` ina faili zenye orodha za kext zinazoruhusiwa kupakiwa. Zaidi ya hayo, `spctl` ina entitlement `com.apple.private.iokit.nvram-csr` kwa sababu inaweza kuongeza kernel extensions mpya zilizoidhinishwa awali, ambazo pia zinahitaji kuhifadhiwa kwenye NVRAM katika key ya `kext-allowed-teams`.
+Kuhusu **viendelezi vya kernel**, folda ya `/var/db/SystemPolicyConfiguration` ina faili zenye orodha za viendelezi vya kernel vinavyoruhusiwa kupakiwa. Zaidi ya hayo, `spctl` ina haki ya `com.apple.private.iokit.nvram-csr` kwa sababu inaweza kuongeza viendelezi vipya vya kernel vilivyoidhinishwa awali, ambavyo pia vinahitaji kuhifadhiwa kwenye NVRAM katika ufunguo wa `kext-allowed-teams`.
 
-#### Kusimamia Gatekeeper kwenye macOS 15 (Sequoia) na matoleo ya baadaye
+#### <span class="translation-source-anchor" id="managing-gatekeeper-on-macos-15-sequoia-and-later"></span>Kudhibiti Gatekeeper kwenye macOS 15 (Sequoia) na matoleo ya baadaye
 
-- Njia ya muda mrefu ya kukwepa kizuizi kwa kutumia Finder **Ctrl+Open / Right-click → Open** imeondolewa; watumiaji lazima waruhusu waziwazi app iliyozuiwa kupitia **System Settings → Privacy & Security → Open Anyway** baada ya kidirisha cha kwanza cha kuzuia kuonekana.<sup>[[4]](#references)</sup>
-- `spctl --master-disable/--global-disable` hazikubaliwi tena kama mabadiliko ya sera yasiyohitaji usimamizi. Vitendo vinavyorekebisha hifadhidata ya sheria au hali ya jumla ya ukaguzi vimepitwa na wakati, kwa hiyo tumia `spctl` kwa ukaguzi na usanidi utekelezaji kupitia UI au MDM.
+- Njia ya zamani ya kupita kizuizi kupitia Finder ya **Ctrl+Open / Bofya kulia → Fungua** imeondolewa; watumiaji lazima waruhusu waziwazi programu iliyozuiwa kupitia **Mipangilio ya Mfumo → Faragha na Usalama → Fungua Hata Hivyo** baada ya kidirisha cha kwanza cha kuzuia kuonekana.<sup>[[4]](#references)</sup>
+- `spctl --master-disable/--global-disable` hazikubaliwi tena kama mabadiliko ya sera yasiyosimamiwa. Operesheni zinazorekebisha hifadhidata ya kanuni au hali ya tathmini ya kimataifa zimeacha kutumika, kwa hiyo tumia `spctl` kwa tathmini na usanidi utekelezaji kupitia kiolesura cha mtumiaji au MDM.
 
-Kuanzia macOS 15 Sequoia, watumiaji wa mwisho hawawezi tena kubadilisha sera ya Gatekeeper kupitia `spctl`. Usimamizi hufanywa kupitia System Settings au kwa kusambaza wasifu wa usanidi wa MDM wenye payload ya `com.apple.systempolicy.control`. Mfano wa sehemu ya wasifu inayoruhusu App Store na watengenezaji waliotambuliwa (lakini si "Anywhere"):
+Kuanzia macOS 15 Sequoia, watumiaji wa mwisho hawawezi tena kubadilisha sera ya Gatekeeper kupitia `spctl`. Usimamizi hufanywa kupitia Mipangilio ya Mfumo au kwa kusambaza wasifu wa usanidi wa MDM wenye mzigo wa `com.apple.systempolicy.control`. Mfano wa sehemu ya wasifu inayoruhusu Duka la App na wasanidi waliotambuliwa (lakini si "Popote"):
 
 <details>
-<summary>Wasifu wa MDM wa kuruhusu App Store na watengenezaji waliotambuliwa</summary>
+<summary>Wasifu wa MDM unaoruhusu Duka la App na wasanidi waliotambuliwa</summary>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -216,26 +216,26 @@ Kuanzia macOS 15 Sequoia, watumiaji wa mwisho hawawezi tena kubadilisha sera ya 
 
 </details>
 
-### Faili za Quarantine
+### <span class="translation-source-anchor" id="quarantine-files"></span>Faili za Karantini
 
-Wakati wa **kupakua** programu au faili, **programu** fulani za macOS kama vile vivinjari vya wavuti au programu za barua pepe **huongeza sifa iliyopanuliwa ya faili**, inayojulikana kwa kawaida kama "**alama ya quarantine**," kwenye faili iliyopakuliwa. Sifa hii hutumika kama hatua ya usalama ya **kuashiria faili** kuwa imetoka kwenye chanzo kisichoaminika (intaneti), na huenda ikawa na hatari. Hata hivyo, si programu zote huongeza sifa hii; kwa mfano, programu za kawaida za mteja wa BitTorrent kwa kawaida huruka hatua hii.
+Wakati wa **kupakua** programu au faili, **programu** mahususi za macOS kama vile vivinjari vya wavuti au programu za barua pepe **huambatisha sifa ya faili iliyopanuliwa**, inayojulikana kwa kawaida kama "**alama ya karantini**," kwenye faili iliyopakuliwa. Sifa hii hutumika kama hatua ya usalama ya **kuweka alama kwenye faili** kuwa imetoka kwenye chanzo kisichoaminika (mtandao), na huenda ikawa na hatari. Hata hivyo, si programu zote huambatisha sifa hii; kwa mfano, programu za kawaida za BitTorrent kwa kawaida hupita hatua hii.
 
-**Kuwepo kwa alama ya quarantine hujulisha kipengele cha usalama cha macOS, Gatekeeper, mtumiaji anapojaribu kutekeleza faili**.
+**Kuwepo kwa alama ya karantini huashiria kipengele cha usalama cha Gatekeeper cha macOS mtumiaji anapojaribu kutekeleza faili**.
 
-Ikiwa **alama ya quarantine haipo** (kama ilivyo kwa faili zilizopakuliwa kupitia baadhi ya programu za mteja wa BitTorrent), **ukaguzi wa Gatekeeper huenda usifanyike**. Kwa hivyo, watumiaji wanapaswa kuwa waangalifu wanapofungua faili zilizopakuliwa kutoka kwenye vyanzo visivyo salama au visivyojulikana.
+Katika hali ambapo **alama ya karantini haipo** (kama ilivyo kwa faili zilizopakuliwa kupitia baadhi ya programu za BitTorrent), **ukaguzi wa Gatekeeper huenda usifanyike**. Kwa hiyo, watumiaji wanapaswa kuwa waangalifu wanapofungua faili zilizopakuliwa kutoka kwenye vyanzo visivyo salama sana au visivyojulikana.
 
-> [!NOTE] > **Kukagua** **uhalali** wa sahihi za msimbo ni mchakato unaotumia **rasilimali nyingi**, unaojumuisha kutengeneza **hashes** za kriptografia za msimbo na rasilimali zote zilizounganishwa nao. Zaidi ya hayo, kukagua uhalali wa cheti kunahusisha kufanya **ukaguzi mtandaoni** kwenye seva za Apple ili kuona kama cheti kimebatilishwa baada ya kutolewa. Kwa sababu hizi, kufanya ukaguzi kamili wa sahihi ya msimbo na notarization **kila mara programu inapozinduliwa si jambo linalowezekana**.
+> [!NOTE] > **Kukagua** **uhalali** wa saini za msimbo ni mchakato **unaotumia rasilimali nyingi** , unaojumuisha kuunda **hashi** za kriptografia za msimbo na rasilimali zake zote zilizojumuishwa. Zaidi ya hayo, kukagua uhalali wa cheti kunahusisha kufanya **ukaguzi wa mtandaoni** kwenye seva za Apple ili kuona kama cheti kimebatilishwa tangu kilipotolewa. Kwa sababu hizi, ukaguzi kamili wa saini ya msimbo na notarization **hauwezi kufanywa kila mara programu inapozinduliwa**.
 >
-> Kwa hivyo, ukaguzi huu **hufanywa tu wakati wa kutekeleza programu zilizo na sifa ya quarantine.**
+> Kwa hiyo, ukaguzi huu **hufanywa tu wakati wa kutekeleza programu zenye sifa ya karantini.**
 
 > [!WARNING]
-> Sifa hii lazima **iwekezwe na programu inayounda/kupakua** faili.
+> Sifa hii lazima **iwe imewekwa na programu inayounda/kupakua** faili.
 >
-> Hata hivyo, faili zitakazoundwa na programu zilizo kwenye sandbox zitakuwa na sifa hii. Programu ambazo haziko kwenye sandbox zinaweza kuiongeza zenyewe, au kubainisha kitufe cha [**LSFileQuarantineEnabled**](https://developer.apple.com/documentation/bundleresources/information_property_list/lsfilequarantineenabled?language=objc) katika **Info.plist**, jambo litakalofanya mfumo uweke sifa iliyopanuliwa ya `com.apple.quarantine` kwenye faili zilizoundwa,
+> Hata hivyo, faili zilizowekwa kwenye sandbox huwa na sifa hii kwenye kila faili wanayounda. Na programu zisizo kwenye sandbox zinaweza kuiweka zenyewe, au kutaja ufunguo wa [**LSFileQuarantineEnabled**](https://developer.apple.com/documentation/bundleresources/information_property_list/lsfilequarantineenabled?language=objc) ndani ya **Info.plist** , jambo linalofanya mfumo uweke sifa iliyopanuliwa ya `com.apple.quarantine` kwenye faili zilizoundwa,
 
-Zaidi ya hayo, faili zote zinazoundwa na mchakato unaoitisha **`qtn_proc_apply_to_self`** huwekwa kwenye quarantine. Au API **`qtn_file_apply_to_path`** huongeza sifa ya quarantine kwenye njia maalum ya faili.
+Zaidi ya hayo, faili zote zinazoundwa na mchakato unaoita **`qtn_proc_apply_to_self`** huwekwa karantini. Au API ya **`qtn_file_apply_to_path`** huongeza sifa ya karantini kwenye njia maalum ya faili.
 
-Inawezekana **kuangalia hali yake na kuiwasha/kuzima** (ruhusa za root zinahitajika) kwa kutumia:
+Inawezekana **kuangalia hali yake na kuiwasha/kuzima** (unahitaji root) kwa kutumia:
 
 ```bash
 spctl --status
@@ -246,7 +246,7 @@ spctl --disable
 #You can also allow nee identifies to execute code using the binary "spctl"
 ```
 
-Unaweza pia **kubaini kama faili lina sifa iliyopanuliwa ya quarantine** kwa kutumia:
+Unaweza pia **kubaini kama faili ina sifa iliyopanuliwa ya karantini** kwa kutumia:
 
 ```bash
 xattr file.png
@@ -254,7 +254,7 @@ com.apple.macl
 com.apple.quarantine
 ```
 
-Angalia **thamani** ya **sifa** **zilizopanuliwa** na utambue programu iliyoandika sifa ya quarantine kwa kutumia:
+Kagua **thamani** ya **sifa** **zilizopanuliwa** na ujue programu iliyoandika sifa ya karantini kwa kutumia:
 
 ```bash
 xattr -l portada.png
@@ -272,11 +272,11 @@ com.apple.quarantine: 00C1;607842eb;Brave;F643CD5F-6071-46AB-83AB-390BA944DEC5
 # F643CD5F-6071-46AB-83AB-390BA944DEC5 -- UID assigned to the file downloaded
 ```
 
-Kwa kweli, mchakato “unaweza kuweka quarantine flags kwenye faili unazounda” (tayari nilijaribu kuweka flag ya USER_APPROVED kwenye faili lililoundwa, lakini haikuwezekana):
+Kwa kweli, mchakato "unaweza kuweka alama za karantini kwenye faili unazounda" (nilijaribu tayari kutumia alama ya USER_APPROVED kwenye faili iliyoundwa lakini haikuwezekana):
 
 <details>
 
-<summary>Msimbo wa Chanzo: weka quarantine flags</summary>
+<summary>Msimbo Chanzo hutumia alama za karantini</summary>
 
 ```c
 #include <stdio.h>
@@ -340,7 +340,7 @@ int main() {
 
 </details>
 
-Na **ondoa** attribute hiyo kwa kutumia:
+Na **uondoe** sifa hiyo kwa kutumia:
 
 ```bash
 xattr -d com.apple.quarantine portada.png
@@ -354,33 +354,33 @@ Na upate faili zote zilizowekwa karantini kwa kutumia:
 find / -exec ls -ld {} \; 2>/dev/null | grep -E "[x\-]@ " | awk '{printf $9; printf "\n"}' | xargs -I {} xattr -lv {} | grep "com.apple.quarantine"
 ```
 
-Taarifa za Quarantine pia huhifadhiwa katika hifadhidata kuu inayosimamiwa na LaunchServices kwenye **`~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2`**, ambayo huruhusu GUI kupata data kuhusu asili ya faili. Zaidi ya hayo, programu zinazoweza kutaka kuficha asili yake zinaweza kuibadilisha. Pia, hili linaweza kufanywa kupitia LaunchServices APIs.
+Taarifa za karantini pia huhifadhiwa kwenye hifadhidata kuu inayosimamiwa na LaunchServices katika **`~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2`** , ambayo huwezesha kiolesura cha GUI kupata data kuhusu asili ya faili. Zaidi ya hayo, programu zinazoweza kutaka kuficha asili yake zinaweza kubatilisha hili. Zaidi ya hayo, hili linaweza kufanywa kutoka kwa API za LaunchServices.
 
 #### **libquarantine.dylib**
 
-Maktaba hii husafirisha functions kadhaa zinazoruhusu kudhibiti sehemu za extended attribute.
+Maktaba hii hutoa nje vitendaji kadhaa vinavyowezesha kudhibiti sehemu za sifa zilizopanuliwa.
 
-APIs za `qtn_file_*` hushughulikia sera za file quarantine, huku APIs za `qtn_proc_*` zikitumika kwa processes (faili zilizoundwa na process). Functions zisizosafirishwa za `__qtn_syscall_quarantine*` ndizo zinazotekeleza sera hizo kwa kuita `mac_syscall` na kutumia "Quarantine" kama argument ya kwanza, jambo linalotuma maombi kwa `Quarantine.kext`.
+API za `qtn_file_*` hushughulikia sera za kuweka faili karantini, huku API za `qtn_proc_*` zikitumika kwa michakato (faili zilizoundwa na mchakato). Vitendaji visivyosafirishwa nje vya `__qtn_syscall_quarantine*` ndivyo vinavyotumia sera hizo kwa kuita `mac_syscall` huku "Quarantine" ikiwa hoja ya kwanza; hatua hii hutuma maombi kwa `Quarantine.kext`.
 
 #### **Quarantine.kext**
 
-Kernel extension hii inapatikana tu kupitia **kernel cache kwenye mfumo**; hata hivyo, _unaweza_ kupakua **Kernel Debug Kit kutoka** [**https://developer.apple.com/**](https://developer.apple.com/), ambayo itakuwa na toleo la extension lenye alama za symbols.
+Kiendelezi cha kernel kinapatikana tu kupitia **akiba ya kernel kwenye mfumo**; hata hivyo, _unaweza_ kupakua **Kernel Debug Kit kutoka** [**https://developer.apple.com/**](https://developer.apple.com/), ambayo ina toleo la kiendelezi lenye alama za alama za utatuzi.
 
-Kext hii hutumia MACF ku-hook calls kadhaa ili kunasa matukio yote ya mzunguko wa maisha wa faili: kuunda, kufungua, kubadilisha jina, kuunda hard link... hata `setxattr`, ili kuizuia kuweka extended attribute ya `com.apple.quarantine`.
+Kext hii hutumia MACF kunasa miito kadhaa ili kunasa matukio yote ya mzunguko wa maisha wa faili: kuunda, kufungua, kubadilisha jina, kuunda kiungo kigumu... hata `setxattr` ili kuzuia kuweka sifa iliyopanuliwa ya `com.apple.quarantine`.
 
 Pia hutumia MIB kadhaa:
 
-- `security.mac.qtn.sandbox_enforce`: Tekeleza quarantine pamoja na Sandbox
-- `security.mac.qtn.user_approved_exec`: Procs zilizo kwenye quarantine zinaweza kuendesha faili zilizoidhinishwa pekee
+- `security.mac.qtn.sandbox_enforce`: Tekeleza karantini pamoja na Sandbox
+- `security.mac.qtn.user_approved_exec`: Michakato iliyo karantini inaweza kutekeleza faili zilizoidhinishwa pekee
 
-#### Provenance xattr (Ventura na matoleo ya baadaye)
+#### <span class="translation-source-anchor" id="provenance-xattr-ventura-and-later"></span>Sifa iliyopanuliwa ya asili (Ventura na matoleo ya baadaye)
 
-macOS 13 Ventura ilianzisha utaratibu tofauti wa provenance ambao hujazwa mara ya kwanza app iliyo kwenye quarantine inaporuhusiwa kuendeshwa.<sup>[[2]](#references)</sup> Vipengee viwili huundwa:
+macOS 13 Ventura ilianzisha utaratibu tofauti wa kufuatilia asili, ambao hujazwa mara ya kwanza programu iliyo karantini inaporuhusiwa kuendeshwa.<sup>[[2]](#references)</sup> Huundwa vitu viwili:
 
-- xattr ya `com.apple.provenance` kwenye saraka ya `.app` bundle (thamani ya binary yenye ukubwa usiobadilika, iliyo na primary key na flags).
-- Safu katika jedwali la `provenance_tracking` ndani ya hifadhidata ya ExecPolicy kwenye `/var/db/SystemPolicyConfiguration/ExecPolicy/`, inayohifadhi cdhash na metadata za app.
+- Sifa iliyopanuliwa ya `com.apple.provenance` kwenye saraka ya kifurushi cha `.app` (thamani ya jozi yenye ukubwa usiobadilika inayojumuisha ufunguo msingi na alama).
+- Safu katika jedwali la `provenance_tracking` ndani ya hifadhidata ya ExecPolicy katika `/var/db/SystemPolicyConfiguration/ExecPolicy/`, inayohifadhi cdhash ya programu na metadata yake.
 
-Matumizi ya vitendo:
+Matumizi kwa vitendo:
 
 ```bash
 # Inspect provenance xattr (if present)
@@ -395,65 +395,67 @@ log show --last 2d --style syslog --predicate 'process == "syspolicyd" && eventM
 
 ### XProtect
 
-XProtect ni kipengele cha **anti-malware** kilichojengewa ndani ya macOS. XProtect **hukagua kila programu inapozinduliwa au kurekebishwa kwa mara ya kwanza, kwa kuilinganisha na hifadhidata yake** ya malware inayojulikana na aina za faili zisizo salama. Unapopakua faili kupitia baadhi ya programu, kama Safari, Mail, au Messages, XProtect huchanganua faili hiyo kiotomatiki. Ikiwa inalingana na malware yoyote inayojulikana katika hifadhidata yake, XProtect **huzuia faili hiyo kufanya kazi** na kukuarifu kuhusu tishio hilo.
+XProtect ni kipengele cha **kupambana na programu hasidi** kilichojengewa ndani ya macOS. XProtect **hukagua kila programu inapoanzishwa kwa mara ya kwanza au kurekebishwa, na kuilinganisha na hifadhidata yake** ya programu hasidi zinazojulikana na aina za faili zisizo salama. Unapopakua faili kupitia programu fulani, kama vile Safari, Mail au Messages, XProtect huchanganua faili hiyo kiotomatiki. Ikiwa faili inalingana na programu hasidi yoyote inayojulikana katika hifadhidata yake, XProtect **itazuia faili hiyo kufanya kazi** na kukuarifu kuhusu tishio hilo.
 
-Apple **husasisha hifadhidata ya XProtect mara kwa mara** kwa ufafanuzi mpya wa malware, na masasisho haya hupakuliwa na kusakinishwa kiotomatiki kwenye Mac yako. Hii huhakikisha kuwa XProtect inakuwa na taarifa za hivi karibuni kuhusu vitisho vinavyojulikana.
+Apple **husasisha hifadhidata ya XProtect mara kwa mara** kwa ufafanuzi mpya wa programu hasidi, na masasisho haya hupakuliwa na kusakinishwa kiotomatiki kwenye Mac yako. Hii huhakikisha kwamba XProtect husasishwa kila mara kwa taarifa za hivi punde kuhusu matishio yanayojulikana.
 
-Hata hivyo, ni muhimu kutambua kuwa **XProtect si suluhisho kamili la antivirus**. Hukagua tu orodha maalum ya vitisho vinavyojulikana na haichanganui faili zinapofikiwa kama programu nyingi za antivirus.
+Hata hivyo, ni muhimu kutambua kwamba **XProtect si suluhisho kamili la kingavirusi**. Hukagua tu orodha maalum ya matishio yanayojulikana na haichanganui faili zinapofikiwa kama programu nyingi za kingavirusi.
 
-Unaweza kupata taarifa kuhusu sasisho la hivi karibuni la XProtect kwa kuendesha:
+Unaweza kupata taarifa kuhusu sasisho la hivi punde la XProtect kwa kutekeleza:
 
 ```bash
 system_profiler SPInstallHistoryDataType 2>/dev/null | grep -A 4 "XProtectPlistConfigData" | tail -n 5
 ```
 
-XProtect iko katika eneo linalolindwa na SIP kwenye **/Library/Apple/System/Library/CoreServices/XProtect.bundle**, na ndani ya bundle unaweza kupata taarifa zinazotumiwa na XProtect:
+XProtect iko katika eneo lililolindwa na SIP kwenye **/Library/Apple/System/Library/CoreServices/XProtect.bundle** , na ndani ya kifurushi hicho unaweza kupata taarifa zinazotumiwa na XProtect:
 
-- **`XProtect.bundle/Contents/Resources/LegacyEntitlementAllowlist.plist`**: Huruhusu code yenye cdhash hizo kutumia legacy entitlements.
-- **`XProtect.bundle/Contents/Resources/XProtect.meta.plist`**: Orodha ya plugins na extensions ambazo haziruhusiwi kupakiwa kupitia BundleID na TeamID au zinazoonyesha toleo la chini kabisa linalohitajika.
-- **`XProtect.bundle/Contents/Resources/XProtect.yara`**: Kanuni za Yara za kugundua malware.
-- **`XProtect.bundle/Contents/Resources/gk.db`**: Hifadhidata ya SQLite3 yenye hashes za programu zilizozuiwa na TeamIDs.
+- **`XProtect.bundle/Contents/Resources/LegacyEntitlementAllowlist.plist`**: Huruhusu msimbo wenye cdhash hizo kutumia haki za zamani.
+- **`XProtect.bundle/Contents/Resources/XProtect.meta.plist`**: Orodha ya programu-jalizi na viendelezi ambavyo haviruhusiwi kupakiwa, vilivyobainishwa kwa BundleID na TeamID, au kinachoonyesha toleo la chini kabisa.
+- **`XProtect.bundle/Contents/Resources/XProtect.yara`**: Sheria za Yara za kugundua programu hasidi.
+- **`XProtect.bundle/Contents/Resources/gk.db`**: hifadhidata ya SQLite3 yenye heshi za programu zilizozuiwa na TeamID.
 
-Kumbuka kuwa kuna App nyingine kwenye **`/Library/Apple/System/Library/CoreServices/XProtect.app`** inayohusiana na XProtect, lakini haihusiki na mchakato wa Gatekeeper.
+Kumbuka kwamba kuna Programu nyingine inayohusiana na XProtect kwenye **`/Library/Apple/System/Library/CoreServices/XProtect.app`** ambayo haihusiki na mchakato wa Gatekeeper.
 
-> XProtect Remediator: Kwenye macOS za kisasa, Apple husambaza vichanganuzi vinavyoendeshwa unapovitaka (XProtect Remediator), ambavyo huendeshwa mara kwa mara kupitia launchd ili kugundua na kurekebisha familia za malware. Unaweza kuona uchanganuzi huu kwenye unified logs:
+> XProtect Remediator: Kwenye matoleo ya kisasa ya macOS, Apple husambaza vichanganuzi vinavyoendeshwa unapohitajika (XProtect Remediator) ambavyo huendeshwa mara kwa mara kupitia launchd ili kugundua na kuondoa familia za programu hasidi. Unaweza kuona uchanganuzi huu kwenye kumbukumbu zilizounganishwa:
 >
 > ```bash
 > log show --last 2h --predicate 'subsystem == "com.apple.XProtectFramework" || category CONTAINS "XProtect"' --style syslog
 > ```
 
-### Sio Gatekeeper
+### <span class="translation-source-anchor" id="not-gatekeeper"></span>Si Gatekeeper
 
 > [!CAUTION]
-> Kumbuka kwamba Gatekeeper **haiendeshwi kila unapotekeleza** programu. _**AppleMobileFileIntegrity**_ (AMFI) **huthibitisha tu sahihi za msimbo unaotekelezeka** unapotekeleza programu ambayo tayari ilitekelezwa na kuthibitishwa na Gatekeeper.
+> Kumbuka kuwa Gatekeeper **haiendeshwi kila mara** unapoendesha programu; _**AppleMobileFileIntegrity**_ (AMFI) pekee ndiyo **inayothibitisha sahihi za msimbo unaotekelezeka** unapoendesha programu ambayo tayari imeendeshwa na kuthibitishwa na Gatekeeper.
 
-Kwa hiyo, hapo awali iliwezekana kutekeleza programu ili ihifadhiwe kwenye cache ya Gatekeeper, kisha **kurekebisha faili zisizotekelezeka za programu** (kama vile Electron asar au faili za NIB). Ikiwa hakukuwa na ulinzi mwingine, programu **ingetekelezwa** ikiwa na nyongeza **hasidi**.
+Kwa hivyo, hapo awali iliwezekana kuendesha programu ili kuihifadhi kwenye akiba ya Gatekeeper, kisha **kubadilisha faili zisizotekelezeka za programu** (kama vile faili za Electron asar au NIB) na, ikiwa hakukuwa na ulinzi mwingine, programu **iliendeshwa** pamoja na nyongeza **hasidi** .
 
-Hata hivyo, hili haliwezekani tena kwa sababu macOS **huzuia kurekebishwa kwa faili** zilizo ndani ya app bundles. Kwa hiyo, ukijaribu shambulio la [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md), utagundua kwamba haliwezekani tena kulitumia vibaya. Baada ya kutekeleza programu ili ihifadhiwe kwenye cache ya Gatekeeper, hutaweza kurekebisha bundle. Na ukibadilisha, kwa mfano, jina la directory ya Contents kuwa NotCon (kama ilivyoelekezwa kwenye exploit), kisha utekeleze binary kuu ya programu ili ihifadhiwe kwenye cache ya Gatekeeper, kosa litatokea na programu haitatekelezwa.
+Hata hivyo, sasa hili haliwezekani kwa sababu macOS **huzuia kubadilisha faili** ndani ya vifurushi vya programu. Kwa hiyo, ukijaribu shambulio la [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md), utaona kwamba haliwezekani tena kulitumia vibaya kwa sababu baada ya kuendesha programu ili kuihifadhi kwenye akiba ya Gatekeeper, hutaweza kubadilisha kifurushi. Na ukibadilisha, kwa mfano, jina la saraka ya Contents liwe NotCon (kama ilivyoonyeshwa kwenye unyonyaji), kisha uendeshe mfumo mkuu wa programu ili kuihifadhi kwenye akiba ya Gatekeeper, hitilafu itatokea na programu haitatekelezwa.
 
-## Gatekeeper Bypasses
+Kwa jaribio la utekaji wa dylib katika programu iliyopakuliwa ambalo linategemea kuhifadhi njia za nje za kulinganisha, tazama [tekelezaji inayounganishwa kwa symlink na App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
 
-Njia yoyote ya kukwepa Gatekeeper (kufanikiwa kumfanya mtumiaji apakue kitu na kukitekeleza wakati Gatekeeper inapaswa kukizuia) huchukuliwa kuwa udhaifu katika macOS. Hizi ni baadhi ya CVE zilizotolewa kwa mbinu zilizowezesha kukwepa Gatekeeper hapo awali:
+## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Njia za kukwepa Gatekeeper
+
+Njia yoyote ya kukwepa Gatekeeper (kumfanya mtumiaji apakue kitu na kukiendesha wakati Gatekeeper inapaswa kukizuia) huchukuliwa kuwa udhaifu katika macOS. Hizi ni baadhi ya CVE zilizotolewa kwa mbinu zilizowezesha kukwepa Gatekeeper hapo awali:
 
 ### [CVE-2021-1810](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
 
-Ilibainika kwamba **Archive Utility** inapotumika kutoa faili kwenye archive, faili zenye **path zinazozidi herufi 886** hazipewi extended attribute ya com.apple.quarantine. Hali hii husababisha faili hizo **kukwepa** ukaguzi wa usalama wa Gatekeeper bila kukusudia.<sup>[[5]](#references)</sup>
+Ilibainika kuwa ukitumia **Archive Utility** kutoa faili, faili zenye **njia zinazozidi herufi 886** hazipati sifa iliyopanuliwa ya com.apple.quarantine. Hali hii huruhusu faili hizo bila kukusudia **kukwepa** ukaguzi wa usalama wa Gatekeeper.<sup>[[5]](#references)</sup>
 
-Angalia [**ripoti ya awali**](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810) kwa maelezo zaidi.<sup>[[5]](#references)</sup>
+Tazama [**ripoti asili**](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810) kwa maelezo zaidi.<sup>[[5]](#references)</sup>
 
 ### [CVE-2021-30990](https://ronmasas.com/posts/bypass-macos-gatekeeper)
 
-Programu inapoundwa kwa **Automator**, maelezo kuhusu inachohitaji kutekeleza huwa ndani ya `application.app/Contents/document.wflow`, si kwenye executable. Executable ni binary ya kawaida tu ya Automator inayoitwa **Automator Application Stub**.
+Programu inapoundwa kwa kutumia **Automator**, maelezo kuhusu kile inachohitaji kutekeleza huwa ndani ya `application.app/Contents/document.wflow`, si kwenye faili inayotekelezwa. Faili inayotekelezwa ni jozi ya jumla tu ya Automator inayoitwa **Automator Application Stub**.
 
-Kwa hiyo, ungeweza kufanya `application.app/Contents/MacOS/Automator\ Application\ Stub` **ielekeze kwa symbolic link kwenda kwa Automator Application Stub nyingine iliyo ndani ya mfumo**, na itatekeleza kilicho ndani ya `document.wflow` (script yako) **bila kuanzisha Gatekeeper**, kwa sababu executable halisi haina quarantine xattr.<sup>[[6]](#references)</sup>
+Kwa hivyo, unaweza kufanya `application.app/Contents/MacOS/Automator\ Application\ Stub` **ielekeze kwa kiungo cha ishara kwenda kwenye Automator Application Stub nyingine ndani ya mfumo** na itatekeleza kilicho ndani ya `document.wflow` (hati yako) **bila kuanzisha Gatekeeper** kwa sababu faili halisi inayotekelezwa haina sifa ya xattr ya karantini.<sup>[[6]](#references)</sup>
 
-Mfano wa eneo linalotarajiwa: `/System/Library/CoreServices/Automator\ Application\ Stub.app/Contents/MacOS/Automator\ Application\ Stub`
+Mfano wa eneo linalotarajiwa os: `/System/Library/CoreServices/Automator\ Application\ Stub.app/Contents/MacOS/Automator\ Application\ Stub`
 
-Angalia [**ripoti ya awali**](https://ronmasas.com/posts/bypass-macos-gatekeeper) kwa maelezo zaidi.<sup>[[6]](#references)</sup>
+Tazama [**ripoti asili**](https://ronmasas.com/posts/bypass-macos-gatekeeper) kwa maelezo zaidi.<sup>[[6]](#references)</sup>
 
 ### [CVE-2022-22616](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
 
-Katika bypass hii, faili ya zip iliundwa kwa kuanza kubana programu kutoka `application.app/Contents` badala ya `application.app`. Kwa hiyo, **quarantine attr** ilitumika kwa **faili zote zilizo ndani ya `application.app/Contents`**, lakini **haikutumika kwa `application.app`**, ambayo ndiyo ilikuwa ikikaguliwa na Gatekeeper. Hivyo, Gatekeeper ilikwepwa kwa sababu `application.app` ilipoanzishwa **haikuwa na quarantine attribute.**<sup>[[7]](#references)</sup>
+Katika njia hii ya kukwepa, faili ya zip iliundwa kwa kuanza kubana kuanzia `application.app/Contents` badala ya `application.app`. Kwa hivyo, **sifa ya quarantine** ilitumika kwa **faili zote kutoka `application.app/Contents`** lakini **haikutumika kwa `application.app`**, ambayo ndiyo iliyokuwa ikikaguliwa na Gatekeeper, kwa hiyo Gatekeeper ilikwepwa kwa sababu `application.app` ilipoanzishwa **haikuwa na sifa ya quarantine.**<sup>[[7]](#references)</sup>
 
 ```bash
 zip -r test.app/Contents test.zip
@@ -463,17 +465,17 @@ Angalia [**ripoti asili**](https://www.jamf.com/blog/jamf-threat-labs-safari-vul
 
 ### [CVE-2022-32910](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-32910)
 
-Hata kama vipengele ni tofauti, exploitation ya vulnerability hii inafanana sana na ile iliyotangulia. Katika hali hii, tutaunda Apple Archive kutoka **`application.app/Contents`** ili **`application.app` isipate quarantine attr** inapofunguliwa kwa kubanuliwa na **Archive Utility**.<sup>[[8]](#references)</sup>
+Hata kama vipengele ni tofauti, unyonyaji wa udhaifu huu unafanana sana na ule uliotangulia. Katika hali hii tutaunda Apple Archive kutoka **`application.app/Contents`** ili **`application.app` isipate sifa ya karantini** itakapofunguliwa na **Archive Utility**.<sup>[[8]](#references)</sup>
 
 ```bash
 aa archive -d test.app/Contents -o test.app.aar
 ```
 
-Angalia [**ripoti ya asili**](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/) kwa maelezo zaidi.<sup>[[8]](#references)</sup>
+Angalia [**ripoti asili**](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/) kwa maelezo zaidi.<sup>[[8]](#references)</sup>
 
 ### [CVE-2022-42821](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 
-ACL **`writeextattr`** inaweza kutumiwa kuzuia mtu yeyote kuandika attribute kwenye faili:
+ACL ya **`writeextattr`** inaweza kutumiwa kumzuia mtu yeyote kuandika sifa katika faili:
 
 ```bash
 touch /tmp/no-attr
@@ -482,7 +484,7 @@ xattr -w attrname vale /tmp/no-attr
 xattr: [Errno 13] Permission denied: '/tmp/no-attr'
 ```
 
-Kwa utaratibu wa `com.apple.acl.text`/AppleDouble na uzalishaji kamili wa sidecar, angalia [uzalishaji upya wa bypass ya quarantine ya AppleDouble ACL](macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md). Tofauti ya ZIP ya programu ya Gatekeeper hutumia mfuatano ufuatao:
+Kwa utaratibu wa `com.apple.acl.text`/AppleDouble na uigaji kamili wa faili saidizi, tazama [Uigaji wa kukwepa karantini ya ACL ya AppleDouble](macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md). Kibadala cha ZIP cha programu ya Gatekeeper hutumia mfuatano ufuatao:
 
 ```bash
 chmod +a "everyone deny write,writeattr,writeextattr" /tmp/test
@@ -491,9 +493,9 @@ python3 -m http.server
 # Download the zip from the browser and decompress it, the file should be without a quarantine xattr
 ```
 
-Angalia [**ripoti ya awali**](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/) kwa maelezo zaidi.<sup>[[9]](#references)</sup>
+Angalia [**ripoti asili**](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/) kwa maelezo zaidi.<sup>[[9]](#references)</sup>
 
-Kumbuka kuwa hili linaweza pia kutumiwa kupitia AppleArchives:
+Kumbuka kwamba hili pia lingeweza kunyonywa kwa kutumia AppleArchives:
 
 ```bash
 mkdir app
@@ -504,11 +506,11 @@ aa archive -d app -o test.aar
 
 ### [CVE-2023-27943](https://blog.f-secure.com/discovery-of-gatekeeper-bypass-cve-2023-27943/)
 
-Iligunduliwa kuwa **Google Chrome haikuwa ikiweka sifa ya quarantine** kwenye faili zilizopakuliwa kutokana na matatizo fulani ya ndani ya macOS.<sup>[[10]](#references)</sup>
+Iligunduliwa kuwa **Google Chrome haikuwa ikiweka sifa ya karantini** kwa faili zilizopakuliwa kwa sababu ya matatizo ya ndani ya macOS.<sup>[[10]](#references)</sup>
 
 ### [CVE-2023-27951](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
 
-AppleDouble huhifadhi sifa za faili kwenye faili tofauti ambayo jina lake huanza na `._`; hii husaidia kunakili sifa za faili **kati ya mashine za macOS**. Hata hivyo, baada ya kufungua faili ya AppleDouble iliyobanwa, faili inayoanza na `._` **haikuwekewa sifa ya quarantine**.<sup>[[11]](#references)</sup>
+AppleDouble huhifadhi sifa za faili katika faili tofauti ambalo jina lake huanza na `._`; hii husaidia kunakili sifa za faili **kati ya mashine za macOS**. Hata hivyo, baada ya kufungua faili ya AppleDouble iliyobanwa, faili inayoanza na `._` **haikupewa sifa ya karantini**.<sup>[[11]](#references)</sup>
 
 ```bash
 mkdir test
@@ -520,8 +522,8 @@ aa archive -d test/ -o test.aar
 # If you download and decompress the resulting test.aar, test/._a won't have a quarantine attribute
 ```
 
-Kwa kuwa iliwezekana kuunda faili ambayo haitakuwa na sifa ya quarantine, **iliwezekana kukwepa Gatekeeper.** Mbinu hiyo ilikuwa **kuunda faili ya application ya DMG** kwa kutumia kanuni ya majina ya AppleDouble (kuanza na `._`) na kuunda **faili inayoonekana kama symlink ya faili hii iliyofichwa** isiyo na sifa ya quarantine.\
-**Faili ya DMG inapotekelezwa**, kwa kuwa haina sifa ya quarantine, **itakwepa Gatekeeper**.
+Kuweza kuunda faili ambayo haitapewa sifa ya karantini, iliwezekana **kukwepa Gatekeeper.** Mbinu hiyo ilikuwa **kuunda programu ya faili ya DMG** kwa kutumia kanuni ya majina ya AppleDouble (kuianza na `._`) na kuunda **faili inayoonekana kama kiungo cha mfano cha faili hii iliyofichwa** isiyo na sifa ya karantini.\
+Faili ya **dmg inapotekelezwa**, kwa kuwa haina sifa ya karantini, **itakwepa Gatekeeper**.
 
 ```bash
 # Create an app bundle with the backdoor an call it app.app
@@ -541,21 +543,21 @@ aa archive -d s/ -o app.aar
 
 ### [CVE-2023-41067]
 
-Apple ilirekebisha hitilafu ya mantiki ya LaunchServices katika macOS Sonoma 14.0 kwa kuboresha ukaguzi. Ushauri wa umma unasema tu kwamba app ingeweza kukwepa Gatekeeper, kwa hivyo usikisie fomati mahususi ya carrier au mnyororo wa unyonyaji kutokana na ingizo la CVE pekee.<sup>[[13]](#references)</sup>
+Apple ilirekebisha hitilafu ya mantiki ya LaunchServices katika macOS Sonoma 14.0 kwa kuboresha ukaguzi. Tangazo la umma linasema tu kwamba programu inaweza kukwepa Gatekeeper, kwa hiyo usihitimishe muundo mahususi wa kifurushi au mlolongo wa unyonyaji kwa kutegemea tu ingizo la CVE.<sup>[[13]](#references)</sup>
 
 ### [CVE-2024-27853]
 
-Udhaifu wa kukwepa Gatekeeper katika macOS 14.4 (iliyotolewa Machi 2024), uliotokana na jinsi `libarchive` ilivyoshughulikia ZIP hasidi, uliwezesha apps kukwepa tathmini. Sasisha hadi 14.4 au toleo la baadaye ambako Apple ilishughulikia tatizo hilo.<sup>[[1]](#references)</sup>
+Kukwepa Gatekeeper katika macOS 14.4 (iliyotolewa Machi 2024), kulikosababishwa na jinsi `libarchive` ilivyoshughulikia faili hasidi za ZIP, kuliruhusu programu kukwepa ukaguzi. Sasisha hadi 14.4 au toleo la baadaye, ambako Apple ilirekebisha tatizo hilo.<sup>[[1]](#references)</sup>
 
 ### [CVE-2024-44128](https://support.apple.com/en-us/121234)
 
-**Automator Quick Action workflow** iliyopachikwa ndani ya app iliyopakuliwa ingeweza kuanzishwa bila tathmini ya Gatekeeper, kwa sababu workflows zilichukuliwa kama data na kutekelezwa na Automator helper nje ya mchakato wa kawaida wa kuonyesha kidokezo cha notarization. Kwa hiyo, `.app` iliyoundwa mahsusi na kuwekewa Quick Action inayoendesha shell script (kwa mfano, ndani ya `Contents/PlugIns/*.workflow/Contents/document.wflow`) ingeweza kutekelezwa mara moja wakati wa kuzinduliwa. Apple iliongeza kisanduku cha ziada cha idhini na kurekebisha mchakato wa tathmini katika Ventura **13.7**, Sonoma **14.7**, na Sequoia **15**.<sup>[[3]](#references)</sup>
+**Mtiririko wa kazi wa Quick Action wa Automator** uliopachikwa katika programu iliyopakuliwa ungeweza kuanzishwa bila ukaguzi wa Gatekeeper, kwa sababu mitiririko ya kazi ilichukuliwa kama data na kutekelezwa na programu saidizi ya Automator nje ya njia ya kawaida ya kidokezo cha notarization. Kwa hiyo, `.app` iliyoundwa kwa makusudi na iliyojumuisha Quick Action inayoendesha hati ya shell (kwa mfano, ndani ya `Contents/PlugIns/*.workflow/Contents/document.wflow`) ingeweza kutekelezwa mara moja wakati wa uzinduzi. Apple iliongeza kidirisha cha ziada cha idhini na kurekebisha njia ya tathmini katika Ventura **13.7**, Sonoma **14.7**, na Sequoia **15**.<sup>[[3]](#references)</sup>
 
-### Hitilafu za uenezaji wa quarantine wakati wa uchimbaji na kunakili
+### <span class="translation-source-anchor" id="quarantine-propagation-failures-at-extraction-and-copy-boundaries"></span>Hitilafu za uenezaji wa karantini wakati wa uchimbaji na mipaka ya kunakili
 
-Utafiti wa 2024 uligundua mapengo ya uenezaji katika matoleo yaliyojaribiwa ya iZip (ZIP/TAR/7Z), Archiver (ARCHIVER/ZIP/TAR/7Z), BetterZip (ZIP/TAR/7Z), WinRAR (ZIP/TAR/7Z), na 7z Utility (DMG/ZIP/7Z); pia ulibaini kuwa sifa hiyo ilipotea wakati wa kunakili kutoka host kwenda guest kwa kutumia VMware Tools. Wauzaji kadhaa walitangaza marekebisho baadaye, kwa hiyo chukulia majina haya kama vidokezo vya **kujaribu tena matoleo mahususi**, si kama orodha ya kudumu ya software zilizo hatarini. Tatizo hilo hilo la mpaka wa uaminifu linahusu pia workflows asilia za Unix: `curl`/`scp` haziongezi quarantine, na `tar`/`unzip` za command line hazirithi quarantine kiotomatiki kutoka kwenye archive ya carrier.<sup>[[15]](#references)</sup>
+Utafiti wa 2024 uligundua mapengo ya uenezaji katika matoleo yaliyofanyiwa majaribio ya iZip (ZIP/TAR/7Z), Archiver (ARCHIVER/ZIP/TAR/7Z), BetterZip (ZIP/TAR/7Z), WinRAR (ZIP/TAR/7Z), na 7z Utility (DMG/ZIP/7Z); pia ulibaini sifa hiyo ikipotea wakati wa kunakili kutoka mwenyeji kwenda kwa mgeni kwa kutumia VMware Tools. Wauzaji kadhaa baadaye walitangaza marekebisho, kwa hiyo zichukulie majina haya kama vidokezo vya **kujaribu tena kulingana na toleo**, wala si orodha ya kudumu ya programu zilizo hatarini. Tatizo hilohilo la mipaka ya uaminifu linahusu pia mtiririko wa kazi asilia wa Unix: `curl`/`scp` haziweki karantini, na `tar`/`unzip` za mstari wa amri hazirithi karantini kiotomatiki kutoka kwenye jalada la kubeba.<sup>[[15]](#references)</sup>
 
-Kwa majaribio ya kiusalama, linganisha carrier na app ya mwisho baada ya **kila** hatua ya mpito kupitia browser, mail client, archive, disk image, cloud-sync, shared folder, na kunakili VM. Kukataliwa waziwazi na `spctl` hakurekebishi xattr iliyokosekana: bila quarantine, huenda mchakato wa kawaida wa Gatekeeper wakati wa kufungua kwa mara ya kwanza usiombe tathmini hiyo kamwe.<sup>[[15]](#references)</sup>
+Kwa majaribio ya usalama yanayolenga mashambulizi, linganisha jalada la kubeba na programu ya mwisho baada ya **kila** mabadiliko ya kivinjari, kiteja cha barua pepe, jalada, picha ya diski, usawazishaji wa wingu, folda iliyoshirikiwa, na kunakili kwa VM. Kukataliwa waziwazi na `spctl` hakurekebishi xattr inayokosekana: bila karantini, huenda njia ya kawaida ya Gatekeeper ya kufungua kwa mara ya kwanza isiombe tathmini kamwe.<sup>[[15]](#references)</sup>
 
 ```bash
 # 1. Confirm the browser-downloaded carrier is quarantined
@@ -570,20 +572,20 @@ find ./out -type d -name '*.app' -prune -exec sh -c \
   'for app do xattr -p com.apple.quarantine "$app" >/dev/null 2>&1 || echo "$app"; done' sh {} +
 ```
 
-### uchg (kutoka kwenye [mazungumzo haya](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf))
+### <span class="translation-source-anchor" id="uchg-from-this-talk"></span>uchg (kutoka kwenye [hotuba](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf) hii)
 
-- Unda directory iliyo na app.
-- Ongeza uchg kwenye app.
-- Finya app iwe faili la tar.gz.
-- Tuma faili la tar.gz kwa mwathiriwa.
-- Mwathiriwa afungue faili la tar.gz na aendeshe app.
-- Gatekeeper haiikaguzi app.<sup>[[12]](#references)</sup>
+- Unda saraka iliyo na programu.
+- Ongeza uchg kwenye programu.
+- Finya programu iwe faili ya tar.gz.
+- Mtumie mwathiriwa faili ya tar.gz.
+- Mwathiriwa afungue faili ya tar.gz na aendeshe programu.
+- Gatekeeper haiikagui programu.<sup>[[12]](#references)</sup>
 
-### Kuzuia Quarantine xattr
+### <span class="translation-source-anchor" id="prevent-quarantine-xattr"></span>Zuia sifa ya xattr ya Karantini
 
-Katika kifurushi cha ".app", ikiwa quarantine xattr haijaongezwa kwake, **Gatekeeper haitawashwa** wakati wa kuiendesha.
+Katika kifurushi cha ".app", ikiwa xattr ya karantini haitaongezwa kwake, wakati wa kukiendesha **Gatekeeper haitawashwa**.
 
-Tazama [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks) kwa mbinu za filesystem, flag, ACL na AppleDouble zinazoweza kuzuia au kuondoa extended attributes.
+Tazama [Ujanja wa Mfumo wa Faili wa macOS](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks) kwa mbinu za msingi wa mfumo wa faili, alama, ACL na AppleDouble zinazoweza kuzuia au kutupa sifa zilizopanuliwa.
 
 
 
@@ -591,19 +593,19 @@ Tazama [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-trick
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Usalama wa Apple Platform: Kuhusu maudhui ya usalama ya macOS Sonoma 14.4 (inajumuisha CVE-2024-27853)](https://support.apple.com/en-us/HT214084)
-- [2] [Eclectic Light: Jinsi macOS sasa inavyofuatilia asili ya apps](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)
+- [1] [Usalama wa Mfumo wa Apple: Kuhusu maudhui ya usalama ya macOS Sonoma 14.4 (inajumuisha CVE-2024-27853)](https://support.apple.com/en-us/HT214084)
+- [2] [Eclectic Light: Jinsi macOS sasa inavyofuatilia asili ya programu](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)
 - [3] [Apple: Kuhusu maudhui ya usalama ya macOS Sonoma 14.7 / Ventura 13.7 (CVE-2024-44128)](https://support.apple.com/en-us/121234)
-- [4] [MacRumors: macOS 15 Sequoia yaondoa njia ya kukwepa Gatekeeper ya kubofya “Open” kwa Control](https://www.macrumors.com/2024/08/06/macos-sequoia-gatekeeper-security-change/)
-- [5] [WithSecure Labs: Ugunduzi wa CVE-2021-1810](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
-- [6] [CVE-2021-30990, Kukwepa macOS Gatekeeper](https://ronmasas.com/posts/bypass-macos-gatekeeper)
-- [7] [Jamf Threat Labs yatambua udhaifu wa Safari unaoruhusu kukwepa Gatekeeper](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
-- [8] [Jamf Threat Labs yatambua udhaifu wa macOS Archive Utility unaoruhusu kukwepa Gatekeeper (CVE-2022-32910)](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/)
-- [9] [Achilles heel ya Gatekeeper: Kugundua udhaifu wa macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
+- [4] [MacRumors: macOS 15 Sequoia yaondoa njia ya kukwepa Gatekeeper kwa kubofya “Fungua” huku Control ikiwa imeshikiliwa](https://www.macrumors.com/2024/08/06/macos-sequoia-gatekeeper-security-change/)
+- [5] [Maabara za WithSecure: Ugunduzi wa CVE-2021-1810](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
+- [6] [CVE-2021-30990, Kukwepa Gatekeeper ya macOS](https://ronmasas.com/posts/bypass-macos-gatekeeper)
+- [7] [Jamf Threat Labs yagundua udhaifu wa Safari unaoruhusu kukwepa Gatekeeper](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
+- [8] [Jamf Threat Labs yatambua udhaifu katika macOS Archive Utility unaoruhusu kukwepa Gatekeeper (CVE-2022-32910)](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/)
+- [9] [Kisigino cha Achilles cha Gatekeeper: Kugundua udhaifu wa macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 - [10] [F-Secure: Ugunduzi wa njia ya kukwepa Gatekeeper (CVE-2023-27943)](https://blog.f-secure.com/discovery-of-gatekeeper-bypass-cve-2023-27943/)
-- [11] [Kupata na kuripoti exploit ya kukwepa Gatekeeper kwa msaada wa Mac Monitor](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
-- [12] [CODE BLUE 2023: Kukwepa mifumo ya usalama na faragha ya macOS — Kutoka Gatekeeper hadi System Integrity Protection (Koh Nakagawa)](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf)
+- [11] [Kugundua na kuripoti shambulio la kukwepa Gatekeeper kwa msaada wa Mac Monitor](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
+- [12] [CODE BLUE 2023: Kukwepa taratibu za usalama na faragha za macOS — kutoka Gatekeeper hadi System Integrity Protection (Koh Nakagawa)](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf)
 - [13] [Apple: Kuhusu maudhui ya usalama ya macOS Sonoma 14 (CVE-2023-41067)](https://support.apple.com/en-us/HT213940)
-- [14] [Apple Developer Forums: Kujaribu bidhaa iliyothibitishwa kwa notarization](https://developer.apple.com/forums/thread/130560)
-- [15] [Unit 42: Kukwepa Gatekeeper — Kufichua udhaifu katika mfumo wa usalama wa macOS](https://unit42.paloaltonetworks.com/gatekeeper-bypass-macos/)
+- [14] [Mijadala ya Wasanidi Programu wa Apple: Kujaribu bidhaa iliyothibitishwa kwa notarization](https://developer.apple.com/forums/thread/130560)
+- [15] [Unit 42: Kukwepa Gatekeeper — Kufichua udhaifu katika utaratibu wa usalama wa macOS](https://unit42.paloaltonetworks.com/gatekeeper-bypass-macos/)
 {{#include ../../../banners/hacktricks-training.md}}
