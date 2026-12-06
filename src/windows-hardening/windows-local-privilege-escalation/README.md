@@ -1100,6 +1100,10 @@ For a kernel-mode ring-buffer case with user-writable read/write registers, see 
 ../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
+{{#ref}}
+../../binary-exploitation/windows-kernel-exploitation/wnf-pipe-alpc-previousmode-exploitation.md
+{{#endref}}
+
 For race-condition bugs where the vulnerable call opens an attacker-controlled Object Manager path, deliberately slowing the lookup (using max-length components or deep directory chains) can stretch the window from microseconds to tens of microseconds:
 
 {{#ref}}

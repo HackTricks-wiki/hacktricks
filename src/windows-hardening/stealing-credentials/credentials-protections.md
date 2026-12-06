@@ -107,6 +107,8 @@ If you want to dump LSASS despite PPL, you have 3 main options:
 3. **Steal an existing LSASS handle** from another process that has it open (e.g., an AV process), then **duplicate it** into your process. This is the basis of the `pypykatz live lsa --method handledup` technique.
 4. **Abuse some privileged process** that will allow you to load arbitrary code into its address space or inside another privileged process, effectively bypassing the PPL restrictions. You can check an example of this in [bypassing-lsa-protection-in-userland](https://blog.scrt.ch/2021/04/22/bypassing-lsa-protection-in-userland/) or [https://github.com/itm4n/PPLdump](https://github.com/itm4n/PPLdump).
 
+A kernel memory-corruption path that flips the calling thread’s `PreviousMode` can also make a precise write to `EPROCESS.Protection`; the [WNF, pipe-attribute, and ALPC exploitation chain](../../binary-exploitation/windows-kernel-exploitation/wnf-pipe-alpc-previousmode-exploitation.md#extend-the-window-to-strip-a-protected-process) covers the prerequisite SYSTEM token write and LSASS dump workflow.<sup>[[12]](#references)</sup>
+
 **Check current status of LSA protection (PPL/PP) for LSASS**:
 
 ```bash
@@ -214,5 +216,6 @@ For more detailed information, consult the official [documentation](https://docs
 - [9] [Manage Windows Defender Credential Guard (Microsoft Learn)](https://docs.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage)
 - [10] [Protected Users Security Group (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
 - [11] [Appendix C: Protected Accounts and Groups in Active Directory (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)
+- [12] [Alexandre Borges - Exploitation Techniques | CVE-2024-30085 (Part 03), full research PDF](https://exploitreversing.com/wp-content/uploads/2026/04/exploit_reversing_09.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
