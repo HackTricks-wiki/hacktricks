@@ -431,6 +431,8 @@ Daher war es früher möglich, eine App auszuführen, damit Gatekeeper sie zwisc
 
 Das ist nun jedoch nicht mehr möglich, da macOS **Änderungen an Dateien** innerhalb von App-Paketen verhindert. Wenn du also den [Dirty-NIB](../macos-proces-abuse/macos-dirty-nib.md)-Angriff ausprobierst, wirst du feststellen, dass er sich nicht mehr ausnutzen lässt: Nachdem du die App ausgeführt hast, damit Gatekeeper sie zwischenspeichert, kannst du das Paket nicht mehr ändern. Und wenn du beispielsweise den Namen des Contents-Verzeichnisses wie im Exploit angegeben in NotCon änderst und anschließend die Hauptbinärdatei der App ausführst, damit Gatekeeper sie zwischenspeichert, wird ein Fehler ausgelöst und die App nicht ausgeführt.
 
+Für einen Dylib-Hijacking-Test mit einer heruntergeladenen App, bei dem externe relative Pfade erhalten bleiben müssen, siehe [symbolisch verknüpfte ausführbare Datei und App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Gatekeeper-Umgehungen
 
 Jede Möglichkeit, Gatekeeper zu umgehen (also den Nutzer dazu zu bringen, etwas herunterzuladen und auszuführen, obwohl Gatekeeper dies verhindern sollte), gilt als Sicherheitslücke in macOS. Dies sind einige CVEs für Techniken, mit denen Gatekeeper in der Vergangenheit umgangen werden konnte:
