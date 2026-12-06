@@ -431,6 +431,8 @@ Par conséquent, il était auparavant possible de lancer une app afin que Gateke
 
 Cependant, cela n’est désormais plus possible, car macOS **empêche la modification des fichiers** à l’intérieur des bundles d’applications. Ainsi, si vous tentez l’attaque [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md), vous constaterez qu’il n’est plus possible d’en tirer parti, car après avoir lancé l’app pour que Gatekeeper la mette en cache, vous ne pourrez pas modifier le bundle. Et si vous renommez, par exemple, le répertoire Contents en NotCon (comme indiqué dans l’exploit), puis lancez le binaire principal de l’app afin que Gatekeeper le mette en cache, une erreur se produira et l’app ne s’exécutera pas.
 
+Pour un test de détournement de dylib d’une application téléchargée qui dépend de la préservation des chemins relatifs externes, consultez [les exécutables symboliques et App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Contournements de Gatekeeper
 
 Toute méthode permettant de contourner Gatekeeper (amener l’utilisateur à télécharger quelque chose et à l’exécuter alors que Gatekeeper devrait l’en empêcher) est considérée comme une vulnérabilité de macOS. Voici quelques CVE attribués à des techniques ayant permis de contourner Gatekeeper par le passé :
