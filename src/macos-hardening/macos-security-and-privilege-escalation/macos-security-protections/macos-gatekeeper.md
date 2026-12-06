@@ -431,6 +431,8 @@ Do đó, trước đây có thể chạy một ứng dụng để Gatekeeper lư
 
 Tuy nhiên, hiện nay việc này không thể thực hiện được vì macOS **ngăn sửa đổi các tệp** bên trong gói ứng dụng. Vì vậy, nếu thử cuộc tấn công [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md), bạn sẽ thấy không thể khai thác nó nữa, vì sau khi chạy ứng dụng để Gatekeeper lưu thông tin vào bộ nhớ đệm, bạn sẽ không thể sửa đổi gói ứng dụng. Và nếu bạn đổi tên thư mục Contents, chẳng hạn thành NotCon (như được chỉ ra trong khai thác), rồi chạy tệp nhị phân chính của ứng dụng để Gatekeeper lưu thông tin vào bộ nhớ đệm, thao tác đó sẽ gây ra lỗi và ứng dụng sẽ không chạy.
 
+Để kiểm tra chiếm quyền dylib trên ứng dụng đã tải về, vốn phụ thuộc vào việc giữ nguyên các đường dẫn tương đối bên ngoài, hãy xem [tệp thực thi được liên kết tượng trưng và App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
+
 ## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Các cách vượt qua Gatekeeper
 
 Bất kỳ cách nào vượt qua Gatekeeper (khiến người dùng tải xuống một thứ gì đó rồi chạy nó trong khi Gatekeeper lẽ ra phải ngăn chặn) đều được xem là lỗ hổng trong macOS. Sau đây là một số CVE được gán cho các kỹ thuật từng cho phép vượt qua Gatekeeper:
