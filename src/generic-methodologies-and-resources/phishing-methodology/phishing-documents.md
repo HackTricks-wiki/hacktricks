@@ -359,7 +359,7 @@ Napomene
 Pogledajte i alate za steganografiju i tehnike izdvajanja:
 
 {{#ref}}
-../../stego/workflow/README.md#quick-triage-checklist-first-10-minutes
+../../stego/workflow/README.md#quick-triage-checklist
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="jsvbs-droppers--base64-powershell-staging"></span>JS/VBS dropperi → PowerShell priprema putem Base64 kodiranja

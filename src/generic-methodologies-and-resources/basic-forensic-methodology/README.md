@@ -1,33 +1,33 @@
-# Osnovna forenzička metodologija
+# <span class="translation-source-anchor" id="basic-forensic-methodology"></span>Основна форензичка методологија
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Kreiranje i montiranje slike
+## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Прављење и монтирање слике
 
 
 {{#ref}}
 ../../generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md
 {{#endref}}
 
-## Analiza malvera
+## <span class="translation-source-anchor" id="malware-analysis"></span>Analiza zlonamernog softvera
 
-Ovo **nije nužno prvi korak koji treba preduzeti nakon što dobijete sliku**. Ove tehnike analize malvera možete koristiti i nezavisno, ako imate datoteku, sliku sistema datoteka, sliku memorije, pcap... zato je dobro **imati ove postupke na umu**:
+Ово **није нужно први корак који треба предузети када већ имате слику**. Али ове технике анализе злонамерног софтвера можете користити и независно ако имате датотеку, слику система датотека, меморијску слику, PCAP... зато је добро да **имате ове поступке на уму**:
 
 
 {{#ref}}
 malware-analysis.md
 {{#endref}}
 
-## Pregled slike
+## <span class="translation-source-anchor" id="inspecting-an-image"></span>Преглед слике
 
-ako dobijete **forenzičku sliku** uređaja, možete početi da **analizirate particije i sistem datoteka** koji se koriste i da **oporavljate** potencijalno **zanimljive datoteke** (čak i obrisane). Saznajte kako na stranici:
+ако вам је дата **форензичка слика** уређаја, можете почети да **анализирате партиције и коришћени систем датотека** и да **опорављате** потенцијално **занимљиве датотеке** (чак и обрисане). Сазнајте како:
 
 
 {{#ref}}
 partitions-file-systems-carving/
 {{#endref}}
 
-U zavisnosti od korišćenog OS-a, pa čak i platforme, treba tražiti različite zanimljive artefakte:
+У зависности од оперативних система, па чак и платформе, треба тражити различите занимљиве артефакте:
 
 
 {{#ref}}
@@ -49,55 +49,57 @@ docker-forensics.md
 ios-backup-forensics.md
 {{#endref}}
 
-Za zaključan Android uređaj, načine pribavljanja podataka i kreiranje slike memorije pogledajte [Android forensics](android-forensics.md).
+За закључан Android уређај, начине прибављања података и прављење меморијске слике погледајте [форензику Android уређаја](android-forensics.md).
 
-## Detaljan pregled određenih tipova datoteka i softvera
+## <span class="translation-source-anchor" id="deep-inspection-of-specific-file-types-and-software"></span>Детаљан преглед одређених типова датотека и софтвера
 
-Ako imate veoma **sumnjivu** **datoteku**, u zavisnosti od **tipa datoteke i softvera** kojim je napravljena, može biti korisno nekoliko **trikova**.\
-Pročitajte sledeću stranicu da biste saznali neke zanimljive trikove:
+Ако имате веома **сумњиву** **датотеку**, онда, **у зависности од типа датотеке и софтвера** који ју је направио, може бити корисно применити неколико **трикова** .\
+Прочитајте следећу страницу да бисте сазнали неке занимљиве трикове:
 
 
 {{#ref}}
 specific-software-file-type-tricks/
 {{#endref}}
 
-Želim posebno da istaknem stranicu:
+За слику, аудио-запис, документ или другу опорављену датотеку у којој се можда крију подаци, користите [ток рада за почетну проверу стеганографије](../../stego/workflow/README.md#quick-triage-checklist) пре издвајања података специфичног за формат.
+
+Желим посебно да истакнем страницу:
 
 
 {{#ref}}
 specific-software-file-type-tricks/browser-artifacts.md
 {{#endref}}
 
-## Pregled dump-a memorije
+## <span class="translation-source-anchor" id="memory-dump-inspection"></span>Преглед меморијског дампа
 
 
 {{#ref}}
 memory-dump-analysis/
 {{#endref}}
 
-## Pregled pcap-a
+## <span class="translation-source-anchor" id="pcap-inspection"></span>Преглед PCAP-а
 
 
 {{#ref}}
 pcap-inspection/
 {{#endref}}
 
-## **Anti-forenzičke tehnike**
+## <span class="translation-source-anchor" id="anti-forensic-techniques"></span>**Антифорензичке технике**
 
-Imajte na umu da su možda korišćene anti-forenzičke tehnike:
+Имајте на уму могућу употребу антифорензичких техника:
 
 
 {{#ref}}
 anti-forensic-techniques.md
 {{#endref}}
 
-## Lov na pretnje
+## <span class="translation-source-anchor" id="threat-hunting"></span>Проактивно тражење претњи
 
 
 {{#ref}}
 file-integrity-monitoring.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
 {{#include ../../banners/hacktricks-training.md}}

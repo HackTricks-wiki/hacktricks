@@ -1,22 +1,22 @@
-# Alati za izdvajanje i oporavak datoteka/podataka
+# <span class="translation-source-anchor" id="filedata-carving--recovery-tools"></span>Alati za izdvajanje i oporavak datoteka/podataka
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Alati za izdvajanje i oporavak
+## <span class="translation-source-anchor" id="carving--recovery-tools"></span>Alati za izdvajanje i oporavak
 
-Uvek izdvajajte podatke iz **proverene kopije**, a ne sa originalnog uređaja. Pogledajte [Image Acquisition & Mount](../image-acquisition-and-mount.md) za postupke akvizicije samo za čitanje i hashiranja.
+Uvek izdvajajte **proverenu kopiju**, a ne originalni uređaj. Pogledajte [Preuzimanje slike i montiranje](../image-acquisition-and-mount.md) za postupke preuzimanja samo za čitanje i heširanja.
 
-Više alata na [https://github.com/Claudio-C/awesome-datarecovery](https://github.com/Claudio-C/awesome-datarecovery)
+Još alata u [https://github.com/Claudio-C/awesome-datarecovery](https://github.com/Claudio-C/awesome-datarecovery)
 
 ### Autopsy
 
-Najčešći alat koji se koristi u forenzici za izdvajanje datoteka iz slika je [**Autopsy**](https://www.autopsy.com/download/). Preuzmite ga, instalirajte i podesite da obradi datoteku kako bi pronašao „skrivene“ datoteke. Imajte na umu da je Autopsy napravljen za rad sa slikama diskova i drugim vrstama slika, ali ne i sa običnim datotekama.
+Najčešći alat koji se koristi u forenzici za izdvajanje datoteka iz slika je [**Autopsy**](https://www.autopsy.com/download/). Preuzmite ga, instalirajte i podesite da obradi datoteku kako bi pronašao „skrivene“ datoteke. Imajte na umu da je Autopsy napravljen za podršku slikama diskova i drugim vrstama slika, ali ne i običnim datotekama.
 
 ### Binwalk <a href="#binwalk" id="binwalk"></a>
 
-**Binwalk** je alat za analizu binarnih datoteka i pronalaženje ugrađenog sadržaja. **Binwalk v3** je ponovo napisana verzija u Rust-u sa automatskim izdvajanjem (`-e`), sirovim izdvajanjem poznatih i nepoznatih objekata (`-c`), rekurzivnim/Matryoshka skeniranjem (`-M`) i podesivim radnim nitima. Projekat preporučuje Docker verziju kada su potrebni svi eksterni alati za izdvajanje; `cargo install binwalk` instalira Rust CLI, ali ne i te eksterne zavisnosti.<sup>[[11]](#references)</sup>
+**Binwalk** je alat za analizu binarnih datoteka i pronalaženje ugrađenog sadržaja. **Binwalk v3** je ponovo napisana verzija u Rustu sa automatskim izdvajanjem (`-e`), sirovim izdvajanjem poznatih i nepoznatih objekata (`-c`), rekurzivnim/Matryoshka skeniranjem (`-M`) i podesivim nitima radnika. Projekat preporučuje Docker verziju kada su potrebni svi spoljašnji alati za izdvajanje; `cargo install binwalk` instalira Rust CLI, ali ne i te spoljašnje zavisnosti.<sup>[[11]](#references)</sup>
 
-**Korisne komande za v3**:
+**Korisne v3 komande**:
 
 ```bash
 cargo install binwalk                 # CLI only; install extractors separately
@@ -27,13 +27,13 @@ binwalk -Me -d extracted firmware.bin # Extract and recursively scan results
 binwalk -e -l results.json firmware.bin
 ```
 
-Legacy v2 recept `--dd='.*'` **nije** v3 ekvivalent za `-c`; kada koristite stare CTF/write-up komande, prvo proverite `binwalk --version`.<sup>[[11]](#references)</sup>
+Stari recept za v2 `--dd='.*'` **nije** ekvivalent v3 komande `-c`; pre korišćenja starih CTF/tekstova sa uputstvima proverite `binwalk --version`.<sup>[[11]](#references)</sup>
 
-⚠️  **Bezbednosna napomena** – Verzije **2.1.2b do 2.3.3** pogođene su ranjivošću **Path Traversal** (CVE-2022-4510); u bezbednosnom upozorenju nije navedena zakrpljena pip verzija. Izbegavajte izdvajanje nepouzdanih uzoraka pomoću pogođenih izdanja ili izolujte alat pomoću containera/neprivilegovanog UID-a.<sup>[[4]](#references)</sup>
+⚠️  **Bezbednosna napomena** – Verzije od **2.1.2b do 2.3.3** pogođene su ranjivošću **Path Traversal** (CVE-2022-4510); u bezbednosnom obaveštenju nije navedena zakrpljena pip verzija. Izbegavajte izdvajanje nepouzdanih uzoraka pogođenim izdanjima ili izolujte alat pomoću kontejnera/UID-a bez privilegija.<sup>[[4]](#references)</sup>
 
 ### Foremost
 
-Još jedan uobičajeni alat za pronalaženje skrivenih fajlova je **foremost**. Konfiguracioni fajl za foremost možete pronaći na `/etc/foremost.conf`. Ako želite da pretražite samo određene fajlove, uklonite oznaku komentara ispred njih. Ako ne uklonite nijednu oznaku komentara, foremost će pretraživati podrazumevano konfigurisane tipove fajlova.
+Još jedan uobičajen alat za pronalaženje skrivenih datoteka je **foremost**. Konfiguracionu datoteku programa foremost možete pronaći na `/etc/foremost.conf`. Ako želite da pretražite samo neke određene datoteke, uklonite oznaku komentara ispred njih. Ako ne uklonite oznaku komentara ni sa čim, foremost će pretraživati podrazumevano podešene tipove datoteka.
 
 ```bash
 sudo apt-get install foremost
@@ -43,16 +43,16 @@ foremost -v -i file.img -o output
 
 ### **Scalpel**
 
-**Scalpel** je još jedan alat koji se može koristiti za pronalaženje i izdvajanje **datoteka ugrađenih u datoteku**. U ovom slučaju, potrebno je da uklonite komentare iz redova za tipove datoteka koje želite da izdvoji u konfiguracionoj datoteci (_/etc/scalpel/scalpel.conf_).
+**Scalpel** je još jedan alat koji se može koristiti za pronalaženje i izdvajanje **datoteka ugrađenih u datoteku**. U tom slučaju, u konfiguracionoj datoteci (_/etc/scalpel/scalpel.conf_) moraćete da uklonite oznaku komentara ispred tipova datoteka koje želite da izdvoji.
 
 ```bash
 sudo apt-get install scalpel
 scalpel file.img -o output
 ```
 
-### <span class="translation-source-anchor" id="scalpel3-fragmented-carving"></span>Scalpel3 fragmentisano izdvajanje
+### <span class="translation-source-anchor" id="scalpel3-fragmented-carving"></span>Izdvajanje fragmentiranih datoteka pomoću Scalpel3
 
-Kada oporavak koji prvo koristi metapodatke i alati za izdvajanje uzastopnih podataka ne uspeju da oporave kompletne podeljene fajlove, **Scalpel3** može ponovo da sastavi podržane formate pomoću validatora fajlova/blokova. Reč je o drugačijoj bazi koda od prethodno pomenute zastarele komande `scalpel`. Najpre napravite potreban blockmap, koristeći **istu veličinu bloka** kao i za izdvajanje; kada je poznata, koristite veličinu klastera sistema datoteka iz `fsstat`, ili utvrdite opravdanu vrednost pre skeniranja slike particije. Pokrećite alat samo nad verifikovanom kopijom, a izlaz smestite na zaseban volumen.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
+Kada oporavak zasnovan na metapodacima i alati za izdvajanje uzastopnih podataka ne uspeju da oporave podeljene datoteke u celosti, **Scalpel3** može da ih ponovo sastavi u podržanim formatima koristeći validatore datoteka/blokova. Reč je o drugačijoj bazi koda od stare komande `scalpel` iznad. Prvo napravite potrebnu mapu blokova sa **istom veličinom bloka** koja se koristi za izdvajanje; ako je poznata, koristite veličinu klastera sistema datoteka iz `fsstat`, a u suprotnom utvrdite opravdanu vrednost pre skeniranja slike particije. Pokrećite alat samo nad proverenom kopijom, a izlaz sačuvajte na zasebnom volumenu.<sup>[[13]](#references)[[14]](#references)[[15]](#references)</sup>
 
 ```bash
 git clone https://github.com/nolaforensix/scalpel3-release.git
@@ -62,15 +62,15 @@ cd scalpel3-release && ./init_scalpel3.sh && cd src
   /evidence/partition.img /analysis/partition.blockmap
 ```
 
-Zamenite `4096` izabranom veličinom bloka. `-w` zadržava kandidate u stanju **PROMISING**, kao i validirane kandidate, a `-b` zapisuje blockvectors koji pomažu u proveri rekonstruisanih rasporeda. Datoteka u stanju PROMISING ili datoteka sa poznatom ekstenzijom nije dokaz potpunog oporavka; proverite sadržaj pre upotrebe.<sup>[[13]](#references)[[14]](#references)</sup> Da biste pronašli obrisane particije ili praznine pre izdvajanja podataka, pogledajte [Pronalaženje podataka izvan navedenih particija](./#finding-data-outside-listed-partitions).
+Zamenite `4096` izabranom veličinom bloka. `-w` zadržava kandidate u stanju **PROMISING** , kao i validirane kandidate, a `-b` zapisuje vektore blokova koji pomažu pri proveri rekonstruisanog rasporeda. Datoteka u stanju PROMISING, ili datoteka sa poznatom ekstenzijom, nije dokaz potpunog oporavka; proverite sadržaj pre upotrebe.<sup>[[13]](#references)[[14]](#references)</sup> Da biste pronašli obrisane particije ili praznine pre izdvajanja, pogledajte [Pronalaženje podataka izvan navedenih particija](./#finding-data-outside-listed-partitions).
 
 ### Bulk Extractor 2.x   
 
-Ovaj alat je deo Kali-ja, ali možete ga pronaći ovde: <https://github.com/simsong/bulk_extractor>
+Овај алат долази уз Kali, али га можете пронаћи овде: <https://github.com/simsong/bulk_extractor>
 
-Bulk Extractor može da skenira sliku dokaza i izdvoji **pcap fragmente**, **mrežne artefakte (URL-ove, domene, IP adrese, MAC adrese, e-adrese)** i mnoge druge objekte **paralelno, koristeći više skenera**.
+Bulk Extractor може да скенира форензичку слику и издвоји **pcap фрагменте**, **мрежне артефакте (URL-ове, домене, IP адресе, MAC адресе, е-пошту)** и многе друге објекте **паралелно, помоћу више скенера**.
 
-Izdanje v2.1.1 dokumentuje izgradnju pomoću Autotools-a i postavku `-S jpeg_carve_mode=2` za izdvajanje svih uzastopnih JPEG-ova.<sup>[[2]](#references)</sup>
+Издање v2.1.1 документује изградњу помоћу Autotools-а и поставку `-S jpeg_carve_mode=2` за издвајање свих непрекидних JPEG слика.<sup>[[2]](#references)</sup>
 
 ```bash
 # Build from source – v2.1.1 (April 2024) requires C++17
@@ -85,19 +85,19 @@ sudo make install
 bulk_extractor -o out_folder -S jpeg_carve_mode=2 /evidence/disk.img
 ```
 
-Priloženi `bulk_diff.py` upoređuje dva pokretanja alata bulk_extractor, dok `bulk_extractor_reader.py` čita izveštaje i datoteke sa funkcijama.<sup>[[3]](#references)</sup>
+Приложени `bulk_diff.py` упоређује два покретања програма bulk_extractor, док `bulk_extractor_reader.py` чита извештај и датотеке са пронађеним карактеристикама.<sup>[[3]](#references)</sup>
 
 ### PhotoRec
 
-Možete ga pronaći na <https://www.cgsecurity.org/wiki/TestDisk_Download>
+Можете га пронаћи на <https://www.cgsecurity.org/wiki/TestDisk_Download>
 
-Dolazi sa GUI i CLI verzijama. Možete da izaberete **tipove datoteka** koje želite da PhotoRec traži.
+Доступан је у верзијама са графичким интерфејсом и интерфејсом командне линије. Можете да изаберете **типове датотека** које желите да PhotoRec тражи.
 
-![Pokrenite svaki skener, agresivno izdvojte JPEG-ove i generišite bodyfile - PhotoRec: Dolazi sa GUI i CLI verzijama. Možete da izaberete tipove datoteka koje želite da PhotoRec traži](<../../../images/image (242).png>)
+![Покрените сваки скенер, интензивно издвајајте JPEG слике и генеришите bodyfile – PhotoRec: Доступан је у верзијама са графичким интерфејсом и интерфејсом командне линије. Можете да изаберете типове датотека које желите да PhotoRec тражи](<../../../images/image (242).png>)
 
-### The Sleuth Kit `tsk_recover` (prvo metapodaci)
+### <span class="translation-source-anchor" id="the-sleuth-kit-tsk_recover-metadata-first"></span>The Sleuth Kit `tsk_recover` (прво метаподаци)
 
-Pre izdvajanja na osnovu sirovih potpisa, pokušajte sa oporavkom koji uzima u obzir sistem datoteka, ako se metapodaci volumena i dalje mogu parsirati. `tsk_recover` podrazumevano izvozi samo nedodeljene datoteke; `-a` bira dodeljene datoteke, a `-e` izvozi obe vrste. Za sliku celog diska, prosledite `-o` **početni sektor** particije iz `mmls` (nemojte ga pretvarati u bajtove). Ako je ulaz već slika particije, izostavite `-o`.<sup>[[12]](#references)</sup>
+Пре издвајања на основу сирових потписа, покушајте са опоравком који узима у обзир систем датотека, ако су метаподаци волумена и даље читљиви. `tsk_recover` подразумевано извози само недодељене датотеке; `-a` бира додељене датотеке, а `-e` извози обе врсте. За слику целог диска, проследите **почетни сектор** партиције из команде `mmls` опцији `-o` (немојте га претварати у бајтове). Ако је улаз већ слика партиције, изоставите `-o`.<sup>[[12]](#references)</sup>
 
 ```bash
 sudo apt install sleuthkit
@@ -107,11 +107,11 @@ tsk_recover -o 2048 disk.img recovered-deleted/
 tsk_recover -e -o 2048 disk.img recovered-all/
 ```
 
-Ovaj prolaz može da sačuva nazive i putanje izvedene iz sistema datoteka, što carving zaglavlja/podnožja ne može; zatim pokrenite Foremost, Scalpel ili PhotoRec za stavke čiji metapodaci nedostaju ili su neupotrebljivi.<sup>[[12]](#references)</sup>
+Овим пролазом могу да се сачувају имена и путање изведени из система датотека, које издвајање на основу заглавља и подножја не може да сачува; затим покрените Foremost, Scalpel или PhotoRec за ставке чији метаподаци недостају или нису употребљиви.<sup>[[12]](#references)</sup>
 
-### ddrescue + ddrescueview (pravljenje image-a nestabilnih diskova)
+### <span class="translation-source-anchor" id="ddrescue--ddrescueview-imaging-failing-drives"></span>ddrescue + ddrescueview (прављење слика дискова у квару)
 
-Kada je fizički disk nestabilan, najbolje je prvo **napraviti njegov image**, a alate za carving pokretati samo nad image-om. `ddrescue` (GNU projekat) namenjen je pouzdanom kopiranju oštećenih diskova uz vođenje evidencije o nečitljivim sektorima.
+Када је физички диск нестабилан, препоручљиво је да га **прво снимите у датотеку слике** и алате за издвајање покрећете само над том сликом. `ddrescue` (пројекат GNU) усредсређен је на поуздано копирање неисправних дискова уз бележење сектора који се не могу прочитати.
 
 ```bash
 sudo apt install gddrescue ddrescueview   # On Debian-based systems
@@ -124,11 +124,11 @@ sudo ddrescue -d -r3 /dev/sdX suspect.img suspect.log
  ddrescueview suspect.log
 ```
 
-Opcija **`--cluster-size`** određuje koliko se sektora kopira odjednom; manje vrednosti mogu pomoći kod sporih diskova.<sup>[[7]](#references)</sup>
+Опција **`--cluster-size`** одређује колико се сектора копира одједном; мање вредности могу помоћи код спорих дискова.<sup>[[7]](#references)</sup>
 
-### Extundelete / Ext4magic (vraćanje obrisanih EXT 3/4 fajlova)
+### <span class="translation-source-anchor" id="extundelete--ext4magic-ext-34-undelete"></span>Extundelete / Ext4magic (опоравак обрисаних датотека у EXT 3/4)
 
-Ako je izvorni fajl-sistem zasnovan na Linux EXT-u, možda ćete moći da oporavite nedavno obrisane fajlove **bez potpunog carvinga**; ovi alati zasnovani na dnevniku rade na odmontiranom fajl-sistemu ili slici samo za čitanje.<sup>[[8]](#references)[[9]](#references)</sup>
+Ако је изворни систем датотека заснован на Linux EXT-у, можда ћете моћи да опоравите недавно обрисане датотеке **без потпуног издвајања**; ови алати засновани на журналу раде са демонтираним системом датотека или сликом само за читање.<sup>[[8]](#references)[[9]](#references)</sup>
 
 ```bash
 # Attempt journal-based undelete (metadata must still be present)
@@ -138,70 +138,72 @@ extundelete disk.img --restore-all
 ext4magic disk.img -M -d ./recovered
 ```
 
-> **Napomena o kompatibilnosti** – ext4magic je napušten; na stranici projekta se upozorava da savremeni sistemi datoteka više nisu kompatibilni s njim.<sup>[[10]](#references)</sup>
+> **Напомена о компатибилности** – ext4magic се више не одржава; на страници пројекта упозоравају да садашњи системи датотека више нису компатибилни са њим.<sup>[[10]](#references)</sup>
 
-> 🛈 Ako je sistem datoteka montiran nakon brisanja, blokovi podataka su možda već ponovo iskorišćeni – u tom slučaju je i dalje potrebno pravilno carving-ovanje (Foremost/Scalpel).
+> 🛈 Ако је систем датотека био монтиран након брисања, блокови података су можда већ поново употребљени – у том случају је и даље потребно одговарајуће издвајање (Foremost/Scalpel).
 
 ### binvis
 
-Pogledajte [kod](https://code.google.com/archive/p/binvis/) i [alat na veb-stranici](https://binvis.io/#/).
+Погледајте [изворни код](https://code.google.com/archive/p/binvis/) и [веб-алатку](https://binvis.io/#/).
 
-#### Funkcije alata BinVis
+#### <span class="translation-source-anchor" id="features-of-binvis"></span>Функције програма BinVis
 
-- Vizuelni i aktivni **pregledač strukture**
-- Više prikaza za različite tačke fokusa
+- Vizuelni i interaktivni **pregledač strukture**
+- Više dijagrama za različite tačke fokusa
 - Fokusiranje na delove uzorka
-- **Pregled stringova i resursa**, npr. u PE ili ELF izvršnim datotekama
-- Dobijanje **obrazaca** za kriptoanalizu datoteka
-- **Otkrivanje** algoritama za pakovanje ili kodiranje
+- **Uočavanje nizova i resursa**, npr. u PE ili ELF izvršnim datotekama
+- Pronalaženje **obrazaca** u datotekama za kriptoanalizu
+- **Uočavanje** algoritama za pakovanje ili kodiranje
 - **Prepoznavanje** steganografije na osnovu obrazaca
 - **Vizuelno** poređenje binarnih datoteka
 
-BinVis je odlična **polazna tačka za upoznavanje s nepoznatom metom** u scenariju black-box testiranja.
+BinVis je odlična **polazna tačka za upoznavanje s nepoznatom metom** u scenariju analize crne kutije.
 
-## Alati za specifične vrste carving-a podataka
+Nakon oporavka sumnjive datoteke, pratite [tok trijaže steganografije](../../../stego/workflow/README.md#quick-triage-checklist) da biste razlikovali ugrađene datoteke ili dodate bajtove od skrivanja na nivou sadržaja.
+
+## <span class="translation-source-anchor" id="specific-data-carving-tools"></span>Posebni alati za izdvajanje podataka
 
 ### FindAES
 
-Traži AES ključeve pretragom njihovih rasporeda ključeva. Može da pronađe ključeve dužine 128, 192 i 256 bita, poput onih koje koriste TrueCrypt i BitLocker.
+Pretražuje AES ključeve tražeći njihove rasporede ključeva. Može da pronađe ključeve dužine 128, 192 i 256 bita, poput onih koje koriste TrueCrypt i BitLocker.
 
 Preuzmite [ovde](https://sourceforge.net/projects/findaes/).
 
-### YARA-X (trijaža izdvojenih artefakata)
+### <span class="translation-source-anchor" id="yara-x-triaging-carved-artefacts"></span>YARA-X (trijaža izdvojenih artefakata)
 
-[YARA-X](https://github.com/VirusTotal/yara-x) je Rust verzija YARA-e predstavljena 2024. godine; VirusTotal navodi da se neka pravila sa regularnim izrazima i složenim petljama mogu izvršavati znatno brže.<sup>[[5]](#references)</sup> Njegov CLI se zove `yr`, a komanda `scan` podržava rekurzivna skeniranja, podešavanje broja niti i izlazne metapodatke.<sup>[[6]](#references)</sup>
+[YARA-X](https://github.com/VirusTotal/yara-x) je prerađena verzija YARA-e napisana u Rustu, predstavljena 2024. godine; VirusTotal navodi da se neka pravila sa regularnim izrazima i složenim petljama mogu izvršavati znatno brže.<sup>[[5]](#references)</sup> Njegov CLI se zove `yr`, a komanda `scan` podržava rekurzivna skeniranja, podešavanje broja niti i ispis metapodataka.<sup>[[6]](#references)</sup>
 
 ```bash
 # Scan every carved object produced by bulk_extractor
 yr scan --recursive --threads 8 --print-meta rules/index.yar out_folder/
 ```
 
-## Dodatni alati
+## <span class="translation-source-anchor" id="complementary-tools"></span>Dodatni alati
 
-Možete da koristite [**viu** ](https://github.com/atanunq/viu)za prikazivanje slika iz terminala.  \
-Možete da koristite Linux alat komandne linije **pdftotext** za pretvaranje PDF-a u tekst i njegovo čitanje.
-
-
+Možete koristiti [**viu** ](https://github.com/atanunq/viu)za prikazivanje slika u terminalu.  \
+Možete koristiti alat komandne linije za Linux **pdftotext** da biste pretvorili PDF u tekst i pročitali ga.
 
 
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Beleške o izdanju Autopsy 4.21](https://github.com/sleuthkit/autopsy/releases/tag/autopsy-4.21.0)
-- [2] [bulk_extractor v2.1.1 README](https://github.com/simsong/bulk_extractor/blob/v2.1.1/README.md)
+- [2] [README za bulk_extractor v2.1.1](https://github.com/simsong/bulk_extractor/blob/v2.1.1/README.md)
 - [3] [README za Python alate bulk_extractor](https://raw.githubusercontent.com/simsong/bulk_extractor/v2.1.1/python/README.txt)
-- [4] [Path traversal u binwalk (CVE-2022-4510) - GitHub Advisory Database](https://github.com/advisories/GHSA-3cm8-v4mc-gppg)
+- [4] [Path traversal u binwalk-u (CVE-2022-4510) - GitHub Advisory Database](https://github.com/advisories/GHSA-3cm8-v4mc-gppg)
 - [5] [YARA je mrtav, živeo YARA-X - VirusTotal Blog](https://blog.virustotal.com/2024/05/yara-is-dead-long-live-yara-x.html)
-- [6] [YARA-X CLI komande](https://virustotal.github.io/yara-x/docs/cli/commands/)
-- [7] [GNU ddrescue priručnik](https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html)
+- [6] [YARA-X CLI команде](https://virustotal.github.io/yara-x/docs/cli/commands/)
+- [7] [Приручник за GNU ddrescue](https://www.gnu.org/software/ddrescue/manual/ddrescue_manual.html)
 - [8] [extundelete](https://extundelete.sourceforge.net/)
-- [9] [ext4magic priručnik](https://ext4magic.sourceforge.net/manpage_en.html)
-- [10] [Status projekta ext4magic](https://sourceforge.net/projects/ext4magic/)
-- [11] [Binwalk v3 README](https://github.com/ReFirmLabs/binwalk/blob/master/README.md)
-- [12] [The Sleuth Kit: priručnik za tsk_recover](https://sleuthkit.org/sleuthkit/man/tsk_recover.html)
-- [13] [Scalpel3 README](https://github.com/nolaforensix/scalpel3-release/blob/main/README.md)
-- [14] [Scalpel3 priručnik](https://github.com/nolaforensix/scalpel3-release/blob/main/man/scalpel3.1)
-- [15] [Scalpel3 testni workflow](https://github.com/nolaforensix/scalpel3-release/blob/main/src/TESTS/cmdline.test)
+- [9] [Приручник за ext4magic](https://ext4magic.sourceforge.net/manpage_en.html)
+- [10] [Статус пројекта ext4magic](https://sourceforge.net/projects/ext4magic/)
+- [11] [Binwalk v3: README](https://github.com/ReFirmLabs/binwalk/blob/master/README.md)
+- [12] [The Sleuth Kit: приручник за tsk_recover](https://sleuthkit.org/sleuthkit/man/tsk_recover.html)
+- [13] [Scalpel3: README](https://github.com/nolaforensix/scalpel3-release/blob/main/README.md)
+- [14] [Приручник за Scalpel3](https://github.com/nolaforensix/scalpel3-release/blob/main/man/scalpel3.1)
+- [15] [Scalpel3: ток рада за тестирање](https://github.com/nolaforensix/scalpel3-release/blob/main/src/TESTS/cmdline.test)
 {{#include ../../../banners/hacktricks-training.md}}
