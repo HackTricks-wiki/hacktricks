@@ -1,28 +1,28 @@
-# Робочий процес стеганографії
+# <span class="translation-source-anchor" id="stego-workflow"></span>Робочий процес стеганографічного аналізу
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Більшість завдань зі стеганографії швидше розв’язуються завдяки систематичному первинному аналізу, ніж випадковому підбору інструментів.
+Більшість завдань зі стеганографії розв’язуються швидше завдяки систематичному аналізу, а не випадковому перебору інструментів.
 
-## Основний процес
+## <span class="translation-source-anchor" id="core-flow"></span>Основний алгоритм
 
-### Контрольний список для швидкого первинного аналізу
+### <span class="translation-source-anchor" id="quick-triage-checklist"></span>Короткий контрольний список для первинного аналізу
 
 Мета — швидко відповісти на два запитання:
 
-1. Який справжній контейнер/формат?
-2. Де міститься payload: у метаданих, дописаних байтах, вбудованих файлах чи у вмісті?
+1. Який насправді контейнер або формат?
+2. Де міститься корисне навантаження: у метаданих, доданих байтах, вбудованих файлах чи стеганографічному вмісті?
 
-#### 1) Визначте контейнер
+#### <span class="translation-source-anchor" id="1-identify-the-container"></span>1) Визначте контейнер
 
 ```bash
 file target
 ls -lah target
 ```
 
-Якщо `file` і розширення не збігаються, перевірте сигнатуру, а не довіряйте суфіксу. `file` також використовує евристики, і його можуть ввести в оману некоректні або поліглотні дані. За потреби розглядайте поширені формати як контейнери (наприклад, документи OOXML є ZIP-пакетами).<sup>[[2]](#references)</sup>
+Якщо `file` і розширення не збігаються, перевірте сигнатуру, а не покладайтеся на суфікс. `file` також використовує евристики, тому його можуть збити з пантелику некоректні або поліглотні дані. За потреби розглядайте поширені формати як контейнери (наприклад, документи OOXML є ZIP-пакетами).<sup>[[2]](#references)</sup>
 
-#### 2) Пошук метаданих і очевидних рядків
+#### <span class="translation-source-anchor" id="2-look-for-metadata-and-obvious-strings"></span>2) Перевірте метадані й очевидні рядки
 
 ```bash
 exiftool target
@@ -37,31 +37,33 @@ strings -e l -n 6 target | head
 strings -e b -n 6 target | head
 ```
 
-#### 3) Перевірте дописані дані / вбудовані файли
+#### <span class="translation-source-anchor" id="3-check-for-appended-data--embedded-files"></span>3) Перевірте, чи є додані дані або вбудовані файли
 
 ```bash
 binwalk target
 binwalk -e target
 ```
 
-Якщо витягування не вдається, але виявлено сигнатури, вручну виріжте ділянки за зміщеннями за допомогою `dd` і повторно запустіть `file` для вирізаної ділянки.
+Якщо вилучення не вдалося, але виявлено сигнатури, вручну виріжте дані за зсувами за допомогою `dd` і повторно запустіть `file` для вирізаного фрагмента.
 
-#### 4) Якщо це зображення
+Якщо початковий матеріал — образ диска, а не відновлений файл, спершу скористайтеся [криміналістичними інструментами для вирізання та відновлення файлів](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md), щоб відновити файли-кандидати; потім продовжте цей робочий процес для кожного файлу.
+
+#### <span class="translation-source-anchor" id="4-if-image"></span>4) Якщо це зображення
 
 - Перевірте аномалії: `magick identify -verbose file`
-- Якщо це PNG/BMP, переберіть bit-plane/LSB: `zsteg -a file.png`
+- Для PNG/BMP перегляньте бітові площини та молодші біти (LSB): `zsteg -a file.png`
 - Перевірте структуру PNG: `pngcheck -v file.png`
-- Використовуйте візуальні фільтри (Stegsolve / StegoVeritas), якщо вміст може стати видимим після перетворення каналів/площин
+- Якщо вміст може виявитися після перетворення каналів або площин, застосуйте візуальні фільтри (Stegsolve / StegoVeritas).
 
-#### 5) Якщо це аудіо
+#### <span class="translation-source-anchor" id="5-if-audio"></span>5) Якщо це аудіо
 
-- Спершу побудуйте спектрограму (Sonic Visualiser)
-- Декодуйте/перевірте потоки: `ffmpeg -v info -i file -f null -`
-- Якщо аудіо нагадує структуровані тони, перевірте декодування DTMF
+- Спершу перегляньте спектрограму (Sonic Visualiser).
+- Декодуйте потоки або перевірте їх: `ffmpeg -v info -i file -f null -`
+- Якщо аудіо нагадує структуровані тони, спробуйте декодувати DTMF.
 
-### Основні інструменти
+### <span class="translation-source-anchor" id="bread-and-butter-tools"></span>Основні інструменти
 
-Вони виявляють поширені випадки на рівні контейнера: корисні дані в метаданих, додані байти та вбудовані файли, замасковані розширенням.<sup>[[1]](#references)[[3]](#references)</sup>
+Вони допомагають виявляти найпоширеніші випадки на рівні контейнерів: метадані, дописані байти та вбудовані файли, замасковані розширенням.<sup>[[1]](#references)[[3]](#references)</sup>
 
 #### Binwalk
 
@@ -71,7 +73,7 @@ binwalk -e file
 binwalk --dd '.*' file
 ```
 
-Repo: https://github.com/ReFirmLabs/binwalk
+Репозиторій: https://github.com/ReFirmLabs/binwalk
 
 #### Foremost
 
@@ -88,7 +90,7 @@ exiftool file
 exiv2 file
 ```
 
-#### файл / рядки
+#### file / strings
 
 ```bash
 file file
@@ -101,13 +103,13 @@ strings -n 6 file
 cmp original.jpg stego.jpg -b -l
 ```
 
-### Контейнери, дописані дані та поліглотні трюки
+### <span class="translation-source-anchor" id="containers-appended-data-and-polyglot-tricks"></span>Контейнери, дописані дані та поліглотні трюки
 
-У багатьох завданнях зі стеганографії є зайві байти після коректного файла або вбудовані архіви, замасковані розширенням.
+У багатьох стеганографічних завданнях трапляються зайві байти після коректного файла або вбудовані архіви, замасковані розширенням.
 
-#### Дописані дані
+#### <span class="translation-source-anchor" id="appended-payloads"></span>Дописані дані
 
-Багато форматів ігнорують кінцеві байти. До контейнера зображення/аудіо можна дописати ZIP/PDF/скрипт.
+Багато форматів ігнорують кінцеві байти. До контейнера зображення чи аудіо можна дописати ZIP, PDF або скрипт.
 
 Швидкі перевірки:
 
@@ -116,22 +118,22 @@ binwalk file
 tail -c 200 file | xxd
 ```
 
-Якщо відомий зсув, виріжте дані за допомогою `dd`:
+Якщо відоме зміщення, витягніть дані за допомогою `dd`:
 
 ```bash
 dd if=file of=carved.bin bs=1 skip=<offset>
 file carved.bin
 ```
 
-#### Магічні байти
+#### <span class="translation-source-anchor" id="magic-bytes"></span>Сигнатурні байти
 
-Якщо `file` не може визначити тип файлу, знайдіть магічні байти за допомогою `xxd` і порівняйте їх із відомими сигнатурами:
+Якщо `file` не може визначити формат, пошукайте сигнатурні байти за допомогою `xxd` і порівняйте їх із відомими сигнатурами:
 
 ```bash
 xxd -g 1 -l 32 file
 ```
 
-#### Zip-in-disguise
+#### <span class="translation-source-anchor" id="zip-in-disguise"></span>Замаскований ZIP
 
 Спробуйте `7z` і `unzip`, навіть якщо розширення не вказує на ZIP:
 
@@ -140,36 +142,36 @@ xxd -g 1 -l 32 file
 unzip -l file
 ```
 
-### Незвичні випадки поруч зі stego
+### <span class="translation-source-anchor" id="near-stego-oddities"></span>Дивні суміжні випадки
 
-Швидкі посилання на шаблони, які часто трапляються поруч зі stego (QR-коди з двійкових даних, шрифт Брайля тощо).
+Корисні посилання на способи, які часто трапляються поруч зі стеганографією (QR-коди з двійкових даних, шрифт Брайля тощо).
 
-#### QR-коди з двійкових даних
+#### <span class="translation-source-anchor" id="qr-codes-from-binary"></span>QR-коди з двійкових даних
 
-Якщо довжина блоба є повним квадратом, він може містити необроблені пікселі зображення або QR-коду.
+Якщо довжина двійкового блока є повним квадратом, це можуть бути необроблені пікселі зображення або QR-коду.
 
 ```python
 import math
 math.isqrt(2500)  # 50
 ```
 
-Помічник перетворення двійкового коду на зображення:
+Інструмент для перетворення двійкових даних на зображення:
 
-- Помічник dCode для перетворення двійкового коду на зображення.<sup>[[5]](#references)</sup>
+- Двійковий аналізатор зображень dCode.<sup>[[5]](#references)</sup>
 
-#### Шрифт Брайля
+#### <span class="translation-source-anchor" id="braille"></span>Шрифт Брайля
 
 - Перекладач шрифту Брайля Branah.<sup>[[6]](#references)</sup>
 
-Щоб ознайомитися з ширшими добірками утиліт для стеганографії та ресурсів для конкретних технік, перегляньте stego-toolkit і добірку 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
+Більше збірок утиліт для стеганографії та ресурсів, присвячених окремим методам, дивіться в комплектному наборі інструментів для стеганографії та кураторському списку 0xRick.<sup>[[1]](#references)[[7]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [DominicBreuker/stego-toolkit — Docker-образ із найпопулярнішими інструментами стеганографії](https://github.com/DominicBreuker/stego-toolkit)
-- [2] [Daston та ін. — специфікація ECMA-376 Open Packaging Conventions](https://ecma-international.org/publications-and-standards/standards/ecma-376/)
+- [1] [DominicBreuker/stego-toolkit — Docker-образ із найпопулярнішими інструментами стеганографії в одному комплекті](https://github.com/DominicBreuker/stego-toolkit)
+- [2] [Daston та ін. — ECMA-376 Open Packaging Conventions](https://ecma-international.org/publications-and-standards/standards/ecma-376/)
 - [3] [ReFirmLabs/binwalk](https://github.com/ReFirmLabs/binwalk)
 - [4] [korczis/foremost](https://github.com/korczis/foremost)
-- [5] [dCode — зображення з двійкового коду](https://www.dcode.fr/binary-image)
+- [5] [dCode — двійковий аналізатор зображень](https://www.dcode.fr/binary-image)
 - [6] [Branah — перекладач шрифту Брайля](https://www.branah.com/braille-translator)
 - [7] [0xRick — ресурси зі стеганографії](https://0xrick.github.io/lists/stego/)
 
