@@ -1,33 +1,33 @@
-# macOS Gatekeeper / Quarantine / XProtect
+# <span class="translation-source-anchor" id="macos-gatekeeper--quarantine--xprotect"></span>macOS Gatekeeper / Quarantena / XProtect
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 
 ## Gatekeeper
 
-**Gatekeeper** è una funzionalità di sicurezza sviluppata per i sistemi operativi Mac, progettata per garantire che gli utenti **eseguano solo software attendibile** sui propri sistemi. Funziona **convalidando il software** che un utente scarica e tenta di aprire da **fonti esterne all'App Store**, come un'app, un plug-in o un pacchetto di installazione.
+**Gatekeeper** è una funzionalità di sicurezza sviluppata per i sistemi operativi Mac, progettata per garantire che gli utenti **eseguano solo software attendibile** sui propri sistemi. Funziona **verificando il software** che un utente scarica e tenta di aprire da **fonti esterne all’App Store**, ad esempio un’app, un plug-in o un pacchetto d’installazione.
 
-Il meccanismo chiave di Gatekeeper è il processo di **verifica**. Controlla se il software scaricato è **firmato da uno sviluppatore riconosciuto**, garantendone l'autenticità. Inoltre, verifica che il software sia **stato notarizzato da Apple**, confermando che è privo di contenuti dannosi noti e che non è stato manomesso dopo la notarizzazione.
+Il meccanismo chiave di Gatekeeper consiste nel processo di **verifica** . Controlla se il software scaricato è **firmato da uno sviluppatore riconosciuto**, garantendone l’autenticità. Inoltre, verifica che il software sia **stato autenticato da Apple**, confermando che non contenga contenuti dannosi noti e che non sia stato manomesso dopo l’autenticazione.
 
-Inoltre, Gatekeeper rafforza il controllo e la sicurezza degli utenti **chiedendo loro di approvare l'apertura** del software scaricato al primo avvio. Questa misura di protezione aiuta a impedire agli utenti di eseguire inavvertitamente codice eseguibile potenzialmente dannoso, scambiandolo per un file di dati innocuo.
+Inoltre, Gatekeeper rafforza il controllo e la sicurezza degli utenti **chiedendo loro di approvare l’apertura** del software scaricato al primo utilizzo. Questa protezione aiuta a evitare che gli utenti eseguano inavvertitamente codice eseguibile potenzialmente dannoso, scambiandolo per un innocuo file di dati.
 
-### Firme delle applicazioni
+### <span class="translation-source-anchor" id="application-signatures"></span>Firme delle applicazioni
 
-Le firme delle applicazioni, note anche come firme del codice, sono una componente fondamentale dell'infrastruttura di sicurezza di Apple. Servono a **verificare l'identità dell'autore del software** (lo sviluppatore) e a garantire che il codice non sia stato manomesso dall'ultima firma.
+Le firme delle applicazioni, dette anche firme del codice, sono una componente fondamentale dell’infrastruttura di sicurezza di Apple. Vengono utilizzate per **verificare l’identità dell’autore del software** (lo sviluppatore) e per garantire che il codice non sia stato manomesso dall’ultima volta che è stato firmato.
 
 Ecco come funziona:
 
-1. **Firma dell'applicazione:** quando uno sviluppatore è pronto a distribuire la propria applicazione, la **firma usando una chiave privata**. Questa chiave privata è associata a un **certificato che Apple rilascia allo sviluppatore** quando si iscrive all'Apple Developer Program. Il processo di firma consiste nel creare un hash crittografico di tutte le parti dell'app e nel cifrare questo hash con la chiave privata dello sviluppatore.
-2. **Distribuzione dell'applicazione:** l'applicazione firmata viene quindi distribuita agli utenti insieme al certificato dello sviluppatore, che contiene la chiave pubblica corrispondente.
-3. **Verifica dell'applicazione:** quando un utente scarica e tenta di eseguire l'applicazione, il sistema operativo del Mac usa la chiave pubblica contenuta nel certificato dello sviluppatore per decifrare l'hash. Ricalcola quindi l'hash in base allo stato corrente dell'applicazione e lo confronta con quello decifrato. Se i due hash corrispondono, significa che **l'applicazione non è stata modificata** da quando lo sviluppatore l'ha firmata e il sistema ne consente l'esecuzione.
+1. **Firmare l’applicazione:** quando uno sviluppatore è pronto a distribuire la propria applicazione, la **firma usando una chiave privata**. Questa chiave privata è associata a un **certificato che Apple rilascia allo sviluppatore** quando si iscrive all’Apple Developer Program. Il processo di firma consiste nel creare un hash crittografico di tutte le parti dell’app e nel crittografare questo hash con la chiave privata dello sviluppatore.
+2. **Distribuire l’applicazione:** l’applicazione firmata viene quindi distribuita agli utenti insieme al certificato dello sviluppatore, che contiene la corrispondente chiave pubblica.
+3. **Verificare l’applicazione:** quando un utente scarica e tenta di eseguire l’applicazione, il sistema operativo del Mac usa la chiave pubblica contenuta nel certificato dello sviluppatore per decrittografare l’hash. Ricalcola quindi l’hash in base allo stato attuale dell’applicazione e lo confronta con l’hash decrittografato. Se corrispondono, significa che **l’applicazione non è stata modificata** da quando lo sviluppatore l’ha firmata e il sistema ne consente l’esecuzione.
 
-Le firme delle applicazioni sono una parte essenziale della tecnologia Gatekeeper di Apple. Quando un utente tenta di **aprire un'applicazione scaricata da internet**, Gatekeeper ne verifica la firma. Se l'applicazione è firmata con un certificato rilasciato da Apple a uno sviluppatore conosciuto e il codice non è stato manomesso, Gatekeeper ne consente l'esecuzione. In caso contrario, blocca l'applicazione e avvisa l'utente.
+Le firme delle applicazioni sono una parte essenziale della tecnologia Gatekeeper di Apple. Quando un utente tenta di **aprire un’applicazione scaricata da Internet**, Gatekeeper ne verifica la firma. Se è firmata con un certificato rilasciato da Apple a uno sviluppatore conosciuto e il codice non è stato manomesso, Gatekeeper consente l’esecuzione dell’applicazione. In caso contrario, blocca l’applicazione e avvisa l’utente.
 
-A partire da macOS Catalina, **Gatekeeper controlla anche se l'applicazione è stata notarizzata** da Apple, aggiungendo un ulteriore livello di sicurezza. Il processo di notarizzazione verifica la presenza di problemi di sicurezza noti e codice dannoso nell'applicazione; se i controlli vengono superati, Apple aggiunge un ticket all'applicazione, che Gatekeeper può verificare.
+A partire da macOS Catalina, **Gatekeeper verifica anche se l’applicazione è stata autenticata** da Apple, aggiungendo un ulteriore livello di sicurezza. Il processo di autenticazione verifica la presenza nell’applicazione di problemi di sicurezza noti e codice dannoso; se i controlli vengono superati, Apple aggiunge all’applicazione un ticket che Gatekeeper può verificare.
 
-#### Verifica delle firme
+#### <span class="translation-source-anchor" id="check-signatures"></span>Verifica delle firme
 
-Quando esamini un **campione di malware**, dovresti sempre **verificare la firma** del binario, poiché lo **sviluppatore** che lo ha firmato potrebbe essere già **associato** a **malware**.
+Quando analizzi un **campione di malware** , dovresti sempre **verificare la firma** del binario, perché lo **sviluppatore** che lo ha firmato potrebbe essere già **collegato** al **malware.**
 
 ```bash
 # Get signer
@@ -46,20 +46,20 @@ spctl --assess --verbose /Applications/Safari.app
 codesign -s <cert-name-keychain> toolsdemo
 ```
 
-### Notarizzazione
+### <span class="translation-source-anchor" id="notarization"></span>Notarizzazione
 
-Il processo di notarizzazione di Apple offre un'ulteriore protezione per gli utenti da software potenzialmente dannoso. Prevede che **lo sviluppatore invii la propria applicazione per l'esame** da parte del **Notary Service di Apple**, da non confondere con App Review. Questo servizio è un **sistema automatizzato** che analizza il software inviato per rilevare la presenza di **contenuti dannosi** e possibili problemi di code-signing.
+Il processo di notarizzazione di Apple offre un'ulteriore protezione per difendere gli utenti da software potenzialmente dannoso. Prevede che lo **sviluppatore invii la propria applicazione per l'esame** da parte del **servizio di notarizzazione di Apple**, da non confondere con la revisione delle app. Questo servizio è un **sistema automatizzato** che esamina il software inviato per rilevare la presenza di **contenuti dannosi** e possibili problemi con la firma del codice.
 
-Se il software **supera** l'ispezione senza destare preoccupazioni, il Notary Service genera un ticket di notarizzazione. Lo sviluppatore deve quindi **allegare questo ticket al software**: un processo noto come 'stapling'. Inoltre, il ticket di notarizzazione viene pubblicato online, dove Gatekeeper, la tecnologia di sicurezza di Apple, può accedervi.
+Se il software **supera** questa verifica senza destare preoccupazioni, il servizio di notarizzazione genera un ticket di notarizzazione. Lo sviluppatore deve quindi **allegare questo ticket al proprio software**, un processo noto come «stapling». Inoltre, il ticket di notarizzazione viene pubblicato anche online, dove Gatekeeper, la tecnologia di sicurezza di Apple, può accedervi.
 
-Al primo avvio o alla prima installazione del software da parte dell'utente, la presenza del ticket di notarizzazione — allegato all'eseguibile o reperibile online — **indica a Gatekeeper che il software è stato notarizzato da Apple**. Di conseguenza, Gatekeeper mostra un messaggio descrittivo nella finestra di dialogo del primo avvio, indicando che Apple ha verificato il software per rilevare eventuali contenuti dannosi. Questo processo aumenta la fiducia degli utenti nella sicurezza del software che installano o eseguono sui propri sistemi.
+Al primo tentativo dell'utente di installare o eseguire il software, la presenza del ticket di notarizzazione, allegato all'eseguibile oppure disponibile online, **comunica a Gatekeeper che il software è stato notarizzato da Apple**. Di conseguenza, nella finestra di dialogo iniziale all'avvio Gatekeeper mostra un messaggio descrittivo che indica che Apple ha verificato la presenza di contenuti dannosi nel software. Questo processo rafforza quindi la fiducia degli utenti nella sicurezza del software che installano o eseguono sui propri sistemi.
 
-### spctl & syspolicyd
+### <span class="translation-source-anchor" id="spctl--syspolicyd"></span>spctl e syspolicyd
 
 > [!CAUTION]
-> Nota che, a partire dalla versione Sequoia, **`spctl`** non consente più di modificare la configurazione di Gatekeeper.
+> Nota: a partire dalla versione Sequoia, **`spctl`** non consente più di modificare la configurazione di Gatekeeper.
 
-**`spctl`** è lo strumento CLI per enumerare e interagire con Gatekeeper (tramite messaggi XPC con il daemon `syspolicyd`). Ad esempio, è possibile verificare lo **stato** di GateKeeper con:
+**`spctl`** è lo strumento CLI per elencare e interagire con Gatekeeper (tramite messaggi XPC con il demone `syspolicyd`). Ad esempio, è possibile visualizzare lo **stato** di Gatekeeper con:
 
 ```bash
 # Check the status
@@ -67,13 +67,13 @@ spctl --status
 ```
 
 > [!CAUTION]
-> Nota che i controlli della firma di GateKeeper vengono eseguiti solo sui **file con l'attributo Quarantine**, non su tutti i file.
+> Nota: i controlli delle firme di Gatekeeper vengono eseguiti solo sui **file con l'attributo Quarantine**, non su tutti i file.
 
-GateKeeper verificherà se, in base alle **preferenze e alla firma**, è possibile eseguire un binario:
+Gatekeeper verifica se, in base alle **preferenze e alla firma** , è possibile eseguire un file binario:
 
 <figure><img src="../../../images/image (1150).png" alt=""><figcaption></figcaption></figure>
 
-**`syspolicyd`** è il daemon principale responsabile dell'applicazione di Gatekeeper. Mantiene un database che si trova in `/var/db/SystemPolicy`; è possibile trovare il codice che supporta il [database qui](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/policydb.cpp) e il [template SQL qui](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/syspolicy.sql). Tieni presente che il database non è soggetto a SIP ed è scrivibile da root; il database `/var/db/.SystemPolicy-default` viene usato come backup originale nel caso in cui l'altro si corrompa.
+**`syspolicyd`** è il demone principale responsabile dell'applicazione delle regole di Gatekeeper. Gestisce un database che si trova in `/var/db/SystemPolicy`; il codice che supporta il [database è disponibile qui](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/policydb.cpp) e il [modello SQL è disponibile qui](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/syspolicy.sql). Nota: il database non è soggetto a SIP ed è scrivibile da root; il database `/var/db/.SystemPolicy-default` viene usato come backup originale nel caso in cui l'altro si danneggi.
 
 Inoltre, i bundle **`/var/db/gke.bundle`** e **`/var/db/gkopaque.bundle`** contengono file con regole che vengono inserite nel database. Puoi controllare questo database come root con:
 
@@ -91,10 +91,10 @@ anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists an
 [...]
 ```
 
-**`syspolicyd`** espone anche un server XPC con diverse operazioni, come `assess`, `update`, `record` e `cancel`, accessibili anche tramite le API **`SecAssessment*` di `Security.framework`**. Anche **`spctl`** comunica effettivamente con **`syspolicyd`** tramite XPC.
+**`syspolicyd`** espone anche un server XPC con diverse operazioni, come `assess`, `update`, `record` e `cancel`, accessibili anche tramite le API **`Security.framework` `SecAssessment*`** e **`spctl`** comunica effettivamente con **`syspolicyd`** tramite XPC.
 
-Nota che la prima regola terminava con "**App Store**" e la seconda con "**Developer ID**" e che nell'immagine precedente era **abilitata l'esecuzione delle app dell'App Store e degli sviluppatori identificati**.\
-Se **modifichi** questa impostazione selezionando App Store, le regole "**Notarized Developer ID" scompariranno**.
+Nota che la prima regola terminava con «**App Store**» e la seconda con «**Developer ID**», e che nell’immagine precedente era **abilitato a eseguire app dall’App Store e di sviluppatori identificati**.\
+Se **modifichi** questa impostazione scegliendo App Store, le regole «**Developer ID autenticato» scompariranno**.
 
 Esistono anche migliaia di regole di **tipo GKE** :
 
@@ -107,7 +107,7 @@ cdhash H"0a71962e7a32f0c2b41ddb1fb8403f3420e1d861"|1|0|GKE
 cdhash H"8d0d90ff23c3071211646c4c9c607cdb601cb18f"|1|0|GKE
 ```
 
-Questi sono gli hash provenienti da:
+Si tratta di hash che provengono da:
 
 - `/var/db/SystemPolicyConfiguration/gke.bundle/Contents/Resources/gke.auth`
 - `/var/db/gke.bundle/Contents/Resources/gk.db`
@@ -119,7 +119,7 @@ Oppure puoi elencare le informazioni precedenti con:
 sudo spctl --list
 ```
 
-Le opzioni **`--master-disable`** e **`--global-disable`** di **`spctl`** **disattivano** completamente questi controlli delle firme:
+Le opzioni **`--master-disable`** e **`--global-disable`** di **`spctl`** disabiliteranno completamente **i controlli delle firme** :
 
 ```bash
 # Disable GateKeeper
@@ -131,17 +131,17 @@ spctl --global-enable
 spctl --master-enable
 ```
 
-Quando è completamente abilitata, apparirà una nuova opzione:
+Quando è completamente abilitato, compare una nuova opzione:
 
 <figure><img src="../../../images/image (1151).png" alt=""><figcaption></figcaption></figure>
 
-È possibile **verificare se un'app sarà consentita da Gatekeeper** con:
+È possibile **verificare se GateKeeper consentirà l’esecuzione di un’app** con:
 
 ```bash
 spctl --assess -v /Applications/App.app
 ```
 
-Su macOS 14 e versioni successive, **`syspolicy_check`** è un utile controllo di livello superiore da eseguire prima della distribuzione di un bundle applicativo. Fornisce diagnosi più concrete sull’esecuzione attendibile rispetto al semplice risultato di `spctl`, anche se Apple consiglia comunque di testare il percorso reale di download/estrazione/primo avvio, perché verifica anche la propagazione della quarantine.<sup>[[14]](#references)</sup>
+Su macOS 14 e versioni successive, **`syspolicy_check`** è un utile controllo di livello superiore, da eseguire prima della distribuzione di un bundle applicativo. Fornisce indicazioni diagnostiche più utili sull’esecuzione attendibile rispetto a un semplice risultato di `spctl`; Apple raccomanda comunque di provare il flusso reale di download, estrazione e primo avvio, perché verifica anche la propagazione dell’attributo di quarantena.<sup>[[14]](#references)</sup>
 
 ```bash
 # Check the complete app bundle before distribution
@@ -151,7 +151,7 @@ syspolicy_check distribution /path/to/App.app
 spctl --assess --type execute -vv /path/to/App.app
 ```
 
-È possibile aggiungere nuove regole in GateKeeper per consentire l'esecuzione di determinate app con:
+È possibile aggiungere nuove regole a GateKeeper per consentire l’esecuzione di determinate app con:
 
 ```bash
 # Check if allowed - nop
@@ -168,14 +168,14 @@ spctl --assess -v /Applications/App.app
 /Applications/App.app: accepted
 ```
 
-Per quanto riguarda le **kernel extensions**, la cartella `/var/db/SystemPolicyConfiguration` contiene file con elenchi di kext autorizzate al caricamento. Inoltre, `spctl` dispone dell’entitlement `com.apple.private.iokit.nvram-csr`, poiché può aggiungere nuove kernel extensions pre-approvate, che devono essere salvate anche in NVRAM nella chiave `kext-allowed-teams`.
+Per quanto riguarda le **estensioni del kernel**, la cartella `/var/db/SystemPolicyConfiguration` contiene file con elenchi delle kext autorizzate al caricamento. Inoltre, `spctl` dispone dell’entitlement `com.apple.private.iokit.nvram-csr`, perché può aggiungere nuove estensioni del kernel pre-approvate, che devono essere salvate anche nella NVRAM in una chiave `kext-allowed-teams`.
 
-#### Gestire Gatekeeper su macOS 15 (Sequoia) e versioni successive
+#### <span class="translation-source-anchor" id="managing-gatekeeper-on-macos-15-sequoia-and-later"></span>Gestire Gatekeeper su macOS 15 (Sequoia) e versioni successive
 
-- La scorciatoia di Finder **Ctrl+Apri / clic destro → Apri**, usata da tempo per aggirare il blocco, è stata rimossa; dopo la prima finestra di dialogo di blocco, gli utenti devono autorizzare esplicitamente l’app bloccata da **Impostazioni di Sistema → Privacy e Sicurezza → Apri comunque**.<sup>[[4]](#references)</sup>
-- `spctl --master-disable/--global-disable` non sono più accettati per modifiche ai criteri non interattive. Le operazioni che modificano il database delle regole o lo stato globale di valutazione sono deprecate: usa `spctl` per la valutazione e configura l’applicazione dei criteri tramite l’interfaccia utente o MDM.
+- La scorciatoia di lunga data nel Finder **Ctrl+Apri / clic destro → Apri** non è più disponibile: dopo la prima finestra di blocco, gli utenti devono autorizzare esplicitamente un’app bloccata da **Impostazioni di Sistema → Privacy e Sicurezza → Apri comunque** .<sup>[[4]](#references)</sup>
+- `spctl --master-disable/--global-disable` non è più accettato per modificare le policy senza intervento dell’utente. Le operazioni che modificano il database delle regole o lo stato di valutazione globale sono deprecate; usa quindi `spctl` per la valutazione e configura l’applicazione delle policy tramite l’interfaccia utente o MDM.
 
-A partire da macOS 15 Sequoia, gli utenti finali non possono più modificare i criteri di Gatekeeper tramite `spctl`. La gestione avviene tramite Impostazioni di Sistema o distribuendo un profilo di configurazione MDM con il payload `com.apple.systempolicy.control`. Esempio di frammento di profilo per consentire App Store e sviluppatori identificati (ma non “Ovunque”):
+A partire da macOS 15 Sequoia, gli utenti finali non possono più modificare la policy di Gatekeeper tramite `spctl`. La gestione avviene tramite Impostazioni di Sistema oppure distribuendo un profilo di configurazione MDM con il payload `com.apple.systempolicy.control`. Esempio di frammento di profilo per consentire App Store e sviluppatori identificati (ma non «Ovunque»):
 
 <details>
 <summary>Profilo MDM per consentire App Store e sviluppatori identificati</summary>
@@ -216,26 +216,26 @@ A partire da macOS 15 Sequoia, gli utenti finali non possono più modificare i c
 
 </details>
 
-### File in quarantena
+### <span class="translation-source-anchor" id="quarantine-files"></span>File in quarantena
 
-Quando si **scarica** un'applicazione o un file, alcune **applicazioni** macOS, come i browser web o i client di posta elettronica, **associano un attributo esteso del file**, comunemente noto come "**quarantine flag**", al file scaricato. Questo attributo funge da misura di sicurezza per **contrassegnare il file** come proveniente da una fonte non attendibile (Internet) e potenzialmente rischiosa. Tuttavia, non tutte le applicazioni associano questo attributo; ad esempio, i comuni client BitTorrent in genere aggirano questo processo.
+Quando **si scarica** un’applicazione o un file, alcune **applicazioni** macOS, come i browser web o i client di posta elettronica, **applicano un attributo esteso al file**, comunemente noto come «**flag di quarantena**», al file scaricato. Questo attributo funge da misura di sicurezza per **contrassegnare il file** come proveniente da una fonte non attendibile (Internet) e potenzialmente rischioso. Tuttavia, non tutte le applicazioni impostano questo attributo; ad esempio, i comuni client BitTorrent di solito aggirano questo processo.
 
-**La presenza di un quarantine flag segnala la funzionalità di sicurezza Gatekeeper di macOS quando un utente tenta di eseguire il file**.
+**La presenza di un contrassegno di quarantena segnala la funzione di sicurezza Gatekeeper di macOS quando un utente tenta di eseguire il file**.
 
-Se il **quarantine flag è assente** (come nel caso dei file scaricati tramite alcuni client BitTorrent), i **controlli di Gatekeeper potrebbero non essere eseguiti**. Pertanto, gli utenti dovrebbero prestare attenzione quando aprono file scaricati da fonti meno sicure o sconosciute.
+Nel caso in cui **il contrassegno di quarantena non sia presente** (come per i file scaricati tramite alcuni client BitTorrent), i **controlli di Gatekeeper potrebbero non essere eseguiti**. Pertanto, gli utenti dovrebbero prestare attenzione quando aprono file scaricati da fonti poco sicure o sconosciute.
 
-> [!NOTE] > **Verificare** la **validità** delle firme del codice è un processo che richiede molte **risorse** e include la generazione di **hash** crittografici del codice e di tutte le risorse incluse nel pacchetto. Inoltre, per verificare la validità del certificato è necessario eseguire un **controllo online** sui server Apple per verificare se è stato revocato dopo l'emissione. Per questi motivi, eseguire ogni volta un controllo completo della firma del codice e della notarizzazione **non è pratico**.
+> [!NOTE] > **Verificare** la **validità** delle firme del codice è un processo **dispendioso in termini di risorse** , che include la generazione di **hash** crittografici del codice e di tutte le risorse incluse nel pacchetto. Inoltre, la verifica della validità del certificato comporta un **controllo online** sui server Apple per verificare se è stato revocato dopo il rilascio. Per questi motivi, eseguire un controllo completo della firma del codice e della notarizzazione è **impraticabile ogni volta che viene avviata un'app**.
 >
-> Pertanto, questi controlli vengono eseguiti **solo quando si eseguono app con l'attributo di quarantena**.
+> Pertanto, questi controlli vengono **eseguiti solo quando si avviano app con l'attributo di quarantena.**
 
 > [!WARNING]
-> Questo attributo deve essere **impostato dall'applicazione che crea/scarica** il file.
+> Questo attributo deve essere **impostato dall'applicazione che crea o scarica** il file.
 >
-> Tuttavia, i file creati in sandbox avranno questo attributo impostato su ogni file che creano. Le app non sandboxed possono impostarlo autonomamente oppure specificare la chiave [**LSFileQuarantineEnabled**](https://developer.apple.com/documentation/bundleresources/information_property_list/lsfilequarantineenabled?language=objc) in **Info.plist**, facendo sì che il sistema imposti l'attributo esteso `com.apple.quarantine` sui file creati,
+> Tuttavia, i file creati dalle app sandbox avranno tutti questo attributo impostato. Le app non sandbox possono impostarlo autonomamente oppure specificare la chiave [**LSFileQuarantineEnabled**](https://developer.apple.com/documentation/bundleresources/information_property_list/lsfilequarantineenabled?language=objc) in **Info.plist** , così che il sistema imposti l'attributo esteso `com.apple.quarantine` sui file creati,
 
-Inoltre, tutti i file creati da un processo che chiama **`qtn_proc_apply_to_self`** vengono messi in quarantena. L'API **`qtn_file_apply_to_path`** aggiunge invece l'attributo di quarantena al percorso di un file specificato.
+Inoltre, tutti i file creati da un processo che chiama **`qtn_proc_apply_to_self`** vengono messi in quarantena. In alternativa, l'API **`qtn_file_apply_to_path`** aggiunge l'attributo di quarantena al percorso di un file specificato.
 
-È possibile **controllarne lo stato e abilitarlo/disabilitarlo** (è necessario root) con:
+È possibile **verificarne lo stato e abilitarlo o disabilitarlo** (sono necessari i privilegi di root) con:
 
 ```bash
 spctl --status
@@ -246,7 +246,7 @@ spctl --disable
 #You can also allow nee identifies to execute code using the binary "spctl"
 ```
 
-Puoi anche **verificare se un file ha l'attributo esteso di quarantena** con:
+È anche possibile **verificare se un file ha l'attributo esteso di quarantena** con:
 
 ```bash
 xattr file.png
@@ -254,7 +254,7 @@ com.apple.macl
 com.apple.quarantine
 ```
 
-Controlla il **valore** degli **attributi** **estesi** e scopri quale app ha scritto l'attributo di quarantena con:
+Verificare il **valore** degli **attributi** **estesi** e individuare l'app che ha scritto l'attributo di quarantena con:
 
 ```bash
 xattr -l portada.png
@@ -272,11 +272,11 @@ com.apple.quarantine: 00C1;607842eb;Brave;F643CD5F-6071-46AB-83AB-390BA944DEC5
 # F643CD5F-6071-46AB-83AB-390BA944DEC5 -- UID assigned to the file downloaded
 ```
 
-In realtà, un processo «potrebbe impostare i quarantine flag sui file che crea» (ho già provato ad applicare il flag USER_APPROVED a un file creato, ma non è stato possibile):
+In realtà, un processo «potrebbe impostare i contrassegni di quarantena sui file che crea» (ho già provato ad applicare il contrassegno USER_APPROVED a un file creato, ma non viene applicato):
 
 <details>
 
-<summary>Codice sorgente per applicare i quarantine flag</summary>
+<summary>Codice sorgente per applicare i contrassegni di quarantena</summary>
 
 ```c
 #include <stdio.h>
@@ -340,7 +340,7 @@ int main() {
 
 </details>
 
-E **rimuovi** quell'attributo con:
+E **rimuovere** quell'attributo con:
 
 ```bash
 xattr -d com.apple.quarantine portada.png
@@ -348,39 +348,39 @@ xattr -d com.apple.quarantine portada.png
 find . -iname '*' -print0 | xargs -0 xattr -d com.apple.quarantine
 ```
 
-E trova tutti i file in quarantena con:
+E trovare tutti i file in quarantena con:
 
 ```bash
 find / -exec ls -ld {} \; 2>/dev/null | grep -E "[x\-]@ " | awk '{printf $9; printf "\n"}' | xargs -I {} xattr -lv {} | grep "com.apple.quarantine"
 ```
 
-Le informazioni di quarantine sono memorizzate anche in un database centrale gestito da LaunchServices in **`~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2`**, che consente alla GUI di ottenere dati sull’origine dei file. Inoltre, le applicazioni interessate a nascondere la propria origine possono sovrascrivere queste informazioni. È possibile farlo anche tramite le API di LaunchServices.
+Le informazioni sulla quarantena sono memorizzate anche in un database centrale gestito da LaunchServices in **`~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2`** , che consente all'interfaccia grafica di ottenere informazioni sull'origine dei file. Inoltre, le applicazioni interessate a nasconderne l'origine possono sovrascrivere queste informazioni. Inoltre, è possibile farlo dalle API di LaunchServices.
 
 #### **libquarantine.dylib**
 
-Questa libreria esporta diverse funzioni che consentono di manipolare i campi degli attributi estesi.
+Questa libreria esporta diverse funzioni che consentono di modificare i campi degli attributi estesi.
 
-Le API `qtn_file_*` gestiscono le policy di quarantine dei file; le API `qtn_proc_*` si applicano ai processi (ai file creati dal processo). Le funzioni non esportate `__qtn_syscall_quarantine*` applicano le policy chiamando `mac_syscall` con "Quarantine" come primo argomento, che invia le richieste a `Quarantine.kext`.
+Le API `qtn_file_*` gestiscono i criteri di quarantena dei file; le API `qtn_proc_*` si applicano ai processi (ai file creati dal processo). Le funzioni non esportate `__qtn_syscall_quarantine*` applicano i criteri chiamando `mac_syscall` con "Quarantine" come primo argomento, che invia le richieste a `Quarantine.kext`.
 
 #### **Quarantine.kext**
 
-Questa estensione del kernel è disponibile solo tramite la **kernel cache del sistema**; tuttavia, _è possibile_ scaricare il **Kernel Debug Kit da** [**https://developer.apple.com/**](https://developer.apple.com/), che contiene una versione dell’estensione con simboli.
+L'estensione del kernel è disponibile solo tramite la **cache del kernel sul sistema**; tuttavia, _è possibile_ scaricare il **Kernel Debug Kit da** [**https://developer.apple.com/**](https://developer.apple.com/), che contiene una versione dell'estensione con i simboli.
 
-Questa Kext usa MACF per intercettare diverse chiamate e rilevare tutti gli eventi del ciclo di vita dei file: creazione, apertura, rinomina, creazione di hard link... persino `setxattr`, per impedirgli di impostare l’attributo esteso `com.apple.quarantine`.
+Questo Kext, tramite MACF, intercetta diverse chiamate per intercettare tutti gli eventi del ciclo di vita dei file: creazione, apertura, rinomina, creazione di hard link... persino `setxattr`, per impedire di impostare l'attributo esteso `com.apple.quarantine`.
 
 Usa anche un paio di MIB:
 
-- `security.mac.qtn.sandbox_enforce`: applica la quarantine insieme a Sandbox
-- `security.mac.qtn.user_approved_exec`: i processi in quarantine possono eseguire solo file approvati
+- `security.mac.qtn.sandbox_enforce`: applica la quarantena nell'ambito di Sandbox
+- `security.mac.qtn.user_approved_exec`: i processi in quarantena possono eseguire solo file approvati
 
-#### Attributo xattr di provenienza (Ventura e versioni successive)
+#### <span class="translation-source-anchor" id="provenance-xattr-ventura-and-later"></span>Attributo esteso di provenienza (Ventura e versioni successive)
 
-macOS 13 Ventura ha introdotto un meccanismo di provenienza separato, popolato la prima volta che viene consentito l’avvio di un’app in quarantine.<sup>[[2]](#references)</sup> Vengono creati due artefatti:
+macOS 13 Ventura ha introdotto un meccanismo di provenienza separato, popolato la prima volta che viene consentita l'esecuzione di un'app in quarantena.<sup>[[2]](#references)</sup> Vengono creati due elementi:
 
-- L’attributo xattr `com.apple.provenance` sulla directory del bundle `.app` (un valore binario di dimensione fissa contenente una chiave primaria e dei flag).
-- Una riga nella tabella `provenance_tracking` del database ExecPolicy in `/var/db/SystemPolicyConfiguration/ExecPolicy/`, che memorizza il cdhash e i metadati dell’app.
+- L'attributo esteso `com.apple.provenance` nella directory del bundle `.app` (un valore binario di dimensione fissa contenente una chiave primaria e dei flag).
+- Una riga nella tabella `provenance_tracking` del database ExecPolicy in `/var/db/SystemPolicyConfiguration/ExecPolicy/`, che memorizza il cdhash e i metadati dell'app.
 
-Utilizzo pratico:
+Uso pratico:
 
 ```bash
 # Inspect provenance xattr (if present)
@@ -395,11 +395,11 @@ log show --last 2d --style syslog --predicate 'process == "syspolicyd" && eventM
 
 ### XProtect
 
-XProtect è una funzionalità **anti-malware** integrata in macOS. XProtect **controlla ogni applicazione al primo avvio o dopo una modifica confrontandola con il proprio database** di malware noti e tipi di file non sicuri. Quando scarichi un file tramite alcune app, come Safari, Mail o Messaggi, XProtect lo analizza automaticamente. Se corrisponde a un malware noto presente nel database, XProtect **impedirà l'esecuzione del file** e ti avviserà della minaccia.
+XProtect è una funzionalità **anti-malware** integrata in macOS. XProtect **verifica ogni applicazione al primo avvio o dopo una modifica confrontandola con il proprio database** di malware noti e tipi di file non sicuri. Quando scarichi un file con determinate app, come Safari, Mail o Messaggi, XProtect lo analizza automaticamente. Se il file corrisponde a un malware noto presente nel database, XProtect **ne impedisce l'esecuzione** e ti avvisa della minaccia.
 
-Apple **aggiorna regolarmente** il database di XProtect con nuove definizioni di malware; questi aggiornamenti vengono scaricati e installati automaticamente sul Mac. In questo modo, XProtect è sempre aggiornato sulle minacce note più recenti.
+Apple **aggiorna regolarmente** il database di XProtect con nuove definizioni di malware e questi aggiornamenti vengono scaricati e installati automaticamente sul Mac. In questo modo XProtect è sempre aggiornato sulle minacce note più recenti.
 
-Tuttavia, è bene ricordare che **XProtect non è una soluzione antivirus completa**. Controlla solo un elenco specifico di minacce note e non esegue scansioni all'accesso come la maggior parte dei software antivirus.
+Tuttavia, va notato che **XProtect non è una soluzione antivirus completa**. Verifica solo un elenco specifico di minacce note e non esegue scansioni all'accesso come la maggior parte dei software antivirus.
 
 Puoi ottenere informazioni sull'ultimo aggiornamento di XProtect eseguendo:
 
@@ -407,73 +407,75 @@ Puoi ottenere informazioni sull'ultimo aggiornamento di XProtect eseguendo:
 system_profiler SPInstallHistoryDataType 2>/dev/null | grep -A 4 "XProtectPlistConfigData" | tail -n 5
 ```
 
-XProtect si trova in una posizione protetta da SIP, **/Library/Apple/System/Library/CoreServices/XProtect.bundle**; all'interno del bundle puoi trovare le informazioni usate da XProtect:
+XProtect si trova in una posizione protetta da SIP: **/Library/Apple/System/Library/CoreServices/XProtect.bundle** . All'interno del bundle puoi trovare le informazioni utilizzate da XProtect:
 
-- **`XProtect.bundle/Contents/Resources/LegacyEntitlementAllowlist.plist`**: consente al codice con quegli cdhashes di usare legacy entitlements.
-- **`XProtect.bundle/Contents/Resources/XProtect.meta.plist`**: elenco di plugin ed estensioni di cui è vietato il caricamento tramite BundleID e TeamID, oppure che indica una versione minima.
+- **`XProtect.bundle/Contents/Resources/LegacyEntitlementAllowlist.plist`**: consente al codice con questi cdhash di usare i diritti legacy.
+- **`XProtect.bundle/Contents/Resources/XProtect.meta.plist`**: elenco di plug-in ed estensioni di cui è vietato il caricamento, identificati tramite BundleID e TeamID, oppure con l'indicazione di una versione minima.
 - **`XProtect.bundle/Contents/Resources/XProtect.yara`**: regole Yara per rilevare malware.
 - **`XProtect.bundle/Contents/Resources/gk.db`**: database SQLite3 con gli hash delle applicazioni bloccate e dei TeamID.
 
-Nota che esiste un'altra app in **`/Library/Apple/System/Library/CoreServices/XProtect.app`** correlata a XProtect, ma non coinvolta nel processo Gatekeeper.
+Si noti che esiste un'altra app in **`/Library/Apple/System/Library/CoreServices/XProtect.app`** correlata a XProtect, che non è coinvolta nel processo Gatekeeper.
 
-> XProtect Remediator: nelle versioni moderne di macOS, Apple include scanner on-demand (XProtect Remediator) che vengono eseguiti periodicamente tramite launchd per rilevare e rimuovere famiglie di malware. Puoi osservare queste scansioni nei unified logs:
+> XProtect Remediator: nelle versioni moderne di macOS, Apple distribuisce scanner on-demand (XProtect Remediator) che vengono eseguiti periodicamente tramite launchd per rilevare e rimuovere famiglie di malware. È possibile osservare queste scansioni nei log unificati:
 >
 > ```bash
 > log show --last 2h --predicate 'subsystem == "com.apple.XProtectFramework" || category CONTAINS "XProtect"' --style syslog
 > ```
 
-### Non Gatekeeper
+### <span class="translation-source-anchor" id="not-gatekeeper"></span>Non Gatekeeper
 
 > [!CAUTION]
-> Nota che Gatekeeper **non viene eseguito ogni volta** che avvii un'applicazione: solo _**AppleMobileFileIntegrity**_ (AMFI) **verifica le firme del codice eseguibile** quando avvii un'app già avviata e verificata da Gatekeeper.
+> Si noti che Gatekeeper **non viene eseguito ogni volta** che si avvia un'applicazione; solo _**AppleMobileFileIntegrity**_ (AMFI) **verifica le firme del codice eseguibile** quando si avvia un'app già eseguita e verificata da Gatekeeper.
 
-In passato, quindi, era possibile avviare un'app per farla mettere in cache da Gatekeeper, poi **modificare i file non eseguibili dell'applicazione** (come i file asar o NIB di Electron) e, in assenza di altre protezioni, l'applicazione veniva **eseguita** con le aggiunte **malevole**.
+Pertanto, in passato era possibile avviare un'app per memorizzarla nella cache di Gatekeeper, quindi **modificare file non eseguibili dell'applicazione** (come i file asar o NIB di Electron) e, in assenza di altre protezioni, l'applicazione veniva **eseguita** con le aggiunte **malevole** .
 
-Ora, tuttavia, questo non è possibile perché macOS **impedisce di modificare i file** all'interno dei bundle delle applicazioni. Quindi, se provi l'attacco [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md), vedrai che non è più possibile sfruttarlo: dopo aver avviato l'app per farla mettere in cache da Gatekeeper, non potrai modificare il bundle. Inoltre, se, ad esempio, rinomini la directory Contents in NotCon (come indicato nell'exploit) e poi avvii il binario principale dell'app per farlo mettere in cache da Gatekeeper, verrà generato un errore e l'app non verrà avviata.
+Tuttavia, ora ciò non è possibile perché macOS **impedisce di modificare i file** all'interno dei bundle delle applicazioni. Quindi, se si prova l'attacco [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md), si scopre che non è più possibile sfruttarlo: dopo aver avviato l'app per memorizzarla nella cache di Gatekeeper, non si potrà modificare il bundle. E se si cambia, per esempio, il nome della directory Contents in NotCon (come indicato nell'exploit) e poi si esegue il binario principale dell'app per memorizzarlo nella cache di Gatekeeper, si verificherà un errore e l'app non verrà eseguita.
 
-## Gatekeeper Bypasses
+Per un test di dylib hijack su un'app scaricata che dipende dal mantenimento dei percorsi relativi esterni, vedere [eseguibile collegato simbolicamente e App Translocation](../macos-proces-abuse/macos-library-injection/#symlinked-executable-and-app-translocation).
 
-Qualsiasi metodo per aggirare Gatekeeper (riuscire a far scaricare all'utente qualcosa e a farlo eseguire quando Gatekeeper dovrebbe impedirlo) è considerato una vulnerabilità in macOS. Ecco alcuni CVE assegnati a tecniche che in passato consentivano di aggirare Gatekeeper:
+## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Elusione di Gatekeeper
+
+Qualsiasi metodo per aggirare Gatekeeper (indurre l'utente a scaricare qualcosa e a eseguirlo quando Gatekeeper dovrebbe impedirlo) è considerato una vulnerabilità di macOS. Di seguito alcuni CVE assegnati a tecniche che in passato consentivano di aggirare Gatekeeper:
 
 ### [CVE-2021-1810](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
 
-È stato osservato che, se per l'estrazione viene usata **Archive Utility**, ai file con **percorsi più lunghi di 886 caratteri** non viene applicato l'attributo esteso com.apple.quarantine. Questa situazione consente involontariamente a tali file di **eludere** i controlli di sicurezza di Gatekeeper.<sup>[[5]](#references)</sup>
+È stato osservato che, se per l'estrazione si usa **Archive Utility** , i file con **percorsi superiori a 886 caratteri** non ricevono l'attributo esteso com.apple.quarantine. Questa situazione consente involontariamente a tali file di **eludere i controlli di sicurezza** di Gatekeeper.<sup>[[5]](#references)</sup>
 
-Consulta il [**report originale**](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810) per maggiori informazioni.<sup>[[5]](#references)</sup>
+Per ulteriori informazioni, consultare il [**rapporto originale**](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810).<sup>[[5]](#references)</sup>
 
 ### [CVE-2021-30990](https://ronmasas.com/posts/bypass-macos-gatekeeper)
 
-Quando un'applicazione viene creata con **Automator**, le informazioni su ciò che deve eseguire si trovano in `application.app/Contents/document.wflow`, non nell'eseguibile. L'eseguibile è solo un binario generico di Automator chiamato **Automator Application Stub**.
+Quando si crea un'applicazione con **Automator**, le informazioni su ciò che deve essere eseguito si trovano in `application.app/Contents/document.wflow`, non nell'eseguibile. L'eseguibile è solo un binario Automator generico chiamato **Automator Application Stub**.
 
-Pertanto, si poteva fare in modo che `application.app/Contents/MacOS/Automator\ Application\ Stub` **puntasse tramite un link simbolico a un altro Automator Application Stub nel sistema**; così avrebbe eseguito il contenuto di `document.wflow` (lo script) **senza attivare Gatekeeper**, perché l'eseguibile effettivo non ha l'attributo esteso quarantine.<sup>[[6]](#references)</sup>
+Pertanto, è possibile fare in modo che `application.app/Contents/MacOS/Automator\ Application\ Stub` **punti tramite un collegamento simbolico a un altro Automator Application Stub presente nel sistema** ed esegua ciò che si trova in `document.wflow` (lo script) **senza attivare Gatekeeper** , perché l'eseguibile effettivo non ha l'attributo esteso quarantine.<sup>[[6]](#references)</sup>
 
 Esempio di percorso previsto: `/System/Library/CoreServices/Automator\ Application\ Stub.app/Contents/MacOS/Automator\ Application\ Stub`
 
-Consulta il [**report originale**](https://ronmasas.com/posts/bypass-macos-gatekeeper) per maggiori informazioni.<sup>[[6]](#references)</sup>
+Per ulteriori informazioni, consultare il [**rapporto originale**](https://ronmasas.com/posts/bypass-macos-gatekeeper).<sup>[[6]](#references)</sup>
 
 ### [CVE-2022-22616](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
 
-In questo bypass veniva creato un file zip comprimendo un'applicazione a partire da `application.app/Contents` anziché da `application.app`. Pertanto, l'**attributo quarantine** veniva applicato a tutti i **file in `application.app/Contents`**, ma **non a `application.app`**, che era l'elemento controllato da Gatekeeper. Il bypass era quindi possibile perché, quando veniva avviato `application.app`, **non aveva l'attributo quarantine.**<sup>[[7]](#references)</sup>
+In questo caso di elusione, è stato creato un file zip avviando la compressione da `application.app/Contents` anziché da `application.app`. Pertanto, l'**attributo quarantine** è stato applicato a tutti i **file in `application.app/Contents`** , ma **non a `application.app`**, che era ciò che Gatekeeper controllava, quindi Gatekeeper è stato aggirato perché, quando veniva avviato `application.app`, **non aveva l'attributo quarantine.**<sup>[[7]](#references)</sup>
 
 ```bash
 zip -r test.app/Contents test.zip
 ```
 
-Consulta il [**report originale**](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/) per maggiori informazioni.<sup>[[7]](#references)</sup>
+Per ulteriori informazioni, consulta il [**rapporto originale**](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/).<sup>[[7]](#references)</sup>
 
 ### [CVE-2022-32910](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-32910)
 
-Anche se i componenti sono diversi, l'exploitation di questa vulnerabilità è molto simile a quella precedente. In questo caso genereremo un Apple Archive da **`application.app/Contents`**, così **`application.app` non riceverà l'attributo quarantine** quando verrà decompresso da **Archive Utility**.<sup>[[8]](#references)</sup>
+Anche se i componenti sono diversi, lo sfruttamento di questa vulnerabilità è molto simile a quello precedente. In questo caso genereremo un archivio Apple Archive da **`application.app/Contents`** , così **`application.app` non avrà l'attributo di quarantena** quando viene decompresso da **Utility Archivio**.<sup>[[8]](#references)</sup>
 
 ```bash
 aa archive -d test.app/Contents -o test.app.aar
 ```
 
-Consulta il [**report originale**](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/) per maggiori informazioni.<sup>[[8]](#references)</sup>
+Per ulteriori informazioni, consulta il [**rapporto originale**](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/).<sup>[[8]](#references)</sup>
 
 ### [CVE-2022-42821](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 
-L’ACL **`writeextattr`** può essere usato per impedire a chiunque di scrivere un attributo in un file:
+L'ACL **`writeextattr`** può essere usato per impedire a chiunque di scrivere un attributo in un file:
 
 ```bash
 touch /tmp/no-attr
@@ -482,7 +484,7 @@ xattr -w attrname vale /tmp/no-attr
 xattr: [Errno 13] Permission denied: '/tmp/no-attr'
 ```
 
-Per il meccanismo `com.apple.acl.text`/AppleDouble e la riproduzione completa dei sidecar, vedi [Riproduzione del bypass di AppleDouble ACL quarantine](macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md). La variante ZIP dell’applicazione Gatekeeper usa la seguente sequenza:
+Per il meccanismo `com.apple.acl.text`/AppleDouble e la riproduzione completa del sidecar, consulta [Riproduzione dell'elusione della quarantena ACL di AppleDouble](macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md). La variante ZIP dell'applicazione Gatekeeper usa la sequenza seguente:
 
 ```bash
 chmod +a "everyone deny write,writeattr,writeextattr" /tmp/test
@@ -491,9 +493,9 @@ python3 -m http.server
 # Download the zip from the browser and decompress it, the file should be without a quarantine xattr
 ```
 
-Consulta il [**report originale**](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/) per ulteriori informazioni.<sup>[[9]](#references)</sup>
+Per ulteriori informazioni, consulta il [**rapporto originale**](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/).<sup>[[9]](#references)</sup>
 
-Nota che questo potrebbe essere sfruttato anche con AppleArchives:
+Nota che anche AppleArchives avrebbe potuto essere sfruttato in questo modo:
 
 ```bash
 mkdir app
@@ -508,7 +510,7 @@ aa archive -d app -o test.aar
 
 ### [CVE-2023-27951](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
 
-AppleDouble memorizza gli attributi di un file in un file separato il cui nome inizia con `._`; ciò consente di copiare gli attributi **tra macchine macOS**. Tuttavia, dopo la decompressione di un file AppleDouble, al file che iniziava con `._` **non veniva assegnato l'attributo di quarantena**.<sup>[[11]](#references)</sup>
+AppleDouble memorizza gli attributi di un file in un file separato il cui nome inizia con `._`; questo facilita la copia degli attributi dei file **tra computer macOS**. Tuttavia, dopo la decompressione di un file AppleDouble, al file che inizia con `._` **non veniva assegnato l'attributo di quarantena**.<sup>[[11]](#references)</sup>
 
 ```bash
 mkdir test
@@ -520,8 +522,8 @@ aa archive -d test/ -o test.aar
 # If you download and decompress the resulting test.aar, test/._a won't have a quarantine attribute
 ```
 
-Essendo possibile creare un file senza attributo quarantine, era **possibile aggirare Gatekeeper.** Il trucco consisteva nel **creare un file DMG dell’applicazione** usando la convenzione di denominazione AppleDouble (facendolo iniziare con `._`) e creare un **file visibile come link simbolico a questo file nascosto** privo dell’attributo quarantine.\
-Quando il **file DMG viene eseguito**, poiché non ha un attributo quarantine, **aggira Gatekeeper**.
+Poter creare un file a cui non viene assegnato l'attributo di quarantena, era **possibile aggirare Gatekeeper.** Il trucco consisteva nel **creare un'applicazione file DMG** usando la convenzione di denominazione AppleDouble (facendolo iniziare con `._`) e nel creare un **file visibile come collegamento simbolico a questo file nascosto** senza l'attributo di quarantena.\
+Quando il **file DMG viene eseguito**, poiché non ha un attributo di quarantena, **aggira Gatekeeper**.
 
 ```bash
 # Create an app bundle with the backdoor an call it app.app
@@ -541,21 +543,21 @@ aa archive -d s/ -o app.aar
 
 ### [CVE-2023-41067]
 
-Apple ha corretto un errore logico di LaunchServices in macOS Sonoma 14.0 tramite controlli migliorati. L'avviso pubblico afferma solo che un'app poteva bypassare Gatekeeper, quindi non dedurre uno specifico formato del contenitore o una catena di exploit basandoti solo sulla voce CVE.<sup>[[13]](#references)</sup>
+Apple ha corretto un errore logico di LaunchServices in macOS Sonoma 14.0 migliorando i controlli. L'avviso pubblico afferma solo che un'app poteva aggirare Gatekeeper, quindi non dedurre un formato specifico del vettore o una catena di sfruttamento dalla sola voce CVE.<sup>[[13]](#references)</sup>
 
 ### [CVE-2024-27853]
 
-Un bypass di Gatekeeper in macOS 14.4 (rilasciato a marzo 2024), dovuto alla gestione da parte di `libarchive` di ZIP malevoli, permetteva alle app di eludere la valutazione. Aggiorna alla versione 14.4 o successiva, in cui Apple ha corretto il problema.<sup>[[1]](#references)</sup>
+Un'elusione di Gatekeeper in macOS 14.4 (rilasciato a marzo 2024), dovuta alla gestione di ZIP malevoli da parte di `libarchive`, consentiva alle app di eludere la valutazione. Aggiorna alla versione 14.4 o successiva, in cui Apple ha risolto il problema.<sup>[[1]](#references)</sup>
 
 ### [CVE-2024-44128](https://support.apple.com/en-us/121234)
 
-Un **workflow di Quick Action di Automator** incorporato in un'app scaricata poteva attivarsi senza la valutazione di Gatekeeper, perché i workflow erano trattati come dati ed eseguiti dall'helper di Automator al di fuori del normale percorso della richiesta di notarizzazione. Un `.app` appositamente creato, che include una Quick Action per eseguire uno script shell (ad esempio, in `Contents/PlugIns/*.workflow/Contents/document.wflow`), poteva quindi essere eseguito immediatamente all'avvio. Apple ha aggiunto una finestra di dialogo di consenso aggiuntiva e corretto il percorso di valutazione in Ventura **13.7**, Sonoma **14.7** e Sequoia **15**.<sup>[[3]](#references)</sup>
+Un **flusso di lavoro Quick Action di Automator** incorporato in un'app scaricata poteva essere attivato senza la valutazione di Gatekeeper, perché i flussi di lavoro venivano trattati come dati ed eseguiti dall'helper di Automator al di fuori del normale percorso della richiesta di notarizzazione. Un file `.app` appositamente creato, contenente una Quick Action che esegue uno script shell (ad esempio, all'interno di `Contents/PlugIns/*.workflow/Contents/document.wflow`), poteva quindi essere eseguito immediatamente all'avvio. Apple ha aggiunto un’ulteriore finestra di consenso e corretto il percorso di valutazione in Ventura **13.7**, Sonoma **14.7** e Sequoia **15**.<sup>[[3]](#references)</sup>
 
-### Errori nella propagazione della quarantena durante l'estrazione e la copia
+### <span class="translation-source-anchor" id="quarantine-propagation-failures-at-extraction-and-copy-boundaries"></span>Errori di propagazione della quarantena nei passaggi di estrazione e copia
 
-Uno studio del 2024 ha rilevato lacune nella propagazione nelle versioni testate di iZip (ZIP/TAR/7Z), Archiver (ARCHIVER/ZIP/TAR/7Z), BetterZip (ZIP/TAR/7Z), WinRAR (ZIP/TAR/7Z) e 7z Utility (DMG/ZIP/7Z); ha inoltre osservato la perdita dell'attributo durante le copie da host a guest con VMware Tools. Diversi fornitori hanno poi annunciato correzioni: considera quindi questi nomi come spunti per **nuovi test specifici per versione**, non come un elenco permanente di software vulnerabili. Lo stesso problema relativo ai confini di fiducia si applica ai workflow Unix nativi: `curl`/`scp` non aggiungono la quarantena e `tar`/`unzip` da riga di comando non la ereditano automaticamente da un archivio contenitore.<sup>[[15]](#references)</sup>
+Uno studio del 2024 ha rilevato lacune nella propagazione nelle versioni testate di iZip (ZIP/TAR/7Z), Archiver (ARCHIVER/ZIP/TAR/7Z), BetterZip (ZIP/TAR/7Z), WinRAR (ZIP/TAR/7Z) e 7z Utility (DMG/ZIP/7Z); ha inoltre osservato la perdita dell’attributo durante le copie dall’host al guest con VMware Tools. In seguito, diversi fornitori hanno annunciato delle correzioni: considerate quindi questi nomi come spunti per **nuovi test specifici per versione**, non come un elenco permanente di software vulnerabili. Lo stesso problema relativo ai confini di attendibilità si applica ai flussi di lavoro Unix nativi: `curl`/`scp` non aggiungono la quarantena e gli strumenti da riga di comando `tar`/`unzip` non la ereditano automaticamente da un archivio contenitore.<sup>[[15]](#references)</sup>
 
-Per i test offensivi, confronta il contenitore e l'app finale dopo **ogni** passaggio attraverso browser, client di posta, archivi, immagini disco, sincronizzazione cloud, cartelle condivise e copie tra VM. Un rifiuto esplicito di `spctl` non corregge un xattr mancante: senza quarantena, il normale percorso di Gatekeeper alla prima apertura potrebbe non richiedere mai tale valutazione.<sup>[[15]](#references)</sup>
+Per i test offensivi, confrontate l’archivio contenitore e l’app finale dopo **ogni** passaggio tramite browser, client di posta, archivio, immagine disco, sincronizzazione cloud, cartella condivisa e copia da VM. Un rifiuto esplicito da parte di `spctl` non ripristina un attributo xattr mancante: senza la quarantena, il normale percorso di Gatekeeper al primo avvio potrebbe non richiedere mai tale valutazione.<sup>[[15]](#references)</sup>
 
 ```bash
 # 1. Confirm the browser-downloaded carrier is quarantined
@@ -570,20 +572,20 @@ find ./out -type d -name '*.app' -prune -exec sh -c \
   'for app do xattr -p com.apple.quarantine "$app" >/dev/null 2>&1 || echo "$app"; done' sh {} +
 ```
 
-### uchg (da questo [intervento](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf))
+### <span class="translation-source-anchor" id="uchg-from-this-talk"></span>uchg (da questo [intervento](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf))
 
-- Crea una directory contenente un'app.
-- Aggiungi uchg all'app.
-- Comprimi l'app in un file tar.gz.
+- Crea una directory contenente un’app.
+- Aggiungi uchg all’app.
+- Comprimi l’app in un file tar.gz.
 - Invia il file tar.gz a una vittima.
-- La vittima apre il file tar.gz ed esegue l'app.
-- Gatekeeper non controlla l'app.<sup>[[12]](#references)</sup>
+- La vittima apre il file tar.gz ed esegue l’app.
+- Gatekeeper non controlla l’app.<sup>[[12]](#references)</sup>
 
-### Impedire l'xattr Quarantine
+### <span class="translation-source-anchor" id="prevent-quarantine-xattr"></span>Impedire l’attributo xattr di quarantena
 
-In un bundle ".app", se non viene aggiunto l'xattr quarantine, quando lo si esegue **Gatekeeper non verrà attivato**.
+Se l’attributo xattr di quarantena non viene aggiunto a un bundle ".app", quando lo si esegue **Gatekeeper non verrà attivato**.
 
-Vedi [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks) per primitive basate su filesystem, flag, ACL e AppleDouble che possono impedire o eliminare gli attributi estesi.
+Vedi [Trucchi per il file system di macOS](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks) per le tecniche basate su file system, flag, ACL e AppleDouble che possono impedire o eliminare gli attributi estesi.
 
 
 
@@ -591,19 +593,19 @@ Vedi [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks)
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Apple Platform Security: Informazioni sul contenuto di sicurezza di macOS Sonoma 14.4 (include CVE-2024-27853)](https://support.apple.com/en-us/HT214084)
-- [2] [Eclectic Light: Come macOS tiene ora traccia della provenienza delle app](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)
-- [3] [Apple: Informazioni sul contenuto di sicurezza di macOS Sonoma 14.7 / Ventura 13.7 (CVE-2024-44128)](https://support.apple.com/en-us/121234)
-- [4] [MacRumors: macOS 15 Sequoia rimuove l'elusione di Gatekeeper tramite clic con Control e selezione di “Apri”](https://www.macrumors.com/2024/08/06/macos-sequoia-gatekeeper-security-change/)
-- [5] [WithSecure Labs: La scoperta di CVE-2021-1810](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
-- [6] [CVE-2021-30990, elusione di macOS Gatekeeper](https://ronmasas.com/posts/bypass-macos-gatekeeper)
-- [7] [Jamf Threat Labs individua una vulnerabilità di Safari che consente di eludere Gatekeeper](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
-- [8] [Jamf Threat Labs individua una vulnerabilità di macOS Archive Utility che consente di eludere Gatekeeper (CVE-2022-32910)](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/)
-- [9] [Il tallone d'Achille di Gatekeeper: individuazione di una vulnerabilità di macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
-- [10] [F-Secure: Scoperta di un'elusione di Gatekeeper (CVE-2023-27943)](https://blog.f-secure.com/discovery-of-gatekeeper-bypass-cve-2023-27943/)
-- [11] [Individuazione e segnalazione di un exploit per eludere Gatekeeper con l'aiuto di Mac Monitor](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
-- [12] [CODE BLUE 2023: Elusione dei meccanismi di sicurezza e privacy di macOS — Da Gatekeeper alla System Integrity Protection (Koh Nakagawa)](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf)
-- [13] [Apple: Informazioni sul contenuto di sicurezza di macOS Sonoma 14 (CVE-2023-41067)](https://support.apple.com/en-us/HT213940)
-- [14] [Apple Developer Forums: Testare un prodotto autenticato tramite notarizzazione](https://developer.apple.com/forums/thread/130560)
-- [15] [Unit 42: Elusione di Gatekeeper — Individuazione delle debolezze in un meccanismo di sicurezza di macOS](https://unit42.paloaltonetworks.com/gatekeeper-bypass-macos/)
+- [1] [Sicurezza della piattaforma Apple: informazioni sui contenuti di sicurezza di macOS Sonoma 14.4 (include CVE-2024-27853)](https://support.apple.com/en-us/HT214084)
+- [2] [Eclectic Light: come macOS ora tiene traccia della provenienza delle app](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)
+- [3] [Apple: informazioni sui contenuti di sicurezza di macOS Sonoma 14.7 / Ventura 13.7 (CVE-2024-44128)](https://support.apple.com/en-us/121234)
+- [4] [MacRumors: macOS 15 Sequoia rimuove l’elusione di Gatekeeper tramite clic con il tasto Ctrl su “Apri”](https://www.macrumors.com/2024/08/06/macos-sequoia-gatekeeper-security-change/)
+- [5] [WithSecure Labs: la scoperta di CVE-2021-1810](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
+- [6] [CVE-2021-30990: come aggirare Gatekeeper di macOS](https://ronmasas.com/posts/bypass-macos-gatekeeper)
+- [7] [Jamf Threat Labs individua una vulnerabilità di Safari che consente di aggirare Gatekeeper](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
+- [8] [Jamf Threat Labs individua una vulnerabilità di macOS Archive Utility che consente di aggirare Gatekeeper (CVE-2022-32910)](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/)
+- [9] [Il tallone d’Achille di Gatekeeper: alla scoperta di una vulnerabilità di macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
+- [10] [F-Secure: scoperta di un bypass di Gatekeeper (CVE-2023-27943)](https://blog.f-secure.com/discovery-of-gatekeeper-bypass-cve-2023-27943/)
+- [11] [Individuazione e segnalazione di un exploit per aggirare Gatekeeper con l’aiuto di Mac Monitor](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
+- [12] [CODE BLUE 2023: aggirare i meccanismi di sicurezza e privacy di macOS — da Gatekeeper a System Integrity Protection (Koh Nakagawa)](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf)
+- [13] [Apple: informazioni sui contenuti di sicurezza di macOS Sonoma 14 (CVE-2023-41067)](https://support.apple.com/en-us/HT213940)
+- [14] [Forum per sviluppatori Apple: testare un prodotto autenticato da notaio](https://developer.apple.com/forums/thread/130560)
+- [15] [Unit 42: bypass di Gatekeeper — alla scoperta delle vulnerabilità di un meccanismo di sicurezza di macOS](https://unit42.paloaltonetworks.com/gatekeeper-bypass-macos/)
 {{#include ../../../banners/hacktricks-training.md}}
