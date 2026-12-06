@@ -159,6 +159,8 @@ ext4magic disk.img -M -d ./recovered
 
 BinVisは、ブラックボックス解析のシナリオで未知の対象を理解するための**優れた出発点**です。
 
+不審なファイルを復元した後は、[ステガノグラフィのトリアージ手順](../../../stego/workflow/README.md#quick-triage-checklist)に従い、埋め込まれたファイルや末尾に追加されたバイト列と、コンテンツレベルの隠蔽を区別してください。
+
 ## <span class="translation-source-anchor" id="specific-data-carving-tools"></span>データカービング専用ツール
 
 ### FindAES

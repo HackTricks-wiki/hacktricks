@@ -1,26 +1,26 @@
-# 基本的なフォレンジック手法
+# <span class="translation-source-anchor" id="basic-forensic-methodology"></span>基本的なフォレンジック手法
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## イメージの作成とマウント
+## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>イメージの作成とマウント
 
 
 {{#ref}}
 ../../generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md
 {{#endref}}
 
-## Malware Analysis
+## <span class="translation-source-anchor" id="malware-analysis"></span>マルウェア解析
 
-**イメージを入手した後、最初に行う必要があるとは限りません**。ただし、ファイル、ファイルシステムのイメージ、メモリイメージ、pcap などがあれば、これらの malware analysis techniques を個別に利用できます。そのため、**こうした作業を覚えておくとよいでしょう**。
+これは**イメージを取得した後に最初に行う必要のある手順ではありません**。ただし、ファイル、ファイルシステムイメージ、メモリイメージ、pcapなどがあれば、これらのマルウェア解析手法を個別に利用できます。そのため、次の**操作を覚えておく**とよいでしょう。
 
 
 {{#ref}}
 malware-analysis.md
 {{#endref}}
 
-## イメージの調査
+## <span class="translation-source-anchor" id="inspecting-an-image"></span>イメージの検査
 
-デバイスの**フォレンジックイメージ**を渡された場合は、使用されている**パーティションやファイルシステムを分析**し、**調査対象となり得るファイル**を**復元**するところから始められます（削除済みファイルも含む）。方法については、こちらを参照してください。
+デバイスの**フォレンジックイメージ**を渡された場合は、使用されている**パーティションやファイルシステムの分析**を開始し、興味深い可能性のある**ファイル**（削除済みのものも含む）を**復元**できます。詳しくは次をご覧ください。
 
 
 {{#ref}}
@@ -49,49 +49,51 @@ docker-forensics.md
 ios-backup-forensics.md
 {{#endref}}
 
-ロックされたAndroidデバイス、取得方法、メモリイメージの作成については、[Android forensics](android-forensics.md)を参照してください。
+ロックされたAndroidデバイス、取得方法、メモリイメージの作成については、[Androidフォレンジック](android-forensics.md)をご覧ください。
 
-## 特定のファイルタイプとソフトウェアの詳細な調査
+## <span class="translation-source-anchor" id="deep-inspection-of-specific-file-types-and-software"></span>特定のファイル形式とソフトウェアの詳細な検査
 
-非常に**疑わしい** **ファイル**がある場合、そのファイルを作成した**ファイルタイプやソフトウェアに応じて**、いくつかの**テクニック**が役立つことがあります。\
-興味深いテクニックについては、次のページを参照してください。
+非常に**疑わしい** **ファイル**がある場合、**ファイル形式と作成に使用されたソフトウェアに応じて**、いくつかの**テクニック**が役立つことがあります。\
+役立つテクニックについては、次のページをご覧ください。
 
 
 {{#ref}}
 specific-software-file-type-tricks/
 {{#endref}}
 
-特に次のページをおすすめします。
+データが隠されている可能性のある画像、音声、文書、その他の復元ファイルについては、形式固有の抽出を行う前に[ステガノグラフィのトリアージ手順](../../stego/workflow/README.md#quick-triage-checklist)を使用してください。
+
+特に次のページを紹介しておきます。
 
 
 {{#ref}}
 specific-software-file-type-tricks/browser-artifacts.md
 {{#endref}}
 
-## メモリダンプの調査
+## <span class="translation-source-anchor" id="memory-dump-inspection"></span>メモリダンプの検査
 
 
 {{#ref}}
 memory-dump-analysis/
 {{#endref}}
 
-## Pcapの調査
+## <span class="translation-source-anchor" id="pcap-inspection"></span>Pcapの検査
 
 
 {{#ref}}
 pcap-inspection/
 {{#endref}}
 
-## **Anti-Forensic Techniques**
+## <span class="translation-source-anchor" id="anti-forensic-techniques"></span>**アンチフォレンジック技術**
 
-anti-forensic techniques が使われている可能性に注意してください。
+アンチフォレンジック技術が使われている可能性を念頭に置いてください。
 
 
 {{#ref}}
 anti-forensic-techniques.md
 {{#endref}}
 
-## Threat Hunting
+## <span class="translation-source-anchor" id="threat-hunting"></span>脅威ハンティング
 
 
 {{#ref}}
