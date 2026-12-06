@@ -3,6 +3,7 @@
   "schema": 1,
   "segment_outputs": {
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "e47a0801b51991774477cb2b0c729f1edcf9612b",
+    "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "806b893966879e53ec032828c2318e306be1c8e7",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "ae7824b08226549f1d826503d7c35e6eb71cf036",
     "src/binary-exploitation/basic-stack-binary-exploitation-methodology/README.md": "ad9a79ba0e878f2b55eb1ea52141256277891e9a",
     "src/binary-exploitation/freebsd-kernel-exploitation-vnet-jail-escape.md": "ec15892be919b693abdc4242f013a0c293e3ab9c",
@@ -130,7 +131,7 @@
     "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
     "src/AI/KYC-Bypass-Using-AI.md": "9b18e0551f5780baef9ce6efd7eeba534a5c086d",
     "src/AI/README.md": "5ba73e15fa1f03c93306b676f5cf1c201421b9f1",
-    "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "ace612676435f0d6f4d54e45999ff50af5cd42af",
+    "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "800dfb51d1cd51f4884083ea7a3c2e82e79f15ba",
     "src/AI/keras-model-deserialization-rce-and-gadget-hunting.md": "468b2daafbd877d8ce11f53c9ceb97205b5cc2a3",
     "src/SUMMARY.md": "a6b4755ab5a04b03922598ebc9a599e2c358cb0f",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "189b305df5d2c83fd97d4e97555810afd4313df0",
