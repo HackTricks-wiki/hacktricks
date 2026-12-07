@@ -41,6 +41,27 @@ If the same `k` is reused for two messages `m1, m2` producing signatures `(r, s1
 - `k = (h(m1) - h(m2)) * (s1 - s2)^{-1} mod n`
 - `d = (s1*k - h(m1)) * r^{-1} mod n`
 
+### Ed25519 key recovery from a public nonce and public key blinding
+
+A 32-byte Ed25519 **seed** is not Tor's 64-byte expanded secret `a || RH` (the signing scalar and secret nonce prefix).<sup>[[12]](#references)</sup> Go's `ed25519.PrivateKey.Seed()` returns the first 32 bytes, so passing a Tor-format key through it discards `RH`.<sup>[[13]](#references)[[12]](#references)</sup> In GoBalance, `pkg/stem/descriptor/hidden_service.go` passes `identityKey.Seed()` into `BlindedSignWithTorKey`; the later `esk[32:]` slice is empty and `SHA-512("Derive temporary signing key hash input" || esk[32:])[:32]` becomes a public constant.<sup>[[12]](#references)</sup> The ordinary seed-based path re-expands its seed and does not have this failure.<sup>[[12]](#references)</sup>
+
+For this path, inspect the **blinded-key signature on the descriptor-signing-key certificate**, not the separate signature on the descriptor body.<sup>[[11]](#references)[[12]](#references)</sup> From one published certificate obtain its exact signed bytes `M`, signature `R || S`, and blinded public key `A'`.<sup>[[12]](#references)</sup> The broken prefix makes `r = SHA-512(kPrime || M) mod L` computable.<sup>[[12]](#references)</sup> Ed25519 then gives `S = r + q*a' mod L`, where `q = SHA-512(R || A' || M) mod L` and `L` is the group order. Interpret Ed25519 scalars as little-endian integers; reduce hash outputs modulo `L`.<sup>[[11]](#references)</sup>
+
+With `S` parsed as an integer and `t` the Tor blinding factor, the recovery step is:<sup>[[11]](#references)[[12]](#references)</sup>
+
+```python
+from hashlib import sha512
+L = 2**252 + 27742317777372353535851937790883648493
+H = lambda data: int.from_bytes(sha512(data).digest(), "little") % L
+kPrime = sha512(b"Derive temporary signing key hash input").digest()[:32]
+r = H(kPrime + M)
+q = H(R + A_blinded + M)
+a_blinded = ((S - r) * pow(q, -1, L)) % L
+a = (a_blinded * pow(t, -1, L)) % L
+```
+
+For a service without an unknown optional blinding secret, compute `N = "key-blind" || uint64be(period_number) || uint64be(period_length)`, then derive `t` from `SHA3-256("Derive temporary signing key" || 0x00 || A || B || N)` with Tor's specified basepoint encoding and clamping rules.<sup>[[11]](#references)</sup> Reduce the resulting little-endian scalar modulo `L`, and check that `a*B` equals the identity public key `A` before treating the result as recovered.<sup>[[11]](#references)</sup> The original `RH` or seed is **not** recovered, but the scalar suffices to construct valid blinded signing keys with a chosen nonce prefix for future periods.<sup>[[11]](#references)[[12]](#references)</sup> This is onion-address impersonation, not automatic access to the original server or database.<sup>[[12]](#references)</sup>
+
 ### Invalid-curve attacks
 
 If a protocol fails to validate that an input point lies on the expected curve and in the correct subgroup, an attacker may force operations in a weaker group and recover information about a secret scalar. SEC 1 specifies public-key validation checks intended to prevent such inputs.<sup>[[6]](#references)</sup>
@@ -60,7 +81,7 @@ Signing computes `z = y + c·s1` and `r0 = LowBits(w − c·s2)`, rejecting a ca
 
 Private-key validation is distinct from signature verification. In the reported comparison, OpenSSL, BoringSSL, and SymCrypt applied extra private-key checks, while liboqs accepted malformed expanded keys during signing; its underlying `mldsa-native` provides a `pk_from_sk()` validator that liboqs did not expose. FIPS 204 does not mandate those extra validation checks.<sup>[[9]](#references)[[10]](#references)</sup>
 
-{{#include ../../banners/hacktricks-training.md}}
+
 
 ## References
 
@@ -74,3 +95,7 @@ Private-key validation is distinct from signature verification. In the reported 
 - [8] [NIST FIPS 204: Module-Lattice-Based Digital Signature Standard](https://doi.org/10.6028/NIST.FIPS.204)
 - [9] [Missing ML-DSA and ML-KEM key checks - liboqs issue #2517](https://github.com/open-quantum-safe/liboqs/issues/2517)
 - [10] [State of Post-Quantum Cryptography Implementations](http://blog.quarkslab.com/state-of-post-quantum-cryptography-implementations.html)
+- [11] [Tor Specifications: Signature scheme with key blinding](https://spec.torproject.org/rend-spec/keyblinding-scheme.html)
+- [12] [Leaking the Keys to the Kingdom: How a Single Slip Handed Over a Darknet Empire](https://www.slcyber.io/research/leaking-the-keys-to-the-kingdom-how-a-single-slip-handed-over-a-darknet-empire)
+- [13] [Go crypto/ed25519 PrivateKey.Seed documentation](https://pkg.go.dev/crypto/ed25519#PrivateKey.Seed)
+{{#include ../../banners/hacktricks-training.md}}
