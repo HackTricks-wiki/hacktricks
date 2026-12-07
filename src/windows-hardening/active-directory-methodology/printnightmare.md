@@ -6,14 +6,16 @@
 
 Nếu bạn đang tìm hiểu về **ép buộc xác thực / chuyển tiếp** qua spooler thay vì **RCE/LPE dựa trên trình điều khiển**, hãy xem [trang khác này về việc lạm dụng ép buộc máy in](printers-spooler-service-abuse.md). Trang này tập trung vào **tải trình điều khiển / DLL với quyền SYSTEM**.
 
+Đối với lỗi tràn heap **liệt kê biểu mẫu** riêng biệt và giới hạn khả năng tiếp cận trong tiến trình đòi hỏi quyền quản trị viên cùng `SeDebugPrivilege`, xem [độ dài đầu ra do bên gọi khai báo và các chuỗi được đóng gói ngược](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Các thành phần dễ bị tấn công và CVE
 
 | Năm | CVE | Tên ngắn | Nguyên thủy khai thác | Ghi chú |
 |------|-----|------------|-----------|-------|
-|2021|CVE-2021-1675|“PrintNightmare #1”|LPE|Đã được vá trong bản cập nhật tích lũy tháng 6 năm 2021 nhưng bị vượt qua bằng CVE-2021-34527|
-|2021|CVE-2021-34527|“PrintNightmare”|RCE/LPE|`AddPrinterDriverEx` cho phép người dùng đã xác thực tải DLL trình điều khiển từ một thư mục chia sẻ từ xa; sau tháng 8 năm 2021, thao tác này thường yêu cầu chính sách Point & Print bị nới lỏng|
+|2021|CVE-2021-1675|“Ác mộng in ấn #1”|LPE|Đã được vá trong bản cập nhật tích lũy tháng 6 năm 2021 nhưng bị vượt qua bằng CVE-2021-34527|
+|2021|CVE-2021-34527|“Ác mộng in ấn”|RCE/LPE|`AddPrinterDriverEx` cho phép người dùng đã xác thực tải DLL trình điều khiển từ một thư mục chia sẻ từ xa; sau tháng 8 năm 2021, thao tác này thường yêu cầu chính sách Point & Print bị nới lỏng|
 |2021|CVE-2021-34481|“Trỏ & In”|LPE|Người dùng không phải quản trị viên cài đặt trình điều khiển chưa ký|
 |2022|CVE-2022-21999|“SpoolFool”|LPE|Tạo thư mục tùy ý → cài cắm DLL – vẫn hoạt động sau các bản vá năm 2021|
 
@@ -150,5 +152,6 @@ Nếu bạn muốn **ép buộc xác thực** thông qua spooler thay vì tải 
 - [2] [Oliver Lyak – SpoolFool: Lỗ hổng CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Hướng dẫn thực tế về PrintNightmare năm 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare vẫn chưa kết thúc](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Khai thác kỹ thuật đảo ngược ER 11 (PDF nghiên cứu đầy đủ)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
