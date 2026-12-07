@@ -6,6 +6,8 @@
 
 Si vous cherchez à **forcer l’authentification / effectuer un relais** via le spouleur plutôt qu’à obtenir une **RCE/LPE basée sur les pilotes**, consultez [cette autre page sur l’exploitation de la coercition d’imprimante](printers-spooler-service-abuse.md). Cette page porte sur le **chargement de pilotes / DLL en tant que SYSTEM**.
 
+Pour le dépassement de tampon dans le tas distinct lié à **l’énumération des formulaires** et sa limite d’accessibilité en processus, qui exige des droits d’administrateur et `SeDebugPrivilege`, voir [les longueurs de sortie déclarées par l’appelant et les chaînes empaquetées à rebours](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Composants vulnérables et CVE
@@ -150,5 +152,6 @@ Si vous voulez **forcer l’authentification** via le spouleur au lieu de charge
 - [2] [Oliver Lyak – SpoolFool : CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Guide pratique de PrintNightmare en 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare n’est pas encore terminé](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Exploitation de l’ingénierie inverse ER 11 (PDF de recherche complet)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
