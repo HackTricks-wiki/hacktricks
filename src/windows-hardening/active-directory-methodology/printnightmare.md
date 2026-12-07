@@ -6,6 +6,8 @@
 
 Ikiwa unatafuta **kulazimisha uthibitishaji / relay** kupitia spooler badala ya **RCE/LPE inayotumia viendeshi**, angalia [ukurasa huu mwingine kuhusu matumizi mabaya ya kulazimisha kichapishi](printers-spooler-service-abuse.md). Ukurasa huu unalenga **kupakia viendeshi / DLL kama SYSTEM**.
 
+Kwa mafuriko tofauti ya heap ya **uhesabuji wa fomu** na kikomo chake cha kufikiwa ndani ya mchakato kinachohitaji msimamizi pamoja na `SeDebugPrivilege`, tazama [urefu wa matokeo uliotangazwa na mpigaji na mifuatano iliyopakiwa kuelekea nyuma](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Vipengele vilivyo hatarini na CVE
@@ -150,5 +152,6 @@ Ikiwa ungependa **kulazimisha uthibitishaji** kupitia spooler badala ya kupakia 
 - [2] [Oliver Lyak – Mpumbavu wa Spool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Mwongozo wa vitendo wa PrintNightmare mwaka wa 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare bado haijaisha](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Kutumia Uhandisi wa Kubadilisha ER 11 (PDF kamili ya utafiti)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
