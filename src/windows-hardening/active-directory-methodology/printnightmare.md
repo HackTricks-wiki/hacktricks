@@ -6,14 +6,16 @@
 
 Se cerchi la **forzatura dell'autenticazione / relay** tramite lo spooler anziché la **RCE/LPE basata sui driver**, consulta [quest'altra pagina sull'abuso della coercizione della stampante](printers-spooler-service-abuse.md). Questa pagina si concentra sul **caricamento di driver / DLL come SYSTEM**.
 
+Per la distinta **vulnerabilità di heap overflow nell’enumerazione dei moduli** e per il relativo limite di raggiungibilità in-process, che richiede privilegi di amministratore e `SeDebugPrivilege`, consulta [lunghezze di output dichiarate dal chiamante e stringhe impacchettate all’indietro](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Componenti vulnerabili e CVE
 
 | Anno | CVE | Nome breve | Primitiva | Note |
 |------|-----|------------|-----------|-------|
-|2021|CVE-2021-1675|“PrintNightmare #1”|LPE|Corretta nell'aggiornamento cumulativo di giugno 2021, ma aggirata da CVE-2021-34527|
-|2021|CVE-2021-34527|“PrintNightmare”|RCE/LPE|`AddPrinterDriverEx` consente agli utenti autenticati di caricare un driver DLL da una condivisione remota; dopo agosto 2021, di solito ciò richiede criteri Point & Print indeboliti|
+|2021|CVE-2021-1675|“Incubo della stampa #1”|LPE|Corretta nell'aggiornamento cumulativo di giugno 2021, ma aggirata da CVE-2021-34527|
+|2021|CVE-2021-34527|“Incubo della stampa”|RCE/LPE|`AddPrinterDriverEx` consente agli utenti autenticati di caricare un driver DLL da una condivisione remota; dopo agosto 2021, di solito ciò richiede criteri Point & Print indeboliti|
 |2021|CVE-2021-34481|“Punta e stampa”|LPE|Installazione di driver non firmati da parte di utenti non amministratori|
 |2022|CVE-2022-21999|“SpoolFool”|LPE|Creazione arbitraria di directory → DLL planting – funziona dopo le patch del 2021|
 
@@ -150,5 +152,6 @@ Se vuoi **forzare l’autenticazione** tramite lo spooler invece di caricare un 
 - [2] [Oliver Lyak – Lo sciocco dello spool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Guida pratica a PrintNightmare nel 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare non è ancora finito](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Sfruttare il reverse engineering ER 11 (PDF della ricerca completa)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
