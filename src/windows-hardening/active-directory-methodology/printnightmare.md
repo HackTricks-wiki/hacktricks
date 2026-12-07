@@ -6,6 +6,8 @@
 
 Jeśli szukasz **wymuszania uwierzytelnienia / przekazywania uwierzytelnienia (relay)** za pośrednictwem bufora wydruku, a nie **RCE/LPE z wykorzystaniem sterowników**, zajrzyj na [tę inną stronę o nadużyciach związanych z wymuszaniem uwierzytelnienia przez drukarkę](printers-spooler-service-abuse.md). Ta strona skupia się na **ładowaniu sterowników / bibliotek DLL jako SYSTEM**.
 
+W przypadku odrębnego **przepełnienia sterty podczas wyliczania formularzy** oraz ograniczenia dostępności w procesie wymagającego uprawnień administratora i `SeDebugPrivilege` zobacz zobacz [długości danych wyjściowych określane przez wywołującego i ciągi znaków umieszczane od końca](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Podatne komponenty i CVE
@@ -150,5 +152,6 @@ Jeśli chcesz **wymusić uwierzytelnienie** za pośrednictwem bufora wydruku zam
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Praktyczny przewodnik po PrintNightmare w 2024 roku](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare jeszcze się nie skończył](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges — Exploiting Reversing ER 11 (pełny PDF z badań)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
