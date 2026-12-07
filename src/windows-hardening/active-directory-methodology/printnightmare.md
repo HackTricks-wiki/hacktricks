@@ -6,6 +6,8 @@
 
 Biriktirici üzerinden **kimlik doğrulamayı zorlama / aktarma** konusuyla ilgileniyorsanız ( **sürücü tabanlı RCE/LPE** yerine), [yazıcı kimlik doğrulama zorlama istismarını ele alan bu diğer sayfaya](printers-spooler-service-abuse.md) göz atın. Bu sayfa, **SYSTEM olarak sürücü / DLL yüklemeye** odaklanmaktadır.
 
+Ayrı **form-enumeration yığın taşması** ve yönetici artı `SeDebugPrivilege` gerektiren süreç içi erişilebilirlik sınırı için bkz. [çağıranın bildirdiği çıktı uzunlukları ve geriye doğru paketlenmiş dizeler](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Güvenlik açığı bulunan bileşenler ve CVE'ler
@@ -150,5 +152,6 @@ Sürücü yüklemek yerine biriktirici aracılığıyla **kimlik doğrulamaya zo
 - [2] [Oliver Lyak – Yazdırma Biriktiricisi Budalası: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – 2024'te PrintNightmare için uygulamalı bir kılavuz](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare henüz bitmedi](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Tersine Mühendislik ER 11'den Yararlanma (tam araştırma PDF'si)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
