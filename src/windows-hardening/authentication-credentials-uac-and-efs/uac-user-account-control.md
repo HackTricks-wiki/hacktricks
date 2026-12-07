@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 方法 84 和 85 依赖 UIAccess/桌面交互，因此不要指望它们在会话 0 或非交互式服务 shell 中无需修改就能运行。这三种方法都会操纵环境变量/协议状态并暂存 DLL；请检查其实现，并在测试后清除这些残留文件。<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Quick Assist WebView2 加载器覆盖（始终通知）
+
+在经典 UAC 中，即使设置为**始终通知**，已签名的 UIAccess `QuickAssist.exe` 也能在不显示同意提示的情况下启动。其 WebView2 加载器接受按用户设置的 `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` 覆盖项，该项是一个 `QuickAssist.exe` 字符串值，指向所选文件夹。如果该文件夹在 `EBWebView\x64\EmbeddedBrowserWebView.dll` 处包含攻击者 DLL（32 位版本则为 `x86`），该 DLL 就会加载到高完整性 UIAccess 进程中。这**还不是管理员令牌**：要获得管理员权限，可转而利用同一桌面上带有窗口的现有高完整性进程，或启动一个可访问的提升权限任务来创建这样的进程， 使用 [UIAccess 窗口挂钩/进程句柄工作流](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape)。<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+原始 PoC 会打包 WebView2 DLL 和版本资源，写入临时覆盖项，启动 `ms-quick-assist:`，然后移除其生成的文件。构建 PoC 及其示例 DLL，然后在安装了 Quick Assist 和 WebView2 的交互式客户端会话中进行测试；UACME 中的**方法 81**是另一种实现。不要假设这在当前的**管理员保护**版本中有效：Microsoft 已将 UIAccess 启动方式改为使用经过筛选的影子管理员令牌， 从而移除了此加载器覆盖项对共享用户配置文件的前提条件。<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>UAC 绕过 – fodhelper.exe（注册表劫持）
 
 受信任的二进制文件 `fodhelper.exe` 在现代 Windows 系统上会自动提升权限。启动后，它会查询下方的每用户注册表路径，但不会验证 `DelegateExecute` 动词。在该路径下植入命令，即可让中等完整性级别的进程（用户属于 Administrators 组）在不触发 UAC 提示的情况下启动高完整性级别的进程。
@@ -434,3 +444,7 @@ logman stop AdminProtectionTrace -ets
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – 转动阀门](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – 转动阀门 PoC](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [QuickAssist UAC 绕过原始 PoC](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Microsoft Edge WebView2 BrowserExecutableFolder 策略](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – 滥用 UI 访问权限绕过管理员保护](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
