@@ -6,6 +6,8 @@
 
 **ドライバーを利用したRCE/LPE**ではなく、スプーラー経由の**認証強制／リレー**について調べている場合は、[プリンター強制認証の悪用に関するこちらのページ](printers-spooler-service-abuse.md)をご覧ください。このページでは、**SYSTEMとしてのドライバー／DLLの読み込み**に焦点を当てています。
 
+別個の**フォーム列挙ヒープオーバーフロー**と、管理者権限および`SeDebugPrivilege`を必要とするプロセス内到達可能性の制限については、[呼び出し元が宣言する出力長と、後方にパックされた文字列](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings)を参照してください。<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. 脆弱なコンポーネントとCVE
@@ -150,5 +152,6 @@ Import-Module .\SpoolFool.ps1 ; Invoke-SpoolFool -dll add_user.dll
 - [2] [Oliver Lyak – SpoolFool：CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – 2024年版 PrintNightmare 実践ガイド](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmareはまだ終わっていない](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - ER 11のリバース解析を活用する（研究全文PDF）](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
