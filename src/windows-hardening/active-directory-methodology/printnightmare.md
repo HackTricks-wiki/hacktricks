@@ -6,6 +6,8 @@
 
 If you are looking for **authentication coercion / relay** via the spooler rather than **driver-based RCE/LPE**, check [this other page about printer coercion abuse](printers-spooler-service-abuse.md). This page is focused on **loading drivers / DLLs as SYSTEM**.
 
+For the separate **form-enumeration heap overflow** and its administrator-plus-`SeDebugPrivilege` in-process reachability limit, see [caller-declared output lengths and backward-packed strings](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).
+
 ---
 
 ## 1. Vulnerable components & CVEs
