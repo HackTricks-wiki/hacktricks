@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 Metodi 84 i 85 zavise od UIAccess-a/interakcije sa radnom površinom, zato nemojte očekivati da će raditi neizmenjeni iz sesije 0 ili neinteraktivne servisne ljuske. Sva tri menjaju stanje okruženja/protokola i postavljaju DLL-ove; pregledajte implementaciju i nakon testiranja uklonite te artefakte.<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Zaobilaženje WebView2 učitavača u Quick Assist-u (Uvek obaveštavaj)
+
+Na klasičnom UAC-u, potpisani UIAccess `QuickAssist.exe` može da se pokrene bez upita za potvrdu čak i kada je podešeno **Uvek obaveštavaj**. Njegov WebView2 učitavač prihvata `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` zaobilaženje podešeno za korisnika, sa vrednošću niske `QuickAssist.exe` koja pokazuje na izabranu fasciklu. Ako ta fascikla sadrži napadačev DLL na lokaciji `EBWebView\x64\EmbeddedBrowserWebView.dll` (ili `x86` za 32-bitnu verziju), DLL se učitava unutar UIAccess procesa visokog integriteta. Ovo **još nije administratorski token**: da biste stekli administratorske privilegije, pređite u postojeći proces visokog integriteta sa prozorom na istoj radnoj površini ili pokrenite dostupni zadatak sa povišenim privilegijama koji će ga kreirati, koristeći [postupak UIAccess sa kukom za prozor/ručkom procesa](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape).<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+Izvorni PoC pakuje WebView2 DLL i resurs verzije, zapisuje privremeno zaobilaženje, pokreće `ms-quick-assist:` i nakon toga uklanja svoje artefakte. Napravite PoC i njegovu DLL datoteku za primer, a zatim ga testirajte iz interaktivne klijentske sesije sa instaliranim Quick Assist-om i WebView2-om; metod **81** u UACME-u je još jedna implementacija. Nemojte pretpostavljati da ovo funkcioniše u aktuelnim verzijama **Administrator Protection** : Microsoft je promenio pokretanje UIAccess-a tako da koristi filtrirani token administratorskog naloga u senci, čime se uklanja preduslov za zajednički korisnički profil kod ovog zaobilaženja učitavača.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>Заобилажење UAC-а – fodhelper.exe (отмица регистра)
 
 Поуздани бинарни фајл `fodhelper.exe` се аутоматски покреће са повишеним привилегијама у новијим верзијама Windows-а. При покретању, он упитује путању регистра у наставку, специфичну за корисника, а да не проверава глагол `DelegateExecute`. Постављање команде на то место омогућава процесу средњег нивоа интегритета (корисник је члан групе Administrators) да покрене процес високог нивоа интегритета без UAC упита.
@@ -434,3 +444,7 @@ Prsten ima 128 slotova od po 173 bajta. Brojači upisa i čitanja nalaze se na a
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Окретање вентила](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Докази концепта за окретање вентила](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [Оригинални PoC за заобилажење UAC-а помоћу QuickAssist-а](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Смерница BrowserExecutableFolder за Microsoft Edge WebView2](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – заобилажење заштите администратора злоупотребом приступа корисничком интерфејсу](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
