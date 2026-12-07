@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 Methods 84 and 85 depend on UIAccess/desktop interaction, so do not expect them to work unchanged from Session 0 or a non-interactive service shell. All three manipulate environment/protocol state and stage DLLs; inspect the implementation and remove those artifacts after testing.<sup>[[3]](#references)[[9]](#references)</sup>
 
+### Quick Assist WebView2 loader override (Always Notify)
+
+On classic UAC, the signed UIAccess `QuickAssist.exe` can start without a consent prompt even at **Always Notify**. Its WebView2 loader accepts the per-user `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` override, with a `QuickAssist.exe` string value pointing to the chosen folder. If that folder contains an attacker DLL at `EBWebView\x64\EmbeddedBrowserWebView.dll` (or `x86` for a 32-bit build), the DLL loads inside the High-integrity UIAccess process. This is **not yet an administrator token**: to gain admin privileges, pivot into an existing High-integrity process with a window on the same desktop, or start an accessible elevated task that creates one, using the [UIAccess window-hook/process-handle workflow](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape).<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+The original PoC packages the WebView2 DLL and version resource, writes the temporary override, launches `ms-quick-assist:`, and removes its artifacts afterward. Build the PoC and its sample DLL, then test from an interactive client session with Quick Assist and WebView2 installed; method **81** in UACME is another implementation. Do not assume this works on current **Administrator Protection** builds: Microsoft changed UIAccess launches to use a filtered shadow-admin token, removing the shared-user-profile precondition of this loader override.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### UAC Bypass – fodhelper.exe (Registry hijack)
 
 The trusted binary `fodhelper.exe` is auto-elevated on modern Windows. When launched, it queries the per-user registry path below without validating the `DelegateExecute` verb. Planting a command there allows a Medium Integrity process (user is in Administrators) to spawn a High Integrity process without a UAC prompt.
@@ -434,3 +444,7 @@ The ring has 128 slots of 173 bytes. Its write and read counters are at `0x414` 
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Turning the Valve](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Turning the Valve PoCs](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [QuickAssist UAC Bypass original PoC](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Microsoft Edge WebView2 BrowserExecutableFolder policy](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – Bypassing Administrator Protection by Abusing UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
