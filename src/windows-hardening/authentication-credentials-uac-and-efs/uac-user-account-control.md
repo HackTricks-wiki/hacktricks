@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 84 ve 85 numaralı yöntemler UIAccess/masaüstü etkileşimine bağlıdır; bu nedenle bunların Oturum 0'dan veya etkileşimli olmayan bir hizmet kabuğundan değişiklik yapılmadan çalışmasını beklemeyin. Üçü de ortam/protokol durumunu değiştirir ve DLL'leri hazırlar; uygulamayı inceleyin ve testten sonra bu kalıntıları kaldırın.<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Quick Assist WebView2 yükleyici geçersiz kılması (Her Zaman Bildir)
+
+Klasik UAC'de, imzalı UIAccess `QuickAssist.exe`, **Her Zaman Bildir** ayarında bile izin istemi olmadan başlatılabilir. WebView2 yükleyicisi, seçilen klasörü gösteren `QuickAssist.exe` dize değerine sahip, kullanıcı başına tanımlanan `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` geçersiz kılmasını kabul eder. Bu klasörde `EBWebView\x64\EmbeddedBrowserWebView.dll` konumunda bir saldırgan DLL'si (32 bit derleme için `x86`) varsa, DLL Yüksek bütünlük düzeyindeki UIAccess işlemi içinde yüklenir. Bu, **henüz bir yönetici belirteci değildir**: yönetici ayrıcalıkları elde etmek için aynı masaüstünde penceresi bulunan mevcut bir Yüksek bütünlük düzeyindeki işleme geçin veya böyle bir işlem oluşturan erişilebilir bir yükseltilmiş görevi başlatın; [UIAccess pencere kancası/işlem tanıtıcısı iş akışını](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape) kullanın.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+Orijinal PoC, WebView2 DLL'sini ve sürüm kaynağını paketler, geçici geçersiz kılmayı yazar, `ms-quick-assist:` öğesini başlatır ve ardından oluşturduğu dosyaları kaldırır. PoC'yi ve örnek DLL'sini derleyin, ardından Quick Assist ve WebView2'nin yüklü olduğu etkileşimli bir istemci oturumunda test edin; UACME'deki **81** numaralı yöntem de başka bir uygulamadır. Bunun güncel **Yönetici Koruması** derlemelerinde çalıştığını varsaymayın: Microsoft, UIAccess başlatmalarını filtrelenmiş bir gölge yönetici belirteci kullanacak şekilde değiştirdi; bu da söz konusu yükleyici geçersiz kılması için ortak kullanıcı profili önkoşulunu ortadan kaldırdı.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>UAC Atlatma – fodhelper.exe (Kayıt Defteri ele geçirme)
 
 Güvenilir `fodhelper.exe` ikili dosyası, modern Windows sürümlerinde otomatik olarak yükseltilir. Başlatıldığında, `DelegateExecute` fiilini doğrulamadan aşağıdaki kullanıcıya özgü kayıt defteri yolunu sorgular. Buraya bir komut yerleştirmek, Orta Bütünlük düzeyindeki bir işlemin (kullanıcı Administrators grubundaysa) UAC istemi olmadan Yüksek Bütünlük düzeyinde bir işlem başlatmasını sağlar.
@@ -434,3 +444,7 @@ Halkada 173 baytlık 128 yuva vardır. Yazma ve okuma sayaçları `0x414` ve `0x
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Vanayı Çevirmek](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Vanayı Çevirme PoC'leri](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [QuickAssist UAC Atlatma orijinal PoC](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Microsoft Edge WebView2 BrowserExecutableFolder ilkesi](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – UI Access'i Kötüye Kullanarak Yönetici Korumasını Atlatma](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
