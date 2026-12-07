@@ -182,7 +182,7 @@ Conseils pratiques :
 - Si un shell brut échoue, réessayez avec une implémentation BOF / UACME plutôt qu’un simple wrapper `CreateProcess`.
 - Attendez-vous à ce que le processus enfant soit exécuté dans un **processus distinct avec élévation de privilèges** ; de nombreux BOF n’élèvent pas le beacon actuel sur place.
 
-### KRBUACBypass
+### <span class="translation-source-anchor" id="krbuacbypass"></span>Contournement de KRBUAC
 
 Documentation et outil dans [https://github.com/wh0amitz/KRBUACBypass](https://github.com/wh0amitz/KRBUACBypass)
 
@@ -230,6 +230,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 ```
 
 Les méthodes 84 et 85 dépendent de UIAccess et d’une interaction avec le bureau ; ne vous attendez donc pas à ce qu’elles fonctionnent telles quelles depuis la session 0 ou un shell de service non interactif. Les trois méthodes manipulent l’état de l’environnement/protocole et déposent des DLL ; inspectez l’implémentation et supprimez ces artefacts après les tests.<sup>[[3]](#references)[[9]](#references)</sup>
+
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Contournement du chargeur WebView2 de Quick Assist (Toujours m’avertir)
+
+Avec l’UAC classique, l’interface signée UIAccess `QuickAssist.exe` peut démarrer sans invite de consentement, même avec le paramètre **Toujours m’avertir**. Son chargeur WebView2 accepte le `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` de remplacement par utilisateur, avec une valeur de chaîne `QuickAssist.exe` pointant vers le dossier choisi. Si ce dossier contient une DLL malveillante à l’emplacement `EBWebView\x64\EmbeddedBrowserWebView.dll` (ou `x86` pour une version 32 bits), la DLL se charge dans le processus UIAccess à intégrité élevée. Il ne s’agit **pas encore d’un jeton administrateur** : pour obtenir des privilèges d’administrateur, prenez le contrôle d’un processus existant à intégrité élevée doté d’une fenêtre sur le même bureau, ou démarrez une tâche élevée accessible qui en crée un, en utilisant le [flux de travail UIAccess de détournement de fenêtre et de handle de processus](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape).<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+La preuve de concept d’origine regroupe la DLL WebView2 et la ressource de version, écrit le remplacement temporaire, lance `ms-quick-assist:`, puis supprime ses fichiers temporaires. Compilez la preuve de concept et sa DLL d’exemple, puis testez-les depuis une session client interactive où Quick Assist et WebView2 sont installés ; la méthode **81** d’UACME constitue une autre implémentation. Ne partez pas du principe que cela fonctionne sur les versions actuelles d’**Administrator Protection** : Microsoft a modifié les lancements UIAccess pour qu’ils utilisent un jeton shadow-admin filtré, supprimant ainsi la condition préalable du profil utilisateur partagé pour ce remplacement du chargeur.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
 
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>Contournement de l’UAC – fodhelper.exe (détournement du Registre)
 
@@ -434,3 +444,7 @@ L’anneau comporte 128 emplacements de 173 octets. Ses compteurs d’écriture 
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Actionner la valve](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Preuves de concept pour Actionner la valve](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [PoC original de contournement de l’UAC avec QuickAssist](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Stratégie BrowserExecutableFolder de Microsoft Edge WebView2](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – Contourner la protection de l’administrateur en exploitant l’accès à l’interface utilisateur](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
