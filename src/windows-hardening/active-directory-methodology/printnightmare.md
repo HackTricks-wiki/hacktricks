@@ -6,6 +6,8 @@
 
 Ako tražite **iznuđivanje autentifikacije / prosleđivanje** preko spulera, a ne **RCE/LPE zasnovan na drajverima**, pogledajte [ovu drugu stranicu o zloupotrebi iznuđivanja preko štampača](printers-spooler-service-abuse.md). Ova stranica se fokusira na **učitavanje drajvera / DLL-ova kao SYSTEM**.
 
+Za zasebno prelivanje hipa pri **enumeraciji obrazaca** i ograničenje dostupnosti iz procesa uz administratorska prava i `SeDebugPrivilege`, pogledajte [dužine izlaza koje određuje pozivalac i stringove smeštene od pozadi](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Ranjive komponente i CVE-ovi
@@ -150,5 +152,6 @@ Ako želite da **iznudite autentifikaciju** preko spulera umesto da učitavate u
 - [2] [Оливер Љак – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Praktični vodič za PrintNightmare u 2024.](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare još nije gotov](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges – Iskorišćavanje obrnutog inženjeringa, ER 11 (kompletan istraživački PDF)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
