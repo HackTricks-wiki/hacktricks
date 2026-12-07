@@ -6,6 +6,8 @@
 
 Αν αναζητάτε **εξαναγκασμό ελέγχου ταυτότητας / αναμετάδοση** μέσω του spooler αντί για **RCE/LPE μέσω προγραμμάτων οδήγησης**, δείτε [αυτήν την άλλη σελίδα σχετικά με την κατάχρηση εξαναγκασμού εκτυπωτή](printers-spooler-service-abuse.md). Αυτή η σελίδα εστιάζει στη **φόρτωση προγραμμάτων οδήγησης / DLL ως SYSTEM**.
 
+Για το ξεχωριστό **heap overflow κατά την απαρίθμηση φορμών** και τον περιορισμό προσβασιμότητας εντός διεργασίας που απαιτεί δικαιώματα διαχειριστή και `SeDebugPrivilege`, δείτε το [μήκη εξόδου που δηλώνονται από τον καλούντα και συμβολοσειρές που τοποθετούνται από το τέλος προς την αρχή](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Ευάλωτα στοιχεία και CVE
@@ -150,5 +152,6 @@ Import-Module .\SpoolFool.ps1 ; Invoke-SpoolFool -dll add_user.dll
 - [2] [Όλιβερ Λιακ – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Πρακτικός οδηγός για το PrintNightmare το 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – Το PrintNightmare δεν έχει τελειώσει ακόμα](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Αξιοποίηση της αντίστροφης μηχανικής ER 11 (πλήρες PDF έρευνας)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
