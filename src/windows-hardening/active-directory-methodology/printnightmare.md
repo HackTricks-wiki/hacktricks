@@ -6,6 +6,8 @@
 
 If you are looking for **authentication coercion / relay** via the spooler rather than **driver-based RCE/LPE**, check [this other page about printer coercion abuse](printers-spooler-service-abuse.md). This page is focused on **loading drivers / DLLs as SYSTEM**.
 
+For the separate **form-enumeration heap overflow** and its administrator-plus-`SeDebugPrivilege` in-process reachability limit, see [caller-declared output lengths and backward-packed strings](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## 1. Vulnerable components & CVEs
@@ -150,5 +152,6 @@ If you want to **coerce authentication** via the spooler instead of loading a dr
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – A Practical Guide to PrintNightmare in 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – The PrintNightmare is not Over Yet](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Exploiting Reversing ER 11 (full research PDF)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
