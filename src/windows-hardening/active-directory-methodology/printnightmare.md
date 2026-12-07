@@ -6,14 +6,16 @@
 
 यदि आप स्पूलर के माध्यम से **प्रमाणीकरण के लिए बाध्य करने / रिले** के बारे में खोज रहे हैं, न कि **ड्राइवर-आधारित RCE/LPE** के बारे में, तो [प्रिंटर के ज़रिए प्रमाणीकरण के लिए बाध्य करने के दुरुपयोग पर यह अन्य पृष्ठ](printers-spooler-service-abuse.md) देखें। यह पृष्ठ **SYSTEM के रूप में ड्राइवर / DLL लोड करने** पर केंद्रित है।
 
+अलग **फ़ॉर्म-एन्यूमरेशन हीप ओवरफ़्लो** और इसकी एडमिनिस्ट्रेटर-प्लस-`SeDebugPrivilege` इन-प्रोसेस पहुँच-सीमा के लिए, देखें [कॉलर द्वारा घोषित आउटपुट लंबाइयाँ और पीछे की ओर पैक की गई स्ट्रिंग्स](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings)।<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. असुरक्षित घटक और CVE
 
 | वर्ष | CVE | संक्षिप्त नाम | प्रिमिटिव | टिप्पणियाँ |
 |------|-----|------------|-----------|-------|
-|2021|CVE-2021-1675|“PrintNightmare #1”|LPE|जून 2021 CU में पैच किया गया, लेकिन CVE-2021-34527 ने इस पैच को बायपास कर दिया|
-|2021|CVE-2021-34527|“PrintNightmare”|RCE/LPE|`AddPrinterDriverEx` प्रमाणीकृत उपयोगकर्ताओं को रिमोट शेयर से ड्राइवर DLL लोड करने देता है; अगस्त 2021 के बाद, इसके लिए आमतौर पर कमजोर Point & Print नीतियों की आवश्यकता होती है|
+|2021|CVE-2021-1675|“प्रिंट नाइटमेयर #1”|LPE|जून 2021 CU में पैच किया गया, लेकिन CVE-2021-34527 ने इस पैच को बायपास कर दिया|
+|2021|CVE-2021-34527|“प्रिंट नाइटमेयर”|RCE/LPE|`AddPrinterDriverEx` प्रमाणीकृत उपयोगकर्ताओं को रिमोट शेयर से ड्राइवर DLL लोड करने देता है; अगस्त 2021 के बाद, इसके लिए आमतौर पर कमजोर Point & Print नीतियों की आवश्यकता होती है|
 |2021|CVE-2021-34481|“पॉइंट और प्रिंट”|LPE|गैर-व्यवस्थापक उपयोगकर्ताओं द्वारा अहस्ताक्षरित ड्राइवर इंस्टॉल करना|
 |2022|CVE-2022-21999|“SpoolFool”|LPE|मनमानी डायरेक्टरी बनाना → DLL प्लांटिंग – 2021 के पैच के बाद भी काम करता है|
 
@@ -150,5 +152,6 @@ Import-Module .\SpoolFool.ps1 ; Invoke-SpoolFool -dll add_user.dll
 - [2] [ओलिवर ल्याक – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – 2024 में PrintNightmare के लिए एक व्यावहारिक मार्गदर्शिका](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare अभी खत्म नहीं हुआ है](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - ER 11 का रिवर्सिंग का फायदा उठाना (पूरा शोध PDF)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
