@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 Mbinu za 84 na 85 zinategemea UIAccess/mawasiliano na eneo-kazi, kwa hivyo usitarajie zifanye kazi bila mabadiliko kutoka Session 0 au shell ya huduma isiyo shirikishi. Zote tatu hubadilisha hali ya mazingira/protokali na kuweka DLL; kagua utekelezaji na uondoe mabaki hayo baada ya majaribio.<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Ubatilishaji wa kipakiaji cha WebView2 cha Quick Assist (Arifu Kila Wakati)
+
+Kwenye UAC ya kawaida, `QuickAssist.exe` iliyotiwa sahihi ya UIAccess inaweza kuanza bila kidokezo cha idhini hata ikiwa **Arifu Kila Wakati**. Kipakiaji chake cha WebView2 kinakubali ubatilishaji wa kila mtumiaji `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder`, wenye thamani ya mfuatano ya `QuickAssist.exe` inayoelekeza kwenye folda iliyochaguliwa. Ikiwa folda hiyo ina DLL hasidi katika `EBWebView\x64\EmbeddedBrowserWebView.dll` (au `x86` kwa toleo la biti 32), DLL hupakiwa ndani ya mchakato wa UIAccess wenye uadilifu wa Juu. Hii **bado si tokeni ya msimamizi**: ili kupata haki za msimamizi, hamia kwenye mchakato uliopo wenye uadilifu wa Juu na dirisha kwenye eneo-kazi hilohilo, au anzisha kazi iliyoinuliwa inayoweza kufikiwa ambayo itaunda moja, kwa kutumia [utaratibu wa ndoano ya dirisha/kipini cha mchakato wa UIAccess](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape).<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+PoC ya awali huweka pamoja DLL ya WebView2 na rasilimali ya toleo, huandika ubatilishaji wa muda, huzindua `ms-quick-assist:`, kisha huondoa vizalia vyake. Unda PoC na DLL yake ya mfano, kisha ujaribu ukiwa katika kipindi shirikishi cha mteja kilicho na Quick Assist na WebView2; mbinu ya **81** katika UACME ni utekelezaji mwingine. Usidhani kwamba hili litafanya kazi kwenye miundo ya sasa ya **Ulinzi wa Msimamizi** : Microsoft ilibadilisha uzinduzi wa UIAccess utumie tokeni ya kivuli ya msimamizi iliyochujwa, na kuondoa sharti la awali la wasifu wa mtumiaji kushirikiwa kwa ubatilishaji huu wa kipakiaji.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>UAC Bypass – fodhelper.exe (Utekaji wa sajili)
 
 Binari inayoaminika `fodhelper.exe` hujiinua kiotomatiki katika matoleo ya kisasa ya Windows. Inapozinduliwa, huuliza njia ya sajili ya kila mtumiaji iliyo hapa chini bila kuthibitisha kitenzi cha `DelegateExecute`. Kuweka amri hapo humwezesha mchakato wenye Uadilifu wa Kati (mtumiaji ni mwanachama wa Administrators) kuanzisha mchakato wenye Uadilifu wa Juu bila kidokezo cha UAC.
@@ -434,3 +444,7 @@ Mzunguko una nafasi 128 zenye ukubwa wa baiti 173 kila moja. Kaunta za kuandika 
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Kufungua Valvu](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Mifano ya Uthibitisho wa Dhana ya Kufungua Valvu](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [PoC ya awali ya QuickAssist UAC Bypass](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Sera ya BrowserExecutableFolder ya Microsoft Edge WebView2](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – Kukwepa Ulinzi wa Msimamizi kwa Kutumia Vibaya Ufikiaji wa UI](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
