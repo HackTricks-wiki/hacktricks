@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 I metodi 84 e 85 dipendono da UIAccess e dall'interazione con il desktop, quindi non aspettarti che funzionino senza modifiche dalla Sessione 0 o da una shell di servizio non interattiva. Tutti e tre manipolano lo stato dell'ambiente o del protocollo e predispongono DLL; esamina l'implementazione e rimuovi questi artefatti dopo i test.<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Override del loader WebView2 di Quick Assist (Notifica sempre)
+
+Con il controllo UAC classico, l'interfaccia UIAccess firmata `QuickAssist.exe` può avviarsi senza una richiesta di consenso anche con **Notifica sempre**. Il suo loader WebView2 accetta l'override per utente `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder`, con un valore stringa `QuickAssist.exe` che punta alla cartella scelta. Se quella cartella contiene una DLL dell'autore dell'attacco in `EBWebView\x64\EmbeddedBrowserWebView.dll` (o `x86` per una build a 32 bit), la DLL viene caricata all'interno del processo UIAccess a integrità elevata. Questo **non è ancora un token amministratore**: per ottenere privilegi di amministratore, spostati in un processo esistente a integrità elevata con una finestra sullo stesso desktop, oppure avvia un'attività elevata accessibile che ne crei uno, usando il [flusso di lavoro UIAccess con hook della finestra e handle del processo](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape).<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+Il PoC originale include la DLL WebView2 e la risorsa di versione, scrive l'override temporaneo, avvia `ms-quick-assist:` e poi rimuove i propri artefatti. Compila il PoC e la DLL di esempio, quindi esegui il test da una sessione client interattiva con Quick Assist e WebView2 installati; il metodo **81** di UACME è un'altra implementazione. Non dare per scontato che funzioni nelle build attuali di **Protezione amministratore** : Microsoft ha modificato gli avvii UIAccess in modo che usino un token shadow-admin filtrato, eliminando il prerequisito del profilo utente condiviso per questo override del loader.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>Bypass UAC – fodhelper.exe (dirottamento del registro)
 
 Il binario attendibile `fodhelper.exe` viene elevato automaticamente nelle versioni moderne di Windows. All'avvio, interroga il percorso del registro specifico dell'utente indicato di seguito senza convalidare il verbo `DelegateExecute`. Inserendo lì un comando, un processo con integrità media (con un utente appartenente al gruppo Administrators) può avviare un processo con integrità elevata senza una richiesta UAC.
@@ -434,3 +444,7 @@ Il ring ha 128 slot da 173 byte. I contatori di scrittura e lettura si trovano a
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Manovrare la valvola](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Proof of concept di Manovrare la valvola](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [PoC originale di bypass UAC di QuickAssist](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [criterio BrowserExecutableFolder di Microsoft Edge WebView2](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – Bypass della protezione amministratore tramite abuso dell’accesso UI](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
