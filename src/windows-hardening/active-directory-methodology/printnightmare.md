@@ -6,14 +6,16 @@
 
 **드라이버 기반 RCE/LPE**보다 스풀러를 통한 **인증 강제 / 릴레이**를 알아보려는 경우, [프린터 인증 강제 악용에 관한 다른 페이지](printers-spooler-service-abuse.md)를 확인하세요. 이 페이지는 **드라이버 / DLL을 SYSTEM 권한으로 로드하는 방법**에 중점을 둡니다.
 
+별도의 **폼 열거 힙 오버플로**와 관리자 권한 및 `SeDebugPrivilege`가 필요한 프로세스 내부 도달 가능성 제한은 [호출자가 선언한 출력 길이와 뒤에서부터 채워지는 문자열](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings)을 참조하세요.<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. 취약한 구성 요소 및 CVE
 
 | 연도 | CVE | 약칭 | 기본 취약점 유형 | 참고 |
 |------|-----|------------|-----------|-------|
-|2021|CVE-2021-1675|“PrintNightmare #1”|LPE|2021년 6월 CU에서 패치되었으나 CVE-2021-34527로 우회됨|
-|2021|CVE-2021-34527|“PrintNightmare”|RCE/LPE|인증된 사용자는 `AddPrinterDriverEx`를 통해 원격 공유에서 드라이버 DLL을 로드할 수 있습니다. 2021년 8월 이후에는 보통 Point & Print 정책을 약화해야 합니다.|
+|2021|CVE-2021-1675|“프린트나이트메어 #1”|LPE|2021년 6월 CU에서 패치되었으나 CVE-2021-34527로 우회됨|
+|2021|CVE-2021-34527|“프린트나이트메어”|RCE/LPE|인증된 사용자는 `AddPrinterDriverEx`를 통해 원격 공유에서 드라이버 DLL을 로드할 수 있습니다. 2021년 8월 이후에는 보통 Point & Print 정책을 약화해야 합니다.|
 |2021|CVE-2021-34481|“포인트 앤 프린트”|LPE|관리자가 아닌 사용자가 서명되지 않은 드라이버를 설치할 수 있음|
 |2022|CVE-2022-21999|“스풀풀”|LPE|임의 디렉터리 생성 → DLL 심기 – 2021년 패치 이후에도 작동|
 
@@ -150,5 +152,6 @@ Import-Module .\SpoolFool.ps1 ; Invoke-SpoolFool -dll add_user.dll
 - [2] [Oliver Lyak – 스풀풀: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – 2024년 PrintNightmare 실용 가이드](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare는 아직 끝나지 않았다](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - 역공학 활용 ER 11 (전체 연구 PDF)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
