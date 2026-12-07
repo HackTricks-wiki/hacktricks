@@ -182,7 +182,7 @@ Praktiese wenke:
 - As ’n rou dop misluk, probeer weer met ’n BOF-/UACME-implementering eerder as ’n naïewe `CreateProcess`-omhulsel.
 - Verwag dat die kindproses in ’n **afsonderlike proses met verhoogde regte** sal loop; baie BOF’s verhoog nie die huidige beacon se regte in plek nie.
 
-### KRBUACBypass
+### <span class="translation-source-anchor" id="krbuacbypass"></span>KRBUAC-omseiling
 
 Dokumentasie en nutsding in [https://github.com/wh0amitz/KRBUACBypass](https://github.com/wh0amitz/KRBUACBypass)
 
@@ -230,6 +230,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 ```
 
 Metodes 84 en 85 is afhanklik van UIAccess-/werkskerminteraksie, dus moenie verwag dat hulle onveranderd vanuit Sessie 0 of ’n nie-interaktiewe diensdop sal werk nie. Al drie manipuleer omgewings-/protokoltoestand en plaas DLL’s; ondersoek die implementering en verwyder dié artefakte ná toetsing.<sup>[[3]](#references)[[9]](#references)</sup>
+
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Quick Assist WebView2-laaier-oorheersing (Stel altyd in kennis)
+
+Op klassieke UAC kan die ondertekende UIAccess `QuickAssist.exe` begin sonder ’n toestemmingsboodskap, selfs by **Stel altyd in kennis**. Die WebView2-laaier aanvaar die per-gebruiker `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder`-oorheersing, met ’n `QuickAssist.exe`-stringwaarde wat na die gekose vouer wys. As daardie vouer ’n aanvaller-DLL by `EBWebView\x64\EmbeddedBrowserWebView.dll` bevat (of `x86` vir ’n 32-bis-bou), laai die DLL binne die UIAccess-proses met hoë integriteit. Dit is **nog nie ’n administrateurtoken nie**: om administrateurvoorregte te verkry, beweeg oor na ’n bestaande proses met hoë integriteit en ’n venster op dieselfde werkskerm, of begin ’n toeganklike verhoogde taak wat een skep, met die [UIAccess-werkvloei vir vensterhake/prosesgreep](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape).<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+Die oorspronklike PoC bondel die WebView2-DLL en weergawehulpbron, skryf die tydelike oorheersing, begin `ms-quick-assist:` en verwyder daarna sy artefakte. Bou die PoC en sy voorbeeld-DLL, en toets dan vanuit ’n interaktiewe kliëntsessie met Quick Assist en WebView2 geïnstalleer; metode **81** in UACME is nog ’n implementering. Moenie aanvaar dat dit op huidige **Administrator Protection** -bouweergawes werk nie: Microsoft het UIAccess-beginsels verander om ’n gefiltreerde skadu-administrateurtoken te gebruik, waardeur die vereiste vir ’n gedeelde gebruikersprofiel vir hierdie laaier-oorheersing verval.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
 
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>UAC-omseiling – fodhelper.exe (registerykaping)
 
@@ -434,3 +444,7 @@ Die ring het 128 gleuwe van 173 grepe. Sy skryf- en leestellers is by `0x414` en
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Draai die klep](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Bewys-van-konsep-kodevoorbeelde vir Draai die klep](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [Oorspronklike PoC vir QuickAssist UAC-omseiling](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Microsoft Edge WebView2-beleid vir BrowserExecutableFolder](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – om Administrateurbeskerming te omseil deur UI-toegang te misbruik](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
