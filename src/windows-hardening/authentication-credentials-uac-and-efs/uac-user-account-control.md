@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 Die Methoden 84 und 85 setzen UIAccess bzw. eine Desktop-Interaktion voraus. Erwarten Sie daher nicht, dass sie unverändert in Sitzung 0 oder aus einer nicht interaktiven Service-Shell funktionieren. Alle drei manipulieren Umgebungs-/Protokollzustände und legen DLLs ab. Prüfen Sie die Implementierung und entfernen Sie diese Artefakte nach dem Test.<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Quick Assist: WebView2-Loader-Override (Immer benachrichtigen)
+
+Bei der klassischen UAC kann die signierte UIAccess-Datei `QuickAssist.exe` selbst bei **Immer benachrichtigen** ohne Zustimmungsaufforderung gestartet werden. Ihr WebView2-Loader akzeptiert die benutzerspezifische Überschreibung `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` mit einem Zeichenfolgenwert für `QuickAssist.exe`, der auf den ausgewählten Ordner verweist. Enthält dieser Ordner eine Angreifer-DLL unter `EBWebView\x64\EmbeddedBrowserWebView.dll` (oder `x86` bei einem 32-Bit-Build), wird die DLL im UIAccess-Prozess mit hoher Integritätsstufe geladen. Dies ist **noch kein Administratortoken**: Um Administratorrechte zu erlangen, wechseln Sie in einen vorhandenen Prozess mit hoher Integritätsstufe, der ein Fenster auf demselben Desktop besitzt, oder starten Sie eine zugängliche Aufgabe mit erhöhten Rechten, die einen solchen Prozess erstellt, mithilfe des [UIAccess-Workflows für Fenster-Hooks/Prozesshandles](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape).<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+Der ursprüngliche PoC bündelt die WebView2-DLL und die Versionsressource, schreibt die temporäre Überschreibung, startet `ms-quick-assist:` und entfernt anschließend seine Artefakte. Erstellen Sie den PoC und seine Beispiel-DLL und testen Sie sie anschließend in einer interaktiven Clientsitzung mit installiertem Quick Assist und WebView2; Methode **81** in UACME ist eine weitere Implementierung. Gehen Sie nicht davon aus, dass dies mit aktuellen Builds von **Administrator Protection** funktioniert: Microsoft hat UIAccess-Starts so geändert, dass ein gefiltertes Shadow-Administrator-Token verwendet wird, wodurch die Voraussetzung eines gemeinsam genutzten Benutzerprofils für diese Loader-Überschreibung entfällt.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>UAC-Umgehung – fodhelper.exe (Registry-Hijacking)
 
 Die vertrauenswürdige Binärdatei `fodhelper.exe` wird unter modernen Windows-Versionen automatisch mit erhöhten Rechten ausgeführt. Beim Start fragt sie den folgenden benutzerspezifischen Registrierungspfad ab, ohne das Verb `DelegateExecute` zu überprüfen. Wird dort ein Befehl hinterlegt, kann ein Prozess mit mittlerer Integritätsstufe (Benutzer ist Mitglied der Administratoren) ohne UAC-Abfrage einen Prozess mit hoher Integritätsstufe starten.
@@ -434,3 +444,7 @@ Der Ring hat 128 Einträge mit jeweils 173 Byte. Sein Schreib- und Lesecounter b
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Das Ventil umlegen](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – PoCs zum Umlegen des Ventils](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [Originaler PoC für QuickAssist-UAC-Bypass](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Microsoft Edge WebView2-Richtlinie BrowserExecutableFolder](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – Umgehung des Administratorschutzes durch Missbrauch des UI-Zugriffs](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
