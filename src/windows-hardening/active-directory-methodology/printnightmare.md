@@ -6,6 +6,8 @@
 
 Якщо вас цікавить **примусова автентифікація / ретрансляція** через диспетчер черги друку, а не **RCE/LPE через драйвери**, дивіться [цю іншу сторінку про зловживання примусовою автентифікацією через принтер](printers-spooler-service-abuse.md). Ця сторінка присвячена **завантаженню драйверів / DLL із правами SYSTEM**.
 
+Щодо окремого **переповнення купи під час переліку форм** та обмеження досяжності в тому самому процесі, яке вимагає прав адміністратора й `SeDebugPrivilege`, див. [довжини виводу, задані викликачем, і рядки, упаковані з кінця](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Уразливі компоненти та CVE
@@ -150,5 +152,6 @@ Import-Module .\SpoolFool.ps1 ; Invoke-SpoolFool -dll add_user.dll
 - [2] [Oliver Lyak — SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n — практичний посібник із PrintNightmare у 2024 році](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n — PrintNightmare ще не минув](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Александре Боржес — Експлуатація реверс-інжинірингу ER 11 (повне дослідження у PDF)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
