@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 Metody 84 i 85 zależą od UIAccess i interakcji z pulpitem, więc nie oczekuj, że będą działać bez zmian w sesji 0 lub w nieinteraktywnej powłoce usługi. Wszystkie trzy manipulują stanem środowiska/protokołu i umieszczają pliki DLL; sprawdź implementację i usuń te artefakty po testach.<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Nadpisanie programu ładującego WebView2 w Quick Assist (Zawsze powiadamiaj)
+
+W klasycznym UAC podpisany plik `QuickAssist.exe` z UIAccess może uruchomić się bez monitu o zgodę nawet przy ustawieniu **Zawsze powiadamiaj**. Program ładujący WebView2 akceptuje nadpisanie `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` dla bieżącego użytkownika — wartość ciągu `QuickAssist.exe` wskazującą wybrany folder. Jeśli ten folder zawiera bibliotekę DLL atakującego w lokalizacji `EBWebView\x64\EmbeddedBrowserWebView.dll` (lub `x86` w kompilacji 32-bitowej), biblioteka zostanie załadowana w procesie UIAccess o wysokim poziomie integralności. To **jeszcze nie jest token administratora**: aby uzyskać uprawnienia administratora, przejdź do istniejącego procesu o wysokim poziomie integralności z oknem na tym samym pulpicie albo uruchom dostępne zadanie z podwyższonymi uprawnieniami, które taki proces utworzy, korzystając z [procedury przechwycenia okna UIAccess i uzyskania uchwytu procesu](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape).<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+Oryginalny PoC umieszcza w pakiecie bibliotekę DLL WebView2 i zasób wersji, zapisuje tymczasowe nadpisanie, uruchamia `ms-quick-assist:`, a następnie usuwa utworzone pliki. Skompiluj PoC i przykładową bibliotekę DLL, a następnie przetestuj je w interaktywnej sesji klienta z zainstalowanymi programami Quick Assist i WebView2; metoda **81** w UACME stanowi inną implementację. Nie zakładaj, że to działa w obecnych kompilacjach funkcji **Ochrona administratora** : firma Microsoft zmieniła sposób uruchamiania UIAccess, tak aby używał filtrowanego tokenu administratora w tle, usuwając warunek wstępny dotyczący współdzielonego profilu użytkownika dla tego nadpisania programu ładującego.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>Obejście UAC – fodhelper.exe (przejęcie klucza rejestru)
 
 Zaufany plik binarny `fodhelper.exe` jest automatycznie uruchamiany z podwyższonymi uprawnieniami w nowoczesnych wersjach systemu Windows. Po uruchomieniu odczytuje poniższą ścieżkę rejestru dla bieżącego użytkownika, nie weryfikując czasownika `DelegateExecute`. Umieszczenie tam polecenia pozwala procesowi o średnim poziomie integralności (użytkownik należy do grupy Administratorzy) uruchomić proces o wysokim poziomie integralności bez monitu UAC.
@@ -434,3 +444,7 @@ Bufor pierścieniowy ma 128 slotów po 173 bajty. Liczniki zapisu i odczytu znaj
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Otwieranie zaworu](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Przykłady PoC do otwierania zaworu](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [Oryginalny PoC obejścia UAC w QuickAssist](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Zasady BrowserExecutableFolder w Microsoft Edge WebView2](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – obejście ochrony administratora przez nadużycie dostępu do interfejsu użytkownika](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
