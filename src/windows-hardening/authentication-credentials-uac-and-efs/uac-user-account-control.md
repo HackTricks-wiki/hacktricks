@@ -19,7 +19,7 @@ UAC가 적용되면 관리자 사용자에게 토큰 두 개가 제공됩니다.
 
 | 그룹 정책 설정                                                                                                                                                                                                                                                                                                                                                           | 레지스트리 키                | 기본 설정                                              |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- | ------------------------------------------------------------ |
-| [사용자 계정 컨트롤: 기본 제공 관리자 계정에 대한 관리자 승인 모드](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-admin-approval-mode-for-the-built-in-administrator-account)                                                                                                           | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\FilterAdministratorToken`   | `0`(사용 안 함)                                             |
+| [사용자 계정 컨트롤: 기본 제공 관리자 계정에 대한 관리자 승인 모드](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-admin-approval-mode-for-the-built-in-administrator-account)                                                                                                           | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\FilterAdministratorToken`   | `0` (사용 안 함)                                             |
 | [사용자 계정 컨트롤: 관리자 승인 모드에서 관리자의 권한 상승 확인 창 동작](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-behavior-of-the-elevation-prompt-for-administrators-in-admin-approval-mode)                                                                     | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin` | `5`(보안 데스크톱에서 Windows 이외의 바이너리에 대한 동의 확인) |
 | [사용자 계정 컨트롤: 표준 사용자의 권한 상승 확인 창 동작](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-behavior-of-the-elevation-prompt-for-standard-users)                                                                                                             | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorUser`  | `1`(보안 데스크톱에서 자격 증명 입력 요청)         |
 | [사용자 계정 컨트롤: 애플리케이션 설치를 감지하고 권한 상승 요청](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-detect-application-installations-and-prompt-for-elevation)                                                                                                 | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableInstallerDetection`   | `1`(사용—Enterprise에서는 기본적으로 사용 안 함)           |
@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 기법 84와 85는 UIAccess 및 데스크톱 상호 작용에 의존하므로, 세션 0 또는 비대화형 서비스 셸에서 그대로 작동할 것으로 기대하지 마세요. 세 기법 모두 환경/프로토콜 상태를 조작하고 DLL을 배치하므로, 테스트 후 구현을 점검하고 해당 아티팩트를 제거하세요.<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Quick Assist WebView2 로더 재정의(항상 알림)
+
+클래식 UAC에서는 서명된 UIAccess `QuickAssist.exe`가 **항상 알림**으로 설정되어 있어도 동의 프롬프트 없이 시작할 수 있습니다. 이 프로그램의 WebView2 로더는 사용자별 `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` 재정의를 허용하며, 문자열 값 `QuickAssist.exe`가 선택한 폴더를 가리키도록 설정합니다. 해당 폴더에 `EBWebView\x64\EmbeddedBrowserWebView.dll`(또는 32비트 빌드에서는 `x86`)에 공격자 DLL이 있으면, 해당 DLL은 높은 무결성 수준의 UIAccess 프로세스 안에서 로드됩니다. 이는 **아직 관리자 토큰이 아닙니다**. 관리자 권한을 얻으려면 같은 데스크톱에 창이 있는 기존의 높은 무결성 수준 프로세스로 전환하거나, 해당 프로세스를 만드는 액세스 가능한 상승된 작업을 시작한 다음, [UIAccess 창 후크/프로세스 핸들 워크플로](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape)를 사용합니다.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+원래 PoC는 WebView2 DLL과 버전 리소스를 패키징하고, 임시 재정의를 기록한 뒤 `ms-quick-assist:`를 시작하고, 이후 관련 파일을 제거합니다. PoC와 샘플 DLL을 빌드한 다음 Quick Assist와 WebView2가 설치된 대화형 클라이언트 세션에서 테스트하세요. UACME의 **81**번 메서드도 또 다른 구현입니다. 현재 **관리자 보호** 빌드에서도 작동한다고 가정하지 마세요. Microsoft는 UIAccess 실행 시 필터링된 섀도 관리자 토큰을 사용하도록 변경하여, 이 로더 재정의의 전제 조건인 공유 사용자 프로필을 제거했습니다.<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>UAC 우회 – fodhelper.exe (레지스트리 하이재킹)
 
 신뢰할 수 있는 바이너리 `fodhelper.exe`는 최신 Windows에서 자동으로 권한 상승됩니다. 실행되면 아래의 사용자별 레지스트리 경로를 조회하면서 `DelegateExecute` 동사를 검증하지 않습니다. 해당 위치에 명령을 심으면 중간 무결성 프로세스(사용자가 Administrators 그룹에 속함)가 UAC 프롬프트 없이 높은 무결성 프로세스를 생성할 수 있습니다.
@@ -434,3 +444,7 @@ logman stop AdminProtectionTrace -ets
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – 밸브 조작](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – 밸브 조작 PoC](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [QuickAssist UAC 우회 원본 PoC](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Microsoft Edge WebView2 BrowserExecutableFolder 정책](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – UI Access 악용을 통한 관리자 보호 우회](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
