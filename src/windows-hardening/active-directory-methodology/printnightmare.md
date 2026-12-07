@@ -6,6 +6,8 @@
 
 As jy op soek is na **verifikasie-afdwinging/-aflos** via die spooler eerder as **bestuurdergebaseerde RCE/LPE**, kyk na [hierdie ander bladsy oor misbruik van drukkerafdwinging](printers-spooler-service-abuse.md). Hierdie bladsy fokus op **die laai van drywers / DLL’s as SYSTEM**.
 
+Vir die afsonderlike **vorm-enumerasie-heapoorloop** en die beperking op bereikbaarheid binne die proses wat administrateur- plus `SeDebugPrivilege`-regte vereis, sien [uitvoerlengtes wat deur die oproeper verklaar word en agtertoe-gepakte stringe](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Kwesbare komponente en CVE’s
@@ -150,5 +152,6 @@ As jy **stawing wil afdwing** via die spooler in plaas daarvan om ’n drywer te
 - [2] [Oliver Lyak – SpoolFool: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – ’n Praktiese gids tot PrintNightmare in 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – Die PrintNightmare is nog nie verby nie](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Ontginning van omgekeerde ingenieurswese 11 (volledige navorsings-PDF)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
