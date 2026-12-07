@@ -19,7 +19,7 @@ UAC が有効な場合、管理者ユーザーには 2 つのトークンが付�
 
 | グループ ポリシーの設定                                                                                                                                                                                                                                                                                                                                                           | レジストリ キー                | 既定の設定                                              |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- | ------------------------------------------------------------ |
-| [ユーザー アカウント制御: ビルトイン Administrator アカウントの管理者承認モード](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-admin-approval-mode-for-the-built-in-administrator-account)                                                                                                           | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\FilterAdministratorToken`   | `0` (無効)                                             |
+| [ユーザー アカウント制御: ビルトイン Administrator アカウントの管理者承認モード](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-admin-approval-mode-for-the-built-in-administrator-account)                                                                                                           | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\FilterAdministratorToken`   | `0`（無効）                                             |
 | [ユーザー アカウント制御: 管理者承認モードの管理者に対する昇格プロンプトの動作](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-behavior-of-the-elevation-prompt-for-administrators-in-admin-approval-mode)                                                                     | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin` | `5` (セキュア デスクトップで、Windows 以外のバイナリに対する同意を求める) |
 | [ユーザー アカウント制御: 標準ユーザーに対する昇格プロンプトの動作](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-behavior-of-the-elevation-prompt-for-standard-users)                                                                                                             | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorUser`  | `1` (セキュア デスクトップで資格情報を求める)         |
 | [ユーザー アカウント制御: アプリケーションのインストールを検出し、昇格を求める](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-detect-application-installations-and-prompt-for-elevation)                                                                                                 | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableInstallerDetection`   | `1` (有効。Enterprise では既定で無効)           |
@@ -231,6 +231,16 @@ Akagi64.exe 85 C:\Windows\System32\cmd.exe
 
 手法 84 と 85 は UIAccess／デスクトップとの対話に依存するため、Session 0 や非対話型のサービスシェルからそのまま動作するとは限りません。3 つの手法はいずれも環境変数／プロトコルの状態を操作して DLL を配置します。テスト後は実装を確認し、これらの痕跡を削除してください。<sup>[[3]](#references)[[9]](#references)</sup>
 
+### <span class="translation-source-anchor" id="quick-assist-webview2-loader-override-always-notify"></span>Quick Assist WebView2 ローダーのオーバーライド（常に通知）
+
+従来型の UAC では、署名済みの UIAccess `QuickAssist.exe` は、**常に通知**に設定されていても、同意を求めるプロンプトなしで起動できます。その WebView2 ローダーは、選択したフォルダーを指す文字列値 `QuickAssist.exe` とともに、ユーザー単位の `HKCU\Software\Policies\Microsoft\Edge\WebView2\BrowserExecutableFolder` オーバーライドを受け付けます。そのフォルダーに `EBWebView\x64\EmbeddedBrowserWebView.dll`（32 ビット版の場合は `x86`）に配置された攻撃者の DLL が含まれていると、その DLL は整合性レベルが「高」の UIAccess プロセス内で読み込まれます。これは**まだ管理者トークンではありません**。管理者権限を得るには、同じデスクトップ上にウィンドウを持つ既存の整合性レベル「高」のプロセスへ移行するか、アクセス可能な昇格済みタスクを起動してそのようなプロセスを作成し、[UIAccess のウィンドウフック／プロセスハンドルの手法](../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md#why-uiaccess-enables-an-admin-protection-escape)を使用します。<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+
+元の PoC は WebView2 DLL とバージョンリソースをパッケージ化し、一時的なオーバーライドを書き込み、`ms-quick-assist:` を起動した後、作成したファイルを削除します。PoC とサンプル DLL をビルドし、Quick Assist と WebView2 がインストールされた対話型クライアントセッションでテストしてください。UACME の手法 **81** も別の実装例です。現在の**Administrator Protection**ビルドでも動作すると決めつけないでください。Microsoft は UIAccess の起動にフィルター処理されたシャドウ管理者トークンを使用するよう変更しており、これにより、このローダーオーバーライドに必要だった共有ユーザープロファイルの条件がなくなっています。<sup>[[17]](#references)[[3]](#references)[[19]](#references)</sup>
+
+```cmd
+QuickAssist_UAC_Bypass.exe OskSupport.dll
+```
+
 ### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>UACバイパス – fodhelper.exe（レジストリハイジャック）
 
 信頼されたバイナリ`fodhelper.exe`は、最新のWindowsで自動昇格されます。起動すると、下記のユーザーごとのレジストリパスを照会しますが、`DelegateExecute`動詞の検証は行いません。そこにコマンドを仕込むことで、中整合性レベルのプロセス（ユーザーがAdministratorsグループに所属）が、UACプロンプトなしで高整合性レベルのプロセスを起動できます。
@@ -434,3 +444,7 @@ logman stop AdminProtectionTrace -ets
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – バルブを回す](https://atredis.com/blog/2026/10/28/turning-the-valve)
 - [16] [Atredis – Turning the ValveのPoC](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [17] [QuickAssist UAC バイパスのオリジナル PoC](https://github.com/R41N3RZUF477/QuickAssist_UAC_Bypass)
+- [18] [Microsoft Edge WebView2 の BrowserExecutableFolder ポリシー](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-webview-policies)
+- [19] [Project Zero – UI Access の悪用による Administrator Protection のバイパス](https://projectzero.google/2026/02/windows-administrator-protection.html)
+{{#include ../../banners/hacktricks-training.md}}
