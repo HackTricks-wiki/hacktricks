@@ -6,6 +6,8 @@
 
 Si buscas **forzar la autenticación o realizar una retransmisión** a través del administrador de impresión, en lugar de **RCE/LPE mediante controladores**, consulta [esta otra página sobre el abuso de la coerción de impresoras](printers-spooler-service-abuse.md). Esta página se centra en **cargar controladores/DLL como SYSTEM**.
 
+Para el desbordamiento de heap independiente de **la enumeración de formularios** y la limitación de alcanzabilidad en proceso que requiere privilegios de administrador y `SeDebugPrivilege`, consulta [longitudes de salida declaradas por el llamador y cadenas empaquetadas hacia atrás](../../binary-exploitation/libc-heap/heap-overflow.md#caller-declared-output-length-shifting-backward-packed-strings).<sup>[[5]](#references)</sup>
+
 ---
 
 ## <span class="translation-source-anchor" id="1-vulnerable-components--cves"></span>1. Componentes vulnerables y CVE
@@ -150,5 +152,6 @@ Si quieres **forzar la autenticación** mediante el spooler en lugar de cargar u
 - [2] [Oliver Lyak – Tonto de la cola de impresión: CVE-2022-21999](https://github.com/ly4k/SpoolFool)
 - [3] [itm4n – Guía práctica de PrintNightmare en 2024](https://itm4n.github.io/printnightmare-exploitation/)
 - [4] [itm4n – PrintNightmare aún no ha terminado](https://itm4n.github.io/printnightmare-not-over/)
+- [5] [Alexandre Borges - Explotación de ingeniería inversa 11 (PDF de investigación completo)](https://exploitreversing.com/wp-content/uploads/2026/10/exploit_reversing_11.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
