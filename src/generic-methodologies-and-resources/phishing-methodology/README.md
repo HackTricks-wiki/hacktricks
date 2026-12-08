@@ -702,6 +702,12 @@ Vidokezo vya kujilinda:
 - Endesha programu-tambazaji zikiwa na sifa bandia za vifaa vya simu na JS ikiwa imewashwa ili kufichua maudhui yaliyofichwa.
 - Toa tahadhari kuhusu majibu ya 500 yanayotiliwa shaka baada ya `POST /detect` kwenye vikoa vilivyosajiliwa hivi karibuni.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Ukaguzi wa kamera unaodhibitiwa na seva katika usaili bandia
+
+Tovuti bandia ya usaili inaweza kuwasilisha hitilafu ya kamera kama sababu ya kusakinisha kiendeshi kinachodaiwa kuwa halisi. Katika tovuti moja, kitufe cha Anza kilisoma `driverStatus` iliyotolewa na seva ya akaunti **kabla** ya kuita `navigator.mediaDevices.getUserMedia()`. Hali ilipokuwa sifuri, iliruka ombi la kamera, ikaonyesha hali ya ukaguzi kwa sekunde sita, kisha ikaonyesha hitilafu ya uoanifu. Ombi halisi la kamera lilifanywa kwa akaunti zilizoashiriwa kuwa zimesakinisha kiendeshi pekee. Video ilikuwa ya hiari, kwa hiyo hitilafu hiyo ilikuwa mtego, si sharti la kiufundi.<sup>[[15]](#references)</sup>
+
+Hitilafu hiyo ilielekeza wagombea kwenye ukurasa wa “usanidi wa VS Code unaopendekezwa”. Ukurasa huo ulichagua upakuaji maalum kwa kila jukwaa kwa kutumia user agent ya kivinjari na kumwelekeza mgombea kuuendesha kwenye kompyuta yake; kisakinishi kilichopakuliwa kilipakua na kuendesha kipakiaji cha Node. Kufungua ukurasa wa kamera pekee hakukukiendesha. Mchakato huohuo wa kuajiri pia ulitoa mradi wa kufanya nyumbani wenye kichochezi tofauti cha [kichochezi cha programu-jalizi ya Tailwind wakati wa ujenzi](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kutengeneza Tofauti za Vikoa Zinazotumiwa Katika Ulaghai wa Hadaa (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Vidokezo vya kujilinda:
 - [12] [Mapenzi? Kwa kweli: Programu bandia ya uchumba iliyotumiwa kama chambo katika kampeni ya ujasusi ya programu hasidi nchini Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [Viashiria vya kuathiriwa (IoC) na sampuli za ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Kufichua AdFection: Jinsi Discover-Tech Ilivyogeuza Matangazo Yanayolengwa Kuwa Mkondo wa Usambazaji wa Programu za Ujasusi za Kukodi Zinazohitaji Kutobofya](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [Utafiti wa Usalama wa JFrog - Mahojiano Yenye Kuambukiza - Mahojiano Moja Tu Kabla ya Kuambukizwa](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
