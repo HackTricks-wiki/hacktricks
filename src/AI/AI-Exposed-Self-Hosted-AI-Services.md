@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Перевіряйте наявність цієї вразливості в будь-якій кінцевій точці, що компілює, перевіряє або «контролює» користувацький код, і як доказ надавайте DNS-зворотний виклик.
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>Відновлення зашифрованих змінних Langflow
+
+Отримавши можливість виконувати код у процесі Langflow, знайдіть його базу даних і секрет екземпляра в `LANGFLOW_SECRET_KEY` або у згенерованому файлі `secret_key`.<sup>[[34]](#references)[[37]](#references)</sup> Файл у зафіксованому випадку знайшли за адресою `/app/data/.cache/langflow/secret_key` у контейнері, але обидва шляхи залежать від розгортання.<sup>[[34]](#references)</sup> Langflow шифрує рядки типу `Credential` у таблиці `variable` за допомогою Fernet.<sup>[[34]](#references)[[36]](#references)</sup> Виконайте запит до цих рядків і використайте `user_id`, щоб визначити власника кожного збереженого секрету.<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+Використовуйте допоміжну функцію дешифрування з установленого випуску Langflow, а не передавайте секрет екземпляра безпосередньо до Fernet.<sup>[[34]](#references)[[35]](#references)</sup> До версії 1.10.0 короткі секрети (менше ніж 32 символи) утворювали ключ Fernet за допомогою ініціалізованого значенням Python `random`. Починаючи з версії 1.10.1, для нового шифрування ключ виводиться за допомогою SHA-256, тоді як `get_fernet_for_decryption()` і далі може читати старіші шифротексти, використовуючи резервний варіант із застарілим ключем.<sup>[[34]](#references)[[35]](#references)</sup> Для довших секретів використовується окремий шлях із доповненням base64, тому правильний спосіб виведення ключа залежить і від його довжини, і від версії.<sup>[[34]](#references)[[35]](#references)</sup> Для подальшого доступу з того самого контейнера див. [відкриті сокети середовища виконання](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) та [метадані хмарного екземпляра](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>Маршрути автоматичного входу та токена суперкористувача за замовчуванням
 
 У простих інструментах для одного користувача часто є скорочений спосіб, який входить у систему як адміністратор для кожного відвідувача. У Langflow, коли ввімкнено `AUTO_LOGIN`, `GET /api/v1/auto_login` повертає токени суперкористувача за замовчуванням будь-якому користувачеві. Якщо цей параметр вимкнено, маршрут відповідає `Auto login is disabled.`.<sup>[[23]](#references)</sup> У Langflow OSS версій 1.0.0–1.10.0 він був увімкнений за замовчуванням (CVE-2026-9103). Поєднання цього з наведеним вище маршрутом перевірки коду, що потребує автентифікації, знову дає змогу виконати RCE без автентифікації (CVE-2026-9198, про що повідомив Харіш Колла).<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> Поточні офіційні пакети випусків і образи Docker вимикають автоматичний вхід і вимагають пароль суперкористувача, але у гілках розробки цей параметр залишається ввімкненим.<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 - [31] [Milvus — автентифікація доступу користувачів](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer — ChromaToast: доступний до автентифікації](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [Бюлетень безпеки IBM — віддалене виконання коду без автентифікації через обхід автоматичного входу та перевірки коду (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Рекомендація щодо Langflow — слабке виведення ключа Fernet і відновлення облікових даних](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Джерело виведення ключа автентифікації Langflow та розшифрування](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Джерело сховища змінних Langflow](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — той самий зловмисник, інші двері](https://www.vulncheck.com/blog/microsoft-secret-hunter)

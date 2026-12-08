@@ -2,6 +2,7 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "e904d097b1a722b5febdb9e235d8b8a1809f997a",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "e47a0801b51991774477cb2b0c729f1edcf9612b",
     "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "806b893966879e53ec032828c2318e306be1c8e7",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "ae7824b08226549f1d826503d7c35e6eb71cf036",
@@ -129,7 +130,7 @@
   "sources": {
     "src/AI/AI-A2A-Protocol.md": "4dae38cc573abf77c99904f8e802fef5a4d51349",
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
-    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "2df992d53aa9238623a3c0773e4f41e22dfe1bb0",
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "4c21f02ba02dbf21f71e0faed191c411d0500871",
     "src/AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md": "7752fd908e36b3130d02ea1d35dfa06519ebcdea",
     "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
     "src/AI/AI-Prompts.md": "850900eddbd58bd19af017b62488d3369c92ac67",
