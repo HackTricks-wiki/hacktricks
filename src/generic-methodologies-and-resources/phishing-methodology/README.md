@@ -50,7 +50,7 @@ homograph-attacks.md
 - [https://dnstwister.report/](https://dnstwister.report)
 - [https://www.internetmarketingninjas.com/tools/free-tools/domain-typo-generator/](https://www.internetmarketingninjas.com/tools/free-tools/domain-typo-generator/)
 
-### Bitflipping
+### <span class="translation-source-anchor" id="bitflipping"></span>Bit-Manipulation
 
 Es besteht die **Möglichkeit, dass gespeicherte oder übertragene Bits aufgrund verschiedener Faktoren wie Sonneneruptionen, kosmischer Strahlung oder Hardwarefehler automatisch umkippen** .
 
@@ -702,6 +702,12 @@ Schutzmaßnahmen:
 - Crawler mit mobilgeräteähnlichen Fingerprints und aktiviertem JS ausführen, um gesperrte Inhalte aufzudecken.
 - Bei verdächtigen 500-Antworten nach `POST /detect` auf neu registrierten Domains Alarm auslösen.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Serverseitig gesteuerte Kameraprüfungen in gefälschten Vorstellungsgesprächen
+
+Ein gefälschtes Bewerbungsportal kann einen Kamerafehler als Vorwand nutzen, um zur Installation eines angeblichen Treibers aufzufordern. In einem Portal las der Start-Button den vom Server bereitgestellten Status `driverStatus` des Kontos, **bevor** er `navigator.mediaDevices.getUserMedia()` aufrief. Wenn der Status null war, übersprang es die Kameraanfrage, zeigte sechs Sekunden lang einen Prüfstatus an und blendete dann einen Kompatibilitätsfehler ein. Die tatsächliche Kameraanfrage war Konten vorbehalten, für die der Treiber als installiert markiert war. Video war optional, der Fehler also ein Köder und keine technische Voraussetzung.<sup>[[15]](#references)</sup>
+
+Der Fehler verwies Kandidat:innen auf eine Seite mit einer „empfohlenen VS-Code-Konfiguration“. Diese Seite wählte anhand des User-Agents des Browsers einen plattformspezifischen Download aus und wies die Kandidat:innen an, ihn lokal auszuführen; das heruntergeladene Installationsprogramm lud einen Node-Loader herunter und führte ihn aus. Das bloße Öffnen der Kameraseite führte nicht zur Ausführung. Derselbe Bewerbungsprozess bot außerdem ein Take-Home-Projekt mit einem separaten [Tailwind-Plugin-Trigger zur Ausführung zur Build-Zeit](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Generieren von Domainvarianten für Phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Schutzmaßnahmen:
 - [12] [Liebe? Eher nicht: Gefälschte Dating-App als Köder in gezielter Spyware-Kampagne in Pakistan eingesetzt](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat: IoCs und Samples](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection aufgedeckt: Wie Discover-Tech gezielte Werbung in eine Pipeline für Zero-Click-Söldner-Spyware verwandelte](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog-Sicherheitsforschung – Contagious Interview – Nur ein Vorstellungsgespräch von einer Infektion entfernt](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
