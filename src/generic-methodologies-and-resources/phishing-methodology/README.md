@@ -702,6 +702,12 @@ Savunma ipuçları:
 - Gizlenmiş içeriği ortaya çıkarmak için tarayıcıları mobil benzeri parmak izleriyle ve JS etkin olarak çalıştırın.
 - Yeni kaydedilmiş alan adlarında `POST /detect` isteğini izleyen şüpheli 500 yanıtları için uyarı oluşturun.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Sahte mülakatlarda sunucu denetimli kamera kontrolleri
+
+Sahte bir mülakat portalı, kamera arızasını sözde bir sürücüyü yükleme gerekçesi olarak gösterebilir. Bir portalda Başlat düğmesi, `driverStatus` değerini hesaba sunucudan sağlanan biçimiyle okuyup **ardından** `navigator.mediaDevices.getUserMedia()` işlevini çağırıyordu. Durum sıfır olduğunda kamera isteğini atlıyor, altı saniye boyunca bir kontrol durumu gösteriyor ve ardından bir uyumluluk hatası veriyordu. Gerçek kamera isteği, yalnızca sürücüyü yüklemiş olarak işaretlenen hesaplar için yapılıyordu. Video isteğe bağlıydı; dolayısıyla hata teknik bir ön koşul değil, bir tuzaktı.<sup>[[15]](#references)</sup>
+
+Hata, adayları “önerilen VS Code yapılandırması” sayfasına yönlendiriyordu. Bu sayfa, tarayıcının kullanıcı aracısını kullanarak platforma özgü bir indirme seçiyor ve adaya bunu yerel olarak çalıştırmasını söylüyordu; indirilen yükleyici bir Node yükleyicisini indirip çalıştırıyordu. Kamera sayfasını açmak tek başına kodu çalıştırmıyordu. Aynı işe alım sürecinde ayrıca bir [derleme zamanı Tailwind eklentisi tetikleyicisi](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Kimlik Avında Kullanılan Alan Adı Varyasyonları Oluşturma (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Savunma ipuçları:
 - [12] [Aşk mı? Aslında: Pakistan'daki hedefli casus yazılım kampanyasında tuzak olarak kullanılan sahte flört uygulaması](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC'leri ve örnekleri](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection'ın Perde Arkası: Discover-Tech, Hedefli Reklamları Sıfır Tıklamalı Paralı Casus Yazılımlar için Nasıl Bir Dağıtım Hattına Dönüştürdü?](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog Güvenlik Araştırması - Bulaşıcı Mülakat - Enfeksiyona Bir Mülakat Kaldı](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
