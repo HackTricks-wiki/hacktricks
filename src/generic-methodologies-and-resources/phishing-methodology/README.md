@@ -702,6 +702,12 @@ Consejos de defensa:
 - Ejecute rastreadores con huellas digitales similares a las de dispositivos móviles y JavaScript habilitado para revelar el contenido restringido.
 - Genere alertas ante respuestas 500 sospechosas después de `POST /detect` en dominios recién registrados.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Comprobaciones de cámara controladas por el servidor en entrevistas falsas
+
+Un portal de entrevistas falso puede presentar un fallo de cámara como motivo para instalar un supuesto controlador. En un portal, el botón «Iniciar» consultaba el `driverStatus` proporcionado por el servidor para la cuenta **antes** de llamar a `navigator.mediaDevices.getUserMedia()`. Cuando el estado era cero, omitía la solicitud de acceso a la cámara, mostraba un estado de comprobación durante seis segundos y, después, presentaba un error de compatibilidad. La solicitud real de acceso a la cámara solo se hacía para las cuentas marcadas como si hubieran instalado el controlador. El vídeo era opcional, así que el fallo era un señuelo, no un requisito técnico.<sup>[[15]](#references)</sup>
+
+El error dirigía a los candidatos a una página de «configuración recomendada de VS Code». Esa página seleccionaba una descarga específica para cada plataforma mediante el agente de usuario del navegador e indicaba al candidato que la ejecutara localmente; el instalador descargado obtenía y ejecutaba un cargador de Node. Abrir solo la página de la cámara no lo ejecutaba. El mismo proceso de selección también ofrecía un proyecto para realizar en casa con un activador independiente de Tailwind en tiempo de compilación [activador de Tailwind en tiempo de compilación](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Generación de variantes de dominio utilizadas en el phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Consejos de defensa:
 - [12] [¿Amor? En realidad: una aplicación de citas falsa utilizada como señuelo en una campaña de spyware dirigida en Pakistán](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoC y muestras de ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Al descubierto AdFection: cómo Discover-Tech convirtió los anuncios dirigidos en un canal para spyware mercenario de clic cero](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [Investigación de seguridad de JFrog - Entrevista contagiosa: a una entrevista de infectarse](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
