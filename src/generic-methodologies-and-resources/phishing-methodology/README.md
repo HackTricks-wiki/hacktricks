@@ -702,6 +702,12 @@ Wskazówki dotyczące obrony:
 - Uruchamiaj roboty indeksujące z mobilnymi sygnaturami i włączoną obsługą JS, aby ujawniać treści ukryte za takimi zabezpieczeniami.
 - Generuj alerty dotyczące podejrzanych odpowiedzi 500 po `POST /detect` w przypadku nowo zarejestrowanych domen.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Kontrole kamery sterowane przez serwer w fałszywych rozmowach kwalifikacyjnych
+
+Fałszywy portal rekrutacyjny może przedstawiać awarię kamery jako powód do zainstalowania rzekomego sterownika. W jednym z portali przycisk Start sprawdzał dostarczony przez serwer status konta `driverStatus` **przed** wywołaniem `navigator.mediaDevices.getUserMedia()`. Gdy status wynosił zero, pomijał żądanie dostępu do kamery, przez sześć sekund wyświetlał stan sprawdzania, a następnie pokazywał błąd zgodności. Rzeczywiste żądanie dostępu do kamery było zarezerwowane dla kont oznaczonych jako posiadające zainstalowany sterownik. Wideo było opcjonalne, więc awaria stanowiła przynętę, a nie wymóg techniczny.<sup>[[15]](#references)</sup>
+
+Komunikat o błędzie kierował kandydatów na stronę „zalecanej konfiguracji VS Code”. Strona ta wybierała plik do pobrania odpowiedni dla danej platformy na podstawie ciągu identyfikującego przeglądarkę i instruowała kandydata, by uruchomił go lokalnie; pobrany instalator pobierał i uruchamiał program ładujący Node. Samo otwarcie strony kamery nie powodowało jego uruchomienia. Ten sam proces rekrutacyjny oferował również projekt do wykonania w domu z osobnym [wyzwalaczem wtyczki Tailwind działającym podczas kompilacji](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Generowanie wariantów domen używanych w phishingu (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Wskazówki dotyczące obrony:
 - [12] [Miłość? A może jednak nie: fałszywa aplikacja randkowa jako przynęta w ukierunkowanej kampanii szpiegowskiej w Pakistanie](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [Wskaźniki kompromitacji i próbki ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Ujawnienie kampanii AdFection: jak Discover-Tech przekształciło reklamy ukierunkowane w kanał dystrybucji najemnego oprogramowania szpiegującego niewymagającego interakcji użytkownika](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog Security Research – Zakaźna rozmowa kwalifikacyjna – jedna rozmowa dzieli Cię od infekcji](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
