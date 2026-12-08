@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 ユーザーコードをコンパイル、リント、または「チェック」するエンドポイントでこのパターンを確認し、実証にはDNSコールバックを優先してください。
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>暗号化されたLangflow変数を復号する
+
+Langflowプロセスでコード実行権限を得たら、データベースと、`LANGFLOW_SECRET_KEY`または生成された`secret_key`ファイルに保存されているインスタンスシークレットを探します。<sup>[[34]](#references)[[37]](#references)</sup>ファイルは 報告例のコンテナでは`/app/data/.cache/langflow/secret_key`にありましたが、どちらのパスもデプロイ方法によって異なります。ただし、どちらの方法もデプロイ環境に依存します。<sup>[[34]](#references)</sup> Langflowは、`Credential`型の行を`variable`テーブル内でFernetにより暗号化します。<sup>[[34]](#references)[[36]](#references)</sup>それらの行を検索し、`user_id`を使って、保存された各シークレットの所有者を特定します。<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+インスタンスシークレットをFernetに直接渡すのではなく、インストールされているLangflowのリリースに対応した復号ヘルパーを使用してください。<sup>[[34]](#references)[[35]](#references)</sup>1.10.0までは、短いシークレット（32文字未満）から、シード値を設定したPythonの`random`を使ってFernetキーが生成されていました。1.10.1以降では、新しい暗号化でSHA-256を使ってキーを導出します。一方、`get_fernet_for_decryption()`は、旧キーへのフォールバックによって古い暗号文も引き続き読み取れます。<sup>[[34]](#references)[[35]](#references)</sup>長いシークレットでは別のbase64パディング処理が使われるため、正しい導出方法はキーの長さとリリースの両方によって異なります。<sup>[[34]](#references)[[35]](#references)</sup>同じコンテナからさらにアクセスするには、[ランタイムソケットの公開](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md)と[クラウドインスタンスのメタデータ](../linux-hardening/post-exploitation/cloud-instance-metadata.md)を参照してください。
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>自動ログインとデフォルトのスーパーユーザートークンのルート
 
 シングルユーザー向けツールでは、すべての訪問者を管理者としてログインさせるショートカットが用意されていることがよくあります。Langflowでは、`AUTO_LOGIN`が有効な場合、`GET /api/v1/auto_login`はすべての呼び出し元にデフォルトのスーパーユーザーのトークンを返します。無効の場合、このルートは`Auto login is disabled.`を返します。<sup>[[23]](#references)</sup>Langflow OSS 1.0.0～1.10.0では、デフォルトで有効になっていました（CVE-2026-9103）。これを前述の認証が必要なコード検証ルートと組み合わせると、認証なしのRCEが再び可能になります（CVE-2026-9198、Harish Kollaによる報告）。<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup>現在の公式リリースパッケージとDockerイメージでは自動ログインが無効化され、スーパーユーザーのパスワードが必要ですが、開発ブランチでは有効のままです。<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 - [31] [Milvus - ユーザーアクセスの認証](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - ChromaToastの認証前攻撃](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [IBMセキュリティ情報 - 自動ログインの回避とコード検証による認証不要のリモートコード実行（CVE-2026-9198）](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Langflow に関する勧告 — Fernet キー導出の脆弱性と認証情報の復元](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Langflow の認証キー導出と復号に関する情報源](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Langflow変数ストレージソース](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — 同じ攻撃者、別の侵入口](https://www.vulncheck.com/blog/microsoft-secret-hunter)

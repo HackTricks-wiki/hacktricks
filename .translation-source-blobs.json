@@ -2,6 +2,7 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "49f512fba188058c5f6da1bfc195fb073b6428df",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "aa3ae3c1048db4f3d67f06ce424e00bf7fdceb8f",
     "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "31ebe61b5d0f08a81cd349f2ea787f611aae7683",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "51c587903b3e915a4e04768052a0abedfbf118af",
@@ -139,7 +140,7 @@
   },
   "sources": {
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
-    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "2df992d53aa9238623a3c0773e4f41e22dfe1bb0",
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "4c21f02ba02dbf21f71e0faed191c411d0500871",
     "src/AI/AI-LLM-Gateway-Security.md": "36b284836787c69112411dd50bb7174f70780411",
     "src/AI/AI-MCP-Servers.md": "ef4b0305aae05685996d5bf75fd523d1e8b6e372",
     "src/AI/AI-Model-Tools-and-Platforms.md": "78b84addeea7eab11c58ca45106515b5191eaf2c",
