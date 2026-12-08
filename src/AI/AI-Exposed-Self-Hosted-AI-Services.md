@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Bu örüntü açısından kullanıcı kodunu derleyen, lint denetiminden geçiren veya “kontrol eden” tüm uç noktaları sınayın ve kanıt olarak bir DNS geri çağrısı kullanmayı tercih edin.
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>Langflow’un şifrelenmiş değişkenlerini kurtarma
+
+Langflow sürecinde kod yürütme elde ettikten sonra, veritabanını ve örneğe ait gizli anahtarı `LANGFLOW_SECRET_KEY` ortam değişkeninde veya oluşturulan `secret_key` dosyasında arayın.<sup>[[34]](#references)[[37]](#references)</sup> Dosya bildirilen bir kapsayıcıda `/app/data/.cache/langflow/secret_key` konumunda bulundu; ancak her iki yol da dağıtıma bağlıdır.<sup>[[34]](#references)</sup> Langflow, `Credential` türündeki satırları `variable` tablosunda Fernet ile şifreler.<sup>[[34]](#references)[[36]](#references)</sup> Bu satırları sorgulayın ve saklanan her bir sırrın sahibini belirlemek için `user_id` değerini kullanın.<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+Doğrudan örnek gizli anahtarını Fernet’e vermek yerine, yüklü Langflow sürümünün şifre çözme yardımcı işlevini kullanın.<sup>[[34]](#references)[[35]](#references)</sup> 1.10.0 sürümüne kadar, kısa gizli anahtarlar (32 karakterden az) Python `random` modülünü tohumlayarak Fernet anahtarı üretiyordu. 1.10.1 sürümünden itibaren yeni şifreleme, anahtarı SHA-256 ile türetirken `get_fernet_for_decryption()`, eski anahtar geri dönüş mekanizmasıyla daha eski şifreli verileri okumaya devam edebilir.<sup>[[34]](#references)[[35]](#references)</sup> Daha uzun gizli anahtarlar ayrı bir base64 dolgu dalını kullanır, dolayısıyla doğru türetme yöntemi hem anahtar uzunluğuna hem de sürüme bağlıdır.<sup>[[34]](#references)[[35]](#references)</sup> Aynı kapsayıcıdan sonraki erişimler için [çalışma zamanı soketi maruziyeti](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) ve [bulut örneği meta verileri](../linux-hardening/post-exploitation/cloud-instance-metadata.md) konularına bakın.
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>Otomatik giriş ve varsayılan süper kullanıcı belirteci rotaları
 
 Tek kullanıcılı araçlar genellikle her ziyaretçiyi yönetici olarak oturum açtıran bir kısayolla birlikte gelir. Langflow'da `AUTO_LOGIN` etkinleştirildiğinde, `GET /api/v1/auto_login` herhangi bir çağırana varsayılan süper kullanıcı için belirteçler döndürür. Devre dışı bırakıldığında rota `Auto login is disabled.` yanıtını verir.<sup>[[23]](#references)</sup> Langflow OSS 1.0.0 ile 1.10.0 sürümleri arasında varsayılan olarak etkin durumdaydı (CVE-2026-9103). Yukarıdaki kimlik doğrulamalı kod doğrulama rotasıyla birlikte kullanılması, kimlik doğrulaması gerektirmeyen RCE'yi yeniden mümkün kılar (CVE-2026-9198, Harish Kolla tarafından bildirildi).<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> Güncel resmî sürüm paketlerinde ve Docker imajlarında otomatik giriş devre dışıdır ve süper kullanıcı parolası gereklidir; ancak geliştirme dallarında açık kalır.<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ Bu sunucularda kimlik doğrulama da çok geç gerçekleşebilir. Chroma'nın Pyt
 - [31] [Milvus - Kullanıcı Erişimini Doğrulama](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - Ön Kimlik Doğrulama Olmadan Sunulan ChromaToast](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [IBM Güvenlik Bülteni - Otomatik Oturum Açma Atlatma ve Kod Doğrulama Yoluyla Kimlik Doğrulaması Gerektirmeyen Uzaktan Kod Çalıştırma (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Langflow güvenlik bildirimi — zayıf Fernet anahtarı türetme ve kimlik bilgilerinin kurtarılması](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Langflow kimlik doğrulama anahtarı türetme ve şifre çözme kaynağı](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Langflow değişken depolama kaynağı](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — Aynı saldırgan, farklı kapı](https://www.vulncheck.com/blog/microsoft-secret-hunter)
