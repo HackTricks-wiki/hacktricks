@@ -702,6 +702,12 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - モバイルに似せたフィンガープリントを設定し、JSを有効にしたクローラーを実行して、条件付きで表示されるコンテンツを明らかにします。
 - 新規登録ドメインで`POST /detect`の後に不審な500応答があった場合は、アラートを発報します。
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>偽の面接におけるサーバー側で制御されたカメラ確認
+
+偽の面接ポータルでは、カメラの不具合を、ドライバーと称するものをインストールさせる口実にすることがあります。あるポータルでは、Startボタンはアカウントのサーバーから提供された`driverStatus`を確認してから、**初めて** `navigator.mediaDevices.getUserMedia()`を呼び出していました。ステータスがゼロの場合、カメラへのリクエストは省略され、6秒間「確認中」の状態が表示された後、互換性エラーが表示されました。実際のカメラへのリクエストは、ドライバーをインストール済みと判定されたアカウントに限って行われていました。ビデオは任意だったため、この失敗は技術的な前提条件ではなく、おびき寄せるためのものでした。<sup>[[15]](#references)</sup>
+
+エラー画面から、「推奨VS Code設定」ページに誘導されました。そのページはブラウザーのユーザーエージェントに基づいてプラットフォーム固有のダウンロードを選び、候補者にローカルで実行するよう指示していました。ダウンロードされたインストーラーはNodeローダーを取得して実行しました。カメラのページを開いただけでは、ローダーは実行されませんでした。同じ採用フローでは、別途、持ち帰り課題も提示されていました。[ビルド時に実行されるTailwindプラグインのトリガー](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin)。<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [フィッシングに使われるドメインのバリエーションを生成する（Zeltser）](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [恋？ それとも……：パキスタンを標的としたスパイウェアキャンペーンでおとりに使われた偽の出会い系アプリ](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChatのIoCとサンプル](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFectionの実態を暴く：Discover-Techはいかにしてターゲティング広告をゼロクリック型傭兵スパイウェアの配信経路へと変えたのか](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog セキュリティリサーチ - Contagious Interview - 感染まであと一度の面接](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
