@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 ऐसे पैटर्न के लिए किसी भी ऐसे एंडपॉइंट की जाँच करें जो उपयोगकर्ता के कोड को कंपाइल, लिंट या “चेक” करता हो, और प्रमाण के तौर पर DNS कॉलबैक को प्राथमिकता दें।
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>एन्क्रिप्ट किए गए Langflow वेरिएबल पुनर्प्राप्त करें
+
+Langflow प्रक्रिया में कोड निष्पादन प्राप्त करने के बाद, उसका डेटाबेस और इंस्टेंस सीक्रेट `LANGFLOW_SECRET_KEY` में या जनरेट की गई `secret_key` फ़ाइल में ढूँढ़ें।<sup>[[34]](#references)[[37]](#references)</sup> यह फ़ाइल एक रिपोर्ट किए गए कंटेनर में `/app/data/.cache/langflow/secret_key` पर मिली थी, लेकिन दोनों पाथ डिप्लॉयमेंट पर निर्भर करते हैं।<sup>[[34]](#references)</sup> Langflow अपनी `variable` तालिका में `Credential`-टाइप की पंक्तियों को Fernet से एन्क्रिप्ट करता है।<sup>[[34]](#references)[[36]](#references)</sup> इन पंक्तियों को क्वेरी करें और हर संग्रहीत सीक्रेट के स्वामी की पहचान करने के लिए `user_id` का उपयोग करें।<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+इंस्टेंस सीक्रेट सीधे Fernet को देने के बजाय, इंस्टॉल किए गए Langflow रिलीज़ के डिक्रिप्शन हेल्पर का उपयोग करें।<sup>[[34]](#references)[[35]](#references)</sup> 1.10.0 तक, छोटे सीक्रेट (32 वर्णों से कम) सीड किए गए Python `random` के ज़रिए Fernet कुंजी बनाते थे। 1.10.1 से, नया एन्क्रिप्शन SHA-256 से कुंजी बनाता है, जबकि `get_fernet_for_decryption()` लेगेसी कुंजी के फ़ॉलबैक के साथ पुराने साइफ़रटेक्स्ट को अब भी पढ़ सकता है।<sup>[[34]](#references)[[35]](#references)</sup> लंबे सीक्रेट एक अलग base64-पैडिंग शाखा का उपयोग करते हैं, इसलिए सही कुंजी-निर्माण, कुंजी की लंबाई और रिलीज़—दोनों पर निर्भर करता है।<sup>[[34]](#references)[[35]](#references)</sup> उसी कंटेनर से आगे पहुँच के लिए, [रनटाइम सॉकेट एक्सपोज़र](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) और [क्लाउड इंस्टेंस मेटाडेटा](../linux-hardening/post-exploitation/cloud-instance-metadata.md) देखें।
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>ऑटो-लॉगिन और डिफ़ॉल्ट सुपरयूज़र टोकन रूट
 
 एकल-उपयोगकर्ता वाले टूल अक्सर ऐसा शॉर्टकट देते हैं, जो हर आगंतुक को एडमिनिस्ट्रेटर के रूप में लॉग इन कर देता है। Langflow में, जब `AUTO_LOGIN` सक्षम होता है, तो `GET /api/v1/auto_login` किसी भी कॉलर को डिफ़ॉल्ट सुपरयूज़र के टोकन देता है। अक्षम होने पर, रूट `Auto login is disabled.` का जवाब देता है।<sup>[[23]](#references)</sup> Langflow OSS 1.0.0 से 1.10.0 तक यह डिफ़ॉल्ट रूप से सक्षम था (CVE-2026-9103)। ऊपर दिए गए प्रमाणित कोड-सत्यापन रूट के साथ इसे जोड़ने पर बिना प्रमाणीकरण के RCE फिर संभव हो जाता है (CVE-2026-9198, जिसकी रिपोर्ट Harish Kolla ने की थी)।<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> मौजूदा आधिकारिक रिलीज़ पैकेज और Docker इमेज ऑटोमैटिक लॉगिन को अक्षम करते हैं और सुपरयूज़र पासवर्ड की आवश्यकता रखते हैं, लेकिन डेवलपमेंट ब्रांच में यह अब भी चालू है।<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 - [31] [Milvus - उपयोगकर्ता पहुँच प्रमाणित करें](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - ChromaToast, प्रमाणीकरण से पहले उपलब्ध](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [IBM सुरक्षा बुलेटिन - ऑटो-लॉगिन बायपास और कोड सत्यापन के ज़रिए अनधिकृत रिमोट कोड निष्पादन (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Langflow परामर्श — कमज़ोर Fernet कुंजी व्युत्पत्ति और क्रेडेंशियल पुनर्प्राप्ति](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Langflow प्रमाणीकरण कुंजी व्युत्पत्ति और डिक्रिप्शन स्रोत](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Langflow वैरिएबल स्टोरेज स्रोत](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — वही हमलावर, दूसरा दरवाज़ा](https://www.vulncheck.com/blog/microsoft-secret-hunter)
