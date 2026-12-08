@@ -702,6 +702,12 @@ Verdedigingswenke:
 - Voer webkruipers met mobiele vingerafdrukke en JavaScript geaktiveer uit om inhoud wat agter ’n hek versteek is, bloot te lê.
 - Stel ’n waarskuwing in vir verdagte 500-antwoorde ná `POST /detect` op pas geregistreerde domeine.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Kamerakontroles wat deur die bediener beheer word in vals onderhoude
+
+’n Vals onderhoudportaal kan ’n kameraprobleem as rede voorhou om ’n sogenaamde drywer te installeer. In een portaal het die Start-knoppie die rekening se bediener-verskafte `driverStatus` **nagegaan voordat dit** `navigator.mediaDevices.getUserMedia()` aangeroep het. Wanneer die status nul was, het dit die kameraversoek oorgeslaan, ’n kontroletoestand vir ses sekondes vertoon en toe ’n versoenbaarheidsfout gewys. Die werklike kameraversoek was gereserveer vir rekeninge wat aangedui is as rekeninge waarop die drywer geïnstalleer is. Video was opsioneel, dus was die fout ’n lokmiddel, nie ’n tegniese voorvereiste nie.<sup>[[15]](#references)</sup>
+
+Die fout het kandidate na ’n bladsy met ’n “aanbevole VS Code-konfigurasie” verwys. Daardie bladsy het ’n platformspesifieke aflaai gekies op grond van die blaaier se user agent en die kandidaat opdrag gegee om dit plaaslik uit te voer; die afgelaaide installeerder het ’n Node-laaier afgelaai en uitgevoer. Deur bloot die kamerabladsy oop te maak, is dit nie uitgevoer nie. Dieselfde aanstellingsproses het ook ’n tuisprojek aangebied met ’n aparte [Tailwind-inprop-sneller tydens bou](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Generering van domeinvariasies wat in uitvissing gebruik word (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Verdedigingswenke:
 - [12] [Liefde? Eintlik: Vals afspraaktoepassing as lokmiddel in geteikende spioenwareveldtog in Pakistan gebruik](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC’s en monsters](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection ontbloot: Hoe Discover-Tech geteikende advertensies in ’n kanaal vir spioenware te huur wat sonder ’n klik aktiveer, omskep het](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog-sekuriteitsnavorsing - Aansteeklike onderhoud - Een onderhoud weg van infeksie](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
