@@ -149,8 +149,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: d6d7b311c3aefaab603e6456f8d332bff49423b3
-  SEGMENT_CANARY_REF: d6d7b311c3aefaab603e6456f8d332bff49423b3
+  SHARED_TRANSLATOR_REF: 5830d75c788652e61a42ba1b45b165b33a4fedf4
+  SEGMENT_CANARY_REF: 5830d75c788652e61a42ba1b45b165b33a4fedf4
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -213,12 +213,14 @@ jobs:
           for script in translator segment_translator translation_backlog translation_quality compare_and_fix_refs \
               check_translation_source \
               test_translator_directives test_translator_batch test_translator_code_blocks test_translator_tokenizers \
+              test_segment_translator \
               test_translation_backlog test_translation_source audit_translation_editions test_translation_editions; do
             wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/$script.py" "$shared_url/$script.py"
           done
           wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/push_branch_with_retry.sh" "$shared_url/push_branch_with_retry.sh"
           cp scripts/translation_matrix.py scripts/seo_postprocess.py "$workdir/"
           python -m unittest discover -s "$workdir" -p 'test_translat*.py'
+          PYTHONPATH="$workdir" python -m unittest test_segment_translator.SegmentTranslatorTests.test_legacy_microsoft_net_command_citation
           PYTHONPATH="$workdir" python "$workdir/check_translation_source.py"
           python -m unittest discover -s scripts -p 'test_translation_*.py'
           python scripts/translation_matrix.py --check-menu theme/index.hbs
