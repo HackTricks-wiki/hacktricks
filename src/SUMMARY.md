@@ -620,7 +620,6 @@
       - [disable_functions बायपास - PHP Perl एक्सटेंशन Safe_mode बायपास शोषण](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-perl-extension-safe_mode-bypass-exploit.md)
       - [disable_functions बाईपास - PHP 5.2.3 - Win32std एक्सटेंशन सुरक्षा बाईपास](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-5.2.3-win32std-ext-protections-bypass.md)
       - [disable_functions बाईपास - mem के माध्यम से](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-via-mem.md)
-      - [disable_functions बाईपास - mod_cgi](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-mod_cgi.md)
     - [PHP RCE में ऑब्जेक्ट निर्माण का दुरुपयोग: नया USD Get A, USD Get B](network-services-pentesting/pentesting-web/php-tricks-esp/php-rce-abusing-object-creation-new-usd_get-a-usd_get-b.md)
     - [PHP SSRF](network-services-pentesting/pentesting-web/php-tricks-esp/php-ssrf.md)
   - [Perl की तरकीबें](network-services-pentesting/pentesting-web/perl-tricks.md)
