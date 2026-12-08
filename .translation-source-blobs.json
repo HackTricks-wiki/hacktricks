@@ -2,6 +2,7 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "f7e7fdb99978d02da017fa24482e555f4257cbc2",
     "src/AI/AI-Reinforcement-Learning-Algorithms.md": "027ccfe13a5722ad96378512bfbbddcdb580808f",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "45cce49257cb8002bf618fd18d1f0b1fb0562fca",
     "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "c935a0cdf1bac0e759cef6454028a637ec711a02",
@@ -139,7 +140,7 @@
     "src/AI/AI-A2A-Protocol.md": "4dae38cc573abf77c99904f8e802fef5a4d51349",
     "src/AI/AI-Agent-Security-Methodology.md": "7010b9679a0677b3e28646507c5e36153c9ea6a8",
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
-    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "2df992d53aa9238623a3c0773e4f41e22dfe1bb0",
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "4c21f02ba02dbf21f71e0faed191c411d0500871",
     "src/AI/AI-LLM-Gateway-Security.md": "36b284836787c69112411dd50bb7174f70780411",
     "src/AI/AI-MCP-Servers.md": "ef4b0305aae05685996d5bf75fd523d1e8b6e372",
     "src/AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md": "7752fd908e36b3130d02ea1d35dfa06519ebcdea",

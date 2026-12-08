@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 测试任何会编译、检查语法或“检查”用户代码的端点，看看是否存在这种模式；最好使用 DNS 回连作为验证依据。
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>恢复 Langflow 加密变量
+
+在 Langflow 进程中获得代码执行权限后，查找其数据库以及实例密钥，密钥可能位于 `LANGFLOW_SECRET_KEY` 中，也可能保存在生成的 `secret_key` 文件里。<sup>[[34]](#references)[[37]](#references)</sup>该文件 据报告，在一个容器中，文件位于 `/app/data/.cache/langflow/secret_key`， 但这两处路径都取决于部署方式。<sup>[[34]](#references)</sup>Langflow 使用 Fernet 加密其 `Credential` 类型的行，这些行存储在 `variable` 表中。<sup>[[34]](#references)[[36]](#references)</sup>查询这些行，并 使用 `user_id` 确定每个已存储密钥的所属用户。<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+请使用已安装的 Langflow 版本所提供的解密辅助函数，而不要将实例密钥直接传给 Fernet。<sup>[[34]](#references)[[35]](#references)</sup>在 1.10.0 及更早版本中，长度较短（少于 32 个字符）的密钥会通过设定种子的 Python `random` 生成 Fernet 密钥。从 1.10.1 版本开始，新加密方式使用 SHA-256 派生密钥，而 `get_fernet_for_decryption()` 仍可通过回退到旧版密钥来读取较早的密文。<sup>[[34]](#references)[[35]](#references)</sup>较长的密钥则走单独的 Base64 填充分支， 因此，正确的派生方式取决于密钥长度和版本。<sup>[[34]](#references)[[35]](#references)</sup>如需从同一容器继续访问，请 参阅[运行时套接字暴露](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md)和[云实例元数据](../linux-hardening/post-exploitation/cloud-instance-metadata.md)。
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>自动登录和默认超级用户令牌路由
 
 单用户工具通常会提供一个快捷方式，让每位访客都以管理员身份登录。在 Langflow 中，启用 `AUTO_LOGIN` 后，`GET /api/v1/auto_login` 会向任何调用者返回默认超级用户的令牌。禁用后，该路由会返回 `Auto login is disabled.`。<sup>[[23]](#references)</sup>Langflow OSS 1.0.0 至 1.10.0 默认启用此功能（CVE-2026-9103）。将其与上文需要身份验证的代码验证路由串联起来，可恢复未授权远程代码执行（RCE）（CVE-2026-9198， 由 Harish Kolla 报告）。<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup>当前官方发布包和 Docker 镜像会禁用自动登录并要求设置超级用户密码，但开发分支仍会启用此功能。<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 - [31] [Milvus - 验证用户访问权限](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - ChromaToast 在预身份验证阶段被利用](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [IBM 安全公告 - 通过绕过自动登录和代码验证实现未经身份验证的远程代码执行（CVE-2026-9198）](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Langflow 安全公告——Fernet 密钥派生强度不足与凭据恢复](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Langflow 身份验证密钥派生与解密来源](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Langflow 变量存储源](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck——同一攻击者，不同入口](https://www.vulncheck.com/blog/microsoft-secret-hunter)
