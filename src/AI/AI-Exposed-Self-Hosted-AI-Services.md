@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Teste qualquer endpoint que compile, analise ou “verifique” código fornecido pelo usuário para detectar esse padrão e prefira um callback DNS como prova.
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>Recuperar variáveis criptografadas do Langflow
+
+Depois de obter execução de código no processo do Langflow, procure o banco de dados e o segredo da instância em `LANGFLOW_SECRET_KEY` ou no arquivo gerado `secret_key`.<sup>[[34]](#references)[[37]](#references)</sup> O arquivo foi encontrado em `/app/data/.cache/langflow/secret_key` em um contêiner relatado, mas ambos os caminhos dependem da implantação.<sup>[[34]](#references)</sup> O Langflow criptografa linhas do tipo `Credential` na tabela `variable` com Fernet.<sup>[[34]](#references)[[36]](#references)</sup> Consulte essas linhas e use `user_id` para identificar o proprietário de cada segredo armazenado.<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+Use o auxiliar de descriptografia da versão instalada do Langflow em vez de passar o segredo da instância diretamente para o Fernet.<sup>[[34]](#references)[[35]](#references)</sup> Até a versão 1.10.0, segredos curtos (com menos de 32 caracteres) geravam uma chave Fernet por meio de `random` do Python com semente fixa. A partir da versão 1.10.1, a nova criptografia deriva a chave com SHA-256, enquanto `get_fernet_for_decryption()` ainda pode ler textos cifrados mais antigos usando uma alternativa com chave legada.<sup>[[34]](#references)[[35]](#references)</sup> Segredos mais longos seguem uma ramificação separada de preenchimento base64, portanto, a derivação correta depende tanto do comprimento da chave quanto da versão.<sup>[[34]](#references)[[35]](#references)</sup> Para obter acesso subsequente a partir do mesmo contêiner, consulte [exposição do soquete de execução](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) e [metadados da instância na nuvem](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>Rotas de login automático e de token de superusuário padrão
 
 Ferramentas para usuário único geralmente vêm com um atalho que faz login de todos os visitantes como administrador. No Langflow, quando `AUTO_LOGIN` está habilitado, `GET /api/v1/auto_login` retorna tokens do superusuário padrão para qualquer solicitante. Quando está desabilitado, a rota responde `Auto login is disabled.`.<sup>[[23]](#references)</sup> O Langflow OSS das versões 1.0.0 a 1.10.0 o habilitava por padrão (CVE-2026-9103). Combiná-la com a rota autenticada de validação de código acima restaura a RCE não autenticada (CVE-2026-9198, reportada por Harish Kolla).<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> Os pacotes oficiais das versões atuais e as imagens Docker desabilitam o login automático e exigem uma senha de superusuário, mas as ramificações de desenvolvimento o mantêm habilitado.<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ A autenticação nesses servidores também pode ocorrer tarde demais. No servido
 - [31] [Milvus - Autenticar acesso de usuários](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - ChromaToast disponibilizado antes da autenticação](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [Boletim de segurança da IBM - Execução remota de código sem autenticação por meio de desvio do login automático e validação de código (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Aviso do Langflow — derivação fraca de chave Fernet e recuperação de credenciais](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Origem da derivação da chave de autenticação e da descriptografia do Langflow](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Fonte de armazenamento de variáveis do Langflow](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — Mesmo invasor, outra porta](https://www.vulncheck.com/blog/microsoft-secret-hunter)
