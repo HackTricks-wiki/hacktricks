@@ -702,6 +702,12 @@ Conseils de défense :
 - Exécutez les robots d’exploration avec des empreintes similaires à celles d’un mobile et JavaScript activé afin de révéler le contenu masqué.
 - Déclenchez une alerte en cas de réponses 500 suspectes après `POST /detect` sur des domaines récemment enregistrés.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Vérifications de la caméra côté serveur lors de faux entretiens
+
+Un portail de faux entretien peut présenter une panne de caméra comme une raison d’installer un prétendu pilote. Sur l’un de ces portails, le bouton « Démarrer » consultait le `driverStatus` fourni par le serveur du compte **avant** d’appeler `navigator.mediaDevices.getUserMedia()`. Lorsque le statut était à zéro, il ignorait la demande d’accès à la caméra, affichait un état de vérification pendant six secondes, puis présentait une erreur de compatibilité. La véritable demande d’accès à la caméra était réservée aux comptes indiqués comme ayant installé le pilote. La vidéo était facultative : l’échec servait d’appât, il ne constituait pas un prérequis technique.<sup>[[15]](#references)</sup>
+
+L’erreur redirigeait les candidats vers une page de « configuration recommandée de VS Code ». Cette page sélectionnait un téléchargement adapté à la plateforme en fonction de l’agent utilisateur du navigateur et indiquait au candidat de l’exécuter localement ; le programme d’installation téléchargé récupérait et exécutait un chargeur Node. La simple ouverture de la page de la caméra ne l’exécutait pas. Le même processus de recrutement proposait également un projet à réaliser chez soi avec un [déclencheur de plugin Tailwind au moment de la compilation](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Générer des variantes de domaines utilisées dans des campagnes d’hameçonnage (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Conseils de défense :
 - [12] [L’amour ? En réalité : une fausse application de rencontres utilisée comme leurre dans une campagne ciblée de logiciels espions au Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [Indicateurs de compromission et échantillons de GhostChat d’ESET](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Révélation d’AdFection : comment Discover-Tech a transformé les publicités ciblées en vecteur de logiciels espions mercenaires sans clic](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [Recherche sur la sécurité JFrog - Contagious Interview - À un entretien de l’infection](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
