@@ -620,7 +620,6 @@
       - [Khai thác vượt qua safe_mode bằng tiện ích mở rộng Perl của PHP - disable_functions](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-perl-extension-safe_mode-bypass-exploit.md)
       - [Vượt qua các cơ chế bảo vệ của tiện ích mở rộng Win32std trên PHP 5.2.3 - disable_functions](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-5.2.3-win32std-ext-protections-bypass.md)
       - [Vượt qua disable_functions - qua mem](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-via-mem.md)
-      - [Vượt qua disable_functions - mod_cgi](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-mod_cgi.md)
     - [PHP RCE bằng cách lạm dụng việc tạo đối tượng New Usd Get A Usd Get B](network-services-pentesting/pentesting-web/php-tricks-esp/php-rce-abusing-object-creation-new-usd_get-a-usd_get-b.md)
     - [SSRF của PHP](network-services-pentesting/pentesting-web/php-tricks-esp/php-ssrf.md)
   - [Thủ thuật Perl](network-services-pentesting/pentesting-web/perl-tricks.md)
