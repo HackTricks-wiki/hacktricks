@@ -702,6 +702,12 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - 使用类似移动设备的指纹并启用 JS 来运行爬虫，以揭示受门控的内容。
 - 在新注册域名上，若 `POST /detect` 后出现可疑的 500 响应，则发出警报。
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>虚假面试中的服务器门控摄像头检查
+
+虚假面试门户网站可能会将摄像头故障说成需要安装所谓驱动程序的理由。在某个门户网站中，开始按钮会先读取服务器为账户提供的`driverStatus`，**然后**才调用`navigator.mediaDevices.getUserMedia()`。状态为零时，页面会跳过摄像头请求，显示六秒的检查状态，然后提示兼容性错误。只有被标记为已安装驱动程序的账户才会发起真正的摄像头请求。视频是可选项，因此故障提示只是诱饵，而非技术上的必要条件。<sup>[[15]](#references)</sup>
+
+错误提示会引导候选人前往“推荐的 VS Code 配置”页面。该页面会根据浏览器用户代理选择特定平台的下载文件，并指示候选人在本地运行；下载的安装程序会获取并运行一个 Node 加载器。仅打开摄像头页面不会执行该加载器。同一招聘流程还提供了一个家庭项目，其中包含一个独立的 [构建时 Tailwind 插件触发器](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin)。<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [生成钓鱼活动所用的域名变体（Zeltser）](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [爱？其实不然：假约会应用被用作诱饵，针对巴基斯坦发动间谍软件攻击](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC 与样本](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [揭露 AdFection：Discover-Tech 如何将定向广告变成零点击雇佣间谍软件的传播渠道](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog 安全研究——Contagious Interview：距离感染只差一场面试](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
