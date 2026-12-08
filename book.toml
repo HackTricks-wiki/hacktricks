@@ -136,6 +136,8 @@ hash-files = false
 "/network-services-pentesting/pentesting-web/swagger-openapi-ui.html" = "../../pentesting-web/swagger-openapi-ui.html"
 "/network-services-pentesting/pentesting-web/dotnet-soap-wsdl-client-exploitation.html" = "../../pentesting-web/dotnet-soap-wsdl-client-exploitation.html"
 
+"/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-mod_cgi.html" = "../../cgi.html"
+
 [output.html.fold]
 enable = true # whether or not to enable section folding
 level = 0     # the depth to start folding
