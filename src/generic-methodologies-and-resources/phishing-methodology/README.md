@@ -702,6 +702,12 @@ Saveti za odbranu:
 - Pokrećite veb-robote sa otiscima karakterističnim za mobilne uređaje i omogućenim JS-om da biste otkrili skriveni sadržaj.
 - Upozorite na sumnjive odgovore 500 nakon `POST /detect` na novoregistrovanim domenima.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Provere kamere koje kontroliše server u lažnim intervjuima
+
+Lažni portal za intervju može da predstavi kvar kamere kao razlog za instaliranje navodnog upravljačkog programa. Na jednom portalu, dugme Start je proveravalo `driverStatus` naloga, koji je obezbeđivao server, **pre** pozivanja funkcije `navigator.mediaDevices.getUserMedia()`. Kada je status bio nula, preskakao je zahtev za kameru, prikazivao stanje provere šest sekundi, a zatim prikazivao grešku nekompatibilnosti. Pravi zahtev za kameru bio je rezervisan za naloge označene kao nalozi na kojima je upravljački program instaliran. Video je bio opcionalan, pa je greška bila mamac, a ne tehnički preduslov.<sup>[[15]](#references)</sup>
+
+Greška je kandidate upućivala na stranicu „preporučene konfiguracije za VS Code“. Ta stranica je birala preuzimanje za određenu platformu na osnovu korisničkog agenta pregledača i upućivala kandidata da ga pokrene lokalno; preuzeti instalacioni program je preuzimao i pokretao Node učitavač. Samo otvaranje stranice kamere nije ga izvršavalo. Isti proces zapošljavanja nudio je i zadatak za rad kod kuće sa zasebnim [okidačem Tailwind dodatka tokom izgradnje](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Generisanje varijacija domena koje se koriste u phishingu (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Saveti za odbranu:
 - [12] [Ljubav? Zapravo: lažna aplikacija za upoznavanje iskorišćena kao mamac u ciljanoj kampanji špijunskog softvera u Pakistanu](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC-ovi i uzorci](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Razotkrivanje AdFectiona: kako je Discover-Tech pretvorio ciljane oglase u kanal za plaćenički špijunski softver bez potrebe za klikom](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog Security Research - Zarazni intervju - Samo jedan intervju do infekcije](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
