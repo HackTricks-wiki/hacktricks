@@ -620,7 +620,6 @@
       - [disable_functions atlatması - PHP Perl Eklentisi safe_mode Atlatma İstismarı](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-perl-extension-safe_mode-bypass-exploit.md)
       - [disable_functions atlatması - PHP 5.2.3 - Win32std eklentisi Koruma Atlatması](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-5.2.3-win32std-ext-protections-bypass.md)
       - [disable_functions atlatması - mem aracılığıyla](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-via-mem.md)
-      - [disable_functions atlatması - mod_cgi](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-mod_cgi.md)
     - [Nesne Oluşturmayı Kötüye Kullanarak PHP RCE: New Usd Get A Usd Get B](network-services-pentesting/pentesting-web/php-tricks-esp/php-rce-abusing-object-creation-new-usd_get-a-usd_get-b.md)
     - [PHP SSRF](network-services-pentesting/pentesting-web/php-tricks-esp/php-ssrf.md)
   - [Perl Hileleri](network-services-pentesting/pentesting-web/perl-tricks.md)
