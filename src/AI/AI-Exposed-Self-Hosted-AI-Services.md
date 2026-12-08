@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Toets enige eindpunt wat gebruikerskode saamstel, lint of “nagaan” vir hierdie patroon, en verkies ’n DNS-terugbel as bewys.
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>Herstel geënkripteerde Langflow-veranderlikes
+
+Nadat kode-uitvoering in die Langflow-proses verkry is, soek na die databasis en die instansiegeheim in `LANGFLOW_SECRET_KEY` of die gegenereerde `secret_key`-lêer.<sup>[[34]](#references)[[37]](#references)</sup> Die lêer is in ’n gerapporteerde houer gevind by `/app/data/.cache/langflow/secret_key`, maar albei paaie hang van die ontplooiing af.<sup>[[34]](#references)</sup> Langflow enkripteer rye van die tipe `Credential` in sy `variable`-tabel met Fernet.<sup>[[34]](#references)[[36]](#references)</sup> Doen navrae vir dié rye en gebruik `user_id` om die eienaar van elke gestoorde geheim te identifiseer.<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+Gebruik die dekripteringshulpmiddel van die geïnstalleerde Langflow-vrystelling, eerder as om die instansiegeheim direk aan Fernet deur te gee.<sup>[[34]](#references)[[35]](#references)</sup> Tot en met weergawe 1.10.0 het kort geheime (minder as 32 karakters) ’n Fernet-sleutel opgelewer deur Python se `random` met ’n saadwaarde te gebruik. Vanaf weergawe 1.10.1 lei nuwe enkripsie die sleutel met SHA-256 af, terwyl `get_fernet_for_decryption()` steeds ouer syferteks kan lees met ’n terugval na die verouderde sleutel.<sup>[[34]](#references)[[35]](#references)</sup> Langer geheime volg ’n afsonderlike tak vir base64-opvulling, dus hang die korrekte sleutelafleiding af van sowel die sleutellengte as die vrystelling.<sup>[[34]](#references)[[35]](#references)</sup> Vir verdere toegang vanaf dieselfde houer, sien [blootstelling van die looptydsok](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) en [wolk-instansiemetadata](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>Outomatiese aanmelding en verstekroetes vir supergebruikertokens
 
 Gereedskap vir enkelgebruikers word dikwels met ’n kortpad gelewer wat elke besoeker as die administrateur aanmeld. In Langflow gee `AUTO_LOGIN`, wanneer dit geaktiveer is, `GET /api/v1/auto_login` tokens vir die verstek-supergebruiker aan enige oproeper terug. Wanneer dit gedeaktiveer is, antwoord die roete `Auto login is disabled.`.<sup>[[23]](#references)</sup> Langflow OSS 1.0.0 tot 1.10.0 het dit by verstek geaktiveer (CVE-2026-9103). Deur dit met die geverifieerde kodevalideringsroete hierbo te koppel, word RCE sonder verifikasie herstel (CVE-2026-9198, gerapporteer deur Harish Kolla).<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> Huidige amptelike vrystellingpakkette en Docker-beelde deaktiveer outomatiese aanmelding en vereis ’n supergebruik wagwoord, maar ontwikkelingstakke hou dit geaktiveer.<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ Verifikasie op hierdie bedieners kan ook te laat plaasvind. In Chroma se Python 
 - [31] [Milvus - Verifieer gebruikerstoegang](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - ChromaToast word voor verifikasie bedien](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [IBM-sekuriteitsbulletin - Afgeleë kode-uitvoering sonder verifikasie via omseiling van outomatiese aanmelding en kodevalidering (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Langflow-advies — swak Fernet-sleutelafleiding en geloofsbrieffherwinning](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Langflow-verifikasiesleutelafleiding en dekripsiebron](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Langflow-veranderlikebergingsbron](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — Dieselfde aanvaller, ander deur](https://www.vulncheck.com/blog/microsoft-secret-hunter)
