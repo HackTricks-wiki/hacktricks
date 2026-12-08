@@ -2,6 +2,7 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "40b60ef14c0eae8f9d070fb365a7c714e38d265a",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "8323df537f14bf00aa8fb70998f0fde3ce6515c9",
     "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "f6caddd28adf340f76c9155b4c81b1ec7beae892",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "2749de83683cf9e7b4f33075d5485e57a6649df5",
@@ -128,7 +129,7 @@
     "src/AI/AI-Agent-Security-Methodology.md": "7010b9679a0677b3e28646507c5e36153c9ea6a8",
     "src/AI/AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md": "e088d1d16edcd920fb697d875d02972fd2d4af9b",
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
-    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "2df992d53aa9238623a3c0773e4f41e22dfe1bb0",
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "4c21f02ba02dbf21f71e0faed191c411d0500871",
     "src/AI/AI-LLM-Gateway-Security.md": "36b284836787c69112411dd50bb7174f70780411",
     "src/AI/AI-MCP-Servers.md": "ef4b0305aae05685996d5bf75fd523d1e8b6e372",
     "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
