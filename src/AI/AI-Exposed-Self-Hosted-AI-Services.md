@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Jaribu kila njia inayokusanya, kukagua sintaksia au "kukagua" msimbo wa mtumiaji ili kuona muundo huu, na upendelee kutumia mwito wa DNS kama uthibitisho.
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>Kurejesha vigeu vilivyosimbwa vya Langflow
+
+Baada ya kupata utekelezaji wa msimbo katika mchakato wa Langflow, tafuta hifadhidata yake na siri ya mfano katika `LANGFLOW_SECRET_KEY` au faili ya `secret_key` iliyozalishwa.<sup>[[34]](#references)[[37]](#references)</sup> Faili ilipatikana katika `/app/data/.cache/langflow/secret_key` kwenye kontena lililoripotiwa, lakini njia zote mbili hutegemea uwekaji.<sup>[[34]](#references)</sup> Langflow husimba kwa njia fiche safu za aina ya `Credential` katika jedwali lake la `variable` kwa kutumia Fernet.<sup>[[34]](#references)[[36]](#references)</sup> Uliza safu hizo na utambue mmiliki wa kila siri iliyohifadhiwa kwa kutumia `user_id`.<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+Tumia helper ya usimbuaji iliyosakinishwa katika toleo la Langflow badala ya kupitisha siri ya mfano moja kwa moja kwa Fernet.<sup>[[34]](#references)[[35]](#references)</sup> Hadi toleo la 1.10.0, siri fupi (zenye herufi zisizozidi 32) zilitengeneza ufunguo wa Fernet kwa kutumia `random` ya Python iliyoanzishwa kwa mbegu. Kuanzia toleo la 1.10.1, usimbaji fiche mpya hutengeneza ufunguo kwa kutumia SHA-256, huku `get_fernet_for_decryption()` ikiendelea kusoma maandishi fiche ya zamani kupitia njia mbadala ya ufunguo wa zamani.<sup>[[34]](#references)[[35]](#references)</sup> Siri ndefu hutumia tawi tofauti la kujaza base64, kwa hiyo utoaji sahihi wa ufunguo hutegemea urefu wake na toleo.<sup>[[34]](#references)[[35]](#references)</sup> Ili kuendelea kupata ufikiaji kutoka kwenye kontena hilo hilo, tazama [ufichuzi wa soketi ya wakati wa utekelezaji](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) na [metadata ya mfano wa wingu](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>Njia za kuingia kiotomatiki na tokeni chaguomsingi za mtumiaji mkuu
 
 Zana za mtumiaji mmoja mara nyingi huja na njia ya mkato inayomwingiza kila mgeni kama msimamizi. Katika Langflow, `AUTO_LOGIN` ikiwa imewashwa, `GET /api/v1/auto_login` hurudisha tokeni za mtumiaji mkuu chaguomsingi kwa mpigaji yeyote. Ikiwa imezimwa, njia hiyo hujibu `Auto login is disabled.`.<sup>[[23]](#references)</sup> Langflow OSS 1.0.0 hadi 1.10.0 iliwawezesha kwa chaguomsingi (CVE-2026-9103). Kuunganisha hili na njia ya uthibitishaji wa msimbo iliyotajwa hapo juu, inayohitaji uthibitishaji, hurudisha utekelezaji wa msimbo wa mbali bila uthibitishaji (CVE-2026-9198, iliripotiwa na Harish Kolla).<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> Vifurushi vya matoleo rasmi ya sasa na picha za Docker huzima kuingia kiotomatiki na huhitaji nenosiri la mtumiaji mkuu, lakini matawi ya uendelezaji hubakiza hali hiyo ikiwa imewashwa.<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ Uthibitishaji kwenye seva hizi pia unaweza kufanyika kwa kuchelewa. Katika seva 
 - [31] [Milvus - Thibitisha Ufikiaji wa Mtumiaji](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - ChromaToast Inatolewa Kabla ya Uthibitishaji](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [Taarifa ya Usalama ya IBM - Utekelezaji wa Msimbo wa Mbali Bila Uthibitishaji kupitia Kukwepa Kuingia Kiotomatiki na Uthibitishaji wa Msimbo (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Ushauri wa Langflow — uundaji dhaifu wa ufunguo wa Fernet na urejeshaji wa kitambulisho cha kuingia](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Chanzo cha uundaji wa ufunguo wa uthibitishaji wa Langflow na usimbuaji](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Chanzo cha hifadhi ya vigeu vya Langflow](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — Mshambuliaji Yuleyule, Mlango Tofauti](https://www.vulncheck.com/blog/microsoft-secret-hunter)
