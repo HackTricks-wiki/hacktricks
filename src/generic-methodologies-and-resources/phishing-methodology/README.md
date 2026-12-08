@@ -702,6 +702,12 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - Запускайте краулери з параметрами відбитка мобільного пристрою та ввімкненим JS, щоб виявляти прихований вміст.
 - Сповіщайте про підозрілі відповіді 500 після `POST /detect` на щойно зареєстрованих доменах.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Перевірка камери з боку сервера у фальшивих співбесідах
+
+Портал фальшивої співбесіди може подати збій камери як причину встановити нібито драйвер. В одному з порталів кнопка «Почати» перевіряла наданий сервером облікового запису статус `driverStatus` **перед** викликом `navigator.mediaDevices.getUserMedia()`. Коли статус дорівнював нулю, запит камери пропускався, протягом шести секунд відображався стан перевірки, а потім з’являлася помилка сумісності. Справжній запит камери надсилався лише для облікових записів, позначених як такі, що встановили драйвер. Відео було необов’язковим, тож збій був приманкою, а не технічною передумовою.<sup>[[15]](#references)</sup>
+
+Помилка спрямовувала кандидатів на сторінку «Рекомендована конфігурація VS Code». На цій сторінці за рядком user agent браузера вибирався файл для завантаження, призначений для певної платформи, а кандидату пропонувалося запустити його локально; завантажений інсталятор отримував і запускав завантажувач Node. Саме відкриття сторінки камери не запускало його. У тому самому процесі найму також пропонували тестове завдання додому з окремим [тригером плагіна Tailwind під час збирання](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Створення варіантів доменів, які використовують у фішингу (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [Кохання? Насправді — підроблений застосунок для знайомств використали як приманку в цільовій кампанії шпигунського ПЗ у Пакистані](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [Індикатори компрометації та зразки ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Викриття AdFection: як Discover-Tech перетворила таргетовану рекламу на канал для шпигунського ПЗ найманців без взаємодії з боку жертви](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [Дослідження безпеки JFrog — Contagious Interview — один крок до зараження](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
