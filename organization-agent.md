@@ -50,7 +50,8 @@
 - Flipper iButton actions → `src/hardware-physical-access/radio-hacking/flipper-zero/fz-ibutton.md`; `radio-hacking/ibutton.md` owns 1-Wire background. Hub links both directly.
 - PostgreSQL `lo_import`/`dblink_connect` exfiltration → `src/pentesting-web/sql-injection/postgresql-injection/README.md`; other dblink tasks remain separate.
 - Legacy PHP `safe_mode` Windows command-path, `fopen`, Linux `proc_open` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/legacy-php-safe-mode-bypasses.md`; Perl extension stays separate.
-- PHP `pcntl_exec` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/README.md#pcntl_exec-command-execution-with-disabled-functions`; Apache `mod_cgi` stays separate.
+- Apache `mod_cgi` handler → `src/network-services-pentesting/pentesting-web/cgi.md`; PHP `disable_functions` links there; not Shellshock.
+- PHP `pcntl_exec` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/README.md#pcntl_exec-command-execution-with-disabled-functions`.
 - Recursive CSS `@import` stays with CSS injection; LESS compilation is distinct.
 - PHAR metadata injection → `src/pentesting-web/deserialization/phar-deserialization.md`; File Inclusion retains distinct code-include example and links there.
 - Format-string arbitrary-write `FmtStr` template → `src/binary-exploitation/format-strings/README.md#pwntools-template`; arbitrary-read examples stay separate. Old URL redirects.
@@ -65,11 +66,11 @@
 
 ## Lookup terms
 
+- Cookie-bomb → Cookies; `onerror` → XS-Leaks; SS-Leaks → Dangling Markup (not XS-Leaks).
+
 - `tel` URI `ext`/OTP delivery-rate keys → `src/pentesting-web/phone-number-injections.md#otp-rate-limit-bypass`; registration, MFA and rate-limit pages link directly.
 - JSP `getContextPath()` XSS → `src/pentesting-web/xss-cross-site-scripting/README.md#jsp-context-path-resource-url-manipulation`; 80/443 and Tomcat link there.
 
-- Cookie-bomb → Cookies; `onerror` → XS-Leaks.
-- SS-Leaks → `src/pentesting-web/dangling-markup-html-scriptless-injection/README.md#same-site-leaks-ss-leaks` (not XS-Leaks).
 
 ## Deferred
 
