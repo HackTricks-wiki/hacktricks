@@ -2,6 +2,7 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "bb30c017f16676b4ceda61a7a74a47d96c77255e",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "e0c0231681f20406be7a825ecf3acce315e4740d",
     "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "06148a3ba87db55c22bef95eba5cbc8e7a13a185",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "10cd999f19fdcd7bdb68c22abdb21a92ffc92fb0",
@@ -124,7 +125,7 @@
   },
   "sources": {
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
-    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "2df992d53aa9238623a3c0773e4f41e22dfe1bb0",
+    "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "4c21f02ba02dbf21f71e0faed191c411d0500871",
     "src/AI/AI-MCP-Servers.md": "ef4b0305aae05685996d5bf75fd523d1e8b6e372",
     "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
     "src/AI/AI-Prompts.md": "850900eddbd58bd19af017b62488d3369c92ac67",

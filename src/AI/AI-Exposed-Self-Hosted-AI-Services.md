@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Ελέγξτε κάθε τελικό σημείο που μεταγλωττίζει, αναλύει στατικά ή «ελέγχει» κώδικα χρήστη για αυτό το μοτίβο και προτιμήστε μια κλήση επιστροφής DNS ως απόδειξη.
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>Ανάκτηση κρυπτογραφημένων μεταβλητών του Langflow
+
+Αφού αποκτήσετε δυνατότητα εκτέλεσης κώδικα στη διεργασία του Langflow, αναζητήστε τη βάση δεδομένων του και το μυστικό της εγκατάστασης στο `LANGFLOW_SECRET_KEY` ή στο αρχείο `secret_key` που δημιουργήθηκε.<sup>[[34]](#references)[[37]](#references)</sup> Το αρχείο εντοπίστηκε στη διαδρομή `/app/data/.cache/langflow/secret_key` σε ένα αναφερόμενο κοντέινερ, αλλά και οι δύο διαδρομές εξαρτώνται από την εγκατάσταση.<sup>[[34]](#references)</sup> Το Langflow κρυπτογραφεί με Fernet τις εγγραφές τύπου `Credential` στον πίνακα `variable` του.<sup>[[34]](#references)[[36]](#references)</sup> Υποβάλετε ερώτημα για αυτές τις εγγραφές και χρησιμοποιήστε το `user_id` για να προσδιορίσετε τον κάτοχο κάθε αποθηκευμένου μυστικού.<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+Χρησιμοποιήστε τη βοηθητική συνάρτηση αποκρυπτογράφησης της εγκατεστημένης έκδοσης του Langflow αντί να δώσετε απευθείας το μυστικό της εγκατάστασης στο Fernet.<sup>[[34]](#references)[[35]](#references)</sup> Μέχρι και την έκδοση 1.10.0, σύντομα μυστικά (λιγότεροι από 32 χαρακτήρες) παρήγαν κλειδί Fernet μέσω του αρχικοποιημένου Python `random`. Από την έκδοση 1.10.1, η νέα κρυπτογράφηση παράγει το κλειδί με SHA-256, ενώ η `get_fernet_for_decryption()` μπορεί να διαβάσει παλαιότερα κρυπτοκείμενα, χρησιμοποιώντας εναλλακτικά ένα κλειδί παλαιού τύπου.<sup>[[34]](#references)[[35]](#references)</sup> Τα μεγαλύτερα μυστικά ακολουθούν ξεχωριστό κλάδο συμπλήρωσης base64, οπότε η σωστή παραγωγή του κλειδιού εξαρτάται τόσο από το μήκος του όσο και από την έκδοση.<sup>[[34]](#references)[[35]](#references)</sup> Για να συνεχίσετε την πρόσβαση από το ίδιο κοντέινερ, δείτε την [έκθεση υποδοχών χρόνου εκτέλεσης](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) και τα [μεταδεδομένα παρουσίας στο cloud](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>Διαδρομές αυτόματης σύνδεσης και προεπιλεγμένου διακριτικού υπερχρήστη
 
 Τα εργαλεία για έναν χρήστη συχνά παρέχονται με μια συντόμευση που συνδέει κάθε επισκέπτη ως διαχειριστή. Στο Langflow, όταν είναι ενεργοποιημένο το `AUTO_LOGIN`, το `GET /api/v1/auto_login` επιστρέφει διακριτικά για τον προεπιλεγμένο υπερχρήστη σε οποιονδήποτε καλεί τη διαδρομή. Όταν είναι απενεργοποιημένο, η διαδρομή απαντά `Auto login is disabled.`.<sup>[[23]](#references)</sup> Το Langflow OSS 1.0.0 έως 1.10.0 το είχε ενεργοποιημένο από προεπιλογή (CVE-2026-9103). Ο συνδυασμός του με την παραπάνω διαδρομή επικύρωσης κώδικα, η οποία απαιτεί έλεγχο ταυτότητας, αποκαθιστά την απομακρυσμένη εκτέλεση κώδικα χωρίς έλεγχο ταυτότητας (CVE-2026-9198, αναφέρθηκε από τον Harish Kolla).<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> Τα τρέχοντα επίσημα πακέτα εκδόσεων και οι εικόνες Docker απενεργοποιούν την αυτόματη σύνδεση και απαιτούν κωδικό πρόσβασης υπερχρήστη, αλλά οι κλάδοι ανάπτυξης εξακολουθούν να την έχουν ενεργοποιημένη.<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ curl -s -X POST http://target:19530/v2/vectordb/collections/list -H 'Authorizati
 - [31] [Milvus - Έλεγχος ταυτότητας χρήστη](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - Το ChromaToast διατέθηκε πριν από τον έλεγχο ταυτότητας](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [Δελτίο ασφαλείας της IBM - Απομακρυσμένη εκτέλεση κώδικα χωρίς έλεγχο ταυτότητας μέσω παράκαμψης αυτόματης σύνδεσης και επικύρωσης κώδικα (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Συμβουλευτική ανακοίνωση για το Langflow — αδύναμη παραγωγή κλειδιού Fernet και ανάκτηση διαπιστευτηρίων](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Πηγή παραγωγής κλειδιού ελέγχου ταυτότητας και αποκρυπτογράφησης του Langflow](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Πηγή αποθήκευσης μεταβλητών Langflow](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — Ίδιος εισβολέας, διαφορετική πόρτα](https://www.vulncheck.com/blog/microsoft-secret-hunter)
