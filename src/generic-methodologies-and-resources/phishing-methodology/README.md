@@ -702,6 +702,12 @@ Mẹo phòng thủ:
 - Chạy trình thu thập dữ liệu với dấu vân tay giống thiết bị di động và bật JS để phát hiện nội dung bị ẩn.
 - Cảnh báo về các phản hồi 500 đáng ngờ xuất hiện sau `POST /detect` trên các tên miền mới đăng ký.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Kiểm tra camera bị kiểm soát bởi máy chủ trong các buổi phỏng vấn giả
+
+Cổng phỏng vấn giả có thể viện cớ camera bị lỗi để yêu cầu cài đặt một trình điều khiển giả mạo. Trong một cổng, nút Bắt đầu đọc `driverStatus` do máy chủ cung cấp cho tài khoản **trước khi** gọi `navigator.mediaDevices.getUserMedia()`. Khi trạng thái bằng không, cổng bỏ qua yêu cầu truy cập camera, hiển thị trạng thái đang kiểm tra trong sáu giây rồi báo lỗi tương thích. Yêu cầu truy cập camera thực sự chỉ dành cho các tài khoản được đánh dấu là đã cài đặt trình điều khiển. Video là tùy chọn, nên lỗi này chỉ là cái cớ dụ dỗ chứ không phải yêu cầu kỹ thuật bắt buộc.<sup>[[15]](#references)</sup>
+
+Thông báo lỗi hướng ứng viên đến một trang “cấu hình VS Code được đề xuất”. Trang đó chọn bản tải xuống phù hợp với nền tảng dựa trên user agent của trình duyệt và hướng dẫn ứng viên chạy tệp đó trên máy; trình cài đặt đã tải xuống sẽ tải về và chạy một bộ nạp Node. Chỉ mở trang camera không khiến mã thực thi. Quy trình tuyển dụng tương tự cũng cung cấp một dự án làm tại nhà với một [tác nhân kích hoạt plugin Tailwind trong quá trình build](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Tạo biến thể tên miền được dùng trong các cuộc tấn công lừa đảo (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Mẹo phòng thủ:
 - [12] [Tình yêu? Thật ra là: Ứng dụng hẹn hò giả được dùng làm mồi nhử trong chiến dịch phần mềm gián điệp có chủ đích tại Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoC và mẫu GhostChat của ESET](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Vạch trần AdFection: Cách Discover-Tech biến quảng cáo nhắm mục tiêu thành đường dây phát tán phần mềm gián điệp đánh thuê không cần nhấp chuột](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [Nghiên cứu bảo mật JFrog - Phỏng vấn lây nhiễm - Chỉ cách một cuộc phỏng vấn là bị nhiễm](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
