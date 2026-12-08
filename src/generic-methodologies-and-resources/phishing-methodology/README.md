@@ -702,6 +702,12 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - छिपी हुई सामग्री सामने लाने के लिए, मोबाइल-जैसे फ़िंगरप्रिंट और सक्षम JS के साथ क्रॉलर चलाएँ।
 - नए पंजीकृत डोमेन पर `POST /detect` के बाद आने वाले संदिग्ध 500 रिस्पॉन्स पर अलर्ट दें।
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>फर्जी साक्षात्कारों में सर्वर-नियंत्रित कैमरा जाँच
+
+एक फर्जी साक्षात्कार पोर्टल कैमरा विफलता को कथित ड्राइवर इंस्टॉल करने का कारण बताकर पेश कर सकता है। एक पोर्टल में, Start बटन `driverStatus` को खाते के सर्वर से प्राप्त करने के **बाद** ही `navigator.mediaDevices.getUserMedia()` को कॉल करता था। जब स्थिति शून्य होती थी, तो यह कैमरा अनुरोध छोड़ देता था, छह सेकंड तक जाँच की स्थिति दिखाता था और फिर संगतता संबंधी त्रुटि प्रदर्शित करता था। असली कैमरा अनुरोध केवल उन खातों के लिए रखा गया था जिन्हें ड्राइवर इंस्टॉल कर चुके के रूप में चिह्नित किया गया था। वीडियो वैकल्पिक था, इसलिए यह विफलता एक झाँसा थी, कोई तकनीकी पूर्वापेक्षा नहीं।<sup>[[15]](#references)</sup>
+
+त्रुटि उम्मीदवारों को “अनुशंसित VS Code कॉन्फ़िगरेशन” वाले पृष्ठ पर भेजती थी। उस पृष्ठ पर ब्राउज़र के user agent के आधार पर प्लेटफ़ॉर्म-विशिष्ट डाउनलोड चुना जाता था और उम्मीदवार को उसे अपने कंप्यूटर पर चलाने का निर्देश दिया जाता था; डाउनलोड किया गया इंस्टॉलर Node लोडर डाउनलोड करके चलाता था। केवल कैमरा पृष्ठ खोलने से यह निष्पादित नहीं होता था। उसी भर्ती प्रक्रिया में एक अलग [बिल्ड-टाइम Tailwind प्लगइन ट्रिगर](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin)।<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [फ़िशिंग में इस्तेमाल किए जाने वाले डोमेन के रूपांतर बनाना (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [प्यार? दरअसल: पाकिस्तान में लक्षित स्पाइवेयर अभियान में फ़र्ज़ी डेटिंग ऐप को बनाया गया लालच](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat के IoC और नमूने](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection का पर्दाफ़ाश: Discover-Tech ने लक्षित विज्ञापनों को ज़ीरो-क्लिक भाड़े के स्पाइवेयर की राह में कैसे बदला](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog सुरक्षा अनुसंधान - संक्रामक इंटरव्यू - संक्रमण से बस एक इंटरव्यू दूर](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
