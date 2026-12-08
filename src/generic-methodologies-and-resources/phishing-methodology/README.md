@@ -427,7 +427,7 @@ Consulta la seguente pagina per alcuni esempi:
 phishing-documents.md
 {{#endref}}
 
-## Phishing MFA
+## <span class="translation-source-anchor" id="phishing-mfa"></span>Phishing dell’autenticazione a più fattori
 
 ### <span class="translation-source-anchor" id="via-proxy-mitm"></span>Tramite proxy MitM
 
@@ -702,6 +702,12 @@ Suggerimenti per la difesa:
 - Eseguire i crawler con impronte digitali simili a quelle dei dispositivi mobili e JavaScript abilitato per rivelare i contenuti nascosti.
 - Generare un avviso in caso di risposte 500 sospette successive a `POST /detect` su domini registrati di recente.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Controlli della fotocamera subordinati al server nei colloqui falsi
+
+Un portale per colloqui falsi può presentare un malfunzionamento della fotocamera come motivo per installare un presunto driver. In un portale, il pulsante Avvia leggeva `driverStatus` fornito dal server per l'account **prima** di chiamare `navigator.mediaDevices.getUserMedia()`. Quando lo stato era zero, saltava la richiesta di accesso alla fotocamera, mostrava per sei secondi un messaggio di verifica in corso e poi visualizzava un errore di compatibilità. La richiesta di accesso effettiva alla fotocamera era riservata agli account contrassegnati come dotati del driver installato. Il video era facoltativo, quindi l'errore era un'esca, non un requisito tecnico.<sup>[[15]](#references)</sup>
+
+L'errore indirizzava i candidati a una pagina con una «configurazione consigliata di VS Code». La pagina selezionava un download specifico per la piattaforma in base allo user agent del browser e chiedeva al candidato di eseguirlo localmente; il programma di installazione scaricato recuperava ed eseguiva un loader Node. Aprire la pagina della fotocamera da solo non lo eseguiva. Lo stesso processo di selezione offriva anche un progetto da svolgere a casa con un [trigger del plugin Tailwind in fase di build](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Generazione di varianti di dominio usate nel phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Suggerimenti per la difesa:
 - [12] [Amore? In realtà: una falsa app di incontri usata come esca in una campagna mirata di spyware in Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [Indicatori di compromissione e campioni di ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Smascherare AdFection: come Discover-Tech ha trasformato la pubblicità mirata in un canale per spyware mercenario senza clic](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [Ricerca sulla sicurezza di JFrog - Contagious Interview - Un colloquio dall'infezione](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
