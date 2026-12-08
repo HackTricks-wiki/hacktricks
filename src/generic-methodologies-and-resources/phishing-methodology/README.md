@@ -702,6 +702,12 @@ Defence tips:
 - Execute crawlers with mobile‑like fingerprints and JS enabled to reveal gated content.
 - Alert on suspicious 500 responses following `POST /detect` on newly registered domains.
 
+## Server-gated camera checks in fake interviews
+
+A fake interview portal can present a camera failure as a reason to install a supposed driver. In one portal, the Start button read the account's server-provided `driverStatus` **before** calling `navigator.mediaDevices.getUserMedia()`. When the status was zero, it skipped the camera request, displayed a checking state for six seconds, and then showed a compatibility error. The real camera request was reserved for accounts marked as having installed the driver. Video was optional, so the failure was a lure, not a technical prerequisite.<sup>[[15]](#references)</sup>
+
+The error directed candidates to a “recommended VS Code configuration” page. That page selected a platform-specific download using the browser user agent and instructed the candidate to run it locally; the downloaded installer fetched and ran a Node loader. Opening the camera page alone did not execute it. The same hiring workflow also offered a take-home project with a separate [build-time Tailwind plugin trigger](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## References
 
 - [1] [Generating Domain Variations Used in Phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Defence tips:
 - [12] [Love? Actually: Fake dating app used as lure in targeted spyware campaign in Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoCs and samples](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Exposing AdFection: How Discover-Tech Turned Targeted Ads Into a Pipeline for Zero-Click Mercenary Spyware](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog Security Research - Contagious Interview - One Interview Away From Infection](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
