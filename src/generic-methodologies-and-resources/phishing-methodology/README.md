@@ -702,6 +702,12 @@ Dicas de defesa:
 - Execute rastreadores com características semelhantes às de dispositivos móveis e JavaScript ativado para revelar conteúdo restrito.
 - Gere alertas para respostas 500 suspeitas após `POST /detect` em domínios recém-registrados.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Verificações de câmera controladas pelo servidor em entrevistas falsas
+
+Um portal de entrevistas falso pode apresentar uma falha na câmera como motivo para instalar um suposto driver. Em um portal, o botão Iniciar lia o `driverStatus` fornecido pelo servidor da conta **antes** de chamar `navigator.mediaDevices.getUserMedia()`. Quando o status era zero, ele ignorava a solicitação da câmera, exibia um estado de verificação por seis segundos e, em seguida, mostrava um erro de compatibilidade. A solicitação real da câmera era reservada para contas marcadas como tendo instalado o driver. O vídeo era opcional, portanto a falha era uma isca, não um pré-requisito técnico.<sup>[[15]](#references)</sup>
+
+O erro direcionava os candidatos para uma página de “configuração recomendada do VS Code”. Essa página selecionava um download específico para a plataforma com base no agente do usuário do navegador e instruía o candidato a executá-lo localmente; o instalador baixado buscava e executava um carregador Node. Abrir apenas a página da câmera não o executava. O mesmo processo de contratação também oferecia um projeto para fazer em casa com um acionador separado de [acionador de plugin Tailwind em tempo de compilação](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Geração de variações de domínio usadas em phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ Dicas de defesa:
 - [12] [Amor? Na verdade: aplicativo de namoro falso usado como isca em campanha direcionada de spyware no Paquistão](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoCs e amostras do ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Expondo o AdFection: como a Discover-Tech transformou anúncios direcionados em um canal para spyware mercenário sem necessidade de interação](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [Pesquisa de Segurança da JFrog - Entrevista Contagiosa - A Uma Entrevista de uma Infecção](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
