@@ -620,7 +620,6 @@
       - [Desvio de disable_functions - Exploração de desvio do safe_mode pela extensão Perl do PHP 5.2.4](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-perl-extension-safe_mode-bypass-exploit.md)
       - [Contorno de disable_functions - PHP 5.2.3 - Proteções do ext Win32std](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-php-5.2.3-win32std-ext-protections-bypass.md)
       - [Contorno de disable_functions - via mem](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-via-mem.md)
-      - [Contorno de disable_functions - mod_cgi](network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-mod_cgi.md)
     - [RCE em PHP abusando da criação de objetos: New Usd Get A Usd Get B](network-services-pentesting/pentesting-web/php-tricks-esp/php-rce-abusing-object-creation-new-usd_get-a-usd_get-b.md)
     - [SSRF em PHP](network-services-pentesting/pentesting-web/php-tricks-esp/php-ssrf.md)
   - [Truques com Perl](network-services-pentesting/pentesting-web/perl-tricks.md)
