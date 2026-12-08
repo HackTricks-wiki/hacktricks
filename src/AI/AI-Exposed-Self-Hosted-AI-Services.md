@@ -86,6 +86,14 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Test any endpoint that compiles, lints or "checks" user code for this pattern, and prefer a DNS callback as the proof.
 
+**Recovering encrypted Langflow variables after code execution.** Langflow stores `Credential`-type rows in its `variable` table as Fernet ciphertext.<sup>[[34]](#references)[[36]](#references)</sup> After obtaining code execution in the Langflow process, locate its actual database and recover the configured `LANGFLOW_SECRET_KEY` from the environment or the instance's generated `secret_key` file.<sup>[[37]](#references)</sup> The observed container used `/app/data/.cache/langflow/secret_key`, but the database and key paths depend on deployment.<sup>[[34]](#references)[[37]](#references)</sup> Query `variable` for `type='Credential'` and associate `user_id` with the owning user before treating a ciphertext as a provider credential.<sup>[[34]](#references)[[36]](#references)[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+Use the installed Langflow release's decryption helper rather than assuming the secret is already a Fernet key.<sup>[[34]](#references)</sup> In releases through 1.10.0, `_ensure_valid_key()` derived a key from short secrets using seeded Python `random`; 1.10.1 changed new encryption to SHA-256 for short secrets while `get_fernet_for_decryption()` retains a legacy-key fallback.<sup>[[34]](#references)[[35]](#references)</sup> This version difference explains why trying arbitrary key derivations can fail even with the right instance secret.<sup>[[37]](#references)</sup> For follow-on access from the same container, see [runtime socket exposure](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) and [cloud instance metadata](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
+
 ### Auto-login and default superuser token routes
 
 Single-user tools often ship a shortcut that logs every visitor in as the administrator. In Langflow, when `AUTO_LOGIN` is enabled, `GET /api/v1/auto_login` returns tokens for the default superuser to any caller. When it is disabled, the route answers `Auto login is disabled.`.<sup>[[23]](#references)</sup> Langflow OSS 1.0.0 to 1.10.0 enabled it by default (CVE-2026-9103). Chaining it with the authenticated code-validation route above restores unauthenticated RCE (CVE-2026-9198, reported by Harish Kolla).<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> Current official release packages and Docker images disable automatic login and require a superuser password, but development branches keep it on.<sup>[[3]](#references)</sup>
@@ -173,3 +181,9 @@ Authentication on these servers can also come too late. In Chroma's Python FastA
 - [31] [Milvus - Authenticate User Access](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - ChromaToast Served Pre-Auth](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [IBM Security Bulletin - Unauthenticated Remote Code Execution via Auto-Login Bypass and Code Validation (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+
+- [34] [Langflow advisory — weak Fernet key derivation and credential recovery](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Langflow authentication key derivation and decryption source](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Langflow variable storage source](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — Same Attacker, Different Door](https://www.vulncheck.com/blog/microsoft-secret-hunter)
+{{#include ../banners/hacktricks-training.md}}
