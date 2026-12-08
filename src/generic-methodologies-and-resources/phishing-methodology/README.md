@@ -702,6 +702,12 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - Εκτελείτε προγράμματα ανίχνευσης με αποτυπώματα παρόμοια με κινητών συσκευών και ενεργοποιημένη JavaScript, ώστε να αποκαλύπτεται το περιεχόμενο που είναι κρυμμένο πίσω από ελέγχους.
 - Ειδοποιείτε για ύποπτες αποκρίσεις 500 μετά από `POST /detect` σε πρόσφατα καταχωρισμένους τομείς.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>Έλεγχοι κάμερας με έγκριση από διακομιστή σε ψεύτικες συνεντεύξεις
+
+Μια ψεύτικη πύλη συνέντευξης μπορεί να παρουσιάσει μια βλάβη της κάμερας ως λόγο εγκατάστασης ενός υποτιθέμενου προγράμματος οδήγησης. Σε μία πύλη, το κουμπί «Έναρξη» διάβαζε το `driverStatus` του λογαριασμού, που παρεχόταν από τον διακομιστή, **πριν** καλέσει το `navigator.mediaDevices.getUserMedia()`. Όταν η κατάσταση ήταν μηδενική, παρέλειπε το αίτημα πρόσβασης στην κάμερα, εμφάνιζε μια κατάσταση ελέγχου για έξι δευτερόλεπτα και έπειτα εμφάνιζε ένα σφάλμα συμβατότητας. Το πραγματικό αίτημα πρόσβασης στην κάμερα γινόταν μόνο για λογαριασμούς που είχαν επισημανθεί ως έχοντες εγκαταστήσει το πρόγραμμα οδήγησης. Το βίντεο ήταν προαιρετικό, επομένως η αποτυχία ήταν δόλωμα και όχι τεχνική προϋπόθεση.<sup>[[15]](#references)</sup>
+
+Το σφάλμα παρέπεμπε τους υποψηφίους σε μια σελίδα «προτεινόμενης διαμόρφωσης VS Code». Αυτή η σελίδα επέλεγε μια λήψη ειδικά για την πλατφόρμα, χρησιμοποιώντας το user agent του προγράμματος περιήγησης, και έδινε στον υποψήφιο οδηγίες να την εκτελέσει τοπικά· το πρόγραμμα εγκατάστασης που λάμβανε κατέβαζε και εκτελούσε έναν φορτωτή Node. Το άνοιγμα μόνο της σελίδας της κάμερας δεν την εκτελούσε. Η ίδια διαδικασία πρόσληψης προσέφερε επίσης ένα έργο για το σπίτι με ξεχωριστό [μηχανισμό ενεργοποίησης πρόσθετου Tailwind κατά τον χρόνο δημιουργίας](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Δημιουργία παραλλαγών τομέων που χρησιμοποιούνται σε επιθέσεις ηλεκτρονικού ψαρέματος (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [Έρωτας; Στην πραγματικότητα: ψεύτικη εφαρμογή γνωριμιών χρησιμοποιήθηκε ως δόλωμα σε στοχευμένη εκστρατεία λογισμικού κατασκοπείας στο Πακιστάν](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [IoC και δείγματα του ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Αποκαλύπτοντας το AdFection: πώς η Discover-Tech μετέτρεψε τις στοχευμένες διαφημίσεις σε δίαυλο διανομής εμπορικού λογισμικού κατασκοπείας μηδενικού κλικ](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [Έρευνα Ασφαλείας της JFrog - Contagious Interview - Μία συνέντευξη μακριά από τη μόλυνση](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
