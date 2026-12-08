@@ -86,6 +86,16 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Proverite da li svaka krajnja tačka koja kompajlira, lint-uje ili „proverava“ korisnički kod koristi ovaj obrazac; kao dokaz prednost dajte DNS povratnom pozivu.
 
+#### <span class="translation-source-anchor" id="recover-encrypted-langflow-variables"></span>Oporavak šifrovanih Langflow promenljivih
+
+Nakon sticanja mogućnosti izvršavanja koda u Langflow procesu, potražite njegovu bazu podataka i tajnu instance u `LANGFLOW_SECRET_KEY` ili generisanoj datoteci `secret_key`.<sup>[[34]](#references)[[37]](#references)</sup> Datoteka pronađena je na putanji `/app/data/.cache/langflow/secret_key` u jednom prijavljenom kontejneru, ali obe putanje zavise od načina postavljanja.<sup>[[34]](#references)</sup> Langflow šifruje redove tipa `Credential` u svojoj tabeli `variable` pomoću Fernet-a.<sup>[[34]](#references)[[36]](#references)</sup> Upitajte te redove i upotrebite `user_id` da biste utvrdili kome pripada svaka sačuvana tajna.<sup>[[37]](#references)</sup>
+
+```sql
+SELECT name, user_id, value FROM variable WHERE type = 'Credential';
+```
+
+Koristite pomoćnu funkciju za dešifrovanje iz instaliranog izdanja Langflow-a umesto da tajnu instance direktno prosleđujete Fernet-u.<sup>[[34]](#references)[[35]](#references)</sup> Do verzije 1.10.0, kratke tajne (kraće od 32 znaka) stvarale su Fernet ključ pomoću Python modula `random` sa fiksnim početnim stanjem. Od verzije 1.10.1, novi postupak šifrovanja izvodi ključ pomoću SHA-256, dok funkcija `get_fernet_for_decryption()` i dalje može da pročita starije šifrovane podatke koristeći rezervnu opciju sa nasleđenim ključem.<sup>[[34]](#references)[[35]](#references)</sup> Duže tajne koriste zaseban postupak dopune base64 zapisa, pa ispravan način izvođenja ključa zavisi i od njegove dužine i od izdanja.<sup>[[34]](#references)[[35]](#references)</sup> Za nastavak pristupa iz istog kontejnera, pogledajte [izlaganje utičnice za vreme izvršavanja](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) i [metapodatke instance u oblaku](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
+
 ### <span class="translation-source-anchor" id="auto-login-and-default-superuser-token-routes"></span>Rute za automatsku prijavu i podrazumevani superkorisnički token
 
 Alati za jednog korisnika često dolaze sa prečicom koja svakog posetioca prijavljuje kao administratora. U Langflow-u, kada je `AUTO_LOGIN` omogućen, `GET /api/v1/auto_login` vraća tokene podrazumevanog superkorisnika bilo kom pozivaocu. Kada je onemogućen, ruta odgovara sa `Auto login is disabled.`.<sup>[[23]](#references)</sup> Langflow OSS 1.0.0 do 1.10.0 podrazumevano ga je omogućavao (CVE-2026-9103). Kombinovanje ove rute sa prethodno pomenutom rutom za proveru koda koja zahteva autentifikaciju ponovo omogućava RCE bez autentifikacije (CVE-2026-9198, prijavio Harish Kolla).<sup>[[24]](#references)[[25]](#references)[[33]](#references)</sup> Trenutni zvanični paketi izdanja i Docker slike onemogućavaju automatsku prijavu i zahtevaju lozinku superkorisnika, ali razvojne grane je i dalje omogućavaju.<sup>[[3]](#references)</sup>
@@ -173,3 +183,7 @@ Autentifikacija na ovim serverima može da se obavi i prekasno. U Chroma Python 
 - [31] [Milvus – autentifikacija korisničkog pristupa](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer – ChromaToast dostupan pre autentifikacije](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [Bezbednosno obaveštenje IBM-a – neautentifikovano udaljeno izvršavanje koda zaobilaženjem automatske prijave i provere koda (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
+- [34] [Obaveštenje za Langflow — slaba derivacija Fernet ključa i oporavak akreditiva](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
+- [35] [Izvorni kod za derivaciju ključa za autentifikaciju i dešifrovanje u Langflow-u](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
+- [36] [Izvor za skladištenje promenljivih u Langflow-u](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
+- [37] [VulnCheck — isti napadač, druga vrata](https://www.vulncheck.com/blog/microsoft-secret-hunter)
