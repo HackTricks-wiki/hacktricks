@@ -702,11 +702,11 @@ Defence tips:
 - Execute crawlers with mobile‑like fingerprints and JS enabled to reveal gated content.
 - Alert on suspicious 500 responses following `POST /detect` on newly registered domains.
 
-## Fake camera check in technical interviews
+## Server-gated camera checks in fake interviews
 
-A fake employer can make a take-home project and a video-verification step look like routine recruiting while both paths deliver code to the candidate's own workstation. In the documented portal, the camera button checked the server-provided `driverStatus` field **before** calling `navigator.mediaDevices.getUserMedia()`. When the field was zero, it skipped the camera API, showed a detecting state for six seconds, and then displayed a compatibility error. Only a candidate already marked as having installed the driver reached the real camera request. The candidate could also continue without a video, so the failure was a lure rather than an actual prerequisite.<sup>[[15]](#references)</sup>
+A fake interview portal can present a camera failure as a reason to install a supposed driver. In one portal, the Start button read the account's server-provided `driverStatus` **before** calling `navigator.mediaDevices.getUserMedia()`. When the status was zero, it skipped the camera request, displayed a checking state for six seconds, and then showed a compatibility error. The real camera request was reserved for accounts marked as having installed the driver. Video was optional, so the failure was a lure, not a technical prerequisite.<sup>[[15]](#references)</sup>
 
-The error led to a “recommended VS Code configuration” page that selected a platform-specific driver download using the browser user agent. Its installer fetched a bootstrap and ran a Node payload on the interview machine. The site also offered a separate repository assignment whose [Tailwind plugin executes at build time](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin). These are **distinct execution triggers**: viewing the camera page does not itself run the terminal payload, and installing the project dependencies alone did not trigger the poisoned plugin. For the separate editor-open route using `.vscode/tasks.json`, see [VS Code automatic workspace tasks](../../macos-hardening/macos-auto-start-locations.md#visual-studio-code-automatic-workspace-tasks).<sup>[[15]](#references)</sup>
+The error directed candidates to a “recommended VS Code configuration” page. That page selected a platform-specific download using the browser user agent and instructed the candidate to run it locally; the downloaded installer fetched and ran a Node loader. Opening the camera page alone did not execute it. The same hiring workflow also offered a take-home project with a separate [build-time Tailwind plugin trigger](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin).<sup>[[15]](#references)</sup>
 
 ## References
 
@@ -724,6 +724,6 @@ The error led to a “recommended VS Code configuration” page that selected a 
 - [12] [Love? Actually: Fake dating app used as lure in targeted spyware campaign in Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoCs and samples](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Exposing AdFection: How Discover-Tech Turned Targeted Ads Into a Pipeline for Zero-Click Mercenary Spyware](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
-- [15] [JFrog Security Research - Exposing a New Threat Actor Using the Same Attack Vector That Infected Binance](https://research.jfrog.com/post/accurasofthire-fake-interview)
+- [15] [JFrog Security Research - Contagious Interview - One Interview Away From Infection](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
