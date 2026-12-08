@@ -702,6 +702,12 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - 모바일과 유사한 지문을 사용하고 JS를 활성화한 상태로 크롤러를 실행해 제한된 콘텐츠를 드러내세요.
 - 새로 등록된 도메인에서 `POST /detect` 이후 의심스러운 500 응답이 발생하면 경고를 생성하세요.
 
+## <span class="translation-source-anchor" id="server-gated-camera-checks-in-fake-interviews"></span>가짜 면접에서 서버가 제어하는 카메라 확인
+
+가짜 면접 포털은 카메라 오류를 내세워 가짜 드라이버를 설치하도록 유도할 수 있습니다. 한 포털에서는 시작 버튼이 `driverStatus` 계정에 대해 서버가 제공한 상태를 확인한 **후** `navigator.mediaDevices.getUserMedia()`를 호출했습니다. 상태가 0이면 카메라 요청을 건너뛰고 6초 동안 확인 중 상태를 표시한 다음 호환성 오류를 보여 주었습니다. 실제 카메라 요청은 드라이버를 설치한 것으로 표시된 계정에만 실행되었습니다. 비디오는 선택 사항이었으므로 오류는 기술적 필수 조건이 아니라 미끼였습니다.<sup>[[15]](#references)</sup>
+
+오류 메시지는 지원자에게 “권장 VS Code 구성” 페이지로 이동하도록 안내했습니다. 해당 페이지는 브라우저 사용자 에이전트를 사용해 플랫폼별 다운로드를 선택하고 지원자에게 이를 로컬에서 실행하라고 안내했습니다. 다운로드한 설치 프로그램은 Node 로더를 가져와 실행했습니다. 카메라 페이지만 열어서는 코드가 실행되지 않았습니다. 같은 채용 절차에서는 별도의 [빌드 시점 Tailwind 플러그인 트리거](../../pentesting-web/dependency-confusion.md#related-pattern-build-time-execution-through-a-project-plugin)를 사용하는 과제 프로젝트도 제공했습니다.<sup>[[15]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [피싱에 사용되는 도메인 변형 생성하기 (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
@@ -718,5 +724,6 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [12] [사랑? 사실은: 파키스탄 표적 스파이웨어 캠페인의 미끼로 사용된 가짜 데이팅 앱](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
 - [13] [ESET GhostChat IoC 및 샘플](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection의 실체: Discover-Tech가 표적 광고를 제로 클릭 용병 스파이웨어의 유통 경로로 바꾼 방법](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [15] [JFrog 보안 연구 - Contagious Interview - 감염까지 한 번의 면접](https://research.jfrog.com/post/accurasofthire-fake-interview)
 
 {{#include ../../banners/hacktricks-training.md}}
