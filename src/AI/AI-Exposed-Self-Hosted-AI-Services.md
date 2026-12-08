@@ -86,13 +86,15 @@ curl -s -X POST -H 'Content-Type: application/json' http://target:7860/api/v1/va
 
 Test any endpoint that compiles, lints or "checks" user code for this pattern, and prefer a DNS callback as the proof.
 
-**Recovering encrypted Langflow variables after code execution.** Langflow stores `Credential`-type rows in its `variable` table as Fernet ciphertext.<sup>[[34]](#references)[[36]](#references)</sup> After obtaining code execution in the Langflow process, locate its actual database and recover the configured `LANGFLOW_SECRET_KEY` from the environment or the instance's generated `secret_key` file.<sup>[[37]](#references)</sup> The observed container used `/app/data/.cache/langflow/secret_key`, but the database and key paths depend on deployment.<sup>[[34]](#references)[[37]](#references)</sup> Query `variable` for `type='Credential'` and associate `user_id` with the owning user before treating a ciphertext as a provider credential.<sup>[[34]](#references)[[36]](#references)[[37]](#references)</sup>
+#### Recover encrypted Langflow variables
+
+After obtaining code execution in the Langflow process, look for its database and the instance secret in `LANGFLOW_SECRET_KEY` or the generated `secret_key` file.<sup>[[34]](#references)[[37]](#references)</sup> The file was found at `/app/data/.cache/langflow/secret_key` in a reported container, but both paths depend on the deployment.<sup>[[34]](#references)</sup> Langflow encrypts `Credential`-type rows in its `variable` table with Fernet.<sup>[[34]](#references)[[36]](#references)</sup> Query those rows and use `user_id` to identify the owner of each stored secret.<sup>[[37]](#references)</sup>
 
 ```sql
 SELECT name, user_id, value FROM variable WHERE type = 'Credential';
 ```
 
-Use the installed Langflow release's decryption helper rather than assuming the secret is already a Fernet key.<sup>[[34]](#references)</sup> In releases through 1.10.0, `_ensure_valid_key()` derived a key from short secrets using seeded Python `random`; 1.10.1 changed new encryption to SHA-256 for short secrets while `get_fernet_for_decryption()` retains a legacy-key fallback.<sup>[[34]](#references)[[35]](#references)</sup> This version difference explains why trying arbitrary key derivations can fail even with the right instance secret.<sup>[[37]](#references)</sup> For follow-on access from the same container, see [runtime socket exposure](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) and [cloud instance metadata](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
+Use the installed Langflow release's decryption helper rather than passing the instance secret directly to Fernet.<sup>[[34]](#references)[[35]](#references)</sup> Through 1.10.0, short secrets (fewer than 32 characters) produced a Fernet key through seeded Python `random`. From 1.10.1, new encryption derives the key with SHA-256, while `get_fernet_for_decryption()` can still read older ciphertext with a legacy-key fallback.<sup>[[34]](#references)[[35]](#references)</sup> Longer secrets take a separate base64-padding branch, so the correct derivation depends on both key length and release.<sup>[[34]](#references)[[35]](#references)</sup> For follow-on access from the same container, see [runtime socket exposure](../linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) and [cloud instance metadata](../linux-hardening/post-exploitation/cloud-instance-metadata.md).
 
 ### Auto-login and default superuser token routes
 
@@ -181,9 +183,7 @@ Authentication on these servers can also come too late. In Chroma's Python FastA
 - [31] [Milvus - Authenticate User Access](https://milvus.io/docs/authenticate.md)
 - [32] [HiddenLayer - ChromaToast Served Pre-Auth](https://www.hiddenlayer.com/research/chromatoast-served-pre-auth)
 - [33] [IBM Security Bulletin - Unauthenticated Remote Code Execution via Auto-Login Bypass and Code Validation (CVE-2026-9198)](https://www.ibm.com/support/pages/node/7278927)
-
 - [34] [Langflow advisory — weak Fernet key derivation and credential recovery](https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm)
 - [35] [Langflow authentication key derivation and decryption source](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/auth/utils.py)
 - [36] [Langflow variable storage source](https://github.com/langflow-ai/langflow/blob/main/src/backend/base/langflow/services/variable/service.py)
 - [37] [VulnCheck — Same Attacker, Different Door](https://www.vulncheck.com/blog/microsoft-secret-hunter)
-{{#include ../banners/hacktricks-training.md}}
