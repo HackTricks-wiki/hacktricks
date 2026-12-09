@@ -585,6 +585,7 @@
   - [DotNetNuke (DNN)](network-services-pentesting/pentesting-web/dotnetnuke-dnn.md)
   - [Drupal](network-services-pentesting/pentesting-web/drupal/README.md)
     - [Віддалене виконання коду в Drupal](network-services-pentesting/pentesting-web/drupal/drupal-rce.md)
+  - [Розкриття файлу .DS_Store](network-services-pentesting/pentesting-web/ds-store-file-disclosure.md)
   - [Flask](network-services-pentesting/pentesting-web/flask.md)
   - [Fortinet Fortiweb](network-services-pentesting/pentesting-web/fortinet-fortiweb.md)
   - [Git](network-services-pentesting/pentesting-web/git.md)
