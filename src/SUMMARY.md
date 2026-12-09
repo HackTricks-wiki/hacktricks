@@ -585,6 +585,7 @@
   - [DotNetNuke (DNN)](network-services-pentesting/pentesting-web/dotnetnuke-dnn.md)
   - [Drupal](network-services-pentesting/pentesting-web/drupal/README.md)
     - [Drupal 원격 코드 실행(RCE)](network-services-pentesting/pentesting-web/drupal/drupal-rce.md)
+  - [.DS_Store 파일 노출](network-services-pentesting/pentesting-web/ds-store-file-disclosure.md)
   - [Flask](network-services-pentesting/pentesting-web/flask.md)
   - [Fortinet Fortiweb](network-services-pentesting/pentesting-web/fortinet-fortiweb.md)
   - [Git](network-services-pentesting/pentesting-web/git.md)
