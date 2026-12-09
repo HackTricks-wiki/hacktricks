@@ -986,6 +986,7 @@
   - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
   - [ARM CoreSight Instruction Tracing over SWO](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
+  - [USB Device Protocol Reverse Engineering](hardware-physical-access/hardware-hacking/usb-protocol-reverse-engineering.md)
 - [Radio Hacking](hardware-physical-access/radio-hacking/README.md)
   - [Maxiprox Mobile Cloner](hardware-physical-access/radio-hacking/maxiprox-mobile-cloner.md)
   - [Pentesting RFID](hardware-physical-access/radio-hacking/pentesting-rfid.md)

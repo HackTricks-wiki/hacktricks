@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-For a device with physical access, start with the interface exposed by its board or signals: [UART serial consoles](uart.md), [JTAG/SWD debug access](jtag.md), [CoreSight instruction tracing](arm-coresight-instruction-tracing.md), [I²C](i2c.md) and [SPI flash](spi.md) buses. [Side-channel analysis](side_channel_analysis.md) and [fault injection](fault_injection_attacks.md) address different measurement and glitching tasks; [radio signal analysis](radio.md) covers an over-the-air entry point. For target-specific RFID/NFC, sub-GHz, infrared, BLE, LoRaWAN, and iButton procedures, use [Radio Hacking and Proximity Interfaces](../radio-hacking/README.md). Check the target's electrical levels and the limitations in the relevant chapter before attaching tools.
+For a device with physical access, start with the interface exposed by its board or signals: [UART serial consoles](uart.md), [JTAG/SWD debug access](jtag.md), [CoreSight instruction tracing](arm-coresight-instruction-tracing.md), [I²C](i2c.md) and [SPI flash](spi.md) buses. For a USB peripheral controlled by vendor software, see [USB device protocol reverse engineering](usb-protocol-reverse-engineering.md).<sup>[[6]](#references)</sup> [Side-channel analysis](side_channel_analysis.md) and [fault injection](fault_injection_attacks.md) address different measurement and glitching tasks; [radio signal analysis](radio.md) covers an over-the-air entry point. For target-specific RFID/NFC, sub-GHz, infrared, BLE, LoRaWAN, and iButton procedures, use [Radio Hacking and Proximity Interfaces](../radio-hacking/README.md). Check the target's electrical levels and the limitations in the relevant chapter before attaching tools.
 
 ## JTAG
 
@@ -58,5 +58,6 @@ The interface uses bidirectional **SWDIO** for data and **SWCLK** for the clock.
 - [3] [JTAGenum — Arduino JTAG pin enumeration](https://github.com/cyphunk/JTAGenum/)
 - [4] [Arm — Low Pin-count Debug Interfaces for Multi-device Systems](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
 - [5] [Tag-Connect — Debug and programming cable footprints](https://www.tag-connect.com/info/)
+- [6] [usb-rea project README](https://github.com/emirmrkaljevic/usb-rea)
 
 {{#include ../../banners/hacktricks-training.md}}
