@@ -4,7 +4,7 @@
 
 Cette page rassemble des outils et services tiers ; elle ne constitue pas une méthodologie de test recommandée. Vérifiez l’état de maintenance de chaque projet et n’utilisez les outils que sur des systèmes que vous êtes autorisé à évaluer ; le guide de test de sécurité des applications Web OWASP constitue un point de départ structuré pour planifier des tests Web.<sup>[[1]](#references)</sup>
 
-## BlueTeam
+## <span class="translation-source-anchor" id="blueteam"></span>Équipe bleue
 
 - [https://github.com/yarox24/attack_monitor](https://github.com/yarox24/attack_monitor)
 - [https://capsule8.com/blog/dont-get-kicked-out-a-tale-of-rootkits-and-other-backdoors/](https://capsule8.com/blog/dont-get-kicked-out-a-tale-of-rootkits-and-other-backdoors/)
@@ -97,6 +97,8 @@ Micrologiciel vulnérable pour s’entraîner : [IoTGoat](../hardware-physical-a
 Méthodologie de test des micrologiciels de l’OWASP : [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Émulation de micrologiciel : FIRMADYNE (https://github.com/firmadyne/firmadyne/) est une plateforme permettant d’automatiser l’émulation et l’analyse dynamique des micrologiciels basés sur Linux.
+
+Pour les [revues de code source et les flux de travail SAST propres à un langage](code-review-tools.md#multi-language-tools), consultez le chapitre dédié plutôt que cette liste de ressources transversales.
 
 ## <span class="translation-source-anchor" id="other"></span>AUTRES
 

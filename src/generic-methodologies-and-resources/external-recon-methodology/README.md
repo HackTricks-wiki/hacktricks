@@ -710,7 +710,7 @@ Si vous trouvez des identifiants ou des jetons d’API **valides et divulgués**
 
 Si vous avez découvert que l’entreprise dispose de **code open source** , vous pouvez l’**analyser** et y rechercher des **vulnérabilités** .
 
-**Selon le langage** , vous pouvez utiliser différents **outils** ; consultez la liste des [outils d’audit de code source](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**Selon le langage** , vous pouvez utiliser différents **outils** ; consultez la liste des [outils d’audit de code source](../code-review-tools.md).
 
 Il existe également des services gratuits qui vous permettent d’**analyser les dépôts publics**, tels que :
 
