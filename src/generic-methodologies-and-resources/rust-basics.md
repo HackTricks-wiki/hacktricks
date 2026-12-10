@@ -370,7 +370,7 @@ fn main() {
 
 ### Security Essentials
 
-Rust provides strong memory-safety guarantees by default, but you can still introduce critical vulnerabilities through `unsafe` code, dependency issues or logic mistakes. The following mini-cheatsheet gathers the primitives you will most commonly touch during offensive or defensive security reviews of Rust software. For other language-specific tooling, see [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
+Rust provides strong memory-safety guarantees by default, but you can still introduce critical vulnerabilities through `unsafe` code, dependency issues or logic mistakes. The following mini-cheatsheet gathers the primitives you will most commonly touch during offensive or defensive security reviews of Rust software. For other language-specific tooling, see [Code Review Tools](code-review-tools.md#rust).
 
 #### Unsafe code & memory safety
 
