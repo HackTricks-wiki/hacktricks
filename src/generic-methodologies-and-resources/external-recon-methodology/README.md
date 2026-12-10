@@ -206,7 +206,7 @@ Verwenden Sie auch direkt **Certificate-Transparency** -Protokolle:
 - [https://crt.sh/](https://crt.sh/)
 - [https://sslmate.com/certspotter/](https://sslmate.com/certspotter/)
 - [https://search.censys.io/](https://search.censys.io/)
-- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
+- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**Chaos-Client**](https://github.com/projectdiscovery/chaos-client)
 
 ### <span class="translation-source-anchor" id="mail-dmarc-information"></span>E-Mail-DMARC-Informationen
 
@@ -709,7 +709,7 @@ Wenn du **gültige geleakte** Zugangsdaten oder API-Token findest, ist das ein s
 
 Wenn du feststellst, dass das Unternehmen über **Open-Source-Code** verfügt, kannst du ihn **analysieren** und darin nach **Schwachstellen** suchen.
 
-**Je nach Sprache** kannst du unterschiedliche **Tools** verwenden. Siehe die Liste der [Tools zur Überprüfung von Quellcode](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**Je nach Sprache** kannst du unterschiedliche **Tools** verwenden. Siehe die Liste der [Tools zur Überprüfung von Quellcode](../code-review-tools.md).
 
 Es gibt auch kostenlose Dienste, mit denen du **öffentliche Repositories scannen** kannst, zum Beispiel:
 

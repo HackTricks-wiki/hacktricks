@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Quellcode-Review- / SAST-Tools
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Leitfäden und Toollisten
 
@@ -106,7 +106,7 @@ Große defensive Initiativen wie Project Glasswing veranschaulichen ebenfalls de
 
 Das liefert in der Regel weniger, aber **aussagekräftigere Kandidaten für die Triage** und ist besonders in großen Repositories nützlich, in denen nicht die Anzahl der Rohbefunde, sondern die Zeit für die Analyse-Triage den Engpass darstellt.
 
-Informationen zu deterministischer dateiweiser Abdeckung, Taskflows für mobile Einstiegspunkte, Audits von Kernel-Mustern und evidenzgestützter Validierung, die über ein bestimmtes Tool hinausgeht, finden Sie unter [KI-gestützte Quelltextprüfung und Schwachstellenvalidierung](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Informationen zu deterministischer dateiweiser Abdeckung, Taskflows für mobile Einstiegspunkte, Audits von Kernel-Mustern und evidenzgestützter Validierung, die über ein bestimmtes Tool hinausgeht, finden Sie unter [KI-gestützte Quelltextprüfung und Schwachstellenvalidierung](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Schnellstartbeispiel mit `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Führen Sie `semgrep scan --config flask-shell.yml /path/to/repo` aus. Ersetzen Sie die beiden Muster durch die tatsächlichen Eingabe- und Ausführungs-APIs der Zielanwendung und prüfen Sie anschließend jeden Treffer auf Erreichbarkeit und echte Validierung. Semgrep Community Edition verfolgt keine Datenflüsse über Dateigrenzen hinweg. Ein Ergebnis ohne Treffer schließt daher einen Datenfluss über Wrapper in einer anderen Datei nicht aus; prüfen Sie diese separat oder verwenden Sie einen dateiübergreifenden Analyzer.<sup>[[17]](#references)[[20]](#references)</sup> Informationen zum Verhalten von Payloads nach Bestätigung einer Senke finden Sie unter [Befehlsinjektion](../../pentesting-web/command-injection.md).
+Führen Sie `semgrep scan --config flask-shell.yml /path/to/repo` aus. Ersetzen Sie die beiden Muster durch die tatsächlichen Eingabe- und Ausführungs-APIs der Zielanwendung und prüfen Sie anschließend jeden Treffer auf Erreichbarkeit und echte Validierung. Semgrep Community Edition verfolgt keine Datenflüsse über Dateigrenzen hinweg. Ein unauffälliges Ergebnis schließt daher einen Datenfluss über Wrapper in einer anderen Datei nicht aus; prüfe diese separat oder verwende einen dateiübergreifenden Analyzer.<sup>[[17]](#references)[[20]](#references)</sup> Informationen zum Verhalten von Payloads nach der Bestätigung eines Senks findest du unter [Befehlsinjektion](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Informationen zur Überprüfung von unsicherem Code und zu reproduzierbaren Miri-Prüfungen finden Sie unter [Rust-Grundlagen](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Informationen zur Überprüfung von unsicherem Code und zu reproduzierbaren Miri-Prüfungen finden Sie unter [Rust-Grundlagen](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: Glossar zu statischer Analyse und Regeldefinition](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: Code testen](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: Testen](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
