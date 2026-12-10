@@ -98,6 +98,8 @@ Metodologia da OWASP para testes de firmware: [https://github.com/scriptingxss/o
 
 Emulação de firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) é uma plataforma para automatizar a emulação e a análise dinâmica de firmware baseado em Linux.
 
+Para fluxos de trabalho de [revisão de código-fonte e SAST específicos da linguagem](code-review-tools.md#multi-language-tools), use o capítulo dedicado em vez desta lista de recursos para várias superfícies.
+
 ## <span class="translation-source-anchor" id="other"></span>OUTROS
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)

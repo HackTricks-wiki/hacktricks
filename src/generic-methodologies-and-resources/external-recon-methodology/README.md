@@ -710,7 +710,7 @@ Se você encontrar credenciais ou tokens de API **vazados e válidos** , isso é
 
 Se você descobrir que a empresa tem **código de código aberto** , pode **analisá-lo** e procurar **vulnerabilidades** nele.
 
-**Dependendo da linguagem** , há diferentes **ferramentas** que você pode usar; consulte a lista de [ferramentas de revisão de código-fonte](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**Dependendo da linguagem** , há diferentes **ferramentas** que você pode usar; consulte a lista de [ferramentas de revisão de código-fonte](../code-review-tools.md).
 
 Também existem serviços gratuitos que permitem **examinar repositórios públicos**, como:
 
