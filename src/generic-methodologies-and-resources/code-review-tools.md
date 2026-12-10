@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Revisión de código fuente / herramientas SAST
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Orientación y listas de herramientas
 
@@ -106,7 +106,7 @@ Las grandes iniciativas de defensa, como Project Glasswing, también ilustran el
 
 Esto suele generar menos **candidatos de mayor valor para el triaje** y resulta especialmente útil en repositorios grandes donde el cuello de botella es el tiempo de triaje de los analistas, no la cantidad bruta de hallazgos.
 
-Para obtener cobertura determinista archivo por archivo, flujos de tareas de puntos de entrada móviles, auditorías de patrones del kernel y validación sujeta a evidencias más allá de una herramienta específica, consulta [Revisión de código fuente y validación de vulnerabilidades asistidas por IA](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Para obtener cobertura determinista archivo por archivo, flujos de tareas de puntos de entrada móviles, auditorías de patrones del kernel y validación sujeta a evidencias más allá de una herramienta específica, consulta [Revisión de código fuente y validación de vulnerabilidades asistidas por IA](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Ejemplo de inicio rápido con `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Ejecuta `semgrep scan --config flask-shell.yml /path/to/repo`. Sustituye los dos patrones por las API reales de entrada y ejecución de la aplicación objetivo, y luego inspecciona cada resultado para comprobar que el flujo sea alcanzable y que exista una validación efectiva. Semgrep Community Edition no rastrea los flujos entre archivos, por lo que un resultado limpio no descarta un flujo a través de envoltorios en otro archivo; revísalos por separado o usa un analizador entre archivos.<sup>[[17]](#references)[[20]](#references)</sup> Para conocer el comportamiento de las cargas útiles tras confirmar un sumidero, consulta [inyección de comandos](../../pentesting-web/command-injection.md).
+Ejecuta `semgrep scan --config flask-shell.yml /path/to/repo`. Sustituye los dos patrones por las API reales de entrada y ejecución de la aplicación objetivo, y luego inspecciona cada resultado para comprobar que el flujo sea alcanzable y que exista una validación efectiva. Semgrep Community Edition no rastrea entre archivos, por lo que un resultado limpio no descarta un flujo a través de envoltorios en otro archivo; revísalos por separado o usa un analizador entre archivos.<sup>[[17]](#references)[[20]](#references)</sup> Para conocer el comportamiento de las cargas útiles tras confirmar un punto de entrada, consulta [inyección de comandos](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Para revisar código inseguro y realizar comprobaciones reproducibles con Miri, consulta [Fundamentos de Rust](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Para revisar código inseguro y realizar comprobaciones reproducibles con Miri, consulta [Fundamentos de Rust](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -612,5 +612,5 @@ https://github.com/securego/gosec
 - [19] [Python: os.system](https://docs.python.org/3/library/os.html#os.system)
 - [20] [Semgrep: glosario de análisis estático y redacción de reglas](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [CLI de Snyk: prueba de código](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
-- [22] [CLI de Snyk: prueba](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+- [22] [Snyk CLI: Prueba](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
+{{#include ../banners/hacktricks-training.md}}

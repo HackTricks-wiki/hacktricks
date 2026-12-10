@@ -710,7 +710,7 @@ Si encuentras credenciales o tokens de API **válidos y filtrados** , es una vic
 
 Si descubres que la empresa tiene **código de código abierto** , puedes **analizarlo** y buscar **vulnerabilidades** en él.
 
-**Según el lenguaje** , puedes usar diferentes **herramientas** ; consulta la lista de [herramientas de revisión de código fuente](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**Según el lenguaje** , puedes usar diferentes **herramientas** ; consulta la lista de [herramientas de revisión de código fuente](../code-review-tools.md).
 
 También hay servicios gratuitos que permiten **analizar repositorios públicos**, como:
 
