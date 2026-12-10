@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Ukaguzi wa Msimbo Chanzo / Zana za SAST
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Mwongozo na orodha za zana
 
@@ -106,7 +106,7 @@ Mipango mikubwa ya kujilinda kama Project Glasswing pia inaonyesha kuongezeka kw
 
 Kwa kawaida, hii hutoa **matokeo machache ya kuchunguzwa yenye ishara ya juu zaidi** , na ni muhimu hasa katika hazina kubwa ambapo kikwazo ni muda wa wachambuzi wa kuchunguza matokeo, badala ya idadi ghafi ya matokeo.
 
-Kwa ajili ya ufunikaji thabiti wa faili baada ya faili, mtiririko wa kazi za sehemu za kuingilia kwenye simu, ukaguzi wa mifumo ya kernel, na uthibitishaji unaotegemea ushahidi zaidi ya zana mahususi, tazama [Ukaguzi wa chanzo unaosaidiwa na AI na uthibitishaji wa udhaifu](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Kwa ajili ya ufunikaji thabiti wa faili baada ya faili, mtiririko wa kazi za sehemu za kuingilia kwenye simu, ukaguzi wa mifumo ya kernel, na uthibitishaji unaotegemea ushahidi zaidi ya zana mahususi, tazama [Ukaguzi wa chanzo unaosaidiwa na AI na uthibitishaji wa udhaifu](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Mfano wa kuanza haraka na `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Tekeleza `semgrep scan --config flask-shell.yml /path/to/repo`. Badilisha ruwaza hizo mbili kwa API halisi za ingizo na utekelezaji za programu lengwa, kisha kagua kila matokeo ili kuthibitisha kama njia hiyo inaweza kufikiwa na kama kuna uthibitishaji halisi. Semgrep Community Edition haifuatilii kati ya faili, kwa hivyo matokeo safi hayaondoi uwezekano wa mtiririko kupitia vifungashio vilivyo kwenye faili nyingine; yakague kando au utumie kichanganuzi kinachochanganua faili nyingi.<sup>[[17]](#references)[[20]](#references)</sup> Kwa tabia ya payload baada ya kuthibitisha sinki, tazama [udungizaji wa amri](../../pentesting-web/command-injection.md).
+Tekeleza `semgrep scan --config flask-shell.yml /path/to/repo`. Badilisha ruwaza hizo mbili kwa API halisi za ingizo na utekelezaji za programu lengwa, kisha kagua kila matokeo ili kuthibitisha kama njia hiyo inaweza kufikiwa na kama kuna uthibitishaji halisi. Semgrep Community Edition haifuatilii mtiririko katika faili tofauti, kwa hivyo matokeo safi hayamaanishi kuwa hakuna mtiririko kupitia vifungashio katika faili nyingine; kagua hizo kando au tumia kichanganuzi cha faili mbalimbali.<sup>[[17]](#references)[[20]](#references)</sup> Kuhusu tabia ya payload baada ya kuthibitisha sinki, tazama [uingizaji wa amri](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Kwa ukaguzi wa msimbo usio salama na ukaguzi wa Miri unaoweza kurudiwa, angalia [Rust Basics](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Kwa ukaguzi wa msimbo usio salama na ukaguzi wa Miri unaoweza kurudiwa, angalia [Rust Basics](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: Uchanganuzi tuli na istilahi za kuandika kanuni](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: Jaribio la msimbo](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: Jaribu](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}

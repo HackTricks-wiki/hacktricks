@@ -710,7 +710,7 @@ Ukipata vitambulisho vya kuingia au tokeni za API **zilizovuja na ambazo ni hala
 
 Ukigundua kuwa kampuni ina **msimbo wa chanzo huria** , unaweza **kuuchanganua** na kutafuta **udhaifu** ndani yake.
 
-**Kulingana na lugha** , kuna **zana** mbalimbali unazoweza kutumia; tazama orodha ya [zana za kukagua msimbo wa chanzo](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**Kulingana na lugha** , kuna **zana** mbalimbali unazoweza kutumia; tazama orodha ya [zana za kukagua msimbo wa chanzo](../code-review-tools.md).
 
 Pia kuna huduma za bila malipo zinazokuruhusu **kuchanganua hazina za umma**, kama vile:
 

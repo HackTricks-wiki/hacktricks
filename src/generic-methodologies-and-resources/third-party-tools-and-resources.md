@@ -98,6 +98,8 @@ Mbinu ya OWASP ya kupima firmware: [https://github.com/scriptingxss/owasp-fstm](
 
 Uigaji wa firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) ni jukwaa la kuendesha kiotomatiki uigaji na uchanganuzi wa nguvu wa firmware inayotegemea Linux.
 
+Kwa ajili ya [ukaguzi wa msimbo wa chanzo na mtiririko wa kazi wa SAST mahususi kwa lugha](code-review-tools.md#multi-language-tools), tumia sura maalum badala ya orodha hii ya rasilimali za nyanja mbalimbali.
+
 ## <span class="translation-source-anchor" id="other"></span>NYINGINE
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)

@@ -1,14 +1,14 @@
-# Misingi ya Rust
+# <span class="translation-source-anchor" id="rust-basics"></span>Misingi ya Rust
 
 {{#include ../banners/hacktricks-training.md}}
 
-### Umiliki wa vigezo
+### <span class="translation-source-anchor" id="ownership-of-variables"></span>Umiliki wa vigeu
 
-Kumbukumbu hudhibitiwa kupitia mfumo wa umiliki wenye kanuni zifuatazo, ambazo compiler hukagua wakati wa compilation:
+Kumbukumbu hudhibitiwa kupitia mfumo wa umiliki wenye kanuni zifuatazo, ambazo kikusanyaji hukagua wakati wa kukusanya msimbo:
 
-1. Kila thamani katika Rust ina kigezo kinachoitwa mmiliki wake.
+1. Kila thamani katika Rust ina kigeu kinachoitwa mmiliki wake.
 2. Kunaweza kuwa na mmiliki mmoja tu kwa wakati mmoja.
-3. Mmiliki anapotoka nje ya scope, thamani itafutwa.
+3. Mmiliki anapotoka katika upeo, thamani itafutwa.
 
 ```rust
 fn main() {
@@ -24,9 +24,9 @@ fn main() {
 
 
 
-### Aina za Jumla
+### <span class="translation-source-anchor" id="generic-types"></span>Aina za Jumla
 
-Unda struct ambayo thamani yake moja inaweza kuwa ya aina yoyote
+Unda muundo ambapo thamani 1 kati ya thamani zake inaweza kuwa ya aina yoyote
 
 ```rust
 struct Wrapper<T> {
@@ -43,7 +43,7 @@ Wrapper::new(42).value
 Wrapper::new("Foo").value, "Foo"
 ```
 
-### Option, Some & None
+### <span class="translation-source-anchor" id="option-some--none"></span>Option, Some na None
 
 Aina ya Option inamaanisha kuwa thamani inaweza kuwa ya aina ya Some (kuna kitu) au None:
 
@@ -54,12 +54,12 @@ pub enum Option<T> {
 }
 ```
 
-Unaweza kutumia functions kama `is_some()` au `is_none()` kuangalia thamani ya Option.
+Unaweza kutumia vitendaji kama `is_some()` au `is_none()` ili kuangalia thamani ya Option.
 
 
-### Result, Ok & Err
+### <span class="translation-source-anchor" id="result-ok--err"></span>Result, Ok na Err
 
-Hutumika kurejesha na kupitisha makosa.
+Hutumika kurejesha na kusambaza makosa
 
 ```rust
 pub enum Result<T, E> {
@@ -68,15 +68,15 @@ pub enum Result<T, E> {
 }
 ```
 
-Unaweza kutumia functions kama `is_ok()` au `is_err()` kuangalia thamani ya matokeo.
+Unaweza kutumia vitendaji kama `is_ok()` au `is_err()` ili kuangalia thamani ya result
 
-Enum ya `Option` inapaswa kutumiwa katika hali ambapo huenda thamani isiwepo (iwe `None`).
-Enum ya `Result` inapaswa kutumiwa katika hali ambapo unafanya jambo ambalo huenda likakosea.
+Enum ya `Option` inapaswa kutumiwa katika hali ambazo thamani huenda isiwepo (iwe `None`).
+Enum ya `Result` inapaswa kutumiwa katika hali ambapo unafanya jambo ambalo huenda likakosea
 
 
-### Macros
+### <span class="translation-source-anchor" id="macros"></span>Makro
 
-Macros zina nguvu zaidi kuliko functions kwa sababu hupanuka na kutoa code zaidi kuliko uliyoandika mwenyewe. Kwa mfano, sahihi ya function lazima itangaze idadi na aina za vigezo vya function hiyo. Kwa upande mwingine, macros zinaweza kupokea idadi tofauti ya vigezo: tunaweza kuita `println!("hello")` kwa hoja moja au `println!("hello {}", name)` kwa hoja mbili. Pia, macros hupanuliwa kabla compiler haijatafsiri maana ya code, kwa hivyo macro inaweza, kwa mfano, kutekeleza trait kwenye aina fulani. Function haiwezi kufanya hivyo, kwa sababu huitwa wakati wa runtime na trait inahitaji kutekelezwa wakati wa compile.
+Makro zina nguvu zaidi kuliko vitendaji kwa sababu hupanuka na kutoa msimbo mwingi zaidi ya ule ulioandika mwenyewe. Kwa mfano, sahihi ya kitendaji lazima itaje idadi na aina za vigezo vya kitendaji hicho. Kwa upande mwingine, makro zinaweza kupokea idadi tofauti ya vigezo: tunaweza kuita `println!("hello")` kwa hoja moja au `println!("hello {}", name)` kwa hoja mbili. Pia, makro hupanuliwa kabla ya kikusanyaji kutafsiri maana ya msimbo, kwa hivyo makro inaweza, kwa mfano, kutekeleza trait kwenye aina fulani. Kitendaji hakiwezi kufanya hivyo, kwa sababu huitwa wakati wa utekelezaji na trait inahitaji kutekelezwa wakati wa kukusanya msimbo.
 
 ```rust
 macro_rules! my_macro {
@@ -103,7 +103,7 @@ mod macros {
 }
 ```
 
-### Kurudia
+### <span class="translation-source-anchor" id="iterate"></span>Rudia
 
 ```rust
 // Iterate through a vector
@@ -122,9 +122,9 @@ for key in map.keys() {
 for value in map.values() {
 ```
 
-### Recursive Box
+### <span class="translation-source-anchor" id="recursive-box"></span>Box ya Kujirudia
 
-Enum ya recursive inahitaji indirection ili ukubwa wake ujulikane wakati wa compile; kuhifadhi `List` moja kwa moja ndani ya `List` hakukompili.<sup>[[10]](#references)</sup>
+Enum ya kujirudia inahitaji uelekezaji usio wa moja kwa moja ili ukubwa wake ujulikane wakati wa kukusanya msimbo; kuhifadhi `List` moja kwa moja ndani ya `List` hakukusanyiki.<sup>[[10]](#references)</sup>
 
 ```rust
 enum List {
@@ -139,9 +139,9 @@ fn main() {
 }
 ```
 
-### Masharti
+### <span class="translation-source-anchor" id="conditionals"></span>Vigezo vya masharti
 
-#### if
+#### <span class="translation-source-anchor" id="if"></span>ikiwa
 
 ```rust
 let n = 5;
@@ -154,7 +154,7 @@ if n < 0 {
 }
 ```
 
-#### match
+#### <span class="translation-source-anchor" id="match"></span>ulinganifu
 
 ```rust
 match number {
@@ -179,7 +179,7 @@ let binary = match boolean {
 };
 ```
 
-#### loop (isiyo na kikomo)
+#### <span class="translation-source-anchor" id="loop-infinite"></span>kitanzi (kisicho na kikomo)
 
 ```rust
 loop {
@@ -196,7 +196,7 @@ loop {
 }
 ```
 
-#### while
+#### <span class="translation-source-anchor" id="while"></span>wakati
 
 ```rust
 let mut n = 1;
@@ -212,7 +212,7 @@ while n < 101 {
 }
 ```
 
-#### for
+#### <span class="translation-source-anchor" id="for"></span>kwa
 
 ```rust
 for n in 1..101 {
@@ -262,9 +262,9 @@ for name in names.iter_mut() {
 }
 ```
 
-#### if let
+#### <span class="translation-source-anchor" id="if-let"></span>ikiwa let
 
-Linganisha `Some` ili kufunga thamani yake ya ndani; kigezo cha kawaida cha variable hulingana na `Some` na `None`, kwa hiyo tawi la `else` halitatekelezwa kamwe.<sup>[[11]](#references)</sup>
+Linganisha `Some` ili kufunga thamani yake ya ndani; muundo wa kigezo wa kawaida hulinganisha `Some` na `None`, kwa hiyo tawi la `else` halitatekelezwa kamwe.<sup>[[11]](#references)</sup>
 
 ```rust
 let optional_word = Some(String::from("rustlings"));
@@ -275,7 +275,7 @@ if let Some(word) = optional_word {
 }
 ```
 
-#### while let
+#### <span class="translation-source-anchor" id="while-let"></span>wakati let
 
 ```rust
 let mut optional = Some(0);
@@ -294,9 +294,9 @@ while let Some(i) = optional {
 }
 ```
 
-### Traits
+### <span class="translation-source-anchor" id="traits"></span>Sifa
 
-Unda method mpya kwa aina fulani
+Unda mbinu mpya kwa aina
 
 ```rust
 trait AppendBar {
@@ -314,7 +314,7 @@ let s = s.append_bar();
 println!("s: {}", s);
 ```
 
-### Majaribio
+### <span class="translation-source-anchor" id="tests"></span>Majaribio
 
 ```rust
 #[cfg(test)]
@@ -328,11 +328,11 @@ mod tests {
 }
 ```
 
-### Threading
+### <span class="translation-source-anchor" id="threading"></span>Uwekaji nyuzi
 
-#### Arc
+#### <span class="translation-source-anchor" id="arc"></span>Safu
 
-Arc inaweza kutumia Clone kuunda marejeleo zaidi ya kitu hicho na kuyapitisha kwenye threads. Kielekezi cha mwisho cha marejeleo ya thamani kinapotoka nje ya scope, variable hutupwa.
+Arc inaweza kutumia Clone kuunda marejeleo zaidi ya kitu hicho ili kuyapitisha kwa nyuzi. Kielekezi cha mwisho cha rejeleo la thamani kinapotoka nje ya wigo, kigezo huondolewa.
 
 ```rust
 use std::sync::Arc;
@@ -345,9 +345,9 @@ for _ in 0..10 {
 }
 ```
 
-#### Threads
+#### <span class="translation-source-anchor" id="threads"></span>Nyuzi
 
-Katika hali hii tutakabidhi thread kigezo ambacho itaweza kukirekebisha.
+Katika hali hii tutapitisha kwa nyuzi kigezo ambacho itaweza kukirekebisha
 
 ```rust
 fn main() {
@@ -368,25 +368,25 @@ fn main() {
 ```
 
 
-### Misingi ya Usalama
+### <span class="translation-source-anchor" id="security-essentials"></span>Mambo Muhimu ya Usalama
 
-Rust hutoa dhamana thabiti za usalama wa kumbukumbu kwa chaguomsingi, lakini bado unaweza kusababisha udhaifu mkubwa kupitia code ya `unsafe`, matatizo ya dependencies au makosa ya mantiki. Cheatsheet hii fupi inakusanya primitives utakazotumia mara nyingi zaidi wakati wa ukaguzi wa usalama wa Rust, wa kiudhalilishaji au wa kiulinzi. Kwa zana nyingine mahususi za lugha, angalia [Zana za Ukaguzi wa Code](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
+Rust hutoa dhamana thabiti za usalama wa kumbukumbu kwa chaguomsingi, lakini bado unaweza kuleta udhaifu mkubwa kupitia msimbo wa `unsafe`, matatizo ya vitegemezi au makosa ya mantiki. Karatasi hii fupi ya marejeleo inakusanya vipengele vya msingi utakavyokutana navyo mara nyingi unapokagua usalama wa programu za Rust kwa mtazamo wa kushambulia au kujilinda. Kwa zana nyingine mahususi za lugha, angalia [Zana za Kukagua Msimbo](code-review-tools.md#rust).
 
-#### Code ya unsafe na usalama wa kumbukumbu
+#### <span class="translation-source-anchor" id="unsafe-code--memory-safety"></span>Msimbo usio salama na usalama wa kumbukumbu
 
-`unsafe` huruhusu shughuli ambazo masharti yake ya usalama hayawezi kuthibitishwa na compiler; **haizimi** ukaguzi wa kawaida wa borrow au mipaka. Uharibifu wa kumbukumbu unaweza kutokea pale shughuli ya unsafe inapokiuka masharti yake, ikiwemo ndani ya function inayotolewa kama API salama.<sup>[[3]](#references)</sup>
+`unsafe` huruhusu shughuli ambazo masharti yake ya usalama hayawezi kuthibitishwa na kikusanyaji; **hai** zimi ukaguzi wa kawaida wa ukopaji au mipaka. Uharibifu wa kumbukumbu unaweza kutokea pale shughuli isiyo salama inapokiuka masharti yake, ikiwemo ndani ya chaguo la kukokotoa linalotolewa kama API salama.<sup>[[3]](#references)</sup>
 
-Katika ukaguzi wa source code, tafuta shughuli zisizokaguliwa na ufuatilie pointers na urefu unaodhibitiwa na mshambuliaji kutoka kwa callers zake za umma:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+Katika ukaguzi wa msimbo chanzo, tafuta shughuli zisizokaguliwa na ufuatilie vielekezi na urefu unaodhibitiwa na mshambuliaji kutoka kwa wapigaji wake wa umma:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 ```bash
 rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|extern "C"' src
 ```
 
-* Kwa `slice::from_raw_parts`, thibitisha kuwa pointer si null na imepangiliwa ipasavyo, kwamba **range nzima** iliyoanzishwa iko ndani ya allocation moja hai, na kwamba slice inayorejeshwa haiwezi kuishi muda mrefu kuliko allocation hiyo. Hata slice yenye urefu wa sifuri haiwezi kutumia pointer ya null.
-* Kwa `Vec::set_len`, thibitisha kuwa urefu mpya hauzidi capacity halisi na kwamba kila element inayofichuliwa upya ilikuwa imeanzishwa. Fuatilia ukubwa wa allocation na idadi ya nakala; `with_capacity` haianzishi elements.
-* Kagua kila `unsafe impl` ya `Send` au `Sync` na kila saini ya FFI ili kuhakikisha zinatimiza invariants zilizoahidiwa kwa callers salama. `#![forbid(unsafe_code)]` hukataa code isiyo salama ndani ya crate; `#![deny(unsafe_op_in_unsafe_fn)]` badala yake huhitaji blocks za unsafe zilizo wazi **ndani ya** functions za unsafe, bali haikatazi code isiyo salama. Lint hii huonya kwa chaguomsingi katika Rust 2024.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
+* Kwa `slice::from_raw_parts`, thibitisha kuwa kielekezi si null na kimepangiliwa ipasavyo, kwamba eneo **zima** lililoanzishwa liko ndani ya mgao mmoja ulio hai, na kwamba kipande kinachorejeshwa hakiwezi kuishi zaidi ya mgao huo. Hata kipande chenye urefu wa sifuri hakiwezi kutumia kielekezi cha null.
+* Kwa `Vec::set_len`, thibitisha kuwa urefu mpya hauzidi uwezo halisi na kwamba kila kipengele kipya kinachofichuliwa kilianzishwa. Fuatilia ukubwa wa mgao na idadi ya nakala; `with_capacity` haianzishi vipengele.
+* Kagua kila `unsafe impl` ya `Send` au `Sync` na kila sahihi ya FFI kulingana na vigezo visivyobadilika vilivyoahidiwa kwa wapigaji salama. `#![forbid(unsafe_code)]` hukataa msimbo usio salama ndani ya kreti; `#![deny(unsafe_op_in_unsafe_fn)]` badala yake huhitaji vizuizi vya unsafe vilivyo wazi **ndani** ya vitendaji unsafe, si kupiga marufuku msimbo usio salama. Lint hii ya pili hutoa onyo kwa chaguomsingi katika Rust 2024.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
-Mfano wa overflow uliosababishwa na raw pointers:
+Mfano wa overflow uliosababishwa na vielekezi ghafi:
 ```rust
 use std::ptr;
 
@@ -400,37 +400,37 @@ fn vuln_copy(src: &[u8]) -> Vec<u8> {
     dst
 }
 ```
-Ingizo refu kuliko `dst.capacity()` linakiuka kikomo cha kunakili na mkataba wa `set_len` katika mfano ulio hapo juu. Ongeza jaribio lenye ingizo kubwa kupita kiasi kwa allocator lengwa, kisha liendeshe chini ya Miri. Miri hukagua njia zilizotekelezwa ili kubaini tabia isiyobainishwa, lakini huenda simu za kigeni zisizotumika zikazuia Miri kufikia mpaka wa FFI.<sup>[[5]](#references)[[6]](#references)</sup>
+Ingizo refu kuliko `dst.capacity()` linakiuka mipaka ya kunakili na mkataba wa `set_len` katika mfano ulio hapo juu. Ongeza jaribio lenye ingizo kubwa kupita kiasi kwa aloketa lengwa, kisha liendeshe chini ya Miri. Miri hukagua njia zilizotekelezwa ili kubaini tabia isiyobainishwa, lakini miito ya kigeni isiyotumika inaweza kuizuia kujaribu mpaka wa FFI.<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 rustup +nightly component add miri
 cargo +nightly miri test
 ```
 
-#### Kukagua dependencies kwa kutumia RustSec / cargo-audit
+#### <span class="translation-source-anchor" id="auditing-dependencies-with-rustsec--cargo-audit"></span>Kukagua vitegemezi kwa RustSec / cargo-audit
 
-Vulnerabilities nyingi za Rust katika mazingira halisi hupatikana kwenye crates za wahusika wengine. DB ya ushauri ya RustSec (inayoendeshwa na jamii) inaweza kukaguliwa locally:<sup>[[1]](#references)</sup>
+Udhaifu mwingi wa Rust katika matumizi halisi hupatikana kwenye kreti za wahusika wengine. Hifadhidata ya ushauri ya RustSec (inayoendeshwa na jumuiya) inaweza kuulizwa ndani ya kifaa:<sup>[[1]](#references)</sup>
 ```bash
 cargo install cargo-audit
 cargo audit              # flags vulnerable versions listed in Cargo.lock
 ```
-Ijumuishe kwenye CI na ufanye ukaguzi ushindwe kwa `--deny warnings`.
+Iunganishe kwenye CI na ushindwe inapokutana na `--deny warnings`.
 
-`cargo deny check advisories` hutoa utendaji unaofanana pamoja na ukaguzi wa leseni na orodha ya vilivyopigwa marufuku.
+`cargo deny check advisories` hutoa utendaji unaofanana pamoja na ukaguzi wa leseni na orodha ya marufuku.
 
-#### Code coverage with cargo-tarpaulin
+#### <span class="translation-source-anchor" id="code-coverage-with-cargo-tarpaulin"></span>Kukadiria ufunikaji wa msimbo kwa cargo-tarpaulin
 
-`cargo tarpaulin` ni zana ya kuripoti code coverage kwa mfumo wa build wa Cargo.
+`cargo tarpaulin` ni zana ya kuripoti ufunikaji wa msimbo kwa mfumo wa ujenzi wa Cargo
 
 ```bash
 cargo binstall cargo-tarpaulin
 cargo tarpaulin              # no options are required, if no root directory is defined Tarpaulin will run in the current working directory.
 ```
-Kwenye Linux, backend chaguomsingi ya tracing ya Tarpaulin bado ni Ptrace na itafanya kazi tu kwenye vichakataji vya x86_64. Hili linaweza kubadilishwa kuwa instrumentation ya llvm coverage kwa kutumia `--engine llvm`. Kwa Mac na Windows, hii ndiyo njia chaguomsingi ya ukusanyaji.
+Kwenye Linux, mfumo-msingi wa ufuatiliaji wa Tarpaulin bado ni Ptrace na hufanya kazi tu kwenye vichakataji vya x86_64. Hili linaweza kubadilishwa kuwa uwekaji ala wa ufunikaji wa llvm kwa kutumia `--engine llvm`. Kwa Mac na Windows, hii ndiyo njia-msingi ya ukusanyaji.
 
-#### Uhakiki wa supply-chain kwa kutumia cargo-vet
+#### <span class="translation-source-anchor" id="supply-chain-verification-with-cargo-vet"></span>Uthibitishaji wa mnyororo wa ugavi kwa cargo-vet
 
-`cargo vet` hukagua dependencies dhidi ya vigezo vya ukaguzi vilivyosanidiwa kwa kutumia ukaguzi wa ndani, imports zinazoaminika, au misamaha iliyoainishwa wazi. `cargo vet init` huunda metadata ya `supply-chain/` na kutoa misamaha kwa dependencies zilizopo ambazo hazijakaguliwa, kwa hiyo ukaguzi kufaulu mwanzoni **haimaanishi** kwamba kila crate imekaguliwa. Chunguza misamaha na utumie `cargo vet suggest` ili kuishughulikia; `--locked` huzuia kusasisha seti za ukaguzi zilizoagizwa.<sup>[[8]](#references)</sup>
+`cargo vet` hukagua vitegemezi kwa kutumia vigezo vya ukaguzi vilivyosanidiwa, kupitia ukaguzi wa ndani, uingizaji unaoaminika, au misamaha iliyo wazi. `cargo vet init` huunda metadata ya `supply-chain/` na kutoa msamaha kwa vitegemezi vilivyopo ambavyo havijakaguliwa, kwa hiyo kufaulu kwa ukaguzi wa mwanzo **hakumaanishi** kuwa kila crate imekaguliwa. Chunguza misamaha na utumie `cargo vet suggest` kuyashughulikia; `--locked` huzuia kusasisha seti za ukaguzi zilizoingizwa.<sup>[[8]](#references)</sup>
 
 ```bash
 cargo install cargo-vet
@@ -439,28 +439,31 @@ cargo vet suggest
 cargo vet --locked
 ```
 
-#### Fuzzing your API surface (cargo-fuzz)
+#### <span class="translation-source-anchor" id="fuzzing-your-api-surface-cargo-fuzz"></span>Kufanya fuzzing ya uso wa API yako (cargo-fuzz)
 
-Fuzz targets hujaribu API kwa kutumia inputs zinazozalishwa na zinaweza kufichua panics na hitilafu za usalama wa kumbukumbu. Target inayozalishwa hupatikana chini ya `fuzz/fuzz_targets/`; badilisha body yake ya default iwe mwito wa API inayokaguliwa kabla ya kuiendesha.<sup>[[9]](#references)</sup>
+Malengo ya fuzzing hujaribu API kwa kutumia ingizo zinazozalishwa na yanaweza kufichua paniki na hitilafu za usalama wa kumbukumbu. Lengo linalozalishwa huwekwa chini ya `fuzz/fuzz_targets/`; badilisha sehemu yake ya mwili-msingi kwa mwito wa API inayokaguliwa kabla ya kuliendesha.<sup>[[9]](#references)</sup>
 ```bash
 cargo install cargo-fuzz
 cargo fuzz init              # creates fuzz/fuzz_targets/
 cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
-Ongeza fuzz target kwenye repo yako na uiendeshe kwenye pipeline yako.
+Ongeza lengo la fuzzing kwenye repo yako na uliendeshe katika mchakato wako wa pipeline.
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Hifadhidata ya Ushauri ya RustSec](https://rustsec.org)
-- [2] [Cargo-vet: "Kukagua Dependencies zako za Rust"](https://mozilla.github.io/cargo-vet/)
-- [3] [Lugha ya Rust ya Programu: Rust Isiyo Salama](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
-- [4] [Rust std: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
-- [5] [Rust std: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
+- [2] [Cargo-vet: "Kukagua vitegemezi vyako vya Rust"](https://mozilla.github.io/cargo-vet/)
+- [3] [Lugha ya Programu ya Rust: Rust Isiyo Salama](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
+- [4] [Maktaba ya kawaida ya Rust: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
+- [5] [Maktaba ya kawaida ya Rust: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [6] [README ya Miri](https://github.com/rust-lang/miri/blob/master/README.md)
 - [7] [Rust 2024: onyo la unsafe_op_in_unsafe_fn](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html)
 - [8] [Amri za Cargo Vet](https://mozilla.github.io/cargo-vet/commands.html)
 - [9] [Kitabu cha Rust Fuzz: mafunzo ya cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
-- [10] [Lugha ya Rust ya Programu: Box na aina za kujirejelea](https://doc.rust-lang.org/book/ch15-01-box.html)
-- [11] [Lugha ya Rust ya Programu: if let](https://doc.rust-lang.org/book/ch06-03-if-let.html)
-- [12] [Rust 2024: Unsafe extern blocks](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
+- [10] [Lugha ya Programu ya Rust: Box na aina zinazojirejelea](https://doc.rust-lang.org/book/ch15-01-box.html)
+- [11] [Lugha ya Programu ya Rust: if let](https://doc.rust-lang.org/book/ch06-03-if-let.html)
+
+- [12] [Rust 2024: Vitalu vya extern visivyo salama](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
 {{#include ../banners/hacktricks-training.md}}

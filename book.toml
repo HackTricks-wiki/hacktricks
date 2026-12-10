@@ -31,6 +31,8 @@ default-theme = "hacktricks-light"
 hash-files = false
 
 [output.html.redirect]
+"/network-services-pentesting/pentesting-web/code-review-tools.html" = "../../generic-methodologies-and-resources/code-review-tools.html"
+"/network-services-pentesting/pentesting-web/custom-protocols.html" = "../custom-udp-rpc-file-transfer.html"
 "/generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.html" = "../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.html"
 "/windows-hardening/vscode-extension-abuse.html" = "../desktop-application-security/vscode-extension-abuse.html"
 "/windows-hardening/visual-studio-vsix-extension-abuse.html" = "../desktop-application-security/visual-studio-vsix-extension-abuse.html"
