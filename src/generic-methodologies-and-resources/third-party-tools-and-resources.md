@@ -12,7 +12,7 @@
 - [https://github.com/PaperMtn/lil-pwny](https://github.com/PaperMtn/lil-pwny)：检查已泄露的账户
 - [https://github.com/rabobank-cdc/DeTTECT](https://github.com/rabobank-cdc/DeTTECT)
 
-## <span class="translation-source-anchor" id="osint"></span>开源情报
+## OSINT
 
 - [https://github.com/3vangel1st/kamerka](https://github.com/3vangel1st/kamerka)
 - [https://github.com/BullsEye0/google_dork_list](https://github.com/BullsEye0/google_dork_list)
@@ -97,6 +97,8 @@ IoT 设备测试指南：
 OWASP 固件测试方法：[https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 固件仿真：FIRMADYNE (https://github.com/firmadyne/firmadyne/) 是一个用于自动仿真和动态分析基于 Linux 的固件的平台。
+
+对于特定语言的[源代码审查和 SAST 工作流](code-review-tools.md#multi-language-tools)，请参阅专门的章节，而不要使用这份跨界面资源列表。
 
 ## <span class="translation-source-anchor" id="other"></span>其他
 

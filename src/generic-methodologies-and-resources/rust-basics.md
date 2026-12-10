@@ -1,12 +1,12 @@
-# Rust 基础
+# <span class="translation-source-anchor" id="rust-basics"></span>Rust 基础
 
 {{#include ../banners/hacktricks-training.md}}
 
-### 变量的所有权
+### <span class="translation-source-anchor" id="ownership-of-variables"></span>变量的所有权
 
-内存通过所有权系统进行管理，编译器会在编译时检查以下规则：
+内存通过所有权系统进行管理，该系统遵循以下规则，并由编译器在编译时检查：
 
-1. Rust 中的每个值都有一个称为其所有者的变量。
+1. Rust 中的每个值都有一个变量，称为它的所有者。
 2. 同一时间只能有一个所有者。
 3. 所有者超出作用域时，该值将被丢弃。
 
@@ -24,9 +24,9 @@ fn main() {
 
 
 
-### 泛型
+### <span class="translation-source-anchor" id="generic-types"></span>泛型类型
 
-创建一个结构体，其中一个值可以是任意类型。
+创建一个结构体，其中一个值可以是任意类型
 
 ```rust
 struct Wrapper<T> {
@@ -43,9 +43,9 @@ Wrapper::new(42).value
 Wrapper::new("Foo").value, "Foo"
 ```
 
-### Option, Some & None
+### <span class="translation-source-anchor" id="option-some--none"></span>Option、Some 和 None
 
-Option 类型表示该值可能是 Some（有值）或 None：
+Option 类型表示值可能是 Some 类型（存在某个值），也可能是 None：
 
 ```rust
 pub enum Option<T> {
@@ -54,10 +54,10 @@ pub enum Option<T> {
 }
 ```
 
-You 可以使用 `is_some()` 或 `is_none()` 等函数来检查 Option 的值。
+你可以使用 `is_some()` 或 `is_none()` 等函数来检查 Option 的值。
 
 
-### Result, Ok & Err
+### <span class="translation-source-anchor" id="result-ok--err"></span>Result、Ok 和 Err
 
 用于返回和传播错误
 
@@ -68,15 +68,15 @@ pub enum Result<T, E> {
 }
 ```
 
-你可以使用 `is_ok()` 或 `is_err()` 等函数来检查结果的值
+你可以使用 `is_ok()` 或 `is_err()` 等函数来检查 result 的值
 
-在值可能不存在（即为 `None`）时，应使用 `Option` 枚举。
-在你执行的操作可能出错时，应使用 `Result` 枚举。
+在值可能不存在（即为 `None`）的情况下，应使用 `Option` 枚举。
+在执行可能出错的操作时，应使用 `Result` 枚举
 
 
-### 宏
+### <span class="translation-source-anchor" id="macros"></span>宏
 
-宏比函数更强大，因为它们会展开并生成比你手动编写的代码更多的代码。例如，函数签名必须声明函数参数的数量和类型。而宏则可以接受数量可变的参数：我们可以用一个参数调用 `println!("hello")`，也可以用两个参数调用 `println!("hello {}", name)`。此外，宏会在编译器解释代码含义之前展开，因此宏可以在给定类型上实现 trait。函数做不到这一点，因为函数是在运行时调用的，而 trait 必须在编译时实现。
+宏比函数更强大，因为宏会展开并生成比你手动编写的代码更多的代码。例如，函数签名必须声明函数参数的数量和类型。而宏可以接受可变数量的参数：我们可以用一个参数调用 `println!("hello")`，也可以用两个参数调用 `println!("hello {}", name)`。此外，宏会在编译器解释代码含义之前展开，因此，宏可以例如为给定类型实现一个 trait。函数则不能这样做，因为函数是在运行时调用的，而 trait 必须在编译时实现。
 
 ```rust
 macro_rules! my_macro {
@@ -103,7 +103,7 @@ mod macros {
 }
 ```
 
-### 迭代
+### <span class="translation-source-anchor" id="iterate"></span>迭代
 
 ```rust
 // Iterate through a vector
@@ -122,9 +122,9 @@ for key in map.keys() {
 for value in map.values() {
 ```
 
-### 递归 Box
+### <span class="translation-source-anchor" id="recursive-box"></span>递归 Box
 
-递归枚举需要间接引用，以便在编译时确定其大小；直接在 `List` 中存储 `List` 无法通过编译。<sup>[[10]](#references)</sup>
+递归枚举需要间接引用，以便其大小在编译时可确定；直接在 `List` 中存储 `List` 无法通过编译。<sup>[[10]](#references)</sup>
 
 ```rust
 enum List {
@@ -139,9 +139,9 @@ fn main() {
 }
 ```
 
-### 条件语句
+### <span class="translation-source-anchor" id="conditionals"></span>条件请求
 
-#### if
+#### <span class="translation-source-anchor" id="if"></span>如果
 
 ```rust
 let n = 5;
@@ -154,7 +154,7 @@ if n < 0 {
 }
 ```
 
-#### match
+#### <span class="translation-source-anchor" id="match"></span>匹配
 
 ```rust
 match number {
@@ -179,7 +179,7 @@ let binary = match boolean {
 };
 ```
 
-#### loop（无限循环）
+#### <span class="translation-source-anchor" id="loop-infinite"></span>循环（无限）
 
 ```rust
 loop {
@@ -196,7 +196,7 @@ loop {
 }
 ```
 
-#### while
+#### <span class="translation-source-anchor" id="while"></span>当
 
 ```rust
 let mut n = 1;
@@ -212,7 +212,7 @@ while n < 101 {
 }
 ```
 
-#### for
+#### <span class="translation-source-anchor" id="for"></span>对于
 
 ```rust
 for n in 1..101 {
@@ -262,9 +262,9 @@ for name in names.iter_mut() {
 }
 ```
 
-#### if let
+#### <span class="translation-source-anchor" id="if-let"></span>如果 let
 
-匹配 `Some` 以绑定其内部值；普通变量模式会同时匹配 `Some` 和 `None`，因此 `else` 分支永远不会执行。<sup>[[11]](#references)</sup>
+匹配 `Some` 以绑定其内部值；普通变量模式同时匹配 `Some` 和 `None`，因此 `else` 分支永远不会运行。<sup>[[11]](#references)</sup>
 
 ```rust
 let optional_word = Some(String::from("rustlings"));
@@ -275,7 +275,7 @@ if let Some(word) = optional_word {
 }
 ```
 
-#### while let
+#### <span class="translation-source-anchor" id="while-let"></span>当 let
 
 ```rust
 let mut optional = Some(0);
@@ -294,9 +294,9 @@ while let Some(i) = optional {
 }
 ```
 
-### 特征
+### <span class="translation-source-anchor" id="traits"></span>特征
 
-为某个类型创建新方法
+为类型创建新方法
 
 ```rust
 trait AppendBar {
@@ -314,7 +314,7 @@ let s = s.append_bar();
 println!("s: {}", s);
 ```
 
-### 测试
+### <span class="translation-source-anchor" id="tests"></span>测试
 
 ```rust
 #[cfg(test)]
@@ -328,11 +328,11 @@ mod tests {
 }
 ```
 
-### 线程
+### <span class="translation-source-anchor" id="threading"></span>线程处理
 
-#### Arc
+#### <span class="translation-source-anchor" id="arc"></span>弧形
 
-Arc 可以使用 Clone 创建对象的更多引用，并将它们传递给线程。当指向某个值的最后一个引用指针超出作用域时，该变量就会被丢弃。
+Arc 可以使用 Clone 创建更多指向对象的引用，并将这些引用传递给线程。当指向某个值的最后一个引用指针超出作用域时，该变量就会被丢弃。
 
 ```rust
 use std::sync::Arc;
@@ -345,9 +345,9 @@ for _ in 0..10 {
 }
 ```
 
-#### 线程
+#### <span class="translation-source-anchor" id="threads"></span>线程
 
-在这种情况下，我们会向线程传递一个它可以修改的变量。
+在这种情况下，我们会传递一个线程能够修改的变量给它
 
 ```rust
 fn main() {
@@ -368,25 +368,25 @@ fn main() {
 ```
 
 
-### 安全要点
+### <span class="translation-source-anchor" id="security-essentials"></span>安全基础知识
 
-Rust 默认提供强大的内存安全保证，但你仍可能通过 `unsafe` 代码、依赖项问题或逻辑错误引入严重漏洞。以下迷你速查表汇总了在对 Rust 软件进行攻防安全审查时最常用到的基础功能。有关其他语言专用工具，请参阅 [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust)。
+Rust 默认提供强大的内存安全保证，但你仍可能通过 `unsafe` 代码、依赖项问题或逻辑错误引入严重漏洞。以下迷你速查表汇总了在对 Rust 软件进行攻防安全审查时最常用到的基本机制。有关其他特定于语言的工具，请参阅 [代码审查工具](code-review-tools.md#rust)。
 
-#### 不安全代码与内存安全
+#### <span class="translation-source-anchor" id="unsafe-code--memory-safety"></span>不安全代码与内存安全
 
-`unsafe` 允许执行编译器无法证明其安全契约的操作；它**不会**关闭常规的借用检查或边界检查。如果不安全操作违反了其契约，就可能导致内存破坏，包括在作为安全 API 暴露的函数内部。<sup>[[3]](#references)</sup>
+`unsafe` 允许执行编译器无法证明其安全性的操作；它**不会**关闭常规借用检查或边界检查。如果不安全操作违反了其安全约定，就可能造成内存损坏，包括在作为安全 API 暴露的函数内部。<sup>[[3]](#references)</sup>
 
-进行源码审查时，请找出未经检查的操作，并追踪攻击者可控的指针和长度如何从公开调用者传入：<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+审查源代码时，请找出未经检查的操作，并从其公开调用方追踪由攻击者控制的指针和长度：<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 ```bash
 rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|extern "C"' src
 ```
 
-* 对于 `slice::from_raw_parts`，证明指针非空且对齐，**整个**已初始化范围都位于同一个有效分配中，并且返回的 slice 不会比该分配存活得更久。即使长度为零，slice 也不能使用空指针。
-* 对于 `Vec::set_len`，证明新长度不超过实际容量，并且每个新暴露的元素都已初始化。追踪分配大小和任何复制数量；`with_capacity` 不会初始化元素。
-* 检查每个 `Send` 或 `Sync` 的 `unsafe impl`，以及每个 FFI 函数签名是否符合对安全调用者所承诺的不变量。`#![forbid(unsafe_code)]` 会拒绝 crate 中的 unsafe 代码；`#![deny(unsafe_op_in_unsafe_fn)]` 则要求在 unsafe 函数**内部**显式使用 unsafe 块，而不是禁止 unsafe 代码。后一个 lint 在 Rust 2024 中默认会发出警告。<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
+* 对于 `slice::from_raw_parts`，请证明指针非空且对齐，**整个**已初始化范围都位于同一块仍有效的分配中，并且返回的切片不会比该分配存活得更久。即使长度为零，切片也不能使用空指针。
+* 对于 `Vec::set_len`，请证明新长度不超过实际容量，并且每个新暴露的元素都已初始化。追踪分配大小和任何复制计数；`with_capacity` 不会初始化元素。
+* 检查每个 `unsafe impl` 的 `Send` 或 `Sync`，以及每个 FFI 签名是否符合对安全调用方承诺的不变量。`#![forbid(unsafe_code)]` 会禁止 crate 中的 unsafe 代码；`#![deny(unsafe_op_in_unsafe_fn)]` 则要求在 unsafe 函数**内部**显式使用 unsafe 块，而不是禁止 unsafe 代码。后一条 lint 在 Rust 2024 中默认会发出警告。<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
-使用 raw pointers 导致的溢出示例：
+使用裸指针造成的溢出示例：
 ```rust
 use std::ptr;
 
@@ -400,37 +400,37 @@ fn vuln_copy(src: &[u8]) -> Vec<u8> {
     dst
 }
 ```
-长度超过 `dst.capacity()` 的输入会违反上例中的复制边界和 `set_len` 契约。为目标 allocator 添加一个输入超长的测试，然后在 Miri 下运行。Miri 会检查已执行路径中的未定义行为，但不受支持的外部调用可能导致它无法测试 FFI 边界。<sup>[[5]](#references)[[6]](#references)</sup>
+长度超过 `dst.capacity()` 的输入会同时违反复制边界和上例中的 `set_len` 契约。针对目标分配器添加一个输入过大的测试，然后在 Miri 下运行。Miri 会检查已执行路径中是否存在未定义行为，但不受支持的外部调用可能导致它无法检验 FFI 边界。<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 rustup +nightly component add miri
 cargo +nightly miri test
 ```
 
-#### 使用 RustSec / cargo-audit 审计依赖项
+#### <span class="translation-source-anchor" id="auditing-dependencies-with-rustsec--cargo-audit"></span>使用 RustSec / cargo-audit 审计依赖项
 
-现实中的大多数 Rust 漏洞都存在于第三方 crate 中。可以在本地查询 RustSec advisory DB（由社区维护）：<sup>[[1]](#references)</sup>
+现实中的大多数 Rust 漏洞都存在于第三方 crate 中。RustSec 公告数据库（由社区维护）可以在本地查询：<sup>[[1]](#references)</sup>
 ```bash
 cargo install cargo-audit
 cargo audit              # flags vulnerable versions listed in Cargo.lock
 ```
 将其集成到 CI 中，并在出现 `--deny warnings` 时使构建失败。
 
-`cargo deny check advisories` 提供类似功能，还可检查许可证和禁用列表。
+`cargo deny check advisories` 提供类似功能，还能检查许可证和禁用列表。
 
-#### 使用 cargo-tarpaulin 进行代码覆盖率检查
+#### <span class="translation-source-anchor" id="code-coverage-with-cargo-tarpaulin"></span>使用 cargo-tarpaulin 进行代码覆盖率统计
 
-`cargo tarpaulin` 是 Cargo 构建系统的代码覆盖率报告工具.
+`cargo tarpaulin` 是 Cargo 构建系统的代码覆盖率报告工具
 
 ```bash
 cargo binstall cargo-tarpaulin
 cargo tarpaulin              # no options are required, if no root directory is defined Tarpaulin will run in the current working directory.
 ```
-在 Linux 上，Tarpaulin 默认的 tracing 后端仍是 Ptrace，且仅适用于 x86_64 处理器。可以通过 `--engine llvm` 将其切换为 llvm coverage instrumentation。对于 Mac 和 Windows，这是默认的收集方式。
+在 Linux 上，Tarpaulin 默认的跟踪后端仍为 Ptrace，且仅适用于 x86_64 处理器。可通过 `--engine llvm` 将其改为 LLVM 覆盖率插桩。在 Mac 和 Windows 上，这是默认的收集方式。
 
-#### 使用 cargo-vet 验证供应链
+#### <span class="translation-source-anchor" id="supply-chain-verification-with-cargo-vet"></span>使用 cargo-vet 验证供应链
 
-`cargo vet` 会根据配置的审计标准，使用本地审计、受信任的导入或显式豁免来检查依赖项。`cargo vet init` 会创建 `supply-chain/` 元数据，并豁免现有的、未经审计的依赖项，因此，初次检查通过**并不**意味着每个 crate 都经过了审查。检查这些豁免项，并使用 `cargo vet suggest` 逐一处理；`--locked` 可避免刷新导入的审计集。<sup>[[8]](#references)</sup>
+`cargo vet` 会依据配置的审计标准，通过本地审计、可信导入或明确豁免来检查依赖项。`cargo vet init` 会创建 `supply-chain/` 元数据，并豁免现有的未审计依赖项， 因此，初次检查通过**并不**意味着每个 crate 都经过了审查。检查各项豁免，并使用 `cargo vet suggest` 逐一处理；`--locked` 可避免刷新导入的审计集合。<sup>[[8]](#references)</sup>
 
 ```bash
 cargo install cargo-vet
@@ -439,28 +439,31 @@ cargo vet suggest
 cargo vet --locked
 ```
 
-#### 对 API surface 进行 Fuzzing（cargo-fuzz）
+#### <span class="translation-source-anchor" id="fuzzing-your-api-surface-cargo-fuzz"></span>模糊测试你的 API 表面（cargo-fuzz）
 
-Fuzz target 使用生成的输入测试 API，可暴露 panic 和内存安全故障。生成的 target 位于 `fuzz/fuzz_targets/`；运行前，将其默认主体替换为对待审查 API 的调用。<sup>[[9]](#references)</sup>
+模糊测试目标会使用生成的输入调用 API，从而发现 panic 和内存安全问题。生成的目标位于 `fuzz/fuzz_targets/` 下；运行前，请将其默认函数体替换为对待审查 API 的调用。<sup>[[9]](#references)</sup>
 ```bash
 cargo install cargo-fuzz
 cargo fuzz init              # creates fuzz/fuzz_targets/
 cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
-将 fuzz target 添加到你的仓库，并在流水线中运行它。
+将模糊测试目标加入代码仓库，并在流水线中运行。
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [RustSec Advisory Database](https://rustsec.org)
-- [2] [Cargo-vet：“审计你的 Rust 依赖项”](https://mozilla.github.io/cargo-vet/)
-- [3] [The Rust Programming Language：不安全 Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
-- [4] [Rust std：slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
-- [5] [Rust std：Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
-- [6] [Miri README](https://github.com/rust-lang/miri/blob/master/README.md)
+- [1] [RustSec 公告数据库](https://rustsec.org)
+- [2] [Cargo-vet：《审计你的 Rust 依赖项》](https://mozilla.github.io/cargo-vet/)
+- [3] [《Rust 程序设计语言》：不安全 Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
+- [4] [Rust 标准库：slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
+- [5] [Rust 标准库：Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
+- [6] [Miri 自述文件](https://github.com/rust-lang/miri/blob/master/README.md)
 - [7] [Rust 2024：unsafe_op_in_unsafe_fn 警告](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html)
 - [8] [Cargo Vet 命令](https://mozilla.github.io/cargo-vet/commands.html)
-- [9] [Rust Fuzz Book：cargo-fuzz 教程](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
-- [10] [The Rust Programming Language：Box 和递归类型](https://doc.rust-lang.org/book/ch15-01-box.html)
-- [11] [The Rust Programming Language：if let](https://doc.rust-lang.org/book/ch06-03-if-let.html)
+- [9] [Rust 模糊测试手册：cargo-fuzz 教程](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
+- [10] [《Rust 程序设计语言》：Box 和递归类型](https://doc.rust-lang.org/book/ch15-01-box.html)
+- [11] [《Rust 程序设计语言》：if let](https://doc.rust-lang.org/book/ch06-03-if-let.html)
+
 - [12] [Rust 2024：不安全 extern 块](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
 {{#include ../banners/hacktricks-training.md}}

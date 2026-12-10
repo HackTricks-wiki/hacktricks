@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>源代码审查 / SAST 工具
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>指南和工具列表
 
@@ -106,7 +106,7 @@ Project Glasswing 等大型防御计划也体现了前沿模型在漏洞发现�
 
 这通常会产生数量更少但**信号更强的分诊候选项**；在大型代码仓库中尤其有用，因为瓶颈通常在分析人员的分诊时间，而非原始发现数量。
 
-如需了解确定性的逐文件覆盖、移动端入口点任务流、内核模式审计，以及针对特定工具之外的证据门控验证，请参阅 [AI 辅助源代码审查与漏洞验证](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review)。
+如需了解确定性的逐文件覆盖、移动端入口点任务流、内核模式审计，以及针对特定工具之外的证据门控验证，请参阅 [AI 辅助源代码审查与漏洞验证](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review)。
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>使用 `vvaharness` 的快速入门示例
 
@@ -133,7 +133,7 @@ vvaharness scan --repo /path/to/target --application-id 12345
 
 | 类别     | 语言                                                                                             |
 | ------------ | ----------------------------------------------------------------------------------------------------- |
-| 正式发布           | C# · Go · Java · JavaScript · JSX · JSON · PHP · Python · Ruby · Scala · Terraform · TypeScript · TSX |
+| 正式发布           | C#语言 · Go语言 · Java语言 · JavaScript语言 · JSX · JSON · PHP语言 · Python语言 · Ruby语言 · Scala语言 · Terraform · TypeScript语言 · TSX |
 | 测试版         | Kotlin · Rust                                                                                         |
 | 实验性 | Bash · C · C++ · Clojure · Dart · Dockerfile · Elixir · HTML · Julia · Jsonnet · Lisp ·               |
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-运行 `semgrep scan --config flask-shell.yml /path/to/repo`。将这两种模式替换为目标应用程序实际使用的输入和执行 API，然后检查每条命中结果，确认其可达性以及是否经过真实验证。Semgrep Community Edition 不会跨文件追踪，因此扫描结果干净并不能排除流经其他文件中封装器的情况；请单独检查这些情况，或使用跨文件分析器。<sup>[[17]](#references)[[20]](#references)</sup>确认存在汇后，若要了解载荷行为，请参阅[命令注入](../../pentesting-web/command-injection.md)。
+运行 `semgrep scan --config flask-shell.yml /path/to/repo`。将这两种模式替换为目标应用程序实际使用的输入和执行 API，然后检查每条命中结果，确认其可达性以及是否经过真实验证。Semgrep Community Edition 不会跨文件追踪，因此结果干净并不能排除数据流经由另一个文件中的包装函数；请单独审查这些情况，或使用跨文件分析器。<sup>[[17]](#references)[[20]](#references)</sup>确认存在接收点后，若要了解载荷行为，请参阅[命令注入](../pentesting-web/command-injection.md)。
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -356,7 +356,7 @@ snyk iac test
 
 你也可以使用 [**snyk VSCode 扩展**](https://marketplace.visualstudio.com/items?itemName=snyk-security.snyk-vulnerability-scanner) 在 VSCode 中查看分析结果。
 
-### [Insider](https://github.com/insidersec/insider)
+### <span class="translation-source-anchor" id="insider"></span>[内幕人士](https://github.com/insidersec/insider)
 
 它是**开源的**，但看起来**已无人维护**。
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-有关不安全代码审查和可复现的 Miri 检查，请参阅 [Rust 基础知识](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety)。
+有关不安全代码审查和可复现的 Miri 检查，请参阅 [Rust 基础知识](rust-basics.md#unsafe-code--memory-safety)。
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep：静态分析与规则编写术语表](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI：代码测试](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI：测试](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
