@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>सोर्स कोड समीक्षा / SAST टूल
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>मार्गदर्शन और टूल की सूचियाँ
 
@@ -106,7 +106,7 @@ Project Glasswing जैसी बड़े पैमाने की रक्�
 
 इससे आम तौर पर **अधिक उपयोगी ट्रायेज़ उम्मीदवार** कम संख्या में मिलते हैं। यह बड़े रिपॉज़िटरी में विशेष रूप से उपयोगी है, जहाँ बाधा कच्चे निष्कर्षों की संख्या नहीं, बल्कि विश्लेषकों का ट्रायेज़ समय होता है।
 
-नियतात्मक फ़ाइल-दर-फ़ाइल कवरेज, मोबाइल एंट्री-पॉइंट टास्कफ़्लो, कर्नेल पैटर्न ऑडिट और किसी विशिष्ट टूल से आगे साक्ष्य-आधारित सत्यापन के लिए, [AI-सहायता प्राप्त स्रोत समीक्षा और वल्नरेबिलिटी सत्यापन](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review) देखें।
+नियतात्मक फ़ाइल-दर-फ़ाइल कवरेज, मोबाइल एंट्री-पॉइंट टास्कफ़्लो, कर्नेल पैटर्न ऑडिट और किसी विशिष्ट टूल से आगे साक्ष्य-आधारित सत्यापन के लिए, [AI-सहायता प्राप्त स्रोत समीक्षा और वल्नरेबिलिटी सत्यापन](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review) देखें।
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>`vvaharness` के साथ त्वरित शुरुआत का उदाहरण
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-`semgrep scan --config flask-shell.yml /path/to/repo` चलाएँ। दोनों पैटर्न को लक्ष्य एप्लिकेशन के वास्तविक इनपुट और निष्पादन API से बदलें, फिर पहुँच-योग्यता और वास्तविक सत्यापन के लिए प्रत्येक परिणाम की जाँच करें। Semgrep Community Edition फ़ाइलों के पार ट्रेस नहीं करता, इसलिए साफ़ परिणाम यह साबित नहीं करता कि दूसरी फ़ाइल के रैपरों से होकर कोई प्रवाह नहीं जाता; उनकी अलग से समीक्षा करें या इंटरफ़ाइल विश्लेषक का उपयोग करें।<sup>[[17]](#references)[[20]](#references)</sup> सिंक की पुष्टि के बाद पेलोड के व्यवहार के लिए, [कमांड इंजेक्शन](../../pentesting-web/command-injection.md) देखें।
+`semgrep scan --config flask-shell.yml /path/to/repo` चलाएँ। दोनों पैटर्न को लक्ष्य एप्लिकेशन के वास्तविक इनपुट और निष्पादन API से बदलें, फिर पहुँच-योग्यता और वास्तविक सत्यापन के लिए प्रत्येक परिणाम की जाँच करें। Semgrep Community Edition फ़ाइलों के पार ट्रेस नहीं करता, इसलिए साफ़ परिणाम से यह साबित नहीं होता कि किसी दूसरी फ़ाइल के रैपर के ज़रिए प्रवाह नहीं हो रहा है; उनकी अलग से समीक्षा करें या इंटरफ़ाइल एनालाइज़र का उपयोग करें।<sup>[[17]](#references)[[20]](#references)</sup> किसी सिंक की पुष्टि करने के बाद पेलोड के व्यवहार के लिए, [कमांड इंजेक्शन](../pentesting-web/command-injection.md) देखें।
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-असुरक्षित कोड की समीक्षा और दोहराए जा सकने वाले Miri जाँचों के लिए, [Rust की मूल बातें](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety) देखें।
+असुरक्षित कोड की समीक्षा और दोहराए जा सकने वाले Miri जाँचों के लिए, [Rust की मूल बातें](rust-basics.md#unsafe-code--memory-safety) देखें।
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: स्थिर विश्लेषण और नियम-लेखन शब्दावली](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: कोड परीक्षण](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: परीक्षण](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}

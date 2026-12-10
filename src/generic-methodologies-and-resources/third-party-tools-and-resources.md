@@ -98,6 +98,8 @@ OWASP फ़र्मवेयर-परीक्षण पद्धति: [htt
 
 फ़र्मवेयर एमुलेशन: FIRMADYNE (https://github.com/firmadyne/firmadyne/) Linux-आधारित फ़र्मवेयर के एमुलेशन और डायनेमिक विश्लेषण को स्वचालित करने वाला एक प्लेटफ़ॉर्म है।
 
+भाषा-विशिष्ट [सोर्स-कोड समीक्षा और SAST वर्कफ़्लो](code-review-tools.md#multi-language-tools) के लिए, इस विभिन्न सतहों की संसाधन सूची के बजाय समर्पित अध्याय का उपयोग करें।
+
 ## <span class="translation-source-anchor" id="other"></span>अन्य
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)

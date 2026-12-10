@@ -207,7 +207,7 @@ def fav_hash(url):
 - [https://crt.sh/](https://crt.sh/)
 - [https://sslmate.com/certspotter/](https://sslmate.com/certspotter/)
 - [https://search.censys.io/](https://search.censys.io/)
-- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
+- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**अराजकता-क्लाइंट**](https://github.com/projectdiscovery/chaos-client)
 
 ### <span class="translation-source-anchor" id="mail-dmarc-information"></span>ईमेल DMARC जानकारी
 
@@ -710,7 +710,7 @@ _ध्यान दें कि जो टूल नियमित Google ब
 
 अगर आपको पता चलता है कि कंपनी के पास **ओपन-सोर्स कोड** है, तो आप उसका **विश्लेषण** कर सकते हैं और उसमें **कमज़ोरियाँ** ढूँढ़ सकते हैं।
 
-**भाषा के आधार पर** अलग-अलग **टूल** उपलब्ध हैं; [सोर्स-कोड समीक्षा टूल](../../network-services-pentesting/pentesting-web/code-review-tools.md) की सूची देखें।
+**भाषा के आधार पर** अलग-अलग **टूल** उपलब्ध हैं; [सोर्स-कोड समीक्षा टूल](../code-review-tools.md) की सूची देखें।
 
 कुछ मुफ़्त सेवाएँ भी हैं जो आपको **सार्वजनिक रिपॉज़िटरी स्कैन** करने देती हैं, जैसे:
 

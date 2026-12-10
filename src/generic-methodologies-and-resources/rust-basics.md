@@ -1,14 +1,14 @@
-# Rust की मूल बातें
+# <span class="translation-source-anchor" id="rust-basics"></span>रस्ट की मूल बातें
 
 {{#include ../banners/hacktricks-training.md}}
 
-### Variables का Ownership
+### <span class="translation-source-anchor" id="ownership-of-variables"></span>वेरिएबल का स्वामित्व
 
-Memory को ownership की एक प्रणाली के ज़रिए manage किया जाता है, जिसके निम्नलिखित rules को compiler compile time पर जाँचता है:
+मेमोरी का प्रबंधन स्वामित्व की एक प्रणाली के माध्यम से किया जाता है, जिसके निम्नलिखित नियमों की जाँच कंपाइलर कंपाइल करते समय करता है:
 
-1. Rust में हर value का एक variable होता है, जिसे उसका owner कहा जाता है।
-2. एक समय में केवल एक ही owner हो सकता है।
-3. जब owner का scope समाप्त होता है, तो value drop हो जाएगी।
+1. रस्ट में हर मान का एक वेरिएबल होता है, जिसे उसका स्वामी कहा जाता है।
+2. एक समय में केवल एक ही स्वामी हो सकता है।
+3. जब स्वामी का स्कोप समाप्त हो जाता है, तो मान हटा दिया जाता है।
 
 ```rust
 fn main() {
@@ -24,9 +24,9 @@ fn main() {
 
 
 
-### Generic Types
+### <span class="translation-source-anchor" id="generic-types"></span>जेनेरिक प्रकार
 
-ऐसा struct बनाएँ, जिसके एक मान का type कुछ भी हो सकता है.
+ऐसा स्ट्रक्ट बनाएँ, जिसके किसी एक मान का प्रकार कुछ भी हो सकता है
 
 ```rust
 struct Wrapper<T> {
@@ -43,9 +43,9 @@ Wrapper::new(42).value
 Wrapper::new("Foo").value, "Foo"
 ```
 
-### Option, Some & None
+### <span class="translation-source-anchor" id="option-some--none"></span>Option, Some और None
 
-Option टाइप का अर्थ है कि वैल्यू Some (कुछ मौजूद है) या None हो सकती है:
+Option प्रकार का अर्थ है कि मान Some प्रकार का हो सकता है (कुछ मौजूद है) या None:
 
 ```rust
 pub enum Option<T> {
@@ -54,11 +54,12 @@ pub enum Option<T> {
 }
 ```
 
-आप Option की value जाँचने के लिए `is_some()` या `is_none()` जैसे functions का उपयोग कर सकते हैं।
+Option का मान जाँचने के लिए आप `is_some()` या `is_none()` जैसे फ़ंक्शन इस्तेमाल कर सकते हैं।
 
-### Result, Ok & Err
 
-errors लौटाने और आगे propagate करने के लिए उपयोग किया जाता है
+### <span class="translation-source-anchor" id="result-ok--err"></span>Result, Ok और Err
+
+त्रुटियाँ लौटाने और आगे भेजने के लिए इस्तेमाल किया जाता है
 
 ```rust
 pub enum Result<T, E> {
@@ -67,14 +68,15 @@ pub enum Result<T, E> {
 }
 ```
 
-आप result की value जाँचने के लिए `is_ok()` या `is_err()` जैसे functions का उपयोग कर सकते हैं।
+रिज़ल्ट का मान जाँचने के लिए आप `is_ok()` या `is_err()` जैसे फ़ंक्शन इस्तेमाल कर सकते हैं
 
-`Option` enum का उपयोग उन स्थितियों में करना चाहिए जहाँ कोई value मौजूद न भी हो सकती है (`None`)।
-`Result` enum का उपयोग उन स्थितियों में करना चाहिए जहाँ आप कुछ ऐसा करते हैं जिसमें गड़बड़ी हो सकती है।
+`Option` enum का इस्तेमाल उन स्थितियों में किया जाना चाहिए जहाँ कोई मान मौजूद न भी हो सकता है (`None`)।
+ `Result` enum का इस्तेमाल उन स्थितियों में किया जाना चाहिए जहाँ आप कुछ ऐसा करते हैं जो गड़बड़ा सकता है
 
-### Macros
 
-Macros functions से अधिक शक्तिशाली होते हैं, क्योंकि वे आपके मैन्युअल रूप से लिखे गए code से अधिक code उत्पन्न करने के लिए expand होते हैं। उदाहरण के लिए, function signature में function के parameters की संख्या और type घोषित करना आवश्यक है। दूसरी ओर, macros parameters की बदलती संख्या ले सकते हैं: हम `println!("hello")` को एक argument के साथ या `println!("hello {}", name)` को दो arguments के साथ call कर सकते हैं। साथ ही, compiler द्वारा code का अर्थ समझने से पहले macros expand होते हैं, इसलिए कोई macro, उदाहरण के लिए, किसी दिए गए type पर trait implement कर सकता है। कोई function ऐसा नहीं कर सकता, क्योंकि उसे runtime पर call किया जाता है और trait को compile time पर implement करना आवश्यक है।
+### <span class="translation-source-anchor" id="macros"></span>मैक्रो
+
+मैक्रो फ़ंक्शन से अधिक शक्तिशाली होते हैं, क्योंकि वे आपके हाथ से लिखे कोड से अधिक कोड बनाने के लिए उसका विस्तार करते हैं। उदाहरण के लिए, फ़ंक्शन सिग्नेचर में फ़ंक्शन के पैरामीटरों की संख्या और प्रकार घोषित करना ज़रूरी है। दूसरी ओर, मैक्रो पैरामीटरों की बदलती हुई संख्या ले सकते हैं: हम `println!("hello")` को एक आर्ग्युमेंट के साथ या `println!("hello {}", name)` को दो आर्ग्युमेंट के साथ कॉल कर सकते हैं। इसके अलावा, कंपाइलर द्वारा कोड का अर्थ समझने से पहले मैक्रो का विस्तार किया जाता है, इसलिए मैक्रो, उदाहरण के लिए, दिए गए प्रकार पर किसी ट्रेट को लागू कर सकता है। फ़ंक्शन ऐसा नहीं कर सकता, क्योंकि उसे रनटाइम पर कॉल किया जाता है, जबकि ट्रेट को कंपाइल-टाइम पर लागू करना पड़ता है।
 
 ```rust
 macro_rules! my_macro {
@@ -101,7 +103,7 @@ mod macros {
 }
 ```
 
-### इटरेट करें
+### <span class="translation-source-anchor" id="iterate"></span>इटरेट करें
 
 ```rust
 // Iterate through a vector
@@ -120,9 +122,9 @@ for key in map.keys() {
 for value in map.values() {
 ```
 
-### रिकर्सिव Box
+### <span class="translation-source-anchor" id="recursive-box"></span>रिकर्सिव बॉक्स
 
-एक recursive enum को indirection की आवश्यकता होती है, ताकि उसका आकार compile time पर ज्ञात हो; `List` को सीधे `List` के अंदर स्टोर करने पर compilation नहीं होता।<sup>[[10]](#references)</sup>
+रिकर्सिव enum को indirection की ज़रूरत होती है, ताकि कंपाइल-टाइम पर उसका आकार ज्ञात हो; `List` को सीधे `List` के अंदर रखने से कोड कंपाइल नहीं होता।<sup>[[10]](#references)</sup>
 
 ```rust
 enum List {
@@ -137,9 +139,9 @@ fn main() {
 }
 ```
 
-### शर्तीय कथन
+### <span class="translation-source-anchor" id="conditionals"></span>शर्त-आधारित अनुरोध
 
-#### if
+#### <span class="translation-source-anchor" id="if"></span>यदि
 
 ```rust
 let n = 5;
@@ -152,7 +154,7 @@ if n < 0 {
 }
 ```
 
-#### match
+#### <span class="translation-source-anchor" id="match"></span>मैच
 
 ```rust
 match number {
@@ -177,7 +179,7 @@ let binary = match boolean {
 };
 ```
 
-#### loop (अनंत)
+#### <span class="translation-source-anchor" id="loop-infinite"></span>लूप (अनंत)
 
 ```rust
 loop {
@@ -194,7 +196,7 @@ loop {
 }
 ```
 
-#### while
+#### <span class="translation-source-anchor" id="while"></span>जब तक
 
 ```rust
 let mut n = 1;
@@ -210,7 +212,7 @@ while n < 101 {
 }
 ```
 
-#### for
+#### <span class="translation-source-anchor" id="for"></span>के लिए
 
 ```rust
 for n in 1..101 {
@@ -260,9 +262,9 @@ for name in names.iter_mut() {
 }
 ```
 
-#### if let
+#### <span class="translation-source-anchor" id="if-let"></span>यदि let
 
-`Some` से match करके उसकी अंदरूनी value को bind करें; एक सामान्य variable pattern `Some` और `None` दोनों से match करता है, इसलिए `else` branch कभी नहीं चलेगी।<sup>[[11]](#references)</sup>
+इसके अंदर का मान बाँधने के लिए `Some` से मिलान करें; एक साधारण वेरिएबल पैटर्न `Some` और `None` दोनों से मेल खाता है, इसलिए `else` शाखा कभी नहीं चलेगी।<sup>[[11]](#references)</sup>
 
 ```rust
 let optional_word = Some(String::from("rustlings"));
@@ -273,7 +275,7 @@ if let Some(word) = optional_word {
 }
 ```
 
-#### while let
+#### <span class="translation-source-anchor" id="while-let"></span>जब तक let
 
 ```rust
 let mut optional = Some(0);
@@ -292,9 +294,9 @@ while let Some(i) = optional {
 }
 ```
 
-### Traits
+### <span class="translation-source-anchor" id="traits"></span>ट्रेट्स
 
-किसी type के लिए एक नया method बनाएँ
+किसी प्रकार के लिए एक नई मेथड बनाएँ
 
 ```rust
 trait AppendBar {
@@ -312,7 +314,7 @@ let s = s.append_bar();
 println!("s: {}", s);
 ```
 
-### परीक्षण
+### <span class="translation-source-anchor" id="tests"></span>परीक्षण
 
 ```rust
 #[cfg(test)]
@@ -326,11 +328,11 @@ mod tests {
 }
 ```
 
-### Threading
+### <span class="translation-source-anchor" id="threading"></span>थ्रेडिंग
 
-#### Arc
+#### <span class="translation-source-anchor" id="arc"></span>चाप
 
-Arc, ऑब्जेक्ट के और references बनाने के लिए Clone का उपयोग कर सकता है, ताकि उन्हें threads में भेजा जा सके। जब किसी value का आखिरी reference pointer scope से बाहर हो जाता है, तो variable drop हो जाता है।
+किसी ऑब्जेक्ट के और संदर्भ बनाकर उन्हें थ्रेड्स में भेजने के लिए Arc, Clone का उपयोग कर सकता है। जब किसी मान का अंतिम संदर्भ-पॉइंटर स्कोप से बाहर हो जाता है, तो वेरिएबल ड्रॉप हो जाता है।
 
 ```rust
 use std::sync::Arc;
@@ -343,9 +345,9 @@ for _ in 0..10 {
 }
 ```
 
-#### Threads
+#### <span class="translation-source-anchor" id="threads"></span>थ्रेड्स
 
-इस मामले में, हम thread को एक variable पास करेंगे, जिसे वह बदल सकेगा.
+इस मामले में हम थ्रेड को ऐसा वेरिएबल देंगे जिसे वह संशोधित कर सके
 
 ```rust
 fn main() {
@@ -366,25 +368,25 @@ fn main() {
 ```
 
 
-### सुरक्षा संबंधी आवश्यक बातें
+### <span class="translation-source-anchor" id="security-essentials"></span>सुरक्षा की मूल बातें
 
-Rust डिफ़ॉल्ट रूप से memory safety की मजबूत गारंटी देता है, लेकिन `unsafe` code, dependencies से जुड़ी समस्याओं या logic की गलतियों के ज़रिए अब भी गंभीर vulnerabilities आ सकती हैं। इस छोटी cheatsheet में वे primitives दिए गए हैं जिनका Rust software की offensive या defensive security review के दौरान आप सबसे अधिक उपयोग करेंगे। अन्य language-specific tooling के लिए [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust) देखें।
+Rust डिफ़ॉल्ट रूप से मेमोरी-सुरक्षा की मज़बूत गारंटियाँ देता है, लेकिन फिर भी `unsafe` कोड, निर्भरता संबंधी समस्याओं या लॉजिक की गलतियों के ज़रिए गंभीर कमज़ोरियाँ आ सकती हैं। यह छोटी चीटशीट उन प्रिमिटिव्स का संकलन करती है जिनका Rust सॉफ़्टवेयर की आक्रामक या रक्षात्मक सुरक्षा समीक्षाओं के दौरान आप सबसे अधिक उपयोग करेंगे। अन्य भाषा-विशिष्ट टूलिंग के लिए, [कोड समीक्षा के टूल](code-review-tools.md#rust) देखें।
 
-#### unsafe code और memory safety
+#### <span class="translation-source-anchor" id="unsafe-code--memory-safety"></span>असुरक्षित कोड और मेमोरी सुरक्षा
 
-`unsafe` ऐसे operations की अनुमति देता है जिनके safety contracts को compiler साबित नहीं कर सकता; यह सामान्य borrow या bounds checks को **बंद नहीं** करता। जब कोई unsafe operation अपने contract का उल्लंघन करता है, तब memory corruption संभव हो जाता है—इसमें safe API के रूप में उपलब्ध function के भीतर होने वाला उल्लंघन भी शामिल है।<sup>[[3]](#references)</sup>
+`unsafe` उन कार्रवाइयों की अनुमति देता है जिनकी सुरक्षा-संबंधी शर्तों को कंपाइलर सत्यापित नहीं कर सकता; यह सामान्य borrow या bounds जाँचों को **बंद नहीं** करता। जब कोई असुरक्षित कार्रवाई अपनी शर्तों का उल्लंघन करती है, तो मेमोरी करप्शन संभव हो जाता है—इसमें किसी सुरक्षित API के रूप में उपलब्ध फ़ंक्शन के भीतर ऐसा होना भी शामिल है।<sup>[[3]](#references)</sup>
 
-Source review के दौरान, unchecked operations खोजें और उनके public callers से attacker-controlled pointers और lengths को trace करें:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+स्रोत कोड की समीक्षा करते समय, बिना जाँच वाली कार्रवाइयों को खोजें और सार्वजनिक कॉलर से नियंत्रित होने वाले पॉइंटर्स और लंबाइयों का पता लगाएँ:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 ```bash
 rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|extern "C"' src
 ```
 
-* `slice::from_raw_parts` के लिए साबित करें कि pointer non-null और aligned है, **पूरी** initialized range एक ही live allocation में है, और लौटाई गई slice उस allocation से अधिक समय तक जीवित नहीं रह सकती। zero-length slice के लिए भी null pointer का उपयोग नहीं किया जा सकता।
-* `Vec::set_len` के लिए साबित करें कि नई length वास्तविक capacity के भीतर है और हर नया उजागर किया गया element initialized था। Allocation size और किसी भी copy count—दोनों का पता लगाएँ; `with_capacity` elements को initialize नहीं करता।
-* प्रत्येक `unsafe impl` of `Send` या `Sync` और हर FFI signature को उन invariants के विरुद्ध जाँचें जिनका safe callers से वादा किया गया है। `#![forbid(unsafe_code)]` किसी crate में unsafe code को अस्वीकार करता है; इसके बजाय `#![deny(unsafe_op_in_unsafe_fn)]` unsafe functions **के अंदर** explicit unsafe blocks अनिवार्य करता है, unsafe code पर प्रतिबंध नहीं लगाता। Rust 2024 में बाद वाला lint डिफ़ॉल्ट रूप से चेतावनी देता है।<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
+* `slice::from_raw_parts` के लिए, साबित करें कि पॉइंटर नॉन-नल और सही अलाइनमेंट पर है, पूरा **आरंभित** रेंज एक ही जीवित एलोकेशन में है, और लौटाया गया स्लाइस उस एलोकेशन से अधिक समय तक जीवित नहीं रह सकता। शून्य लंबाई वाला स्लाइस भी नल पॉइंटर का उपयोग नहीं कर सकता।
+* `Vec::set_len` के लिए, साबित करें कि नई लंबाई वास्तविक क्षमता के भीतर है और हर नया उजागर किया गया एलिमेंट आरंभित था। एलोकेशन का आकार और कॉपी की गई संख्या—दोनों का पता लगाएँ; `with_capacity` एलिमेंट्स को आरंभित नहीं करता।
+* हर `unsafe impl` `Send` या `Sync` के लिए, और प्रत्येक FFI सिग्नेचर के लिए, उन इनवेरिएंट्स की जाँच करें जिनका सुरक्षित कॉलर से वादा किया गया है। `#![forbid(unsafe_code)]` किसी क्रेट में unsafe कोड को अस्वीकार करता है; `#![deny(unsafe_op_in_unsafe_fn)]` इसके बजाय unsafe फ़ंक्शनों **के भीतर** स्पष्ट unsafe ब्लॉक्स आवश्यक करता है; यह unsafe कोड पर प्रतिबंध नहीं लगाता। बाद वाला लिंट Rust 2024 में डिफ़ॉल्ट रूप से चेतावनी देता है।<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
-Raw pointers से उत्पन्न overflow का उदाहरण:
+रॉ पॉइंटर्स से हुआ ओवरफ़्लो उदाहरण:
 ```rust
 use std::ptr;
 
@@ -398,37 +400,37 @@ fn vuln_copy(src: &[u8]) -> Vec<u8> {
     dst
 }
 ```
-ऊपर दिए गए उदाहरण में `dst.capacity()` से लंबा input, copy bound और `set_len` contract—दोनों का उल्लंघन करता है। Target allocator के लिए oversized input वाला एक test जोड़ें, फिर उसे Miri के तहत चलाएँ। Miri निष्पादित paths में undefined behavior की जाँच करता है, लेकिन unsupported foreign calls के कारण वह FFI boundary को exercise नहीं कर पाता।<sup>[[5]](#references)[[6]](#references)</sup>
+`dst.capacity()` से लंबा इनपुट, ऊपर दिए गए उदाहरण में कॉपी की सीमा और `set_len` के कॉन्ट्रैक्ट—दोनों का उल्लंघन करता है। लक्ष्य एलोकेटर के लिए बहुत बड़े इनपुट वाला एक टेस्ट जोड़ें, फिर उसे Miri के तहत चलाएँ। Miri निष्पादित पाथ में अपरिभाषित व्यवहार की जाँच करता है, लेकिन असमर्थित फ़ॉरेन कॉल उसे FFI सीमा का परीक्षण करने से रोक सकते हैं।<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 rustup +nightly component add miri
 cargo +nightly miri test
 ```
 
-#### RustSec / cargo-audit से dependencies का ऑडिट करना
+#### <span class="translation-source-anchor" id="auditing-dependencies-with-rustsec--cargo-audit"></span>RustSec / cargo-audit से डिपेंडेंसी का ऑडिट
 
-वास्तविक दुनिया की ज़्यादातर Rust vulnerabilities third-party crates में होती हैं। RustSec advisory DB (community-powered) को locally query किया जा सकता है:<sup>[[1]](#references)</sup>
+वास्तविक दुनिया की ज़्यादातर Rust भेद्यताएँ थर्ड-पार्टी क्रेट्स में होती हैं। RustSec सलाहकार डेटाबेस (समुदाय द्वारा संचालित) को स्थानीय रूप से क्वेरी किया जा सकता है:<sup>[[1]](#references)</sup>
 ```bash
 cargo install cargo-audit
 cargo audit              # flags vulnerable versions listed in Cargo.lock
 ```
-इसे CI में integrate करें और `--deny warnings` पर fail करें।
+इसे CI में एकीकृत करें और `--deny warnings` पर बिल्ड विफल करें।
 
-`cargo deny check advisories` समान functionality के साथ-साथ licence और ban-list checks भी प्रदान करता है।
+`cargo deny check advisories` समान कार्यक्षमता के साथ लाइसेंस और प्रतिबंध-सूची की जाँच भी देता है।
 
-#### cargo-tarpaulin से Code coverage
+#### <span class="translation-source-anchor" id="code-coverage-with-cargo-tarpaulin"></span>cargo-tarpaulin से कोड कवरेज
 
-`cargo tarpaulin` Cargo build system के लिए code coverage reporting tool है.
+`cargo tarpaulin` Cargo बिल्ड सिस्टम के लिए कोड कवरेज रिपोर्टिंग टूल है
 
 ```bash
 cargo binstall cargo-tarpaulin
 cargo tarpaulin              # no options are required, if no root directory is defined Tarpaulin will run in the current working directory.
 ```
-Linux पर, Tarpaulin का डिफ़ॉल्ट tracing backend अभी भी Ptrace है और यह केवल x86_64 processors पर काम करेगा। इसे `--engine llvm` के साथ llvm coverage instrumentation पर बदला जा सकता है। Mac और Windows के लिए, यह डिफ़ॉल्ट collection method है।
+Linux पर Tarpaulin का डिफ़ॉल्ट ट्रेसिंग बैकएंड अब भी Ptrace है और केवल x86_64 प्रोसेसर पर काम करता है। इसे `--engine llvm` के साथ llvm कवरेज इंस्ट्रूमेंटेशन में बदला जा सकता है। Mac और Windows पर, यही डिफ़ॉल्ट संग्रह विधि है।
 
-#### cargo-vet के साथ supply-chain verification
+#### <span class="translation-source-anchor" id="supply-chain-verification-with-cargo-vet"></span>cargo-vet से सप्लाई-चेन सत्यापन
 
-`cargo vet` configured audit criteria के अनुसार local audits, trusted imports या explicit exemptions का उपयोग करके dependencies की जाँच करता है। `cargo vet init` `supply-chain/` metadata बनाता है और मौजूदा unaudited dependencies को exempt करता है, इसलिए शुरुआत में check का pass होना **यह नहीं दर्शाता** कि हर crate की समीक्षा की गई है। Exemptions की जाँच करें और उन्हें हल करने के लिए `cargo vet suggest` का उपयोग करें; `--locked` imported audit sets को refresh होने से रोकता है।<sup>[[8]](#references)</sup>
+`cargo vet` स्थानीय ऑडिट, विश्वसनीय इम्पोर्ट या स्पष्ट छूटों के आधार पर कॉन्फ़िगर किए गए ऑडिट मानदंडों के विरुद्ध डिपेंडेंसी जाँचता है। `cargo vet init` `supply-chain/` मेटाडेटा बनाता है और मौजूदा, बिना ऑडिट की गई डिपेंडेंसी को छूट देता है, इसलिए शुरुआत में सफल होने वाली जाँच का अर्थ यह **नहीं** है कि हर क्रेट की समीक्षा की गई है। छूटों की जाँच करें और उन्हें हल करने के लिए `cargo vet suggest` का उपयोग करें; `--locked` इम्पोर्ट किए गए ऑडिट सेट को रीफ़्रेश होने से रोकता है।<sup>[[8]](#references)</sup>
 
 ```bash
 cargo install cargo-vet
@@ -437,28 +439,31 @@ cargo vet suggest
 cargo vet --locked
 ```
 
-#### अपने API surface की Fuzzing (cargo-fuzz)
+#### <span class="translation-source-anchor" id="fuzzing-your-api-surface-cargo-fuzz"></span>अपने API सतह की फ़ज़िंग (cargo-fuzz)
 
-Fuzz targets generated inputs के साथ API को exercise करते हैं और panics तथा memory-safety faults उजागर कर सकते हैं। Generated target `fuzz/fuzz_targets/` के अंतर्गत होता है; इसे चलाने से पहले इसके default body को review की जा रही API के call से बदलें।<sup>[[9]](#references)</sup>
+फ़ज़ टार्गेट जनरेट किए गए इनपुट से API का अभ्यास करते हैं और पैनिक तथा मेमोरी-सुरक्षा संबंधी दोष उजागर कर सकते हैं। जनरेट किया गया टार्गेट `fuzz/fuzz_targets/` के अंतर्गत होता है; चलाने से पहले उसके डिफ़ॉल्ट बॉडी को समीक्षा के अधीन API के कॉल से बदलें।<sup>[[9]](#references)</sup>
 ```bash
 cargo install cargo-fuzz
 cargo fuzz init              # creates fuzz/fuzz_targets/
 cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
-अपने repo में fuzz target जोड़ें और उसे अपने pipeline में चलाएँ।
+फ़ज़ टार्गेट को अपने रेपो में जोड़ें और उसे अपनी पाइपलाइन में चलाएँ।
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [RustSec Advisory Database](https://rustsec.org)
-- [2] [Cargo-vet: "अपनी Rust Dependencies का ऑडिट करना"](https://mozilla.github.io/cargo-vet/)
-- [3] [Rust प्रोग्रामिंग भाषा: Unsafe Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
-- [4] [Rust std: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
-- [5] [Rust std: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
+- [1] [RustSec सलाहकार डेटाबेस](https://rustsec.org)
+- [2] [Cargo-vet: "आपकी Rust निर्भरताओं का ऑडिट"](https://mozilla.github.io/cargo-vet/)
+- [3] [Rust प्रोग्रामिंग भाषा: असुरक्षित Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
+- [4] [Rust मानक लाइब्रेरी: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
+- [5] [Rust मानक लाइब्रेरी: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [6] [Miri README](https://github.com/rust-lang/miri/blob/master/README.md)
 - [7] [Rust 2024: unsafe_op_in_unsafe_fn चेतावनी](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html)
 - [8] [Cargo Vet कमांड](https://mozilla.github.io/cargo-vet/commands.html)
 - [9] [Rust Fuzz Book: cargo-fuzz ट्यूटोरियल](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
-- [10] [Rust प्रोग्रामिंग भाषा: Box और recursive types](https://doc.rust-lang.org/book/ch15-01-box.html)
+- [10] [Rust प्रोग्रामिंग भाषा: Box और रिकर्सिव प्रकार](https://doc.rust-lang.org/book/ch15-01-box.html)
 - [11] [Rust प्रोग्रामिंग भाषा: if let](https://doc.rust-lang.org/book/ch06-03-if-let.html)
-- [12] [Rust 2024: Unsafe extern blocks](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
+
+- [12] [Rust 2024: असुरक्षित extern ब्लॉक](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
 {{#include ../banners/hacktricks-training.md}}
