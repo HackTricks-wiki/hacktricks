@@ -98,6 +98,8 @@ Metodyka testowania oprogramowania układowego OWASP: [https://github.com/script
 
 Emulacja oprogramowania układowego: FIRMADYNE (https://github.com/firmadyne/firmadyne/) to platforma do automatyzacji emulacji i analizy dynamicznej oprogramowania układowego opartego na systemie Linux.
 
+W przypadku specyficznych dla danego języka [przeglądów kodu źródłowego i przepływów pracy SAST](code-review-tools.md#multi-language-tools) skorzystaj z dedykowanego rozdziału, a nie z tej listy zasobów obejmującej różne obszary.
+
 ## <span class="translation-source-anchor" id="other"></span>INNE
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)

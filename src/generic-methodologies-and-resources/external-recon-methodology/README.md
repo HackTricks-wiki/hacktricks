@@ -710,7 +710,7 @@ Jeśli znajdziesz **ważne, wyciekłe** dane uwierzytelniające lub tokeny API, 
 
 Jeśli okaże się, że firma udostępnia **kod open source** , możesz go **przeanalizować** i poszukać w nim **podatności** .
 
-**W zależności od języka** możesz użyć różnych **narzędzi** ; zobacz listę [narzędzi do przeglądu kodu źródłowego](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**W zależności od języka** możesz użyć różnych **narzędzi** ; zobacz listę [narzędzi do przeglądu kodu źródłowego](../code-review-tools.md).
 
 Dostępne są również bezpłatne usługi umożliwiające **skanowanie publicznych repozytoriów**, na przykład:
 

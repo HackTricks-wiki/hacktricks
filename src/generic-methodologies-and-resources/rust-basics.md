@@ -1,14 +1,14 @@
-# Podstawy Rust
+# <span class="translation-source-anchor" id="rust-basics"></span>Podstawy języka Rust
 
 {{#include ../banners/hacktricks-training.md}}
 
-### Własność zmiennych
+### <span class="translation-source-anchor" id="ownership-of-variables"></span>Własność zmiennych
 
-Pamięcią zarządza system własności, którego reguły kompilator sprawdza podczas kompilacji:
+Pamięcią zarządza system własności, którego następujące reguły kompilator sprawdza podczas kompilacji:
 
-1. Każda wartość w Rust ma zmienną nazywaną jej właścicielem.
-2. W danym momencie może istnieć tylko jeden właściciel.
-3. Gdy właściciel wyjdzie poza zakres, wartość zostanie usunięta.
+1. Każda wartość w języku Rust ma zmienną nazywaną jej właścicielem.
+2. W danym momencie może być tylko jeden właściciel.
+3. Gdy właściciel wychodzi poza zakres, wartość zostaje usunięta.
 
 ```rust
 fn main() {
@@ -24,9 +24,9 @@ fn main() {
 
 
 
-### Typy generyczne
+### <span class="translation-source-anchor" id="generic-types"></span>Typy generyczne
 
-Utwórz strukturę, której jedna z wartości może mieć dowolny typ.
+Utwórz strukturę, w której jedna z wartości może być dowolnego typu
 
 ```rust
 struct Wrapper<T> {
@@ -43,9 +43,9 @@ Wrapper::new(42).value
 Wrapper::new("Foo").value, "Foo"
 ```
 
-### Option, Some i None
+### <span class="translation-source-anchor" id="option-some--none"></span>Option, Some i None
 
-Typ Option oznacza, że wartość może mieć typ Some (coś istnieje) albo None:
+Typ Option oznacza, że wartość może być typu Some (czyli coś istnieje) albo None:
 
 ```rust
 pub enum Option<T> {
@@ -57,9 +57,9 @@ pub enum Option<T> {
 Możesz użyć funkcji takich jak `is_some()` lub `is_none()`, aby sprawdzić wartość Option.
 
 
-### Result, Ok & Err
+### <span class="translation-source-anchor" id="result-ok--err"></span>Result, Ok i Err
 
-Używane do zwracania i propagowania błędów
+Służy do zwracania i propagowania błędów
 
 ```rust
 pub enum Result<T, E> {
@@ -68,14 +68,15 @@ pub enum Result<T, E> {
 }
 ```
 
-Możesz używać funkcji takich jak `is_ok()` lub `is_err()`, aby sprawdzić wartość wyniku.
+Możesz użyć funkcji takich jak `is_ok()` lub `is_err()`, aby sprawdzić wartość wyniku
 
-Enum `Option` powinien być używany w sytuacjach, gdy wartość może nie istnieć (czyli być `None`).
-Enum `Result` powinien być używany w sytuacjach, gdy wykonujesz coś, co może się nie udać.
+Enum `Option` należy stosować w sytuacjach, w których wartość może nie istnieć (być `None`).
+Enum `Result` należy stosować w sytuacjach, w których wykonujesz coś, co może się nie powieść
 
-### Makra
 
-Makra są potężniejsze niż funkcje, ponieważ rozwijają się, generując więcej kodu niż ten, który napisano ręcznie. Na przykład sygnatura funkcji musi określać liczbę i typ parametrów funkcji. Makra mogą natomiast przyjmować zmienną liczbę parametrów: możemy wywołać `println!("hello")` z jednym argumentem lub `println!("hello {}", name)` z dwoma argumentami. Makra są też rozwijane, zanim kompilator zinterpretuje znaczenie kodu, dlatego makro może na przykład zaimplementować trait dla danego typu. Funkcja nie może tego zrobić, ponieważ jest wywoływana w czasie działania programu, a trait musi zostać zaimplementowany w czasie kompilacji.
+### <span class="translation-source-anchor" id="macros"></span>Makra
+
+Makra są potężniejsze od funkcji, ponieważ rozwijają się, generując więcej kodu niż ten napisany ręcznie. Na przykład sygnatura funkcji musi określać liczbę i typ jej parametrów. Makra natomiast mogą przyjmować zmienną liczbę parametrów: możemy wywołać `println!("hello")` z jednym argumentem albo `println!("hello {}", name)` z dwoma argumentami. Ponadto makra są rozwijane, zanim kompilator zinterpretuje znaczenie kodu, dzięki czemu makro może na przykład zaimplementować cechę dla danego typu. Funkcja nie może tego zrobić, ponieważ jest wywoływana w czasie działania programu, a cechę trzeba zaimplementować podczas kompilacji.
 
 ```rust
 macro_rules! my_macro {
@@ -102,7 +103,7 @@ mod macros {
 }
 ```
 
-### Iterowanie
+### <span class="translation-source-anchor" id="iterate"></span>Iterowanie
 
 ```rust
 // Iterate through a vector
@@ -121,9 +122,9 @@ for key in map.keys() {
 for value in map.values() {
 ```
 
-### Rekurencyjny Box
+### <span class="translation-source-anchor" id="recursive-box"></span>Rekurencyjny Box
 
-Rekurencyjny typ wyliczeniowy wymaga pośredniego odwołania, aby jego rozmiar był znany w czasie kompilacji; bezpośrednie przechowywanie `List` wewnątrz `List` nie kompiluje się.<sup>[[10]](#references)</sup>
+Rekurencyjny enum wymaga pośredniego odwołania, aby jego rozmiar był znany podczas kompilacji; bezpośrednie umieszczenie `List` wewnątrz `List` nie zostanie skompilowane.<sup>[[10]](#references)</sup>
 
 ```rust
 enum List {
@@ -138,9 +139,9 @@ fn main() {
 }
 ```
 
-### Instrukcje warunkowe
+### <span class="translation-source-anchor" id="conditionals"></span>Warunki
 
-#### if
+#### <span class="translation-source-anchor" id="if"></span>jeśli
 
 ```rust
 let n = 5;
@@ -153,7 +154,7 @@ if n < 0 {
 }
 ```
 
-#### match
+#### <span class="translation-source-anchor" id="match"></span>dopasowanie
 
 ```rust
 match number {
@@ -178,7 +179,7 @@ let binary = match boolean {
 };
 ```
 
-#### pętla (nieskończona)
+#### <span class="translation-source-anchor" id="loop-infinite"></span>pętla (nieskończona)
 
 ```rust
 loop {
@@ -195,7 +196,7 @@ loop {
 }
 ```
 
-#### while
+#### <span class="translation-source-anchor" id="while"></span>podczas gdy
 
 ```rust
 let mut n = 1;
@@ -211,7 +212,7 @@ while n < 101 {
 }
 ```
 
-#### for
+#### <span class="translation-source-anchor" id="for"></span>dla
 
 ```rust
 for n in 1..101 {
@@ -261,9 +262,9 @@ for name in names.iter_mut() {
 }
 ```
 
-#### if let
+#### <span class="translation-source-anchor" id="if-let"></span>jeśli let
 
-Dopasuj `Some`, aby przypisać jego wewnętrzną wartość; zwykły wzorzec zmiennej pasuje zarówno do `Some`, jak i `None`, więc gałąź `else` nigdy by się nie wykonała.<sup>[[11]](#references)</sup>
+Dopasuj `Some`, aby powiązać jego wewnętrzną wartość; zwykły wzorzec zmiennej pasuje zarówno do `Some`, jak i do `None`, więc gałąź `else` nigdy by się nie wykonała.<sup>[[11]](#references)</sup>
 
 ```rust
 let optional_word = Some(String::from("rustlings"));
@@ -274,7 +275,7 @@ if let Some(word) = optional_word {
 }
 ```
 
-#### while let
+#### <span class="translation-source-anchor" id="while-let"></span>podczas gdy let
 
 ```rust
 let mut optional = Some(0);
@@ -293,7 +294,7 @@ while let Some(i) = optional {
 }
 ```
 
-### Cechy
+### <span class="translation-source-anchor" id="traits"></span>Cechy
 
 Utwórz nową metodę dla typu
 
@@ -313,7 +314,7 @@ let s = s.append_bar();
 println!("s: {}", s);
 ```
 
-### Testy
+### <span class="translation-source-anchor" id="tests"></span>Testy
 
 ```rust
 #[cfg(test)]
@@ -327,11 +328,11 @@ mod tests {
 }
 ```
 
-### Wątki
+### <span class="translation-source-anchor" id="threading"></span>Wątki
 
 #### Arc
 
-Arc może używać Clone do tworzenia kolejnych referencji do obiektu, aby przekazać je wątkom. Gdy ostatni wskaźnik referencyjny do wartości wyjdzie poza zakres, zmienna zostaje usunięta.
+Arc może użyć Clone, aby utworzyć więcej odwołań do obiektu i przekazać je wątkom. Gdy ostatni wskaźnik odwołujący się do wartości wyjdzie poza zakres, zmienna zostanie usunięta.
 
 ```rust
 use std::sync::Arc;
@@ -344,9 +345,9 @@ for _ in 0..10 {
 }
 ```
 
-#### Wątki
+#### <span class="translation-source-anchor" id="threads"></span>Wątki
 
-W tym przypadku przekażemy wątkowi zmienną, którą będzie mógł modyfikować.
+W tym przypadku przekażemy wątkowi zmienną, którą będzie mógł modyfikować
 
 ```rust
 fn main() {
@@ -367,25 +368,25 @@ fn main() {
 ```
 
 
-### Podstawy bezpieczeństwa
+### <span class="translation-source-anchor" id="security-essentials"></span>Podstawy bezpieczeństwa
 
-Rust domyślnie zapewnia silne gwarancje bezpieczeństwa pamięci, ale nadal można wprowadzić krytyczne podatności za pomocą kodu `unsafe`, problemów z zależnościami lub błędów logicznych. Poniższa miniściągawka zawiera elementy, z którymi najczęściej można się zetknąć podczas ofensywnych lub defensywnych przeglądów bezpieczeństwa oprogramowania w Rust. Informacje o narzędziach specyficznych dla innych języków znajdziesz w sekcji [Narzędzia do przeglądu kodu](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
+Rust domyślnie zapewnia silne gwarancje bezpieczeństwa pamięci, ale nadal możesz wprowadzić krytyczne luki za pomocą kodu `unsafe`, problemów z zależnościami lub błędów logicznych. Poniższa miniściągawka zbiera podstawowe elementy, z którymi najczęściej zetkniesz się podczas ofensywnych lub defensywnych przeglądów bezpieczeństwa oprogramowania w Rust. Informacje o narzędziach specyficznych dla danego języka znajdziesz w sekcji [Narzędzia do przeglądu kodu](code-review-tools.md#rust).
 
-#### Kod unsafe i bezpieczeństwo pamięci
+#### <span class="translation-source-anchor" id="unsafe-code--memory-safety"></span>Kod unsafe i bezpieczeństwo pamięci
 
-`unsafe` pozwala na operacje, których warunków bezpieczeństwa kompilator nie może udowodnić; **nie** wyłącza zwykłych kontroli pożyczania ani zakresów. Uszkodzenie pamięci staje się możliwe, gdy operacja unsafe narusza swoje warunki, również wewnątrz funkcji udostępnionej jako bezpieczne API.<sup>[[3]](#references)</sup>
+`unsafe` dopuszcza operacje, których warunków bezpieczeństwa kompilator nie potrafi udowodnić; **nie** wyłącza zwykłych kontroli pożyczania ani zakresów. Uszkodzenie pamięci staje się możliwe, gdy operacja unsafe narusza swoje warunki, także wewnątrz funkcji udostępnionej jako bezpieczne API.<sup>[[3]](#references)</sup>
 
-Podczas przeglądu kodu znajdź operacje bez kontroli i prześledź wskaźniki oraz długości kontrolowane przez atakującego aż do ich publicznych wywołujących:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+Podczas przeglądu kodu źródłowego znajdź operacje bez kontroli i prześledź wskaźniki oraz długości kontrolowane przez atakującego od ich publicznych miejsc wywołania:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 ```bash
 rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|extern "C"' src
 ```
 
-* W przypadku `slice::from_raw_parts` udowodnij, że wskaźnik nie jest pusty i jest odpowiednio wyrównany, cały **zakres** zainicjalizowanych danych znajduje się w jednej aktywnej alokacji, a zwrócony wycinek nie może istnieć dłużej niż ta alokacja. Nawet wycinek o zerowej długości nie może używać pustego wskaźnika.
-* W przypadku `Vec::set_len` udowodnij, że nowa długość mieści się w rzeczywistej pojemności, a każdy nowo udostępniony element został zainicjalizowany. Prześledź zarówno rozmiar alokacji, jak i liczbę kopiowanych elementów; `with_capacity` nie inicjalizuje elementów.
-* Sprawdź każdą implementację `unsafe impl` dla `Send` lub `Sync` oraz każdą sygnaturę FFI pod kątem niezmienników gwarantowanych bezpiecznym wywołującym. `#![forbid(unsafe_code)]` odrzuca kod unsafe w crate; `#![deny(unsafe_op_in_unsafe_fn)]` wymaga natomiast jawnych bloków unsafe **wewnątrz** funkcji unsafe, ale nie zakazuje kodu unsafe. W Rust 2024 to ostatnie lintowanie domyślnie zgłasza ostrzeżenia.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
+* W przypadku `slice::from_raw_parts` udowodnij, że wskaźnik nie jest pusty i jest prawidłowo wyrównany, cały **zainicjalizowany** zakres znajduje się w jednej żywej alokacji, a zwrócony wycinek nie może istnieć dłużej niż ta alokacja. Nawet wycinek o zerowej długości nie może używać pustego wskaźnika.
+* W przypadku `Vec::set_len` udowodnij, że nowa długość mieści się w rzeczywistej pojemności i każdy nowo udostępniony element został zainicjalizowany. Prześledź zarówno rozmiar alokacji, jak i liczbę kopiowanych elementów; `with_capacity` nie inicjalizuje elementów.
+* Sprawdź każdą implementację `unsafe impl` dla `Send` lub `Sync` oraz każdą sygnaturę FFI pod kątem niezmienników obiecywanych bezpiecznym wywołującym. `#![forbid(unsafe_code)]` odrzuca niebezpieczny kod w skrzynce; `#![deny(unsafe_op_in_unsafe_fn)]` wymaga natomiast jawnych bloków unsafe **wewnątrz** funkcji unsafe, a nie zakazuje niebezpiecznego kodu. To drugie lintowanie domyślnie generuje ostrzeżenie w Rust 2024.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
-Przykład przepełnienia utworzonego za pomocą surowych wskaźników:
+Przykładowe przepełnienie spowodowane użyciem surowych wskaźników:
 ```rust
 use std::ptr;
 
@@ -399,25 +400,25 @@ fn vuln_copy(src: &[u8]) -> Vec<u8> {
     dst
 }
 ```
-Wejście dłuższe niż `dst.capacity()` narusza zarówno limit kopiowania, jak i kontrakt `set_len` w powyższym przykładzie. Dodaj test z wejściem przekraczającym dozwolony rozmiar dla docelowego alokatora, a następnie uruchom go pod Miri. Miri sprawdza wykonane ścieżki pod kątem niezdefiniowanego zachowania, ale nieobsługiwane wywołania obce mogą uniemożliwić mu przetestowanie granicy FFI.<sup>[[5]](#references)[[6]](#references)</sup>
+Dane wejściowe dłuższe niż `dst.capacity()` naruszają zarówno ograniczenie kopiowania, jak i kontrakt `set_len` w powyższym przykładzie. Dodaj test z nadmiernie dużymi danymi wejściowymi dla docelowego alokatora, a następnie uruchom go w Miri. Miri sprawdza wykonane ścieżki pod kątem niezdefiniowanego zachowania, ale nieobsługiwane wywołania obce mogą uniemożliwić mu przetestowanie granicy FFI.<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 rustup +nightly component add miri
 cargo +nightly miri test
 ```
 
-#### Audytowanie zależności za pomocą RustSec / cargo-audit
+#### <span class="translation-source-anchor" id="auditing-dependencies-with-rustsec--cargo-audit"></span>Audytowanie zależności za pomocą RustSec / cargo-audit
 
-Większość podatności w Rust występujących w rzeczywistych systemach znajduje się w zewnętrznych crate’ach. Bazę porad RustSec (wspieraną przez społeczność) można przeszukiwać lokalnie:<sup>[[1]](#references)</sup>
+Większość rzeczywistych luk w Rust znajduje się w skrzynkach firm trzecich. Bazę porad bezpieczeństwa RustSec (utrzymywaną przez społeczność) można przeszukiwać lokalnie:<sup>[[1]](#references)</sup>
 ```bash
 cargo install cargo-audit
 cargo audit              # flags vulnerable versions listed in Cargo.lock
 ```
 Zintegruj to z CI i kończ niepowodzeniem przy `--deny warnings`.
 
-`cargo deny check advisories` oferuje podobne funkcje, a także sprawdzanie licencji i listy zakazanych elementów.
+`cargo deny check advisories` oferuje podobne funkcje, a ponadto sprawdzanie licencji i listy zakazanych zależności.
 
-#### Pokrycie kodu za pomocą cargo-tarpaulin
+#### <span class="translation-source-anchor" id="code-coverage-with-cargo-tarpaulin"></span>Pokrycie kodu za pomocą cargo-tarpaulin
 
 `cargo tarpaulin` to narzędzie do raportowania pokrycia kodu dla systemu budowania Cargo.
 
@@ -425,11 +426,11 @@ Zintegruj to z CI i kończ niepowodzeniem przy `--deny warnings`.
 cargo binstall cargo-tarpaulin
 cargo tarpaulin              # no options are required, if no root directory is defined Tarpaulin will run in the current working directory.
 ```
-W systemie Linux domyślnym backendem śledzenia Tarpaulin nadal jest Ptrace i działa on tylko na procesorach x86_64. Można go zmienić na instrumentację pokrycia kodu llvm za pomocą `--engine llvm`. Na Macu i Windowsie jest to domyślna metoda zbierania danych.
+W systemie Linux domyślnym mechanizmem śledzenia Tarpaulina nadal jest Ptrace, który działa wyłącznie na procesorach x86_64. Można go zmienić na instrumentację pokrycia llvm za pomocą `--engine llvm`. W systemach Mac i Windows jest to domyślna metoda zbierania danych.
 
-#### Weryfikacja łańcucha dostaw za pomocą cargo-vet
+#### <span class="translation-source-anchor" id="supply-chain-verification-with-cargo-vet"></span>Weryfikacja łańcucha dostaw za pomocą cargo-vet
 
-`cargo vet` sprawdza zależności pod kątem skonfigurowanych kryteriów audytu, korzystając z lokalnych audytów, zaufanych importów lub jawnych wyjątków. `cargo vet init` tworzy metadane w `supply-chain/` i wyłącza z audytu istniejące, nieaudytowane zależności, więc początkowo pomyślny wynik sprawdzenia **nie** oznacza, że każdy crate został sprawdzony. Przejrzyj wyjątki i użyj `cargo vet suggest`, aby się nimi zająć; `--locked` zapobiega odświeżaniu importowanych zestawów audytów.<sup>[[8]](#references)</sup>
+`cargo vet` sprawdza zależności względem skonfigurowanych kryteriów audytu, korzystając z lokalnych audytów, zaufanych importów lub jawnych wyjątków. `cargo vet init` tworzy metadane `supply-chain/` i zwalnia istniejące, nieaudytowane zależności z kontroli, więc pozytywny wynik początkowego sprawdzenia **nie** oznacza, że każda skrzynka została sprawdzona. Przejrzyj wyjątki i użyj `cargo vet suggest`, aby się z nimi uporać; `--locked` zapobiega odświeżaniu importowanych zestawów audytów.<sup>[[8]](#references)</sup>
 
 ```bash
 cargo install cargo-vet
@@ -438,28 +439,31 @@ cargo vet suggest
 cargo vet --locked
 ```
 
-#### Fuzzing powierzchni API (cargo-fuzz)
+#### <span class="translation-source-anchor" id="fuzzing-your-api-surface-cargo-fuzz"></span>Fuzzowanie powierzchni API (cargo-fuzz)
 
-Cele fuzzingu testują API za pomocą wygenerowanych danych wejściowych i mogą ujawnić paniki oraz błędy bezpieczeństwa pamięci. Wygenerowany cel znajduje się w `fuzz/fuzz_targets/`; przed uruchomieniem zastąp jego domyślne ciało wywołaniem sprawdzanego API.<sup>[[9]](#references)</sup>
+Cele fuzzowania testują API z użyciem wygenerowanych danych wejściowych i mogą ujawnić paniki oraz błędy bezpieczeństwa pamięci. Wygenerowany cel znajduje się w `fuzz/fuzz_targets/`; przed uruchomieniem zastąp jego domyślne ciało wywołaniem sprawdzanego API.<sup>[[9]](#references)</sup>
 ```bash
 cargo install cargo-fuzz
 cargo fuzz init              # creates fuzz/fuzz_targets/
 cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
-Dodaj fuzz target do swojego repozytorium i uruchamiaj go w swoim pipeline.
+Dodaj cel fuzzowania do repozytorium i uruchamiaj go w swoim potoku.
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Baza danych zaleceń RustSec](https://rustsec.org)
+- [1] [Baza porad bezpieczeństwa RustSec](https://rustsec.org)
 - [2] [Cargo-vet: „Audytowanie zależności Rust”](https://mozilla.github.io/cargo-vet/)
-- [3] [Język programowania Rust: Unsafe Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
-- [4] [Rust std: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
-- [5] [Rust std: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
+- [3] [Język programowania Rust: niebezpieczny Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
+- [4] [Biblioteka standardowa Rust: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
+- [5] [Biblioteka standardowa Rust: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [6] [README Miri](https://github.com/rust-lang/miri/blob/master/README.md)
 - [7] [Rust 2024: ostrzeżenie unsafe_op_in_unsafe_fn](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html)
 - [8] [Polecenia Cargo Vet](https://mozilla.github.io/cargo-vet/commands.html)
-- [9] [Rust Fuzz Book: samouczek cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
+- [9] [Książka Rust Fuzz: samouczek cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
 - [10] [Język programowania Rust: Box i typy rekurencyjne](https://doc.rust-lang.org/book/ch15-01-box.html)
 - [11] [Język programowania Rust: if let](https://doc.rust-lang.org/book/ch06-03-if-let.html)
-- [12] [Rust 2024: bloki extern unsafe](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
+
+- [12] [Rust 2024: niebezpieczne bloki extern](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
 {{#include ../banners/hacktricks-training.md}}
