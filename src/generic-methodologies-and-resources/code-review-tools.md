@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>ソースコードレビュー／SASTツール
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>ガイダンスとツール一覧
 
@@ -106,7 +106,7 @@ Project Glasswing のような大規模な防御イニシアチブも、脆弱�
 
 通常、これにより**より有用なトリアージ候補**を少数に絞ることができ、検出数そのものよりアナリストのトリアージ時間がボトルネックとなる大規模なリポジトリで特に役立ちます。
 
-決定論的なファイル単位の網羅的な確認、モバイルのエントリーポイントのタスクフロー、カーネルのパターン監査、特定のツールに限定されない証拠に基づく検証については、[AI支援によるソースレビューと脆弱性検証](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review)をご覧ください。
+決定論的なファイル単位の網羅的な確認、モバイルのエントリーポイントのタスクフロー、カーネルのパターン監査、特定のツールに限定されない証拠に基づく検証については、[AI支援によるソースレビューと脆弱性検証](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review)をご覧ください。
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>`vvaharness`を使ったクイックスタート例
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-`semgrep scan --config flask-shell.yml /path/to/repo` を実行します。2つのパターンを対象アプリケーションで実際に使われている入力 API と実行 API に置き換え、検出結果ごとに到達可能性と実際の検証処理を確認します。Semgrep Community Edition はファイルをまたいだ追跡を行わないため、検出結果がなくても、別ファイルのラッパーを経由するフローがないとは限りません。それらは個別に確認するか、ファイル間解析ツールを使用してください。<sup>[[17]](#references)[[20]](#references)</sup>シンクを確認した後のペイロードの挙動については、[コマンドインジェクション](../../pentesting-web/command-injection.md)を参照してください。
+`semgrep scan --config flask-shell.yml /path/to/repo` を実行します。2つのパターンを対象アプリケーションで実際に使われている入力 API と実行 API に置き換え、検出結果ごとに到達可能性と実際の検証処理を確認します。Semgrep Community Edition はファイルをまたいで追跡しないため、結果がクリーンでも、別ファイルのラッパーを経由するフローがないとは限りません。それらは個別に確認するか、ファイル間解析ツールを使用してください。<sup>[[17]](#references)[[20]](#references)</sup>シンクを確認した後のペイロードの挙動については、[コマンドインジェクション](../pentesting-web/command-injection.md)を参照してください。
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-安全でないコードのレビューと再現可能なMiriチェックについては、[Rust Basics](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety)を参照してください。
+安全でないコードのレビューと再現可能なMiriチェックについては、[Rust Basics](rust-basics.md#unsafe-code--memory-safety)を参照してください。
 
 ```bash
 # Install
@@ -612,5 +612,5 @@ https://github.com/securego/gosec
 - [19] [Python：os.system](https://docs.python.org/3/library/os.html#os.system)
 - [20] [Semgrep：静的解析とルール作成の用語集](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI：コードテスト](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
-- [22] [Snyk CLI：テスト](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+- [22] [Snyk CLI: テスト](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
+{{#include ../banners/hacktricks-training.md}}

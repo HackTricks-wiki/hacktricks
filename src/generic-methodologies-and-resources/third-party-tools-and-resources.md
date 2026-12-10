@@ -98,6 +98,8 @@ OWASPのファームウェアテスト手法：[https://github.com/scriptingxss/
 
 ファームウェアのエミュレーション：FIRMADYNE（https://github.com/firmadyne/firmadyne/）は、Linuxベースのファームウェアのエミュレーションと動的解析を自動化するプラットフォームです。
 
+言語固有の[ソースコードレビューとSASTワークフロー](code-review-tools.md#multi-language-tools)については、この複数の領域にまたがるリソース一覧ではなく、専用の章を参照してください。
+
 ## <span class="translation-source-anchor" id="other"></span>その他
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)
