@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>소스 코드 리뷰 / SAST 도구
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>가이드 및 도구 목록
 
@@ -106,7 +106,7 @@ Project Glasswing과 같은 대규모 방어 이니셔티브에서도 취약점 
 
 이렇게 하면 일반적으로 **신호 대 잡음비가 높은 분류 후보**를 더 적게 얻을 수 있습니다. 원시 발견 건수보다 분석가의 분류 시간이 병목인 대규모 저장소에서 특히 유용합니다.
 
-결정론적인 파일별 검사 범위, 모바일 진입점 태스크 플로우, 커널 패턴 감사, 특정 도구에 한정되지 않는 증거 기반 검증에 대해서는 [AI 지원 소스 검토 및 취약점 검증](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review)을 참조하세요.
+결정론적인 파일별 검사 범위, 모바일 진입점 태스크 플로우, 커널 패턴 감사, 특정 도구에 한정되지 않는 증거 기반 검증에 대해서는 [AI 지원 소스 검토 및 취약점 검증](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review)을 참조하세요.
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>`vvaharness` 빠른 시작 예제
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-`semgrep scan --config flask-shell.yml /path/to/repo`를 실행하세요. 두 패턴을 대상 애플리케이션의 실제 입력 API와 실행 API로 바꾼 다음, 탐지된 각 항목에 도달 가능한지와 실제 검증이 이루어지는지 확인하세요. Semgrep Community Edition은 파일 간 추적을 하지 않으므로, 탐지 결과가 없어도 다른 파일의 래퍼를 거치는 흐름이 없다고 단정할 수 없습니다; 해당 항목은 별도로 검토하거나 파일 간 분석기를 사용하세요.<sup>[[17]](#references)[[20]](#references)</sup> 싱크를 확인한 뒤 페이로드가 어떻게 동작하는지 알아보려면 [명령어 삽입](../../pentesting-web/command-injection.md)을 참조하세요.
+`semgrep scan --config flask-shell.yml /path/to/repo`를 실행하세요. 두 패턴을 대상 애플리케이션의 실제 입력 API와 실행 API로 바꾼 다음, 탐지된 각 항목에 도달 가능한지와 실제 검증이 이루어지는지 확인하세요. Semgrep Community Edition은 파일 간 추적을 수행하지 않으므로, 결과가 깨끗하더라도 다른 파일의 래퍼를 거치는 데이터 흐름이 없다고 단정할 수 없습니다. 해당 부분을 별도로 검토하거나 파일 간 분석기를 사용하세요.<sup>[[17]](#references)[[20]](#references)</sup> 싱크를 확인한 후 페이로드 동작을 살펴보려면 [명령어 인젝션](../pentesting-web/command-injection.md)을 참조하세요.
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-안전하지 않은 코드 검토와 재현 가능한 Miri 검사에 대해서는 [Rust 기초](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety)를 참조하세요.
+안전하지 않은 코드 검토와 재현 가능한 Miri 검사에 대해서는 [Rust 기초](rust-basics.md#unsafe-code--memory-safety)를 참조하세요.
 
 ```bash
 # Install
@@ -495,7 +495,7 @@ jar cmvf META-INF/MANIFEST.MF test.jar test.class
 | JAR 압축 풀기       | unzip -d \[출력 디렉터리] \[JAR]                       |
 | JAR 만들기      | jar -cmf META-INF/MANIFEST.MF \[출력 JAR] \*            |
 | Base64 SHA256   | 아래 명령어를 사용하세요                                     |
-| 서명 제거  | rm META-INF/_.SF META-INF/_.RSA META-INF/\*.DSA           |
+| 서명 제거  | META-INF/_.SF META-INF/_.RSA META-INF/\*.DSA를 제거           |
 | JAR에서 삭제 | zip -d \[JAR] \[삭제할 파일]                           |
 | 클래스 디컴파일 | procyon -o . \[클래스 경로]                             |
 | JAR 디컴파일   | procyon -jar \[JAR] -o \[출력 디렉터리]                |
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: 정적 분석 및 규칙 작성 용어집](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: 코드 테스트](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: 테스트](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}

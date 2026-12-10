@@ -98,6 +98,8 @@ OWASP 펌웨어 테스트 방법론: [https://github.com/scriptingxss/owasp-fstm
 
 펌웨어 에뮬레이션: FIRMADYNE(https://github.com/firmadyne/firmadyne/)는 Linux 기반 펌웨어의 에뮬레이션과 동적 분석을 자동화하는 플랫폼입니다.
 
+언어별 [소스 코드 검토 및 SAST 워크플로](code-review-tools.md#multi-language-tools)에 대해서는 이 여러 영역을 아우르는 리소스 목록이 아니라 전용 챕터를 참조하세요.
+
 ## <span class="translation-source-anchor" id="other"></span>기타
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)
