@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Εργαλεία ανασκόπησης πηγαίου κώδικα / SAST
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Οδηγίες και λίστες εργαλείων
 
@@ -106,7 +106,7 @@ system(cmd);
 
 Συνήθως έτσι προκύπτουν λιγότεροι αλλά **πιο αξιόπιστοι υποψήφιοι για διαλογή**· αυτό είναι ιδιαίτερα χρήσιμο σε μεγάλα αποθετήρια, όπου το σημείο συμφόρησης είναι ο χρόνος των αναλυτών για τη διαλογή και όχι ο ακατέργαστος αριθμός ευρημάτων.
 
-Για ντετερμινιστική κάλυψη αρχείο προς αρχείο, ροές εργασιών για σημεία εισόδου σε εφαρμογές κινητών, ελέγχους μοτίβων πυρήνα και επικύρωση με βάση αποδεικτικά στοιχεία πέρα από ένα συγκεκριμένο εργαλείο, δείτε την ενότητα [Ανασκόπηση πηγαίου κώδικα με τη βοήθεια AI και επικύρωση ευπαθειών](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Για ντετερμινιστική κάλυψη αρχείο προς αρχείο, ροές εργασιών για σημεία εισόδου σε εφαρμογές κινητών, ελέγχους μοτίβων πυρήνα και επικύρωση με βάση αποδεικτικά στοιχεία πέρα από ένα συγκεκριμένο εργαλείο, δείτε την ενότητα [Ανασκόπηση πηγαίου κώδικα με τη βοήθεια AI και επικύρωση ευπαθειών](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Παράδειγμα γρήγορης εκκίνησης με `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Εκτελέστε το `semgrep scan --config flask-shell.yml /path/to/repo`. Αντικαταστήστε τα δύο μοτίβα με τα πραγματικά API εισόδου και εκτέλεσης της εφαρμογής-στόχου και, στη συνέχεια, εξετάστε κάθε εύρημα ως προς τη δυνατότητα προσπέλασης και την πραγματική επικύρωση. Το Semgrep Community Edition δεν ανιχνεύει ροές μεταξύ αρχείων, επομένως ένα καθαρό αποτέλεσμα δεν αποκλείει μια ροή μέσω περιτυλιγμάτων σε άλλο αρχείο· εξετάστε τα ξεχωριστά ή χρησιμοποιήστε έναν αναλυτή μεταξύ αρχείων.<sup>[[17]](#references)[[20]](#references)</sup> Για τη συμπεριφορά των payload αφού επιβεβαιώσετε έναν προορισμό, δείτε την [έγχυση εντολών](../../pentesting-web/command-injection.md).
+Εκτελέστε το `semgrep scan --config flask-shell.yml /path/to/repo`. Αντικαταστήστε τα δύο μοτίβα με τα πραγματικά API εισόδου και εκτέλεσης της εφαρμογής-στόχου και, στη συνέχεια, εξετάστε κάθε εύρημα ως προς τη δυνατότητα προσπέλασης και την πραγματική επικύρωση. Το Semgrep Community Edition δεν ανιχνεύει ροές μεταξύ αρχείων, επομένως ένα καθαρό αποτέλεσμα δεν αποκλείει ροή μέσω περιτυλιγμάτων σε άλλο αρχείο· εξετάστε τα ξεχωριστά ή χρησιμοποιήστε έναν αναλυτή μεταξύ αρχείων.<sup>[[17]](#references)[[20]](#references)</sup> Για τη συμπεριφορά των payload μετά την επιβεβαίωση ενός sink, δείτε την [έγχυση εντολών](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Για έλεγχο μη ασφαλούς κώδικα και αναπαραγώγιμους ελέγχους Miri, ανατρέξτε στο [Βασικά στοιχεία της Rust](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Για έλεγχο μη ασφαλούς κώδικα και αναπαραγώγιμους ελέγχους Miri, ανατρέξτε στο [Βασικά στοιχεία της Rust](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: Γλωσσάρι στατικής ανάλυσης και σύνταξης κανόνων](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: Δοκιμή κώδικα](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: Δοκιμή](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}

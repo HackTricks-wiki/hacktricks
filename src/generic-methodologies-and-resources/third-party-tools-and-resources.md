@@ -98,6 +98,8 @@
 
 Εξομοίωση υλικολογισμικού: Το FIRMADYNE (https://github.com/firmadyne/firmadyne/) είναι μια πλατφόρμα για την αυτοματοποίηση της εξομοίωσης και της δυναμικής ανάλυσης υλικολογισμικού που βασίζεται σε Linux.
 
+Για ροές εργασίας [ελέγχου πηγαίου κώδικα και SAST](code-review-tools.md#multi-language-tools) που αφορούν συγκεκριμένες γλώσσες, χρησιμοποιήστε το ειδικό κεφάλαιο αντί για αυτήν τη λίστα πόρων που καλύπτει πολλαπλές επιφάνειες.
+
 ## <span class="translation-source-anchor" id="other"></span>ΛΟΙΠΑ
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)
