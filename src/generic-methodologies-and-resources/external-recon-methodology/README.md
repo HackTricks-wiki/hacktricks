@@ -710,7 +710,7 @@ Ako pronađete **važeće procurele** akreditive ili API tokene, to je veoma lak
 
 Ako ste utvrdili da kompanija ima **kod otvorenog koda** , možete da ga **analizirate** i potražite **ranjivosti** .
 
-**U zavisnosti od jezika** , možete koristiti različite **alate** ; pogledajte spisak [alata za pregled izvornog koda](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**U zavisnosti od jezika** , možete koristiti različite **alate** ; pogledajte spisak [alata za pregled izvornog koda](../code-review-tools.md).
 
 Postoje i besplatni servisi koji vam omogućavaju da **skenirate javna spremišta**, kao što su:
 

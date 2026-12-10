@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Pregled izvornog koda / SAST alati
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Smernice i spiskovi alata
 
@@ -106,7 +106,7 @@ Velike inicijative u oblasti odbrane, poput Projekta Glasswing, takođe pokazuju
 
 Ovim se obično dobija manje, ali **relevantnijih kandidata za trijažu** , što je posebno korisno u velikim repozitorijumima gde je usko grlo vreme analitičara za trijažu, a ne sirov broj nalaza.
 
-Za determinističko pokrivanje datoteka jednu po jednu, tokove zadataka za mobilne ulazne tačke, revizije obrazaca u jezgru i validaciju uslovljenu dokazima koja prevazilazi mogućnosti određenog alata, pogledajte [pregled izvornog koda uz pomoć AI-ja i validaciju ranjivosti](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Za determinističko pokrivanje datoteka jednu po jednu, tokove zadataka za mobilne ulazne tačke, revizije obrazaca u jezgru i validaciju uslovljenu dokazima koja prevazilazi mogućnosti određenog alata, pogledajte [pregled izvornog koda uz pomoć AI-ja i validaciju ranjivosti](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Primer za brzi početak sa `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Pokrenite `semgrep scan --config flask-shell.yml /path/to/repo`. Zamenite dva obrasca stvarnim API-jima za unos i izvršavanje u ciljnoj aplikaciji, a zatim proverite svaki pogodak da biste utvrdili da li je put dostupan i da li postoji stvarna validacija. Semgrep Community Edition ne prati tokove između datoteka, pa čist rezultat ne isključuje tok kroz omotače u drugoj datoteci; pregledajte ih odvojeno ili upotrebite analizator koji prati tokove između datoteka.<sup>[[17]](#references)[[20]](#references)</sup> Za ponašanje korisnog sadržaja nakon potvrde ponora pogledajte [ubrizgavanje komandi](../../pentesting-web/command-injection.md).
+Pokrenite `semgrep scan --config flask-shell.yml /path/to/repo`. Zamenite dva obrasca stvarnim API-jima za unos i izvršavanje u ciljnoj aplikaciji, a zatim proverite svaki pogodak da biste utvrdili da li je put dostupan i da li postoji stvarna validacija. Semgrep Community Edition ne prati tokove kroz datoteke, pa čist rezultat ne isključuje tok kroz omotače u drugoj datoteci; pregledajte ih zasebno ili upotrebite analizator između datoteka.<sup>[[17]](#references)[[20]](#references)</sup> Za ponašanje korisnog sadržaja nakon potvrde odredišta, pogledajte [ubrizgavanje komandi](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Za pregled nebezbednog koda i ponovljive Miri provere pogledajte [Osnove Rust-a](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Za pregled nebezbednog koda i ponovljive Miri provere pogledajte [Osnove Rust-a](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -612,5 +612,5 @@ https://github.com/securego/gosec
 - [19] [Python: os.system](https://docs.python.org/3/library/os.html#os.system)
 - [20] [Semgrep: појмовник статичке анализе и писања правила](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: тестирање кода](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
-- [22] [Snyk CLI: тестирање](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+- [22] [Snyk CLI: Testiranje](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
+{{#include ../banners/hacktricks-training.md}}

@@ -98,6 +98,8 @@ Ova stranica je zbirka alata i usluga trećih strana, a ne preporučena metodolo
 
 Емулација фирмвера: FIRMADYNE (https://github.com/firmadyne/firmadyne/) је платформа за аутоматизацију емулације и динамичке анализе фирмвера заснованог на Linux-у.
 
+Za jezički specifične [preglede izvornog koda i SAST tokove rada](code-review-tools.md#multi-language-tools), koristite namensko poglavlje umesto ovog spiska resursa za različite površine.
+
 ## <span class="translation-source-anchor" id="other"></span>ОСТАЛО
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)
