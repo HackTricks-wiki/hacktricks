@@ -710,7 +710,7 @@ Se trovi credenziali o token API **validi e trapelati** , è un risultato facile
 
 Se hai scoperto che l'azienda dispone di **codice open source** , puoi **analizzarlo** e cercarvi **vulnerabilità** .
 
-**A seconda del linguaggio** , puoi usare diversi **strumenti** ; consulta l'elenco degli [strumenti per la revisione del codice sorgente](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**A seconda del linguaggio** , puoi usare diversi **strumenti** ; consulta l'elenco degli [strumenti per la revisione del codice sorgente](../code-review-tools.md).
 
 Esistono anche servizi gratuiti che consentono di **analizzare i repository pubblici**, ad esempio:
 

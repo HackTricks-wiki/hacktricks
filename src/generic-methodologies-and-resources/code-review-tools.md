@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Revisione del codice sorgente / strumenti SAST
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Linee guida ed elenchi di strumenti
 
@@ -106,7 +106,7 @@ Anche iniziative difensive su larga scala, come Project Glasswing, illustrano il
 
 Di solito questo produce meno **candidati al triage con un segnale più forte** ed è particolarmente utile nei repository di grandi dimensioni, dove il collo di bottiglia è il tempo degli analisti dedicato al triage, non il numero grezzo di risultati.
 
-Per una copertura deterministica file per file, taskflow per i punti di ingresso delle app mobili, verifiche dei pattern del kernel e convalide basate su prove che vadano oltre uno strumento specifico, consulta [Revisione del codice assistita dall’IA e convalida delle vulnerabilità](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Per una copertura deterministica file per file, taskflow per i punti di ingresso delle app mobili, verifiche dei pattern del kernel e convalide basate su prove che vadano oltre uno strumento specifico, consulta [Revisione del codice assistita dall’IA e convalida delle vulnerabilità](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Esempio di avvio rapido con `vvaharness`
 
@@ -137,7 +137,7 @@ Dettagli operativi utili:
 | Beta         | Kotlin · Rust                                                                                         |
 | Sperimentale | Bash · C · C++ · Clojure · Dart · Dockerfile · Elixir · HTML · Julia · Jsonnet · Lisp ·               |
 
-#### <span class="translation-source-anchor" id="quick-start"></span>Guida introduttiva
+#### <span class="translation-source-anchor" id="quick-start"></span>Avvio rapido
 
 ```bash
 # Install https://github.com/returntocorp/semgrep#option-1-getting-started-from-the-cli
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Esegui `semgrep scan --config flask-shell.yml /path/to/repo`. Sostituisci i due pattern con le API effettive dell’applicazione di destinazione per l’input e l’esecuzione, quindi esamina ogni risultato per verificare la raggiungibilità e l’effettiva validazione. Semgrep Community Edition non traccia i flussi tra file, quindi un risultato senza rilevamenti non esclude un flusso tramite wrapper in un altro file; esaminali separatamente oppure usa un analizzatore interfile.<sup>[[17]](#references)[[20]](#references)</sup> Per il comportamento dei payload dopo aver confermato un sink, consulta [command injection](../../pentesting-web/command-injection.md).
+Esegui `semgrep scan --config flask-shell.yml /path/to/repo`. Sostituisci i due pattern con le API effettive dell’applicazione di destinazione per l’input e l’esecuzione, quindi esamina ogni risultato per verificare la raggiungibilità e l’effettiva validazione. Semgrep Community Edition non traccia attraverso i file, quindi un risultato pulito non esclude un flusso attraverso wrapper in un altro file; esaminali separatamente oppure usa un analizzatore interfile.<sup>[[17]](#references)[[20]](#references)</sup> Per il comportamento dei payload dopo aver confermato un sink, consulta [l’injection di comandi](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Per la revisione del codice non sicuro e i controlli Miri riproducibili, consulta [Fondamenti di Rust](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Per la revisione del codice non sicuro e i controlli Miri riproducibili, consulta [Fondamenti di Rust](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -495,7 +495,7 @@ jar cmvf META-INF/MANIFEST.MF test.jar test.class
 | Decomprimi Jar       | unzip -d \[directory di output] \[jar]                       |
 | Crea Jar      | jar -cmf META-INF/MANIFEST.MF \[jar di output] \*            |
 | SHA256 in Base64   | Usa il comando seguente                                     |
-| Rimuovi la firma  | rm META-INF/_.SF META-INF/_.RSA META-INF/\*.DSA           |
+| Rimuovi la firma  | rimuovi META-INF/_.SF META-INF/_.RSA META-INF/\*.DSA           |
 | Elimina da Jar | zip -d \[jar] \[file da rimuovere]                           |
 | Decompila classe | procyon -o . \[percorso della classe]                             |
 | Decompila Jar   | procyon -jar \[jar] -o \[directory di output]                |
@@ -612,5 +612,5 @@ https://github.com/securego/gosec
 - [19] [Python: os.system](https://docs.python.org/3/library/os.html#os.system)
 - [20] [Semgrep: glossario sull’analisi statica e sulla scrittura di regole](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [CLI Snyk: test del codice](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
-- [22] [CLI Snyk: test](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+- [22] [Snyk CLI: Test](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
+{{#include ../banners/hacktricks-training.md}}
