@@ -4,7 +4,7 @@
 
 Ця сторінка містить добірку сторонніх інструментів і сервісів, а не рекомендовану методологію тестування. Перевіряйте, чи підтримується кожен проєкт, і використовуйте інструменти лише в системах, які маєте право оцінювати; посібник OWASP Web Security Testing Guide — це структурована відправна точка для планування тестування вебсайтів.<sup>[[1]](#references)</sup>
 
-## BlueTeam
+## <span class="translation-source-anchor" id="blueteam"></span>Команда синьої команди
 
 - [https://github.com/yarox24/attack_monitor](https://github.com/yarox24/attack_monitor)
 - [https://capsule8.com/blog/dont-get-kicked-out-a-tale-of-rootkits-and-other-backdoors/](https://capsule8.com/blog/dont-get-kicked-out-a-tale-of-rootkits-and-other-backdoors/)
@@ -97,6 +97,8 @@
 Методологія OWASP для тестування мікропрограм: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Емуляція мікропрограм: FIRMADYNE (https://github.com/firmadyne/firmadyne/) — це платформа для автоматизації емуляції та динамічного аналізу мікропрограм на базі Linux.
+
+Для [перевірки вихідного коду та робочих процесів SAST](code-review-tools.md#multi-language-tools), специфічних для конкретної мови, скористайтеся окремим розділом, а не цим списком ресурсів для різних середовищ.
 
 ## <span class="translation-source-anchor" id="other"></span>ІНШЕ
 

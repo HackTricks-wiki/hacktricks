@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Перевірка вихідного коду / інструменти SAST
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Рекомендації та списки інструментів
 
@@ -106,7 +106,7 @@ system(cmd);
 
 Зазвичай це дає менше, але **релевантніших кандидатів для тріажу** і особливо корисно у великих репозиторіях, де вузьким місцем є час аналітиків на тріаж, а не загальна кількість знахідок.
 
-Щоб отримати детерміноване покриття файл за файлом, робочі процеси завдань для мобільних точок входу, аудит шаблонів ядра та валідацію з перевіркою доказів, що не обмежується конкретним інструментом, див. [Перевірка вихідного коду за допомогою ШІ та валідація вразливостей](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Щоб отримати детерміноване покриття файл за файлом, робочі процеси завдань для мобільних точок входу, аудит шаблонів ядра та валідацію з перевіркою доказів, що не обмежується конкретним інструментом, див. [Перевірка вихідного коду за допомогою ШІ та валідація вразливостей](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Приклад швидкого запуску з `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Запустіть `semgrep scan --config flask-shell.yml /path/to/repo`. Замініть обидва шаблони на фактичні API введення даних і виконання цільового застосунку, а потім перевірте кожне спрацювання на досяжність і наявність реальної валідації. Semgrep Community Edition не відстежує потоки між файлами, тому чистий результат не виключає потік через обгортки в іншому файлі; перевірте такі випадки окремо або скористайтеся аналізатором міжфайлових потоків.<sup>[[17]](#references)[[20]](#references)</sup> Щоб дізнатися про поведінку корисного навантаження після підтвердження приймача, див. [ін’єкція команд](../../pentesting-web/command-injection.md).
+Запустіть `semgrep scan --config flask-shell.yml /path/to/repo`. Замініть обидва шаблони на фактичні API введення даних і виконання цільового застосунку, а потім перевірте кожне спрацювання на досяжність і наявність реальної валідації. Semgrep Community Edition не відстежує потоки між файлами, тому чистий результат не виключає потік через обгортки в іншому файлі; перевірте їх окремо або скористайтеся аналізатором міжфайлових потоків.<sup>[[17]](#references)[[20]](#references)</sup> Щоб дізнатися про поведінку корисного навантаження після підтвердження точки приймання, див. [ін’єкцію команд](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Для перевірки небезпечного коду та відтворюваних перевірок Miri див. [Основи Rust](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Для перевірки небезпечного коду та відтворюваних перевірок Miri див. [Основи Rust](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -612,5 +612,5 @@ https://github.com/securego/gosec
 - [19] [Python: os.system](https://docs.python.org/3/library/os.html#os.system)
 - [20] [Semgrep: глосарій статичного аналізу та написання правил](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: перевірка коду](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
-- [22] [Snyk CLI: перевірка](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+- [22] [Snyk CLI: тест](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
+{{#include ../banners/hacktricks-training.md}}

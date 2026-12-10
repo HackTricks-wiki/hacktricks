@@ -1,8 +1,8 @@
-# Основи Rust
+# <span class="translation-source-anchor" id="rust-basics"></span>Основи Rust
 
 {{#include ../banners/hacktricks-training.md}}
 
-### Володіння змінними
+### <span class="translation-source-anchor" id="ownership-of-variables"></span>Володіння змінними
 
 Керування пам’яттю здійснюється за допомогою системи володіння, правила якої компілятор перевіряє під час компіляції:
 
@@ -24,9 +24,9 @@ fn main() {
 
 
 
-### Узагальнені типи
+### <span class="translation-source-anchor" id="generic-types"></span>Узагальнені типи
 
-Створіть структуру, одне з полів якої може мати будь-який тип
+Створення структури, одне зі значень якої може мати будь-який тип
 
 ```rust
 struct Wrapper<T> {
@@ -43,7 +43,7 @@ Wrapper::new(42).value
 Wrapper::new("Foo").value, "Foo"
 ```
 
-### Option, Some & None
+### <span class="translation-source-anchor" id="option-some--none"></span>Option, Some і None
 
 Тип Option означає, що значення може мати тип Some (щось є) або None:
 
@@ -54,12 +54,12 @@ pub enum Option<T> {
 }
 ```
 
-Ви можете використовувати такі функції, як `is_some()` або `is_none()`, щоб перевірити значення Option.
+Для перевірки значення Option можна використовувати такі функції, як `is_some()` або `is_none()`.
 
 
-### Result, Ok & Err
+### <span class="translation-source-anchor" id="result-ok--err"></span>Result, Ok і Err
 
-Використовуються для повернення та поширення помилок
+Використовується для повернення та поширення помилок
 
 ```rust
 pub enum Result<T, E> {
@@ -68,15 +68,15 @@ pub enum Result<T, E> {
 }
 ```
 
-Ви можете використовувати такі функції, як `is_ok()` або `is_err()`, щоб перевірити значення результату
+Для перевірки значення result можна використовувати такі функції, як `is_ok()` або `is_err()`
 
-Перелічення `Option` слід використовувати в ситуаціях, коли значення може бути відсутнім (`None`).
-Перелічення `Result` слід використовувати в ситуаціях, коли ви виконуєте дію, яка може завершитися помилкою
+Перелік `Option` слід використовувати в ситуаціях, коли значення може бути відсутнім (`None`).
+Перелік `Result` слід використовувати в ситуаціях, коли ви виконуєте дію, яка може завершитися невдало.
 
 
-### Макроси
+### <span class="translation-source-anchor" id="macros"></span>Макроси
 
-Макроси потужніші за функції, оскільки вони розгортаються, утворюючи більше коду, ніж ви написали вручну. Наприклад, сигнатура функції має оголошувати кількість і тип параметрів, які вона приймає. Натомість макроси можуть приймати змінну кількість параметрів: ми можемо викликати `println!("hello")` з одним аргументом або `println!("hello {}", name)` із двома аргументами. Крім того, макроси розгортаються до того, як компілятор інтерпретує значення коду, тому макрос може, наприклад, реалізувати trait для заданого типу. Функція цього зробити не може, оскільки її викликають під час виконання, а trait потрібно реалізувати під час компіляції.
+Макроси потужніші за функції, адже вони розгортаються, створюючи більше коду, ніж той, який ви написали вручну. Наприклад, у сигнатурі функції потрібно вказати кількість і тип параметрів, які вона приймає. Макроси ж можуть приймати змінну кількість параметрів: ми можемо викликати `println!("hello")` з одним аргументом або `println!("hello {}", name)` із двома аргументами. Крім того, макроси розгортаються до того, як компілятор інтерпретує значення коду, тому макрос може, наприклад, реалізувати трейт для заданого типу. Функція цього зробити не може, оскільки її викликають під час виконання, а трейт потрібно реалізувати під час компіляції.
 
 ```rust
 macro_rules! my_macro {
@@ -103,7 +103,7 @@ mod macros {
 }
 ```
 
-### Ітерація
+### <span class="translation-source-anchor" id="iterate"></span>Ітерація
 
 ```rust
 // Iterate through a vector
@@ -122,9 +122,9 @@ for key in map.keys() {
 for value in map.values() {
 ```
 
-### Рекурсивний Box
+### <span class="translation-source-anchor" id="recursive-box"></span>Рекурсивний Box
 
-Рекурсивному enum потрібна непряма адресація, щоб його розмір був відомий під час компіляції; безпосереднє зберігання `List` усередині `List` не компілюється.<sup>[[10]](#references)</sup>
+Рекурсивному переліку потрібна непряма адресація, щоб його розмір був відомий під час компіляції; зберігання `List` безпосередньо всередині `List` не компілюється.<sup>[[10]](#references)</sup>
 
 ```rust
 enum List {
@@ -139,9 +139,9 @@ fn main() {
 }
 ```
 
-### Умовні оператори
+### <span class="translation-source-anchor" id="conditionals"></span>Умовні запити
 
-#### if
+#### <span class="translation-source-anchor" id="if"></span>якщо
 
 ```rust
 let n = 5;
@@ -154,7 +154,7 @@ if n < 0 {
 }
 ```
 
-#### match
+#### <span class="translation-source-anchor" id="match"></span>зіставлення
 
 ```rust
 match number {
@@ -179,7 +179,7 @@ let binary = match boolean {
 };
 ```
 
-#### нескінченний цикл
+#### <span class="translation-source-anchor" id="loop-infinite"></span>цикл (нескінченний)
 
 ```rust
 loop {
@@ -196,7 +196,7 @@ loop {
 }
 ```
 
-#### while
+#### <span class="translation-source-anchor" id="while"></span>поки
 
 ```rust
 let mut n = 1;
@@ -212,7 +212,7 @@ while n < 101 {
 }
 ```
 
-#### for
+#### <span class="translation-source-anchor" id="for"></span>для
 
 ```rust
 for n in 1..101 {
@@ -262,7 +262,7 @@ for name in names.iter_mut() {
 }
 ```
 
-#### if let
+#### <span class="translation-source-anchor" id="if-let"></span>якщо нехай
 
 Зіставте `Some`, щоб прив’язати його внутрішнє значення; звичайний шаблон змінної відповідає і `Some`, і `None`, тому гілка `else` ніколи не виконається.<sup>[[11]](#references)</sup>
 
@@ -275,7 +275,7 @@ if let Some(word) = optional_word {
 }
 ```
 
-#### while let
+#### <span class="translation-source-anchor" id="while-let"></span>поки нехай
 
 ```rust
 let mut optional = Some(0);
@@ -294,9 +294,9 @@ while let Some(i) = optional {
 }
 ```
 
-### Трейти
+### <span class="translation-source-anchor" id="traits"></span>Трейти
 
-Створення нового методу для типу
+Створити новий метод для типу
 
 ```rust
 trait AppendBar {
@@ -314,7 +314,7 @@ let s = s.append_bar();
 println!("s: {}", s);
 ```
 
-### Тести
+### <span class="translation-source-anchor" id="tests"></span>Тести
 
 ```rust
 #[cfg(test)]
@@ -328,11 +328,11 @@ mod tests {
 }
 ```
 
-### Потоковість
+### <span class="translation-source-anchor" id="threading"></span>Потоковість
 
 #### Arc
 
-Arc може використовувати Clone для створення додаткових посилань на об’єкт, щоб передавати їх потокам. Коли останній вказівник-посилання на значення виходить за межі області видимості, змінна видаляється.
+За допомогою Clone об’єкт Arc може створювати додаткові посилання на об’єкт, щоб передавати їх потокам. Коли вказівник на останнє посилання на значення виходить за межі області видимості, змінна видаляється.
 
 ```rust
 use std::sync::Arc;
@@ -345,9 +345,9 @@ for _ in 0..10 {
 }
 ```
 
-#### Потоки
+#### <span class="translation-source-anchor" id="threads"></span>Потоки
 
-У цьому випадку ми передамо потоку змінну, яку він зможе змінювати.
+У цьому випадку ми передамо потоку змінну, яку він зможе змінювати
 
 ```rust
 fn main() {
@@ -368,25 +368,25 @@ fn main() {
 ```
 
 
-### Основи безпеки
+### <span class="translation-source-anchor" id="security-essentials"></span>Основи безпеки
 
-Rust за замовчуванням забезпечує надійні гарантії безпеки пам’яті, але критичні вразливості все ще можуть виникнути через код `unsafe`, проблеми із залежностями або помилки в логіці. У цій короткій шпаргалці зібрано примітиви, з якими ви найчастіше матимете справу під час offensive або defensive перевірок безпеки програмного забезпечення на Rust. Інструменти для роботи з іншими мовами див. у розділі [Інструменти для code review](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
+Rust за замовчуванням забезпечує надійні гарантії безпеки пам’яті, але критичні вразливості все ще можуть виникнути через код `unsafe`, проблеми із залежностями або логічні помилки. У цій короткій шпаргалці зібрано примітиви, з якими ви найчастіше матимете справу під час наступальних або захисних перевірок безпеки програмного забезпечення на Rust. Інструменти для перевірки коду для інших мов див. у розділі [Інструменти перевірки коду](code-review-tools.md#rust).
 
-#### Код unsafe та безпека пам’яті
+#### <span class="translation-source-anchor" id="unsafe-code--memory-safety"></span>Небезпечний код і безпека пам’яті
 
-`unsafe` дозволяє виконувати операції, контракти безпеки яких компілятор не може довести; він **не** вимикає звичайні перевірки borrow або меж масивів. Пошкодження пам’яті стає можливим, коли операція unsafe порушує свій контракт, зокрема всередині функції, доступної через безпечний API.<sup>[[3]](#references)</sup>
+`unsafe` дає змогу виконувати операції, безпеку яких компілятор не може довести; воно **не** вимикає звичайні перевірки запозичень або меж. Пошкодження пам’яті стає можливим, коли небезпечна операція порушує свій контракт, зокрема всередині функції, доступної через безпечний API.<sup>[[3]](#references)</sup>
 
-Під час перевірки вихідного коду знайдіть операції без перевірок і простежте, як вказівники та довжини, контрольовані атакувальником, надходять від публічних викликів:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+Під час перевірки вихідного коду знайдіть операції без перевірок і простежте за вказівниками та довжинами, контрольованими зловмисником, від їхніх публічних викликів:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 ```bash
 rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|extern "C"' src
 ```
 
-* Для `slice::from_raw_parts` доведіть, що вказівник не є нульовим і вирівняний, **увесь** ініціалізований діапазон належить одній чинній алокації, а повернений зріз не може пережити її. Навіть зріз нульової довжини не може використовувати нульовий вказівник.
-* Для `Vec::set_len` доведіть, що нова довжина не перевищує фактичну місткість і що кожен новий доступний елемент був ініціалізований. Відстежуйте і розмір алокації, і кількість копій; `with_capacity` не ініціалізує елементи.
-* Перевірте кожен `unsafe impl` для `Send` або `Sync` та кожен підпис FFI на відповідність інваріантам, які гарантуються безпечним викликачам. `#![forbid(unsafe_code)]` забороняє небезпечний код у крейті; натомість `#![deny(unsafe_op_in_unsafe_fn)]` вимагає явних unsafe-блоків **усередині** небезпечних функцій, а не забороняє небезпечний код. У Rust 2024 цей lint попереджає за замовчуванням.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
+* Для `slice::from_raw_parts` доведіть, що вказівник не є нульовим і вирівняний, **увесь** ініціалізований діапазон міститься в одному чинному виділенні пам’яті, а повернений зріз не може пережити його. Навіть зріз нульової довжини не може використовувати нульовий вказівник.
+* Для `Vec::set_len` доведіть, що нова довжина не перевищує фактичну місткість і кожен щойно відкритий елемент було ініціалізовано. Перевірте розмір виділення та кількість копій; `with_capacity` не ініціалізує елементи.
+* Перевірте кожну `unsafe impl` для `Send` чи `Sync` і кожну сигнатуру FFI на відповідність інваріантам, гарантованим безпечним викликачам. `#![forbid(unsafe_code)]` забороняє небезпечний код у крейті; Натомість `#![deny(unsafe_op_in_unsafe_fn)]` вимагає явних небезпечних блоків **усередині** небезпечних функцій, а не забороняє небезпечний код. У Rust 2024 цей lint за замовчуванням видає попередження.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
-Приклад переповнення, створеного за допомогою сирих вказівників:
+Приклад переповнення, спричиненого використанням сирих вказівників:
 ```rust
 use std::ptr;
 
@@ -400,37 +400,37 @@ fn vuln_copy(src: &[u8]) -> Vec<u8> {
     dst
 }
 ```
-Вхідні дані, довші за `dst.capacity()`, порушують і межу копіювання, і контракт `set_len` у наведеному вище прикладі. Додайте тест із завеликими вхідними даними для цільового алокатора, а потім запустіть його під Miri. Miri перевіряє виконані шляхи на невизначену поведінку, але непідтримувані зовнішні виклики можуть завадити їй перевірити межу FFI.<sup>[[5]](#references)[[6]](#references)</sup>
+Вхідні дані, довші за `dst.capacity()`, порушують і межу копіювання, і контракт `set_len` у наведеному вище прикладі. Додайте тест із завеликими вхідними даними для цільового алокатора, а потім запустіть його під Miri. Miri перевіряє виконані шляхи на невизначену поведінку, але непідтримувані зовнішні виклики можуть завадити перевірити межу FFI.<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 rustup +nightly component add miri
 cargo +nightly miri test
 ```
 
-#### Аудит залежностей за допомогою RustSec / cargo-audit
+#### <span class="translation-source-anchor" id="auditing-dependencies-with-rustsec--cargo-audit"></span>Аудит залежностей за допомогою RustSec / cargo-audit
 
-Більшість реальних уразливостей Rust міститься у сторонніх crates. До бази рекомендацій RustSec (підтримується спільнотою) можна звертатися локально:<sup>[[1]](#references)</sup>
+Більшість уразливостей у реальних Rust-проєктах міститься у сторонніх крейтах. До бази рекомендацій RustSec, яку підтримує спільнота, можна звертатися локально:<sup>[[1]](#references)</sup>
 ```bash
 cargo install cargo-audit
 cargo audit              # flags vulnerable versions listed in Cargo.lock
 ```
-Інтегруйте його в CI і завершуйте збірку з помилкою за `--deny warnings`.
+Інтегруйте це в CI і завершуйте перевірку з помилкою за допомогою `--deny warnings`.
 
-`cargo deny check advisories` пропонує подібну функціональність, а також перевірки ліцензій і списку заборон.
+`cargo deny check advisories` пропонує подібну функціональність, а також перевірки ліцензій і списків заборонених залежностей.
 
-#### Перевірка покриття коду за допомогою cargo-tarpaulin
+#### <span class="translation-source-anchor" id="code-coverage-with-cargo-tarpaulin"></span>Покриття коду за допомогою cargo-tarpaulin
 
-`cargo tarpaulin` — це інструмент для звітування про покриття коду в системі збірки Cargo.
+`cargo tarpaulin` — це інструмент для звітування про покриття коду в системі збирання Cargo.
 
 ```bash
 cargo binstall cargo-tarpaulin
 cargo tarpaulin              # no options are required, if no root directory is defined Tarpaulin will run in the current working directory.
 ```
-У Linux типовим backend трасування Tarpaulin досі є Ptrace, який працює лише на процесорах x86_64. Його можна змінити на інструментування покриття llvm за допомогою `--engine llvm`. Для Mac і Windows це типовий метод збору даних.
+У Linux стандартний бекенд трасування Tarpaulin і досі використовує Ptrace і працює лише на процесорах x86_64. Його можна переключити на інструментування покриття llvm за допомогою `--engine llvm`. На Mac і Windows це стандартний метод збору даних.
 
-#### Перевірка ланцюга постачання за допомогою cargo-vet
+#### <span class="translation-source-anchor" id="supply-chain-verification-with-cargo-vet"></span>Перевірка ланцюжка постачання за допомогою cargo-vet
 
-`cargo vet` перевіряє залежності на відповідність налаштованим критеріям аудиту за допомогою локальних аудитів, довірених імпортів або явних винятків. `cargo vet init` створює метадані в `supply-chain/` і додає винятки для наявних неаудованих залежностей, тож успішна початкова перевірка **не** означає, що кожен crate було перевірено. Перегляньте винятки й скористайтеся `cargo vet suggest`, щоб опрацювати їх; `--locked` запобігає оновленню імпортованих наборів аудитів.<sup>[[8]](#references)</sup>
+`cargo vet` перевіряє залежності за налаштованими критеріями аудиту, використовуючи локальні аудити, довірені імпортовані аудити або явні винятки. `cargo vet init` створює метадані `supply-chain/` і додає винятки для наявних неаудованих залежностей, тому успішна початкова перевірка **не** означає, що кожен крейт пройшов перевірку. Перегляньте винятки й використайте `cargo vet suggest`, щоб опрацювати їх; `--locked` запобігає оновленню імпортованих наборів аудитів.<sup>[[8]](#references)</sup>
 
 ```bash
 cargo install cargo-vet
@@ -439,30 +439,31 @@ cargo vet suggest
 cargo vet --locked
 ```
 
-#### Фаззинг поверхні API (cargo-fuzz)
+#### <span class="translation-source-anchor" id="fuzzing-your-api-surface-cargo-fuzz"></span>Фаззинг поверхні API (cargo-fuzz)
 
-Fuzz-цілі перевіряють API за допомогою згенерованих вхідних даних і можуть виявити паніки та помилки безпеки пам’яті. Згенерована ціль міститься в `fuzz/fuzz_targets/`; перед запуском замініть її стандартне тіло на виклик API, що перевіряється.<sup>[[9]](#references)</sup>
+Цілі фаззингу тестують API згенерованими вхідними даними й можуть виявляти паніки та помилки безпеки пам’яті. Згенерована ціль міститься в `fuzz/fuzz_targets/`; перш ніж запускати її, замініть стандартне тіло викликом API, що перевіряється.<sup>[[9]](#references)</sup>
 ```bash
 cargo install cargo-fuzz
 cargo fuzz init              # creates fuzz/fuzz_targets/
 cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
-Додайте fuzz target до свого репозиторію та запускайте його у своєму pipeline.
+Додайте ціль фаззингу до свого репозиторію та запускайте її у своєму конвеєрі.
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [База даних рекомендацій RustSec](https://rustsec.org)
-- [2] [Cargo-vet: «Аудит залежностей Rust»](https://mozilla.github.io/cargo-vet/)
+- [1] [База рекомендацій RustSec](https://rustsec.org)
+- [2] [Cargo-vet: «Аудит ваших залежностей Rust»](https://mozilla.github.io/cargo-vet/)
 - [3] [Мова програмування Rust: небезпечний Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
-- [4] [Rust std: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
-- [5] [Rust std: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
+- [4] [Стандартна бібліотека Rust: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
+- [5] [Стандартна бібліотека Rust: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [6] [README Miri](https://github.com/rust-lang/miri/blob/master/README.md)
 - [7] [Rust 2024: попередження unsafe_op_in_unsafe_fn](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html)
 - [8] [Команди Cargo Vet](https://mozilla.github.io/cargo-vet/commands.html)
-- [9] [Книга Rust Fuzz: посібник з cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
+- [9] [Книга Rust Fuzz: посібник із cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
 - [10] [Мова програмування Rust: Box і рекурсивні типи](https://doc.rust-lang.org/book/ch15-01-box.html)
 - [11] [Мова програмування Rust: if let](https://doc.rust-lang.org/book/ch06-03-if-let.html)
-- [12] [Rust 2024: блоки unsafe extern](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
+
+- [12] [Rust 2024: небезпечні блоки extern](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
 {{#include ../banners/hacktricks-training.md}}
