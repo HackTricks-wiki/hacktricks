@@ -1,14 +1,14 @@
-# Rust Temelleri
+# <span class="translation-source-anchor" id="rust-basics"></span>Rust Temelleri
 
 {{#include ../banners/hacktricks-training.md}}
 
-### Değişkenlerin sahipliği
+### <span class="translation-source-anchor" id="ownership-of-variables"></span>Değişkenlerin sahipliği
 
-Bellek, derleyicinin derleme zamanında kontrol ettiği aşağıdaki kurallara sahip bir sahiplik sistemi aracılığıyla yönetilir:
+Bellek, derleyicinin derleme zamanında denetlediği şu kurallara sahip bir sahiplik sistemiyle yönetilir:
 
-1. Rust'taki her değerin sahibi olarak adlandırılan bir değişkeni vardır.
+1. Rust'ta her değerin, sahibi olarak adlandırılan bir değişkeni vardır.
 2. Aynı anda yalnızca bir sahibi olabilir.
-3. Sahibi kapsam dışına çıktığında değer düşürülür.
+3. Sahibin kapsamı sona erdiğinde değer bellekten silinir.
 
 ```rust
 fn main() {
@@ -24,9 +24,9 @@ fn main() {
 
 
 
-### Genel Türler
+### <span class="translation-source-anchor" id="generic-types"></span>Genel Türler
 
-Değerlerinden biri herhangi bir türde olabilecek bir struct oluşturun.
+Değerlerinden birinin herhangi bir türde olabileceği bir yapı oluşturma
 
 ```rust
 struct Wrapper<T> {
@@ -43,9 +43,9 @@ Wrapper::new(42).value
 Wrapper::new("Foo").value, "Foo"
 ```
 
-### Option, Some & None
+### <span class="translation-source-anchor" id="option-some--none"></span>Option, Some ve None
 
-Option türü, değerin Some (bir şey var) veya None olabileceği anlamına gelir:
+Option türü, değerin Some türünde (bir şey var) veya None olabileceği anlamına gelir:
 
 ```rust
 pub enum Option<T> {
@@ -54,12 +54,12 @@ pub enum Option<T> {
 }
 ```
 
-Option değerini kontrol etmek için `is_some()` veya `is_none()` gibi fonksiyonları kullanabilirsiniz.
+Option değerini denetlemek için `is_some()` veya `is_none()` gibi işlevleri kullanabilirsiniz.
 
 
-### Result, Ok & Err
+### <span class="translation-source-anchor" id="result-ok--err"></span>Result, Ok ve Err
 
-Hataları döndürmek ve yaymak için kullanılır
+Hataları döndürmek ve iletmek için kullanılır
 
 ```rust
 pub enum Result<T, E> {
@@ -68,15 +68,15 @@ pub enum Result<T, E> {
 }
 ```
 
-`is_ok()` veya `is_err()` gibi işlevleri kullanarak sonucun değerini kontrol edebilirsiniz.
+Sonuç değerini denetlemek için `is_ok()` veya `is_err()` gibi işlevleri kullanabilirsiniz
 
-`Option` enum'u, bir değerin mevcut olmayabileceği (`None` olabileceği) durumlarda kullanılmalıdır.
-`Result` enum'u, yanlış gidebilecek bir işlem yaptığınız durumlarda kullanılmalıdır.
+Bir değerin var olmayabileceği (`None` olabileceği) durumlarda `Option` enum'u kullanılmalıdır.
+Yanlış gidebilecek bir şey yaptığınız durumlarda `Result` enum'u kullanılmalıdır
 
 
-### Macros
+### <span class="translation-source-anchor" id="macros"></span>Makrolar
 
-Macros, yazdığınız koddan daha fazla kod üretmek üzere genişletildikleri için functions'lardan daha güçlüdür. Örneğin, bir function imzası, function'ın parametre sayısını ve türünü belirtmelidir. Öte yandan macros, değişken sayıda parametre alabilir: `println!("hello")` çağrısını bir argümanla veya `println!("hello {}", name)` çağrısını iki argümanla yapabiliriz. Ayrıca macros, derleyici kodun anlamını yorumlamadan önce genişletilir. Bu nedenle bir macro, örneğin, belirli bir tür üzerinde bir trait uygulayabilir. Bir function bunu yapamaz; çünkü çalışma zamanında çağrılır ve bir trait'in derleme zamanında uygulanması gerekir.
+Makrolar, yazdığınız koddan daha fazla kod üretecek şekilde genişletildikleri için işlevlerden daha güçlüdür. Örneğin, bir işlev imzası işlevin sahip olduğu parametrelerin sayısını ve türünü bildirmelidir. Öte yandan makrolar değişken sayıda parametre alabilir: `println!("hello")` çağrısını tek bir bağımsız değişkenle veya `println!("hello {}", name)` çağrısını iki bağımsız değişkenle yapabiliriz. Ayrıca makrolar, derleyici kodun anlamını yorumlamadan önce genişletilir; bu nedenle bir makro, örneğin belirli bir tür için bir trait uygulayabilir. Bir işlev bunu yapamaz; çünkü çalışma zamanında çağrılır ve bir trait'in derleme zamanında uygulanması gerekir.
 
 ```rust
 macro_rules! my_macro {
@@ -103,7 +103,7 @@ mod macros {
 }
 ```
 
-### Yineleme
+### <span class="translation-source-anchor" id="iterate"></span>Yineleme
 
 ```rust
 // Iterate through a vector
@@ -122,9 +122,9 @@ for key in map.keys() {
 for value in map.values() {
 ```
 
-### Özyinelemeli Box
+### <span class="translation-source-anchor" id="recursive-box"></span>Özyinelemeli Box
 
-Özyinelemeli bir enum, boyutunun derleme zamanında bilinmesi için dolaylı yönlendirme gerektirir; `List`'i doğrudan `List` içinde saklamak derleme hatasına neden olur.<sup>[[10]](#references)</sup>
+Özyinelemeli bir enum, boyutunun derleme zamanında bilinmesi için dolaylılık gerektirir; `List`'i doğrudan `List` içinde saklamak derlenmez.<sup>[[10]](#references)</sup>
 
 ```rust
 enum List {
@@ -139,9 +139,9 @@ fn main() {
 }
 ```
 
-### Koşul İfadeleri
+### <span class="translation-source-anchor" id="conditionals"></span>Koşullu istek başlıkları
 
-#### if
+#### <span class="translation-source-anchor" id="if"></span>eğer
 
 ```rust
 let n = 5;
@@ -154,7 +154,7 @@ if n < 0 {
 }
 ```
 
-#### match
+#### <span class="translation-source-anchor" id="match"></span>eşleşme
 
 ```rust
 match number {
@@ -179,7 +179,7 @@ let binary = match boolean {
 };
 ```
 
-#### döngü (sonsuz)
+#### <span class="translation-source-anchor" id="loop-infinite"></span>döngü (sonsuz)
 
 ```rust
 loop {
@@ -196,7 +196,7 @@ loop {
 }
 ```
 
-#### while
+#### <span class="translation-source-anchor" id="while"></span>iken
 
 ```rust
 let mut n = 1;
@@ -212,7 +212,7 @@ while n < 101 {
 }
 ```
 
-#### for
+#### <span class="translation-source-anchor" id="for"></span>için
 
 ```rust
 for n in 1..101 {
@@ -264,7 +264,7 @@ for name in names.iter_mut() {
 
 #### if let
 
-İçindeki değeri bağlamak için `Some` ile eşleştirin; düz bir değişken kalıbı hem `Some` hem de `None` ile eşleşir, bu nedenle `else` dalı hiçbir zaman çalışmaz.<sup>[[11]](#references)</sup>
+İçindeki değeri bağlamak için `Some` ile eşleşin; düz bir değişken kalıbı hem `Some` hem de `None` ile eşleşir, bu nedenle `else` dalı hiçbir zaman çalışmaz.<sup>[[11]](#references)</sup>
 
 ```rust
 let optional_word = Some(String::from("rustlings"));
@@ -294,9 +294,9 @@ while let Some(i) = optional {
 }
 ```
 
-### Traits
+### <span class="translation-source-anchor" id="traits"></span>Trait'ler
 
-Bir tür için yeni bir metot oluşturun
+Bir tür için yeni bir metot oluşturma
 
 ```rust
 trait AppendBar {
@@ -314,7 +314,7 @@ let s = s.append_bar();
 println!("s: {}", s);
 ```
 
-### Testler
+### <span class="translation-source-anchor" id="tests"></span>Testler
 
 ```rust
 #[cfg(test)]
@@ -328,11 +328,11 @@ mod tests {
 }
 ```
 
-### Threading
+### <span class="translation-source-anchor" id="threading"></span>İş parçacıkları
 
 #### Arc
 
-Bir Arc, nesneye daha fazla referans oluşturmak ve bunları thread'lere aktarmak için Clone kullanabilir. Bir değere yönelik son referans işaretçisi kapsam dışına çıktığında değişken bellekten düşürülür.
+Bir Arc, nesneye yönelik daha fazla referans oluşturmak ve bunları iş parçacıklarına aktarmak için Clone kullanabilir. Bir değere yönelik son referans işaretçisi kapsam dışına çıktığında değişken düşürülür.
 
 ```rust
 use std::sync::Arc;
@@ -345,9 +345,9 @@ for _ in 0..10 {
 }
 ```
 
-#### Threads
+#### <span class="translation-source-anchor" id="threads"></span>İş parçacıkları
 
-Bu durumda thread'e değiştirebileceği bir değişken geçireceğiz.
+Bu durumda iş parçacığına değiştirebileceği bir değişken aktaracağız
 
 ```rust
 fn main() {
@@ -368,25 +368,25 @@ fn main() {
 ```
 
 
-### Güvenlik Temelleri
+### <span class="translation-source-anchor" id="security-essentials"></span>Güvenlik Temelleri
 
-Rust varsayılan olarak güçlü bellek güvenliği garantileri sağlar; ancak `unsafe` kod, bağımlılık sorunları veya mantık hataları yoluyla yine de kritik güvenlik açıkları oluşturabilirsiniz. Aşağıdaki mini başvuru, Rust yazılımlarının saldırı veya savunma amaçlı güvenlik incelemelerinde en sık karşılaşacağınız temel öğeleri bir araya getiriyor. Diğer dillere özgü araçlar için bkz. [Code Review Tools](../network-services-pentesting/pentesting-web/code-review-tools.md#rust).
+Rust varsayılan olarak güçlü bellek güvenliği garantileri sunar, ancak `unsafe` kod, bağımlılık sorunları veya mantık hataları yoluyla yine de kritik güvenlik açıkları oluşturabilirsiniz. Aşağıdaki mini başvuru kılavuzu, Rust yazılımlarının saldırı odaklı veya savunma amaçlı güvenlik incelemelerinde en sık kullanacağınız temel öğeleri bir araya getiriyor. Dile özgü diğer araçlar için bkz. [Kod İnceleme Araçları](code-review-tools.md#rust).
 
-#### unsafe kod ve bellek güvenliği
+#### <span class="translation-source-anchor" id="unsafe-code--memory-safety"></span>Unsafe kod ve bellek güvenliği
 
-`unsafe`, güvenlik koşullarının derleyici tarafından kanıtlanamadığı işlemlere izin verir; normal ödünç alma veya sınır denetimlerini **devre dışı bırakmaz**. Güvenli olmayan bir işlem, güvenlik koşullarını ihlal ettiğinde bellek bozulması mümkün hâle gelir; buna güvenli bir API olarak sunulan bir işlevin içindeki ihlaller de dahildir.<sup>[[3]](#references)</sup>
+`unsafe`, derleyicinin güvenlik sözleşmelerini doğrulayamadığı işlemlere izin verir; sıradan ödünç alma veya sınır denetimlerini **devre dışı bırakmaz** . Güvenli olmayan bir işlem, güvenli bir API olarak sunulan bir işlevin içinde bile, sözleşmesini ihlal ettiğinde bellek bozulması mümkün hâle gelir.<sup>[[3]](#references)</sup>
 
-Kaynak kodu incelemesinde, denetlenmeyen işlemleri bulun ve saldırganın denetleyebildiği işaretçileri ve uzunlukları herkese açık çağıranlardan başlayarak izleyin:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+Kaynak kod incelemesinde, denetlenmeyen işlemleri bulun ve saldırganın kontrolündeki işaretçileri ve uzunlukları, herkese açık çağıranlarından başlayarak izleyin:<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 ```bash
 rg -n 'unsafe|from_raw_parts|set_len|copy_nonoverlapping|transmute|unsafe impl|extern "C"' src
 ```
 
-* `slice::from_raw_parts` için işaretçinin null olmadığını ve hizalı olduğunu, başlatılmış aralığın **tamamının** tek bir canlı allocation içinde bulunduğunu ve döndürülen slice'ın bu allocation'dan daha uzun süre yaşamadığını kanıtlayın. Sıfır uzunluklu bir slice bile null işaretçi kullanamaz.
-* `Vec::set_len` için yeni uzunluğun gerçek kapasiteyi aşmadığını ve yeni görünür hâle gelen her öğenin başlatılmış olduğunu kanıtlayın. Hem allocation boyutunu hem de kopyalama sayısını izleyin; `with_capacity` öğeleri başlatmaz.
-* Her `unsafe impl` of `Send` or `Sync` ifadesini ve her FFI imzasını, safe callers'a vaat edilen invariant'lara göre denetleyin. `#![forbid(unsafe_code)]` bir crate'teki unsafe code'u reddeder; `#![deny(unsafe_op_in_unsafe_fn)]` ise unsafe code'u yasaklamak yerine unsafe functions **içindeki** explicit unsafe blocks gerektirir. İkinci lint, Rust 2024'te varsayılan olarak uyarı verir.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
+* `slice::from_raw_parts` için işaretçinin null olmadığını ve hizalı olduğunu, başlatılmış **tüm** aralığın tek bir canlı tahsis içinde bulunduğunu ve döndürülen dilimin bu tahsis süresini aşmadığını kanıtlayın. Sıfır uzunluklu bir dilim bile null işaretçi kullanamaz.
+* `Vec::set_len` için yeni uzunluğun gerçek kapasiteyi aşmadığını ve yeni açığa çıkarılan her öğenin başlatılmış olduğunu kanıtlayın. Hem tahsis boyutunu hem de kopyalanan öğe sayısını izleyin; `with_capacity` öğeleri başlatmaz.
+* Güvenli çağıranlara vaat edilen değişmezlere göre her `unsafe impl` `Send` veya `Sync` uygulamasını ve her FFI imzasını denetleyin. `#![forbid(unsafe_code)]` bir crate içindeki unsafe kodu reddeder; `#![deny(unsafe_op_in_unsafe_fn)]` ise unsafe fonksiyonların **içinde** açık unsafe bloklar kullanılmasını zorunlu kılar; unsafe kodu yasaklamaz. İkinci lint, Rust 2024'te varsayılan olarak uyarı verir.<sup>[[3]](#references)[[7]](#references)[[12]](#references)</sup>
 
-Raw pointers ile oluşturulan overflow örneği:
+Ham işaretçilerle oluşturulan örnek taşma:
 ```rust
 use std::ptr;
 
@@ -400,37 +400,37 @@ fn vuln_copy(src: &[u8]) -> Vec<u8> {
     dst
 }
 ```
-`dst.capacity()` değerinden uzun bir girdi, yukarıdaki örnekte hem kopyalama sınırını hem de `set_len` sözleşmesini ihlal eder. Hedef allocator için aşırı uzun girdili bir test ekleyin ve bunu Miri altında çalıştırın. Miri, yürütülen yolları undefined behavior açısından denetler; ancak desteklenmeyen foreign çağrılar, bir FFI sınırını test etmesini engelleyebilir.<sup>[[5]](#references)[[6]](#references)</sup>
+`dst.capacity()` değerinden uzun bir girdi, yukarıdaki örnekte hem kopyalama sınırını hem de `set_len` sözleşmesini ihlal eder. Hedef ayırıcı için aşırı büyük bir girdiyle test ekleyin, ardından testi Miri altında çalıştırın. Miri, çalıştırılan yolları tanımsız davranış açısından denetler; ancak desteklenmeyen yabancı çağrılar, FFI sınırını sınamasını engelleyebilir.<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 rustup +nightly component add miri
 cargo +nightly miri test
 ```
 
-#### RustSec / cargo-audit ile bağımlılıkları denetleme
+#### <span class="translation-source-anchor" id="auditing-dependencies-with-rustsec--cargo-audit"></span>RustSec / cargo-audit ile bağımlılıkları denetleme
 
-Gerçek dünyadaki Rust açıklarının çoğu üçüncü taraf crate'lerde bulunur. RustSec advisory DB (topluluk tarafından desteklenir) yerel olarak sorgulanabilir:<sup>[[1]](#references)</sup>
+Gerçek dünyadaki Rust güvenlik açıklarının çoğu üçüncü taraf crate'lerde bulunur. Topluluk tarafından desteklenen RustSec güvenlik duyuruları veritabanı yerel olarak sorgulanabilir:<sup>[[1]](#references)</sup>
 ```bash
 cargo install cargo-audit
 cargo audit              # flags vulnerable versions listed in Cargo.lock
 ```
-CI'ye entegre edin ve `--deny warnings` durumunda işlemi başarısız kılın.
+Bunu CI'ya entegre edin ve `--deny warnings` ile hatada başarısız olun.
 
-`cargo deny check advisories`, lisans ve ban listesi kontrollerinin yanı sıra benzer işlevler sunar.
+`cargo deny check advisories` benzer işlevlerin yanı sıra lisans ve yasaklı liste denetimleri de sunar.
 
-#### cargo-tarpaulin ile kod kapsamı
+#### <span class="translation-source-anchor" id="code-coverage-with-cargo-tarpaulin"></span>cargo-tarpaulin ile kod kapsamı
 
-`cargo tarpaulin`, Cargo build sistemi için bir kod kapsamı raporlama aracıdır.
+`cargo tarpaulin`, Cargo derleme sistemi için bir kod kapsamı raporlama aracıdır.
 
 ```bash
 cargo binstall cargo-tarpaulin
 cargo tarpaulin              # no options are required, if no root directory is defined Tarpaulin will run in the current working directory.
 ```
-Linux'ta Tarpaulin'in varsayılan tracing backend'i hâlâ Ptrace'tir ve yalnızca x86_64 işlemcilerde çalışır. Bu, `--engine llvm` ile llvm coverage instrumentation olarak değiştirilebilir. Mac ve Windows'ta varsayılan toplama yöntemi budur.
+Linux'ta Tarpaulin'in varsayılan izleme arka ucu hâlâ Ptrace'tir ve yalnızca x86_64 işlemcilerde çalışır. Bu, `--engine llvm` ile llvm kapsam enstrümantasyonuna değiştirilebilir. Mac ve Windows'ta varsayılan toplama yöntemi budur.
 
-#### cargo-vet ile tedarik zinciri doğrulaması
+#### <span class="translation-source-anchor" id="supply-chain-verification-with-cargo-vet"></span>cargo-vet ile tedarik zinciri doğrulaması
 
-`cargo vet`, bağımlılıkları yerel denetimler, güvenilir içe aktarımlar veya açık muafiyetler kullanarak yapılandırılmış denetim ölçütlerine göre kontrol eder. `cargo vet init`, `supply-chain/` meta verilerini oluşturur ve mevcut, denetlenmemiş bağımlılıkları muaf tutar; bu nedenle başlangıçta kontrolün başarılı olması, her crate'in incelendiği anlamına **gelmez**. Muafiyetleri inceleyin ve bunları ele almak için `cargo vet suggest` komutunu kullanın; `--locked`, içe aktarılan denetim kümelerinin yenilenmesini önler.<sup>[[8]](#references)</sup>
+`cargo vet`, yerel denetimleri, güvenilir içe aktarımları veya açık muafiyetleri kullanarak bağımlılıkları yapılandırılmış denetim ölçütlerine göre kontrol eder. `cargo vet init`, `supply-chain/` meta verilerini oluşturur ve denetlenmemiş mevcut bağımlılıkları muaf tutar, bu nedenle ilk denetimin başarılı olması her crate'in incelendiği anlamına **gelmez** . Muafiyetleri inceleyin ve bunları ele almak için `cargo vet suggest` komutunu kullanın; `--locked` içe aktarılan denetim kümelerinin yenilenmesini önler.<sup>[[8]](#references)</sup>
 
 ```bash
 cargo install cargo-vet
@@ -439,30 +439,31 @@ cargo vet suggest
 cargo vet --locked
 ```
 
-#### API yüzeyinizi Fuzzing ile test etme (cargo-fuzz)
+#### <span class="translation-source-anchor" id="fuzzing-your-api-surface-cargo-fuzz"></span>API yüzeyinizi fuzz testine tabi tutma (cargo-fuzz)
 
-Fuzz target’ları, API’yi üretilen girdilerle test eder ve panic’leri ve bellek güvenliği hatalarını ortaya çıkarabilir. Üretilen target, `fuzz/fuzz_targets/` altında bulunur; çalıştırmadan önce varsayılan gövdesini incelenen API’yi çağıracak şekilde değiştirin.<sup>[[9]](#references)</sup>
+Fuzz hedefleri API'yi üretilmiş girdilerle çalıştırır ve panikleri ve bellek güvenliği hatalarını ortaya çıkarabilir. Üretilen hedef `fuzz/fuzz_targets/` altında bulunur; çalıştırmadan önce varsayılan gövdesini incelenen API'yi çağıracak şekilde değiştirin.<sup>[[9]](#references)</sup>
 ```bash
 cargo install cargo-fuzz
 cargo fuzz init              # creates fuzz/fuzz_targets/
 cargo fuzz run fuzz_target_1 # builds with libFuzzer & runs continuously
 ```
-Fuzz target'ı repo'nuza ekleyin ve pipeline'ınızda çalıştırın.
+Fuzz hedefini deponuza ekleyin ve işlem hattınızda çalıştırın.
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [RustSec Danışma Veritabanı](https://rustsec.org)
+- [1] [RustSec Güvenlik Duyuruları Veritabanı](https://rustsec.org)
 - [2] [Cargo-vet: "Rust Bağımlılıklarınızı Denetleme"](https://mozilla.github.io/cargo-vet/)
-- [3] [Rust Programlama Dili: Unsafe Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
-- [4] [Rust std: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
-- [5] [Rust std: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
+- [3] [Rust Programlama Dili: Güvensiz Rust](https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html)
+- [4] [Rust standart kütüphanesi: slice::from_raw_parts](https://doc.rust-lang.org/std/slice/fn.from_raw_parts.html)
+- [5] [Rust standart kütüphanesi: Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html)
 - [6] [Miri README](https://github.com/rust-lang/miri/blob/master/README.md)
 - [7] [Rust 2024: unsafe_op_in_unsafe_fn uyarısı](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html)
 - [8] [Cargo Vet komutları](https://mozilla.github.io/cargo-vet/commands.html)
-- [9] [Rust Fuzz Kitabı: cargo-fuzz öğreticisi](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
+- [9] [Rust Fuzz Kitabı: cargo-fuzz eğitimi](https://rust-fuzz.github.io/book/cargo-fuzz/tutorial.html)
 - [10] [Rust Programlama Dili: Box ve özyinelemeli türler](https://doc.rust-lang.org/book/ch15-01-box.html)
 - [11] [Rust Programlama Dili: if let](https://doc.rust-lang.org/book/ch06-03-if-let.html)
-- [12] [Rust 2024: Unsafe extern blokları](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
+
+- [12] [Rust 2024: Güvensiz extern blokları](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-extern.html)
 {{#include ../banners/hacktricks-training.md}}

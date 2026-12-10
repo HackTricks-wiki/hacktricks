@@ -98,6 +98,8 @@ OWASP donanım yazılımı test metodolojisi: [https://github.com/scriptingxss/o
 
 Donanım yazılımı emülasyonu: FIRMADYNE (https://github.com/firmadyne/firmadyne/) Linux tabanlı donanım yazılımlarının emülasyonunu ve dinamik analizini otomatikleştirmeye yönelik bir platformdur.
 
+Dile özgü [kaynak kodu incelemesi ve SAST iş akışları](code-review-tools.md#multi-language-tools) için bu farklı yüzeyleri kapsayan kaynak listesi yerine ilgili bölümü kullanın.
+
 ## <span class="translation-source-anchor" id="other"></span>DİĞER
 
 - [https://twitter.com/HackAndDo/status/1202695084543791117](https://twitter.com/HackAndDo/status/1202695084543791117)

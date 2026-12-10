@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Kaynak Kod İncelemesi / SAST Araçları
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Kılavuz ve araç listeleri
 
@@ -106,7 +106,7 @@ Project Glasswing gibi kapsamlı savunma girişimleri de güvenlik açıkların�
 
 Bu genellikle daha az sayıda ama **daha yüksek sinyal değerine sahip triyaj adayı** üretir ve darboğazın ham bulgu sayısından ziyade analistlerin triyaj süresi olduğu büyük depolarda özellikle kullanışlıdır.
 
-Deterministik dosya dosya kapsamı, mobil giriş noktası görev akışları, çekirdek örüntüsü denetimleri ve belirli bir aracın ötesinde kanıt geçitli doğrulama için [Yapay zekâ destekli kaynak incelemesi ve güvenlik açığı doğrulaması](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review) sayfasına bakın.
+Deterministik dosya dosya kapsamı, mobil giriş noktası görev akışları, çekirdek örüntüsü denetimleri ve belirli bir aracın ötesinde kanıt geçitli doğrulama için [Yapay zekâ destekli kaynak incelemesi ve güvenlik açığı doğrulaması](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review) sayfasına bakın.
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>`vvaharness` ile hızlı başlangıç örneği
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-`semgrep scan --config flask-shell.yml /path/to/repo` komutunu çalıştırın. İki kalıbı hedef uygulamanın gerçek girdi ve yürütme API'leriyle değiştirin, ardından her eşleşmenin erişilebilir olup olmadığını ve gerçekten doğrulama yapılıp yapılmadığını inceleyin. Semgrep Community Edition dosyalar arasında iz sürmediğinden, temiz bir sonuç başka bir dosyadaki sarmalayıcılar üzerinden gerçekleşen bir akışı dışlamaz; bunları ayrı olarak inceleyin veya dosyalar arası analiz aracı kullanın.<sup>[[17]](#references)[[20]](#references)</sup> Bir hedefi doğruladıktan sonraki yük davranışı için [komut enjeksiyonu](../../pentesting-web/command-injection.md) konusuna bakın.
+`semgrep scan --config flask-shell.yml /path/to/repo` komutunu çalıştırın. İki kalıbı hedef uygulamanın gerçek girdi ve yürütme API'leriyle değiştirin, ardından her eşleşmenin erişilebilir olup olmadığını ve gerçekten doğrulama yapılıp yapılmadığını inceleyin. Semgrep Community Edition dosyalar arasında izleme yapmaz; bu nedenle temiz bir sonuç, başka bir dosyadaki sarmalayıcılar üzerinden gerçekleşen bir akışı elemez; bunları ayrı ayrı inceleyin veya dosyalar arası bir analiz aracı kullanın.<sup>[[17]](#references)[[20]](#references)</sup> Bir hedef doğrulandıktan sonra yük davranışı hakkında bilgi için [komut enjeksiyonu](../pentesting-web/command-injection.md) konusuna bakın.
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Güvenli olmayan kod incelemesi ve tekrarlanabilir Miri kontrolleri için [Rust Temelleri](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety) bölümüne bakın.
+Güvenli olmayan kod incelemesi ve tekrarlanabilir Miri kontrolleri için [Rust Temelleri](rust-basics.md#unsafe-code--memory-safety) bölümüne bakın.
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: Statik analiz ve kural yazma sözlüğü](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: Kod testi](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: Test Et](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}

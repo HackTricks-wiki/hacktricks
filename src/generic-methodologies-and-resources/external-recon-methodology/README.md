@@ -710,7 +710,7 @@ _Veritabanının tamamını normal Google tarayıcısı üzerinden çalıştırm
 
 Şirketin **açık kaynak kodu** olduğunu fark ederseniz, kodu **analiz** edebilir ve içinde **güvenlik açıkları** arayabilirsiniz.
 
-**Dile bağlı olarak** kullanabileceğiniz farklı **araçlar** vardır; [kaynak kodu inceleme araçları](../../network-services-pentesting/pentesting-web/code-review-tools.md) listesine göz atın.
+**Dile bağlı olarak** kullanabileceğiniz farklı **araçlar** vardır; [kaynak kodu inceleme araçları](../code-review-tools.md) listesine göz atın.
 
 Ayrıca, **herkese açık depoları taramanıza** olanak tanıyan ücretsiz hizmetler de vardır. Örneğin:
 
