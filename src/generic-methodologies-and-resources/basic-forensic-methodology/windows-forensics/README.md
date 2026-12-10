@@ -27,6 +27,18 @@ totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 
 Η επιλογή `--preauth` χρησιμοποιεί το `GetRecentCaptureThumbnail` για να ζητήσει μια μεγάλη απόδοση της πιο πρόσφατης λήψης χωρίς Hello. Μετά την εξουσιοδότηση, η επιλογή `--wait` μπορεί να εξαγάγει στιγμιότυπα οθόνης, κείμενο OCR και μεταδεδομένα ανά λήψη, συμπεριλαμβανομένων πληροφοριών για την εφαρμογή και το παράθυρο. Το αποτέλεσμα αποθηκεύεται σε έναν κατάλογο `extraction_*` με χρονική σήμανση. Πρόκειται για ευρήματα εξαρτώμενα από την έκδοση, που προκύπτουν από την απόδειξη ιδέας, και όχι για εγγύηση ότι το Recall είναι ενεργοποιημένο ή ότι καταγράφηκε κάθε οθόνη.<sup>[[78]](#references)</sup>
 
+### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Κατάσταση συνεδρίας του Σημειωματάριου στα Windows 11 (μη αποθηκευμένο κείμενο)
+
+Σε εκδόσεις των Windows 11 με ενεργοποιημένη την επαναφορά καρτελών/συνεδρίας, το πακέτο του Σημειωματάριου διατηρεί την κατάσταση ανά χρήστη στο `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. Το `TabState\{GUID}.bin` μπορεί να περιέχει κείμενο από μη αποθηκευμένη καρτέλα ή μη αποθηκευμένες αλλαγές σε καρτέλα που αντιστοιχεί σε αρχείο, ακόμη κι όταν αυτό το κείμενο απουσιάζει από το αποθηκευμένο αρχείο. Το `WindowState` προσδιορίζει τη σειρά των ανοιχτών καρτελών και την ενεργή καρτέλα. Αυτό καθιστά τα αρχεία κατάστασης χρήσιμη πηγή μετά την απόκτηση πρόσβασης για πρόχειρες σημειώσεις, σενάρια και μυστικά που επικολλήθηκαν κατά λάθος· δεν είναι το ίδιο με την παλαιότερη [εξαγωγή απόρριψης μνήμης του Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[79]](#references)</sup>
+
+Αντιγράψτε τους **ολόκληρους** καταλόγους `TabState` και `WindowState` πριν ανοίξετε, κλείσετε ή επεξεργαστείτε το Notepad: αυτές οι ενέργειες μπορούν να εγγράψουν ή να αφαιρέσουν μη αποθηκευμένα τμήματα επεξεργασίας.<sup>[[79]](#references)</sup> Στη συνέχεια, αναλύστε τα αντίγραφα εκτός σύνδεσης με το [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), το οποίο δημιουργεί αρχεία CSV για τις καρτέλες/την κατάσταση παραθύρου και, στη μη ελάχιστη έκδοσή του, απεικονίσεις των τμημάτων επεξεργασίας.<sup>[[80]](#references)</sup> Εξετάστε τόσο το ανακτημένο περιεχόμενο των καρτελών όσο και τα τμήματα επεξεργασίας: το διαγραμμένο κείμενο μπορεί να παραμένει στα δεύτερα, ενώ η τρέχουσα καρτέλα φαίνεται ακίνδυνη.<sup>[[79]](#references)</sup>
+
+```powershell
+WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
+```
+
+Ελέγξτε την **έκδοση και τις ρυθμίσεις της εφαρμογής** Notepad προτού ερμηνεύσετε την απουσία: η αποθήκευση κατάστασης συνεδρίας μπορεί να είναι απενεργοποιημένη.<sup>[[79]](#references)</sup> Στις καρτέλες μορφοποιημένες ως Markdown, το τρέχον περιεχόμενο αποθηκεύεται χωρίς τα παλαιότερα μη αποθηκευμένα τμήματα ανά πάτημα πλήκτρου, οπότε δεν είναι δυνατή η αναπαραγωγή των αλλαγών.<sup>[[82]](#references)</sup> Έρευνα για το Notepad 11.2508.38.0 διαπίστωσε επίσης ότι οι καρτέλες αποθηκευμένων αρχείων δεν εμφανίζουν πλέον τα προηγούμενα πεδία `file_content`, κατακερματισμού και χρόνου τελευταίας εγγραφής· μην υποθέτετε ότι κάθε έκδοση διατηρεί ολόκληρο το αποθηκευμένο αρχείο.<sup>[[81]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (Εναλλακτικές ροές δεδομένων)
 
 Τα αρχεία που λαμβάνονται από το εξωτερικό όριο εμπιστοσύνης ενδέχεται να περιέχουν την **εναλλακτική ροή δεδομένων `Zone.Identifier`**, η οποία καταγράφει πληροφορίες ζώνης και μπορεί να περιλαμβάνει μεταδεδομένα προέλευσης, όπως μια διεύθυνση URL. Η παρουσία της και τα πεδία της εξαρτώνται από το πρόγραμμα δημιουργίας και την πολιτική του συστήματος.<sup>[[6]](#references)</sup>
@@ -113,7 +125,7 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 
 Σε αυτήν την περίπτωση, οι πληροφορίες θα αποθηκευτούν σε ένα αρχείο CSV.
 
-### <span class="translation-source-anchor" id="jumplists"></span>Λίστες Jump
+### <span class="translation-source-anchor" id="jumplists"></span>Λίστες συντομεύσεων
 
 Οι λίστες Jump είναι λίστες ανά εφαρμογή με πρόσφατα ή συγκεκριμένα για εργασίες στοιχεία και μπορεί να είναι αυτόματες ή προσαρμοσμένες.<sup>[[13]](#references)</sup>
 
@@ -216,7 +228,7 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 
 Οι θέσεις των αρχείων δεδομένων του Outlook διαφέρουν ανάλογα με την έκδοση και τον τύπο λογαριασμού. Η Microsoft τεκμηριώνει τις ακόλουθες συνήθεις θέσεις για αρχεία PST/OST:
 
-- `%USERPROFILE%\Local Settings\Application Data\Microsoft\Outlook` (WinXP)
+- `%USERPROFILE%\Local Settings\Application Data\Microsoft\Outlook` (Windows XP)
 - `%USERPROFILE%\AppData\Local\Microsoft\Outlook`
 
 Η διαδρομή μητρώου `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` μπορεί να προσδιορίζει το προφίλ του Outlook και τη σχετική διαμόρφωση αρχείων δεδομένων.
@@ -381,7 +393,7 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 
 Η βάση δεδομένων του Service Control Manager βρίσκεται στη διαδρομή `SYSTEM\CurrentControlSet\Services` (σε μια ομάδα μητρώου SYSTEM εκτός σύνδεσης, εξετάστε το αντίστοιχο κλειδί control set)· περιέχει ρυθμίσεις υπηρεσιών και προγραμμάτων οδήγησης, όπως διαδρομές εκτελέσιμων αρχείων και τύπους εκκίνησης.<sup>[[72]](#references)</sup>
 
-### **Windows Store**
+### <span class="translation-source-anchor" id="windows-store"></span>**Κατάστημα Windows**
 
 Οι εγκατεστημένες εφαρμογές του Windows Store ενδέχεται να αναπαρίστανται στη διαδρομή `\ProgramData\Microsoft\Windows\AppRepository\`, συμπεριλαμβανομένης της βάσης δεδομένων **`StateRepository-Machine.srd`**. Το σχήμα και οι διαδρομές διαφέρουν ανά έκδοση των Windows.<sup>[[71]](#references)</sup>
 
@@ -578,5 +590,9 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 - [75] [Περιήγηση στη βάση δεδομένων του Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
 - [76] [RFC 5322: Μορφή μηνυμάτων Internet](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
 - [77] [Διαχείριση του Recall για προγράμματα-πελάτες Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [78] [Ανάκληση μνήμης: Επανεκκίνηση](https://github.com/xaitax/TotalRecall)
+- [79] [Είναι πράγματι άδειο αυτό το παράθυρο του Σημειωματάριου των Windows;](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [80] [Κατάσταση του Σημειωματάριου και WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [81] [Εξερεύνηση τεχνουργημάτων των Windows: Αρχεία Σημειωματάριου](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [82] [Υποστήριξη Markdown στο Σημειωματάριο των Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
