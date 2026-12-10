@@ -27,6 +27,18 @@ totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 
 Параметр `--preauth` використовує `GetRecentCaptureThumbnail`, щоб запитати зменшену копію останнього знімка у високій роздільній здатності без Hello. Після авторизації параметр `--wait` може видобувати знімки екрана, текст OCR і метадані кожного знімка, зокрема контекст програми та вікна. Результати записуються в каталог `extraction_*` із позначкою часу. Ці результати залежать від збірки та отримані під час перевірки доказу концепції; вони не гарантують, що Recall увімкнено або що було захоплено кожен екран.<sup>[[78]](#references)</sup>
 
+### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Стан сеансу Блокнота у Windows 11 (незбережений текст)
+
+У збірках Windows 11 з увімкненим відновленням вкладок і сеансів Блокнот із пакета зберігає стан користувача в `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` може містити текст із незбереженої вкладки або незбережені зміни у вкладці з файлом, навіть якщо цього тексту немає у збереженому файлі. `WindowState` визначає порядок відкритих вкладок і активну вкладку. Це робить файли стану корисним джерелом після отримання доступу для пошуку нотаток, сценаріїв і випадково вставлених секретів; це не те саме, що давніше [вилучення дампа пам’яті Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[79]](#references)</sup>
+
+Скопіюйте **весь вміст** каталогів `TabState` і `WindowState`, перш ніж відкривати, закривати чи редагувати Notepad: ці дії можуть зберегти на диск або видалити незбережені фрагменти редагування.<sup>[[79]](#references)</sup> Потім розберіть копії офлайн за допомогою [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), який створює CSV-файли зі станом вкладок/вікон і, у збірці без мінімального набору функцій, візуалізації фрагментів редагування, у збірці без мінімального набору функцій — візуалізації фрагментів редагування.<sup>[[80]](#references)</sup> Перевірте і відновлений вміст вкладок, і фрагменти редагування: видалений текст може зберігатися в останніх, навіть якщо поточна вкладка здається нешкідливою.<sup>[[79]](#references)</sup>
+
+```powershell
+WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
+```
+
+Перш ніж робити висновки через відсутність даних, перевірте **версію програми Notepad і її налаштування** : збереження стану сеансу можна вимкнути.<sup>[[79]](#references)</sup> У вкладках із форматуванням Markdown поточний вміст зберігається без попередніх незбережених фрагментів після кожного натискання клавіші, тому відтворити редагування неможливо.<sup>[[82]](#references)</sup> Дослідження Notepad 11.2508.38.0 також показало, що вкладки зі збереженими файлами більше не містять попередніх полів `file_content`, хешу та часу останнього запису; не припускайте, що кожна збірка зберігає повний вміст файлу.<sup>[[81]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (альтернативні потоки даних)
 
 Файли, завантажені з-за меж локальної зони довіри, можуть містити **альтернативний потік даних `Zone.Identifier`**, у якому зберігаються відомості про зону та можуть міститися дані про походження, наприклад URL-адреса. Наявність цього потоку та його поля залежать від програми, що створила файл, і системної політики.<sup>[[6]](#references)</sup>
@@ -579,4 +591,8 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 - [76] [RFC 5322: формат повідомлень Інтернету](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
 - [77] [Керування функцією Recall для клієнтів Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
 - [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [79] [Чи справді вікно Блокнота Windows порожнє?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [80] [Стан Блокнота та WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [81] [Дослідження артефактів Windows: файли Блокнота](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [82] [Підтримка Markdown у Блокноті Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
