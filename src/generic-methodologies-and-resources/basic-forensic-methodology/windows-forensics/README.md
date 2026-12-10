@@ -27,6 +27,18 @@ totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 
 `--preauth` uses `GetRecentCaptureThumbnail` to request a large rendition of the latest capture without Hello. After authorization, `--wait` can extract screenshots, OCR text, and per-capture metadata, including application and window context. The output is written under a timestamped `extraction_*` directory. These are build-dependent findings from the proof of concept, not a guarantee that Recall is enabled or that every screen was captured.<sup>[[78]](#references)</sup>
 
+### Windows 11 Notepad session state (unsaved text)
+
+On Windows 11 builds with tab/session restore enabled, the packaged Notepad keeps per-user state under `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` can contain text from an unsaved tab or unsaved edits to a file-backed tab, even when that text is absent from the saved file. `WindowState` identifies the open tab order and active tab. This makes the state files a useful post-access source for scratchpad notes, scripts, and accidentally pasted secrets; it is not the same as the older [Notepad memory-dump extraction](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[79]](#references)</sup>
+
+Copy the **whole** `TabState` and `WindowState` directories before opening, closing, or editing Notepad: those actions can flush or remove unsaved edit chunks.<sup>[[79]](#references)</sup> Then parse the copies offline with [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), which writes CSV for tabs/window state and, in its non-minimal build, visualizations of edit chunks.<sup>[[80]](#references)</sup> Inspect both the recovered tab content and the edit chunks: deleted text can remain in the latter while the current tab looks harmless.<sup>[[79]](#references)</sup>
+
+```powershell
+WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
+```
+
+Check the Notepad **app version and settings** before interpreting absence: session-state storage can be disabled.<sup>[[79]](#references)</sup> In Markdown-formatted tabs, current content is stored without the earlier per-keystroke unsaved chunks, so edit replay is unavailable.<sup>[[82]](#references)</sup> Research on Notepad 11.2508.38.0 also found that saved-file tabs no longer expose the previous `file_content`, hash, and last-write fields; do not assume every build retains the complete saved file.<sup>[[81]](#references)</sup>
+
 ### ADS (Alternate Data Streams)
 
 Files downloaded from outside the local trust boundary may contain the **`Zone.Identifier` alternate data stream**, which records zone information and can include origin metadata such as a URL. Its presence and fields depend on the producer and system policy.<sup>[[6]](#references)</sup>
@@ -579,4 +591,8 @@ Security Event ID 1102 records that the Security audit log was cleared and shoul
 - [76] [RFC 5322: Internet Message Format](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
 - [77] [Manage Recall for Windows clients](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
 - [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [79] [Is that Windows Notepad window really empty?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [80] [Notepad State Library and WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [81] [Exploring Windows Artifacts: Notepad Files](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [82] [Windows Notepad Markdown Support](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
