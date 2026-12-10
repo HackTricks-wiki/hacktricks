@@ -710,7 +710,7 @@ Nếu bạn tìm thấy thông tin xác thực hoặc mã thông báo API **bị
 
 Nếu phát hiện công ty có **mã nguồn mở** , bạn có thể **phân tích** mã nguồn và tìm kiếm **lỗ hổng** trong đó.
 
-**Tùy thuộc vào ngôn ngữ** , bạn có thể sử dụng các **công cụ** khác nhau; xem danh sách [công cụ rà soát mã nguồn](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**Tùy thuộc vào ngôn ngữ** , bạn có thể sử dụng các **công cụ** khác nhau; xem danh sách [công cụ rà soát mã nguồn](../code-review-tools.md).
 
 Ngoài ra còn có các dịch vụ miễn phí cho phép bạn **quét các kho lưu trữ công khai**, chẳng hạn như:
 

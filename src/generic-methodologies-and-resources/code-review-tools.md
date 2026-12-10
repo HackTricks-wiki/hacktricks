@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Công cụ rà soát mã nguồn / SAST
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Hướng dẫn và danh sách công cụ
 
@@ -106,7 +106,7 @@ Các sáng kiến phòng thủ quy mô lớn như Project Glasswing cũng cho th
 
 Cách này thường tạo ra ít ứng viên hơn nhưng **có tín hiệu đáng tin cậy hơn để phân loại** , đặc biệt hữu ích trong các kho mã lớn, nơi nút thắt là thời gian chuyên gia phân loại chứ không phải số lượng phát hiện thô.
 
-Để xem phạm vi kiểm tra xác định theo từng tệp, luồng tác vụ cho các điểm vào trên thiết bị di động, kiểm tra mẫu trong kernel và xác thực có kiểm soát bằng bằng chứng, không phụ thuộc vào một công cụ cụ thể, hãy xem [Đánh giá mã nguồn và xác thực lỗ hổng có hỗ trợ AI](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Để xem phạm vi kiểm tra xác định theo từng tệp, luồng tác vụ cho các điểm vào trên thiết bị di động, kiểm tra mẫu trong kernel và xác thực có kiểm soát bằng bằng chứng, không phụ thuộc vào một công cụ cụ thể, hãy xem [Đánh giá mã nguồn và xác thực lỗ hổng có hỗ trợ AI](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Ví dụ bắt đầu nhanh với `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Chạy `semgrep scan --config flask-shell.yml /path/to/repo`. Thay hai mẫu bằng API nhập liệu và thực thi thực tế của ứng dụng mục tiêu, sau đó kiểm tra từng kết quả để xác định khả năng truy cập và việc xác thực có thực sự diễn ra hay không. Semgrep Community Edition không truy vết qua các tệp, vì vậy kết quả sạch không loại trừ luồng đi qua các hàm bọc trong một tệp khác; hãy xem xét riêng các trường hợp đó hoặc dùng bộ phân tích liên tệp.<sup>[[17]](#references)[[20]](#references)</sup> Để biết hành vi của payload sau khi xác nhận có đích, hãy xem [chèn lệnh](../../pentesting-web/command-injection.md).
+Chạy `semgrep scan --config flask-shell.yml /path/to/repo`. Thay hai mẫu bằng API nhập liệu và thực thi thực tế của ứng dụng mục tiêu, sau đó kiểm tra từng kết quả để xác định khả năng truy cập và việc xác thực có thực sự diễn ra hay không. Semgrep Community Edition không theo dõi luồng dữ liệu xuyên tệp, vì vậy kết quả sạch không loại trừ khả năng luồng dữ liệu đi qua các lớp bọc trong một tệp khác; hãy xem xét riêng các trường hợp đó hoặc dùng công cụ phân tích xuyên tệp.<sup>[[17]](#references)[[20]](#references)</sup> Để biết hành vi của payload sau khi xác nhận một điểm tiếp nhận, hãy xem [chèn lệnh](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Để xem xét mã không an toàn và chạy các kiểm tra Miri có thể tái lập, hãy xem [Kiến thức cơ bản về Rust](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Để xem xét mã không an toàn và chạy các kiểm tra Miri có thể tái lập, hãy xem [Kiến thức cơ bản về Rust](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: Thuật ngữ phân tích tĩnh và viết quy tắc](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: Kiểm thử mã](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: Kiểm thử](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}

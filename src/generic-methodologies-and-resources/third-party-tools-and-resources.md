@@ -51,7 +51,7 @@ Trang này tổng hợp các công cụ và dịch vụ của bên thứ ba, kh�
 - [https://github.com/C1h2e1/MyFuzzingDict](https://github.com/C1h2e1/MyFuzzingDict) : Từ điển tệp web
 - [https://github.com/TypeError/Bookmarks/blob/master/README.md](https://github.com/TypeError/Bookmarks/blob/master/README.md) : Tiện ích mở rộng Burp giúp tránh mở hàng chục thẻ Repeater
 - [https://github.com/hakluke/hakrawler](https://github.com/hakluke/hakrawler) : Thu thập tài sản
-- [https://github.com/izo30/google-dorker](https://github.com/izo30/google-dorker) : Google dorks
+- [https://github.com/izo30/google-dorker](https://github.com/izo30/google-dorker) : Truy vấn Google nâng cao
 - [https://github.com/sehno/Bug-bounty/blob/master/bugbounty_checklist.md](https://github.com/sehno/Bug-bounty/blob/master/bugbounty_checklist.md) : Danh sách kiểm tra Bug Bounty cho web
 - [https://github.com/Naategh/dom-red](https://github.com/Naategh/dom-red) : Kiểm tra danh sách tên miền để tìm lỗi chuyển hướng mở
 - [https://github.com/prodigysml/Dr.-Watson](https://github.com/prodigysml/Dr.-Watson) : Tiện ích bổ sung Burp để phân tích ngoại tuyến, tìm tên miền, tên miền phụ và địa chỉ IP
@@ -77,7 +77,7 @@ Trang này tổng hợp các công cụ và dịch vụ của bên thứ ba, kh�
 - [https://bestestredteam.com/2018/10/02/tracking-pixel-in-microsoft-office-document/](https://bestestredteam.com/2018/10/02/tracking-pixel-in-microsoft-office-document/) : Theo dõi người mở tài liệu
 - [https://github.com/Integration-IT/Active-Directory-Exploitation-Cheat-Sheet](https://github.com/Integration-IT/Active-Directory-Exploitation-Cheat-Sheet) : Tài liệu tra cứu nhanh về Active Directory
 
-## Firmware
+## <span class="translation-source-anchor" id="firmware"></span>Phần mềm hệ thống
 
 Các công cụ có thể giúp tự động hóa việc phân tích firmware:
 
@@ -97,6 +97,8 @@ Firmware dễ bị tấn công để thực hành: [IoTGoat](../hardware-physica
 Phương pháp kiểm thử firmware của OWASP: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Mô phỏng firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) là một nền tảng tự động hóa việc mô phỏng và phân tích động firmware dựa trên Linux.
+
+Đối với [quy trình đánh giá mã nguồn và SAST dành riêng cho từng ngôn ngữ](code-review-tools.md#multi-language-tools), hãy xem chương chuyên biệt thay vì danh sách tài nguyên đa bề mặt này.
 
 ## <span class="translation-source-anchor" id="other"></span>KHÁC
 
