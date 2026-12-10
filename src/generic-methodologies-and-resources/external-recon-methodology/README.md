@@ -135,7 +135,7 @@ curl -H "Authorization: Bearer $TOKEN" -H "X-Tenant-Id: $WORKSPACE" \
 
 Gee elke bespeurde tegnologie saam met sy kategorie terug. Aanknopingspunte op grond van bates is tans slegs op die web beskikbaar; die API dek opsoeke per domein.
 
-### **Favicon**
+### <span class="translation-source-anchor" id="favicon"></span>**Gun favoriet**
 
 Het jy geweet dat ons verwante domeine en subdomeine van ons teiken kan vind deur na dieselfde favicon-ikoonhash te soek? Dit is presies wat die [favihash.py](https://github.com/m4ll0k/BBTz/blob/master/favihash.py)-nutsding, gemaak deur [@m4ll0k2](https://twitter.com/m4ll0k2), doen. Só gebruik jy dit:
 
@@ -710,7 +710,7 @@ As jy **geldige uitgelekte** geloofsbriewe of API-tokens vind, is dit ’n baie 
 
 As jy ontdek het dat die maatskappy **oopbronkode** het, kan jy dit **ontleed** en daarin na **kwesbaarhede** soek.
 
-**Afhangend van die taal** is daar verskillende **nutsgoed** wat jy kan gebruik; sien die lys [nutsgoed vir bronkode-oorsig](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**Afhangend van die taal** is daar verskillende **nutsgoed** wat jy kan gebruik; sien die lys [nutsgoed vir bronkode-oorsig](../code-review-tools.md).
 
 Daar is ook gratis dienste waarmee jy publieke bewaarplekke kan **skandeer**, soos:
 

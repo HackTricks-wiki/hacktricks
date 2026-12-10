@@ -72,7 +72,7 @@ Hierdie bladsy is ’n versameling nutsgoed en dienste van derde partye, eerder 
 - [https://www.wietzebeukema.nl/blog/powershell-obfuscation-using-securestring](https://www.wietzebeukema.nl/blog/powershell-obfuscation-using-securestring) : Securestring-verbloeming
 - [https://pentestlab.blog/2020/02/24/parent-pid-spoofing/](https://pentestlab.blog/2020/02/24/parent-pid-spoofing/) : Vervalsing van ouer-PID
 - [https://github.com/the-xentropy/xencrypt](https://github.com/the-xentropy/xencrypt) : Enkripteer PowerShell-loessings
-- [https://shells.systems/introducing-ninja-c2-the-c2-built-for-stealth-red-team-operations/](https://shells.systems/introducing-ninja-c2-the-c2-built-for-stealth-red-team-operations/) : Stealth C2
+- [https://shells.systems/introducing-ninja-c2-the-c2-built-for-stealth-red-team-operations/](https://shells.systems/introducing-ninja-c2-the-c2-built-for-stealth-red-team-operations/) : Stealth-beheer en -beheer
 - [https://windows-internals.com/faxing-your-way-to-system/](https://windows-internals.com/faxing-your-way-to-system/) : Reeks logboeke oor Windows-internals
 - [https://bestestredteam.com/2018/10/02/tracking-pixel-in-microsoft-office-document/](https://bestestredteam.com/2018/10/02/tracking-pixel-in-microsoft-office-document/) : Volg wie ’n dokument oopmaak
 - [https://github.com/Integration-IT/Active-Directory-Exploitation-Cheat-Sheet](https://github.com/Integration-IT/Active-Directory-Exploitation-Cheat-Sheet) : Aktiewe Gids-cheat sheet
@@ -97,6 +97,8 @@ Kwesbare oefenfirmware: [IoTGoat](../hardware-physical-access/firmware-analysis/
 OWASP-metodologie vir firmwaretoetsing: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Firmware-emulasie: FIRMADYNE (https://github.com/firmadyne/firmadyne/) is ’n platform om die emulasie en dinamiese ontleding van Linux-gebaseerde firmware te outomatiseer.
+
+Vir taalspesifieke [bronkodehersiening en SAST-werkvloeie](code-review-tools.md#multi-language-tools), gebruik die toegewyde hoofstuk eerder as hierdie hulpbronnelys vir verskeie oppervlakke.
 
 ## <span class="translation-source-anchor" id="other"></span>ANDER
 

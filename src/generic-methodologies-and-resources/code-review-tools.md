@@ -1,6 +1,6 @@
 # <span class="translation-source-anchor" id="source-code-review--sast-tools"></span>Bronkodeurgaan / SAST-nutsmiddels
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="guidance-and-tool-lists"></span>Riglyne en lys van nutsmiddels
 
@@ -106,7 +106,7 @@ Groot verdedigingsinisiatiewe soos Project Glasswing illustreer ook die toenemen
 
 Dit lewer gewoonlik minder, maar **kandidate vir triage met ’n hoër seinwaarde** op en is veral nuttig in groot bewaarplekke waar ontlederstyd vir triage, eerder as die rou aantal bevindinge, die knelpunt is.
 
-Vir deterministiese dekking lêer vir lêer, mobiele toegangspunt-taakvloeie, kernpatroonoudits en bewysgebaseerde validering wat nie tot ’n spesifieke instrument beperk is nie, sien [KI-ondersteunde bronkodehersiening en kwesbaarheidsvalidering](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+Vir deterministiese dekking lêer vir lêer, mobiele toegangspunt-taakvloeie, kernpatroonoudits en bewysgebaseerde validering wat nie tot ’n spesifieke instrument beperk is nie, sien [KI-ondersteunde bronkodehersiening en kwesbaarheidsvalidering](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### <span class="translation-source-anchor" id="quick-start-example-with-vvaharness"></span>Vinnige beginvoorbeeld met `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Voer `semgrep scan --config flask-shell.yml /path/to/repo` uit. Vervang die twee patrone met die teikentoepassing se werklike invoer- en uitvoer-API’s, en ondersoek dan elke treffer vir bereikbaarheid en werklike validering. Semgrep Community Edition volg nie vloei oor lêers heen nie, dus sluit ’n skoon resultaat nie ’n vloei deur omhulsels in ’n ander lêer uit nie; hersien dit afsonderlik of gebruik ’n ontleder wat tussen lêers kan naspoor.<sup>[[17]](#references)[[20]](#references)</sup> Vir die gedrag van loonvragte nadat ’n sink bevestig is, sien [opdraginspuiting](../../pentesting-web/command-injection.md).
+Voer `semgrep scan --config flask-shell.yml /path/to/repo` uit. Vervang die twee patrone met die teikentoepassing se werklike invoer- en uitvoer-API’s, en ondersoek dan elke treffer vir bereikbaarheid en werklike validering. Semgrep Community Edition volg nie oor lêers heen nie, dus sluit ’n skoon resultaat nie ’n vloei deur omhulsels in ’n ander lêer uit nie; hersien dit afsonderlik of gebruik ’n ontleder wat oor lêers heen werk.<sup>[[17]](#references)[[20]](#references)</sup> Vir loonvraggedrag nadat ’n sink bevestig is, sien [opdraginspuiting](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-Vir hersiening van onveilige kode en reproduceerbare Miri-kontroles, sien [Rust Basics](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+Vir hersiening van onveilige kode en reproduceerbare Miri-kontroles, sien [Rust Basics](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: Woordelys vir statiese analise en reëlskryf](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: Kode toets](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: Toets](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
