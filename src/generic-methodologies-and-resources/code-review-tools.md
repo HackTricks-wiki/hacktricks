@@ -1,6 +1,6 @@
 # Source Code Review / SAST Tools
 
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}
 
 ## Guidance and tool lists
 
@@ -106,7 +106,7 @@ Large defensive initiatives such as Project Glasswing also illustrate the growin
 
 This usually produces fewer but **higher-signal triage candidates** and is especially useful in large repos where the bottleneck is analyst triage time rather than raw finding count.
 
-For deterministic file-by-file coverage, mobile entry-point taskflows, kernel pattern audits, and evidence-gated validation beyond a specific tool, see [AI-assisted source review and vulnerability validation](../../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
+For deterministic file-by-file coverage, mobile entry-point taskflows, kernel pattern audits, and evidence-gated validation beyond a specific tool, see [AI-assisted source review and vulnerability validation](../AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md#deterministic-file-by-file-ai-code-review).
 
 #### Quick start example with `vvaharness`
 
@@ -170,7 +170,7 @@ rules:
       - pattern: os.system(...)
 ```
 
-Run `semgrep scan --config flask-shell.yml /path/to/repo`. Replace the two patterns with the target application's actual input and execution APIs, then inspect each hit for reachability and real validation. Semgrep Community Edition does not trace across files, so a clean result does not rule out a flow through wrappers in another file; review those separately or use an interfile analyzer.<sup>[[17]](#references)[[20]](#references)</sup> For payload behavior after confirming a sink, see [command injection](../../pentesting-web/command-injection.md).
+Run `semgrep scan --config flask-shell.yml /path/to/repo`. Replace the two patterns with the target application's actual input and execution APIs, then inspect each hit for reachability and real validation. Semgrep Community Edition does not trace across files, so a clean result does not rule out a flow through wrappers in another file; review those separately or use an interfile analyzer.<sup>[[17]](#references)[[20]](#references)</sup> For payload behavior after confirming a sink, see [command injection](../pentesting-web/command-injection.md).
 
 ### [**SonarQube**](https://www.sonarsource.com/products/sonarqube/downloads/)
 
@@ -463,7 +463,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe test.cs
 
 ## Rust
 
-For unsafe-code review and reproducible Miri checks, see [Rust Basics](../../generic-methodologies-and-resources/rust-basics.md#unsafe-code--memory-safety).
+For unsafe-code review and reproducible Miri checks, see [Rust Basics](rust-basics.md#unsafe-code--memory-safety).
 
 ```bash
 # Install
@@ -613,4 +613,4 @@ https://github.com/securego/gosec
 - [20] [Semgrep: Static analysis and rule-writing glossary](https://docs.semgrep.dev/writing-rules/glossary)
 - [21] [Snyk CLI: Code test](https://docs.snyk.io/developer-tools/snyk-cli/commands/code-test)
 - [22] [Snyk CLI: Test](https://docs.snyk.io/developer-tools/snyk-cli/commands/test)
-{{#include ../../banners/hacktricks-training.md}}
+{{#include ../banners/hacktricks-training.md}}

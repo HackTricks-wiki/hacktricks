@@ -710,7 +710,7 @@ If you find **valid leaked** credentials or API tokens, this is a very easy win.
 
 If you found that the company has **open-source code** you can **analyse** it and search for **vulnerabilities** on it.
 
-**Depending on the language** there are different **tools** you can use; see the [source-code review tools](../../network-services-pentesting/pentesting-web/code-review-tools.md) list.
+**Depending on the language** there are different **tools** you can use; see the [source-code review tools](../code-review-tools.md) list.
 
 There are also free services that allow you to **scan public repositories**, such as:
 
