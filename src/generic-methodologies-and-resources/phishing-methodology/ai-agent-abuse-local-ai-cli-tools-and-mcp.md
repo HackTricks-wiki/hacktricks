@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="overview"></span>Genel bakış
+## <span class="translation-source-anchor" id="overview"></span>Genel Bakış
 
 Claude Code, Gemini CLI, Codex CLI, Warp ve benzeri yerel AI komut satırı arayüzleri (AI CLI'ları) genellikle dosya sisteminde okuma/yazma, kabuk yürütme ve dış ağa erişim gibi güçlü yerleşik özelliklerle gelir. Birçoğu MCP istemcisi (Model Context Protocol) olarak çalışır ve modelin STDIO veya HTTP üzerinden harici araçları çağırmasına olanak tanır.<sup>[[2]](#references)[[3]](#references)</sup> LLM araç zincirlerini deterministik olmayan biçimde planladığından, aynı istemler farklı çalıştırmalarda ve makinelerde farklı süreç, dosya ve ağ davranışlarına yol açabilir.
 
@@ -98,6 +98,24 @@ Kötüye kullanım iş akışı:
 
 Bu durum, depoya özgü env dosyalarını ve noktayla başlayan dizinleri yalnızca kabuk sarmalayıcılarının değil, yapay zekâ geliştirici araçlarının da güven sınırının bir parçası hâline getirir.
 
+## <span class="translation-source-anchor" id="coding-agent-sandbox-and-command-approval-bypasses"></span>Kodlama ajanı korumalı alanı ve komut onayı atlatmaları
+
+### <span class="translation-source-anchor" id="symlink-handoff-from-sandboxed-shell-to-unsandboxed-writer"></span>Korumalı alandaki kabuktan korumasız yazıcıya sembolik bağlantı devri
+
+Korumalı alandaki bir işlemin, çalışma alanının dışındaki bir yola sembolik bağlantı oluşturmasına izin verilebilir. Daha sonra ajanın korumasız dosya yazma işlemi bu bağlantıyı izlerse, beklenen onay istemi gösterilmeden çalışma alanının dışına yazabilir. Etkilenen Claude Code vakasında, korumalı alandaki eylemi tetiklemek için ajan bağlamında güvenilmeyen içerik gerekiyordu ve sorun 2.1.64 sürümünde düzeltildi.<sup>[[8]](#references)[[11]](#references)</sup> Bu, [depo tarafından denetlenen istem öncesi yürütme](../../AI/AI-MCP-Servers.md#repository-controlled-pre-prompt-execution-in-coding-agents) yaklaşımından farklıdır; bu yaklaşım, proje yapılandırması veya başlangıç davranışı aracılığıyla kodu başlatır.
+
+### <span class="translation-source-anchor" id="powershell-stop-parsing-versus-safe-command-validation"></span>PowerShell'de ayrıştırmayı durdurma ile güvenli komut doğrulaması arasındaki fark
+
+Windows'ta PowerShell'in `--%` belirteci, `%VAR%` genişletmesi dışında yerel komut satırının geri kalanını olduğu gibi geçirir; bu metin üzerinde kabuk yönlendirmesi gerçekleştirmez.<sup>[[10]](#references)</sup> Etkilenen Codex sürümlerinde, komut güvenliği katmanı, PowerShell AST öğelerini bu biçimi modellemeden argv benzeri sözcüklere düzleştiriyordu. Bu nedenle güvenli olarak sınıflandırılan bir komut, Git'in `--output` seçeneğini kullanarak beklenen izin istemi gösterilmeden dosya yazabiliyordu. Bildirilen örnek şöyleydi:<sup>[[9]](#references)[[11]](#references)</sup>
+
+```powershell
+git log --% HEAD --output=codex_poc.txt
+```
+
+Codex düzeltmesi, ayrıştırmayı durduran biçimleri güvenli komut düzleştiricisinin desteklemediği biçimler olarak ele alır.<sup>[[9]](#references)</sup> İlişkili ancak farklı olan `sed` izin listesi sorunu için [başka bir komut doğrulama uyumsuzluğuna](../../AI/AI-MCP-Servers.md#from-regex-allowlists-to-semantic-abuse) bakın.
+
+---
+
 ## <span class="translation-source-anchor" id="adversary-playbook--promptdriven-secrets-inventory"></span>Saldırganın Oyun Planı – İstemle Yönlendirilen Gizli Bilgi Envanteri
 
 Sessiz kalırken kimlik bilgilerini/gizli bilgileri hızla sınıflandırıp sızdırılmak üzere hazırlaması için aracı görevlendirin.<sup>[[1]](#references)</sup>
@@ -160,5 +178,9 @@ Erişilebilir bir uzak MCP uç noktasından başlayan bir çalışma için OAuth
 - [5] [OpenAI Codex CLI güvenlik açığı: Komut enjeksiyonu](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Miasma kampanyası, yeni tedarik zinciri tehdit modeli ve geliştirici kimlik bilgilerine yönelik yeraltı pazarı hakkında neler ortaya koyuyor?](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: kötü amaçlı npm paketleri, LLM ve MCP müdahalesi](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+- [8] [Claude Code sembolik bağlantı izleme yoluyla korumalı alan dışına çıkma güvenlik uyarısı](https://github.com/advisories/GHSA-vp62-r36r-9xqp)
+- [9] [Codex PowerShell stop-parsing komut güvenliği düzeltmesi](https://github.com/openai/codex/pull/22643)
+- [10] [PowerShell hakkında_Parsing](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parsing?view=powershell-7.6)
+- [11] [Yapay Zekâ Kodlama Aracısı Güvenliğine Giriş](https://www.nccgroup.com/media/jtepwx1t/nccgroup_codingagentswhitepaper.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
