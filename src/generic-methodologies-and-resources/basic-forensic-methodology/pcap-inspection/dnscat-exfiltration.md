@@ -1,10 +1,13 @@
-# DNSCat pcap analiza
+# <span class="translation-source-anchor" id="dnscat-pcap-analysis"></span>DNSCat analiza PCAP-a
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Ako imate PCAP sa podacima koji su **ekfiltrirani pomoću DNSCat-a** (bez korišćenja enkripcije), možda ćete moći da povratite ekfiltrirani sadržaj.
+Ako imate PCAP sa podacima koji se **iznose putem DNSCat-a** (bez šifrovanja), možda ćete moći da povratite izneseni sadržaj.
 
-Za snimak BSidesSF 2017 naveden u nastavku, u analizi je zaključeno da je svaki dekodirani upit počinjao sa 9 bajtova podataka specifičnih za dnscat, pre prenetog sadržaja. Pošto dnscat2 definiše različite tipove paketa i rasporede zaglavlja, proverite relevantno uokviravanje pre primene tog pomaka na drugi saobraćaj.<sup>[[1]](#references)[[2]](#references)</sup>
+Za zaseban zadatak uspostavljanja DNSCat2 komandno-kontrolnog tunela pogledajte [DNS tunelovanje pomoću DNSCat2](../../../generic-hacking/tunneling-and-port-forwarding.md#dnscat2). Dekodiranje u nastavku odnosi se na snimljeni, nešifrovani saobraćaj.
+
+Za snimak sa BSidesSF-a 2017. koji se pominje u nastavku, u tekstu se zaključuje da je svaki dekodirani upit počinjao sa 9 bajtova podataka specifičnih za dnscat, pre prenetog sadržaja. Pošto dnscat2 definiše različite tipove paketa i rasporede zaglavlja, proverite relevantno uokviravanje pre nego što primenite taj pomak na drugi saobraćaj.<sup>[[1]](#references)[[2]](#references)</sup>
+
 ```python
 from scapy.all import rdpcap, DNSQR, DNSRR
 import struct
@@ -23,16 +26,19 @@ for p in rdpcap('ch21.pcap'):
 
 #print(f)
 ```
-Za više informacija pogledajte [BSidesSF 2017 write-up](https://github.com/jrmdev/ctf-writeups/tree/master/bsidessf-2017/dnscap) i [dnscat2 protocol documentation](https://github.com/iagox86/dnscat2/blob/master/doc/protocol.md).
 
-Repository [DNScat-Decoder](https://github.com/josemlwdf/DNScat-Decoder) obezbeđuje decoder za Python 3 koji izdvaja streamove iz PCAP-a filtriranjem DNS upita za navedeni domen.<sup>[[3]](#references)</sup>
+Za više informacija pogledajte [tekst o BSidesSF-u 2017.](https://github.com/jrmdev/ctf-writeups/tree/master/bsidessf-2017/dnscap) i [dokumentaciju protokola dnscat2](https://github.com/iagox86/dnscat2/blob/master/doc/protocol.md).
+
+Repozitorijum [DNScat-Decoder](https://github.com/josemlwdf/DNScat-Decoder) sadrži dekoder za Python 3 koji izdvaja tokove iz PCAP-a filtriranjem DNS upita za navedeni domen.<sup>[[3]](#references)</sup>
+
 ```
 python3 dnscat_decoder.py sample.pcap bad_domain
 ```
-## <span class="translation-source-anchor" id="references"></span>Литература
 
-- [1] [dnscat2 dokumentacija protokola](https://github.com/iagox86/dnscat2/blob/master/doc/protocol.md)
-- [2] [DNSCat2 pcap forenzički prikaz – BSidesSF 2017 CTF](https://github.com/jrmdev/ctf-writeups/tree/master/bsidessf-2017/dnscap)
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [dokumentacija protokola dnscat2](https://github.com/iagox86/dnscat2/blob/master/doc/protocol.md)
+- [2] [forenzički izveštaj o PCAP-u DNSCat2 – CTF BSidesSF 2017.](https://github.com/jrmdev/ctf-writeups/tree/master/bsidessf-2017/dnscap)
 - [3] [DNScat-Decoder](https://github.com/josemlwdf/DNScat-Decoder)
 
 {{#include ../../../banners/hacktricks-training.md}}
