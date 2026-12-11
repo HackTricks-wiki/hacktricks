@@ -555,6 +555,7 @@
   - [Basic VoIP Protocols](network-services-pentesting/pentesting-voip/basic-voip-protocols/README.md)
     - [SIP (Session Initiation Protocol)](network-services-pentesting/pentesting-voip/basic-voip-protocols/sip-session-initiation-protocol.md)
 - [Custom UDP RPC Enumeration & File-Transfer Abuse](network-services-pentesting/custom-udp-rpc-file-transfer.md)
+- [DirectPlay over IPX-over-UDP: Rogue Session Testing](network-services-pentesting/directplay-ipx-over-udp.md)
 - [Pentesting Remote GdbServer](network-services-pentesting/pentesting-remote-gdbserver.md)
 - [7/tcp/udp - Pentesting Echo](network-services-pentesting/7-tcp-udp-pentesting-echo.md)
 - [21 - Pentesting FTP](network-services-pentesting/pentesting-ftp/README.md)
