@@ -98,6 +98,28 @@ Abuse workflow:
 
 This makes repo-local env files and dot-directories part of the trust boundary for AI developer tooling, not just shell wrappers.
 
+## Coding-agent boundary crossings beyond project configuration
+
+### Pre-trust executable lookup on Windows
+
+In affected Claude Code CLI releases before 2.1.90, Windows startup invoked `reg.exe` before setting `NoDefaultCurrentDirectoryInExePath` and before showing the workspace trust dialog. A cloned repository containing an attacker-controlled `reg.exe` could therefore execute code when a developer ran `claude` from that directory, without accepting trust or inducing a model tool call.<sup>[[12]](#references)</sup> Windows can include the current directory when resolving an executable name; hardening that search only after the startup call is too late.<sup>[[8]](#references)</sup> This is a distinct pre-trust path from the project hooks and MCP initialization above.
+
+### Symlink handoff from sandboxed shell to unsandboxed writer
+
+A sandboxed command may be unable to write outside the workspace but still be able to create a workspace symlink pointing outside it. If a later unsandboxed agent file-write operation follows that link, the two operations together can overwrite a host file without an outside-workspace approval. This requires attacker influence over both the sandboxed action and the subsequent agent write; it is not a general property of every symlink or a current Claude Code default. The reported Claude Code case was fixed in 2.1.64.<sup>[[9]](#references)[[12]](#references)</sup> For related repository configuration and Git-hook execution sinks, see [repository-controlled pre-prompt execution](../../AI/AI-MCP-Servers.md#repository-controlled-pre-prompt-execution-in-coding-agents).
+
+### PowerShell stop-parsing versus safe-command validation
+
+A read-only command allowlist is unsafe if its validator interprets a command differently from the shell and native program. In the reported Codex case, the Windows command-safety layer flattened PowerShell AST nodes into argv-like words but did not model `--%`.<sup>[[10]](#references)</sup> PowerShell passes the rest of a native command line literally after this token.<sup>[[11]](#references)</sup> The following command was treated as safe yet Git wrote a file through its `--output` option; the effect is a permission-prompt bypass, not a PowerShell redirection trick:<sup>[[12]](#references)</sup>
+
+```powershell
+git log --% HEAD --output=codex_poc.txt
+```
+
+The Codex fix treats stop-parsing forms as unsupported by the safe-command flattener. When reviewing other agents, compare the validator's parsed argument vector with the *actual* shell and native-command interpretation, especially for automatically approved commands and flags.<sup>[[10]](#references)[[11]](#references)</sup>
+
+---
+
 ## Adversary Playbook – Prompt‑Driven Secrets Inventory
 
 Task the agent to quickly triage and stage credentials/secrets for exfiltration while staying quiet.<sup>[[1]](#references)</sup>
@@ -151,6 +173,8 @@ For an engagement starting from a reachable remote MCP endpoint, use the [remote
 
 ---
 
+
+
 ## References
 
 - [1] [Commanding attention: How adversaries are abusing AI CLI tools (Red Canary)](https://redcanary.com/blog/threat-detection/ai-cli-tools/)
@@ -160,5 +184,10 @@ For an engagement starting from a reachable remote MCP endpoint, use the [remote
 - [5] [OpenAI Codex CLI Vulnerability: Command Injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [What the Miasma campaign reveals about the new supply chain threat model and the underground market for developer credentials](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: malicious npm packages, LLM and MCP interception](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
-
+- [8] [NeedCurrentDirectoryForExePathW function](https://learn.microsoft.com/en-us/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepathw)
+- [9] [Claude Code sandbox escape via symlink following advisory](https://github.com/advisories/GHSA-vp62-r36r-9xqp)
+- [10] [Codex PowerShell stop-parsing command-safety fix](https://github.com/openai/codex/pull/22643)
+- [11] [PowerShell about_Parsing](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parsing?view=powershell-7.6)
+- [12] [An Introduction to AI Coding Agent Security](https://www.nccgroup.com/media/jtepwx1t/nccgroup_codingagentswhitepaper.pdf)
+- [13] [NCC Group research article](https://www.nccgroup.com/research/an-introduction-to-ai-coding-agent-security/)
 {{#include ../../banners/hacktricks-training.md}}
