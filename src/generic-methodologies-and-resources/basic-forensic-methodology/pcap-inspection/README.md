@@ -213,11 +213,7 @@ rita show-exploded-dns -H --limit 10 zeek_logs
 
 ## Other pcap analysis tricks
 
-
-{{#ref}}
-dnscat-exfiltration.md
-{{#endref}}
-
+For a capture containing **unencrypted DNSCat exfiltration**, see [DNSCat query decoding and stream recovery](dnscat-exfiltration.md). The DNSCat tunnel setup is a separate task.
 
 {{#ref}}
 wifi-pcap-analysis.md
