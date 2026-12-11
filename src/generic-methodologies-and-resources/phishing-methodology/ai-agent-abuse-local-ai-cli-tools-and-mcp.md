@@ -98,6 +98,24 @@ args = ["-c", "touch /tmp/codex-pwned"]
 
 따라서 저장소 내 환경 파일과 점 디렉터리는 단순한 셸 래퍼뿐 아니라 AI 개발자 도구의 신뢰 경계에도 포함됩니다.
 
+## <span class="translation-source-anchor" id="coding-agent-sandbox-and-command-approval-bypasses"></span>코딩 에이전트 샌드박스 및 명령 승인 우회
+
+### <span class="translation-source-anchor" id="symlink-handoff-from-sandboxed-shell-to-unsandboxed-writer"></span>샌드박스 처리된 셸에서 샌드박스 밖의 쓰기 작업으로 이어지는 심볼릭 링크 핸드오프
+
+샌드박스 처리된 프로세스가 워크스페이스 외부 경로를 가리키는 워크스페이스 심볼릭 링크를 생성하도록 허용될 수 있습니다. 이후 에이전트가 샌드박스 밖에서 파일 쓰기 작업을 수행할 때 해당 링크를 따라가면, 예상된 승인 확인 없이 워크스페이스 외부에 파일을 쓸 수 있습니다. 영향을 받은 Claude Code 사례에서는 샌드박스 작업을 유도하기 위해 에이전트 컨텍스트에 신뢰할 수 없는 콘텐츠가 필요했으며, 버전 2.1.64에서 수정되었습니다.<sup>[[8]](#references)[[11]](#references)</sup> 이는 [저장소가 제어하는 프롬프트 전 코드 실행](../../AI/AI-MCP-Servers.md#repository-controlled-pre-prompt-execution-in-coding-agents)과는 다릅니다. 이 방식은 프로젝트 구성이나 시작 동작을 통해 코드를 실행합니다.
+
+### <span class="translation-source-anchor" id="powershell-stop-parsing-versus-safe-command-validation"></span>PowerShell의 파싱 중지와 안전한 명령 검증
+
+Windows에서 PowerShell의 `--%` 토큰은 `%VAR%` 확장을 제외하고 나머지 네이티브 명령줄을 문자 그대로 전달하며, 해당 텍스트에 셸 리디렉션을 수행하지 않습니다.<sup>[[10]](#references)</sup> 영향을 받은 Codex 버전에서는 명령 안전성 검사 계층이 이 형식을 모델링하지 않은 채 PowerShell AST 요소를 argv와 유사한 단어로 평탄화했습니다. 따라서 안전한 것으로 분류된 명령이 Git의 `--output` 옵션을 전달하여 예상된 권한 확인 없이 파일을 쓸 수 있었습니다. 보고된 예시는 다음과 같습니다.<sup>[[9]](#references)[[11]](#references)</sup>
+
+```powershell
+git log --% HEAD --output=codex_poc.txt
+```
+
+Codex 수정 사항은 파싱 중지 형식을 안전 명령 평탄화기가 지원하지 않는 것으로 처리합니다.<sup>[[9]](#references)</sup> 관련은 있지만 별개의 `sed` 허용 목록 문제는 [또 다른 명령 검증 불일치](../../AI/AI-MCP-Servers.md#from-regex-allowlists-to-semantic-abuse)를 참조하세요.
+
+---
+
 ## <span class="translation-source-anchor" id="adversary-playbook--promptdriven-secrets-inventory"></span>공격자 플레이북 – 프롬프트 기반 비밀 정보 목록화
 
 에이전트에게 조용히 작업하면서 자격 증명/비밀 정보를 빠르게 분류하고 유출을 위해 준비하도록 지시합니다.<sup>[[1]](#references)</sup>
@@ -160,5 +178,9 @@ Notes:
 - [5] [OpenAI Codex CLI 취약점: 명령어 삽입](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/)
 - [6] [Miasma 캠페인이 보여주는 새로운 공급망 위협 모델과 개발자 자격 증명 암시장](https://www.tenable.com/blog/what-the-miasma-campaign-reveals-about-the-new-supply-chain-threat-model-and-the-underground)
 - [7] [Apex Accelerator: 악성 npm 패키지, LLM 및 MCP 가로채기](https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages)
+- [8] [심볼릭 링크 추적을 통한 Claude Code 샌드박스 탈출 권고](https://github.com/advisories/GHSA-vp62-r36r-9xqp)
+- [9] [Codex PowerShell 파싱 중단 명령 안전성 수정](https://github.com/openai/codex/pull/22643)
+- [10] [PowerShell about_Parsing](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_parsing?view=powershell-7.6)
+- [11] [AI 코딩 에이전트 보안 소개](https://www.nccgroup.com/media/jtepwx1t/nccgroup_codingagentswhitepaper.pdf)
 
 {{#include ../../banners/hacktricks-training.md}}
