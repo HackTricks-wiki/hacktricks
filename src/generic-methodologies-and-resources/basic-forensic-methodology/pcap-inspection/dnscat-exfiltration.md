@@ -4,6 +4,8 @@
 
 如果你有一个包含**通过 DNSCat 外传**的数据的 PCAP 文件（未使用加密），或许可以恢复外传的内容。
 
+有关设置 DNSCat2 命令与控制隧道的独立任务，请参阅[使用 DNSCat2 进行 DNS 隧道传输](../../../generic-hacking/tunneling-and-port-forwarding.md#dnscat2)。下面的解码适用于捕获的未加密流量。
+
 对于下文引用的 BSidesSF 2017 捕获文件，相关分析推断每个解码后的查询在传输内容前都以 9 字节的 dnscat 专用数据开头。由于 dnscat2 定义了不同的分组类型和标头布局，在将该偏移量应用于其他流量前，请先确认相关的帧格式。<sup>[[1]](#references)[[2]](#references)</sup>
 
 ```python

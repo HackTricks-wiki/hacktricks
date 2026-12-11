@@ -1,27 +1,27 @@
-# Pcap Inspection
+# <span class="translation-source-anchor" id="pcap-inspection"></span>Pcap 检查
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> **PCAP** 和 **PCAPNG** 是两种不同的捕获格式；**PCAPNG 是 PCAP 的灵活、可扩展后继格式**，但不同工具对其支持程度各不相同。如果工具无法读取 PCAPNG，请使用 Wireshark 或其他兼容工具将其转换为 PCAP。<sup>[[1]](#references)[[18]](#references)</sup>
+> **PCAP** 和 **PCAPNG** 是两种不同的捕获格式；**PCAPNG 是 PCAP 的灵活、可扩展的后继格式**，但各工具的支持情况不一。如果某个工具无法读取 PCAPNG，可以使用 Wireshark 或其他兼容工具将其转换为 PCAP。<sup>[[1]](#references)[[18]](#references)</sup>
 
-## PCAP 在线工具
+## <span class="translation-source-anchor" id="online-tools-for-pcaps"></span>在线 pcap 工具
 
-- 如果你的 pcap 文件头**损坏**，可以尝试使用以下工具**修复**：[http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php)。<sup>[[2]](#references)</sup>
-- 在 [**PacketTotal**](https://packettotal.com) 中从 pcap 提取**信息**并搜索其中的**malware**。<sup>[[19]](#references)</sup>
-- 使用 [**www.virustotal.com**](https://www.virustotal.com) 和 [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com) 搜索**恶意活动**。<sup>[[3]](#references)[[4]](#references)</sup>
-- 在浏览器中进行 [**https://apackets.com/**](https://apackets.com/) 的**完整 pcap 分析**。<sup>[[5]](#references)</sup>
+- 如果 pcap 文件头**损坏**，你应该尝试使用以下工具**修复**：[http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php)。<sup>[[2]](#references)</sup>
+- 使用 [**PacketTotal**](https://packettotal.com) 提取 **信息**，并在 pcap 中搜索 **恶意软件**。<sup>[[19]](#references)</sup>
+- 使用 [**www.virustotal.com**](https://www.virustotal.com) 搜索**恶意活动**，以及 [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com)。<sup>[[3]](#references)[[4]](#references)</sup>
+- **在浏览器中进行完整的 pcap 分析：** [**https://apackets.com/**](https://apackets.com/)。<sup>[[5]](#references)</sup>
 
-## 提取信息
+## <span class="translation-source-anchor" id="extract-information"></span>提取信息
 
-以下工具可用于提取统计数据、文件等。
+以下工具可用于提取统计信息、文件等。
 
 ### Wireshark
 
 > [!TIP]
 > **如果你要分析 PCAP，基本上必须知道如何使用 Wireshark**
 
-你可以在以下位置找到一些 Wireshark 技巧：
+你可以在以下位置找到一些 Wireshark 使用技巧：
 
 
 {{#ref}}
@@ -30,90 +30,103 @@ wireshark-tricks.md
 
 ### [**https://apackets.com/**](https://apackets.com/)
 
-在浏览器中进行 Pcap 分析。<sup>[[5]](#references)</sup>
+在浏览器中进行 pcap 分析。<sup>[[5]](#references)</sup>
 
-### Xplico Framework
+### <span class="translation-source-anchor" id="xplico-framework"></span>Xplico 框架
 
-[**Xplico**](https://github.com/xplico/xplico) 是一个类 Unix 网络取证工具，可以解码 PCAP 文件，并提取通过 POP/IMAP/SMTP 传输的电子邮件、HTTP 内容、SIP VoIP 通话、FTP 数据和 TFTP 数据。<sup>[[6]](#references)</sup>
+[**Xplico**](https://github.com/xplico/xplico) 是一款类 Unix 网络取证工具，可以解码 PCAP 文件，并提取 POP/IMAP/SMTP 邮件、HTTP 内容、SIP VoIP 通话、FTP 数据和 TFTP 数据。<sup>[[6]](#references)</sup>
 
 **安装**
+
 ```bash
 sudo bash -c 'echo "deb http://repo.xplico.org/ $(lsb_release -s -c) main" /etc/apt/sources.list'
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 791C25CE
 sudo apt-get update
 sudo apt-get install xplico
 ```
+
 **运行**
+
 ```
 /etc/init.d/apache2 restart
 /etc/init.d/xplico start
 ```
+
 使用凭据 _**xplico:xplico**_ 访问 _**127.0.0.1:9876**_
 
-然后创建一个**新 case**，在该 case 中创建一个**新 session**，并**上传 pcap** 文件。
+然后**新建一个案件**，在案件中**新建一个会话**，并**上传 pcap** 文件。
 
 ### NetworkMiner
 
-与 Xplico 一样，[**NetworkMiner**](https://www.netresec.com/?page=NetworkMiner) 会解析 PCAP 流量，以提取文件、图像、电子邮件和密码等 artifacts，并汇总主机信息；其免费版本主要面向 Windows。<sup>[[7]](#references)</sup>
+与 Xplico 类似，[**NetworkMiner**](https://www.netresec.com/?page=NetworkMiner) 会解析 PCAP 流量以提取文件、图像、邮件和密码等数据，并汇总主机信息；其免费版主要面向 Windows。<sup>[[7]](#references)</sup>
 
 ### NetWitness Investigator
 
-你可以[**从这里下载 NetWitness Investigator**](https://www.rsa.com/en-us/contact-us/netwitness-investigator-freeware) **（可在 Windows 中运行）**。\
-该厂商将这款 freeware 描述为一种交互式 network-session analysis 工具，用于恶意活动 triage，目前通过 contact form 提供访问权限。<sup>[[8]](#references)</sup>
+你可以从[**这里下载 NetWitness Investigator**](https://www.rsa.com/en-us/contact-us/netwitness-investigator-freeware) **（可在 Windows 上运行）**。\
+厂商将这款免费软件描述为一种交互式网络会话分析工具，可用于恶意活动的初步筛查；目前，用户需要通过联系表单申请访问。<sup>[[8]](#references)</sup>
 
 ### [BruteShark](https://github.com/odedshimon/BruteShark)
 
-BruteShark 的文档化模块可以从 HTTP、FTP、Telnet、IMAP 和 SMTP 中解析凭据，为 Hashcat 导出 Kerberos、NTLM、CRAM-MD5 和 HTTP-Digest authentication hashes，映射 network nodes 和 users，提取 DNS queries，重建 TCP/UDP sessions，并 carve files。<sup>[[9]](#references)</sup>
+BruteShark 文档所述的模块可从 HTTP、FTP、Telnet、IMAP 和 SMTP 中解析凭据；导出 Kerberos、NTLM、CRAM-MD5 和 HTTP-Digest 身份验证哈希，供 Hashcat 使用；映射网络节点和用户；提取 DNS 查询；重建 TCP/UDP 会话；以及提取文件。<sup>[[9]](#references)</sup>
 
 ### Capinfos
 
-Wireshark 的 `capinfos` 默认会为 capture file 输出一份详细报告。<sup>[[10]](#references)</sup>
+Wireshark 的 `capinfos` 默认会为捕获文件打印一份详细报告。<sup>[[10]](#references)</sup>
+
 ```
 capinfos capture.pcap
 ```
+
 ### Ngrep
 
-`ngrep` 使用正则表达式搜索数据包有效载荷，并接受 BPF 过滤器；`-I` 读取兼容 pcap 的捕获文件。<sup>[[11]](#references)</sup> 该示例结合这两项功能，在选定的流量中搜索 HTTP 请求。
+`ngrep` 使用正则表达式搜索数据包负载，并支持 BPF 过滤器；`-I` 用于读取兼容 pcap 的捕获文件。<sup>[[11]](#references)</sup>此示例结合这些功能，在所选流量中搜索 HTTP 请求。
+
 ```bash
 ngrep -I packets.pcap "^GET" "port 80 and tcp and host 192.168 and dst host 192.168 and src host 192.168"
 ```
-### Carving
 
-使用常见的 Carving 技术可以从 pcap 中提取文件和信息：
+### <span class="translation-source-anchor" id="carving"></span>文件提取
+
+使用常见的文件提取技术，可以从 pcap 中提取文件和信息：
 
 
 {{#ref}}
 ../partitions-file-systems-carving/file-data-carving-recovery-tools.md
 {{#endref}}
 
-### Capturing credentials
+### <span class="translation-source-anchor" id="capturing-credentials"></span>捕获凭据
 
-你可以使用 [PCredz](https://github.com/lgandx/PCredz) 从存储的 PCAP 文件或实时接口中解析凭据。<sup>[[12]](#references)</sup>
+你可以使用 [PCredz](https://github.com/lgandx/PCredz) 从已保存的 PCAP 文件或实时网络接口中解析凭据。<sup>[[12]](#references)</sup>
 
-## Check Exploits/Malware
+## <span class="translation-source-anchor" id="check-exploitsmalware"></span>检查漏洞利用/恶意软件
 
 ### Suricata
 
 **安装和设置**
+
 ```
 apt-get install suricata
 apt-get install oinkmaster
 echo "url = http://rules.emergingthreats.net/open/suricata/emerging.rules.tar.gz" >> /etc/oinkmaster.conf
 oinkmaster -C /etc/oinkmaster.conf -o /etc/suricata/rules
 ```
+
 **检查 pcap**
 
-Suricata 的 `-r` 选项会在离线模式下重放 PCAP；在此示例中，`-k none` 会禁用校验和检查，`-v` 会增加日志记录详细程度，而 `-l` 会选择日志目录。<sup>[[13]](#references)</sup>
+Suricata 的 `-r` 选项可在离线模式下重放 PCAP；在此示例中，`-k none` 用于禁用校验和检查，`-v` 用于增加日志详细程度，`-l` 用于指定日志目录。<sup>[[13]](#references)</sup>
+
 ```
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
+
 ### YaraPcap
 
-[**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) 处理 PCAP 文件中的 HTTP 流，可选择解压 gzip 流，使用 YARA 扫描提取的文件，写入 `report.txt`，并可将匹配的文件保存到目录中。<sup>[[14]](#references)</sup>
+[**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) 可处理 PCAP 文件中的 HTTP 流，可选地解压 gzip 流，使用 YARA 扫描提取的文件，将结果写入 `report.txt`，并可将匹配的文件保存到目录中。<sup>[[14]](#references)</sup>
 
-### Malware Analysis
+### <span class="translation-source-anchor" id="malware-analysis"></span>恶意软件分析
 
-检查是否能找到任何已知 malware 的特征：
+检查能否找到已知恶意软件的任何特征：
+
 
 {{#ref}}
 ../malware-analysis.md
@@ -121,13 +134,14 @@ suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 
 ## Zeek
 
-> [Zeek](https://docs.zeek.org/en/master/about.html) 是一种被动的开源网络流量分析器，可用作网络安全监控器（NSM），也可用于更广泛的流量分析，包括性能测量和故障排除。<sup>[[15]](#references)</sup>
+> [Zeek](https://docs.zeek.org/en/master/about.html) 是一款被动式开源网络流量分析器，可用作网络安全监控器（NSM），也可用于更广泛的流量分析，包括性能测量和故障排除。<sup>[[15]](#references)</sup>
 
-Zeek 生成结构化日志，而不是 PCAP 文件，因此可以使用 `zeek-cut` 等日志分析工具检查这些日志。<sup>[[15]](#references)[[16]](#references)</sup>
+Zeek 生成的是结构化日志，而不是 PCAP 文件，因此请使用 `zeek-cut` 等日志分析工具检查这些日志。<sup>[[15]](#references)[[16]](#references)</sup>
 
-### Connections Info
+### <span class="translation-source-anchor" id="connections-info"></span>连接信息
 
-下面的示例使用 `zeek-cut` 从 TSV 日志中选择指定字段，然后使用标准 Unix 工具对连接进行排序和计数；RITA 也可以导入 Zeek 日志，用于长连接、beaconing 和 DNS tunneling 分析。<sup>[[16]](#references)[[17]](#references)</sup>
+以下示例使用 `zeek-cut` 从 TSV 日志中选取指定字段，然后使用标准 Unix 工具对连接进行排序和计数；RITA 也可以导入 Zeek 日志，用于分析长连接、信标通信和 DNS 隧道。<sup>[[16]](#references)[[17]](#references)</sup>
+
 ```bash
 #Get info about longest connections (add "grep udp" to see only udp traffic)
 #The longest connection might be of malware (constant reverse shell?)
@@ -177,7 +191,9 @@ Score,Source IP,Destination IP,Connections,Avg Bytes,Intvl Range,Size Range,Top 
 1,10.55.100.111,165.227.216.194,20054,92,29,52,1,52,7774,20053,0,0,0,0
 0.838,10.55.200.10,205.251.194.64,210,69,29398,4,300,70,109,205,0,0,0,0
 ```
-### DNS 信息
+
+### <span class="translation-source-anchor" id="dns-info"></span>DNS 信息
+
 ```bash
 #Get info about each DNS request performed
 cat dns.log | zeek-cut -c id.orig_h query qtype_name answers
@@ -194,13 +210,10 @@ cat dns.log | zeek-cut qtype_name | sort | uniq -c | sort -nr
 #See top DNS domain requested with rita
 rita show-exploded-dns -H --limit 10 zeek_logs
 ```
-## 其他 pcap 分析技巧
 
+## <span class="translation-source-anchor" id="other-pcap-analysis-tricks"></span>其他 pcap 分析技巧
 
-{{#ref}}
-dnscat-exfiltration.md
-{{#endref}}
-
+有关包含**未加密 DNSCat 数据外传**的抓包，请参阅[DNSCat 查询解码和流恢复](dnscat-exfiltration.md)。DNSCat 隧道的设置是另一项独立任务。
 
 {{#ref}}
 wifi-pcap-analysis.md
@@ -213,24 +226,24 @@ usb-keystrokes.md
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [Wireshark 用户指南：打开捕获文件](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
+- [1] [Wireshark 用户指南：打开抓包文件](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - 在线 pcap / pcapng 修复服务](https://f00l.de/hacking/pcapfix.php)
 - [3] [VirusTotal API v3 概览](https://docs.virustotal.com/reference/overview)
 - [4] [Hybrid Analysis](https://www.hybrid-analysis.com/)
-- [5] [A-Packets PCAP Analyzer](https://apackets.com/)
+- [5] [A-Packets PCAP 分析器](https://apackets.com/)
 - [6] [Xplico - 关于](https://www.xplico.org/about)
 - [7] [NetworkMiner](https://www.netresec.com/?page=NetworkMiner)
-- [8] [NetWitness Investigator 免费软件](https://www.netwitness.com/contact-us/netwitness-investigator-freeware/)
-- [9] [BruteShark 仓库](https://github.com/odedshimon/BruteShark)
+- [8] [NetWitness Investigator 免费版](https://www.netwitness.com/contact-us/netwitness-investigator-freeware/)
+- [9] [BruteShark 代码仓库](https://github.com/odedshimon/BruteShark)
 - [10] [Wireshark `capinfos` 手册](https://www.wireshark.org/docs/man-pages/capinfos.html)
 - [11] [ngrep 文档](https://ngrep.sourceforge.net/usage.html)
-- [12] [PCredz 仓库](https://github.com/lgandx/PCredz)
+- [12] [PCredz 代码仓库](https://github.com/lgandx/PCredz)
 - [13] [Suricata 命令行选项](https://docs.suricata.io/en/latest/command-line-options.html)
-- [14] [YaraPcap 仓库](https://github.com/kevthehermit/YaraPcap)
+- [14] [YaraPcap 代码仓库](https://github.com/kevthehermit/YaraPcap)
 - [15] [什么是 Zeek？](https://docs.zeek.org/en/master/about/what.html)
 - [16] [Zeek 日志教程](https://docs.zeek.org/en/master/tutorial/logs.html)
-- [17] [RITA 仓库](https://github.com/activecm/rita)
+- [17] [RITA 代码仓库](https://github.com/activecm/rita)
 - [18] [Wireshark `editcap` 文档](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
-- [19] [PacketTotal Upload API 公告](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
+- [19] [PacketTotal 上传 API 公告](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
 
 {{#include ../../../banners/hacktricks-training.md}}
