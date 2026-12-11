@@ -1,27 +1,27 @@
-# Аналіз Pcap
+# <span class="translation-source-anchor" id="pcap-inspection"></span>Дослідження Pcap
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> **PCAP** і **PCAPNG** є різними форматами захоплення; **PCAPNG — це гнучкий і розширюваний наступник PCAP**, але підтримка залежить від інструментів. Якщо інструмент не може прочитати PCAPNG, конвертуйте його в PCAP за допомогою Wireshark або іншого сумісного інструмента.<sup>[[1]](#references)[[18]](#references)</sup>
+> **PCAP** і **PCAPNG** — це різні формати захоплення трафіку; **PCAPNG — гнучкий і розширюваний наступник PCAP**, але підтримка залежить від інструментів. Якщо інструмент не може прочитати PCAPNG, перетворіть його на PCAP за допомогою Wireshark або іншого сумісного інструмента.<sup>[[1]](#references)[[18]](#references)</sup>
 
-## Онлайн-інструменти для pcap
+## <span class="translation-source-anchor" id="online-tools-for-pcaps"></span>Онлайн-інструменти для pcap-файлів
 
-- Якщо заголовок вашого pcap **пошкоджений**, спробуйте **виправити** його за допомогою: [http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php).<sup>[[2]](#references)</sup>
-- Витягуйте **інформацію** та шукайте **malware** у pcap за допомогою [**PacketTotal**](https://packettotal.com).<sup>[[19]](#references)</sup>
+- Якщо заголовок вашого pcap-файлу **пошкоджений**, спробуйте **виправити** його за допомогою: [http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php).<sup>[[2]](#references)</sup>
+- Витягайте **інформацію** та шукайте **шкідливе програмне забезпечення** у pcap-файлі за допомогою [**PacketTotal**](https://packettotal.com).<sup>[[19]](#references)</sup>
 - Шукайте **шкідливу активність** за допомогою [**www.virustotal.com**](https://www.virustotal.com) і [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
-- **Повний аналіз pcap у браузері за допомогою** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Повний аналіз pcap-файлу у браузері за допомогою** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
 
-## Витягування інформації
+## <span class="translation-source-anchor" id="extract-information"></span>Витягування інформації
 
-Наведені нижче інструменти корисні для вилучення статистики, файлів тощо.
+Наведені нижче інструменти стануть у пригоді для отримання статистики, файлів тощо.
 
 ### Wireshark
 
 > [!TIP]
-> **Якщо ви збираєтеся аналізувати PCAP, вам фактично необхідно знати, як користуватися Wireshark**
+> **Для аналізу PCAP-файлів вам неодмінно потрібно вміти користуватися Wireshark**
 
-Деякі прийоми Wireshark можна знайти тут:
+Деякі корисні прийоми роботи з Wireshark можна знайти тут:
 
 
 {{#ref}}
@@ -30,90 +30,102 @@ wireshark-tricks.md
 
 ### [**https://apackets.com/**](https://apackets.com/)
 
-Аналіз pcap у браузері.<sup>[[5]](#references)</sup>
+Аналіз pcap-файлів у браузері.<sup>[[5]](#references)</sup>
 
-### Xplico Framework
+### <span class="translation-source-anchor" id="xplico-framework"></span>Фреймворк Xplico
 
-[**Xplico**](https://github.com/xplico/xplico) — це інструмент мережевої криміналістики для Unix-подібних систем, який декодує файли PCAP і може витягувати електронні листи через POP/IMAP/SMTP, вміст HTTP, VoIP-виклики SIP, дані FTP і дані TFTP.<sup>[[6]](#references)</sup>
+[**Xplico**](https://github.com/xplico/xplico) — інструмент для мережевої криміналістики в Unix-подібних системах, який декодує файли PCAP і може витягувати електронну пошту через POP/IMAP/SMTP, вміст HTTP, SIP-виклики VoIP, дані FTP і TFTP.<sup>[[6]](#references)</sup>
 
 **Встановлення**
+
 ```bash
 sudo bash -c 'echo "deb http://repo.xplico.org/ $(lsb_release -s -c) main" /etc/apt/sources.list'
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 791C25CE
 sudo apt-get update
 sudo apt-get install xplico
 ```
+
 **Запуск**
+
 ```
 /etc/init.d/apache2 restart
 /etc/init.d/xplico start
 ```
-Доступ до _**127.0.0.1:9876**_ з обліковими даними _**xplico:xplico**_
 
-Потім створіть **новий case**, створіть **нову session** у case та **завантажте файл pcap**.
+Перейдіть за адресою _**127.0.0.1:9876**_ , використовуючи облікові дані _**xplico:xplico**_
+
+Потім створіть **новий кейс**, у ньому створіть **новий сеанс** і **завантажте файл pcap** .
 
 ### NetworkMiner
 
-Як і Xplico, [**NetworkMiner**](https://www.netresec.com/?page=NetworkMiner) аналізує трафік PCAP для вилучення артефактів, таких як файли, зображення, електронні листи та паролі, а також агрегує інформацію про хости; його безкоштовна версія призначена переважно для Windows.<sup>[[7]](#references)</sup>
+Як і Xplico, [**NetworkMiner**](https://www.netresec.com/?page=NetworkMiner) аналізує трафік PCAP, щоб витягувати такі артефакти, як файли, зображення, електронні листи й паролі, а також збирає інформацію про хости; безкоштовна версія призначена переважно для Windows.<sup>[[7]](#references)</sup>
 
 ### NetWitness Investigator
 
-Ви можете завантажити [**NetWitness Investigator звідси**](https://www.rsa.com/en-us/contact-us/netwitness-investigator-freeware) **(працює у Windows)**.\
-Постачальник описує freeware як інтерактивний інструмент аналізу мережевих сесій для первинного аналізу шкідливої активності та наразі пропонує доступ через контактну форму.<sup>[[8]](#references)</sup>
+Завантажити [**NetWitness Investigator можна тут**](https://www.rsa.com/en-us/contact-us/netwitness-investigator-freeware) **(працює у Windows)**.\
+Постачальник описує безкоштовну програму як інтерактивний інструмент для аналізу мережевих сеансів і первинного сортування інцидентів зі зловмисною активністю; наразі доступ до неї пропонується через контактну форму.<sup>[[8]](#references)</sup>
 
 ### [BruteShark](https://github.com/odedshimon/BruteShark)
 
-Документовані модулі BruteShark можуть вилучати облікові дані з HTTP, FTP, Telnet, IMAP і SMTP, експортувати хеші автентифікації Kerberos, NTLM, CRAM-MD5 і HTTP-Digest для Hashcat, створювати карту мережевих вузлів і користувачів, вилучати DNS-запити, відновлювати TCP/UDP-сесії та виділяти файли.<sup>[[9]](#references)</sup>
+Задокументовані модулі BruteShark можуть витягувати облікові дані з HTTP, FTP, Telnet, IMAP і SMTP, експортувати хеші автентифікації Kerberos, NTLM, CRAM-MD5 і HTTP-Digest для Hashcat, зіставляти мережеві вузли та користувачів, витягувати DNS-запити, відновлювати сеанси TCP/UDP і вирізати файли.<sup>[[9]](#references)</sup>
 
 ### Capinfos
 
-`capinfos` у Wireshark за замовчуванням виводить докладний звіт для capture-файлу.<sup>[[10]](#references)</sup>
+За замовчуванням `capinfos` з Wireshark виводить докладний звіт про файл захоплення трафіку.<sup>[[10]](#references)</sup>
+
 ```
 capinfos capture.pcap
 ```
+
 ### Ngrep
 
-`ngrep` шукає дані пакетів за допомогою регулярних виразів і підтримує BPF-фільтри; `-I` читає capture file, сумісний із pcap.<sup>[[11]](#references)</sup> У прикладі ці можливості поєднано для пошуку HTTP-запиту у вибраному трафіку.
+`ngrep` шукає в корисному навантаженні пакетів за допомогою регулярних виразів і приймає фільтри BPF; `-I` читає файл захоплення трафіку у форматі, сумісному з pcap.<sup>[[11]](#references)</sup> У прикладі ці можливості поєднано для пошуку HTTP-запиту у вибраному трафіку.
+
 ```bash
 ngrep -I packets.pcap "^GET" "port 80 and tcp and host 192.168 and dst host 192.168 and src host 192.168"
 ```
-### Carving
 
-Використання поширених технік carving може бути корисним для вилучення файлів та інформації з pcap:
+### <span class="translation-source-anchor" id="carving"></span>Вилучення файлів
+
+Поширені методи вирізання можуть бути корисними для вилучення файлів та інформації з pcap:
 
 
 {{#ref}}
 ../partitions-file-systems-carving/file-data-carving-recovery-tools.md
 {{#endref}}
 
-### Збір облікових даних
+### <span class="translation-source-anchor" id="capturing-credentials"></span>Перехоплення облікових даних
 
-Ви можете використовувати [PCredz](https://github.com/lgandx/PCredz) для аналізу облікових даних зі збереженого PCAP-файлу або активного інтерфейсу.<sup>[[12]](#references)</sup>
+За допомогою [PCredz](https://github.com/lgandx/PCredz) можна витягувати облікові дані зі збереженого файлу PCAP або мережевого інтерфейсу в реальному часі.<sup>[[12]](#references)</sup>
 
-## Перевірка експлойтів/шкідливого ПЗ
+## <span class="translation-source-anchor" id="check-exploitsmalware"></span>Перевірка на експлойти та шкідливе ПЗ
 
 ### Suricata
 
 **Встановлення та налаштування**
+
 ```
 apt-get install suricata
 apt-get install oinkmaster
 echo "url = http://rules.emergingthreats.net/open/suricata/emerging.rules.tar.gz" >> /etc/oinkmaster.conf
 oinkmaster -C /etc/oinkmaster.conf -o /etc/suricata/rules
 ```
+
 **Перевірка pcap**
 
-Опція `-r` у Suricata відтворює PCAP в offline mode; у цьому прикладі `-k none` вимикає перевірки контрольних сум, `-v` збільшує обсяг журналювання, а `-l` вибирає каталог журналів.<sup>[[13]](#references)</sup>
+Параметр `-r` у Suricata відтворює PCAP в автономному режимі; у цьому прикладі `-k none` вимикає перевірку контрольних сум, `-v` збільшує обсяг журналювання, а `-l` задає каталог для журналів.<sup>[[13]](#references)</sup>
+
 ```
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
+
 ### YaraPcap
 
-[**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) обробляє HTTP-потоки з PCAP-файлів, за потреби розпаковує gzip-потоки, сканує витягнуті файли за допомогою YARA, записує `report.txt` і може зберігати файли, що відповідають умовам, до каталогу.<sup>[[14]](#references)</sup>
+[**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) обробляє потоки HTTP із файлів PCAP, за потреби розпаковує потоки gzip, сканує витягнуті файли за допомогою YARA, записує результат у `report.txt` і може зберігати файли, що відповідають критеріям, у каталог.<sup>[[14]](#references)</sup>
 
-### Аналіз шкідливого програмного забезпечення
+### <span class="translation-source-anchor" id="malware-analysis"></span>Аналіз шкідливого програмного забезпечення
 
-Перевірте, чи можете ви знайти будь-який відбиток відомого шкідливого програмного забезпечення:
+Перевірте, чи зможете знайти ознаки відомого шкідливого ПЗ:
 
 
 {{#ref}}
@@ -122,13 +134,14 @@ suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 
 ## Zeek
 
-> [Zeek](https://docs.zeek.org/en/master/about.html) — це пасивний аналізатор мережевого трафіку з відкритим кодом, який використовується як Network Security Monitor (NSM) і для ширшого аналізу трафіку, зокрема вимірювання продуктивності та усунення несправностей.<sup>[[15]](#references)</sup>
+> [Zeek](https://docs.zeek.org/en/master/about.html) — це пасивний аналізатор мережевого трафіку з відкритим вихідним кодом, який використовують як систему моніторингу мережевої безпеки (NSM) і для ширшого аналізу трафіку, зокрема вимірювання продуктивності та усунення несправностей.<sup>[[15]](#references)</sup>
 
-Zeek створює структуровані журнали, а не PCAP-файли, тому для перевірки цих журналів використовуйте інструменти аналізу журналів, такі як `zeek-cut`.<sup>[[15]](#references)[[16]](#references)</sup>
+Zeek створює структуровані журнали, а не файли PCAP, тому для їх перегляду використовуйте інструменти аналізу журналів, як-от `zeek-cut`.<sup>[[15]](#references)[[16]](#references)</sup>
 
-### Інформація про з'єднання
+### <span class="translation-source-anchor" id="connections-info"></span>Відомості про з’єднання
 
-У наведених нижче прикладах `zeek-cut` використовується для вибору іменованих полів із TSV-журналів, а потім стандартні інструменти Unix — для ранжування та підрахунку з'єднань; RITA також може імпортувати журнали Zeek для аналізу тривалих з'єднань, beaconing і DNS-тунелювання.<sup>[[16]](#references)[[17]](#references)</sup>
+У прикладах нижче `zeek-cut` вибирає поля за назвами з журналів TSV, а стандартні інструменти Unix ранжують і підраховують з’єднання; RITA також може обробляти журнали Zeek для аналізу тривалих з’єднань, маякування та DNS-тунелювання.<sup>[[16]](#references)[[17]](#references)</sup>
+
 ```bash
 #Get info about longest connections (add "grep udp" to see only udp traffic)
 #The longest connection might be of malware (constant reverse shell?)
@@ -178,7 +191,9 @@ Score,Source IP,Destination IP,Connections,Avg Bytes,Intvl Range,Size Range,Top 
 1,10.55.100.111,165.227.216.194,20054,92,29,52,1,52,7774,20053,0,0,0,0
 0.838,10.55.200.10,205.251.194.64,210,69,29398,4,300,70,109,205,0,0,0,0
 ```
-### Інформація про DNS
+
+### <span class="translation-source-anchor" id="dns-info"></span>Відомості про DNS
+
 ```bash
 #Get info about each DNS request performed
 cat dns.log | zeek-cut -c id.orig_h query qtype_name answers
@@ -195,13 +210,10 @@ cat dns.log | zeek-cut qtype_name | sort | uniq -c | sort -nr
 #See top DNS domain requested with rita
 rita show-exploded-dns -H --limit 10 zeek_logs
 ```
-## Інші трюки аналізу pcap
 
+## <span class="translation-source-anchor" id="other-pcap-analysis-tricks"></span>Інші прийоми аналізу pcap
 
-{{#ref}}
-dnscat-exfiltration.md
-{{#endref}}
-
+Приклад захоплення трафіку з **незашифрованим витоком даних через DNSCat** див. у матеріалі [Декодування DNSCat-запитів і відновлення потоку](dnscat-exfiltration.md). Налаштування тунелю DNSCat — це окреме завдання.
 
 {{#ref}}
 wifi-pcap-analysis.md
@@ -214,24 +226,24 @@ usb-keystrokes.md
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [Посібник користувача Wireshark: відкриття файлів захоплення](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
+- [1] [Посібник користувача Wireshark: відкриття файлів захоплення трафіку](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix — онлайн-сервіс відновлення pcap / pcapng](https://f00l.de/hacking/pcapfix.php)
 - [3] [Огляд VirusTotal API v3](https://docs.virustotal.com/reference/overview)
-- [4] [Hybrid Analysis](https://www.hybrid-analysis.com/)
+- [4] [Гібридний аналіз](https://www.hybrid-analysis.com/)
 - [5] [Аналізатор PCAP A-Packets](https://apackets.com/)
-- [6] [Xplico — про проєкт](https://www.xplico.org/about)
+- [6] [Xplico — про програму](https://www.xplico.org/about)
 - [7] [NetworkMiner](https://www.netresec.com/?page=NetworkMiner)
 - [8] [Безкоштовна версія NetWitness Investigator](https://www.netwitness.com/contact-us/netwitness-investigator-freeware/)
 - [9] [Репозиторій BruteShark](https://github.com/odedshimon/BruteShark)
-- [10] [Посібник Wireshark `capinfos`](https://www.wireshark.org/docs/man-pages/capinfos.html)
+- [10] [Довідник Wireshark `capinfos`](https://www.wireshark.org/docs/man-pages/capinfos.html)
 - [11] [Документація ngrep](https://ngrep.sourceforge.net/usage.html)
 - [12] [Репозиторій PCredz](https://github.com/lgandx/PCredz)
-- [13] [Опції командного рядка Suricata](https://docs.suricata.io/en/latest/command-line-options.html)
+- [13] [Параметри командного рядка Suricata](https://docs.suricata.io/en/latest/command-line-options.html)
 - [14] [Репозиторій YaraPcap](https://github.com/kevthehermit/YaraPcap)
 - [15] [Що таке Zeek?](https://docs.zeek.org/en/master/about/what.html)
 - [16] [Посібник із журналів Zeek](https://docs.zeek.org/en/master/tutorial/logs.html)
 - [17] [Репозиторій RITA](https://github.com/activecm/rita)
 - [18] [Документація Wireshark `editcap`](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
-- [19] [Оголошення про Upload API PacketTotal](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
+- [19] [Анонс API завантаження PacketTotal](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
 
 {{#include ../../../banners/hacktricks-training.md}}

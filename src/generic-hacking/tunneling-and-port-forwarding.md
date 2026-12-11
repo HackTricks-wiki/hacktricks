@@ -652,7 +652,7 @@ YARP (Yet Another Reverse Proxy) — це набір інструментів Mi
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>DNS-тунелювання
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Йод
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -675,6 +675,8 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 [**Завантажити звідси**](https://github.com/iagox86/dnscat2).
 
 Dnscat2 встановлює зашифрований канал керування через DNS; наведені нижче команди сервера та клієнта відповідають задокументованому використанню.<sup>[[32]](#references)</sup>
+
+Якщо натомість у вас є запис **ексфільтрації незашифрованим DNSCat**, див. [Декодування PCAP DNSCat і відновлення потоку](../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md). Цей криміналістичний процес має інші передумови, ніж налаштування зашифрованого тунелю.
 
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
@@ -1088,7 +1090,7 @@ o.Run "stl.exe -m 256M -drive file=tc.qcow2,if=ide -netdev user,id=n0,hostfwd=tc
 - [34] [README proxychains-ng](https://raw.githubusercontent.com/rofl0r/proxychains-ng/master/README)
 - [35] [proxyresolv](https://github.com/haad/proxychains/blob/master/src/proxyresolv)
 - [36] [RFC 1035: доменні імена — реалізація та специфікація](https://www.rfc-editor.org/rfc/rfc1035)
-- [37] [Hans](https://code.gerade.org/hans/)
+- [37] [Ганс](https://code.gerade.org/hans/)
 - [38] [README ptunnel-ng](https://raw.githubusercontent.com/utoni/ptunnel-ng/master/README.md)
 - [39] [інтерфейс командного рядка агента ngrok](https://ngrok.com/docs/agent/cli)
 - [40] [вебінтерфейс перегляду ngrok](https://ngrok.com/docs/agent/web-inspection-interface)
