@@ -1,27 +1,27 @@
-# Pcap-inspeksie
+# <span class="translation-source-anchor" id="pcap-inspection"></span>Pcap-inspeksie
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> **PCAP** en **PCAPNG** is onderskeie capture-formate; **PCAPNG is ’n buigsame, uitbreidbare opvolger van PCAP**, maar ondersteuning verskil tussen tools. As ’n tool nie PCAPNG kan lees nie, skakel dit om na PCAP met Wireshark of ’n ander versoenbare tool.<sup>[[1]](#references)[[18]](#references)</sup>
+> **PCAP** en **PCAPNG** is afsonderlike opnameformate; **PCAPNG is ’n buigsame, uitbreidbare opvolger van PCAP**, maar ondersteuning wissel tussen nutsprogramme. As ’n nutsprogram nie PCAPNG kan lees nie, skakel dit met Wireshark of ’n ander versoenbare nutsprogram na PCAP om.<sup>[[1]](#references)[[18]](#references)</sup>
 
-## Aanlyn-tools vir pcaps
+## <span class="translation-source-anchor" id="online-tools-for-pcaps"></span>Aanlynnutsprogramme vir pcaps
 
-- As die header van jou pcap **gebreek** is, moet jy probeer om dit reg te **maak** deur: [http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php) te gebruik.<sup>[[2]](#references)</sup>
-- Onttrek **inligting** en soek vir **malware** binne ’n pcap in [**PacketTotal**](https://packettotal.com).<sup>[[19]](#references)</sup>
-- Soek vir **kwaadwillige aktiwiteit** deur [**www.virustotal.com**](https://www.virustotal.com) en [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com) te gebruik.<sup>[[3]](#references)[[4]](#references)</sup>
-- **Volledige pcap-analise vanuit die browser in** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- As die opskrif van jou pcap **beskadig** is, moet jy probeer om dit met **reg te maak**: [http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php).<sup>[[2]](#references)</sup>
+- Onttrek **inligting** en soek vir **wanware** in ’n pcap met [**PacketTotal**](https://packettotal.com).<sup>[[19]](#references)</sup>
+- Soek vir **kwaadwillige aktiwiteit** met [**www.virustotal.com**](https://www.virustotal.com) en [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
+- **Volledige pcap-ontleding vanuit die blaaier in** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
 
-## Onttrek inligting
+## <span class="translation-source-anchor" id="extract-information"></span>Onttrek inligting
 
-Die volgende tools is nuttig om statistieke, lêers, ens. te onttrek.
+Die volgende nutsprogramme is nuttig om statistieke, lêers, ensovoorts te onttrek.
 
 ### Wireshark
 
 > [!TIP]
 > **As jy ’n PCAP gaan ontleed, moet jy basies weet hoe om Wireshark te gebruik**
 
-Jy kan sommige Wireshark-truuks vind in:
+Jy kan ’n paar Wireshark-wenke vind by:
 
 
 {{#ref}}
@@ -30,90 +30,102 @@ wireshark-tricks.md
 
 ### [**https://apackets.com/**](https://apackets.com/)
 
-Pcap-analise vanuit die browser.<sup>[[5]](#references)</sup>
+Pcap-ontleding vanuit die blaaier.<sup>[[5]](#references)</sup>
 
-### Xplico Framework
+### <span class="translation-source-anchor" id="xplico-framework"></span>Xplico-raamwerk
 
-[**Xplico**](https://github.com/xplico/xplico) is ’n Unix-agtige network-forensics-tool wat PCAP-lêers dekodeer en e-posse oor POP/IMAP/SMTP, HTTP-inhoud, SIP VoIP-oproepe, FTP-data en TFTP-data kan onttrek.<sup>[[6]](#references)</sup>
+[**Xplico**](https://github.com/xplico/xplico) is ’n netwerkforensiese hulpmiddel vir Unix-agtige stelsels wat PCAP-lêers dekodeer en e-posse via POP/IMAP/SMTP, HTTP-inhoud, SIP-VoIP-oproepe, FTP-data en TFTP-data kan onttrek.<sup>[[6]](#references)</sup>
 
 **Installeer**
+
 ```bash
 sudo bash -c 'echo "deb http://repo.xplico.org/ $(lsb_release -s -c) main" /etc/apt/sources.list'
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 791C25CE
 sudo apt-get update
 sudo apt-get install xplico
 ```
-**Voer uit**
+
+**Begin**
+
 ```
 /etc/init.d/apache2 restart
 /etc/init.d/xplico start
 ```
-Toegang tot _**127.0.0.1:9876**_ met die geloofsbriewe _**xplico:xplico**_
 
-Skep dan ’n **nuwe saak**, skep ’n **nuwe sessie** binne die saak en **laai die pcap**-lêer op.
+Kry toegang tot _**127.0.0.1:9876**_ met die aanmeldbesonderhede _**xplico:xplico**_
+
+Skep dan ’n **nuwe saak**, skep ’n **nuwe sessie** binne die saak en **laai die pcap-lêer op** .
 
 ### NetworkMiner
 
-Soos Xplico, ontleed [**NetworkMiner**](https://www.netresec.com/?page=NetworkMiner) PCAP-verkeer om artefakte soos lêers, beelde, e-posse en wagwoorde te onttrek, en dit versamel gasheerinligting; die gratis uitgawe is hoofsaaklik vir Windows.<sup>[[7]](#references)</sup>
+Soos Xplico ontleed [**NetworkMiner**](https://www.netresec.com/?page=NetworkMiner) PCAP-verkeer om artefakte soos lêers, beelde, e-posse en wagwoorde te onttrek, en dit versamel gasheerinligting; die gratis uitgawe is hoofsaaklik vir Windows.<sup>[[7]](#references)</sup>
 
 ### NetWitness Investigator
 
 Jy kan [**NetWitness Investigator hier aflaai**](https://www.rsa.com/en-us/contact-us/netwitness-investigator-freeware) **(Dit werk in Windows)**.\
-Die verskaffer beskryf die freeware as ’n interaktiewe netwerk-sessie-analisehulpmiddel vir die beoordeling van kwaadwillige aktiwiteit en bied tans toegang deur middel van ’n kontakvorm.<sup>[[8]](#references)</sup>
+Die verskaffer beskryf die gratisware as ’n interaktiewe hulpmiddel vir netwerk-sessie-ontleding om kwaadwillige aktiwiteite te ondersoek, en bied tans toegang deur middel van ’n kontakvorm.<sup>[[8]](#references)</sup>
 
 ### [BruteShark](https://github.com/odedshimon/BruteShark)
 
-BruteShark se gedokumenteerde modules kan geloofsbriewe uit HTTP, FTP, Telnet, IMAP en SMTP ontleed, Kerberos-, NTLM-, CRAM-MD5- en HTTP-Digest-verifikasie-hashes vir Hashcat uitvoer, netwerknodes en gebruikers karteer, DNS-navrae onttrek, TCP/UDP-sessies herbou en lêers uitsny.<sup>[[9]](#references)</sup>
+BruteShark se gedokumenteerde modules kan aanmeldbesonderhede uit HTTP, FTP, Telnet, IMAP en SMTP ontleed, Kerberos-, NTLM-, CRAM-MD5- en HTTP-Digest-verifikasie-hashes vir Hashcat uitvoer, netwerknodusse en gebruikers karteer, DNS-navrae onttrek, TCP/UDP-sessies herbou en lêers uitsny.<sup>[[9]](#references)</sup>
 
 ### Capinfos
 
-Wireshark se `capinfos` druk by verstek ’n lang verslag vir ’n capture-lêer uit.<sup>[[10]](#references)</sup>
+Wireshark se `capinfos` druk by verstek ’n lang verslag vir ’n vaslegginglêer uit.<sup>[[10]](#references)</sup>
+
 ```
 capinfos capture.pcap
 ```
+
 ### Ngrep
 
-`ngrep` soek packet payloads met regular expressions en aanvaar BPF filters; `-I` lees ’n pcap-compatible capture file.<sup>[[11]](#references)</sup> Die voorbeeld kombineer hierdie kenmerke om na ’n HTTP request in geselekteerde verkeer te soek.
+`ngrep` soek deur pakketinladinge met behulp van reëlmatige uitdrukkings en aanvaar BPF-filters; `-I` lees ’n pcap-versoenbare vaslegginglêer.<sup>[[11]](#references)</sup> Die voorbeeld kombineer hierdie funksies om in geselekteerde verkeer na ’n HTTP-versoek te soek.
+
 ```bash
 ngrep -I packets.pcap "^GET" "port 80 and tcp and host 192.168 and dst host 192.168 and src host 192.168"
 ```
-### Carving
 
-Die gebruik van algemene carving-tegnieke kan nuttig wees om lêers en inligting uit die pcap te onttrek:
+### <span class="translation-source-anchor" id="carving"></span>Lêeruitsnyding
+
+Die gebruik van algemene uitsnytegnieke kan nuttig wees om lêers en inligting uit die pcap te onttrek:
 
 
 {{#ref}}
 ../partitions-file-systems-carving/file-data-carving-recovery-tools.md
 {{#endref}}
 
-### Vaslegging van geloofsbriewe
+### <span class="translation-source-anchor" id="capturing-credentials"></span>Vaslegging van aanmeldbesonderhede
 
-Jy kan [PCredz](https://github.com/lgandx/PCredz) gebruik om geloofsbriewe uit ’n gestoorde PCAP-lêer of ’n lewendige koppelvlak te ontleed.<sup>[[12]](#references)</sup>
+Jy kan [PCredz](https://github.com/lgandx/PCredz) gebruik om aanmeldbesonderhede uit ’n gestoorde PCAP-lêer of ’n lewendige koppelvlak te ontleed.<sup>[[12]](#references)</sup>
 
-## Kontroleer Exploits/Malware
+## <span class="translation-source-anchor" id="check-exploitsmalware"></span>Kyk na uitbuitings/wanware
 
 ### Suricata
 
 **Installeer en stel op**
+
 ```
 apt-get install suricata
 apt-get install oinkmaster
 echo "url = http://rules.emergingthreats.net/open/suricata/emerging.rules.tar.gz" >> /etc/oinkmaster.conf
 oinkmaster -C /etc/oinkmaster.conf -o /etc/suricata/rules
 ```
-**Gaan PCAP na**
 
-Suricata se `-r`-opsie speel ’n PCAP in offline-modus weer af; in hierdie voorbeeld skakel `-k none` kontrolesomkontroles uit, verhoog `-v` die logging, en kies `-l` die loggids.<sup>[[13]](#references)</sup>
+**Kontroleer pcap**
+
+Suricata se `-r`-opsie speel ’n PCAP in vanlynmodus af; in hierdie voorbeeld skakel `-k none` kontrolesomme-kontroles af, verhoog `-v` die aantekeningvlak, en kies `-l` die loggids.<sup>[[13]](#references)</sup>
+
 ```
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
+
 ### YaraPcap
 
-[**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) verwerk HTTP-strome vanaf PCAP-lêers, dekomprimeer gzip-strome opsioneel, skandeer onttrekte lêers met YARA, skryf `report.txt`, en kan lêers wat ooreenstem in ’n gids stoor.<sup>[[14]](#references)</sup>
+[**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) verwerk HTTP-strome uit PCAP-lêers, dekomprimeer opsioneel gzip-strome, skandeer onttrekte lêers met YARA, skryf `report.txt` en kan ooreenstemmende lêers in ’n gids stoor.<sup>[[14]](#references)</sup>
 
-### Malware-analise
+### <span class="translation-source-anchor" id="malware-analysis"></span>Wanware-analise
 
-Kyk of jy enige vingerafdruk van bekende malware kan vind:
+Kyk of jy enige vingerafdruk van ’n bekende wanware kan vind:
 
 
 {{#ref}}
@@ -122,13 +134,14 @@ Kyk of jy enige vingerafdruk van bekende malware kan vind:
 
 ## Zeek
 
-> [Zeek](https://docs.zeek.org/en/master/about.html) is ’n passiewe, oopbron-netwerkverkeersontleder wat as ’n Network Security Monitor (NSM) en vir breër verkeersanalise gebruik word, insluitend prestasiemeting en probleemoplossing.<sup>[[15]](#references)</sup>
+> [Zeek](https://docs.zeek.org/en/master/about.html) is ’n passiewe, oopbron-netwerkverkeersontleder wat as ’n netwerksekuriteitsmonitor (NSM) en vir breër verkeersontleding gebruik word, insluitend prestasiemeting en probleemoplossing.<sup>[[15]](#references)</sup>
 
-Zeek genereer gestruktureerde logs eerder as PCAP-lêers, dus gebruik log-analise-nutsgoed soos `zeek-cut` om daardie logs te inspekteer.<sup>[[15]](#references)[[16]](#references)</sup>
+Zeek genereer gestruktureerde logs eerder as PCAP-lêers; gebruik dus logontledingsnutsmiddels soos `zeek-cut` om daardie logs te ondersoek.<sup>[[15]](#references)[[16]](#references)</sup>
 
-### Verbindingsinligting
+### <span class="translation-source-anchor" id="connections-info"></span>Verbindingsinligting
 
-Die voorbeelde hieronder gebruik `zeek-cut` om benoemde velde uit TSV-logs te kies, en daarna standaard Unix-nutsgoed om verbindings te rangskik en te tel; RITA kan ook Zeek-logs inneem vir ontleding van lang verbindings, beaconing en DNS-tunneling.<sup>[[16]](#references)[[17]](#references)</sup>
+Die voorbeelde hieronder gebruik `zeek-cut` om benoemde velde uit TSV-logboeke te kies, en dan standaard Unix-nutsprogramme om verbindings te rangskik en te tel; RITA kan ook Zeek-logboeke inneem vir ontleding van lang verbindings, beaconing en DNS-tonneling.<sup>[[16]](#references)[[17]](#references)</sup>
+
 ```bash
 #Get info about longest connections (add "grep udp" to see only udp traffic)
 #The longest connection might be of malware (constant reverse shell?)
@@ -178,7 +191,9 @@ Score,Source IP,Destination IP,Connections,Avg Bytes,Intvl Range,Size Range,Top 
 1,10.55.100.111,165.227.216.194,20054,92,29,52,1,52,7774,20053,0,0,0,0
 0.838,10.55.200.10,205.251.194.64,210,69,29398,4,300,70,109,205,0,0,0,0
 ```
-### DNS-inligting
+
+### <span class="translation-source-anchor" id="dns-info"></span>DNS-inligting
+
 ```bash
 #Get info about each DNS request performed
 cat dns.log | zeek-cut -c id.orig_h query qtype_name answers
@@ -195,13 +210,10 @@ cat dns.log | zeek-cut qtype_name | sort | uniq -c | sort -nr
 #See top DNS domain requested with rita
 rita show-exploded-dns -H --limit 10 zeek_logs
 ```
-## Ander pcap-analise-truuks
 
+## <span class="translation-source-anchor" id="other-pcap-analysis-tricks"></span>Ander truuks vir pcap-ontleding
 
-{{#ref}}
-dnscat-exfiltration.md
-{{#endref}}
-
+Vir ’n vaslegging wat **ongeënkripteerde DNSCat-uitfiltrering** bevat, sien [DNSCat-navraagdekodering en stroomherstel](dnscat-exfiltration.md). Die opstelling van die DNSCat-tonnel is ’n afsonderlike taak.
 
 {{#ref}}
 wifi-pcap-analysis.md
@@ -214,24 +226,24 @@ usb-keystrokes.md
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [Wireshark User's Guide: Maak vaslegginglêers oop](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
+- [1] [Wireshark-gebruikersgids: Maak vaslegginglêers oop](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - aanlyn pcap / pcapng-hersteldiens](https://f00l.de/hacking/pcapfix.php)
-- [3] [VirusTotal API v3-oorsig](https://docs.virustotal.com/reference/overview)
-- [4] [Hybrid Analysis](https://www.hybrid-analysis.com/)
-- [5] [A-Packets PCAP Analyzer](https://apackets.com/)
+- [3] [Oorsig van VirusTotal API v3](https://docs.virustotal.com/reference/overview)
+- [4] [Hibriede ontleding](https://www.hybrid-analysis.com/)
+- [5] [A-Packets PCAP-ontleder](https://apackets.com/)
 - [6] [Xplico - Oor](https://www.xplico.org/about)
 - [7] [NetworkMiner](https://www.netresec.com/?page=NetworkMiner)
-- [8] [NetWitness Investigator Freeware](https://www.netwitness.com/contact-us/netwitness-investigator-freeware/)
-- [9] [BruteShark repository](https://github.com/odedshimon/BruteShark)
+- [8] [NetWitness Investigator-vrystelware](https://www.netwitness.com/contact-us/netwitness-investigator-freeware/)
+- [9] [BruteShark-bewaarplek](https://github.com/odedshimon/BruteShark)
 - [10] [Wireshark `capinfos`-handleiding](https://www.wireshark.org/docs/man-pages/capinfos.html)
 - [11] [ngrep-dokumentasie](https://ngrep.sourceforge.net/usage.html)
-- [12] [PCredz repository](https://github.com/lgandx/PCredz)
+- [12] [PCredz-bewaarplek](https://github.com/lgandx/PCredz)
 - [13] [Suricata-opdragreëlopsies](https://docs.suricata.io/en/latest/command-line-options.html)
-- [14] [YaraPcap repository](https://github.com/kevthehermit/YaraPcap)
+- [14] [YaraPcap-bewaarplek](https://github.com/kevthehermit/YaraPcap)
 - [15] [Wat is Zeek?](https://docs.zeek.org/en/master/about/what.html)
-- [16] [Zeek-logboektutoriaal](https://docs.zeek.org/en/master/tutorial/logs.html)
-- [17] [RITA repository](https://github.com/activecm/rita)
+- [16] [Tutoriaal oor Zeek-logboeke](https://docs.zeek.org/en/master/tutorial/logs.html)
+- [17] [RITA-bewaarplek](https://github.com/activecm/rita)
 - [18] [Wireshark `editcap`-dokumentasie](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
-- [19] [Aankondiging van die PacketTotal Upload API](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
+- [19] [Aankondiging van die PacketTotal-oplaai-API](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
 
 {{#include ../../../banners/hacktricks-training.md}}

