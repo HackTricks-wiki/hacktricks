@@ -1,27 +1,27 @@
-# Kiểm tra Pcap
+# <span class="translation-source-anchor" id="pcap-inspection"></span>Kiểm tra Pcap
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> **PCAP** và **PCAPNG** là hai định dạng capture khác nhau; **PCAPNG là phiên bản kế nhiệm linh hoạt, có thể mở rộng của PCAP**, nhưng mức độ hỗ trợ tùy thuộc vào từng công cụ. Nếu công cụ không đọc được PCAPNG, hãy chuyển đổi sang PCAP bằng Wireshark hoặc một công cụ tương thích khác.<sup>[[1]](#references)[[18]](#references)</sup>
+> **PCAP** và **PCAPNG** là hai định dạng bắt gói riêng biệt; **PCAPNG là định dạng kế nhiệm PCAP linh hoạt, có thể mở rộng**, nhưng mức độ hỗ trợ khác nhau tùy công cụ. Nếu công cụ không thể đọc PCAPNG, hãy chuyển đổi sang PCAP bằng Wireshark hoặc một công cụ tương thích khác.<sup>[[1]](#references)[[18]](#references)</sup>
 
-## Công cụ trực tuyến dành cho pcap
+## <span class="translation-source-anchor" id="online-tools-for-pcaps"></span>Các công cụ trực tuyến cho tệp pcap
 
-- Nếu header của pcap bị **hỏng**, bạn nên thử **sửa** bằng: [http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php).<sup>[[2]](#references)</sup>
-- Trích xuất **thông tin** và tìm kiếm **malware** bên trong pcap bằng [**PacketTotal**](https://packettotal.com).<sup>[[19]](#references)</sup>
+- Nếu phần đầu của tệp pcap bị **hỏng** thì bạn nên thử **sửa** bằng: [http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php).<sup>[[2]](#references)</sup>
+- Trích xuất **thông tin** và tìm kiếm **mã độc** bên trong tệp pcap bằng [**PacketTotal**](https://packettotal.com).<sup>[[19]](#references)</sup>
 - Tìm kiếm **hoạt động độc hại** bằng [**www.virustotal.com**](https://www.virustotal.com) và [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
-- **Phân tích pcap đầy đủ ngay trên trình duyệt bằng** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Phân tích toàn diện tệp pcap ngay trên trình duyệt bằng** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
 
-## Trích xuất thông tin
+## <span class="translation-source-anchor" id="extract-information"></span>Trích xuất thông tin
 
-Các công cụ sau hữu ích để trích xuất thống kê, tệp, v.v.
+Các công cụ sau đây hữu ích để trích xuất số liệu thống kê, tệp, v.v.
 
 ### Wireshark
 
 > [!TIP]
-> **Nếu bạn định phân tích PCAP thì về cơ bản, bạn phải biết cách sử dụng Wireshark**
+> **Nếu bạn định phân tích PCAP, về cơ bản bạn phải biết cách sử dụng Wireshark**
 
-Bạn có thể tìm thấy một số thủ thuật Wireshark tại:
+Bạn có thể tìm thấy một số mẹo sử dụng Wireshark tại:
 
 
 {{#ref}}
@@ -30,11 +30,11 @@ wireshark-tricks.md
 
 ### [**https://apackets.com/**](https://apackets.com/)
 
-Phân tích Pcap ngay trên trình duyệt.<sup>[[5]](#references)</sup>
+Phân tích pcap trên trình duyệt.<sup>[[5]](#references)</sup>
 
-### Xplico Framework
+### <span class="translation-source-anchor" id="xplico-framework"></span>Bộ khung Xplico
 
-[**Xplico**](https://github.com/xplico/xplico) là một công cụ điều tra pháp chứng mạng dành cho Unix-like, có thể giải mã tệp PCAP và trích xuất email qua POP/IMAP/SMTP, nội dung HTTP, cuộc gọi SIP VoIP, dữ liệu FTP và dữ liệu TFTP.<sup>[[6]](#references)</sup>
+[**Xplico**](https://github.com/xplico/xplico) là một công cụ pháp chứng mạng trên hệ điều hành kiểu Unix, có thể giải mã tệp PCAP và trích xuất email qua POP/IMAP/SMTP, nội dung HTTP, cuộc gọi SIP VoIP, dữ liệu FTP và dữ liệu TFTP.<sup>[[6]](#references)</sup>
 
 **Cài đặt**
 
@@ -54,24 +54,24 @@ sudo apt-get install xplico
 
 Truy cập _**127.0.0.1:9876**_ bằng thông tin đăng nhập _**xplico:xplico**_
 
-Sau đó tạo **case mới**, tạo **session mới** bên trong case và **upload file pcap**.
+Sau đó tạo **trường hợp mới**, tạo **phiên mới** bên trong trường hợp đó và **tải lên tệp pcap** .
 
 ### NetworkMiner
 
-Giống như Xplico, [**NetworkMiner**](https://www.netresec.com/?page=NetworkMiner) phân tích lưu lượng PCAP để trích xuất các artifact như file, hình ảnh, email và mật khẩu, đồng thời tổng hợp thông tin về host; phiên bản miễn phí chủ yếu dành cho Windows.<sup>[[7]](#references)</sup>
+Tương tự Xplico, [**NetworkMiner**](https://www.netresec.com/?page=NetworkMiner) phân tích lưu lượng PCAP để trích xuất các thành phần như tệp, hình ảnh, email và mật khẩu, đồng thời tổng hợp thông tin về máy chủ; phiên bản miễn phí chủ yếu dành cho Windows.<sup>[[7]](#references)</sup>
 
 ### NetWitness Investigator
 
-Bạn có thể tải [**NetWitness Investigator tại đây**](https://www.rsa.com/en-us/contact-us/netwitness-investigator-freeware) **(Công cụ chạy trên Windows)**.\
-Nhà cung cấp mô tả phiên bản miễn phí là công cụ phân tích phiên mạng tương tác, dùng để sàng lọc hoạt động độc hại và hiện cung cấp quyền truy cập qua biểu mẫu liên hệ.<sup>[[8]](#references)</sup>
+Bạn có thể tải [**NetWitness Investigator từ đây**](https://www.rsa.com/en-us/contact-us/netwitness-investigator-freeware) **(Hoạt động trên Windows)**.\
+Nhà cung cấp mô tả phần mềm miễn phí này là công cụ phân tích phiên mạng tương tác để phân loại hoạt động độc hại và hiện cung cấp quyền truy cập thông qua biểu mẫu liên hệ.<sup>[[8]](#references)</sup>
 
 ### [BruteShark](https://github.com/odedshimon/BruteShark)
 
-Các module được ghi tài liệu của BruteShark có thể phân tích thông tin xác thực từ HTTP, FTP, Telnet, IMAP và SMTP; xuất hash xác thực Kerberos, NTLM, CRAM-MD5 và HTTP-Digest cho Hashcat; lập bản đồ các node và user trong mạng; trích xuất truy vấn DNS; dựng lại các session TCP/UDP; và trích xuất file.<sup>[[9]](#references)</sup>
+Các mô-đun được BruteShark ghi nhận có thể phân tích thông tin xác thực từ HTTP, FTP, Telnet, IMAP và SMTP; xuất các hàm băm xác thực Kerberos, NTLM, CRAM-MD5 và HTTP-Digest để dùng với Hashcat; lập bản đồ các nút mạng và người dùng; trích xuất truy vấn DNS; dựng lại các phiên TCP/UDP; và trích xuất tệp.<sup>[[9]](#references)</sup>
 
 ### Capinfos
 
-Theo mặc định, `capinfos` của Wireshark in báo cáo dài về một file capture.<sup>[[10]](#references)</sup>
+Theo mặc định, `capinfos` của Wireshark in báo cáo dài về một tệp capture.<sup>[[10]](#references)</sup>
 
 ```
 capinfos capture.pcap
@@ -79,26 +79,26 @@ capinfos capture.pcap
 
 ### Ngrep
 
-`ngrep` tìm kiếm payload của packet bằng biểu thức chính quy và chấp nhận bộ lọc BPF; `-I` đọc tệp capture tương thích với pcap.<sup>[[11]](#references)</sup> Ví dụ kết hợp các tính năng này để tìm kiếm một HTTP request trong lưu lượng được chọn.
+`ngrep` tìm kiếm trong tải trọng gói tin bằng biểu thức chính quy và chấp nhận bộ lọc BPF; `-I` đọc tệp capture tương thích với pcap.<sup>[[11]](#references)</sup> Ví dụ kết hợp các tính năng đó để tìm một yêu cầu HTTP trong lưu lượng đã chọn.
 
 ```bash
 ngrep -I packets.pcap "^GET" "port 80 and tcp and host 192.168 and dst host 192.168 and src host 192.168"
 ```
 
-### Carving
+### <span class="translation-source-anchor" id="carving"></span>Trích xuất dữ liệu
 
-Sử dụng các kỹ thuật carving phổ biến có thể hữu ích để trích xuất tệp và thông tin từ pcap:
+Có thể hữu ích khi dùng các kỹ thuật trích xuất dữ liệu phổ biến để lấy tệp và thông tin từ pcap:
 
 
 {{#ref}}
 ../partitions-file-systems-carving/file-data-carving-recovery-tools.md
 {{#endref}}
 
-### Thu thập thông tin xác thực
+### <span class="translation-source-anchor" id="capturing-credentials"></span>Bắt thông tin đăng nhập
 
-Bạn có thể dùng [PCredz](https://github.com/lgandx/PCredz) để phân tích thông tin xác thực từ tệp PCAP đã lưu hoặc một interface trực tiếp.<sup>[[12]](#references)</sup>
+Bạn có thể dùng [PCredz](https://github.com/lgandx/PCredz) để phân tích thông tin xác thực từ tệp PCAP đã lưu hoặc từ giao diện trực tiếp.<sup>[[12]](#references)</sup>
 
-## Kiểm tra Exploits/Malware
+## <span class="translation-source-anchor" id="check-exploitsmalware"></span>Kiểm tra khai thác/lưu lượng độc hại
 
 ### Suricata
 
@@ -113,7 +113,7 @@ oinkmaster -C /etc/oinkmaster.conf -o /etc/suricata/rules
 
 **Kiểm tra pcap**
 
-Tùy chọn `-r` của Suricata phát lại PCAP ở chế độ offline; trong ví dụ này, `-k none` tắt kiểm tra checksum, `-v` tăng mức ghi log và `-l` chọn thư mục log.<sup>[[13]](#references)</sup>
+Tùy chọn `-r` của Suricata phát lại PCAP ở chế độ ngoại tuyến; trong ví dụ này, `-k none` tắt kiểm tra tổng kiểm, `-v` tăng mức ghi nhật ký và `-l` chọn thư mục nhật ký.<sup>[[13]](#references)</sup>
 
 ```
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
@@ -121,11 +121,11 @@ suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 
 ### YaraPcap
 
-[**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) xử lý các luồng HTTP từ tệp PCAP, tùy chọn giải nén các luồng gzip, quét các tệp được trích xuất bằng YARA, ghi `report.txt` và có thể lưu các tệp khớp vào một thư mục.<sup>[[14]](#references)</sup>
+[**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) xử lý các luồng HTTP từ tệp PCAP, tùy chọn giải nén luồng gzip, quét các tệp đã trích xuất bằng YARA, ghi `report.txt` và có thể lưu các tệp khớp vào một thư mục.<sup>[[14]](#references)</sup>
 
-### Phân tích Malware
+### <span class="translation-source-anchor" id="malware-analysis"></span>Phân tích phần mềm độc hại
 
-Kiểm tra xem bạn có thể tìm thấy dấu hiệu nhận dạng nào của malware đã biết không:
+Hãy kiểm tra xem bạn có tìm thấy dấu hiệu nhận dạng nào của phần mềm độc hại đã biết không:
 
 
 {{#ref}}
@@ -134,13 +134,13 @@ Kiểm tra xem bạn có thể tìm thấy dấu hiệu nhận dạng nào của
 
 ## Zeek
 
-> [Zeek](https://docs.zeek.org/en/master/about.html) là công cụ phân tích lưu lượng mạng thụ động, mã nguồn mở, được dùng làm Network Security Monitor (NSM) và để phân tích lưu lượng ở phạm vi rộng hơn, bao gồm đo lường hiệu suất và khắc phục sự cố.<sup>[[15]](#references)</sup>
+> [Zeek](https://docs.zeek.org/en/master/about.html) là trình phân tích lưu lượng mạng thụ động, mã nguồn mở, được sử dụng làm Hệ thống giám sát an ninh mạng (NSM) và để phân tích lưu lượng trên phạm vi rộng hơn, bao gồm đo lường hiệu năng và khắc phục sự cố.<sup>[[15]](#references)</sup>
 
-Zeek tạo ra các log có cấu trúc thay vì tệp PCAP, vì vậy hãy dùng các công cụ phân tích log như `zeek-cut` để kiểm tra các log đó.<sup>[[15]](#references)[[16]](#references)</sup>
+Zeek tạo nhật ký có cấu trúc thay vì tệp PCAP, vì vậy hãy dùng các công cụ phân tích nhật ký như `zeek-cut` để kiểm tra những nhật ký đó.<sup>[[15]](#references)[[16]](#references)</sup>
 
-### Thông tin kết nối
+### <span class="translation-source-anchor" id="connections-info"></span>Thông tin về kết nối
 
-Các ví dụ bên dưới dùng `zeek-cut` để chọn các trường có tên từ log TSV, sau đó dùng các công cụ Unix tiêu chuẩn để xếp hạng và đếm kết nối; RITA cũng có thể nhập log Zeek để phân tích kết nối kéo dài, beaconing và DNS tunneling.<sup>[[16]](#references)[[17]](#references)</sup>
+Các ví dụ dưới đây dùng `zeek-cut` để chọn các trường có tên trong nhật ký TSV, sau đó dùng các công cụ Unix tiêu chuẩn để xếp hạng và đếm kết nối; RITA cũng có thể nhập nhật ký Zeek để phân tích kết nối kéo dài, hoạt động beacon và đường hầm DNS.<sup>[[16]](#references)[[17]](#references)</sup>
 
 ```bash
 #Get info about longest connections (add "grep udp" to see only udp traffic)
@@ -192,7 +192,7 @@ Score,Source IP,Destination IP,Connections,Avg Bytes,Intvl Range,Size Range,Top 
 0.838,10.55.200.10,205.251.194.64,210,69,29398,4,300,70,109,205,0,0,0,0
 ```
 
-### Thông tin DNS
+### <span class="translation-source-anchor" id="dns-info"></span>Thông tin DNS
 
 ```bash
 #Get info about each DNS request performed
@@ -211,13 +211,9 @@ cat dns.log | zeek-cut qtype_name | sort | uniq -c | sort -nr
 rita show-exploded-dns -H --limit 10 zeek_logs
 ```
 
-## Các thủ thuật phân tích pcap khác
+## <span class="translation-source-anchor" id="other-pcap-analysis-tricks"></span>Các mẹo phân tích pcap khác
 
-
-{{#ref}}
-dnscat-exfiltration.md
-{{#endref}}
-
+Để xem bản ghi có chứa **hoạt động đánh cắp dữ liệu qua DNSCat không mã hóa**, hãy xem [Giải mã truy vấn DNSCat và khôi phục luồng dữ liệu](dnscat-exfiltration.md). Việc thiết lập đường hầm DNSCat là một tác vụ riêng.
 
 {{#ref}}
 wifi-pcap-analysis.md
@@ -230,24 +226,24 @@ usb-keystrokes.md
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Hướng dẫn người dùng Wireshark: Mở tệp capture](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
+- [1] [Hướng dẫn sử dụng Wireshark: Mở tệp bản ghi](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - dịch vụ sửa chữa pcap / pcapng trực tuyến](https://f00l.de/hacking/pcapfix.php)
 - [3] [Tổng quan về VirusTotal API v3](https://docs.virustotal.com/reference/overview)
 - [4] [Hybrid Analysis](https://www.hybrid-analysis.com/)
-- [5] [A-Packets PCAP Analyzer](https://apackets.com/)
+- [5] [Trình phân tích PCAP A-Packets](https://apackets.com/)
 - [6] [Xplico - Giới thiệu](https://www.xplico.org/about)
 - [7] [NetworkMiner](https://www.netresec.com/?page=NetworkMiner)
-- [8] [NetWitness Investigator bản miễn phí](https://www.netwitness.com/contact-us/netwitness-investigator-freeware/)
+- [8] [Phần mềm miễn phí NetWitness Investigator](https://www.netwitness.com/contact-us/netwitness-investigator-freeware/)
 - [9] [Kho lưu trữ BruteShark](https://github.com/odedshimon/BruteShark)
 - [10] [Tài liệu hướng dẫn `capinfos` của Wireshark](https://www.wireshark.org/docs/man-pages/capinfos.html)
-- [11] [Tài liệu ngrep](https://ngrep.sourceforge.net/usage.html)
+- [11] [Tài liệu nggrep](https://ngrep.sourceforge.net/usage.html)
 - [12] [Kho lưu trữ PCredz](https://github.com/lgandx/PCredz)
-- [13] [Các tùy chọn dòng lệnh Suricata](https://docs.suricata.io/en/latest/command-line-options.html)
+- [13] [Tùy chọn dòng lệnh Suricata](https://docs.suricata.io/en/latest/command-line-options.html)
 - [14] [Kho lưu trữ YaraPcap](https://github.com/kevthehermit/YaraPcap)
 - [15] [Zeek là gì?](https://docs.zeek.org/en/master/about/what.html)
-- [16] [Hướng dẫn về log Zeek](https://docs.zeek.org/en/master/tutorial/logs.html)
+- [16] [Hướng dẫn về nhật ký Zeek](https://docs.zeek.org/en/master/tutorial/logs.html)
 - [17] [Kho lưu trữ RITA](https://github.com/activecm/rita)
 - [18] [Tài liệu về `editcap` của Wireshark](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
-- [19] [Thông báo về PacketTotal Upload API](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
+- [19] [Thông báo về API tải lên PacketTotal](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
 
 {{#include ../../../banners/hacktricks-training.md}}
