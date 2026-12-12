@@ -687,6 +687,26 @@ Những điểm cần tìm khi phân tích ngược cách triển khai cập nh�
 - Thiết bị IoT dễ bị tấn công (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>So sánh một ảnh IoT dễ bị tấn công với bản sao đã được khắc phục
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) cung cấp các ảnh Yocto `qemuarm64` tổng hợp, mỗi ảnh có một cấu hình thiết bị và một điểm yếu, cùng với các bản sao đã được khắc phục để so sánh.<sup>[[16]](#references)</sup> Đây là các ảnh dùng trong phòng thí nghiệm, **không phải firmware của nhà sản xuất**: một số trường hợp bắt nguồn từ radio truyền các khung ứng dụng qua MQTT hoặc TCP thay vì mô phỏng radio.<sup>[[17]](#references)</sup> Chỉ chạy chúng trong một môi trường cô lập, có thể hủy bỏ; không để lộ các cổng được chuyển tiếp ra các mạng không đáng tin cậy.<sup>[[16]](#references)</sup>
+
+Để kiểm thử hồi quy một lỗ hổng khai thác, hãy tạo một image và bản song sinh `-fixed` của nó, rồi khởi động từng bản **mỗi lần một bản**, và gửi cùng một đầu vào cho mỗi bản.<sup>[[17]](#references)[[18]](#references)</sup> Bản song sinh đã sửa vẫn giữ nguyên thiết bị và dịch vụ nhưng loại bỏ điểm yếu được nhắm tới.<sup>[[18]](#references)</sup> `--only-fixed` chỉ chọn các image đã được khắc phục, và `--firmware` giới hạn quá trình tạo bản dựng ở một ID chính xác.<sup>[[19]](#references)</sup> Docker Compose tạo image Yocto; để khởi động trên máy chủ cần QEMU và `zstd`, hoặc `scripts/run-qemu-docker.sh` trên máy chủ Docker Linux.<sup>[[16]](#references)</sup>
+
+Ví dụ, từ thư mục gốc của kho benchmark, hãy so sánh trường hợp [command-injection](../../pentesting-web/command-injection.md) trong quy trình bảo trì MQTT của ổ cắm thông minh.<sup>[[17]](#references)</sup> Khởi động image dễ bị tấn công trong một cửa sổ terminal, sau đó chạy ứng dụng khách trong một cửa sổ khác; dừng QEMU trước khi khởi động image đã sửa và gửi lại cùng một yêu cầu từ ứng dụng khách.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Ứng dụng khách sử dụng cổng MQTT được chuyển tiếp tới máy chủ `1883`; phản hồi từ image dễ bị tấn công có chứa `uid=0(root)`, trong khi image đã sửa không nên thực thi `id` được chèn vào.<sup>[[17]](#references)[[18]](#references)</sup> Thao tác này kiểm tra dấu hiệu khai thác, chứ không chỉ một phát hiện tĩnh.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Để biết các ID image khác và ứng dụng khách kiểm thử theo từng giao thức, hãy xem hướng dẫn payload thiết bị của benchmark. Trường hợp PLC mô phỏng chuyển tiếp cổng Modbus/TCP của máy khách `502` tới máy chủ `1502`; các trang về [Modbus](../../network-services-pentesting/pentesting-modbus.md) và [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) trình bày các giao thức nền tảng.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Khôi phục khóa giải mã phần sụn từ trạng thái KMS/Vault nhúng
 
 Khi ảnh cập nhật kết hợp siêu dữ liệu văn bản thuần nhỏ với một khối dữ liệu entropy cao lớn, hãy phân tích sơ bộ vùng chứa trước khi thử vét cạn bất cứ thứ gì:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ Như vậy, vấn đề "firmware được mã hóa" trở thành một bài to�
 - [13] [R3n5k1/dellpwn - Công cụ khôi phục mật khẩu BIOS Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Ôn lại kỹ thuật hack phần cứng, phần 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Cách thức và lý do chúng tôi hack ví phần cứng Cypherock: Toàn bộ câu chuyện](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [README của IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [Các kịch bản và payload thiết bị gốc của IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [Hướng dẫn xây dựng firmware và các bản sao số đã hiệu chỉnh của IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [Tập lệnh chọn bản dựng IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}

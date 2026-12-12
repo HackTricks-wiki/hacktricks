@@ -4,7 +4,7 @@
 
 Trang này tổng hợp các công cụ và dịch vụ của bên thứ ba, không phải là phương pháp kiểm thử được khuyến nghị. Hãy xác minh tình trạng bảo trì của từng dự án và chỉ sử dụng công cụ trên các hệ thống mà bạn được phép đánh giá; OWASP Web Security Testing Guide cung cấp điểm khởi đầu có cấu trúc để lập kế hoạch kiểm thử web.<sup>[[1]](#references)</sup>
 
-## BlueTeam
+## <span class="translation-source-anchor" id="blueteam"></span>Đội ứng phó an ninh mạng
 
 - [https://github.com/yarox24/attack_monitor](https://github.com/yarox24/attack_monitor)
 - [https://capsule8.com/blog/dont-get-kicked-out-a-tale-of-rootkits-and-other-backdoors/](https://capsule8.com/blog/dont-get-kicked-out-a-tale-of-rootkits-and-other-backdoors/)
@@ -93,6 +93,8 @@ Hướng dẫn kiểm thử thiết bị IoT:
 Trích xuất firmware cơ bản (video): [https://www.youtube.com/watch?v=Kxvpbu9STU4](https://www.youtube.com/watch?v=Kxvpbu9STU4)
 
 Firmware dễ bị tấn công để thực hành: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
+
+Để kiểm thử vi sai firmware IoT bằng các image QEMU có lỗ hổng và đã được khắc phục, hãy xem [quy trình phòng thí nghiệm IoTPwnBench](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
 
 Phương pháp kiểm thử firmware của OWASP: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
