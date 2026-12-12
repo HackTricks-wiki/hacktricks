@@ -687,6 +687,26 @@ Pour vous entraîner à découvrir des vulnérabilités dans les micrologiciels,
 - Appareil IoT sacrément vulnérable (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Comparez une image IoT vulnérable à son équivalent corrigé
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) fournit des images Yocto synthétiques `qemuarm64` avec un profil d’appareil et une faiblesse par image, ainsi que des versions jumelles corrigées à des fins de comparaison.<sup>[[16]](#references)</sup> Il s’agit d’images de laboratoire, **et non de micrologiciels de fabricants** : certains cas dérivés de communications radio transportent des trames applicatives via MQTT ou TCP au lieu d’émuler la radio.<sup>[[17]](#references)</sup> Exécutez-les uniquement dans un environnement isolé et jetable ; n’exposez pas les ports transférés à des réseaux non fiables.<sup>[[16]](#references)</sup>
+
+Pour tester une exploitation par régression, créez une image et son équivalent `-fixed`, puis démarrez-les **l’un après l’autre**, et envoyez la même entrée à chacune.<sup>[[17]](#references)[[18]](#references)</sup> L’équivalent corrigé conserve l’appareil et le service, mais supprime la vulnérabilité ciblée.<sup>[[18]](#references)</sup> `--only-fixed` sélectionne uniquement les images corrigées, et `--firmware` limite la compilation à un identifiant précis.<sup>[[19]](#references)</sup> Docker Compose crée l’image Yocto ; le démarrage sur l’hôte nécessite QEMU et `zstd`, ou `scripts/run-qemu-docker.sh` sur un hôte Linux exécutant Docker.<sup>[[16]](#references)</sup>
+
+Par exemple, depuis la racine du dépôt de référence, comparez le cas d’[injection de commande](../../pentesting-web/command-injection.md) de maintenance MQTT de la prise connectée.<sup>[[17]](#references)</sup> Démarrez l’image vulnérable dans un terminal, puis exécutez le client dans un autre ; arrêtez QEMU avant de démarrer l’image corrigée et répétez la même requête du client.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Le client utilise le port MQTT `1883` redirigé vers l’hôte ; la réponse vulnérable comprend `uid=0(root)`, tandis que l’image corrigée ne doit pas exécuter la commande `id` injectée.<sup>[[17]](#references)[[18]](#references)</sup> Cela permet de vérifier le signal d’exploitation, et pas seulement une détection statique.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Pour connaître d’autres identifiants d’image et des clients de test propres à chaque protocole, consultez le guide des charges utiles pour appareils du projet de référence. Son cas de PLC synthétique redirige le port Modbus/TCP invité `502` vers le port hôte `1502` ; les pages [Modbus](../../network-services-pentesting/pentesting-modbus.md) et [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) présentent les protocoles sous-jacents.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Récupération des clés de déchiffrement du micrologiciel à partir de l’état d’un KMS/Vault embarqué
 
 Lorsqu’une image de mise à jour combine de petites métadonnées en clair avec un grand bloc à haute entropie, analysez d’abord le conteneur avant toute tentative de force brute :<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ Le problème des « firmwares chiffrés » devient ainsi plus général : **réc
 - [13] [R3n5k1/dellpwn – Outil de récupération des mots de passe du BIOS Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Se perfectionner en piratage matériel, partie 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Comment et pourquoi nous avons piraté le portefeuille matériel Cypherock : toute l’histoire](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [README d’IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [Scénarios et charges utiles des appareils natifs IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [Guide de correction des jumeaux et de compilation du micrologiciel IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [Script de sélection de compilation IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -94,6 +94,8 @@ Extraction de micrologiciel de base (vidéo) : [https://www.youtube.com/watch?v=
 
 Micrologiciel vulnérable pour s’entraîner : [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+Pour les tests différentiels de micrologiciels IoT avec des images QEMU vulnérables et corrigées, consultez le [workflow du labo IoTPwnBench](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
+
 Méthodologie de test des micrologiciels de l’OWASP : [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Émulation de micrologiciel : FIRMADYNE (https://github.com/firmadyne/firmadyne/) est une plateforme permettant d’automatiser l’émulation et l’analyse dynamique des micrologiciels basés sur Linux.
