@@ -348,7 +348,7 @@ Birçok IoT hub'ı, cihaza özel yapılandırmasını şu biçimde görünen bir
 
 Bu tasarım, deviceId ve STATIC_KEY değerlerini öğrenen herkesin URL'yi yeniden oluşturup bulut yapılandırmasını almasına olanak tanır; bu da çoğu zaman açık metin MQTT kimlik bilgilerini ve konu öneklerini ortaya çıkarır.
 
-Uygulanabilir iş akışı:
+Uygulamalı iş akışı:
 
 1) UART açılış günlüklerinden deviceId değerini çıkarın
 
@@ -535,7 +535,7 @@ Bu mimari, tek bir hedef yerine iki ayrı tersine mühendislik hedefi ortaya ç�
 
 Üreticiye özgü Zigbee/ZCL komutları, standart kümelerden genellikle daha iyi bir hedeftir; çünkü bunlar, doğrulaması daha az sınanmış **özel ayrıştırma kodunu** ve dahili **FSM'leri** besler.<sup>[[8]](#references)</sup>
 
-Uygulanabilir iş akışı:
+Uygulamalı iş akışı:
 
 - **Yalnızca üreticiye özgü işleyiciyi** bulana kadar komut dağıtıcısının tersine mühendisliğini yapın.
 - **FSM durumu**, **olay**, **denetim**, **eylem** ve **sonraki durum** tablolarını çıkarın.
@@ -687,6 +687,26 @@ Donanım yazılımındaki güvenlik açıklarını keşfetme alıştırması yap
 - Bilerek Güvenlik Açığı Barındıran IoT Cihazı (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Savunmasız bir IoT imajını düzeltilmiş eşiyle karşılaştırın
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench), her imajda bir cihaz profili ve bir güvenlik açığı bulunan sentetik Yocto `qemuarm64` imajları ve karşılaştırma için düzeltilmiş eşlerini sunar.<sup>[[16]](#references)</sup> Bunlar laboratuvar imajlarıdır, **üretici yazılımı değildir**: radyodan türetilen bazı durumlarda radyo emüle edilmek yerine uygulama çerçeveleri MQTT veya TCP üzerinden taşınır.<sup>[[17]](#references)</sup> Bunları yalnızca yalıtılmış, geçici bir ortamda çalıştırın; yönlendirilen bağlantı noktalarını güvenilmeyen ağlara açmayın.<sup>[[16]](#references)</sup>
+
+Bir açıktan yararlanmayı regresyon testine tabi tutmak için bir imaj ve onun `-fixed` eşini oluşturun, bunları **sırayla** başlatın, ve her birine aynı girdiyi gönderin.<sup>[[17]](#references)[[18]](#references)</sup> Düzeltilmiş eş, cihazı ve hizmeti korurken hedeflenen güvenlik açığını giderir.<sup>[[18]](#references)</sup> `--only-fixed` yalnızca düzeltilmiş imajları seçer, ve `--firmware` derlemeyi tam olarak belirtilen bir kimlikle sınırlar.<sup>[[19]](#references)</sup> Docker Compose, Yocto imajını oluşturur; ana makinede başlatmak için QEMU ve `zstd` ya da Linux Docker ana makinesinde `scripts/run-qemu-docker.sh` gerekir.<sup>[[16]](#references)</sup>
+
+Örneğin, kıyaslama deposunun kök dizininden akıllı priz MQTT bakımındaki [komut enjeksiyonu](../../pentesting-web/command-injection.md) örneğini karşılaştırın.<sup>[[17]](#references)</sup> Bir terminalde savunmasız imajı başlatın, ardından diğerinde istemciyi çalıştırın; düzeltilmiş imajı başlatmadan önce QEMU'yu durdurun ve aynı istemci isteğini yineleyin.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> İstemci, ana makineye yönlendirilen MQTT `1883` bağlantı noktasını kullanır; savunmasız yanıt `uid=0(root)` içerirken düzeltilmiş imaj, enjekte edilen `id` komutunu çalıştırmamalıdır.<sup>[[17]](#references)[[18]](#references)</sup> Bu, yalnızca statik bir bulguyu değil, açığın etkisini sınar.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Diğer imaj kimlikleri ve protokole özgü test istemcileri için kıyaslamanın cihaz yükü kılavuzuna bakın. Sentetik PLC örneği, konuk Modbus/TCP `502` bağlantı noktasını ana makinedeki `1502` bağlantı noktasına yönlendirir; temel protokoller [Modbus](../../network-services-pentesting/pentesting-modbus.md) ve [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) sayfalarında ele alınır.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Gömülü KMS/Vault durumundan donanım yazılımı şifre çözme anahtarlarını kurtarma
 
 Bir güncelleme görüntüsü küçük miktarda açık metin meta verisini büyük, yüksek entropili bir veri bloğuyla birleştiriyorsa herhangi bir kaba kuvvet denemesi yapmadan önce kapsayıcı triyajı yapın:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ Bu, "şifrelenmiş aygıt yazılımı" sorununu daha genel bir probleme dönüş
 - [13] [R3n5k1/dellpwn - Dell BIOS parolası kurtarma araçları](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Donanım Korsanlığı Pratiği Bölüm 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Cypherock Donanım Cüzdanını Nasıl ve Neden Hackledik: Tüm Hikâye](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [IoTPwnBench README dosyası](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench yerel cihaz senaryoları ve yükleri](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench düzeltilmiş ikizler ve ürün yazılımı oluşturma kılavuzu](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench derleme seçici betiği](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -94,6 +94,8 @@ Temel donanım yazılımı çıkarma (video): [https://www.youtube.com/watch?v=K
 
 Güvenlik açığı içeren uygulama donanım yazılımı: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+Güvenlik açığı içeren ve düzeltilmiş QEMU imajlarıyla diferansiyel IoT ürün yazılımı testi için [IoTPwnBench laboratuvarı iş akışına](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin) bakın.
+
 OWASP donanım yazılımı test metodolojisi: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Donanım yazılımı emülasyonu: FIRMADYNE (https://github.com/firmadyne/firmadyne/) Linux tabanlı donanım yazılımlarının emülasyonunu ve dinamik analizini otomatikleştirmeye yönelik bir platformdur.
