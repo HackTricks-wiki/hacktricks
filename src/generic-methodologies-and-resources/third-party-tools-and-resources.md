@@ -94,6 +94,8 @@
 
 Мікропрограма для практики з вразливостями: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+Для диференційного тестування прошивки IoT за допомогою вразливих і виправлених образів QEMU див. [робочий процес лабораторії IoTPwnBench](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
+
 Методологія OWASP для тестування мікропрограм: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Емуляція мікропрограм: FIRMADYNE (https://github.com/firmadyne/firmadyne/) — це платформа для автоматизації емуляції та динамічного аналізу мікропрограм на базі Linux.
