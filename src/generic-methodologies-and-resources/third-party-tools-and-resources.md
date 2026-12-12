@@ -94,6 +94,8 @@ Grundlegende Firmware-Extraktion (Video): [https://www.youtube.com/watch?v=Kxvpb
 
 Firmware für praktische Übungen mit Schwachstellen: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+Für differentielle IoT-Firmwaretests mit anfälligen und korrigierten QEMU-Images siehe den [IoTPwnBench-Laborworkflow](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
+
 OWASP-Methodik für Firmwaretests: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Firmware-Emulation: FIRMADYNE (https://github.com/firmadyne/firmadyne/) ist eine Plattform zur Automatisierung der Emulation und dynamischen Analyse Linux-basierter Firmware.

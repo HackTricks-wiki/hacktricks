@@ -687,6 +687,26 @@ Um das Aufspüren von Firmware-Schwachstellen zu üben, kannst du mit den folgen
 - Verdammt verwundbares IoT-Gerät (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Vergleichen Sie ein anfälliges IoT-Image mit seinem korrigierten Gegenstück
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) stellt synthetische Yocto-`qemuarm64`-Images mit einem Geräteprofil und einer Schwachstelle pro Image sowie korrigierte Gegenstücke zum Vergleich bereit.<sup>[[16]](#references)</sup> Dies sind Labor-Images, **keine Firmware von Herstellern**: Bei einigen funkbasierten Szenarien werden Anwendungsframes über MQTT oder TCP übertragen, statt die Funkverbindung zu emulieren.<sup>[[17]](#references)</sup> Führen Sie sie ausschließlich in einer isolierten, entbehrlichen Umgebung aus; setzen Sie weitergeleitete Ports keinen nicht vertrauenswürdigen Netzwerken aus.<sup>[[16]](#references)</sup>
+
+Um einen Exploit per Regressionstest zu prüfen, erstellen Sie ein Image und dessen `-fixed`-Pendant und starten beide **nacheinander**, und senden dieselbe Eingabe an beide.<sup>[[17]](#references)[[18]](#references)</sup> Das korrigierte Pendant behält Gerät und Dienst bei, beseitigt jedoch die gezielt ausgenutzte Schwachstelle.<sup>[[18]](#references)</sup> `--only-fixed` wählt nur korrigierte Images aus, und `--firmware` beschränkt den Build auf eine exakte ID.<sup>[[19]](#references)</sup> Docker Compose erstellt das Yocto-Image; zum Starten auf dem Host werden QEMU und `zstd` benötigt oder `scripts/run-qemu-docker.sh` auf einem Linux-Docker-Host.<sup>[[16]](#references)</sup>
+
+Vergleichen Sie beispielsweise vom Stammverzeichnis des Benchmark-Repositorys aus den [Command-Injection](../../pentesting-web/command-injection.md)-Fall bei der MQTT-Wartung einer intelligenten Steckdose.<sup>[[17]](#references)</sup> Starten Sie das anfällige Image in einem Terminal, führen Sie dann den Client in einem anderen aus; beenden Sie QEMU, bevor Sie das korrigierte Image starten, und wiederholen Sie dieselbe Clientanfrage.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Der Client verwendet den auf den Host weitergeleiteten MQTT-Port `1883`; die Antwort des anfälligen Images enthält `uid=0(root)`, während das korrigierte Image den eingeschleusten Befehl `id` nicht ausführen sollte.<sup>[[17]](#references)[[18]](#references)</sup> Damit wird das Exploit-Signal geprüft, nicht nur ein statischer Befund.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Für andere Image-IDs und protokollspezifische Testclients verwenden Sie den Geräte-Payload-Leitfaden des Benchmarks. Der synthetische SPS-Fall leitet Modbus/TCP-Port `502` des Gasts an Port `1502` des Hosts weiter; die Seiten zu [Modbus](../../network-services-pentesting/pentesting-modbus.md) und [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) behandeln die zugrunde liegenden Protokolle.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Firmware-Entschlüsselungsschlüssel aus dem eingebetteten KMS-/Vault-Zustand wiederherstellen
 
 Wenn ein Update-Image kleine Klartext-Metadaten mit einem großen Blob hoher Entropie kombiniert, solltest du zunächst den Container untersuchen, bevor du irgendetwas per Brute-Force angreifst:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ Damit wird aus „verschlüsselter Firmware“ ein allgemeineres Problem: **die 
 - [13] [R3n5k1/dellpwn – Tool zur Wiederherstellung von Dell-BIOS-Passwörtern](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security – Hardware-Hacking auffrischen, Teil 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Wie und warum wir die Cypherock-Hardware-Wallet gehackt haben: die ganze Geschichte](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [IoTPwnBench-README](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench-Szenarien und Payloads für native Geräte](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench: Korrigierte Twins und Anleitung zum Firmware-Build](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench-Build-Auswahlscript](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}
