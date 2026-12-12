@@ -51,7 +51,7 @@
 - [https://github.com/C1h2e1/MyFuzzingDict](https://github.com/C1h2e1/MyFuzzingDict) : Λεξικό αρχείων ιστού
 - [https://github.com/TypeError/Bookmarks/blob/master/README.md](https://github.com/TypeError/Bookmarks/blob/master/README.md) : Επέκταση Burp για αποφυγή δεκάδων καρτελών επανάληψης
 - [https://github.com/hakluke/hakrawler](https://github.com/hakluke/hakrawler) : Εύρεση στοιχείων
-- [https://github.com/izo30/google-dorker](https://github.com/izo30/google-dorker) : Google dorks
+- [https://github.com/izo30/google-dorker](https://github.com/izo30/google-dorker) : Αναζητήσεις Google
 - [https://github.com/sehno/Bug-bounty/blob/master/bugbounty_checklist.md](https://github.com/sehno/Bug-bounty/blob/master/bugbounty_checklist.md) : Λίστα ελέγχου Bug Bounty ιστού
 - [https://github.com/Naategh/dom-red](https://github.com/Naategh/dom-red) : Έλεγχος λίστας τομέων για ανοικτές ανακατευθύνσεις
 - [https://github.com/prodigysml/Dr.-Watson](https://github.com/prodigysml/Dr.-Watson) : Πρόσθετο Burp για ανάλυση εκτός σύνδεσης και εντοπισμό τομέων, υποτομέων και διευθύνσεων IP
@@ -64,7 +64,7 @@
 ## Windows
 
 - [https://github.com/Mr-Un1k0d3r/PoisonHandler](https://github.com/Mr-Un1k0d3r/PoisonHandler) : Πλευρικές μετακινήσεις
-- [https://freddiebarrsmith.com/trix/trix.html](https://freddiebarrsmith.com/trix/trix.html) : LOL bins
+- [https://freddiebarrsmith.com/trix/trix.html](https://freddiebarrsmith.com/trix/trix.html) : δυαδικά LOL
 - [https://gist.github.com/netbiosX/ee35fcd3722e401a38136cff7b751d79](https://gist.github.com/netbiosX/ee35fcd3722e401a38136cff7b751d79) ([https://pentestlab.blog/2020/01/13/persistence-image-file-execution-options-injection/](https://pentestlab.blog/2020/01/13/persistence-image-file-execution-options-injection/)): Επιμονή
 - [https://github.com/odzhan/injection](https://github.com/odzhan/injection) : Τεχνικές εισαγωγής κώδικα σε διεργασίες των Windows
 - [https://github.com/BankSecurity/Red_Team](https://github.com/BankSecurity/Red_Team) : Σενάρια Red Team
@@ -93,6 +93,8 @@
 Βασική εξαγωγή υλικολογισμικού (βίντεο): [https://www.youtube.com/watch?v=Kxvpbu9STU4](https://www.youtube.com/watch?v=Kxvpbu9STU4)
 
 Υλικολογισμικό για εξάσκηση σε ευπάθειες: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
+
+Για διαφορικές δοκιμές υλικολογισμικού IoT με ευάλωτες και διορθωμένες εικόνες QEMU, δείτε τη [ροή εργασιών του εργαστηρίου IoTPwnBench](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
 
 Μεθοδολογία δοκιμών υλικολογισμικού του OWASP: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 

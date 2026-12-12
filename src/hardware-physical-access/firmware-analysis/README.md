@@ -687,6 +687,26 @@ firmware_v1.3.11.490_signed.bin
 - Διαβολικά ευάλωτη συσκευή IoT (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Σύγκριση μιας ευάλωτης εικόνας IoT με το διορθωμένο δίδυμό της
+
+Το [IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) παρέχει συνθετικές εικόνες Yocto `qemuarm64` με ένα προφίλ συσκευής και μία αδυναμία ανά εικόνα, καθώς και διορθωμένα δίδυμα για σύγκριση.<sup>[[16]](#references)</sup> Πρόκειται για εικόνες εργαστηρίου, **όχι υλικολογισμικό κατασκευαστή**: σε ορισμένες περιπτώσεις που προέρχονται από ραδιοεπικοινωνίες, τα πλαίσια εφαρμογών μεταφέρονται μέσω MQTT ή TCP αντί να γίνεται προσομοίωση της ραδιοεπικοινωνίας.<sup>[[17]](#references)</sup> Εκτελέστε τις μόνο σε ένα απομονωμένο περιβάλλον που μπορεί να απορριφθεί· μην εκθέτετε τις προωθημένες θύρες σε μη αξιόπιστα δίκτυα.<sup>[[16]](#references)</sup>
+
+Για να ελέγξετε παλινδρόμηση σε ένα exploit, δημιουργήστε ένα image και το αντίστοιχο `-fixed`, εκκινήστε τα **ένα κάθε φορά**, και στείλτε την ίδια είσοδο σε καθένα.<sup>[[17]](#references)[[18]](#references)</sup> Το διορθωμένο αντίγραφο διατηρεί τη συσκευή και την υπηρεσία, αλλά αφαιρεί την ευπάθεια που στοχεύεται.<sup>[[18]](#references)</sup> Το `--only-fixed` επιλέγει μόνο διορθωμένα images, και το `--firmware` περιορίζει τη δημιουργία σε ένα ακριβές ID.<sup>[[19]](#references)</sup> Το Docker Compose δημιουργεί το image Yocto· για την εκκίνηση στον κεντρικό υπολογιστή χρειάζονται το QEMU και το `zstd`, ή το `scripts/run-qemu-docker.sh` σε κεντρικό υπολογιστή Linux με Docker.<sup>[[16]](#references)</sup>
+
+Για παράδειγμα, από τον ριζικό κατάλογο του αποθετηρίου benchmark, συγκρίνετε την περίπτωση [έγχυσης εντολών](../../pentesting-web/command-injection.md) συντήρησης MQTT του έξυπνου ρευματοδότη.<sup>[[17]](#references)</sup> Εκκινήστε το ευάλωτο image σε ένα τερματικό, έπειτα εκτελέστε τον client σε άλλο· σταματήστε το QEMU πριν εκκινήσετε το διορθωμένο image και επαναλάβετε το ίδιο αίτημα client.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Ο client χρησιμοποιεί τη θύρα MQTT `1883` που προωθείται στον κεντρικό υπολογιστή· η απόκριση του ευάλωτου image περιλαμβάνει `uid=0(root)`, ενώ το διορθωμένο image δεν θα πρέπει να εκτελέσει το εγχυμένο `id`.<sup>[[17]](#references)[[18]](#references)</sup> Αυτό ελέγχει την ένδειξη επιτυχίας του exploit και όχι απλώς ένα στατικό εύρημα.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Για άλλα ID image και client δοκιμών ειδικά για κάθε πρωτόκολλο, ανατρέξτε στον οδηγό payload συσκευών του benchmark. Η συνθετική περίπτωση PLC προωθεί τη θύρα Modbus/TCP `502` του guest στη θύρα `1502` του host· οι σελίδες [Modbus](../../network-services-pentesting/pentesting-modbus.md) και [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) καλύπτουν τα υποκείμενα πρωτόκολλα.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Ανάκτηση κλειδιών αποκρυπτογράφησης firmware από ενσωματωμένη κατάσταση KMS/Vault
 
 Όταν μια εικόνα ενημέρωσης συνδυάζει μικρά μεταδεδομένα απλού κειμένου με ένα μεγάλο blob υψηλής εντροπίας, κάντε αρχική διαλογή του κοντέινερ πριν δοκιμάσετε brute force:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [13] [R3n5k1/dellpwn - Εργαλεία ανάκτησης κωδικών πρόσβασης BIOS της Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Εξάσκηση στο hardware hacking, Μέρος 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Πώς και γιατί χακάραμε το hardware wallet Cypherock: Η πλήρης ιστορία](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [README του IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [Σενάρια εγγενών συσκευών και ωφέλιμα φορτία του IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [Οδηγός για διορθωμένα ψηφιακά δίδυμα και δημιουργία υλικολογισμικού του IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [Σενάριο επιλογής έκδοσης του IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}
