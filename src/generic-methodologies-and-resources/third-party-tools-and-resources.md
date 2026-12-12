@@ -94,6 +94,8 @@ Ova stranica je zbirka alata i usluga trećih strana, a ne preporučena metodolo
 
 Фирмвер за вежбање са рањивостима: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+Za diferencijalno testiranje firmvera za IoT uređaje pomoću ranjivih i ispravljenih QEMU slika pogledajte [laboratorijski postupak IoTPwnBench](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
+
 Методологија OWASP-а за тестирање фирмвера: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Емулација фирмвера: FIRMADYNE (https://github.com/firmadyne/firmadyne/) је платформа за аутоматизацију емулације и динамичке анализе фирмвера заснованог на Linux-у.

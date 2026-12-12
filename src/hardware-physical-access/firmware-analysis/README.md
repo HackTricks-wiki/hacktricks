@@ -687,6 +687,26 @@ Da biste vežbali otkrivanje ranjivosti u firmveru, za početak koristite slede�
 - Prokleto ranjiv IoT uređaj (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Uporedite ranjivu IoT sliku sa njenim ispravljenim parnjakom
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) pruža sintetičke Yocto `qemuarm64` slike sa jednim profilom uređaja i jednom slabošću po slici, kao i ispravljene parnjake za poređenje.<sup>[[16]](#references)</sup> Ovo su laboratorijske slike, **ne firmver proizvođača**: neki slučajevi izvedeni iz radio-komunikacije prenose aplikacione okvire preko MQTT-a ili TCP-a, umesto da emuliraju radio-komunikaciju.<sup>[[17]](#references)</sup> Pokrećite ih samo u izolovanom okruženju namenjenom za jednokratnu upotrebu; ne izlažite prosleđene portove nepouzdanim mrežama.<sup>[[16]](#references)</sup>
+
+Da biste regresiono testirali eksploat, napravite jednu sliku i njenu bliznakinju `-fixed`, pa ih pokrenite **jednu po jednu**, i pošaljite isti ulaz svakoj.<sup>[[17]](#references)[[18]](#references)</sup> Fiksirana bliznakinja zadržava uređaj i servis, ali uklanja ciljanu slabost.<sup>[[18]](#references)</sup> `--only-fixed` bira samo ispravljene slike, a `--firmware` ograničava izradu na tačan ID.<sup>[[19]](#references)</sup> Docker Compose pravi Yocto sliku; za pokretanje na hostu potrebni su QEMU i `zstd`, ili `scripts/run-qemu-docker.sh` na Linux Docker hostu.<sup>[[16]](#references)</sup>
+
+Na primer, iz korena repozitorijuma za benčmark uporedite slučaj [ubrizgavanja komande](../../pentesting-web/command-injection.md) u MQTT održavanje pametne utičnice.<sup>[[17]](#references)</sup> Pokrenite ranjivu sliku u jednom terminalu, zatim pokrenite klijenta u drugom; zaustavite QEMU pre pokretanja fiksirane slike i ponovite isti zahtev klijenta.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Klijent koristi MQTT port `1883`, prosleđen sa hosta; odgovor ranjive slike sadrži `uid=0(root)`, dok fiksirana slika ne bi trebalo da izvrši ubačeni `id`.<sup>[[17]](#references)[[18]](#references)</sup> Ovim se proverava signal eksploata, a ne samo statički nalaz.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Za druge ID-jeve slika i klijente za testiranje specifične za protokol, pogledajte vodič za korisne podatke uređaja u benčmarku. Njegov sintetički slučaj PLC-a prosleđuje Modbus/TCP `502` iz gosta na port `1502` hosta; stranice za [Modbus](../../network-services-pentesting/pentesting-modbus.md) i [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) obrađuju osnovne protokole.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Vraćanje ključeva za dešifrovanje firmvera iz stanja ugrađenog KMS/Vault sistema
 
 Kada slika ažuriranja kombinuje male metapodatke u otvorenom tekstu sa velikim blobom visoke entropije, najpre analizirajte kontejner, pre nego što pokušate bilo kakvu grubu silu:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ Time „šifrovani firmver” postaje opštiji problem: **oporavite operativne k
 - [13] [R3n5k1/dellpwn — алат за опоравак BIOS лозинке компаније Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Обнављање знања о хардверском хаковању, 2. део](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Како и зашто смо хаковали хардверски новчаник Cypherock: цела прича](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [Прочитај ме за IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench сценарији и корисни подаци за изворне уређаје](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench исправљени близанци и водич за израду фирмвера](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench скрипта за избор израде](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}
