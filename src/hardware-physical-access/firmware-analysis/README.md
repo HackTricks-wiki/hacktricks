@@ -687,6 +687,26 @@ Aby poćwiczyć wykrywanie luk w oprogramowaniu układowym, zacznij od poniższy
 - Diabelnie podatne urządzenie IoT (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Porównaj podatny obraz IoT z jego poprawionym odpowiednikiem
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) udostępnia syntetyczne obrazy Yocto `qemuarm64`, z jednym profilem urządzenia i jedną podatnością na obraz, a także poprawione odpowiedniki do porównania.<sup>[[16]](#references)</sup> Są to obrazy laboratoryjne, **nie oprogramowanie sprzętowe producenta**: w niektórych przypadkach opartych na łączności radiowej ramki aplikacyjne są przesyłane przez MQTT lub TCP zamiast emulowania łączności radiowej.<sup>[[17]](#references)</sup> Uruchamiaj je wyłącznie w odizolowanym, jednorazowym środowisku; nie udostępniaj przekierowanych portów niezaufanym sieciom.<sup>[[16]](#references)</sup>
+
+Aby przeprowadzić test regresyjny exploita, zbuduj jeden obraz i jego bliźniaczy wariant `-fixed`, uruchom je **pojedynczo**, i wyślij do każdego te same dane wejściowe.<sup>[[17]](#references)[[18]](#references)</sup> Bliźniaczy wariant naprawiony zachowuje urządzenie i usługę, ale usuwa wskazaną podatność.<sup>[[18]](#references)</sup> `--only-fixed` wybiera wyłącznie poprawione obrazy, a `--firmware` ogranicza kompilację do dokładnego identyfikatora.<sup>[[19]](#references)</sup> Docker Compose buduje obraz Yocto; do uruchomienia na hoście potrzebne są QEMU i `zstd` albo `scripts/run-qemu-docker.sh` na hoście z systemem Linux i Dockerem.<sup>[[16]](#references)</sup>
+
+Na przykład, z katalogu głównego repozytorium benchmarku porównaj przypadek [wstrzyknięcia polecenia](../../pentesting-web/command-injection.md) w usłudze MQTT inteligentnego gniazdka.<sup>[[17]](#references)</sup> Uruchom podatny obraz w jednym terminalu, następnie uruchom klienta w drugim; zatrzymaj QEMU przed uruchomieniem naprawionego obrazu i powtórz to samo żądanie klienta.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Klient korzysta z przekierowanego na hoście portu MQTT `1883`; odpowiedź podatnego obrazu zawiera `uid=0(root)`, natomiast naprawiony obraz nie powinien wykonać wstrzykniętego polecenia `id`.<sup>[[17]](#references)[[18]](#references)</sup> Sprawdza to sygnał exploita, a nie tylko statyczne ustalenie.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Informacje o innych identyfikatorach obrazów i klientach testowych dla konkretnych protokołów znajdziesz w przewodniku po ładunkach urządzeń benchmarku. Przypadek syntetycznego sterownika PLC przekierowuje port Modbus/TCP gościa `502` na port hosta `1502`; strony poświęcone [Modbusowi](../../network-services-pentesting/pentesting-modbus.md) i [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) opisują podstawowe protokoły.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Odzyskiwanie kluczy deszyfrujących oprogramowanie układowe ze stanu wbudowanego KMS/Vault
 
 Gdy obraz aktualizacji zawiera niewielką ilość metadanych w postaci jawnej oraz duży blok o wysokiej entropii, przed próbami łamania zabezpieczeń przeprowadź analizę kontenera:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ To zmienia problem „zaszyfrowanego oprogramowania układowego” w bardziej og
 - [13] [R3n5k1/dellpwn — narzędzia do odzyskiwania haseł BIOS-u firmy Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — odświeżenie wiedzy o hakowaniu sprzętu, część 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Jak i dlaczego zhakowaliśmy portfel sprzętowy Cypherock: cała historia](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [Plik README IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [Scenariusze urządzeń natywnych i ładunki IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [Poprawione bliźniaki IoTPwnBench i przewodnik tworzenia oprogramowania układowego](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [Skrypt wyboru kompilacji IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}

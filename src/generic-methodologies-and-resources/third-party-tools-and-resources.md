@@ -51,7 +51,7 @@ Ta strona to zbiór narzędzi i usług innych firm, a nie zalecana metodologia t
 - [https://github.com/C1h2e1/MyFuzzingDict](https://github.com/C1h2e1/MyFuzzingDict) : Słownik plików WWW
 - [https://github.com/TypeError/Bookmarks/blob/master/README.md](https://github.com/TypeError/Bookmarks/blob/master/README.md) : Rozszerzenie Burp zapobiegające otwieraniu dziesiątek kart Repeater
 - [https://github.com/hakluke/hakrawler](https://github.com/hakluke/hakrawler) : Pozyskiwanie zasobów
-- [https://github.com/izo30/google-dorker](https://github.com/izo30/google-dorker) : Google dorks
+- [https://github.com/izo30/google-dorker](https://github.com/izo30/google-dorker) : Google dorki
 - [https://github.com/sehno/Bug-bounty/blob/master/bugbounty_checklist.md](https://github.com/sehno/Bug-bounty/blob/master/bugbounty_checklist.md) : Lista kontrolna Bug Bounty dla aplikacji WWW
 - [https://github.com/Naategh/dom-red](https://github.com/Naategh/dom-red) : Sprawdź listę domen pod kątem przekierowań typu Open Redirect
 - [https://github.com/prodigysml/Dr.-Watson](https://github.com/prodigysml/Dr.-Watson) : Wtyczka do Burp — analiza offline w celu wykrywania domen, subdomen i adresów IP
@@ -93,6 +93,8 @@ Instrukcje testowania urządzeń IoT:
 Podstawowe wyodrębnianie oprogramowania układowego (wideo): [https://www.youtube.com/watch?v=Kxvpbu9STU4](https://www.youtube.com/watch?v=Kxvpbu9STU4)
 
 Podatne oprogramowanie układowe do ćwiczeń: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
+
+Aby przeprowadzić różnicowe testy oprogramowania układowego IoT z użyciem podatnych i poprawionych obrazów QEMU, zapoznaj się z [procedurą pracy w laboratorium IoTPwnBench](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
 
 Metodyka testowania oprogramowania układowego OWASP: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
