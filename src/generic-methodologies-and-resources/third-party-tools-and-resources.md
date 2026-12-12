@@ -94,6 +94,8 @@ IoT 设备测试指南：
 
 易受攻击的练习固件：[IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+如需使用存在漏洞和已修正的 QEMU 镜像进行差分物联网固件测试，请参阅 [IoTPwnBench 实验室工作流程](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin)。
+
 OWASP 固件测试方法：[https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 固件仿真：FIRMADYNE (https://github.com/firmadyne/firmadyne/) 是一个用于自动仿真和动态分析基于 Linux 的固件的平台。

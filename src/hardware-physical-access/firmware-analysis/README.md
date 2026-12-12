@@ -348,7 +348,7 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 这种设计意味着，任何获知 deviceId 和 STATIC_KEY 的人都可以重建 URL 并获取云配置，其中往往会泄露明文 MQTT 凭据和主题前缀。
 
-实用工作流：
+实用工作流程：
 
 1) 从 UART 启动日志中提取 deviceId
 
@@ -535,7 +535,7 @@ target remote <device-ip>:1234
 
 与标准化集群相比，厂商专属的 Zigbee/ZCL 命令往往是更好的目标，因为它们会进入**自定义解析代码**和内部**FSM**，而这些代码和状态机经过严格验证的程度通常较低。<sup>[[8]](#references)</sup>
 
-实用工作流：
+实用工作流程：
 
 - 逆向分析命令分发器，直到找到**仅供厂商使用的处理程序**。
 - 还原**FSM 状态**、**事件**、**检查**、**动作**和**下一状态**表。
@@ -687,6 +687,26 @@ firmware_v1.3.11.490_signed.bin
 - Damn Vulnerable IoT Device（DVID，极易受攻击的物联网设备）
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>对比存在漏洞的 IoT 镜像与其修复版孪生镜像
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) 提供合成的 Yocto `qemuarm64` 镜像，每个镜像包含一种设备配置和一个弱点，并提供修复版孪生镜像以供比较。<sup>[[16]](#references)</sup>这些是实验室镜像， **并非厂商固件**：一些源自无线通信的案例通过 MQTT 或 TCP 传输应用帧，而不是模拟无线通信。<sup>[[17]](#references)</sup>仅在隔离、可随时销毁的环境中运行；不要将转发端口暴露给不受信任的网络。<sup>[[16]](#references)</sup>
+
+要对漏洞利用进行回归测试，请构建一个镜像及其`-fixed`版本，并**每次启动一个**， 然后向每个镜像发送相同的输入。<sup>[[17]](#references)[[18]](#references)</sup>修复版保留设备和服务，但移除了目标弱点。<sup>[[18]](#references)</sup>`--only-fixed`仅选择已修正的镜像， 而`--firmware`将构建范围限制为指定 ID。<sup>[[19]](#references)</sup>Docker Compose 构建 Yocto 镜像；在主机上启动需要 QEMU 和`zstd`，或者在 Linux Docker 主机上使用`scripts/run-qemu-docker.sh`。<sup>[[16]](#references)</sup>
+
+例如，在基准测试仓库根目录下，对比智能插座 MQTT 维护场景中的[命令注入](../../pentesting-web/command-injection.md)案例。<sup>[[17]](#references)</sup>在一个终端中启动易受攻击的镜像， 然后在另一个终端中运行客户端；启动修复版镜像前先停止 QEMU，并重复发送相同的客户端请求。<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>客户端使用主机转发的 MQTT 端口`1883`；易受攻击版本的响应包含`uid=0(root)`，而修复版镜像不应执行注入的`id`。<sup>[[17]](#references)[[18]](#references)</sup>这验证的是漏洞利用的实际效果，而不只是静态检测结果。
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+若要了解其他镜像 ID 和特定协议的测试客户端，请参阅基准测试的设备负载指南。其合成 PLC 案例将来宾机的 Modbus/TCP`502`端口转发到主机的`1502`端口；[Modbus](../../network-services-pentesting/pentesting-modbus.md)和[MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md)页面介绍了相关协议。<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>从嵌入式 KMS／Vault 状态中恢复固件解密密钥
 
 当更新映像将少量明文元数据与大型高熵数据块混合在一起时，不要急着暴力破解，先对容器进行初步分析：<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [13] [R3n5k1/dellpwn - Dell BIOS 密码恢复工具](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — 硬件黑客入门复习（第 2 部分）](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [我们为何以及如何破解 Cypherock 硬件钱包：完整经过](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [IoTPwnBench 自述文件](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench 原生设备场景和有效载荷](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench 修正后的孪生设备及固件构建指南](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench 构建选择器脚本](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}
