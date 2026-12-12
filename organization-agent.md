@@ -3,8 +3,8 @@
 ## Principles
 
 - One home per mechanism; link entry points; split by task.
-- Main owns general techniques; Cloud provider/IAM; link with public URLs.
-- Preserve all unique content before deletion; redirect old whole-page routes.
+- Main owns general techniques; Cloud provider/IAM; use public URLs.
+- Preserve unique content before deletion; redirect old whole-page routes.
 
 ## Canonical boundaries
 
@@ -31,14 +31,14 @@
 - Web APIs → `src/pentesting-web/web-api-pentesting.md`; Swagger/WSDL children; GraphQL/Firebase siblings; Cloud owns provider APIs.
 - Firebase RTDB rules/REST → `src/pentesting-web/firebase-realtime-database.md` under Web APIs; buckets stay Cloud.
 - Go `ServeMux` `CONNECT` mismatch → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; web/TiDB link there.
-- RDPexec → `src/network-services-pentesting/pentesting-rdp.md#remote-command-execution-with-an-authenticated-rdp-session`; Windows links directly.
+- RDPexec → `src/network-services-pentesting/pentesting-rdp.md#remote-command-execution-with-an-authenticated-rdp-session`.
 - Python `venv`/wheels → `src/generic-methodologies-and-resources/python/basic-python.md#virtual-environments-and-wheel-builds-venv`.
 - 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other HTTP behavior → `src/pentesting-web/special-http-headers.md`.
 - PHP temp-upload LFI crash → `src/pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; LFI variants distinct.
 - Chosen-input MD5/`0e` → `src/crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type juggling → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct.
 - AI fuzzing/PoV/patching → `src/AI/AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md`; review → `src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md`.
 - Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `src/AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE is the overview. Python/Linux sudo link to the deep dive.
-- WSGI/uWSGI, Zabbix, CCTV → Network 80/443; SSRF links WSGI.
+- WSGI/uWSGI, Zabbix, CCTV → Network 80/443.
 - Python expression probe → `src/generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web links there.
 - Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local CLI delivery → Phishing Methodology.
 - eSIM/eUICC, Java Card and OTA/APDU → `src/mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
@@ -65,9 +65,10 @@
 - SQLMap flags/`--eval`/tamper → `src/pentesting-web/sql-injection/sqlmap.md`; stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
 - Disk carving → Forensics; recovered-file hidden-data triage → `src/stego/workflow/README.md`; audio → `src/stego/audio/README.md`. Link by artifact; forensic video remains.
 - Unsorted-bin `global_max_fast` → `src/binary-exploitation/libc-heap/unsorted-bin-attack.md`; fastbin `__free_hook` PoCs → `src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md`. Distinct cases.
-
 - UDP RPC/Anno 1404 file transfer → `src/network-services-pentesting/custom-udp-rpc-file-transfer.md`; not HTTP. Asset relocation stays Binary.
-- Cross-language SAST/C++ review → `src/generic-methodologies-and-resources/code-review-tools.md`; web and AI link there. Catalog stays separate.
+- Cross-language SAST/C++ review → `src/generic-methodologies-and-resources/code-review-tools.md`; web/AI link there.
+
+- Deserialization → `src/pentesting-web/deserialization/README.md`: surface-first links; SUMMARY groups by language. JSF ViewState and ASP.NET `__VIEWSTATE` remain distinct.
 
 ## Lookup terms
 
