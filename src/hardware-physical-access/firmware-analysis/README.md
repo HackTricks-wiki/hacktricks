@@ -687,6 +687,26 @@ A/B अपडेट कार्यान्वयनों को रिवर�
 - बेहद असुरक्षित IoT उपकरण (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>कमज़ोर IoT इमेज की तुलना उसके सुधारे गए जुड़वाँ संस्करण से करें
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) प्रत्येक इमेज में एक डिवाइस प्रोफ़ाइल और एक कमज़ोरी वाली सिंथेटिक Yocto `qemuarm64` इमेज प्रदान करता है, साथ ही तुलना के लिए उनके सुधारे गए जुड़वाँ संस्करण भी।<sup>[[16]](#references)</sup> ये लैब इमेज हैं, **विक्रेता के फ़र्मवेयर नहीं**: रेडियो से जुड़े कुछ मामलों में रेडियो का अनुकरण करने के बजाय, एप्लिकेशन फ़्रेम MQTT या TCP के ज़रिए भेजे जाते हैं।<sup>[[17]](#references)</sup> इन्हें केवल पृथक और अस्थायी परिवेश में चलाएँ; फ़ॉरवर्ड किए गए पोर्ट को अविश्वसनीय नेटवर्क के लिए खुला न छोड़ें।<sup>[[16]](#references)</sup>
+
+किसी एक्सप्लॉइट का रिग्रेशन परीक्षण करने के लिए, एक इमेज और उसका `-fixed` ट्विन बनाएँ, उन्हें **एक-एक करके** बूट करें, और दोनों को वही इनपुट भेजें।<sup>[[17]](#references)[[18]](#references)</sup> फिक्स्ड ट्विन डिवाइस और सेवा को बनाए रखता है, लेकिन लक्षित कमज़ोरी हटा देता है।<sup>[[18]](#references)</sup> `--only-fixed` केवल सुधारी गई इमेज चुनता है, और `--firmware` बिल्ड को एक सटीक ID तक सीमित करता है।<sup>[[19]](#references)</sup> Docker Compose Yocto इमेज बनाता है; होस्ट पर बूट करने के लिए QEMU और `zstd` की ज़रूरत होती है, या Linux Docker होस्ट पर `scripts/run-qemu-docker.sh` की।<sup>[[16]](#references)</sup>
+
+उदाहरण के लिए, बेंचमार्क रिपॉज़िटरी के रूट से, स्मार्ट-प्लग MQTT रखरखाव वाले [कमांड इंजेक्शन](../../pentesting-web/command-injection.md) केस की तुलना करें।<sup>[[17]](#references)</sup> एक टर्मिनल में कमज़ोर इमेज बूट करें, फिर दूसरे टर्मिनल में क्लाइंट चलाएँ; फिक्स्ड इमेज बूट करने से पहले QEMU रोकें और वही क्लाइंट अनुरोध दोहराएँ।<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> क्लाइंट होस्ट पर फ़ॉरवर्ड किए गए MQTT पोर्ट `1883` का उपयोग करता है; कमज़ोर इमेज की प्रतिक्रिया में `uid=0(root)` शामिल होता है, जबकि फिक्स्ड इमेज को इंजेक्ट किया गया `id` निष्पादित नहीं करना चाहिए।<sup>[[17]](#references)[[18]](#references)</sup> यह एक्सप्लॉइट के संकेत का परीक्षण करता है, केवल किसी स्थिर निष्कर्ष का नहीं।
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+अन्य इमेज ID और प्रोटोकॉल-विशिष्ट टेस्ट क्लाइंट के लिए, बेंचमार्क की डिवाइस पेलोड गाइड देखें। इसका सिंथेटिक PLC केस गेस्ट Modbus/TCP `502` को होस्ट `1502` पर फ़ॉरवर्ड करता है; [Modbus](../../network-services-pentesting/pentesting-modbus.md) और [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) पेज इन प्रोटोकॉल के बारे में बताते हैं।<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>एम्बेडेड KMS/Vault स्थिति से फ़र्मवेयर डिक्रिप्शन कुंजियाँ पुनर्प्राप्त करना
 
 जब किसी अपडेट इमेज में छोटा प्लेनटेक्स्ट मेटाडेटा और बड़ा हाई-एंट्रॉपी ब्लॉब मिला हो, तो कुछ भी ब्रूट-फ़ोर्स करने से पहले कंटेनर की शुरुआती जाँच करें:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [13] [R3n5k1/dellpwn - Dell BIOS पासवर्ड पुनर्प्राप्ति टूल](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — हार्डवेयर हैकिंग पर दोबारा नज़र, भाग 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [हमने Cypherock हार्डवेयर वॉलेट को कैसे और क्यों हैक किया: पूरी कहानी](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [IoTPwnBench रीडमी](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench नेटिव डिवाइस परिदृश्य और पेलोड](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench संशोधित ट्विन और फ़र्मवेयर बनाने की मार्गदर्शिका](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench बिल्ड चयनकर्ता स्क्रिप्ट](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}

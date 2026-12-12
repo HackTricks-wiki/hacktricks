@@ -94,6 +94,8 @@ IoT डिवाइस परीक्षण के चरण-दर-चरण �
 
 कमज़ोरियों वाला अभ्यास फ़र्मवेयर: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+कमज़ोर और सुधारी गई QEMU इमेज के साथ विभेदक IoT फ़र्मवेयर परीक्षण के लिए, [IoTPwnBench लैब वर्कफ़्लो](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin) देखें।
+
 OWASP फ़र्मवेयर-परीक्षण पद्धति: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 फ़र्मवेयर एमुलेशन: FIRMADYNE (https://github.com/firmadyne/firmadyne/) Linux-आधारित फ़र्मवेयर के एमुलेशन और डायनेमिक विश्लेषण को स्वचालित करने वाला एक प्लेटफ़ॉर्म है।
