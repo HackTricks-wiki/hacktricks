@@ -94,6 +94,8 @@ IoTデバイスのテスト手順：
 
 脆弱性のある練習用ファームウェア：[IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+脆弱な QEMU イメージと修正済み QEMU イメージを使った IoT ファームウェアの差分テストについては、[IoTPwnBench のラボワークフロー](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin)を参照してください。
+
 OWASPのファームウェアテスト手法：[https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 ファームウェアのエミュレーション：FIRMADYNE（https://github.com/firmadyne/firmadyne/）は、Linuxベースのファームウェアのエミュレーションと動的解析を自動化するプラットフォームです。

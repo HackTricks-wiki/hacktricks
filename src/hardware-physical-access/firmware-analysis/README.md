@@ -348,7 +348,7 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 この設計では、deviceIdとSTATIC_KEYを知った者なら誰でもURLを再構成してクラウド設定を取得できます。そこから、平文のMQTT認証情報やトピックのプレフィックスが見つかることも少なくありません。
 
-実践的なワークフロー:
+実践的な手順：
 
 1) UARTの起動ログからdeviceIdを抽出する
 
@@ -535,7 +535,7 @@ Zigbeeの場合は、ペアリング通信をキャプチャし、対象デバ�
 
 ベンダー固有のZigbee／ZCLコマンドは、標準化されたクラスターよりも有望な標的であることがよくあります。十分に検証されていない**カスタム解析コード**や内部の**FSM**に処理が渡されるためです。<sup>[[8]](#references)</sup>
 
-実践的なワークフロー:
+実践的な手順：
 
 - コマンドディスパッチャーをリバースし、**ベンダー専用ハンドラー**を見つけます。
 - **FSMの状態**、**イベント**、**チェック**、**アクション**、**次状態**の各テーブルを特定します。
@@ -687,6 +687,26 @@ A/B更新の実装をリバースエンジニアリングする際に確認す�
 - Damn Vulnerable IoT Device（DVID）
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>脆弱なIoTイメージと修正済みの対照イメージを比較する
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)は、各イメージに1つのデバイスプロファイルと1つの脆弱性を備えた、合成Yocto `qemuarm64`イメージと、比較用の修正済み対照イメージを提供します。<sup>[[16]](#references)</sup>これらはラボ用イメージであり、**ベンダー製ファームウェアではありません**。無線通信に由来するケースの一部では、無線通信をエミュレートする代わりに、MQTTまたはTCP経由でアプリケーションフレームを送信します。<sup>[[17]](#references)</sup>これらは隔離された使い捨て環境でのみ実行し、転送ポートを信頼できないネットワークに公開しないでください。<sup>[[16]](#references)</sup>
+
+エクスプロイトの回帰テストを行うには、イメージとその`-fixed`版をビルドし、**1つずつ**起動して、それぞれに同じ入力を送信します。<sup>[[17]](#references)[[18]](#references)</sup>fixed版ではデバイスとサービスを維持しつつ、対象の脆弱性を取り除きます。<sup>[[18]](#references)</sup>`--only-fixed`は修正済みイメージのみを選択し、`--firmware`はビルド対象を正確なIDに限定します。<sup>[[19]](#references)</sup>Docker ComposeでYoctoイメージをビルドします。ホスト上で起動するにはQEMUと`zstd`が必要です。または、LinuxのDockerホストで`scripts/run-qemu-docker.sh`を使用します。<sup>[[16]](#references)</sup>
+
+たとえば、ベンチマークのリポジトリルートから、スマートプラグのMQTT保守に関する[コマンドインジェクション](../../pentesting-web/command-injection.md)のケースを比較します。<sup>[[17]](#references)</sup>脆弱なイメージを一方のターミナルで起動し、もう一方のターミナルでクライアントを実行します。修正済みイメージを起動する前にQEMUを停止し、同じクライアントリクエストを再実行します。<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>クライアントはホストに転送されたMQTTポート`1883`を使用します。脆弱なイメージからの応答には`uid=0(root)`が含まれますが、修正済みイメージでは注入された`id`が実行されないはずです。<sup>[[17]](#references)[[18]](#references)</sup>これは静的な検出結果だけではなく、エクスプロイトの挙動を検証します。
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+その他のイメージIDやプロトコル固有のテストクライアントについては、ベンチマークのデバイスペイロードガイドを参照してください。合成PLCのケースでは、ゲスト側のModbus/TCP`502`をホスト側の`1502`に転送します。基盤となるプロトコルについては、[Modbus](../../network-services-pentesting/pentesting-modbus.md)と[MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md)のページで解説しています。<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>組み込みKMS／Vaultの状態からファームウェア復号鍵を復元する
 
 更新イメージに少量の平文メタデータと大容量の高エントロピーブロブが混在している場合は、何かを総当たりする前にコンテナのトリアージを行います。<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [13] [R3n5k1/dellpwn - Dell BIOSパスワード復元ツール](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — ハードウェアハッキングの腕を磨く パート2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Cypherockハードウェアウォレットをハッキングした方法と理由：全貌](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [IoTPwnBench README](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench ネイティブデバイスのシナリオとペイロード](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench 修正済みツインとファームウェア構築ガイド](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench ビルド選択スクリプト](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}
