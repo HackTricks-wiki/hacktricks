@@ -687,13 +687,13 @@ To practice discovering vulnerabilities in firmware, use the following vulnerabl
 - Damn Vulnerable IoT Device (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
-### IoTPwnBench: compare a vulnerable firmware with its corrected twin
+### Compare a vulnerable IoT image with its corrected twin
 
-[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) builds synthetic Yocto `qemuarm64` images with one device profile and one weakness per image.<sup>[[16]](#references)</sup> It is a controlled lab, **not vendor firmware**: some radio-derived cases use MQTT or TCP application-frame bridges rather than emulating the radio.<sup>[[17]](#references)</sup> Run these deliberately vulnerable images only in an isolated, disposable environment; do not expose their forwarded ports to untrusted networks.<sup>[[16]](#references)</sup>
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) provides synthetic Yocto `qemuarm64` images with one device profile and one weakness per image, plus corrected twins for comparison.<sup>[[16]](#references)</sup> These are lab images, **not vendor firmware**: some radio-derived cases carry application frames over MQTT or TCP rather than emulating the radio.<sup>[[17]](#references)</sup> Run them only in an isolated, disposable environment; do not expose forwarded ports to untrusted networks.<sup>[[16]](#references)</sup>
 
-To regression-test an exploit, build one image and its `-fixed` twin, boot them **one at a time**, and send the same input to each. The fixed twin keeps the device and service but removes the targeted weakness; `--only-fixed` selects only corrected images, and `--firmware` limits the build to the chosen ID.<sup>[[18]](#references)</sup> Docker Compose builds the Yocto image; host boot needs QEMU and `zstd`, or `scripts/run-qemu-docker.sh` on a Linux Docker host.<sup>[[16]](#references)</sup>
+To regression-test an exploit, build one image and its `-fixed` twin, boot them **one at a time**, and send the same input to each.<sup>[[17]](#references)[[18]](#references)</sup> The fixed twin keeps the device and service but removes the targeted weakness.<sup>[[18]](#references)</sup> `--only-fixed` selects only corrected images, and `--firmware` limits the build to an exact ID.<sup>[[19]](#references)</sup> Docker Compose builds the Yocto image; host boot needs QEMU and `zstd`, or `scripts/run-qemu-docker.sh` on a Linux Docker host.<sup>[[16]](#references)</sup>
 
-For example, from the benchmark repository root, compare the smart-plug MQTT maintenance [command-injection](../../pentesting-web/command-injection.md) case. Boot the vulnerable image in one terminal, then run the client in another; stop QEMU before booting the fixed image and repeat the same client request.<sup>[[17]](#references)[[18]](#references)</sup> The client uses the host-forwarded MQTT port `1883`; the vulnerable response includes `uid=0(root)`, whereas the fixed image should not execute the injected `id`. This tests the exploit signal, not just a static finding.<sup>[[17]](#references)[[18]](#references)</sup>
+For example, from the benchmark repository root, compare the smart-plug MQTT maintenance [command-injection](../../pentesting-web/command-injection.md) case.<sup>[[17]](#references)</sup> Boot the vulnerable image in one terminal, then run the client in another; stop QEMU before booting the fixed image and repeat the same client request.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> The client uses the host-forwarded MQTT port `1883`; the vulnerable response includes `uid=0(root)`, whereas the fixed image should not execute the injected `id`.<sup>[[17]](#references)[[18]](#references)</sup> This tests the exploit signal, not just a static finding.
 
 ```bash
 FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
@@ -772,5 +772,6 @@ This turns "encrypted firmware" into a more general problem: **recover the appli
 - [16] [IoTPwnBench README](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
 - [17] [IoTPwnBench native device scenarios and payloads](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench corrected twins and firmware-building guide](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench build selector script](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}
