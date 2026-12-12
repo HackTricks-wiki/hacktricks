@@ -687,6 +687,26 @@ To practice discovering vulnerabilities in firmware, use the following vulnerabl
 - Damn Vulnerable IoT Device (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### IoTPwnBench: compare a vulnerable firmware with its corrected twin
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) builds synthetic Yocto `qemuarm64` images with one device profile and one weakness per image.<sup>[[16]](#references)</sup> It is a controlled lab, **not vendor firmware**: some radio-derived cases use MQTT or TCP application-frame bridges rather than emulating the radio.<sup>[[17]](#references)</sup> Run these deliberately vulnerable images only in an isolated, disposable environment; do not expose their forwarded ports to untrusted networks.<sup>[[16]](#references)</sup>
+
+To regression-test an exploit, build one image and its `-fixed` twin, boot them **one at a time**, and send the same input to each. The fixed twin keeps the device and service but removes the targeted weakness; `--only-fixed` selects only corrected images, and `--firmware` limits the build to the chosen ID.<sup>[[18]](#references)</sup> Docker Compose builds the Yocto image; host boot needs QEMU and `zstd`, or `scripts/run-qemu-docker.sh` on a Linux Docker host.<sup>[[16]](#references)</sup>
+
+For example, from the benchmark repository root, compare the smart-plug MQTT maintenance [command-injection](../../pentesting-web/command-injection.md) case. Boot the vulnerable image in one terminal, then run the client in another; stop QEMU before booting the fixed image and repeat the same client request.<sup>[[17]](#references)[[18]](#references)</sup> The client uses the host-forwarded MQTT port `1883`; the vulnerable response includes `uid=0(root)`, whereas the fixed image should not execute the injected `id`. This tests the exploit signal, not just a static finding.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+For other image IDs and protocol-specific test clients, use the benchmark's device payload guide. Its synthetic PLC case forwards guest Modbus/TCP `502` to host `1502`; the [Modbus](../../network-services-pentesting/pentesting-modbus.md) and [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) pages cover the underlying protocols.<sup>[[17]](#references)</sup>
+
 ## Recovering firmware decryption keys from embedded KMS/Vault state
 
 When an update image mixes small plaintext metadata with a large high-entropy blob, do container triage before brute-forcing anything:<sup>[[1]](#references)</sup>
@@ -749,5 +769,8 @@ This turns "encrypted firmware" into a more general problem: **recover the appli
 - [13] [R3n5k1/dellpwn - Dell BIOS password recovery tooling](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Brushing Up on Hardware Hacking Part 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [How And Why We Hacked Cypherock Hardware Wallet: The Full Story](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [IoTPwnBench README](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench native device scenarios and payloads](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench corrected twins and firmware-building guide](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 
 {{#include ../../banners/hacktricks-training.md}}
