@@ -687,6 +687,26 @@ A/B 업데이트 구현을 역공학할 때 살펴볼 사항:
 - 심각하게 취약한 IoT 장치(DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>취약한 IoT 이미지와 수정된 쌍둥이 이미지를 비교하세요
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)는 이미지마다 하나의 기기 프로필과 하나의 취약점이 포함된 합성 Yocto `qemuarm64` 이미지를 제공하며, 비교할 수 있도록 수정된 쌍둥이 이미지도 제공합니다.<sup>[[16]](#references)</sup> 이 이미지들은 실습용이며, **제조업체 펌웨어가 아닙니다**: 일부 무선 통신 기반 사례는 무선을 에뮬레이션하는 대신 MQTT 또는 TCP를 통해 애플리케이션 프레임을 전달합니다.<sup>[[17]](#references)</sup> 격리된 일회용 환경에서만 실행하고, 포트 포워딩을 통해 연결된 포트를 신뢰할 수 없는 네트워크에 노출하지 마세요.<sup>[[16]](#references)</sup>
+
+익스플로잇을 회귀 테스트하려면 이미지 하나와 그 `-fixed` 쌍을 빌드하고, **한 번에 하나씩** 부팅한 다음, 각 이미지에 동일한 입력을 전송합니다.<sup>[[17]](#references)[[18]](#references)</sup> 수정된 쌍은 장치와 서비스를 유지하면서 대상 취약점만 제거합니다.<sup>[[18]](#references)</sup> `--only-fixed`는 수정된 이미지만 선택하고, `--firmware`는 빌드를 정확한 ID로 제한합니다.<sup>[[19]](#references)</sup> Docker Compose는 Yocto 이미지를 빌드합니다. 호스트에서 부팅하려면 QEMU와 `zstd`가 필요하며, Linux Docker 호스트에서는 `scripts/run-qemu-docker.sh`를 사용할 수 있습니다.<sup>[[16]](#references)</sup>
+
+예를 들어, 벤치마크 저장소 루트에서 스마트 플러그의 MQTT 유지보수 [명령 삽입](../../pentesting-web/command-injection.md) 사례를 비교해 보세요.<sup>[[17]](#references)</sup> 한 터미널에서 취약한 이미지를 부팅하고, 다른 터미널에서 클라이언트를 실행합니다. 수정된 이미지를 부팅하기 전에 QEMU를 중지하고 동일한 클라이언트 요청을 반복합니다.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> 클라이언트는 호스트로 포워딩된 MQTT 포트 `1883`를 사용합니다. 취약한 응답에는 `uid=0(root)`가 포함되지만, 수정된 이미지는 삽입된 `id`를 실행하지 않아야 합니다.<sup>[[17]](#references)[[18]](#references)</sup> 이는 정적인 발견 결과만이 아니라 익스플로잇 신호를 테스트합니다.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+다른 이미지 ID와 프로토콜별 테스트 클라이언트는 벤치마크의 장치 페이로드 가이드를 참조하세요. 합성 PLC 사례에서는 게스트의 Modbus/TCP `502` 포트를 호스트의 `1502` 포트로 포워딩합니다. [Modbus](../../network-services-pentesting/pentesting-modbus.md) 및 [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) 페이지에서 기반 프로토콜을 다룹니다.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>임베디드 KMS/Vault 상태에서 펌웨어 복호화 키 복구하기
 
 업데이트 이미지에 작은 평문 메타데이터와 큰 고엔트로피 블롭이 섞여 있다면, 무차별 대입을 시도하기 전에 컨테이너를 먼저 분석하세요:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [13] [R3n5k1/dellpwn - Dell BIOS 비밀번호 복구 도구](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — 하드웨어 해킹 실력 다지기 2부](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Cypherock 하드웨어 지갑을 해킹한 방법과 이유: 전체 이야기](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [IoTPwnBench README](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench 네이티브 디바이스 시나리오 및 페이로드](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench 수정된 트윈 및 펌웨어 빌드 가이드](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench 빌드 선택기 스크립트](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}

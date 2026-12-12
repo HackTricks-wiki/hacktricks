@@ -94,6 +94,8 @@ IoT 기기 테스트 안내:
 
 취약한 실습용 펌웨어: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+취약한 QEMU 이미지와 수정된 QEMU 이미지를 사용한 차등 IoT 펌웨어 테스트는 [IoTPwnBench 실습 워크플로](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin)를 참조하세요.
+
 OWASP 펌웨어 테스트 방법론: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 펌웨어 에뮬레이션: FIRMADYNE(https://github.com/firmadyne/firmadyne/)는 Linux 기반 펌웨어의 에뮬레이션과 동적 분석을 자동화하는 플랫폼입니다.
