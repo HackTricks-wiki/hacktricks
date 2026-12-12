@@ -687,6 +687,26 @@ Om te oefen om kwesbaarhede in firmware te ontdek, gebruik die volgende kwesbare
 - Verdoemde kwesbare IoT-toestel (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Vergelyk ’n kwesbare IoT-beeld met sy reggestelde tweeling
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) verskaf sintetiese Yocto `qemuarm64`-beelde met een toestelprofiel en een kwesbaarheid per beeld, plus reggestelde tweelingbeelde vir vergelyking.<sup>[[16]](#references)</sup> Dit is laboratoriumbeelde, **nie fermware van ’n vervaardiger nie**: sommige gevalle wat van radio afgelei is, dra toepassingsrame oor MQTT of TCP oor eerder as om die radio na te boots.<sup>[[17]](#references)</sup> Gebruik hulle slegs in ’n geïsoleerde, weggooibare omgewing; moenie aangestuurde poorte aan onbetroubare netwerke blootstel nie.<sup>[[16]](#references)</sup>
+
+Om ’n uitbuiting met regressietoetse te toets, bou een beeld en sy `-fixed`-tweeling, en selflaai hulle **een op ’n slag**, en stuur dieselfde invoer na elkeen.<sup>[[17]](#references)[[18]](#references)</sup> Die vaste tweeling behou die toestel en diens, maar verwyder die geteikende kwesbaarheid.<sup>[[18]](#references)</sup> `--only-fixed` kies slegs reggestelde beelde, en `--firmware` beperk die bou tot ’n presiese ID.<sup>[[19]](#references)</sup> Docker Compose bou die Yocto-beeld; om op die gasheer te selflaai, is QEMU en `zstd` nodig, of `scripts/run-qemu-docker.sh` op ’n Linux Docker-gasheer.<sup>[[16]](#references)</sup>
+
+Vergelyk byvoorbeeld, vanuit die wortel van die maatstafbewaarplek, die slimprop se MQTT-instandhoudingsgeval van [opdrag-inspuiting](../../pentesting-web/command-injection.md).<sup>[[17]](#references)</sup> Selflaai die kwesbare beeld in een terminaal, en laat loop dan die kliënt in ’n ander; stop QEMU voordat jy die vaste beeld selflaai en herhaal dieselfde kliëntversoek.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Die kliënt gebruik die MQTT-poort `1883` wat na die gasheer aangestuur word; die kwesbare antwoord bevat `uid=0(root)`, terwyl die vaste beeld nie die ingespuitte `id` behoort uit te voer nie.<sup>[[17]](#references)[[18]](#references)</sup> Dit toets die uitbuitingsein, nie net ’n statiese bevinding nie.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Vir ander beeld-ID’s en protokolspesifieke toetskliënte, gebruik die maatstaf se toestelvraggids. Die sintetiese PLC-geval stuur gas-Modbus/TCP `502` aan na gasheer `1502`; die [Modbus](../../network-services-pentesting/pentesting-modbus.md)- en [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md)-bladsye dek die onderliggende protokolle.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Herwinning van firmware-dekripsiesleutels uit ingebedde KMS-/Vault-toestand
 
 Wanneer ’n bywerkingsbeeld klein metadata in gewone teks met ’n groot blob met hoë entropie meng, doen eers houertriage voordat jy enigiets met brute force probeer:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ Dit verander “geënkripteerde firmware” in ’n meer algemene probleem: **he
 - [13] [R3n5k1/dellpwn - Dell BIOS-wagwoordherwinningsnutsgoed](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Herhaling van hardeware-inbraak Deel 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Hoe en waarom ons die Cypherock-hardewarebeursie gekraak het: die volledige verhaal](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [IoTPwnBench-leesmij](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [IoTPwnBench-inheemse toestelscenario's en loonvragte](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [IoTPwnBench-gekorrigeerde tweelinge en gids vir fermwarebou](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [IoTPwnBench-boukieserskrip](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}

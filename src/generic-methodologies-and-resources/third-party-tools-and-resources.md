@@ -77,7 +77,7 @@ Hierdie bladsy is ’n versameling nutsgoed en dienste van derde partye, eerder 
 - [https://bestestredteam.com/2018/10/02/tracking-pixel-in-microsoft-office-document/](https://bestestredteam.com/2018/10/02/tracking-pixel-in-microsoft-office-document/) : Volg wie ’n dokument oopmaak
 - [https://github.com/Integration-IT/Active-Directory-Exploitation-Cheat-Sheet](https://github.com/Integration-IT/Active-Directory-Exploitation-Cheat-Sheet) : Aktiewe Gids-cheat sheet
 
-## Firmware
+## <span class="translation-source-anchor" id="firmware"></span>Fermware
 
 Gereedskap wat kan help om firmware-ontleding te outomatiseer:
 
@@ -93,6 +93,8 @@ Deurlope vir die toets van IoT-toestelle:
 Basiese firmware-onttrekking (video): [https://www.youtube.com/watch?v=Kxvpbu9STU4](https://www.youtube.com/watch?v=Kxvpbu9STU4)
 
 Kwesbare oefenfirmware: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
+
+Vir differensiële IoT-firmwaretoetsing met kwesbare en reggestelde QEMU-beelde, sien die [IoTPwnBench-laboratoriumwerkvloei](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
 
 OWASP-metodologie vir firmwaretoetsing: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
