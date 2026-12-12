@@ -94,6 +94,8 @@ Utoaji wa msingi wa firmware (video): [https://www.youtube.com/watch?v=Kxvpbu9ST
 
 Firmware dhaifu ya mazoezi: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
 
+Kwa ajili ya majaribio linganishi ya programu dhibiti ya IoT kwa kutumia picha za QEMU zilizo hatarini na zilizorekebishwa, angalia [mtiririko wa kazi wa maabara ya IoTPwnBench](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
+
 Mbinu ya OWASP ya kupima firmware: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
 Uigaji wa firmware: FIRMADYNE (https://github.com/firmadyne/firmadyne/) ni jukwaa la kuendesha kiotomatiki uigaji na uchanganuzi wa nguvu wa firmware inayotegemea Linux.

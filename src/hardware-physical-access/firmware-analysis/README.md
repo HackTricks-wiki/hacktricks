@@ -687,6 +687,26 @@ Ili kujizoeza kugundua udhaifu kwenye programu dhibiti, tumia miradi ifuatayo ya
 - Kifaa cha IoT Kilicho Hatarini Sana (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Linganisha picha ya IoT iliyo hatarini na pacha wake iliyorekebishwa
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) hutoa picha za Yocto za `qemuarm64` zilizoundwa kwa majaribio, zenye wasifu mmoja wa kifaa na udhaifu mmoja kwa kila picha, pamoja na pacha zilizorekebishwa kwa ajili ya kulinganisha.<sup>[[16]](#references)</sup> Hizi ni picha za maabara, **sio programu dhibiti ya mtengenezaji**: baadhi ya mifano inayotokana na redio hubeba fremu za programu kupitia MQTT au TCP badala ya kuiga redio.<sup>[[17]](#references)</sup> Ziendeshe tu katika mazingira yaliyotengwa na yanayoweza kutupwa; usiruhusu milango iliyosambazwa kufikiwa kutoka kwa mitandao isiyoaminika.<sup>[[16]](#references)</sup>
+
+Ili kujaribu tena athari ya exploit, tengeneza image moja na pacha wake ya `-fixed`, kisha ziwashe **moja baada ya nyingine**, na utume ingizo lilelile kwa kila moja.<sup>[[17]](#references)[[18]](#references)</sup> Pacha iliyorekebishwa huhifadhi kifaa na huduma lakini huondoa udhaifu uliolengwa.<sup>[[18]](#references)</sup> `--only-fixed` huchagua image zilizorekebishwa pekee, na `--firmware` huwekea kikomo ujenzi kwa kitambulisho mahususi.<sup>[[19]](#references)</sup> Docker Compose huunda image ya Yocto; kuwasha kwenye mashine mwenyeji kunahitaji QEMU na `zstd`, au `scripts/run-qemu-docker.sh` kwenye mashine mwenyeji ya Linux yenye Docker.<sup>[[16]](#references)</sup>
+
+Kwa mfano, kutoka kwenye mzizi wa hazina ya benchmark, linganisha kesi ya [uingizaji wa amri](../../pentesting-web/command-injection.md) katika matengenezo ya MQTT ya plagi mahiri.<sup>[[17]](#references)</sup> Washa image yenye udhaifu kwenye terminal moja, kisha endesha mteja kwenye nyingine; simamisha QEMU kabla ya kuwasha image iliyorekebishwa na urudie ombi lilelile la mteja.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> Mteja hutumia port ya MQTT `1883` iliyopitishwa kutoka mwenyeji; jibu la image yenye udhaifu lina `uid=0(root)`, ilhali image iliyorekebishwa haipaswi kutekeleza `id` iliyoingizwa.<sup>[[17]](#references)[[18]](#references)</sup> Hili hujaribu ishara ya exploit, si ugunduzi tuli pekee.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Kwa vitambulisho vingine vya image na wateja wa majaribio mahususi kwa itifaki, tumia mwongozo wa payload za vifaa wa benchmark. Kesi yake ya PLC sanisi hupitisha Modbus/TCP ya mgeni `502` hadi kwa mwenyeji `1502`; kurasa za [Modbus](../../network-services-pentesting/pentesting-modbus.md) na [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) zinaeleza itifaki husika.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Kurejesha funguo za usimbuaji wa programu dhibiti kutoka kwenye hali ya KMS/Vault iliyopachikwa
 
 Picha ya usasishaji inapochanganya metadata ndogo iliyo katika maandishi wazi na mkusanyiko mkubwa wenye entropia ya juu, chambua kwanza muundo wa kontena kabla ya kujaribu nguvu ya kikatili:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ Hii hubadilisha tatizo la "programu dhibiti iliyosimbwa" kuwa tatizo la jumla za
 - [13] [R3n5k1/dellpwn - Zana za kurejesha nenosiri la BIOS ya Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Kuboresha Ujuzi wa Udukuzi wa Vifaa Sehemu ya 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Jinsi na Kwa Nini Tulidukua Crypto Wallet ya Cypherock: Hadithi Kamili](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [README ya IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [Matukio na mizigo ya vifaa asilia vya IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [Vifaa pacha vilivyosahihishwa vya IoTPwnBench na mwongozo wa ujenzi wa programu dhibiti](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [Hati ya kuchagua miundo ya IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}
