@@ -687,6 +687,26 @@ Para praticar a descoberta de vulnerabilidades em firmware, use os seguintes pro
 - Dispositivo IoT Extremamente Vulnerável (DVID)
   - [https://github.com/Vulcainreo/DVID](https://github.com/Vulcainreo/DVID)
 
+### <span class="translation-source-anchor" id="compare-a-vulnerable-iot-image-with-its-corrected-twin"></span>Compare uma imagem IoT vulnerável com sua versão corrigida
+
+[IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench) fornece imagens sintéticas do Yocto `qemuarm64` com um perfil de dispositivo e uma vulnerabilidade por imagem, além de versões corrigidas para comparação.<sup>[[16]](#references)</sup> Estas são imagens de laboratório, **não são firmware de fornecedores**: alguns casos derivados de rádio transportam quadros de aplicação por MQTT ou TCP, em vez de emular o rádio.<sup>[[17]](#references)</sup> Execute-as apenas em um ambiente isolado e descartável; não exponha portas encaminhadas a redes não confiáveis.<sup>[[16]](#references)</sup>
+
+Para testar uma exploração por regressão, crie uma imagem e sua equivalente `-fixed`, inicialize-as **uma de cada vez**, e envie a mesma entrada para cada uma.<sup>[[17]](#references)[[18]](#references)</sup> A equivalente corrigida mantém o dispositivo e o serviço, mas remove a vulnerabilidade visada.<sup>[[18]](#references)</sup> `--only-fixed` seleciona apenas imagens corrigidas, e `--firmware` limita a compilação a um ID exato.<sup>[[19]](#references)</sup> O Docker Compose compila a imagem Yocto; para inicializar no host, são necessários o QEMU e o `zstd`, ou `scripts/run-qemu-docker.sh` em um host Linux com Docker.<sup>[[16]](#references)</sup>
+
+Por exemplo, na raiz do repositório de benchmark, compare o caso de [injeção de comandos](../../pentesting-web/command-injection.md) na manutenção MQTT da tomada inteligente.<sup>[[17]](#references)</sup> Inicialize a imagem vulnerável em um terminal, e execute o cliente em outro; pare o QEMU antes de inicializar a imagem corrigida e repita a mesma solicitação do cliente.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup> O cliente usa a porta MQTT `1883` encaminhada para o host; a resposta vulnerável inclui `uid=0(root)`, enquanto a imagem corrigida não deve executar o `id` injetado.<sup>[[17]](#references)[[18]](#references)</sup> Isso testa o sinal da exploração, não apenas uma descoberta estática.
+
+```bash
+FIRMWARE=smartplug-cwe078-os-command-injection docker compose run --rm yocto
+./scripts/build-all.sh --only-fixed --firmware smartplug-cwe078-os-command-injection-fixed
+FIRMWARE=smartplug-cwe078-os-command-injection ./scripts/run-qemu.sh
+# In a second terminal while the guest is running:
+python3 scripts/exploit-mqtt-maintenance.py smartplug relay-schedule 'weekday-18:00; id'
+# Stop the first guest, then boot the twin and repeat the client command.
+FIRMWARE=smartplug-cwe078-os-command-injection-fixed ./scripts/run-qemu.sh
+```
+
+Para outros IDs de imagem e clientes de teste específicos de protocolo, consulte o guia de payloads de dispositivos do benchmark. O caso de PLC sintético encaminha a porta Modbus/TCP `502` do convidado para a porta `1502` do host; as páginas de [Modbus](../../network-services-pentesting/pentesting-modbus.md) e [MQTT](../../network-services-pentesting/1883-pentesting-mqtt-mosquitto.md) abordam os protocolos subjacentes.<sup>[[17]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="recovering-firmware-decryption-keys-from-embedded-kmsvault-state"></span>Recuperação de chaves de descriptografia de firmware a partir do estado de KMS/Vault incorporado
 
 Quando uma imagem de atualização combina metadados pequenos em texto simples com um grande bloco de alta entropia, faça a triagem do contêiner antes de tentar qualquer força bruta:<sup>[[1]](#references)</sup>
@@ -749,5 +769,9 @@ Isso transforma o "firmware criptografado" em um problema mais geral: **recupera
 - [13] [R3n5k1/dellpwn - Ferramenta para recuperar senhas do BIOS da Dell](https://github.com/R3n5k1/dellpwn)
 - [14] [VoidStar Security — Aprimorando habilidades em hacking de hardware, parte 2](https://voidstarsec.com/blog/brushing-up-part-2)
 - [15] [Como e por que hackeamos a carteira de hardware Cypherock: a história completa](https://www.darknavy.org/blog/how_and_why_we_hacked_cypherock_hardware_wallet_the_full_story/)
+- [16] [README do IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench)
+- [17] [Cenários de dispositivos nativos e cargas úteis do IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
+- [18] [Guia do IoTPwnBench para twins corrigidos e compilação de firmware](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
+- [19] [Script de seleção de compilação do IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -4,7 +4,7 @@
 
 Esta página reúne ferramentas e serviços de terceiros, e não recomenda uma metodologia de testes. Verifique o status de manutenção de cada projeto e use as ferramentas somente em sistemas que você está autorizado a avaliar; o Guia de testes de segurança da Web da OWASP oferece um ponto de partida estruturado para planejar testes na web.<sup>[[1]](#references)</sup>
 
-## BlueTeam
+## <span class="translation-source-anchor" id="blueteam"></span>Equipe Azul
 
 - [https://github.com/yarox24/attack_monitor](https://github.com/yarox24/attack_monitor)
 - [https://capsule8.com/blog/dont-get-kicked-out-a-tale-of-rootkits-and-other-backdoors/](https://capsule8.com/blog/dont-get-kicked-out-a-tale-of-rootkits-and-other-backdoors/)
@@ -93,6 +93,8 @@ Guias passo a passo para testes de dispositivos IoT:
 Extração básica de firmware (vídeo): [https://www.youtube.com/watch?v=Kxvpbu9STU4](https://www.youtube.com/watch?v=Kxvpbu9STU4)
 
 Firmware vulnerável para prática: [IoTGoat](../hardware-physical-access/firmware-analysis/#vulnerable-firmware-to-practice)
+
+Para testes diferenciais de firmware de IoT com imagens QEMU vulneráveis e corrigidas, consulte o [fluxo de trabalho do laboratório IoTPwnBench](../hardware-physical-access/firmware-analysis/#compare-a-vulnerable-iot-image-with-its-corrected-twin).
 
 Metodologia da OWASP para testes de firmware: [https://github.com/scriptingxss/owasp-fstm](https://github.com/scriptingxss/owasp-fstm)
 
