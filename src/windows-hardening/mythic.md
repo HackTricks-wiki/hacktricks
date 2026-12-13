@@ -110,7 +110,7 @@ Isakinishe kwa kutumia:
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Maelezo ya sasa kuhusu ujenzi/profaili
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Maelezo ya sasa ya build/profile
 
 - Kwa sasa Apollo inaweza kutoa payload za `WinExe`, `Shellcode`, `Service` na `Source`.
 - Profaili za Apollo zinazotumiwa sana ni `http`, `httpx`, `smb`, `tcp` na `websocket`.
@@ -188,10 +188,10 @@ Dumisha orodha iliyo wazi ya majina yanayoonekana kwa uakisi, sehemu za kisanish
 
 Wakala huyu ana amri nyingi zinazomfanya afanane sana na Beacon ya Cobalt Strike, pamoja na nyongeza kadhaa. Miongoni mwazo, anasaidia:
 
-### <span class="translation-source-anchor" id="common-actions"></span>Vitendo vya kawaida
+### <span class="translation-source-anchor" id="common-actions"></span>Vitendo vya Kawaida
 
-- `cat`: Chapisha maudhui ya faili
-- `cd`: Badilisha saraka ya sasa ya kazi
+- `cat`: Huchapisha yaliyomo kwenye faili
+- `cd`: Hubadilisha saraka ya sasa ya kufanya kazi
 - `cp`: Nakili faili kutoka eneo moja hadi jingine
 - `ls`: Orodhesha faili na saraka katika saraka ya sasa au njia iliyobainishwa
 - `ifconfig`: Pata adapta na violesura vya mtandao
@@ -220,7 +220,7 @@ Wakala huyu ana amri nyingi zinazomfanya afanane sana na Beacon ya Cobalt Strike
 - `dcsync`: Sawazisha funguo za Kerberos za mtumiaji kwenye mashine ya ndani, ili kuruhusu kuvunja nenosiri bila mtandao au kufanya mashambulizi zaidi
 - `ticket_cache_add`: Ongeza tiketi ya Kerberos kwenye kipindi cha sasa cha kuingia au kipindi maalum, ili kuruhusu kutumia tena tiketi au kujifanya mtumiaji mwingine
 
-### <span class="translation-source-anchor" id="process-execution"></span>Utekelezaji wa michakato
+### <span class="translation-source-anchor" id="process-execution"></span>Utekelezaji wa mchakato
 
 - `assembly_inject`: Huruhusu kuingiza kipakiaji cha .NET assembly kwenye mchakato wa mbali
 - `blockdlls`: Zuia DLL zisizosainiwa na Microsoft kupakiwa kwenye kazi za baada ya unyonyaji
@@ -374,6 +374,28 @@ Inapotumiwa kwenye Linux au macOS, ina baadhi ya amri zinazovutia:
 - `run`: Tekeleza amri kutoka kwenye diski pamoja na hoja zake, ili kuruhusu utekelezaji wa faili za programu au hati kwenye mfumo lengwa.
 - `pty`: Fungua PTY shirikishi, ili kuruhusu mwingiliano wa moja kwa moja na shell kwenye mfumo lengwa.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: uelekezaji wa kazi unaosimamiwa kupitia Mythic
+
+[Sage](https://github.com/MythicAgents/sage) ni kontena la gumzo la Mythic, si implant wala zana ya kupata ufikiaji wa awali. Inahitaji Mythic v4.0.15 au toleo jipya zaidi, pamoja na vitambulisho vya mtoa huduma wa modeli au endpoint inayooana na OpenAI. Vitendo kwenye lengwa pia vinahitaji callback hai ya payload. Sakinisha Sage kutoka kwenye saraka ya Mythic, unda chaneli ya gumzo yenye modeli ya `Sage`, na usanidi modeli na vitambulisho vyake. Anza katika hali ya `conversation` ya kusoma pekee; badili hadi `supervised` tu ukiwa tayari kuidhinisha uelekezaji wa kazi.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+Kwa operesheni ya AD iliyoidhinishwa na inayoongozwa na lengo, tumia mtiririko huu wa kazi:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Thibitisha kuwa callback iliyokusudiwa iko hai. Unganisha BloodHound ikiwa Sage inahitaji kuulizia [njia za mashambulizi](active-directory-methodology/bloodhound.md); gumzo linalosimamiwa linaweza kuendeshwa bila hiyo. Uwezo wa `collect-graph` hukusanya data ya saraka kupitia callback na kuiingiza katika BloodHound, lakini ukusanyaji wa kiotomatiki unahitaji wasifu wa payload unaotumika. Wasifu uliorekodiwa ni Apollo na Merlin; ni Apollo pekee ambao umehitimu kutumika moja kwa moja.
+2. Weka chaneli kwenye hali ya `supervised` na utumie `/goal <scoped objective>` ili kuhifadhi lengo katika maombi mbalimbali. Kwa kazi ya moja kwa moja, kagua callback, amri na hoja zake kwenye kadi ya idhini ya Mythic. Kadi ya uwezo inaweza kuidhinisha kazi kadhaa za msingi za Mythic, kwa hiyo kagua wigo wake kabla ya kukubali. Kukataa huruka kitendo hicho; Kujibu hutoa mwongozo kwa pendekezo jipya.
+3. Kagua `/state` baada ya kila hatua. Sage hurekodi uwezo kuwa umetimizwa tu pale kihakiki kinapoweza kuuunganisha na matokeo ya kazi za Mythic, faili, vitambulisho au rekodi za callback, au data ya BloodHound iliyokusanywa na payload. Safu iliyo katika hali ya kusubiri haitimizi sharti la awali la uwezo wa baadaye. Ikiwa kazi iliyoidhinishwa itafikia muda wake wa kusubiri bila matokeo yaliyothibitishwa, kagua kitambulisho cha kazi yake ya Mythic kabla ya kuidhinisha jaribio jingine; matokeo bado hayajulikani.
+
+Sage hugundua mawakala waliosakinishwa na miundo ya taratibu zao za amri kutoka Mythic badala ya kuhitaji payload maalum isiyobadilika kwa kazi za moja kwa moja. Hukagua amri iliyopendekezwa dhidi ya amri zilizopakiwa na callback na muundo wa vigezo vyake. Uwezo wa kiotomatiki bado hutegemea adapta mahususi za payload; kugundua amri hakuthibitishi kuwa kila uwezo unafanya kazi na wakala huyo.<sup>[[9]](#references)[[10]](#references)</sup> Mabadiliko ya muundo au uhusishaji wa faili iliyosajiliwa husimamisha kazi ya moja kwa moja ili ipate idhini mpya. Tokeni ya channel pia inahitaji scope inayolingana ya Mythic (`task.write` kwa ajili ya kutuma kazi, kwa mfano), la sivyo zana hiyo iliyolindwa huzimwa.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Safu ya uwezo ya Sage huchagua vitendo kulingana na hali iliyoonekana ya Mythic na BloodHound, na kurekodi matokeo baada ya kuyathibitisha pekee. Uwezo wake wa `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` na `dcsync-account` bado unahitaji ufikiaji husika; hauchukui nafasi ya masharti ya msingi ya [matumizi mabaya ya GPO](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md) au [DCSync](active-directory-methodology/dcsync.md).<sup>[[9]](#references)[[11]](#references)</sup>
+
+Kwa vitendo vinavyotumia zana, weka faili ya mfumo inayoruhusiwa katika eneo la kudondoshea la Sage `Payload_Type/sage/tools/`. `/tools staged` huorodhesha faili zinazopatikana. Katika hali inayosimamiwa, Sage inaweza kuweka faili inayokosekana katika hifadhi ya faili za operesheni ya Mythic kwa kutumia `file.write` bila kadi tofauti ya idhini; hii haiipakii kwenye callback wala kuiendesha kwenye lengwa. Kazi ya baadaye ya callback inahitaji idhini.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Hali ya `auto` huondoa hitaji la idhini kwa kila kitendo na imejaribiwa tu katika maabara ya GOAD. Lengo la channel katika hali ya `supervised` **haliondoi** hitaji la idhini.<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Jedwali la Vipengele vya Ajenti wa Jumuiya ya Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -384,5 +406,6 @@ Inapotumiwa kwenye Linux au macOS, ina baadhi ya amri zinazovutia:
 - [6] [Kuboresha Operesheni za Timu Nyekundu kwa Hazina Zilizofichwa za Mythic: Kuandika Hati za Kivinjari](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Vipengee vya Ulinzi vya Elastic: Kanuni za YARA za Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Kutoka Fork hadi Mfumo: Tulichojifunza kwa Kurekebisha Apollo Kuhusu Uvamizi wa Ajenti](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [README ya Sage](https://github.com/MythicAgents/sage)
+- [10] [Sage: AI ya Operesheni Zinazodhani Ukiukaji, Iliyojengwa Ndani ya Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Rejeleo la zana na uwezo wa Sage](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
