@@ -110,7 +110,7 @@ Zainstaluj go za pomocą:
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Uwagi dotyczące bieżącej kompilacji i profili
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Informacje o bieżącej kompilacji i profilu
 
 - Apollo może obecnie generować payloady `WinExe`, `Shellcode`, `Service` i `Source`.
 - Najczęściej używane profile Apollo to `http`, `httpx`, `smb`, `tcp` i `websocket`.
@@ -190,15 +190,15 @@ Ten agent ma wiele poleceń, dzięki czemu przypomina Beacon z Cobalt Strike, z 
 ### <span class="translation-source-anchor" id="common-actions"></span>Typowe działania
 
 - `cat`: wyświetla zawartość pliku
-- `cd`: Zmiana bieżącego katalogu roboczego
-- `cp`: Kopiowanie pliku z jednej lokalizacji do drugiej
+- `cd`: zmienia bieżący katalog roboczy
+- `cp`: Skopiuj plik z jednej lokalizacji do innej
 - `ls`: Wyświetlanie plików i katalogów w bieżącym katalogu lub określonej ścieżce
 - `ifconfig`: Pobieranie informacji o kartach i interfejsach sieciowych
 - `netstat`: Pobieranie informacji o połączeniach TCP i UDP
 - `pwd`: Wyświetlanie bieżącego katalogu roboczego
 - `ps`: Wyświetlanie uruchomionych procesów w systemie docelowym (z dodatkowymi informacjami)
 - `jobs`: Wyświetlanie wszystkich uruchomionych zadań związanych z długotrwałym wykonywaniem zadań
-- `download`: Pobieranie pliku z systemu docelowego na komputer lokalny
+- `download`: Pobierz plik z systemu docelowego na komputer lokalny
 - `upload`: Wysyłanie pliku z komputera lokalnego do systemu docelowego
 - `reg_query`: Odczytywanie kluczy i wartości rejestru w systemie docelowym
 - `reg_write_value`: Zapisywanie nowej wartości w określonym kluczu rejestru
@@ -240,7 +240,7 @@ Ten agent ma wiele poleceń, dzięki czemu przypomina Beacon z Cobalt Strike, z 
 - `spawn`: Uruchamia nową sesję agenta w określonym pliku wykonywalnym, umożliwiając wykonanie kodu powłoki w nowym procesie
 - `spawnto_x64` i `spawnto_x86`: Zmienia domyślny plik binarny używany w zadaniach po uzyskaniu dostępu na wskazaną ścieżkę zamiast używania `rundll32.exe` bez parametrów, co jest bardzo łatwe do wykrycia.
 
-### Mythic Forge
+### <span class="translation-source-anchor" id="mythic-forge"></span>Mityczna Kuźnia
 
 Umożliwia **ładowanie plików COFF/BOF** z Mythic Forge, repozytorium wstępnie skompilowanych ładunków i narzędzi, które można uruchamiać w systemie docelowym. Dzięki wszystkim możliwym do załadowania poleceniom można wykonywać typowe działania w bieżącym procesie agenta jako BOF-y (zwykle z lepszym OPSEC niż przy uruchamianiu osobnego procesu).
 
@@ -372,6 +372,28 @@ W systemach Linux i macOS dostępnych jest kilka interesujących poleceń:
 - `run`: Uruchamia polecenie z pliku na dysku wraz z argumentami, umożliwiając wykonywanie plików binarnych lub skryptów w systemie docelowym.
 - `pty`: Otwiera interaktywny PTY, umożliwiając bezpośrednią interakcję z powłoką w systemie docelowym.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: nadzorowane zlecanie zadań przez Mythic
+
+[Sage](https://github.com/MythicAgents/sage) to kontener czatu Mythic, a nie implant ani narzędzie do uzyskiwania początkowego dostępu. Wymaga Mythic w wersji 4.0.15 lub nowszej oraz danych uwierzytelniających dostawcy modelu albo punktu końcowego zgodnego z OpenAI. Działania na celach wymagają również aktywnego połączenia zwrotnego ładunku. Zainstaluj Sage z katalogu Mythic, utwórz kanał czatu z modelem `Sage` i skonfiguruj model oraz dane uwierzytelniające. Zacznij w trybie tylko do odczytu `conversation`; przejdź do trybu `supervised` dopiero wtedy, gdy będziesz gotowy zatwierdzać zadania.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+W przypadku autoryzowanej operacji AD z jasno określonym celem zastosuj następujący przebieg pracy:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Potwierdź, że docelowe połączenie zwrotne jest aktywne. Połącz BloodHound, jeśli Sage ma wyszukiwać [ścieżki ataku](active-directory-methodology/bloodhound.md); nadzorowany czat może działać bez niego. Możliwość `collect-graph` zbiera dane katalogowe przez połączenie zwrotne i importuje je do BloodHound, ale automatyczne zbieranie wymaga obsługiwanego profilu ładunku. Udokumentowane profile to Apollo i Merlin; tylko Apollo został zweryfikowany pod kątem działania na żywo.
+2. Ustaw kanał na `supervised` i użyj `/goal <scoped objective>`, aby zachować cel między żądaniami. W przypadku bezpośredniego zadania sprawdź połączenie zwrotne, polecenie i argumenty na karcie zatwierdzania Mythic. Karta możliwości może zatwierdzać kilka zadań Mythic, które składają się na daną możliwość, więc przed akceptacją sprawdź jej zakres. Odrzucenie pomija tę czynność; opcja Respond przekazuje wskazówki dotyczące nowej propozycji.
+3. Sprawdzaj `/state` po każdym kroku. Sage oznacza możliwość jako zrealizowaną tylko wtedy, gdy weryfikator może powiązać ją z wynikami zadań Mythic, plikami, poświadczeniami lub rejestrami połączeń zwrotnych albo z danymi BloodHound zebranymi przez ładunek. Wiersz oczekujący na przetworzenie nie spełnia warunku wstępnego późniejszej możliwości. Jeśli zatwierdzone zadanie osiągnie termin oczekiwania bez potwierdzonego wyniku, przed zatwierdzeniem ponowienia sprawdź identyfikator zadania Mythic; wynik nadal jest nieznany.
+
+Sage wykrywa zainstalowane agenty i ich schematy poleceń bezpośrednio w Mythic, zamiast wymagać określonego ładunku do zadań bezpośrednich. Sprawdza proponowane polecenie pod kątem poleceń załadowanych dla danego połączenia zwrotnego i schematu parametrów. Automatyczne możliwości nadal zależą od adapterów właściwych dla danego ładunku; wykrycie polecenia nie oznacza, że każda możliwość działa z danym agentem.<sup>[[9]](#references)[[10]](#references)</sup> Zmiana schematu lub powiązania zarejestrowanego pliku wstrzymuje bezpośrednie zadanie do czasu ponownego zatwierdzenia. Token kanału wymaga również odpowiedniego zakresu Mythic (`task.write`, na przykład do zadań), w przeciwnym razie chronione narzędzie zostanie wyłączone.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Warstwa możliwości Sage wybiera działania na podstawie obserwowanego stanu Mythic i BloodHound, a ich skutki rejestruje dopiero po weryfikacji. Możliwości `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` i `dcsync-account` nadal wymagają odpowiedniego dostępu; nie zastępują podstawowych wymagań dotyczących [nadużycia GPO](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md) ani [DCSync](active-directory-methodology/dcsync.md).<sup>[[9]](#references)[[11]](#references)</sup>
+
+W przypadku działań korzystających z narzędzi umieść zatwierdzony plik binarny w katalogu Sage `Payload_Type/sage/tools/`. Polecenie `/tools staged` wyświetla dostępne pliki. W trybie nadzorowanym Sage może umieścić brakujący plik w magazynie plików operacji Mythic za pomocą `file.write`, bez osobnej karty zatwierdzenia; nie powoduje to przesłania pliku do połączenia zwrotnego ani jego uruchomienia na celu. Późniejsze zadanie połączenia zwrotnego wymaga zatwierdzenia.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Tryb `auto` eliminuje konieczność zatwierdzania poszczególnych działań i był testowany wyłącznie w laboratorium GOAD. Cel kanału w trybie `supervised` **nie** eliminuje konieczności zatwierdzania.<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Macierz funkcji agentów społeczności Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -382,5 +404,6 @@ W systemach Linux i macOS dostępnych jest kilka interesujących poleceń:
 - [6] [Nowe możliwości Mythic usprawniające działania zespołów red team: skrypty przeglądarki](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: reguły YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Od forka do frameworka: czego nauczyła nas modyfikacja Apollo o infiltracji agentów](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Plik README Sage](https://github.com/MythicAgents/sage)
+- [10] [Sage: sztuczna inteligencja do operacji typu assumed breach, wbudowana w Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Dokumentacja narzędzi i możliwości Sage](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
