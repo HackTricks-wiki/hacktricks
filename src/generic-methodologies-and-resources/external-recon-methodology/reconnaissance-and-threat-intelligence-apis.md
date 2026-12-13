@@ -108,6 +108,14 @@ IPアドレスや関連資産に関するインターネットスキャン、露
 
 メールアドレスまたは検証済みドメインが既知のデータ侵害に含まれているかを確認します。別サービスのPwned Passwordsでは、パスワードハッシュを先頭部分で照合します。平文のパスワードが明らかになることは**ありません**。
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[ランサムウェアの被害に遭いましたか？](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+メールアドレス、電話番号、ユーザー名、またはドメインが、ランサムウェアのリークデータ、スティーラーログ、またはデータ侵害に含まれているかを確認できます。APIの利用には、有料プランに付属する個人用トークンが必要です。`Authorization: Bearer <token>`として送信してください。
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+リークサイトから収集したランサムウェアやデータ侵害に関する投稿を、各投稿のソースと発見日とともに検索できます。APIアクセスはProfessionalプランに付属しています。トークンは`Authorization: Bearer <token>`に記載するか、`X-API-Key`ヘッダーに含めてください。
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 IPの位置情報、データセンター、ASN、プロキシ／VPNなどの関連情報を取得します。利用枠は現在のプランによって異なります。
@@ -159,5 +167,7 @@ IPの位置情報と、選択されたデータポイントを含むOSINT向け�
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper サブドメイン検索](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API ドキュメント](https://netapi.com/help/api/)
+- [33] [身代金を要求されたことがありますか？API](https://haveibeenransom.com/howapi)
+- [34] [Breach House API ドキュメント](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
