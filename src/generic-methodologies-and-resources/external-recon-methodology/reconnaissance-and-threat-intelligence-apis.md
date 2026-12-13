@@ -108,6 +108,14 @@ RiskIQ की PassiveTotal क्षमताएँ Microsoft Defender Threat In
 
 जाँचें कि कोई ईमेल पता या सत्यापित डोमेन ज्ञात डेटा उल्लंघनों में दिखाई देता है या नहीं। अलग Pwned Passwords सेवा प्रीफ़िक्स के आधार पर पासवर्ड हैश जाँचती है; यह प्लेनटेक्स्ट पासवर्ड **नहीं** दिखाती।
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[क्या मुझे फिरौती के लिए हैक किया गया है?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+जाँचें कि कोई ईमेल पता, फ़ोन नंबर, उपयोगकर्ता नाम या डोमेन रैनसमवेयर लीक डेटा, स्टीलर लॉग या डेटा उल्लंघनों में दिखाई देता है या नहीं। API के लिए सशुल्क प्लान के साथ मिलने वाला निजी टोकन आवश्यक है, जिसे `Authorization: Bearer <token>` के रूप में भेजा जाता है।
+
+## <span class="translation-source-anchor" id="breach-house-34"></span>[ब्रीच हाउस](https://breach.house/) <sup>[[34]](#references)</sup>
+
+लीक साइटों से एकत्रित रैनसमवेयर और डेटा उल्लंघन संबंधी पोस्ट खोजें; हर पोस्ट का स्रोत और खोजे जाने की तारीख भी देखें। API एक्सेस प्रोफेशनल प्लान के साथ मिलता है; टोकन `Authorization: Bearer <token>` में या `X-API-Key` हेडर में दिया जाता है।
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 IP जियोलोकेशन, डेटा-सेंटर, ASN, प्रॉक्सी/VPN और संबंधित संवर्धन फ़ील्ड प्राप्त करें। कोटा मौजूदा प्लान पर निर्भर करता है।
@@ -159,5 +167,7 @@ IP जियोलोकेशन, डेटा-सेंटर, ASN, प्र�
 - [30] [नेटक्राफ़्ट](https://www.netcraft.com/)
 - [31] [NMMapper सबडोमेन फ़ाइंडर](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API दस्तावेज़](https://netapi.com/help/api/)
+- [33] [क्या मुझे रैनसमवेयर का शिकार बनाया गया है? API](https://haveibeenransom.com/howapi)
+- [34] [Breach House API दस्तावेज़ीकरण](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
