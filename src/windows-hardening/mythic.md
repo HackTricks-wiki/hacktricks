@@ -110,7 +110,7 @@ Instale-o com:
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Observações atuais sobre compilação/perfil
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Notas sobre a compilação/o perfil atual
 
 - Atualmente, o Apollo pode gerar payloads `WinExe`, `Shellcode`, `Service` e `Source`.
 - Os perfis Apollo mais usados são `http`, `httpx`, `smb`, `tcp` e `websocket`.
@@ -192,14 +192,14 @@ Este agente tem muitos comandos, o que o torna muito semelhante ao Beacon do Cob
 
 - `cat`: Exibe o conteúdo de um arquivo
 - `cd`: Altera o diretório de trabalho atual
-- `cp`: Copia um arquivo de um local para outro
+- `cp`: Copiar um arquivo de um local para outro
 - `ls`: Lista arquivos e diretórios no diretório atual ou no caminho especificado
 - `ifconfig`: Obtém adaptadores e interfaces de rede
 - `netstat`: Obtém informações sobre conexões TCP e UDP
 - `pwd`: Exibe o diretório de trabalho atual
 - `ps`: Lista os processos em execução no sistema de destino (com informações adicionais)
 - `jobs`: Lista todos os trabalhos em execução associados a tarefas de longa duração
-- `download`: Baixa um arquivo do sistema de destino para a máquina local
+- `download`: Baixar um arquivo do sistema-alvo para a máquina local
 - `upload`: Envia um arquivo da máquina local para o sistema de destino
 - `reg_query`: Consulta chaves e valores do Registro no sistema de destino
 - `reg_write_value`: Grava um novo valor em uma chave especificada do Registro
@@ -373,6 +373,28 @@ Quando usado em Linux ou macOS, ele tem alguns comandos interessantes:
 - `run`: Executa um comando a partir do disco com argumentos, permitindo executar binários ou scripts no sistema de destino.
 - `pty`: Abre um PTY interativo, permitindo interação direta com o shell no sistema de destino.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: execução de tarefas supervisionada pelo Mythic
+
+[Sage](https://github.com/MythicAgents/sage) é um contêiner de chat do Mythic, não um implante nem uma ferramenta de acesso inicial. Requer o Mythic v4.0.15 ou posterior e credenciais de um provedor de modelos ou um endpoint compatível com OpenAI. As ações no alvo também exigem um callback de payload ativo. Instale o Sage a partir do diretório do Mythic, crie um canal de chat com o modelo `Sage` e configure o modelo e as credenciais. Comece no modo `conversation`, somente leitura; mude para `supervised` apenas quando estiver pronto para aprovar tarefas.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+Para uma operação de AD autorizada e orientada por objetivos, use este fluxo de trabalho:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Confirme se o callback pretendido está ativo. Conecte o BloodHound se o Sage precisar consultar [caminhos de ataque](active-directory-methodology/bloodhound.md); o chat supervisionado pode funcionar sem ele. O recurso `collect-graph` coleta dados do diretório por meio de um callback e os ingere no BloodHound, mas a coleta automatizada exige um perfil de payload compatível. Os perfis documentados são Apollo e Merlin; somente o Apollo foi validado em operação.
+2. Defina o canal como `supervised` e use `/goal <scoped objective>` para manter um objetivo entre solicitações. Para uma tarefa direta, revise o callback, o comando e os argumentos no cartão de aprovação do Mythic. Um cartão de recurso pode aprovar várias tarefas subjacentes do Mythic; portanto, verifique o escopo antes de aceitar. Rejeitar ignora essa ação; Responder fornece orientações para uma nova proposta.
+3. Inspecione `/state` após cada etapa. O Sage registra um recurso como concluído somente quando um verificador consegue associá-lo à saída de tarefas do Mythic, a arquivos, credenciais ou registros de callback, ou a dados do BloodHound coletados pelo payload. Uma linha pendente não satisfaz o pré-requisito de um recurso posterior. Se uma tarefa aprovada atingir o prazo de espera sem saída confirmada, inspecione o ID da tarefa do Mythic antes de aprovar uma nova tentativa; o resultado ainda é desconhecido.
+
+O Sage descobre os agentes instalados e seus esquemas de comandos pelo Mythic, em vez de exigir um payload fixo para tarefas diretas. Ele verifica o comando proposto em relação aos comandos carregados e ao esquema de parâmetros do callback. Os recursos automatizados ainda dependem de adaptadores específicos para cada payload; descobrir um comando não comprova que todos os recursos funcionam com esse agente.<sup>[[9]](#references)[[10]](#references)</sup> Uma alteração no esquema ou na vinculação de um arquivo registrado interrompe uma tarefa direta até que uma nova aprovação seja concedida. O token do canal também precisa do escopo Mythic correspondente (`task.write` para tarefas, por exemplo), ou essa ferramenta protegida será desativada.<sup>[[9]](#references)[[11]](#references)</sup>
+
+A camada de recursos do Sage seleciona ações com base no estado observado do Mythic e do BloodHound e registra os efeitos somente após a verificação. Os recursos `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` e `dcsync-account` ainda exigem o acesso pertinente; eles não substituem os pré-requisitos subjacentes de [abuso de GPO](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md) ou [DCSync](active-directory-methodology/dcsync.md).<sup>[[9]](#references)[[11]](#references)</sup>
+
+Para ações apoiadas por ferramentas, coloque um binário aprovado na pasta de arquivos do Sage `Payload_Type/sage/tools/`. `/tools staged` lista os arquivos disponíveis. No modo supervisionado, o Sage pode colocar um arquivo ausente no armazenamento de arquivos da operação do Mythic com `file.write`, sem um cartão de aprovação separado; isso não o envia para um callback nem o executa em um alvo. Uma tarefa de callback posterior precisa de aprovação.<sup>[[9]](#references)[[11]](#references)</sup>
+
+O modo `auto` elimina a aprovação por ação e só foi testado em um laboratório GOAD. Uma meta de canal no modo `supervised` **não** elimina as aprovações.<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Matriz de recursos dos agentes da comunidade Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -383,5 +405,6 @@ Quando usado em Linux ou macOS, ele tem alguns comandos interessantes:
 - [6] [Transformando as operações de Red Team com as preciosidades ocultas do Mythic: scripts do navegador](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: regras YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Do fork ao framework: o que modificar o Apollo nos ensinou sobre invasão de agentes](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [README do Sage](https://github.com/MythicAgents/sage)
+- [10] [Sage: IA para operações de violação presumida, integrada ao Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Referência de ferramentas e recursos do Sage](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
