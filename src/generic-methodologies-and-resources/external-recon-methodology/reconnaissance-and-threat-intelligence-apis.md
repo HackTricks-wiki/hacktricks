@@ -108,6 +108,14 @@
 
 Перевірте, чи фігурує адреса електронної пошти або підтверджений домен у відомих витоках даних. Окремий сервіс Pwned Passwords перевіряє хеші паролів за префіксом; він **не** розкриває паролі у відкритому тексті.
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[Чи мене зламали?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Перевірте, чи фігурує адреса електронної пошти, номер телефону, ім’я користувача або домен у даних витоків програм-вимагачів, журналах викрадених даних або витоках даних. Для API потрібен персональний токен, що надається з платним планом, який передається як `Authorization: Bearer <token>`.
+
+## <span class="translation-source-anchor" id="breach-house-34"></span>[Бріч-хаус](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Шукайте дописи про програми-вимагачі та витоки даних, зібрані із сайтів витоків, із зазначенням джерела та дати виявлення кожного допису. Доступ до API входить до плану Professional; токен потрібно передавати в `Authorization: Bearer <token>` або в заголовку `X-API-Key`.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Отримуйте геолокацію IP-адреси, дані про дата-центр, ASN, проксі/VPN та інші пов’язані поля. Квоти залежать від поточного тарифного плану.
@@ -159,5 +167,7 @@
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [Пошук піддоменів NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [Документація API NetAPI](https://netapi.com/help/api/)
+- [33] [API «Чи мене вимагали викупити?»](https://haveibeenransom.com/howapi)
+- [34] [Документація API Breach House](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
