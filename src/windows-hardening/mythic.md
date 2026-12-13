@@ -109,7 +109,7 @@ Apollo је Windows агент написан у C#-у, користи .NET Fram
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Напомене о актуелним верзијама и профилима
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Напомене о тренутним верзијама и профилима
 
 - Apollo тренутно може да генерише `WinExe`, `Shellcode`, `Service` и `Source` payload-е.
 - Уобичајени Apollo профили су `http`, `httpx`, `smb`, `tcp` и `websocket`.
@@ -187,18 +187,18 @@ Održavajte eksplicitnu listu dozvoljenih naziva vidljivih refleksiji, polja ser
 
 Ovaj agent ima mnogo komandi, zbog čega je veoma sličan Cobalt Strike Beacon-u, uz nekoliko dodatnih mogućnosti. Među njima su:
 
-### <span class="translation-source-anchor" id="common-actions"></span>Uobičajene radnje
+### <span class="translation-source-anchor" id="common-actions"></span>Уобичајене радње
 
-- `cat`: Ispisuje sadržaj datoteke
-- `cd`: Promenite trenutni radni direktorijum
-- `cp`: Kopirajte datoteku sa jedne lokacije na drugu
+- `cat`: Исписује садржај датотеке
+- `cd`: Мења тренутни радни директоријум
+- `cp`: Kopiranje datoteke s jedne lokacije na drugu
 - `ls`: Prikažite datoteke i direktorijume u trenutnom direktorijumu ili navedenoj putanji
 - `ifconfig`: Prikažite mrežne adaptere i interfejse
 - `netstat`: Prikažite informacije o TCP i UDP vezama
 - `pwd`: Ispišite trenutni radni direktorijum
 - `ps`: Prikažite pokrenute procese na ciljnom sistemu (uz dodatne informacije)
 - `jobs`: Prikažite sve pokrenute poslove povezane sa zadacima koji dugo traju
-- `download`: Preuzmite datoteku sa ciljnog sistema na lokalni računar
+- `download`: Preuzimanje datoteke sa ciljnog sistema na lokalni računar
 - `upload`: Otpremite datoteku sa lokalnog računara na ciljni sistem
 - `reg_query`: Upitajte ključeve i vrednosti registra na ciljnom sistemu
 - `reg_write_value`: Zapišite novu vrednost u navedeni ključ registra
@@ -372,6 +372,28 @@ Poseidon је Golang агент који се компајлира у изврш
 - `run`: Извршава команду са диска са аргументима, омогућавајући извршавање бинарних датотека или скрипти на циљном систему.
 - `pty`: Отвара интерактивни PTY, омогућавајући директну интеракцију са љуском на циљном систему.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: надгледано задавање задатака кроз Mythic
+
+[Sage](https://github.com/MythicAgents/sage) је Mythic контејнер за ћаскање, а не имплант нити алат за почетни приступ. Захтева Mythic v4.0.15 или новију верзију и акредитиве добављача модела или крајњу тачку компатибилну са OpenAI API-јем. Акције над циљем такође захтевају активан повратни позив корисног терета. Инсталирајте Sage из директоријума Mythic, направите канал за ћаскање са моделом `Sage` и подесите модел и акредитиве. Почните у режиму само за читање `conversation`; пређите на режим `supervised` тек када будете спремни да одобравате задавање задатака.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+За овлашћену AD операцију вођену циљевима користите овај ток рада:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Проверите да ли је предвиђени повратни позив активан. Повежите BloodHound ако Sage треба да испитује [путеве напада](active-directory-methodology/bloodhound.md); надгледано ћаскање може да ради и без њега. Могућност `collect-graph` прикупља податке директоријума преко повратног позива и уноси их у BloodHound, али аутоматизовано прикупљање захтева подржани профил корисног терета. Документовани профили су Apollo и Merlin; само је Apollo проверен уживо.
+2. Подесите канал на `supervised` и користите `/goal <scoped objective>` да бисте задржали циљ током више захтева. За директан задатак прегледајте повратни позив, команду и аргументе на Mythic картици за одобравање. Картица могућности може да одобри више основних Mythic задатака, зато проверите њен обим пре прихватања. Избором „Reject“ прескаче се та радња; избором „Respond“ дају се смернице за нови предлог.
+3. Прегледајте `/state` после сваког корака. Sage бележи могућност као остварену само када верификатор може да је повеже са излазом Mythic задатка, датотекама, акредитивима или записима повратног позива, односно са подацима BloodHound-а које је прикупио корисни терет. Ред на чекању не испуњава предуслов касније могућности. Ако одобрени задатак достигне рок чекања без потврђеног излаза, проверите ID Mythic задатка пре него што одобрите поновни покушај; исход је и даље непознат.
+
+Sage открива инсталиране агенте и њихове шеме команди из Mythic-а, уместо да захтева фиксни корисни терет за директне задатке. Проверава предложену команду у односу на учитане команде повратног позива и шему параметара. Аутоматизоване могућности и даље зависе од адаптера специфичних за корисни терет; откривање команде не значи да свака могућност функционише са тим агентом.<sup>[[9]](#references)[[10]](#references)</sup> Измењена шема или веза са регистрованом датотеком зауставља директан задатак ради новог одобравања. Токену канала је такође потребан одговарајући Mythic опсег (`task.write` за задавање задатака, на пример), иначе је тај заштићени алат онемогућен.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Sage-ов слој могућности бира радње на основу уоченог стања система Mythic и BloodHound и бележи ефекте тек након провере. Могућности `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` и `dcsync-account` и даље захтевају одговарајући приступ; оне не замењују предуслове за злоупотребу основног [GPO-а](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md) или [DCSync](active-directory-methodology/dcsync.md).<sup>[[9]](#references)[[11]](#references)</sup>
+
+За радње које користе алате, поставите одобрени бинарни фајл у директоријум за смештање Sage алата `Payload_Type/sage/tools/`. Команда `/tools staged` приказује доступне фајлове. У надгледаном режиму, Sage може да смести недостајући фајл у складиште оперативних фајлова система Mythic помоћу команде `file.write`, без посебне картице за одобрење; тиме се фајл не отпрема у повратни позив нити извршава на циљном систему. За каснији задатак повратног позива потребно је одобрење.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Режим `auto` укида одобравање за сваку појединачну радњу и испробан је само у GOAD лабораторијском окружењу. Циљ канала у режиму `supervised` **не** укида одобрења.<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Матрица функционалности агената за Mythic заједницу](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -382,5 +404,6 @@ Poseidon је Golang агент који се компајлира у изврш
 - [6] [Унапређење операција црвеног тима скривеним драгуљима Mythic-а: скриптовање прегледача](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: YARA правила за Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Од форка до оквира: шта нас је модификовање Apollo-а научило о инфилтрацији агената](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Sage README](https://github.com/MythicAgents/sage)
+- [10] [Sage: вештачка интелигенција за операције претпостављеног пробоја, уграђена у Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Преглед Sage алата и могућности](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
