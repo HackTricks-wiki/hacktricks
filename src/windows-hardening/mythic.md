@@ -1,4 +1,4 @@
-# Mythic
+# <span class="translation-source-anchor" id="mythic"></span>Μυθικός
 
 {{#include ../banners/hacktricks-training.md}}
 
@@ -110,7 +110,7 @@ sudo ./mythic-cli install github https://github.com/MythicC2Profiles/http
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Σημειώσεις για τις τρέχουσες εκδόσεις δημιουργίας/προφίλ
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Σημειώσεις για την τρέχουσα έκδοση και το προφίλ
 
 - Το Apollo μπορεί προς το παρόν να παράγει payload `WinExe`, `Shellcode`, `Service` και `Source`.
 - Τα προφίλ Apollo που χρησιμοποιούνται συχνότερα είναι τα `http`, `httpx`, `smb`, `tcp` και `websocket`.
@@ -190,8 +190,8 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 
 ### <span class="translation-source-anchor" id="common-actions"></span>Συνήθεις ενέργειες
 
-- `cat`: Εκτύπωση των περιεχομένων ενός αρχείου
-- `cd`: Αλλαγή του τρέχοντος καταλόγου εργασίας
+- `cat`: Εμφανίζει τα περιεχόμενα ενός αρχείου
+- `cd`: Αλλάζει τον τρέχοντα κατάλογο εργασίας
 - `cp`: Αντιγραφή αρχείου από μία τοποθεσία σε άλλη
 - `ls`: Εμφάνιση αρχείων και καταλόγων στον τρέχοντα κατάλογο ή σε καθορισμένη διαδρομή
 - `ifconfig`: Λήψη πληροφοριών για προσαρμογείς και διεπαφές δικτύου
@@ -375,6 +375,28 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 - `run`: Εκτελεί μια εντολή από τον δίσκο με ορίσματα, επιτρέποντας την εκτέλεση δυαδικών αρχείων ή σεναρίων στο σύστημα-στόχο.
 - `pty`: Ανοίγει ένα διαδραστικό PTY, επιτρέποντας την απευθείας αλληλεπίδραση με το κέλυφος στο σύστημα-στόχο.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: εποπτευόμενη ανάθεση εργασιών μέσω Mythic
+
+Το [Sage](https://github.com/MythicAgents/sage) είναι ένα περιβάλλον συνομιλίας του Mythic, όχι implant ή εργαλείο αρχικής πρόσβασης. Απαιτεί Mythic v4.0.15 ή νεότερη έκδοση και διαπιστευτήρια παρόχου μοντέλου ή ένα συμβατό με OpenAI endpoint. Οι ενέργειες στον στόχο απαιτούν επίσης ενεργή σύνδεση callback payload. Εγκαταστήστε το Sage από τον κατάλογο Mythic, δημιουργήστε ένα κανάλι συνομιλίας με το μοντέλο `Sage` και διαμορφώστε το μοντέλο και τα διαπιστευτήριά του. Ξεκινήστε σε λειτουργία μόνο ανάγνωσης `conversation`· μεταβείτε σε `supervised` μόνο όταν είστε έτοιμοι να εγκρίνετε την ανάθεση εργασιών.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+Για μια εξουσιοδοτημένη λειτουργία AD με σαφείς στόχους, ακολουθήστε αυτήν τη ροή εργασίας:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Επιβεβαιώστε ότι το επιδιωκόμενο callback είναι ενεργό. Συνδέστε το BloodHound αν το Sage χρειάζεται να αναζητήσει [διαδρομές επίθεσης](active-directory-methodology/bloodhound.md)· η εποπτευόμενη συνομιλία μπορεί να λειτουργήσει και χωρίς αυτό. Η δυνατότητα `collect-graph` συλλέγει δεδομένα καταλόγου μέσω callback και τα εισάγει στο BloodHound, αλλά η αυτοματοποιημένη συλλογή απαιτεί υποστηριζόμενο προφίλ payload. Τα τεκμηριωμένα προφίλ είναι τα Apollo και Merlin· μόνο το Apollo έχει πιστοποιηθεί σε πραγματικές συνθήκες.
+2. Ορίστε το κανάλι σε `supervised` και χρησιμοποιήστε το `/goal <scoped objective>` για να διατηρήσετε έναν στόχο μεταξύ αιτημάτων. Για μια άμεση εργασία, ελέγξτε το callback, την εντολή και τα ορίσματα στην κάρτα έγκρισης του Mythic. Μια κάρτα δυνατότητας μπορεί να εγκρίνει πολλές υποκείμενες εργασίες Mythic, οπότε ελέγξτε το εύρος της πριν την αποδεχτείτε. Η επιλογή Reject παραλείπει αυτήν την ενέργεια· η επιλογή Respond παρέχει καθοδήγηση για μια νέα πρόταση.
+3. Ελέγχετε το `/state` μετά από κάθε βήμα. Το Sage καταγράφει μια δυνατότητα ως επιτευχθείσα μόνο όταν ένας επαληθευτής μπορεί να τη συσχετίσει με το αποτέλεσμα εργασιών Mythic, αρχεία, διαπιστευτήρια ή εγγραφές callback, ή με δεδομένα BloodHound που συλλέχθηκαν από payload. Μια εκκρεμής εγγραφή δεν ικανοποιεί την προϋπόθεση μιας επόμενης δυνατότητας. Αν μια εγκεκριμένη εργασία φτάσει στην προθεσμία αναμονής χωρίς επιβεβαιωμένο αποτέλεσμα, ελέγξτε το αναγνωριστικό εργασίας Mythic πριν εγκρίνετε επανάληψη· το αποτέλεσμα παραμένει άγνωστο.
+
+Το Sage εντοπίζει τους εγκατεστημένους agents και τα σχήματα εντολών τους από το Mythic, αντί να απαιτεί ένα σταθερό payload για άμεσες εργασίες. Ελέγχει την προτεινόμενη εντολή σε σχέση με τις φορτωμένες εντολές και το σχήμα παραμέτρων του callback. Οι αυτοματοποιημένες δυνατότητες εξακολουθούν να εξαρτώνται από προσαρμογείς ειδικούς για κάθε payload· η ανακάλυψη μιας εντολής δεν αποδεικνύει ότι κάθε δυνατότητα λειτουργεί με αυτόν τον agent.<sup>[[9]](#references)[[10]](#references)</sup> Μια αλλαγή στο σχήμα ή στη σύνδεση καταχωρισμένου αρχείου σταματά μια άμεση εργασία μέχρι να δοθεί νέα έγκριση. Το διακριτικό καναλιού χρειάζεται επίσης το αντίστοιχο πεδίο εύρους Mythic (`task.write` για εργασίες, για παράδειγμα), διαφορετικά το προστατευμένο εργαλείο απενεργοποιείται.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Το επίπεδο δυνατοτήτων του Sage επιλέγει ενέργειες βάσει της παρατηρούμενης κατάστασης Mythic και BloodHound και καταγράφει τα αποτελέσματα μόνο μετά την επαλήθευση. Οι δυνατότητές του `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` και `dcsync-account` εξακολουθούν να απαιτούν την κατάλληλη πρόσβαση· δεν αντικαθιστούν τις υποκείμενες προϋποθέσεις για την [κατάχρηση GPO](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), την [AD CS](active-directory-methodology/ad-certificates.md) ή το [DCSync](active-directory-methodology/dcsync.md).<sup>[[9]](#references)[[11]](#references)</sup>
+
+Για ενέργειες που βασίζονται σε εργαλεία, τοποθετήστε ένα εγκεκριμένο εκτελέσιμο αρχείο στον χώρο απόθεσης `Payload_Type/sage/tools/` του Sage. Η εντολή `/tools staged` εμφανίζει τα διαθέσιμα αρχεία. Σε λειτουργία εποπτείας, το Sage μπορεί να τοποθετήσει ένα αρχείο που λείπει στον χώρο αποθήκευσης αρχείων λειτουργιών του Mythic με το `file.write`, χωρίς ξεχωριστή κάρτα έγκρισης· αυτό δεν το μεταφορτώνει σε callback ούτε το εκτελεί σε έναν στόχο. Μια μεταγενέστερη εργασία callback χρειάζεται έγκριση.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Η λειτουργία `auto` καταργεί την έγκριση για κάθε ενέργεια και έχει δοκιμαστεί μόνο σε εργαστήριο GOAD. Ένας στόχος καναλιού σε λειτουργία `supervised` **δεν** καταργεί τις εγκρίσεις.<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Πίνακας χαρακτηριστικών των πρακτόρων της κοινότητας Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -385,5 +407,6 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 - [6] [Αναβαθμίζοντας τις επιχειρήσεις Red Team με τα κρυμμένα διαμάντια του Mythic: σενάρια προγράμματος περιήγησης](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: Κανόνες YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Από το fork στο framework: τι μας δίδαξε η τροποποίηση του Apollo για την εισβολή πρακτόρων](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Αρχείο README του Sage](https://github.com/MythicAgents/sage)
+- [10] [Sage: Τεχνητή νοημοσύνη για επιχειρήσεις με υποτιθέμενη παραβίαση, ενσωματωμένη στο Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Αναφορά εργαλείων και δυνατοτήτων του Sage](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
