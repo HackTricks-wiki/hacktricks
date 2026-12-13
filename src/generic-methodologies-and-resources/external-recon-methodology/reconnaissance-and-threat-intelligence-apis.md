@@ -108,6 +108,14 @@ Het internet-skan-, blootstellings- en bedreigingsintelligensiedata vir IP-adres
 
 Kontroleer of ’n e-posadres of geverifieerde domein in bekende datalekke voorkom. Die afsonderlike Pwned Passwords-diens kontroleer wagwoordhashes volgens voorvoegsel; dit **onthul nie** wagwoorde in gewone teks nie.
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[Is ek afgepers?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Kyk of ’n e-posadres, telefoonnommer, gebruikersnaam of domein in losprysware-lekdata, stealer-logboeke of data-oortredings voorkom. Die API vereis die persoonlike token wat saam met ’n betaalde plan kom, gestuur as `Authorization: Bearer <token>`.
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Soek deur losprysware- en data-oortredingplasings wat van lekwerwe versamel is, met die bron en ontdekkingsdatum van elke plasing. API-toegang is deel van die Professional-plan; die token word in `Authorization: Bearer <token>` of in die `X-API-Key`-opskrif geplaas.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Kry IP-geoligging, datasentrum-, ASN-, instaanbediener-/VPN- en verwante verrykingsvelde. Kwotas hang van die huidige plan af.
@@ -159,5 +167,7 @@ Soek ’n domein op (registrateur, registrasie- en vervaldatums, naambedieners, 
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper Subdomeinsoeker](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API-dokumentasie](https://netapi.com/help/api/)
+- [33] [Is ek afgepers? API](https://haveibeenransom.com/howapi)
+- [34] [Breach House API-dokumentasie](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
