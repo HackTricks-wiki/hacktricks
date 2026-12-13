@@ -108,6 +108,14 @@
 
 Ελέγξτε αν μια διεύθυνση email ή ένας επαληθευμένος τομέας εμφανίζεται σε γνωστές παραβιάσεις. Η ξεχωριστή υπηρεσία Pwned Passwords ελέγχει κατακερματισμούς κωδικών πρόσβασης βάσει προθέματος· **δεν** αποκαλύπτει κωδικούς πρόσβασης σε απλό κείμενο.
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[Έχω πέσει θύμα εκβιασμού με ransomware;](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Ελέγξτε αν μια διεύθυνση email, ένας αριθμός τηλεφώνου, ένα όνομα χρήστη ή ένας τομέας εμφανίζεται σε δεδομένα διαρροών ransomware, αρχεία καταγραφής infostealer ή παραβιάσεις δεδομένων. Για το API απαιτείται το προσωπικό token που συνοδεύει ένα πρόγραμμα επί πληρωμή, το οποίο αποστέλλεται ως `Authorization: Bearer <token>`.
+
+## <span class="translation-source-anchor" id="breach-house-34"></span>[Οίκος Παραβιάσεων](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Αναζητήστε αναρτήσεις σχετικά με ransomware και παραβιάσεις δεδομένων, που συλλέγονται από ιστότοπους διαρροών, μαζί με την πηγή και την ημερομηνία εντοπισμού κάθε ανάρτησης. Η πρόσβαση στο API περιλαμβάνεται στο πρόγραμμα Professional· το token τοποθετείται στο `Authorization: Bearer <token>` ή στην κεφαλίδα `X-API-Key`.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Ανάκτηση γεωεντοπισμού IP, κέντρου δεδομένων, ASN, διακομιστή μεσολάβησης/VPN και συναφών πεδίων εμπλουτισμού. Τα όρια χρήσης εξαρτώνται από το τρέχον πρόγραμμα.
@@ -159,5 +167,7 @@
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [Εύρεση υποτομέων NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [Τεκμηρίωση API NetAPI](https://netapi.com/help/api/)
+- [33] [Έχει υποκλαπεί ο κωδικός μου; API](https://haveibeenransom.com/howapi)
+- [34] [Τεκμηρίωση API του Breach House](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
