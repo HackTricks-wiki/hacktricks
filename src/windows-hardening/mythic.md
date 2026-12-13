@@ -184,7 +184,7 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 
 ### <span class="translation-source-anchor" id="common-actions"></span>常见操作
 
-- `cat`：打印文件内容
+- `cat`：输出文件内容
 - `cd`：更改当前工作目录
 - `cp`：将文件从一个位置复制到另一个位置
 - `ls`：列出当前目录或指定路径中的文件和目录
@@ -366,6 +366,28 @@ Poseidon 是一个用 Go 编写的代理，可编译为 **Linux 和 macOS** 可�
 - `run`：从磁盘运行命令并传入参数，从而在目标系统上执行二进制文件或脚本。
 - `pty`：打开交互式 PTY，从而直接与目标系统上的 shell 交互。
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage：通过 Mythic 进行监督式任务执行
+
+[Sage](https://github.com/MythicAgents/sage) 是 Mythic 聊天容器，而非植入程序或初始访问工具。它需要 Mythic v4.0.15 或更高版本，以及模型提供商凭据或兼容 OpenAI 的端点。目标操作还需要一个在线的载荷回连。从 Mythic 目录安装 Sage，使用 `Sage` 模型创建聊天频道，并配置其模型和凭据。先使用只读的 `conversation` 模式；准备好批准任务后，再切换到 `supervised` 模式。<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+对于经授权、以目标为导向的 AD 操作，请按以下工作流执行：<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. 确认预期的回连处于在线状态。如果 Sage 需要查询[攻击路径](active-directory-methodology/bloodhound.md)，请连接 BloodHound；监督式聊天无需连接它也能运行。`collect-graph` 功能通过回连收集目录数据并将其导入 BloodHound，但自动收集需要受支持的载荷配置文件。文档列出的配置文件为 Apollo 和 Merlin；只有 Apollo 经过在线验证。
+2. 将频道设为 `supervised`，并使用 `/goal <scoped objective>` 在多个请求间保留目标。对于直接任务，请在 Mythic 审批卡片上检查回连、命令和参数。功能卡片可能会批准多个底层 Mythic 任务，因此接受前请检查其范围。拒绝会跳过该操作；回复则会为新的提案提供指引。
+3. 每完成一次跳转后检查 `/state`。只有在验证器能够将某项功能与 Mythic 任务输出、文件、凭据或回连记录，或载荷收集的 BloodHound 数据关联起来时，Sage 才会将其记录为已达成。待处理的条目不能满足后续功能的前置条件。如果已批准的任务在等待期限内仍未收到已确认的输出，请先检查其 Mythic 任务 ID，再批准重试；结果仍属未知。
+
+Sage 会从 Mythic 发现已安装的代理及其命令架构，因此直接任务不需要固定的载荷。它会根据回连已加载的命令及参数架构检查拟议命令。自动化功能仍依赖特定载荷的适配器；发现某个命令并不代表每项功能都能与该代理配合使用。<sup>[[9]](#references)[[10]](#references)</sup> 架构或已注册文件绑定发生变化时，直接任务将停止，等待重新审批。通道令牌还需要匹配的 Mythic 作用域（例如，执行任务需要 `task.write`），否则该受保护工具会被禁用。<sup>[[9]](#references)[[11]](#references)</sup>
+
+Sage 的能力层会根据观察到的 Mythic 和 BloodHound 状态选择操作，并且仅在验证后记录效果。其 `gpo-controlled-system-exec`、`adcs-esc-certificate-enroll` 和 `dcsync-account` 能力仍要求具备相关访问权限；它们不能取代底层的 [GPO 滥用](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo)、[AD CS](active-directory-methodology/ad-certificates.md) 或 [DCSync](active-directory-methodology/dcsync.md) 前提条件。<sup>[[9]](#references)[[11]](#references)</sup>
+
+对于由工具支持的操作，请将已批准的二进制文件放入 Sage 的 `Payload_Type/sage/tools/` 暂存目录。`/tools staged` 会列出可用文件。在监督模式下，Sage 可以使用 `file.write` 将缺失文件暂存到 Mythic 的行动文件存储区，无需单独的审批卡；这不会将文件上传到回连端，也不会在目标上执行文件。后续的回连任务仍需审批。<sup>[[9]](#references)[[11]](#references)</sup>
+
+`auto` 模式会取消逐项操作审批，且仅在 GOAD 实验环境中进行过测试。在 `supervised` 模式下，通道目标**不会**取消审批。<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Mythic 社区代理功能矩阵](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -376,5 +398,6 @@ Poseidon 是一个用 Go 编写的代理，可编译为 **Linux 和 macOS** 可�
 - [6] [利用 Mythic 的隐藏功能改进红队行动：浏览器脚本](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts：Multi_Trojan_Mythic YARA 规则](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [从分叉到框架：修改 Apollo 让我们对代理入侵有何认识](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Sage 自述文件](https://github.com/MythicAgents/sage)
+- [10] [Sage：融入 Mythic 的假设失陷行动 AI](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Sage 工具和能力参考](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
