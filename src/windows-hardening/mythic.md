@@ -52,7 +52,7 @@ Các hồ sơ cần lưu ý hiện nay đối với người vận hành:
 - [`httpx`](https://github.com/MythicC2Profiles/httpx): lưu lượng HTTP linh hoạt hơn với nhiều miền callback, chuyển đổi dự phòng/luân phiên vòng tròn, tiêu đề/tham số truy vấn tùy chỉnh và các phép biến đổi thông điệp (`base64`, `base64url`, `xor`, `netbios`, `prepend`, `append`) được đặt trong cookie, tiêu đề, tham số truy vấn hoặc nội dung.
 - [`dynamichttp`](https://github.com/MythicC2Profiles/dynamichttp): định hình thông điệp HTTP dựa trên JSON/TOML khi hồ sơ `http` tĩnh quá dễ bị nhận diện.
 
-### <span class="translation-source-anchor" id="ghi-chú-về-nền-tảng-hiện-tại"></span><span class="translation-source-anchor" id="current-platform-notes"></span>Ghi chú hiện tại về nền tảng
+### <span class="translation-source-anchor" id="current-platform-notes"></span>Ghi chú hiện tại về nền tảng
 
 - Nhiều agent và profile công khai hiện được cài đặt bằng các image container từ xa dựng sẵn.
   Nếu bạn fork một thành phần hoặc vá cục bộ mà Mythic vẫn dùng hành vi cũ
@@ -93,7 +93,7 @@ Các hồ sơ cần lưu ý hiện nay đối với người vận hành:
    tự thực hiện các lần kết nối định kỳ, `get_delegate_tasks=false` sẽ ngăn
    agent cha vô tình lấy các tác vụ đang chờ trong hàng đợi của callback bên trong.
 
-### <span class="translation-source-anchor" id="wrapper-payload"></span><span class="translation-source-anchor" id="wrapper-payloads"></span>Payload bọc
+### <span class="translation-source-anchor" id="wrapper-payloads"></span>Payload bọc
 
 Payload bọc cho phép bạn giữ nguyên logic agent trong khi thay đổi cách biểu diễn trên đĩa của payload được chuyển giao hoặc lưu trữ.
 
@@ -110,7 +110,7 @@ Cài đặt bằng lệnh:
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="ghi-chú-về-buildprofile-hiện-tại"></span><span class="translation-source-anchor" id="current-buildprofile-notes"></span>Ghi chú hiện tại về bản dựng/profile
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Ghi chú về bản dựng/cấu hình hiện tại
 
 - Apollo hiện có thể tạo payload `WinExe`, `Shellcode`, `Service` và `Source`.
 - Các profile Apollo thường được sử dụng là `http`, `httpx`, `smb`, `tcp` và `websocket`.
@@ -136,17 +136,17 @@ Cài đặt bằng lệnh:
   `rundll32.exe` trần, đây là một trong những thay đổi dễ thực hiện nhất ở phía Apollo
   trước khi chạy các tác vụ nặng về assembly/PowerShell.
 
-### <span class="translation-source-anchor" id="quy-trình-build-agent-net-có-xét-đến-khả-năng-phát-hiện"></span><span class="translation-source-anchor" id="detection-aware-net-agent-build-pipeline"></span>Quy trình xây dựng agent .NET có cân nhắc khả năng phát hiện
+### <span class="translation-source-anchor" id="detection-aware-net-agent-build-pipeline"></span>Quy trình xây dựng agent .NET có cân nhắc khả năng phát hiện
 
 Một nhánh Apollo có cân nhắc khả năng phát hiện nên được xem là **vấn đề của toàn bộ hệ thống xây dựng**, chứ không phải chỉ là bước `obfuscate.exe` cuối cùng. Nghiên cứu tình huống này bổ sung cho [phương pháp né tránh AV](av-bypass.md) tổng quát và các [công cụ kiểm tra .NET](../reversing/reversing-tools-basic-methods/README.md): những thay đổi đối với mã định danh trên đường truyền, siêu dữ liệu IL, cách đóng gói phụ thuộc, phản chiếu và các tác vụ được biên dịch động tạo thành một ranh giới tương thích duy nhất.<sup>[[8]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="biến-đổi-protocol-có-xét-đến-yara"></span><span class="translation-source-anchor" id="yara-aware-protocol-mutation"></span>Thay đổi giao thức có xét đến YARA
+#### <span class="translation-source-anchor" id="yara-aware-protocol-mutation"></span>Thay đổi giao thức có xét đến YARA
 
 Kiểm tra các quy tắc công khai dành cho tệp/bộ nhớ trước khi thay đổi mã. Ví dụ, quy tắc `Multi_Trojan_Mythic_4beb7e17` của Elastic sẽ khớp khi có bất kỳ **7 trong số 11** chuỗi JSON/hành động của Mythic, bao gồm `task_id`, `post_response`, `c2_profile`, `get_tasking` và `get_delegate_tasks`. Đổi tên đủ trường có thể vượt qua ngưỡng đó, nhưng đây là các giá trị giao thức chứ không phải ký hiệu trang trí: agent và phần triển khai máy chủ/profile tương ứng phải được thay đổi đồng bộ.<sup>[[7]](#references)[[8]](#references)</sup>
 
 Việc này chỉ loại bỏ một tập hợp tính năng tĩnh. Nhịp độ check-in, cấu trúc thông điệp, luồng tác vụ/phản hồi và quá trình tái dựng chuỗi lúc chạy vẫn có thể là dấu hiệu hành vi hoặc bộ nhớ; do đó, hãy xác thực cả tạo tác đã dựng lẫn một callback đã chạy thử, thay vì coi kết quả quét chuỗi sạch là thành công.<sup>[[8]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="merge-trước-khi-áp-dụng-các-phép-biến-đổi-toàn-cục"></span><span class="translation-source-anchor" id="merge-before-applying-global-transforms"></span>Gộp trước khi áp dụng các phép biến đổi toàn cục
+#### <span class="translation-source-anchor" id="merge-before-applying-global-transforms"></span>Gộp trước khi áp dụng các phép biến đổi toàn cục
 
 Nhúng tài nguyên bằng các công cụ như Costura sẽ giữ các assembly đi kèm dưới dạng tài nguyên nén. Do đó, trình làm rối mã chỉ duyệt mô-đun bên ngoài sẽ bỏ sót tên kiểu và siêu dữ liệu của chúng; ngược lại, làm rối riêng từng DLL có thể gán các tên không tương thích cho những hợp đồng giữa các assembly. Trước tiên, hãy gộp đầu ra bản dựng ở cấp IL (ví dụ bằng [ILRepack](https://github.com/gluck/il-repack)), sau đó áp dụng một ánh xạ đổi tên duy nhất cho mô-đun kết quả.<sup>[[8]](#references)</sup>
 
@@ -160,7 +160,7 @@ agent.exe + dependency DLLs
 
 Một lượt xử lý tùy chỉnh có thể dùng [dnlib](https://github.com/0xd4d/dnlib) để biến đổi IL/siêu dữ liệu được quản lý và [AsmResolver](https://github.com/Washi1337/AsmResolver) để vá PE/tài nguyên sau khi ghi. Trong nghiên cứu tình huống, các lệnh `ldstr` đủ điều kiện được chuyển thành các lời gọi giải mã/giải mã hóa bằng khóa số nguyên, dựa trên khóa XOR cuộn 16 byte mới; trong khi đó, các ký hiệu và không gian tên được ánh xạ sang những tên kiểu doanh nghiệp có vẻ hợp lý thay vì các định danh tuần tự ngắn. Các lượt xử lý khác xóa một số thuộc tính trình biên dịch/trình gỡ lỗi, loại bỏ tham chiếu đến trình gộp/nhúng, đổi tên tài nguyên và vá thông tin phiên bản. Tạo lại hạt giống cho tên, mã chết và vật liệu mã hóa ở mỗi lần dựng độc lập: thay đổi bản mã sẽ loại bỏ các byte ổn định, nhưng một trình giải mã ổn định hoặc mẫu biến đổi dễ nhận biết tự nó đã là một dấu hiệu nhận diện.<sup>[[8]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="giữ-đồng-bộ-các-task-động-với-payload"></span><span class="translation-source-anchor" id="keep-dynamic-tasks-synchronized-with-the-payload"></span>Đồng bộ các tác vụ động với payload
+#### <span class="translation-source-anchor" id="keep-dynamic-tasks-synchronized-with-the-payload"></span>Đồng bộ các tác vụ động với payload
 
 Apollo có thể biên dịch mã nguồn tác vụ ở phía máy chủ, gửi byte DLL và nạp chúng bằng `Assembly.Load()`. Khi các kiểu công khai của agent cơ sở đã được đổi tên, những tác vụ biên dịch sau đó dựa trên API gốc sẽ không còn phân giải được. Hãy coi ánh xạ đổi tên đã xuất ra là một cấu phần ABI dành riêng cho payload:<sup>[[8]](#references)</sup>
 
@@ -171,7 +171,7 @@ Apollo có thể biên dịch mã nguồn tác vụ ở phía máy chủ, gửi 
 
 Thay thế toàn cục một cách mù quáng là không an toàn vì một định danh cũng có thể xuất hiện trong chuỗi, khai báo biến cục bộ, truy cập thành viên, kiểu của framework hoặc không gian tên không liên quan. Nếu vẫn giữ lại trình viết lại văn bản/regex, hãy bảo vệ rõ ràng các ngữ cảnh đó và kiểm thử hồi quy mỗi khi lược đồ ánh xạ hoặc lượt đổi tên thay đổi.<sup>[[8]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="không-phụ-thuộc-namespace-trong-các-contract-reflection"></span><span class="translation-source-anchor" id="make-reflection-contracts-namespace-independent"></span>Không phụ thuộc vào không gian tên trong các hợp đồng reflection
+#### <span class="translation-source-anchor" id="make-reflection-contracts-namespace-independent"></span>Không phụ thuộc vào không gian tên trong các hợp đồng reflection
 
 Mã khám phá kiểm tra `t.FullName.StartsWith("Tasks.")` khiến không gian tên trở thành yếu tố bắt buộc và sẽ lỗi sau khi ánh xạ lại không gian tên. Thay vào đó, hãy khám phá dựa trên một quan hệ kiểu ổn định, đồng thời giữ nguyên tên lớp lệnh nếu cơ chế điều phối vẫn dùng `t.Name`:<sup>[[8]](#references)</sup>
 
@@ -187,7 +187,7 @@ Duy trì danh sách cho phép tường minh gồm các tên hiển thị qua ref
 
 Agent này có rất nhiều lệnh, khiến nó rất giống Beacon của Cobalt Strike nhưng có thêm một số tính năng. Trong số đó, agent hỗ trợ:
 
-### <span class="translation-source-anchor" id="các-thao-tác-thông-dụng"></span><span class="translation-source-anchor" id="common-actions"></span>Các hành động phổ biến
+### <span class="translation-source-anchor" id="common-actions"></span>Các thao tác thường dùng
 
 - `cat`: In nội dung của một tệp
 - `cd`: Thay đổi thư mục làm việc hiện tại
@@ -198,7 +198,7 @@ Agent này có rất nhiều lệnh, khiến nó rất giống Beacon của Coba
 - `pwd`: In thư mục làm việc hiện tại
 - `ps`: Liệt kê các tiến trình đang chạy trên hệ thống mục tiêu (kèm thông tin bổ sung)
 - `jobs`: Liệt kê tất cả tác vụ đang chạy liên quan đến các tác vụ thực thi kéo dài
-- `download`: Tải tệp từ hệ thống mục tiêu xuống máy cục bộ
+- `download`: Tải tệp từ hệ thống mục tiêu về máy cục bộ
 - `upload`: Tải tệp từ máy cục bộ lên hệ thống mục tiêu
 - `reg_query`: Truy vấn các khóa và giá trị registry trên hệ thống mục tiêu
 - `reg_write_value`: Ghi giá trị mới vào khóa registry được chỉ định
@@ -219,7 +219,7 @@ Agent này có rất nhiều lệnh, khiến nó rất giống Beacon của Coba
 - `dcsync`: Đồng bộ hóa khóa Kerberos của người dùng sang máy cục bộ, cho phép bẻ khóa mật khẩu ngoại tuyến hoặc thực hiện các cuộc tấn công khác
 - `ticket_cache_add`: Thêm vé Kerberos vào phiên đăng nhập hiện tại hoặc một phiên được chỉ định, cho phép tái sử dụng vé hoặc mạo danh
 
-### <span class="translation-source-anchor" id="thực-thi-process"></span><span class="translation-source-anchor" id="process-execution"></span>Thực thi tiến trình
+### <span class="translation-source-anchor" id="process-execution"></span>Thực thi tiến trình
 
 - `assembly_inject`: Cho phép chèn trình tải assembly .NET vào một tiến trình từ xa
 - `blockdlls`: Chặn các DLL không được Microsoft ký tải vào các tác vụ hậu khai thác
@@ -265,7 +265,7 @@ Sau khi một mô-đun được nạp, nó sẽ xuất hiện trong danh sách n
  đối số so với các bản dựng rất cũ thời 2.3.1, vì vậy BOF lỗi thời hoặc
  bộ sưu tập cũ có thể bị lỗi chỉ vì kỳ vọng về cách đóng gói dữ liệu đã thay đổi.
 
-### <span class="translation-source-anchor" id="thực-thi-powershell-và-scripting"></span><span class="translation-source-anchor" id="powershell--scripting-execution"></span>Thực thi PowerShell và tập lệnh
+### <span class="translation-source-anchor" id="powershell--scripting-execution"></span>Thực thi PowerShell và tập lệnh
 
 - `powershell_import`: Nhập tập lệnh PowerShell (.ps1) mới vào bộ nhớ đệm của tác nhân để thực thi sau này
 - `powershell`: Thực thi lệnh PowerShell trong ngữ cảnh của tác nhân, hỗ trợ tập lệnh nâng cao và tự động hóa
@@ -289,7 +289,7 @@ Sau khi một mô-đun được nạp, nó sẽ xuất hiện trong danh sách n
 
 Để biết các nguyên hàm thực thi WMI cấp thấp được dùng bên dưới `jump_wmi` hoặc `wmiexecute`, hãy xem [WmiExec](lateral-movement/wmiexec.md). Để biết các kiểu pivot rộng hơn, hãy xem [Tunneling and Port Forwarding](../generic-hacking/tunneling-and-port-forwarding.md).
 
-### <span class="translation-source-anchor" id="các-command-khác"></span><span class="translation-source-anchor" id="miscellaneous-commands"></span>Lệnh khác
+### <span class="translation-source-anchor" id="miscellaneous-commands"></span>Lệnh khác
 - `help`: Hiển thị thông tin chi tiết về các lệnh cụ thể hoặc thông tin chung về tất cả lệnh hiện có trong agent.
 - `clear`: Đánh dấu các tác vụ là 'đã xóa' để agent không thể nhận chúng. Bạn có thể chỉ định `all` để xóa tất cả tác vụ hoặc `task Num` để xóa một tác vụ cụ thể.  
 
@@ -302,7 +302,7 @@ Poseidon là một agent viết bằng Golang, biên dịch thành tệp thực 
 ./mythic-cli install github https://github.com/MythicAgents/poseidon.git
 ```
 
-### <span class="translation-source-anchor" id="ghi-chú-về-buildprofile-hiện-tại-1"></span><span class="translation-source-anchor" id="current-buildprofile-notes-1"></span>Ghi chú về bản dựng/cấu hình hiện tại
+### <span class="translation-source-anchor" id="current-buildprofile-notes-1"></span>Ghi chú về bản dựng/cấu hình hiện tại
 
 - Các bản dựng Poseidon hiện tại nhắm đến Linux và macOS trên cả `x86_64` lẫn `arm64`.
 - Các định dạng đầu ra được hỗ trợ gồm tệp thực thi gốc và các đầu ra kiểu thư viện dùng chung như `dylib` và `so`.
@@ -345,7 +345,7 @@ Khi dùng trên Linux hoặc macOS, nó có một số lệnh thú vị:
 - `triagedirectory`: Tìm các tệp đáng chú ý trong thư mục trên máy chủ, chẳng hạn như tệp nhạy cảm hoặc thông tin xác thực.
 - `getenv`: Lấy tất cả biến môi trường hiện tại.
 
-### <span class="translation-source-anchor" id="tradecraft-dành-riêng-cho-macos"></span><span class="translation-source-anchor" id="macos-specific-tradecraft"></span>Kỹ thuật khai thác hậu xâm nhập dành riêng cho macOS
+### <span class="translation-source-anchor" id="macos-specific-tradecraft"></span>Kỹ thuật khai thác hậu xâm nhập dành riêng cho macOS
 
 - `jxa`: Thực thi JavaScript for Automation trong bộ nhớ thông qua `OSAScript`, rất hữu ích cho hoạt động khai thác hậu xâm nhập trên macOS bằng công cụ gốc mà không cần thả các tệp tập lệnh riêng.
 - `clipboard_monitor`: Thăm dò bảng nhớ tạm và báo các thay đổi về Mythic,
@@ -365,11 +365,33 @@ Khi dùng trên Linux hoặc macOS, nó có một số lệnh thú vị:
 - `socks`: Khởi động hoặc dừng proxy SOCKS5 trên mạng mục tiêu, cho phép tạo đường hầm lưu lượng qua máy chủ bị xâm nhập. Tương thích với các công cụ như proxychains.
 - `portscan`: Quét (các) máy chủ để tìm cổng đang mở, hữu ích trong việc xác định mục tiêu tiềm năng cho hoạt động di chuyển ngang hoặc các cuộc tấn công tiếp theo.
 
-### <span class="translation-source-anchor" id="thực-thi-process-1"></span><span class="translation-source-anchor" id="process-execution-1"></span>Thực thi tiến trình
+### <span class="translation-source-anchor" id="process-execution-1"></span>Thực thi tiến trình
 
 - `shell`: Thực thi một lệnh shell duy nhất thông qua /bin/sh, cho phép thực thi trực tiếp các lệnh trên hệ thống đích.
 - `run`: Thực thi một lệnh từ đĩa cùng các đối số, cho phép chạy tệp nhị phân hoặc tập lệnh trên hệ thống đích.
 - `pty`: Mở một PTY tương tác, cho phép tương tác trực tiếp với shell trên hệ thống đích.
+
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: giao nhiệm vụ có giám sát thông qua Mythic
+
+[Sage](https://github.com/MythicAgents/sage) là một vùng chứa trò chuyện của Mythic, không phải implant hay công cụ truy cập ban đầu. Sage yêu cầu Mythic phiên bản 4.0.15 trở lên và thông tin xác thực của nhà cung cấp mô hình hoặc một điểm cuối tương thích với OpenAI. Các hành động trên mục tiêu cũng yêu cầu một callback payload đang hoạt động. Cài đặt Sage từ thư mục Mythic, tạo kênh trò chuyện với mô hình `Sage` và cấu hình mô hình cùng thông tin xác thực. Bắt đầu ở chế độ `conversation` chỉ đọc; chỉ chuyển sang `supervised` khi sẵn sàng phê duyệt việc giao nhiệm vụ.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+Đối với một chiến dịch AD được ủy quyền và hướng đến mục tiêu cụ thể, hãy sử dụng quy trình sau:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Xác nhận callback dự kiến đang hoạt động. Kết nối BloodHound nếu Sage cần truy vấn [đường tấn công](active-directory-methodology/bloodhound.md); trò chuyện có giám sát vẫn có thể chạy mà không cần kết nối này. Khả năng `collect-graph` thu thập dữ liệu thư mục thông qua callback rồi nhập dữ liệu vào BloodHound, nhưng hoạt động thu thập tự động cần một cấu hình payload được hỗ trợ. Các cấu hình được ghi nhận là Apollo và Merlin; chỉ Apollo đã được xác nhận hoạt động thực tế.
+2. Đặt kênh ở chế độ `supervised` và dùng `/goal <scoped objective>` để duy trì mục tiêu qua nhiều yêu cầu. Đối với một tác vụ trực tiếp, hãy xem lại callback, lệnh và các đối số trên thẻ phê duyệt Mythic của tác vụ đó. Một thẻ khả năng có thể phê duyệt nhiều tác vụ Mythic bên dưới, vì vậy hãy kiểm tra phạm vi trước khi chấp thuận. Chọn Từ chối để bỏ qua hành động đó; chọn Phản hồi để đưa ra hướng dẫn cho một đề xuất mới.
+3. Kiểm tra `/state` sau mỗi bước. Sage chỉ ghi nhận một khả năng là đã đạt được khi bộ xác minh có thể liên kết khả năng đó với đầu ra tác vụ Mythic, tệp, thông tin xác thực hoặc bản ghi callback, hay dữ liệu BloodHound do payload thu thập. Một hàng đang chờ không đáp ứng điều kiện tiên quyết của khả năng tiếp theo. Nếu một tác vụ đã được phê duyệt chạm thời hạn chờ mà vẫn chưa xác nhận được đầu ra, hãy kiểm tra ID tác vụ Mythic trước khi phê duyệt thử lại; kết quả vẫn chưa rõ.
+
+Sage phát hiện các tác nhân đã cài đặt và lược đồ lệnh của chúng từ Mythic, thay vì yêu cầu một payload cố định cho các tác vụ trực tiếp. Sage kiểm tra lệnh được đề xuất dựa trên các lệnh đã tải của callback và lược đồ tham số. Các khả năng tự động vẫn phụ thuộc vào bộ điều hợp dành riêng cho từng payload; việc phát hiện một lệnh không chứng minh rằng mọi khả năng đều hoạt động với tác nhân đó.<sup>[[9]](#references)[[10]](#references)</sup> Lược đồ hoặc liên kết tệp đã đăng ký thay đổi sẽ khiến tác vụ trực tiếp phải được phê duyệt lại. Mã thông báo kênh cũng cần có phạm vi Mythic tương ứng (ví dụ: `task.write` để giao tác vụ), nếu không công cụ được bảo vệ đó sẽ bị vô hiệu hóa.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Lớp năng lực của Sage chọn hành động dựa trên trạng thái Mythic và BloodHound đã quan sát, đồng thời chỉ ghi nhận tác động sau khi xác minh. Các năng lực `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` và `dcsync-account` vẫn yêu cầu quyền truy cập phù hợp; chúng không thay thế các điều kiện tiên quyết của [lạm dụng GPO](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md) hay [DCSync](active-directory-methodology/dcsync.md).<sup>[[9]](#references)[[11]](#references)</sup>
+
+Đối với các hành động được công cụ hỗ trợ, hãy đặt tệp nhị phân đã được phê duyệt vào thư mục thả của Sage tại `Payload_Type/sage/tools/`. `/tools staged` liệt kê các tệp hiện có. Ở chế độ giám sát, Sage có thể đưa một tệp còn thiếu vào kho lưu trữ tệp vận hành của Mythic bằng `file.write` mà không cần thẻ phê duyệt riêng; thao tác này không tải tệp lên một callback hay thực thi tệp trên mục tiêu. Tác vụ callback về sau cần được phê duyệt.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Chế độ `auto` loại bỏ yêu cầu phê duyệt cho từng hành động và mới chỉ được thử nghiệm trong phòng lab GOAD. Mục tiêu kênh ở chế độ `supervised` **không** loại bỏ các yêu cầu phê duyệt.<sup>[[9]](#references)[[10]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
@@ -381,5 +403,6 @@ Khi dùng trên Linux hoặc macOS, nó có một số lệnh thú vị:
 - [6] [Chuyển đổi hoạt động Red Team với những tính năng ẩn của Mythic: Tập lệnh trình duyệt](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: Quy tắc YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Từ bản fork đến framework: Những gì chúng tôi học được về xâm nhập agent khi chỉnh sửa Apollo](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Tệp README của Sage](https://github.com/MythicAgents/sage)
+- [10] [Sage: AI cho hoạt động giả định bị xâm nhập, tích hợp trong Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Tài liệu tham khảo về công cụ và năng lực của Sage](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
