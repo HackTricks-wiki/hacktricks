@@ -108,6 +108,14 @@ Fournissait des données d’analyse d’Internet, d’exposition et de veille s
 
 Vérifiez si une adresse e-mail ou un domaine vérifié apparaît dans des fuites de données connues. Le service distinct Pwned Passwords vérifie les empreintes de mots de passe à l’aide d’un préfixe ; il ne révèle **pas** les mots de passe en clair.
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[Ai-je été victime d’une rançonlogiciel ?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Vérifiez si une adresse e-mail, un numéro de téléphone, un nom d’utilisateur ou un domaine apparaît dans des données de fuite de rançongiciels, des journaux de logiciels voleurs d’informations ou des violations de données. L’API nécessite le jeton personnel fourni avec un forfait payant, transmis sous la forme `Authorization: Bearer <token>`.
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Recherchez des publications sur les rançongiciels et les violations de données recueillies sur des sites de fuite, avec la source et la date de découverte de chaque publication. L’accès à l’API est inclus dans le forfait Professional ; le jeton se place dans `Authorization: Bearer <token>` ou dans l’en-tête `X-API-Key`.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Récupérez la géolocalisation IP, les données sur les centres de données, l’ASN, les proxys/VPN et les champs d’enrichissement associés. Les quotas dépendent de l’offre en vigueur.
@@ -159,5 +167,7 @@ Recherchez un domaine (bureau d’enregistrement, dates d’enregistrement et d�
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [Outil de recherche de sous-domaines NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [Documentation de l’API NetAPI](https://netapi.com/help/api/)
+- [33] [Ai-je été rançonné ? API](https://haveibeenransom.com/howapi)
+- [34] [Documentation de l’API Breach House](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
