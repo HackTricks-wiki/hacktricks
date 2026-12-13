@@ -107,7 +107,7 @@ Apollo, SpecterOps eğitim programlarında kullanılmak üzere tasarlanmış, 4.
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Güncel derleme/profil notları
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Geçerli derleme/profil notları
 
 - Apollo şu anda `WinExe`, `Shellcode`, `Service` ve `Source` yükleri üretebilir.
 - Sık kullanılan Apollo profilleri `http`, `httpx`, `smb`, `tcp` ve `websocket` şeklindedir.
@@ -187,14 +187,14 @@ Bu aracının çok sayıda komutu var; bu açıdan bazı ek özellikleriyle Coba
 
 - `cat`: Bir dosyanın içeriğini yazdırır
 - `cd`: Geçerli çalışma dizinini değiştirir
-- `cp`: Bir dosyayı bir konumdan başka bir konuma kopyalar
+- `cp`: Bir dosyayı bir konumdan diğerine kopyala
 - `ls`: Geçerli dizindeki veya belirtilen yoldaki dosya ve dizinleri listeler
 - `ifconfig`: Ağ bağdaştırıcılarını ve arayüzlerini görüntüler
 - `netstat`: TCP ve UDP bağlantı bilgilerini görüntüler
 - `pwd`: Geçerli çalışma dizinini yazdırır
 - `ps`: Hedef sistemde çalışan süreçleri listeler (ek bilgilerle birlikte)
 - `jobs`: Uzun süre çalışan görevlerle ilişkili tüm çalışan işleri listeler
-- `download`: Hedef sistemdeki bir dosyayı yerel makineye indirir
+- `download`: Hedef sistemden yerel makineye bir dosya indir
 - `upload`: Yerel makinedeki bir dosyayı hedef sisteme yükler
 - `reg_query`: Hedef sistemdeki kayıt defteri anahtarlarını ve değerlerini sorgular
 - `reg_write_value`: Belirtilen bir kayıt defteri anahtarına yeni bir değer yazar
@@ -215,7 +215,7 @@ Bu aracının çok sayıda komutu var; bu açıdan bazı ek özellikleriyle Coba
 - `dcsync`: Kullanıcının Kerberos anahtarlarını yerel makineyle eşitleyerek çevrimdışı parola kırma veya başka saldırılar yapılmasını sağlar
 - `ticket_cache_add`: Kerberos biletini geçerli oturum açma oturumuna veya belirtilen bir oturuma ekleyerek biletin yeniden kullanılmasını ya da kimliğe bürünülmesini sağlar
 
-### <span class="translation-source-anchor" id="process-execution"></span>İşlem yürütme
+### <span class="translation-source-anchor" id="process-execution"></span>Süreç yürütme
 
 - `assembly_inject`: Uzak bir işleme .NET derleme yükleyicisi enjekte etmeyi sağlar
 - `blockdlls`: Microsoft tarafından imzalanmamış DLL'lerin istismar sonrası görevler için yüklenmesini engeller
@@ -236,7 +236,7 @@ Bu aracının çok sayıda komutu var; bu açıdan bazı ek özellikleriyle Coba
 - `spawn`: Belirtilen yürütülebilir dosyada yeni bir aracı oturumu başlatarak kabuk kodunun yeni bir işlemde yürütülmesini sağlar
 - `spawnto_x64` ve `spawnto_x86`: İstismar sonrası görevlerde kullanılan varsayılan ikili dosyayı, parametresiz kullanıldığında çok fazla iz bırakan `rundll32.exe` yerine belirtilen bir yolla değiştirir.
 
-### Mythic Forge
+### <span class="translation-source-anchor" id="mythic-forge"></span>Mitik Forge
 
 Bu özellik, hedef sistemde yürütülebilen önceden derlenmiş yük ve araçlardan oluşan bir depo olan Mythic Forge'dan **COFF/BOF dosyaları yüklemenizi** sağlar. Yüklenebilen tüm komutlarla, bunları BOF olarak geçerli aracı işleminde yürüterek yaygın işlemleri gerçekleştirmek mümkün olacaktır (genellikle ayrı bir işlem başlatmaya kıyasla daha iyi OPSEC sağlar).
 
@@ -365,6 +365,28 @@ Linux veya macOS'ta kullanıldığında bazı ilginç komutları vardır:
 - `run`: Hedef sistemde ikili dosyaların veya betiklerin yürütülmesine olanak tanıyarak diskten bir komutu bağımsız değişkenleriyle birlikte yürütür.
 - `pty`: Hedef sistemdeki kabukla doğrudan etkileşime olanak tanıyan etkileşimli bir PTY açar.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: Mythic üzerinden denetimli görev yürütme
+
+[Sage](https://github.com/MythicAgents/sage), bir Mythic sohbet kapsayıcısıdır; implant veya ilk erişim aracı değildir. Mythic v4.0.15 veya sonraki bir sürümün yanı sıra model sağlayıcısı kimlik bilgileri ya da OpenAI uyumlu bir uç nokta gerektirir. Hedefte işlem yapmak için ayrıca etkin bir payload geri çağrısı gerekir. Sage'i Mythic dizininden yükleyin, `Sage` modeliyle bir sohbet kanalı oluşturun ve modelini ve kimlik bilgilerini yapılandırın. Salt okunur `conversation` modunda başlayın; görev yürütülmesini onaylamaya hazır olduğunuzda `supervised` moduna geçin.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+Yetkili ve hedef odaklı bir AD işlemi için şu iş akışını kullanın:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Amaçlanan geri çağrının etkin olduğunu doğrulayın. Sage'in [saldırı yollarını](active-directory-methodology/bloodhound.md) sorgulaması gerekiyorsa BloodHound'u bağlayın; denetimli sohbet onsuz da çalışabilir. `collect-graph` yeteneği, bir geri çağrı üzerinden dizin verilerini toplar ve BloodHound'a aktarır; ancak otomatik toplama, desteklenen bir payload profili gerektirir. Belgelenmiş profiller Apollo ve Merlin'dir; yalnızca Apollo'nun canlı ortamda çalıştığı doğrulanmıştır.
+2. Kanalı `supervised` olarak ayarlayın ve istekler arasında bir hedefi korumak için `/goal <scoped objective>` kullanın. Doğrudan bir görev için Mythic onay kartındaki geri çağrıyı, komutu ve bağımsız değişkenleri inceleyin. Bir yetenek kartı, temelindeki birden fazla Mythic görevini onaylayabilir; bu nedenle kabul etmeden önce kapsamını inceleyin. Reddet seçeneği bu eylemi atlar; Yanıtla seçeneği ise yeni bir öneri için yönlendirme sağlar.
+3. Her adımın ardından `/state` çıktısını inceleyin. Sage, bir doğrulayıcı bunu Mythic görev çıktısına, dosyalara, kimlik bilgilerine veya geri çağrı kayıtlarına ya da payload tarafından toplanan BloodHound verilerine bağlayabildiğinde bir yeteneğin tamamlandığını kaydeder. Beklemedeki bir satır, sonraki bir yeteneğin ön koşulunu karşılamaz. Onaylanan bir görev, doğrulanmış çıktı olmadan bekleme süresini aşarsa yeniden denemeyi onaylamadan önce Mythic görev kimliğini inceleyin; sonuç hâlâ bilinmiyor.
+
+Sage, doğrudan görevler için sabit bir payload gerektirmek yerine yüklü ajanları ve komut şemalarını Mythic'ten keşfeder. Önerilen komutu, geri çağrının yüklenmiş komutlarına ve parametre şemasına göre denetler. Otomatik yetenekler yine de payload'a özgü bağdaştırıcılara bağlıdır; bir komutun keşfedilmesi, her yeteneğin bu ajanla çalıştığını kanıtlamaz.<sup>[[9]](#references)[[10]](#references)</sup> Değişen bir şema veya kayıtlı dosya bağlaması, doğrudan görevi yeni bir onay alınana kadar durdurur. Kanal belirtecinin ayrıca eşleşen Mythic kapsamına da sahip olması gerekir (örneğin görev gönderme için `task.write`); aksi takdirde korumalı araç devre dışı kalır.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Sage'in yetenek katmanı, gözlemlenen Mythic ve BloodHound durumuna göre eylemleri seçer ve etkileri yalnızca doğrulama sonrasında kaydeder. `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` ve `dcsync-account` yetenekleri yine ilgili erişimi gerektirir; bunlar temel [GPO kötüye kullanımının](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo) yerini almaz, [AD CS](active-directory-methodology/ad-certificates.md) veya [DCSync](active-directory-methodology/dcsync.md) ön koşullarını da ortadan kaldırmaz.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Araç destekli eylemler için onaylı bir ikili dosyayı Sage'in `Payload_Type/sage/tools/` bırakma alanına yerleştirin. `/tools staged`, kullanılabilir dosyaları listeler. Denetimli modda Sage, ayrı bir onay kartı olmadan `file.write` ile eksik bir dosyayı Mythic'in operasyon dosya deposuna ekleyebilir; bu, dosyayı bir geri aramaya yüklemez veya bir hedefte çalıştırmaz. Daha sonraki bir geri arama görevi onay gerektirir.<sup>[[9]](#references)[[11]](#references)</sup>
+
+`auto` modu, her eylem için alınan onay gerekliliğini kaldırır ve yalnızca bir GOAD laboratuvarında denenmiştir. `supervised` modundaki bir kanal hedefi onay gerekliliklerini **kaldırmaz** .<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Mythic Topluluk Aracısı Özellik Matrisi](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -375,5 +397,6 @@ Linux veya macOS'ta kullanıldığında bazı ilginç komutları vardır:
 - [6] [Mythic'in Gizli Mücevherleriyle Kırmızı Takım Operasyonlarını Dönüştürmek: Tarayıcı Betikleme](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic koruma-artifaktları: Multi_Trojan_Mythic YARA kuralları](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Çatallamadan Çerçeveye: Apollo'yu Değiştirmek Bize Aracı Sızması Hakkında Ne Öğretti?](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Sage README](https://github.com/MythicAgents/sage)
+- [10] [Sage: Mythic'e Entegre Edilmiş, Varsayılan İhlal Operasyonları için Yapay Zekâ](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Sage araçları ve yetenekleri başvuru kaynağı](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
