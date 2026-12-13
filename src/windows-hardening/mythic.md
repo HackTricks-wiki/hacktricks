@@ -375,6 +375,26 @@ When used on Linux or macOS it has some interesting commands:
 - `run`: Execute a command from disk with arguments, allowing for the execution of binaries or scripts on the target system.
 - `pty`: Open up an interactive PTY, allowing for direct interaction with the shell on the target system.
 
+## Sage: supervised objective-driven tasking (Mythic v4)
+
+[Sage](https://github.com/MythicAgents/sage) is a Mythic v4 chat container, not an implant or an initial-access tool. It needs a live payload callback to act on a target. Install it from the Mythic directory, then create a chat channel with the `Sage` model and configure a supported model endpoint. Start in read-only `conversation` mode before changing the channel to `supervised` for tasking.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+For an authorized, objective-led AD operation, use this workflow:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Confirm the intended callback is live. Connect BloodHound if you want Sage to query [attack paths](active-directory-methodology/bloodhound.md) before proposing tasks; a supervised chat can run without it.
+2. Set the channel to `supervised` and use `/goal <scoped objective>` to keep an objective across requests. Review the selected callback, command and arguments on each Mythic approval card. Accepting a capability card can authorize several underlying Mythic tasks, so check its scope before accepting. Rejection skips the proposed action; a response supplies guidance for a new proposal.
+3. Inspect `/state` after each hop. Sage records an achieved capability only when its verifier can connect it to Mythic task output, files, credentials or callback records, or to payload-collected BloodHound data. If an approved task times out without confirmed output, inspect its Mythic task ID before approving a retry rather than assuming failure.
+
+Sage discovers installed agents and their command schemas from Mythic rather than requiring a fixed payload. It checks a proposed direct task against the callback's loaded commands and parameter schema.<sup>[[9]](#references)[[10]](#references)</sup> A changed schema or registered-file binding stops the task for a fresh approval. The channel token also needs the matching Mythic scope (`task.write` for tasking, for example), or that guarded tool is disabled.<sup>[[11]](#references)</sup>
+
+Sage's `collect-graph` capability ingests AD data into BloodHound. Its `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` and `dcsync-account` capabilities depend on proven access; they do not replace the underlying [GPO abuse](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md) or [DCSync](active-directory-methodology/dcsync.md) prerequisites and commands.<sup>[[10]](#references)[[11]](#references)</sup>
+
+For tool-backed actions, put an approved binary in Sage's `Payload_Type/sage/tools/` drop zone. `/tools staged` lists available files; Sage can upload a missing file to Mythic with `file.write`, then execute it through a callback as a separately approved task. Uploading it to Mythic is not itself target execution.<sup>[[11]](#references)</sup> `auto` mode removes per-action approval and has only been exercised in a GOAD lab; do not confuse it with an objective in a supervised channel.<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## References
 
 - [1] [Mythic Community Agent Feature Matrix](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -385,5 +405,8 @@ When used on Linux or macOS it has some interesting commands:
 - [6] [Transforming Red Team Ops with Mythic's Hidden Gems: Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: Multi_Trojan_Mythic YARA rules](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [From Fork to Framework: What Modifying Apollo Taught Us About Agent Invasion](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+- [9] [Sage README](https://github.com/MythicAgents/sage)
+- [10] [Sage: AI for Assumed-Breach Operations, Built Into Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Sage tools and capabilities reference](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
 
 {{#include ../banners/hacktricks-training.md}}
