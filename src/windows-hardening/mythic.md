@@ -110,7 +110,7 @@ Installeer dit met:
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Huidige notas oor bouweergawes/profiele
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Huidige bou-/profielaantekeninge
 
 - Apollo kan tans `WinExe`-, `Shellcode`-, `Service`- en `Source`-ladinge uitstuur.
 - Die Apollo-profiele wat die meeste gebruik word, is `http`, `httpx`, `smb`, `tcp` en `websocket`.
@@ -188,9 +188,9 @@ Handhaaf ’n uitdruklike toelaatlys van refleksiesigbare name, serialiseerderve
 
 Hierdie agent het baie opdragte wat dit baie soortgelyk aan Cobalt Strike se Beacon maak, met ’n paar ekstras. Dit ondersteun onder meer:
 
-### <span class="translation-source-anchor" id="common-actions"></span>Algemene aksies
+### <span class="translation-source-anchor" id="common-actions"></span>Algemene handelinge
 
-- `cat`: Druk die inhoud van ’n lêer af
+- `cat`: Druk die inhoud van 'n lêer af
 - `cd`: Verander die huidige werkgids
 - `cp`: Kopieer ’n lêer van een ligging na ’n ander
 - `ls`: Lys lêers en gidse in die huidige gids of gespesifiseerde pad
@@ -199,7 +199,7 @@ Hierdie agent het baie opdragte wat dit baie soortgelyk aan Cobalt Strike se Bea
 - `pwd`: Druk die huidige werkgids af
 - `ps`: Lys lopende prosesse op die teikenstelsel (met bykomende inligting)
 - `jobs`: Lys alle lopende take wat met langlopende taakuitvoering verband hou
-- `download`: Laai ’n lêer vanaf die teikenstelsel na die plaaslike masjien af
+- `download`: Laai ’n lêer van die teikenstelsel na die plaaslike masjien af
 - `upload`: Laai ’n lêer vanaf die plaaslike masjien na die teikenstelsel op
 - `reg_query`: Doen navraag oor registersleutels en -waardes op die teikenstelsel
 - `reg_write_value`: Skryf ’n nuwe waarde na ’n gespesifiseerde registersleutel
@@ -241,7 +241,7 @@ Hierdie agent het baie opdragte wat dit baie soortgelyk aan Cobalt Strike se Bea
 - `spawn`: Skep ’n nuwe agentsessie in die gespesifiseerde uitvoerbare lêer, sodat dopkode in ’n nuwe proses uitgevoer kan word
 - `spawnto_x64` en `spawnto_x86`: Verander die verstekbinêre lêer wat in na-uitbuitingsake gebruik word na ’n gespesifiseerde pad, eerder as om `rundll32.exe` sonder parameters te gebruik, wat baie opvallend is.
 
-### Mythic Forge
+### <span class="translation-source-anchor" id="mythic-forge"></span>Mitiese Smee
 
 Dit laat toe dat **COFF-/BOF-lêers gelaai word** vanaf die Mythic Forge, ’n bewaarplek van vooraf saamgestelde loonvragte en nutsmiddels wat op die teikenstelsel uitgevoer kan word. Met al die opdragte wat gelaai kan word, sal dit moontlik wees om algemene aksies uit te voer deur hulle as BOF’s in die huidige agentproses uit te voer (gewoonlik met beter OPSEC as wanneer ’n aparte proses begin word).
 
@@ -375,15 +375,38 @@ Wanneer dit op Linux of macOS gebruik word, het dit 'n paar interessante opdragt
 - `run`: Voer ’n opdrag vanaf skyf met argumente uit, wat die uitvoering van binaries of skrifte op die teikenstelsel moontlik maak.
 - `pty`: Maak ’n interaktiewe PTY oop, wat direkte interaksie met die dop op die teikenstelsel moontlik maak.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: taakuitvoering onder toesig deur Mythic
+
+[Sage](https://github.com/MythicAgents/sage) is ’n Mythic-kletshouer, nie ’n inplanting of ’n hulpmiddel vir aanvanklike toegang nie. Dit vereis Mythic v4.0.15 of later, en geloofsbriewe vir ’n modelverskaffer of ’n OpenAI-versoenbare eindpunt. Teikenaksies vereis ook ’n aktiewe terugbelverbinding van ’n loonvrag. Installeer Sage vanuit die Mythic-gids, skep ’n kletskanaal met die `Sage`-model en stel die model en geloofsbriewe op. Begin in die leesalleen-`conversation`-modus; skakel slegs oor na `supervised` wanneer jy gereed is om taakuitvoering goed te keur.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+Gebruik hierdie werkvloei vir ’n gemagtigde AD-operasie wat deur ’n doelwit gerig word:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Bevestig dat die beoogde terugbelverbinding aktief is. Koppel BloodHound as Sage [aanvalspaaie](active-directory-methodology/bloodhound.md) moet navraag; klets onder toesig kan daarsonder werk. Die `collect-graph`-vermoë versamel gidsdata deur ’n terugbelverbinding en neem dit in BloodHound in, maar outomatiese versameling vereis ’n ondersteunde loonvragprofiel. Die gedokumenteerde profiele is Apollo en Merlin; slegs Apollo is in ’n lewendige omgewing gekwalifiseer.
+2. Stel die kanaal op `supervised` en gebruik `/goal <scoped objective>` om ’n doelwit oor versoeke heen te behou. Vir ’n direkte taak, hersien die terugbelverbinding, opdrag en argumente op die Mythic-goedkeuringskaart. ’n Vermoëkaart kan verskeie onderliggende Mythic-take goedkeur, so ondersoek die omvang daarvan voordat jy dit aanvaar. Verwerp slaan daardie aksie oor; Reageer verskaf riglyne vir ’n nuwe voorstel.
+3. Ondersoek `/state` ná elke sprong. Sage merk ’n vermoë slegs as bereik aan wanneer ’n verifieerder dit kan koppel aan Mythic-taakuitset, lêers, geloofsbriewe of terugbelrekords, of aan BloodHound-data wat deur ’n loonvrag versamel is. ’n Hangende ry voldoen nie aan ’n latere vermoë se voorvereiste nie. As ’n goedgekeurde taak sy wagtydperk bereik sonder bevestigde uitset, ondersoek sy Mythic-taak-ID voordat jy ’n nuwe poging goedkeur; die uitkoms is steeds onbekend.
+
+Sage ontdek geïnstalleerde agente en hul opdragskemas vanuit Mythic, eerder as om ’n vaste loonvrag vir direkte take te vereis. Dit kontroleer die voorgestelde opdrag teen die terugbelverbinding se gelaaide opdragte en parameterskema. Outomatiese vermoëns is steeds afhanklik van loonvragspesifieke adapters; om ’n opdrag te ontdek, bewys nie dat elke vermoë met daardie agent werk nie.<sup>[[9]](#references)[[10]](#references)</sup> ’n Veranderde skema of binding aan ’n geregistreerde lêer stop ’n direkte taak sodat dit weer goedgekeur kan word. Die kanaaltoken benodig ook die ooreenstemmende Mythic-scope (`task.write` vir taakuitvoering, byvoorbeeld), anders word daardie beskermde nutsmiddel gedeaktiveer.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Sage se vermoëlaag kies aksies op grond van waargenome Mythic- en BloodHound-toestand en teken gevolge eers ná verifiëring aan. Sy `gpo-controlled-system-exec`-, `adcs-esc-certificate-enroll`- en `dcsync-account`-vermoëns vereis steeds die toepaslike toegang; hulle vervang nie die onderliggende [GPO-misbruik](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md)- of [DCSync](active-directory-methodology/dcsync.md)-voorvereistes nie.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Vir nutsmiddelondersteunde aksies, plaas ’n goedgekeurde binêre lêer in Sage se `Payload_Type/sage/tools/`-aflaaigebied. `/tools staged` lys beskikbare lêers. In toesigmodus kan Sage ’n ontbrekende lêer in Mythic se operasielêerbewaarplek plaas met `file.write`, sonder ’n aparte goedkeuringskaart; dit laai die lêer nie na ’n callback op nie en voer dit ook nie op ’n teiken uit nie. ’n Latere callback-taak vereis goedkeuring.<sup>[[9]](#references)[[11]](#references)</sup>
+
+`auto`-modus skakel goedkeuring per aksie uit en is slegs in ’n GOAD-laboratorium getoets. ’n Kanaaldoel in `supervised`-modus skakel **nie** goedkeurings uit nie.<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Mythic Community Agent-funksiematriks](https://mythicmeta.github.io/overview/agent_matrix.html)
-- [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)
+- [2] [Apollo-LEESMY](https://github.com/MythicAgents/Apollo/blob/master/README.md)
 - [3] [Mythic v3.2-hoogtepunte: Interaktiewe taaktoewysing, Push C2 en dinamiese lêerblaaier](https://posts.specterops.io/mythic-v3-2-highlights-interactive-tasking-push-c2-and-dynamic-file-browser-7035065e2b3d)
 - [4] [Blaaier-skrifte - Mythic-dokumentasie](https://docs.mythic-c2.net/operational-pieces/browser-scripts)
 - [5] [Mythic 3.3->3.4-opdaterings](https://docs.mythic-c2.net/updating/mythic-3.3-greater-than-3.4-updates)
 - [6] [Transformeer rooispanbedrywighede met Mythic se verborge juwele: Blaaier-skriptering](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic-beskermingsartefakte: Multi_Trojan_Mythic YARA-reëls](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Van vurk tot raamwerk: Wat die wysiging van Apollo ons oor agent-infiltrasie geleer het](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Sage-LEESMY](https://github.com/MythicAgents/sage)
+- [10] [Sage: KI vir operasies met ’n veronderstelde sekuriteitsbreuk, ingebou in Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Verwysing vir Sage-nutsmiddels en -vermoëns](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
