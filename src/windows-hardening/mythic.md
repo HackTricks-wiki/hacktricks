@@ -110,7 +110,7 @@ Installez-le avec :
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Remarques actuelles sur la génération et les profils
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Remarques sur les versions et profils actuels
 
 - Apollo peut actuellement générer des charges utiles `WinExe`, `Shellcode`, `Service` et `Source`.
 - Les profils Apollo couramment utilisés sont `http`, `httpx`, `smb`, `tcp` et `websocket`.
@@ -189,8 +189,8 @@ Cet agent possède de nombreuses commandes qui le rendent très similaire au Bea
 
 ### <span class="translation-source-anchor" id="common-actions"></span>Actions courantes
 
-- `cat` : afficher le contenu d’un fichier
-- `cd` : changer le répertoire de travail actuel
+- `cat` : affiche le contenu d’un fichier
+- `cd` : change le répertoire de travail actuel
 - `cp` : copier un fichier d’un emplacement à un autre
 - `ls` : afficher les fichiers et répertoires du répertoire actuel ou du chemin spécifié
 - `ifconfig` : obtenir des informations sur les adaptateurs et interfaces réseau
@@ -374,6 +374,28 @@ Sous Linux ou macOS, il propose quelques commandes intéressantes :
 - `run` : exécute une commande depuis le disque avec des arguments, permettant d’exécuter des binaires ou des scripts sur le système cible.
 - `pty` : ouvre un PTY interactif, permettant d’interagir directement avec le shell sur le système cible.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage : exécution de tâches supervisée via Mythic
+
+[Sage](https://github.com/MythicAgents/sage) est un conteneur de conversation Mythic, et non un implant ou un outil d’accès initial. Il nécessite Mythic v4.0.15 ou une version ultérieure, ainsi que des identifiants de fournisseur de modèle ou un point de terminaison compatible avec OpenAI. Les actions sur les cibles nécessitent également un rappel actif de charge utile. Installez Sage depuis le répertoire Mythic, créez un canal de discussion avec le modèle `Sage`, puis configurez le modèle et ses identifiants. Commencez en mode `conversation` en lecture seule ; passez en mode `supervised` uniquement lorsque vous êtes prêt à approuver l’exécution de tâches.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+Pour une opération AD autorisée et guidée par un objectif, suivez ce flux de travail :<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. Vérifiez que le rappel prévu est actif. Connectez BloodHound si Sage doit interroger les [chemins d’attaque](active-directory-methodology/bloodhound.md) ; le clavardage supervisé peut fonctionner sans cela. La capacité `collect-graph` collecte les données de l’annuaire via un rappel et les importe dans BloodHound, mais la collecte automatisée nécessite un profil de charge utile pris en charge. Les profils documentés sont Apollo et Merlin ; seul Apollo a été qualifié en conditions réelles.
+2. Réglez le canal sur `supervised` et utilisez `/goal <scoped objective>` pour conserver un objectif d’une requête à l’autre. Pour une tâche directe, examinez le rappel, la commande et les arguments sur sa carte d’approbation Mythic. Une carte de capacité peut approuver plusieurs tâches Mythic sous-jacentes ; examinez donc sa portée avant de l’accepter. Rejeter ignore cette action ; Répondre fournit des indications pour une nouvelle proposition.
+3. Examinez `/state` après chaque étape. Sage ne marque une capacité comme atteinte que lorsqu’un vérificateur peut la relier à la sortie d’une tâche Mythic, à des fichiers, des identifiants ou des enregistrements de rappel, ou à des données BloodHound collectées par la charge utile. Une ligne en attente ne satisfait pas aux prérequis d’une capacité ultérieure. Si une tâche approuvée atteint son délai d’attente sans sortie confirmée, examinez son ID de tâche Mythic avant d’approuver une nouvelle tentative ; le résultat reste inconnu.
+
+Sage découvre les agents installés et leurs schémas de commande à partir de Mythic, au lieu d’exiger une charge utile prédéfinie pour les tâches directes. Il vérifie la commande proposée par rapport aux commandes chargées du rappel et à son schéma de paramètres. Les capacités automatisées dépendent toujours d’adaptateurs propres à la charge utile ; la découverte d’une commande ne prouve pas que chaque capacité fonctionne avec cet agent.<sup>[[9]](#references)[[10]](#references)</sup> Une modification du schéma ou de l’association d’un fichier enregistré bloque une tâche directe jusqu’à l’obtention d’une nouvelle approbation. Le jeton de canal doit également inclure le périmètre Mythic correspondant (`task.write` pour les tâches, par exemple) ; sinon, cet outil protégé est désactivé.<sup>[[9]](#references)[[11]](#references)</sup>
+
+La couche de capacités de Sage sélectionne des actions à partir de l’état observé de Mythic et de BloodHound, et n’enregistre les effets qu’après vérification. Ses capacités `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` et `dcsync-account` nécessitent toujours les accès requis ; elles ne remplacent pas les prérequis sous-jacents liés à l’[abus de GPO](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), à l’[AD CS](active-directory-methodology/ad-certificates.md) ou à [DCSync](active-directory-methodology/dcsync.md).<sup>[[9]](#references)[[11]](#references)</sup>
+
+Pour les actions faisant appel à des outils, placez un binaire approuvé dans le répertoire de dépôt de Sage `Payload_Type/sage/tools/`. La commande `/tools staged` répertorie les fichiers disponibles. En mode supervisé, Sage peut déposer un fichier manquant dans le stockage de fichiers de l’opération Mythic avec `file.write`, sans carte d’approbation distincte ; cela ne le téléverse pas vers un callback et ne l’exécute pas sur une cible. Une tâche de callback ultérieure nécessite une approbation.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Le mode `auto` supprime l’approbation pour chaque action et n’a été testé que dans un laboratoire GOAD. Un objectif de canal en mode `supervised` ne supprime **pas** les approbations.<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Matrice des fonctionnalités des agents de la communauté Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -384,5 +406,6 @@ Sous Linux ou macOS, il propose quelques commandes intéressantes :
 - [6] [Transformer les opérations Red Team grâce aux pépites cachées de Mythic : les scripts de navigateur](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts : règles YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [Du fork au framework : ce que la modification d’Apollo nous a appris sur l’invasion des agents](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [README de Sage](https://github.com/MythicAgents/sage)
+- [10] [Sage : l’IA pour les opérations en environnement compromis, intégrée à Mythic](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Référence des outils et des capacités de Sage](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
