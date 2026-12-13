@@ -108,6 +108,14 @@ Bot Daten zu Internet-Scans, Sicherheitslücken und Bedrohungsinformationen für
 
 Prüft, ob eine E-Mail-Adresse oder verifizierte Domain in bekannten Datenlecks vorkommt. Der separate Dienst Pwned Passwords prüft Passwort-Hashes anhand ihres Präfixes; er legt Passwörter **nicht** im Klartext offen.
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[Wurde ich erpresst?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Prüfen Sie, ob eine E-Mail-Adresse, Telefonnummer, ein Benutzername oder eine Domain in Daten zu Ransomware-Leaks, Stealer-Logs oder Datenschutzverletzungen auftaucht. Die API benötigt das persönliche Token eines kostenpflichtigen Tarifs, das als `Authorization: Bearer <token>` gesendet wird.
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Durchsuchen Sie Beiträge zu Ransomware und Datenschutzverletzungen, die von Leak-Seiten gesammelt wurden, einschließlich Quelle und Entdeckungsdatum jedes Beitrags. Der API-Zugriff ist im Professional-Tarif enthalten; das Token gehört in `Authorization: Bearer <token>` oder in den Header `X-API-Key`.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Ruft IP-Geolokalisierung, Rechenzentrums-, ASN-, Proxy-/VPN- und zugehörige Anreicherungsdaten ab. Die Kontingente hängen vom aktuellen Tarif ab.
@@ -159,5 +167,7 @@ Rufen Sie Informationen zu einer Domain (Registrar, Registrierungs- und Ablaufda
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper-Subdomain-Finder](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI-API-Dokumentation](https://netapi.com/help/api/)
+- [33] [Wurde ich erpresst? API](https://haveibeenransom.com/howapi)
+- [34] [Breach-House-API-Dokumentation](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
