@@ -1,4 +1,4 @@
-# Mythic
+# <span class="translation-source-anchor" id="mythic"></span>ミシック
 
 {{#include ../banners/hacktricks-training.md}}
 
@@ -179,18 +179,18 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 
 このエージェントには多数のコマンドがあり、いくつかの追加機能を備えたCobalt StrikeのBeaconによく似ています。対応する機能は次のとおりです。
 
-### <span class="translation-source-anchor" id="common-actions"></span>一般的な操作
+### <span class="translation-source-anchor" id="common-actions"></span>よく使う操作
 
-- `cat`：ファイルの内容を表示する
-- `cd`：現在の作業ディレクトリを変更する
-- `cp`：ファイルをある場所から別の場所にコピーする
+- `cat`：ファイルの内容を出力します
+- `cd`：現在の作業ディレクトリを変更します
+- `cp`：ファイルをある場所から別の場所へコピー
 - `ls`：現在のディレクトリまたは指定したパスにあるファイルとディレクトリを一覧表示する
 - `ifconfig`：ネットワークアダプターとインターフェースを取得する
 - `netstat`：TCPおよびUDP接続の情報を取得する
 - `pwd`：現在の作業ディレクトリを表示する
 - `ps`：ターゲットシステムで実行中のプロセスを一覧表示する（追加情報付き）
 - `jobs`：長時間実行されるタスク処理に関連する、実行中のすべてのジョブを一覧表示する
-- `download`：ターゲットシステムからローカルマシンにファイルをダウンロードする
+- `download`：ターゲットシステムからローカルマシンにファイルをダウンロード
 - `upload`：ローカルマシンからターゲットシステムにファイルをアップロードする
 - `reg_query`：ターゲットシステムのレジストリキーと値を照会する
 - `reg_write_value`：指定したレジストリキーに新しい値を書き込む
@@ -211,7 +211,7 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 - `dcsync`：ユーザーのKerberosキーをローカルマシンに同期し、オフラインでのパスワード解析やさらなる攻撃を可能にします
 - `ticket_cache_add`：Kerberosチケットを現在のログオンセッション、または指定したセッションに追加し、チケットの再利用やなりすましを可能にします
 
-### <span class="translation-source-anchor" id="process-execution"></span>プロセス実行
+### <span class="translation-source-anchor" id="process-execution"></span>プロセスの実行
 
 - `assembly_inject`：.NETアセンブリローダーをリモートプロセスに挿入できます
 - `blockdlls`：侵害後のジョブで、Microsoftの署名がないDLLの読み込みをブロックします
@@ -232,7 +232,7 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 - `spawn`：指定した実行ファイル内で新しいエージェントセッションを起動し、新しいプロセスでシェルコードを実行できるようにします
 - `spawnto_x64`および`spawnto_x86`：侵害後のジョブで使用するデフォルトのバイナリを、パラメーターなしの`rundll32.exe`（非常に目立つ）ではなく、指定したパスのものに変更します。
 
-### Mythic Forge
+### <span class="translation-source-anchor" id="mythic-forge"></span>神話の鍛冶場
 
 これにより、事前コンパイル済みのペイロードやツールを集めたリポジトリであるMythic Forgeから、**COFF/BOFファイルを読み込めます**。これらは対象システム上で実行できます。読み込めるコマンドを使えば、一般的な操作をBOFとして現在のエージェントプロセス内で実行できるようになります（通常、別プロセスを起動するよりOPSECに優れています）。
 
@@ -350,6 +350,28 @@ LinuxまたはmacOSで使用すると、次のような興味深いコマンド�
 - `run`：ディスク上のコマンドを引数付きで実行し、ターゲットシステム上でバイナリやスクリプトを実行できます。
 - `pty`：対話型 PTY を開き、ターゲットシステム上のシェルを直接操作できます。
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage：Mythicを通じた監督付きタスク実行
+
+[Sage](https://github.com/MythicAgents/sage)はMythicのチャットコンテナであり、インプラントや初期アクセスツールではありません。Mythic v4.0.15以降と、モデルプロバイダーの認証情報またはOpenAI互換エンドポイントが必要です。ターゲットに対するアクションには、稼働中のペイロードコールバックも必要です。MythicディレクトリからSageをインストールし、`Sage`モデルでチャットチャネルを作成して、モデルと認証情報を設定します。読み取り専用の`conversation`モードから開始し、タスク実行を承認する準備ができたら`supervised`に切り替えます。<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+許可を得た、目的主導型のADオペレーションでは、次のワークフローを使用します。<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. 対象のコールバックが稼働中であることを確認します。Sageで[攻撃経路](active-directory-methodology/bloodhound.md)を照会する必要がある場合はBloodHoundに接続します。監督付きチャットは、接続しなくても実行できます。`collect-graph`機能は、コールバックを通じてディレクトリデータを収集し、BloodHoundに取り込みます。ただし、自動収集には対応するペイロードプロファイルが必要です。ドキュメントに記載されているプロファイルはApolloとMerlinで、実環境での動作確認が済んでいるのはApolloのみです。
+2. チャネルを`supervised`に設定し、`/goal <scoped objective>`を使用してリクエストをまたいで目的を維持します。直接タスクの場合は、Mythicの承認カードでコールバック、コマンド、引数を確認します。機能カードでは、複数の基盤となるMythicタスクを承認できるため、承認する前に適用範囲を確認してください。Rejectを選択するとそのアクションはスキップされ、Respondを選択すると新しい提案に向けた指示を入力できます。
+3. 各ホップの後に`/state`を確認します。Sageが機能を達成済みと記録するのは、検証器がその機能をMythicのタスク出力、ファイル、認証情報、コールバック記録、またはペイロードが収集したBloodHoundデータに関連付けられる場合に限られます。保留中の行は、後続の機能の前提条件を満たしません。承認済みタスクが、出力を確認できないまま待機期限に達した場合は、再試行を承認する前にMythicのタスクIDを確認してください。結果は依然として不明です。
+
+Sageは、直接タスクに固定のペイロードを要求する代わりに、インストール済みエージェントとそのコマンドスキーマをMythicから検出します。提案されたコマンドを、コールバックに読み込まれたコマンドとパラメータスキーマに照らして検証します。自動化された機能は、引き続きペイロード固有のアダプターに依存します。コマンドを検出しただけでは、そのエージェントですべての機能が動作するとは限りません。<sup>[[9]](#references)[[10]](#references)</sup>スキーマまたは登録済みファイルのバインディングが変更された場合、直接タスクは停止し、新たな承認が必要になります。チャネルトークンには対応する Mythic スコープも必要です（たとえばタスク実行には `task.write`）。そうでない場合、その制限付きツールは無効になります。<sup>[[9]](#references)[[11]](#references)</sup>
+
+Sage の機能レイヤーは、観測された Mythic と BloodHound の状態に基づいてアクションを選択し、検証後にのみ結果を記録します。`gpo-controlled-system-exec`、`adcs-esc-certificate-enroll`、`dcsync-account` の各機能には、引き続き該当するアクセス権が必要です。これらは、基盤となる [GPO の悪用](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo)、[AD CS](active-directory-methodology/ad-certificates.md) または [DCSync](active-directory-methodology/dcsync.md) の前提条件に代わるものではありません。<sup>[[9]](#references)[[11]](#references)</sup>
+
+ツールを使用するアクションでは、承認済みのバイナリを Sage の `Payload_Type/sage/tools/` ドロップゾーンに配置します。`/tools staged` で利用可能なファイルを確認できます。監視モードでは、Sage は個別の承認カードなしで `file.write` を使い、Mythic のオペレーション用ファイルストアに不足しているファイルを配置できます。これは、コールバックへのアップロードや、ターゲット上での実行を行うものではありません。後続のコールバックタスクには承認が必要です。<sup>[[9]](#references)[[11]](#references)</sup>
+
+`auto` モードではアクションごとの承認が不要になりますが、検証されているのは GOAD ラボでの使用のみです。`supervised` モードでは、チャネルの目標を設定しても承認は**不要になりません**。<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Mythic コミュニティエージェント機能一覧](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -360,5 +382,6 @@ LinuxまたはmacOSで使用すると、次のような興味深いコマンド�
 - [6] [Mythic の隠れた逸品でレッドチーム運用を変革：ブラウザースクリプト](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts：Multi_Trojan_Mythic YARA ルール](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [フォークからフレームワークへ：Apollo の改変から学んだエージェント侵入の知見](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Sage README](https://github.com/MythicAgents/sage)
+- [10] [Mythic に組み込まれた、侵害前提オペレーション向け AI「Sage」](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Sage のツールと機能のリファレンス](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
