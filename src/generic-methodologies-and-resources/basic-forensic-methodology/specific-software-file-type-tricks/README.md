@@ -2,67 +2,32 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Here you can find interesting tricks for specific file-types and/or software:
+Start with the artifact you acquired; these pages cover format- and application-specific inspection rather than a single shared procedure.
 
+## Application profiles and local state
 
-{{#ref}}
-.pyc.md
-{{#endref}}
+- [Browser history, cookies, cache, and other profile artifacts](browser-artifacts.md)
+- [Discord Desktop's Chromium disk cache](discord-cache-forensics.md)
+- [Local cloud-storage artifacts](local-cloud-storage.md)
 
+## Code and executables
 
-{{#ref}}
-browser-artifacts.md
-{{#endref}}
+- [Recovering Python code from compiled binaries and `.pyc`](.pyc.md)
+- [VBS deobfuscation with `cscript.exe`](desofuscation-vbs-cscript.exe.md)
+- [Mach-O entitlements and IPSW indexing](mach-o-entitlements-and-ipsw-indexing.md)
 
+## Documents and archives
 
-{{#ref}}
-desofuscation-vbs-cscript.exe.md
-{{#endref}}
+- [Office file and VBA analysis](office-file-analysis.md)
+- [PDF file analysis](pdf-file-analysis.md)
+- [ZIP archive tricks](zips-tricks.md)
 
+## Images, media, and parser structure
 
-{{#ref}}
-local-cloud-storage.md
-{{#endref}}
-
-
-{{#ref}}
-office-file-analysis.md
-{{#endref}}
-
-
-{{#ref}}
-pdf-file-analysis.md
-{{#endref}}
-
-
-{{#ref}}
-svg-font-glyph-analysis-and-web-drm-deobfuscation.md
-{{#endref}}
-
-
-{{#ref}}
-structural-file-format-exploit-detection.md
-{{#endref}}
-
-
-{{#ref}}
-png-tricks.md
-{{#endref}}
-
-
-{{#ref}}
-video-and-audio-file-analysis.md
-{{#endref}}
-
-
-{{#ref}}
-zips-tricks.md
-{{#endref}}
-
-
-{{#ref}}
-mach-o-entitlements-and-ipsw-indexing.md
-{{#endref}}
+- [PNG file tricks](png-tricks.md)
+- [Video and audio file analysis](video-and-audio-file-analysis.md)
+- [SVG/font glyph analysis and web DRM deobfuscation](svg-font-glyph-analysis-and-web-drm-deobfuscation.md)
+- [Structural file-format exploit detection](structural-file-format-exploit-detection.md)
 
 ## References
 
