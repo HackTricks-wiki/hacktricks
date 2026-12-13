@@ -108,6 +108,14 @@ RiskIQ 的 PassiveTotal 功能已迁移至 Microsoft Defender 威胁情报。产
 
 检查电子邮件地址或已验证域名是否出现在已知的数据泄露事件中。独立的 Pwned Passwords 服务通过密码哈希前缀检查密码；它**不会**泄露明文密码。
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[我是否遭遇了勒索攻击？](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+检查电子邮件地址、电话号码、用户名或域名是否出现在勒索软件泄露数据、窃密程序日志或数据泄露事件中。API 需要付费套餐附带的个人令牌，并通过 `Authorization: Bearer <token>` 发送。
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+搜索从泄露网站收集的勒索软件和数据泄露帖子，并查看每篇帖子的来源和发现日期。Professional 套餐包含 API 访问权限；令牌需放在 `Authorization: Bearer <token>` 中，或放在 `X-API-Key` 请求头中。
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 查询 IP 地理位置、数据中心、ASN、代理/VPN 及相关补充信息字段。配额取决于当前套餐。
@@ -159,5 +167,7 @@ RiskIQ 的 PassiveTotal 功能已迁移至 Microsoft Defender 威胁情报。产
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper 子域名查找器](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API 文档](https://netapi.com/help/api/)
+- [33] [我是否遭到勒索？API](https://haveibeenransom.com/howapi)
+- [34] [Breach House API 文档](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
