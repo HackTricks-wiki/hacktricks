@@ -108,6 +108,14 @@ IP 주소 및 관련 자산에 대한 인터넷 스캔, 노출 정보 및 위협
 
 이메일 주소나 인증된 도메인이 알려진 침해 사고에 포함되었는지 확인합니다. 별도의 Pwned Passwords 서비스는 접두사를 사용해 비밀번호 해시를 확인하며, 평문 비밀번호는 **공개하지 않습니다** .
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[랜섬웨어 피해를 입었나요?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+이메일 주소, 전화번호, 사용자 이름 또는 도메인이 랜섬웨어 유출 데이터, 스틸러 로그 또는 데이터 유출 사고에 포함되어 있는지 확인하세요. API를 사용하려면 유료 플랜에 포함된 개인 토큰이 필요하며, `Authorization: Bearer <token>`로 전송합니다.
+
+## <span class="translation-source-anchor" id="breach-house-34"></span>[브리치 하우스](https://breach.house/) <sup>[[34]](#references)</sup>
+
+유출 사이트에서 수집한 랜섬웨어 및 데이터 유출 게시물을 검색하고, 각 게시물의 출처와 발견 날짜를 확인하세요. API 액세스는 Professional 플랜에 포함되며, 토큰은 `Authorization: Bearer <token>` 또는 `X-API-Key` 헤더에 전달합니다.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 IP 지리 위치, 데이터 센터, ASN, 프록시/VPN 및 관련 보강 정보를 조회합니다. 할당량은 현재 요금제에 따라 달라집니다.
@@ -159,5 +167,7 @@ IP 지리 위치, 데이터 센터, ASN, 프록시/VPN 및 관련 보강 정보�
 - [30] [넷크래프트](https://www.netcraft.com/)
 - [31] [NMMapper 하위 도메인 찾기](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API 문서](https://netapi.com/help/api/)
+- [33] [랜섬웨어 피해를 입었나요? API](https://haveibeenransom.com/howapi)
+- [34] [Breach House API 문서](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
