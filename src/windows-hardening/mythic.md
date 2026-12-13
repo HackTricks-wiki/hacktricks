@@ -110,7 +110,7 @@ Apollo, C# में 4.0 .NET Framework का उपयोग करके ल�
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>वर्तमान बिल्ड/प्रोफ़ाइल संबंधी टिप्पणियाँ
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>वर्तमान बिल्ड/प्रोफ़ाइल संबंधी नोट्स
 
 - Apollo वर्तमान में `WinExe`, `Shellcode`, `Service` और `Source` पेलोड बना सकता है।
 - आमतौर पर इस्तेमाल किए जाने वाले Apollo प्रोफ़ाइल `http`, `httpx`, `smb`, `tcp` और `websocket` हैं।
@@ -190,8 +190,8 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 
 ### <span class="translation-source-anchor" id="common-actions"></span>सामान्य कार्रवाइयाँ
 
-- `cat`: किसी फ़ाइल की सामग्री दिखाएँ
-- `cd`: वर्तमान कार्यशील डायरेक्टरी बदलें
+- `cat`: फ़ाइल की सामग्री प्रिंट करता है
+- `cd`: वर्तमान कार्यशील डायरेक्टरी बदलता है
 - `cp`: किसी फ़ाइल को एक स्थान से दूसरे स्थान पर कॉपी करें
 - `ls`: वर्तमान डायरेक्टरी या निर्दिष्ट पथ में फ़ाइलों और डायरेक्टरियों की सूची दिखाएँ
 - `ifconfig`: नेटवर्क अडैप्टर और इंटरफ़ेस प्राप्त करें
@@ -373,6 +373,28 @@ Linux या macOS पर उपयोग करने पर इसमें �
 - `run`: तर्कों के साथ डिस्क से कोई कमांड निष्पादित करें, जिससे लक्ष्य सिस्टम पर बाइनरी या स्क्रिप्ट चलाना संभव होता है।
 - `pty`: एक इंटरैक्टिव PTY खोलें, जिससे लक्ष्य सिस्टम पर शेल के साथ सीधे संवाद किया जा सके।
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: Mythic के माध्यम से पर्यवेक्षित टास्किंग
+
+[Sage](https://github.com/MythicAgents/sage) एक Mythic चैट कंटेनर है, इम्प्लांट या शुरुआती पहुँच का टूल नहीं। इसके लिए Mythic v4.0.15 या बाद का संस्करण और मॉडल-प्रदाता क्रेडेंशियल या OpenAI-संगत एंडपॉइंट आवश्यक है। लक्षित कार्रवाइयों के लिए सक्रिय पेलोड कॉलबैक भी आवश्यक है। Mythic डायरेक्टरी से Sage इंस्टॉल करें, `Sage` मॉडल के साथ चैट चैनल बनाएँ और उसका मॉडल व क्रेडेंशियल कॉन्फ़िगर करें। केवल-पठन `conversation` मोड से शुरू करें; टास्किंग को मंज़ूरी देने के लिए तैयार होने पर ही `supervised` पर स्विच करें।<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+अधिकृत, उद्देश्य-आधारित AD ऑपरेशन के लिए यह वर्कफ़्लो अपनाएँ:<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. पुष्टि करें कि अपेक्षित कॉलबैक सक्रिय है। यदि Sage को [हमले के रास्तों](active-directory-methodology/bloodhound.md) की क्वेरी करनी है, तो BloodHound कनेक्ट करें; इसके बिना भी पर्यवेक्षित चैट चल सकती है। `collect-graph` क्षमता कॉलबैक के ज़रिए डायरेक्टरी डेटा एकत्र करती है और उसे BloodHound में डालती है, लेकिन स्वचालित संग्रह के लिए समर्थित पेलोड प्रोफ़ाइल आवश्यक है। दस्तावेज़ीकृत प्रोफ़ाइल Apollo और Merlin हैं; लाइव वातावरण में केवल Apollo को योग्य ठहराया गया है।
+2. चैनल को `supervised` पर सेट करें और अनुरोधों के बीच उद्देश्य बनाए रखने के लिए `/goal <scoped objective>` का उपयोग करें। सीधे टास्क के लिए, उसके Mythic अनुमोदन कार्ड पर कॉलबैक, कमांड और आर्ग्युमेंट की समीक्षा करें। क्षमता कार्ड कई अंतर्निहित Mythic टास्क को मंज़ूरी दे सकता है, इसलिए स्वीकार करने से पहले उसका दायरा जाँचें। अस्वीकार करने से वह कार्रवाई छोड़ दी जाती है; Respond नए प्रस्ताव के लिए मार्गदर्शन देता है।
+3. हर चरण के बाद `/state` देखें। Sage किसी क्षमता को तभी पूरा हुआ दर्ज करता है, जब कोई सत्यापनकर्ता उसे Mythic टास्क के आउटपुट, फ़ाइलों, क्रेडेंशियल या कॉलबैक रिकॉर्ड, अथवा पेलोड द्वारा एकत्र किए गए BloodHound डेटा से जोड़ सके। लंबित पंक्ति बाद की क्षमता की पूर्वापेक्षा पूरी नहीं करती। यदि मंज़ूर किया गया टास्क पुष्टि किए गए आउटपुट के बिना अपनी प्रतीक्षा-समय सीमा तक पहुँच जाए, तो दोबारा प्रयास मंज़ूर करने से पहले उसका Mythic टास्क ID जाँचें; परिणाम अभी भी अज्ञात है।
+
+सीधे टास्क के लिए किसी तय पेलोड की आवश्यकता के बजाय, Sage Mythic से इंस्टॉल किए गए एजेंट और उनके कमांड स्कीमा खोजता है। यह प्रस्तावित कमांड को कॉलबैक के लोड किए गए कमांड और पैरामीटर स्कीमा के विरुद्ध जाँचता है। स्वचालित क्षमताएँ अब भी पेलोड-विशिष्ट अडैप्टर पर निर्भर करती हैं; कमांड खोज लेने से यह साबित नहीं होता कि हर क्षमता उस एजेंट के साथ काम करती है।<sup>[[9]](#references)[[10]](#references)</sup> बदला हुआ स्कीमा या पंजीकृत-फ़ाइल बाइंडिंग सीधे टास्क को रोककर नए सिरे से मंज़ूरी लेने की आवश्यकता पैदा करती है। चैनल टोकन के लिए मेल खाता Mythic स्कोप भी आवश्यक है (उदाहरण के लिए, टास्किंग के लिए `task.write`); अन्यथा, वह संरक्षित टूल अक्षम रहता है।<sup>[[9]](#references)[[11]](#references)</sup>
+
+Sage की क्षमता परत देखी गई Mythic और BloodHound स्थिति के आधार पर कार्रवाइयाँ चुनती है और प्रभावों को केवल सत्यापन के बाद दर्ज करती है। इसकी `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll` और `dcsync-account` क्षमताओं के लिए अब भी प्रासंगिक पहुँच आवश्यक है; ये अंतर्निहित [GPO का दुरुपयोग](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md) या [DCSync](active-directory-methodology/dcsync.md) की पूर्वापेक्षाओं का स्थान नहीं लेतीं।<sup>[[9]](#references)[[11]](#references)</sup>
+
+टूल-आधारित कार्रवाइयों के लिए, Sage के `Payload_Type/sage/tools/` ड्रॉप ज़ोन में अनुमोदित बाइनरी रखें। `/tools staged` उपलब्ध फ़ाइलों की सूची दिखाता है। पर्यवेक्षित मोड में, Sage अलग अनुमोदन कार्ड के बिना `file.write` के माध्यम से Mythic के ऑपरेशन फ़ाइल स्टोर में कोई अनुपलब्ध फ़ाइल रख सकता है; इससे वह कॉलबैक पर अपलोड नहीं होती और न ही किसी लक्ष्य पर निष्पादित होती है। बाद के कॉलबैक टास्क के लिए अनुमोदन आवश्यक है।<sup>[[9]](#references)[[11]](#references)</sup>
+
+`auto` मोड प्रति-कार्रवाई अनुमोदन हटा देता है और इसका परीक्षण केवल GOAD लैब में किया गया है। `supervised` मोड में चैनल का लक्ष्य अनुमोदन **नहीं** हटाता।<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Mythic Community Agent फ़ीचर मैट्रिक्स](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -383,5 +405,6 @@ Linux या macOS पर उपयोग करने पर इसमें �
 - [6] [Mythic की छिपी खूबियों से रेड टीम ऑपरेशंस में बदलाव: ब्राउज़र स्क्रिप्टिंग](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic protections-artifacts: Multi_Trojan_Mythic YARA नियम](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [फ़ोर्क से फ़्रेमवर्क तक: Apollo में बदलाव करने से एजेंट इनवेज़न के बारे में हमने क्या सीखा](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Sage README](https://github.com/MythicAgents/sage)
+- [10] [Sage: Mythic में निर्मित, Assumed-Breach ऑपरेशन्स के लिए AI](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Sage टूल और क्षमताओं का संदर्भ](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
