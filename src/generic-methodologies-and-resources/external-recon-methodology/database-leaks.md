@@ -24,6 +24,8 @@ For API access and service-specific caveats when searching breach or reputation 
 - [Leaked.domains](https://leaked.domains/) - Search leaked credentials and related records by domain, email, username, password, IP, and other selectors.<sup>[[13]](#references)</sup>
 - [WhiteIntel](https://whiteintel.io/) - Monitor dark-web activity, credential leaks, infostealer data, and brand mentions.<sup>[[14]](#references)</sup>
 - [PSBDMP](https://psbdmp.ws/) - Pastebin dump search and monitoring platform.
+- [Have I Been Ransomed?](https://haveibeenransom.com/) - Check whether an email address, phone number, username, or domain appears in ransomware leak data, stealer logs, or data breaches; an API is also available.<sup>[[16]](#references)</sup>
+- [Breach House](https://breach.house/) - Search ransomware and data breach posts collected from leak sites, with the source and discovery date of each post; an API is also available.<sup>[[17]](#references)</sup>
 
 ## Tools to enumerate data leaks
 
@@ -46,5 +48,7 @@ For API access and service-specific caveats when searching breach or reputation 
 - [13] [Leaked.Domains - Universal Search](https://leaked.domains/)
 - [14] [WhiteIntel - Dark Web Intelligence & Monitoring Platform](https://whiteintel.io/)
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
+- [16] [Have I Been Ransomed? API](https://haveibeenransom.com/howapi)
+- [17] [Breach House API documentation](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
