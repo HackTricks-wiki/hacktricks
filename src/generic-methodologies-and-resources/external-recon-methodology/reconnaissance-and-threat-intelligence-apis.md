@@ -108,6 +108,14 @@ Offriva dati di scansione di Internet, esposizione e intelligence sulle minacce 
 
 Verifica se un indirizzo email o un dominio verificato compare nelle violazioni di dati note. Il servizio separato Pwned Passwords controlla gli hash delle password tramite prefisso; **non** rivela le password in chiaro.
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[¿Me han pedido un rescate?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Verifica se un indirizzo email, un numero di telefono, un nome utente o un dominio compare nei dati delle fughe di ransomware, nei log degli infostealer o nelle violazioni dei dati. L’API richiede il token personale incluso in un piano a pagamento, da inviare come `Authorization: Bearer <token>`.
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Cerca i post su ransomware e violazioni dei dati raccolti dai siti di leak, con la fonte e la data di rilevamento di ciascun post. L’accesso all’API è incluso nel piano Professional; il token va in `Authorization: Bearer <token>` o nell’intestazione `X-API-Key`.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Recupera la geolocalizzazione IP e i dati relativi a data center, ASN, proxy/VPN e altri campi di arricchimento. I limiti dipendono dal piano attuale.
@@ -159,5 +167,7 @@ Cerca un dominio (registrar, date di registrazione e scadenza, server dei nomi, 
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [Ricerca di sottodomini NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [Documentazione API di NetAPI](https://netapi.com/help/api/)
+- [33] [API «Sono stato vittima di un ransomware?»](https://haveibeenransom.com/howapi)
+- [34] [Documentazione dell'API Breach House](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
