@@ -108,6 +108,14 @@ Nudio je podatke o skeniranju interneta, izloženosti i obaveštajnim podacima o
 
 Proverite da li se adresa e-pošte ili verifikovani domen pojavljuju u poznatim kršenjima bezbednosti podataka. Zasebni servis Pwned Passwords proverava heševe lozinki na osnovu prefiksa; on **ne** otkriva lozinke u čitljivom obliku.
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[Да ли сам откупљен?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Проверите да ли се адреса е-поште, број телефона, корисничко име или домен појављују у подацима о цурењу услед рансомвера, евиденцијама крадљиваца података или повредама података. За API је потребан лични токен који добијате уз плаћени план, а шаље се као `Authorization: Bearer <token>`.
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Претражујте објаве о рансомверу и повредама података прикупљене са сајтова за цурење података, уз извор и датум откривања сваке објаве. Приступ API-ју је укључен у Professional план; токен се уноси у `Authorization: Bearer <token>` или у заглавље `X-API-Key`.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Dohvatite podatke o geolokaciji IP adrese, data-centru, ASN-u, proksiju/VPN-u i srodne dodatne podatke. Ograničenja zavise od aktuelnog paketa.
@@ -159,5 +167,7 @@ Potražite domen (registrara, datume registracije i isteka, servere imena, IP ad
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper alat za pronalaženje poddomena](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API документација](https://netapi.com/help/api/)
+- [33] [Да ли сам био предмет откупнине? API](https://haveibeenransom.com/howapi)
+- [34] [Документација за Breach House API](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
