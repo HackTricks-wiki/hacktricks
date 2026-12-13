@@ -188,18 +188,18 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 
 이 에이전트에는 명령이 많아 Cobalt Strike의 Beacon과 매우 비슷하지만 몇 가지 기능이 더 있습니다. 지원 기능은 다음과 같습니다:
 
-### <span class="translation-source-anchor" id="common-actions"></span>일반 작업
+### <span class="translation-source-anchor" id="common-actions"></span>일반적인 작업
 
-- `cat`: 파일 내용을 출력
-- `cd`: 현재 작업 디렉터리 변경
-- `cp`: 파일을 한 위치에서 다른 위치로 복사
+- `cat`: 파일 내용을 출력합니다.
+- `cd`: 현재 작업 디렉터리를 변경합니다.
+- `cp`: 한 위치에서 다른 위치로 파일 복사
 - `ls`: 현재 디렉터리 또는 지정된 경로의 파일과 디렉터리 목록 표시
 - `ifconfig`: 네트워크 어댑터 및 인터페이스 정보 가져오기
 - `netstat`: TCP 및 UDP 연결 정보 가져오기
 - `pwd`: 현재 작업 디렉터리 출력
 - `ps`: 대상 시스템에서 실행 중인 프로세스 목록 표시(추가 정보 포함)
 - `jobs`: 장시간 실행되는 작업과 관련된 모든 실행 중 작업 목록 표시
-- `download`: 대상 시스템에서 로컬 컴퓨터로 파일 다운로드
+- `download`: 대상 시스템에서 로컬 머신으로 파일 다운로드
 - `upload`: 로컬 컴퓨터에서 대상 시스템으로 파일 업로드
 - `reg_query`: 대상 시스템의 레지스트리 키 및 값 조회
 - `reg_write_value`: 지정된 레지스트리 키에 새 값 쓰기
@@ -370,6 +370,28 @@ Linux 또는 macOS에서 사용하면 몇 가지 흥미로운 명령을 사용�
 - `run`: 디스크에서 인수를 사용해 명령을 실행하여 대상 시스템에서 바이너리 또는 스크립트를 실행할 수 있습니다.
 - `pty`: 대화형 PTY를 열어 대상 시스템의 셸과 직접 상호작용할 수 있습니다.
 
+## <span class="translation-source-anchor" id="sage-supervised-tasking-through-mythic"></span>Sage: Mythic을 통한 감독형 작업 실행
+
+[Sage](https://github.com/MythicAgents/sage)는 Mythic 채팅 컨테이너이며, 임플란트나 초기 접근 도구가 아닙니다. Mythic v4.0.15 이상과 모델 제공업체 자격 증명 또는 OpenAI 호환 엔드포인트가 필요합니다. 대상에 대한 작업에는 활성 페이로드 콜백도 필요합니다. Mythic 디렉터리에서 Sage를 설치하고, `Sage` 모델로 채팅 채널을 만든 다음 모델과 자격 증명을 구성하세요. 읽기 전용 `conversation` 모드에서 시작하고, 작업 실행을 승인할 준비가 되었을 때만 `supervised`로 전환하세요.<sup>[[9]](#references)[[10]](#references)</sup>
+
+```bash
+sudo ./mythic-cli install github https://github.com/MythicAgents/sage
+```
+
+승인된 목표 중심 AD 작업에는 다음 워크플로를 사용하세요.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+
+1. 대상 콜백이 활성 상태인지 확인하세요. Sage에서 [공격 경로](active-directory-methodology/bloodhound.md)를 조회해야 한다면 BloodHound를 연결하세요. 감독형 채팅은 BloodHound 없이도 사용할 수 있습니다. `collect-graph` 기능은 콜백을 통해 디렉터리 데이터를 수집해 BloodHound로 가져오지만, 자동 수집에는 지원되는 페이로드 프로필이 필요합니다. 문서화된 프로필은 Apollo와 Merlin이며, 실제 환경에서 검증된 것은 Apollo뿐입니다.
+2. 채널을 `supervised`로 설정하고 `/goal <scoped objective>`를 사용해 요청 간에도 목표를 유지하세요. 직접 작업을 실행하려면 Mythic 승인 카드에서 콜백, 명령 및 인수를 검토하세요. 기능 카드 하나로 여러 Mythic 작업을 승인할 수 있으므로, 수락하기 전에 적용 범위를 확인하세요. 거부를 선택하면 해당 작업을 건너뛰고, 응답을 선택하면 새로운 제안에 대한 지침을 제공합니다.
+3. 각 단계 후 `/state`를 확인하세요. Sage는 검증기가 기능의 달성을 Mythic 작업 출력, 파일, 자격 증명 또는 콜백 기록이나 페이로드가 수집한 BloodHound 데이터와 연결할 수 있을 때만 해당 기능을 달성한 것으로 기록합니다. 대기 중인 항목은 이후 기능의 선행 조건을 충족하지 않습니다. 승인된 작업이 확인된 출력 없이 대기 제한 시간에 도달하면 재시도를 승인하기 전에 Mythic 작업 ID를 확인하세요. 결과는 여전히 알 수 없습니다.
+
+Sage는 직접 작업에 고정된 페이로드를 요구하는 대신 Mythic에서 설치된 에이전트와 해당 에이전트의 명령 스키마를 검색합니다. 제안된 명령을 콜백에 로드된 명령 및 매개변수 스키마와 대조해 확인합니다. 자동화된 기능은 여전히 페이로드별 어댑터에 의존합니다. 명령을 찾았다고 해서 모든 기능이 해당 에이전트에서 작동한다는 뜻은 아닙니다.<sup>[[9]](#references)[[10]](#references)</sup> 스키마 또는 등록된 파일 바인딩이 변경되면 새로운 승인을 받기 위해 직접 작업이 중단됩니다. 채널 토큰에는 해당하는 Mythic 범위도 필요합니다(예: 작업 지시에는 `task.write`). 그렇지 않으면 해당 도구가 비활성화됩니다.<sup>[[9]](#references)[[11]](#references)</sup>
+
+Sage의 기능 계층은 관찰된 Mythic 및 BloodHound 상태를 바탕으로 작업을 선택하고, 검증 후에만 효과를 기록합니다. `gpo-controlled-system-exec`, `adcs-esc-certificate-enroll`, `dcsync-account` 기능을 사용하려면 여전히 관련 액세스 권한이 필요하며, 이 기능들이 기반이 되는 [GPO 악용](active-directory-methodology/acl-persistence-abuse/#sharpgpoabuse---abuse-gpo), [AD CS](active-directory-methodology/ad-certificates.md) 또는 [DCSync](active-directory-methodology/dcsync.md)의 필수 조건을 대신하지는 않습니다.<sup>[[9]](#references)[[11]](#references)</sup>
+
+도구를 사용하는 작업의 경우 승인된 바이너리를 Sage의 `Payload_Type/sage/tools/` 드롭 영역에 배치합니다. `/tools staged`를 입력하면 사용 가능한 파일을 확인할 수 있습니다. 감독 모드에서 Sage는 별도의 승인 카드 없이 `file.write`를 사용해 Mythic의 작업 파일 저장소에 누락된 파일을 준비할 수 있습니다. 이 작업은 콜백에 파일을 업로드하거나 대상에서 실행하지 않습니다. 이후 콜백 작업에는 승인이 필요합니다.<sup>[[9]](#references)[[11]](#references)</sup>
+
+`auto` 모드에서는 작업별 승인이 필요하지 않으며, GOAD 실습 환경에서만 테스트되었습니다. `supervised` 모드에서는 채널 목표를 설정해도 승인이 **필요합니다** .<sup>[[9]](#references)[[10]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Mythic 커뮤니티 에이전트 기능 매트릭스](https://mythicmeta.github.io/overview/agent_matrix.html)
@@ -380,5 +402,6 @@ Linux 또는 macOS에서 사용하면 몇 가지 흥미로운 명령을 사용�
 - [6] [Mythic의 숨은 보석으로 레드팀 작전 혁신하기: 브라우저 스크립팅](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
 - [7] [Elastic 보호 기능 아티팩트: Multi_Trojan_Mythic YARA 규칙](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
 - [8] [포크에서 프레임워크로: Apollo 수정이 에이전트 침투에 대해 알려준 것](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
-
-{{#include ../banners/hacktricks-training.md}}
+- [9] [Sage README](https://github.com/MythicAgents/sage)
+- [10] [Mythic에 내장된 침해 가정 작전을 위한 AI, Sage](https://specterops.io/blog/2026/11/10/sage-ai-for-assumed-breach-operations-built-into-mythic/)
+- [11] [Sage 도구 및 기능 참고 자료](https://github.com/MythicAgents/sage/blob/main/docs/reference/TOOLS_AND_CAPABILITIES.md)
