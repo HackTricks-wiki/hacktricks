@@ -108,6 +108,14 @@ Ilitoa data za uchanganuzi wa intaneti, udhihirisho wa mali na taarifa za vitish
 
 Angalia ikiwa anwani ya barua pepe au kikoa kilichothibitishwa kinaonekana kwenye uvujaji wa data unaojulikana. Huduma tofauti ya Pwned Passwords hukagua heshi za nywila kwa kutumia kiambishi awali; **haifichui** nywila zilizo katika maandishi wazi.
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[Je, Nimenyang’anywa Data?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Angalia kama anwani ya barua pepe, nambari ya simu, jina la mtumiaji au kikoa kinaonekana katika data ya uvujaji wa programu hasidi za ukombozi, kumbukumbu za programu za wizi wa taarifa au ukiukaji wa data. API inahitaji tokeni ya kibinafsi inayokuja na mpango unaolipiwa, itumwe kama `Authorization: Bearer <token>`.
+
+## [Breach House](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Tafuta machapisho kuhusu programu hasidi za ukombozi na ukiukaji wa data yaliyokusanywa kutoka tovuti za uvujaji, pamoja na chanzo na tarehe ya kugunduliwa kwa kila chapisho. Ufikiaji wa API unajumuishwa katika mpango wa Professional; tokeni huwekwa kwenye `Authorization: Bearer <token>` au kwenye kichwa cha `X-API-Key`.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 Pata data za eneo la kijiografia la IP, kituo cha data, ASN, proksi/VPN na sehemu nyingine zinazohusiana za uboreshaji wa data. Viwango vya matumizi hutegemea mpango wa sasa.
@@ -159,5 +167,7 @@ Tafuta kikoa (msajili, tarehe za usajili na kuisha muda, seva za majina, IP ya s
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [Kipataji cha Vikoa Vidogo cha NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [Hati za API ya NetAPI](https://netapi.com/help/api/)
+- [33] [Je, Nimetekwa Nyara? API](https://haveibeenransom.com/howapi)
+- [34] [Hati za API ya Breach House](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
