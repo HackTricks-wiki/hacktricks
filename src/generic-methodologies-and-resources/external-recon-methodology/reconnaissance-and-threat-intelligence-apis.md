@@ -108,6 +108,14 @@ IP adresleri ve ilişkili varlıklar için internet tarama, ifşa ve tehdit isti
 
 Bir e-posta adresinin veya doğrulanmış bir alan adının bilinen veri ihlallerinde yer alıp almadığını kontrol edin. Ayrı Pwned Passwords hizmeti, parola karmalarını öneklerine göre kontrol eder; düz metin parolaları **göstermez** .
 
+## <span class="translation-source-anchor" id="have-i-been-ransomed-33"></span>[Şantaj Yazılımına Maruz Kaldım mı?](https://haveibeenransom.com/) <sup>[[33]](#references)</sup>
+
+Bir e-posta adresinin, telefon numarasının, kullanıcı adının veya alan adının fidye yazılımı sızıntı verilerinde, bilgi hırsızı günlüklerinde ya da veri ihlallerinde yer alıp almadığını kontrol edin. API için ücretli planla birlikte verilen kişisel token gerekir ve bu token `Authorization: Bearer <token>` olarak gönderilir.
+
+## <span class="translation-source-anchor" id="breach-house-34"></span>[Veri Evi](https://breach.house/) <sup>[[34]](#references)</sup>
+
+Sızıntı sitelerinden toplanan fidye yazılımı ve veri ihlali gönderilerini, her gönderinin kaynağı ve keşfedilme tarihiyle birlikte arayın. API erişimi Professional planıyla sunulur; token, `Authorization: Bearer <token>` içine veya `X-API-Key` başlığına eklenir.
+
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
 IP coğrafi konumu, veri merkezi, ASN, proxy/VPN ve ilgili zenginleştirme alanlarını alın. Kotalar mevcut plana bağlıdır.
@@ -159,5 +167,7 @@ Bir alan adını (kayıt kuruluşu, kayıt ve sona erme tarihleri, ad sunucular�
 - [30] [Netcraft](https://www.netcraft.com/)
 - [31] [NMMapper Alt Alan Adı Bulucu](https://www.nmmapper.com/sys/tools/subdomainfinder/)
 - [32] [NetAPI API belgeleri](https://netapi.com/help/api/)
+- [33] [Fidye Yazılımla Saldırıya Uğradım mı? API](https://haveibeenransom.com/howapi)
+- [34] [Breach House API belgeleri](https://breach.house/docs)
 
 {{#include ../../banners/hacktricks-training.md}}
