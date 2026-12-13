@@ -2,9 +2,7 @@
 
 ## Principles
 
-- One home per mechanism; link entry points; split by task.
-- Main owns general techniques; Cloud provider/IAM; use public URLs.
-- Preserve unique content before deletion; redirect old whole-page routes.
+- One home per mechanism; link entry points; split by task. Main owns general techniques; Cloud owns provider/IAM. Use public URLs; preserve unique content before deletion and redirect old routes.
 
 ## Canonical boundaries
 
@@ -63,7 +61,7 @@
 - AD CS overview/enrollment/PKINIT/Schannel/hardening → `src/windows-hardening/active-directory-methodology/ad-certificates.md`; ESC exploitation/theft/persistence in siblings.
 - Cross-surface tools → `src/generic-methodologies-and-resources/third-party-tools-and-resources.md`.
 - SQLMap flags/`--eval`/tamper → `src/pentesting-web/sql-injection/sqlmap.md`; stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
-- Disk carving → Forensics; recovered-file hidden-data triage → `src/stego/workflow/README.md`; audio → `src/stego/audio/README.md`. Link by artifact; forensic video remains.
+- Disk carving and media analysis → Forensics; hidden-data triage → `src/stego/workflow/README.md`; audio extraction → `src/stego/audio/README.md`. Forensics file-type hub groups artifacts and links Discord cache.
 - Unsorted-bin `global_max_fast` → `src/binary-exploitation/libc-heap/unsorted-bin-attack.md`; fastbin `__free_hook` PoCs → `src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md`. Distinct cases.
 - UDP RPC/Anno 1404 file transfer → `src/network-services-pentesting/custom-udp-rpc-file-transfer.md`; not HTTP. Asset relocation stays Binary.
 - Cross-language SAST/C++ review → `src/generic-methodologies-and-resources/code-review-tools.md`; web/AI link there.
@@ -78,6 +76,6 @@
 
 ## Deferred
 
-- Audit mixed `network-services-pentesting/pentesting-web/` by task.
-- Union-audit Blockchain/Privacy cryptocurrency.
-- Union-audit Windows AppLocker/EFS/gMSA/LAPS/CLM before merges.
+- Audit Network 80/443 by task.
+- Audit Blockchain/Privacy cryptocurrency.
+- Audit Windows AppLocker/EFS/gMSA/LAPS/CLM.
