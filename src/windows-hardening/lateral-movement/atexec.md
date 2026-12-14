@@ -46,6 +46,18 @@ Impacket'in `atexec.py` aracı, Görev Zamanlayıcı hizmeti üzerinden uzaktan 
 atexec.py 'DOMAIN'/'USER':'PASSWORD'@'target_ip' whoami
 ```
 
+### <span class="translation-source-anchor" id="impacket-atexec-via-smb"></span>Impacket `atexec` üzerinden SMB
+
+Görev Zamanlayıcı üzerinden komutları çalıştırın (SMB üzerinden _\pipe\atsvc_ kullanarak).\
+**Kali** 'de /usr/share/doc/python3-impacket/examples/ konumunda bulunur
+
+```bash
+./atexec.py [[domain/]username[:password]@]<targetName or address> "command"
+./atexec.py -hashes <LM:NT> administrator@10.10.10.175 "whoami"
+```
+
+### <span class="translation-source-anchor" id="sharplateral-and-sharpmove"></span>SharpLateral ve SharpMove
+
 SharpLateral, zamanlanmış görevlerle yürütme yöntemi sunar:<sup>[[3]](#references)</sup>
 
 ```bash
