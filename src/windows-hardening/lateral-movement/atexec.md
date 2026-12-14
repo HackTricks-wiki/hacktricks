@@ -46,6 +46,18 @@ Impacket का `atexec.py` Task Scheduler सेवा के माध्य�
 atexec.py 'DOMAIN'/'USER':'PASSWORD'@'target_ip' whoami
 ```
 
+### <span class="translation-source-anchor" id="impacket-atexec-via-smb"></span>SMB के ज़रिए Impacket `atexec`
+
+Task Scheduler के ज़रिए कमांड चलाएँ (SMB के माध्यम से _\pipe\atsvc_ का उपयोग करके)।\
+**kali** में यह /usr/share/doc/python3-impacket/examples/ पर स्थित है
+
+```bash
+./atexec.py [[domain/]username[:password]@]<targetName or address> "command"
+./atexec.py -hashes <LM:NT> administrator@10.10.10.175 "whoami"
+```
+
+### <span class="translation-source-anchor" id="sharplateral-and-sharpmove"></span>SharpLateral और SharpMove
+
 SharpLateral शेड्यूल किए गए टास्क के निष्पादन का एक तरीका प्रदान करता है:<sup>[[3]](#references)</sup>
 
 ```bash
