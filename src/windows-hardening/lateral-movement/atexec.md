@@ -46,6 +46,18 @@ Impacket の `atexec.py` は、Task Scheduler サービスを介したリモー�
 atexec.py 'DOMAIN'/'USER':'PASSWORD'@'target_ip' whoami
 ```
 
+### <span class="translation-source-anchor" id="impacket-atexec-via-smb"></span>SMB経由のImpacket `atexec`
+
+タスクスケジューラ経由でコマンドを実行します（SMB経由で _\pipe\atsvc_ を使用）。\
+**kali**では、/usr/share/doc/python3-impacket/examples/にあります。
+
+```bash
+./atexec.py [[domain/]username[:password]@]<targetName or address> "command"
+./atexec.py -hashes <LM:NT> administrator@10.10.10.175 "whoami"
+```
+
+### <span class="translation-source-anchor" id="sharplateral-and-sharpmove"></span>SharpLateralとSharpMove
+
 SharpLateral は、スケジュールされたタスクを使った実行方法を提供します：<sup>[[3]](#references)</sup>
 
 ```bash
