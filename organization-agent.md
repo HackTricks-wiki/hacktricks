@@ -2,7 +2,7 @@
 
 ## Principles
 
-- One home per mechanism; link entry points; split by task. Main owns general techniques; Cloud owns provider/IAM. Use public URLs; preserve unique content before deletion and redirect old routes.
+- One home per mechanism; link entry points; split by task. Main owns general techniques; Cloud owns provider/IAM. Use public URLs. Preserve unique content before deletion; redirect old routes.
 
 ## Canonical boundaries
 
@@ -12,7 +12,8 @@
 - Messenger receipt timing and WhatsApp prekey refills are sibling mechanisms in Generic Methodologies, linked from Privacy communications.
 - SSDP/UPnP/IGD/EvilSSDP → `src/network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md`; methodology/AD link there.
 - Rlogin/Rsh trusted-host → `src/network-services-pentesting/pentesting-rlogin.md`; Rexec separate.
-- SCMR PsExec/WinExec/SMBExec/SCMExec/SharpMove → `src/windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
+- SCMR PsExec/WinExec/SMBExec/SharpMove SCMExec → `src/windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
+- Impacket Task Scheduler `atexec`/SMB `\\pipe\\atsvc` → `src/windows-hardening/lateral-movement/atexec.md#impacket-atexec-via-smb`; silver-ticket variants stay with AD.
 - POSIX CPU timer TOCTOU/ptrace → `src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
 - AI serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → Web; MCP testing → AI.
 - WebRTC DTLS/ICE race DoS → `src/network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
@@ -28,9 +29,7 @@
 - VM guest surfaces → `src/binary-exploitation/vm-escape-and-hypervisor-exploitation.md`; Slirp allocator stays in `libc-heap/`.
 - Web APIs → `src/pentesting-web/web-api-pentesting.md`; Swagger/WSDL children; GraphQL/Firebase siblings; Cloud owns provider APIs.
 - Firebase RTDB rules/REST → `src/pentesting-web/firebase-realtime-database.md` under Web APIs; buckets stay Cloud.
-- Go `ServeMux` `CONNECT` mismatch → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; web/TiDB link there.
-- RDPexec → `src/network-services-pentesting/pentesting-rdp.md#remote-command-execution-with-an-authenticated-rdp-session`.
-- Python `venv`/wheels → `src/generic-methodologies-and-resources/python/basic-python.md#virtual-environments-and-wheel-builds-venv`.
+- Go `ServeMux` `CONNECT` mismatch → Web 401/403 bypasses; RDPexec → Network RDP; Python `venv`/wheels → Generic Python basics. Link to their canonical headings.
 - 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other HTTP behavior → `src/pentesting-web/special-http-headers.md`.
 - PHP temp-upload LFI crash → `src/pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; LFI variants distinct.
 - Chosen-input MD5/`0e` → `src/crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type juggling → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct.
@@ -61,10 +60,10 @@
 - AD CS overview/enrollment/PKINIT/Schannel/hardening → `src/windows-hardening/active-directory-methodology/ad-certificates.md`; ESC exploitation/theft/persistence in siblings.
 - Cross-surface tools → `src/generic-methodologies-and-resources/third-party-tools-and-resources.md`.
 - SQLMap flags/`--eval`/tamper → `src/pentesting-web/sql-injection/sqlmap.md`; stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
-- Disk carving and media analysis → Forensics; hidden-data triage → `src/stego/workflow/README.md`; audio extraction → `src/stego/audio/README.md`. Forensics file-type hub groups artifacts and links Discord cache.
+- Disk/media analysis → Forensics; hidden-data triage → `src/stego/workflow/README.md`; audio extraction → `src/stego/audio/README.md`.
 - Unsorted-bin `global_max_fast` → `src/binary-exploitation/libc-heap/unsorted-bin-attack.md`; fastbin `__free_hook` PoCs → `src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md`. Distinct cases.
 - UDP RPC/Anno 1404 file transfer → `src/network-services-pentesting/custom-udp-rpc-file-transfer.md`; not HTTP. Asset relocation stays Binary.
-- Cross-language SAST/C++ review → `src/generic-methodologies-and-resources/code-review-tools.md`; web/AI link there.
+- Cross-language SAST/C++ review → Generic code-review tools; web/AI link there.
 
 - Deserialization → `src/pentesting-web/deserialization/README.md`: surface-first links; SUMMARY groups by language. JSF ViewState and ASP.NET `__VIEWSTATE` remain distinct.
 
@@ -76,6 +75,7 @@
 
 ## Deferred
 
-- Audit Network 80/443 by task.
+- Audit Network 80/443 and the SMB WMI/DCOM tool snippets by task; keep unique command variants.
+- Consider splitting `src/macos-hardening/macos-auto-start-locations.md` only after mapping its many distinct startup surfaces and inbound links.
 - Audit Blockchain/Privacy cryptocurrency.
 - Audit Windows AppLocker/EFS/gMSA/LAPS/CLM.

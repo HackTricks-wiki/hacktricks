@@ -46,6 +46,18 @@ Impacket's `atexec.py` automates remote command execution through the Task Sched
 atexec.py 'DOMAIN'/'USER':'PASSWORD'@'target_ip' whoami
 ```
 
+### Impacket `atexec` via SMB
+
+Execute commands via the Task Scheduler (using _\pipe\atsvc_ via SMB).\
+In **kali** it is located on /usr/share/doc/python3-impacket/examples/
+
+```bash
+./atexec.py [[domain/]username[:password]@]<targetName or address> "command"
+./atexec.py -hashes <LM:NT> administrator@10.10.10.175 "whoami"
+```
+
+### SharpLateral and SharpMove
+
 SharpLateral provides a scheduled-task execution method:<sup>[[3]](#references)</sup>
 
 ```bash
