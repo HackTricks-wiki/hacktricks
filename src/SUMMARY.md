@@ -161,6 +161,7 @@
   - [Зворотні оболонки — Windows](generic-hacking/reverse-shells/windows.md)
   - [Зворотні оболонки — Linux](generic-hacking/reverse-shells/linux.md)
   - [Повноцінні TTY](generic-hacking/reverse-shells/full-ttys.md)
+- [Переспрямування оболонок через наявний канал RCE](generic-hacking/forward-shells-over-rce.md)
 - [Відкриття локальних служб для доступу з Інтернету](generic-hacking/expose-local-to-the-internet.md)
 - [Пошук експлойтів](generic-hacking/search-exploits.md)
 - [Тунелювання та перенаправлення портів](generic-hacking/tunneling-and-port-forwarding.md)

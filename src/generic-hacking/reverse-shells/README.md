@@ -1,14 +1,16 @@
-# Reverse Shells
+# <span class="translation-source-anchor" id="reverse-shells"></span>Реверс-шели
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## [Shells - Linux](linux.md)
+## <span class="translation-source-anchor" id="shells---linux"></span>[Шели — Linux](linux.md)
 
 ---
 
-## [Shells - Windows](windows.md)
+## <span class="translation-source-anchor" id="shells---windows"></span>[Шели — Windows](windows.md)
 
-## Виконання payload у віртуалізованій Windows
+Якщо не вдається встановити зворотне з’єднання, але виконання команд доступне, див. [форвард-шели через наявний канал RCE](../forward-shells-over-rce.md).
+
+## <span class="translation-source-anchor" id="virtualized-windows-payload-execution"></span>Виконання корисного навантаження у віртуалізованій Windows
 
 {{#ref}}
 ../../windows-hardening/virtualized-payload-execution.md
@@ -16,36 +18,36 @@
 
 ---
 
-## [MSFVenom - CheatSheet](msfvenom.md)
+## <span class="translation-source-anchor" id="msfvenom---cheatsheet"></span>[MSFVenom — шпаргалка](msfvenom.md)
 
 ---
 
-## [Full TTYs](full-ttys.md)
+## <span class="translation-source-anchor" id="full-ttys"></span>[Повноцінні TTY](full-ttys.md)
 
-Щоб зробити локальний listener доступним через інтернет, див. [варіанти тунелювання публічного HTTP і TCP](../expose-local-to-the-internet.md).
+Щоб зробити локальний слухач доступним через інтернет, див. [варіанти тунелювання HTTP і TCP для публічного доступу](../expose-local-to-the-internet.md).
 
 ---
 
-## Інструменти для автоматичного генерування shell
+## <span class="translation-source-anchor" id="auto-generated-shell-tools"></span>Автоматично створювані інструменти для шелів
 
-Кілька веб- і командно-рядкових інструментів допомагають генерувати payload для bind shell і reverse shell для різних інтерпретаторів та операційних систем:
+Деякі вебінструменти та утиліти командного рядка можуть створювати корисне навантаження bind- і reverse-shell для різних інтерпретаторів та операційних систем:
 
-- **reverse-shell.sh** і **revshells.com** — вебгенератори payload.<sup>[[1]](#references)[[2]](#references)</sup>
-- **Shellerator**, **ShellPop**, **ShellReverse**, **Reverse Shell Generator**, **revshellgen** і **rsg** генерують payload через командний рядок або локальний інтерфейс.<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[8]](#references)[[9]](#references)[[10]](#references)</sup>
-- **xc** — невеликий кросплатформний reverse shell для Linux і Windows.<sup>[[7]](#references)</sup>
-- **pyminifier** — не генератор shell, але може мінімізувати або обфускувати Python payload, якщо таке перетворення потрібне.<sup>[[6]](#references)</sup>
+- **reverse-shell.sh** і **revshells.com** — вебгенератори корисного навантаження.<sup>[[1]](#references)[[2]](#references)</sup>
+- **Shellerator**, **ShellPop**, **ShellReverse**, **Генератор реверс-шеллу**, **revshellgen**, і **rsg** створюють корисне навантаження з командного рядка або через локальний інтерфейс.<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[8]](#references)[[9]](#references)[[10]](#references)</sup>
+- **xc** — це невеликий кросплатформний reverse-shell для Linux і Windows.<sup>[[7]](#references)</sup>
+- **pyminifier** — не генератор шелів, але може мінімізувати або обфускувати корисне навантаження Python, якщо таке перетворення доречне.<sup>[[6]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [reverse-shell.sh - Генератор reverse shell](https://reverse-shell.sh/)
-- [2] [revshells.com - Генератор reverse shell](https://www.revshells.com/)
-- [3] [Shellerator - CLI-інструмент для генерування bind і reverse shell кількома мовами](https://github.com/ShutdownRepo/shellerator)
-- [4] [ShellPop - Створюйте shell як майстер](https://github.com/0x00-0x00/ShellPop)
-- [5] [ShellReverse - Створювач reverse shell для python, perl, ruby, bash, netcat, php, java, powershell тощо](https://github.com/cybervaca/ShellReverse)
-- [6] [pyminifier - Мінімізатор/обфускатор коду Python](https://liftoff.github.io/pyminifier/)
-- [7] [xc - Невеликий reverse shell для Linux і Windows](https://github.com/xct/xc/)
-- [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
-- [9] [revshellgen - Генератор reverse shell, написаний на Python 3](https://github.com/t0thkr1s/revshellgen)
-- [10] [rsg (ReverShellGenerator) - Інструмент для генерування різних способів створення reverse shell](https://github.com/mthbernardes/rsg)
+- [1] [reverse-shell.sh — генератор reverse-shell](https://reverse-shell.sh/)
+- [2] [revshells.com — генератор reverse-shell](https://www.revshells.com/)
+- [3] [Shellerator — інструмент командного рядка для створення bind- і reverse-shell різними мовами](https://github.com/ShutdownRepo/shellerator)
+- [4] [ShellPop — створюйте шели як профі](https://github.com/0x00-0x00/ShellPop)
+- [5] [ShellReverse — генератор reverse-shell для Python, Perl, Ruby, Bash, Netcat, PHP, Java, PowerShell тощо](https://github.com/cybervaca/ShellReverse)
+- [6] [pyminifier — мінімізатор/обфускатор коду Python](https://liftoff.github.io/pyminifier/)
+- [7] [xc — невеликий reverse-shell для Linux і Windows](https://github.com/xct/xc/)
+- [8] [Генератор зворотного шелу](https://weibell.github.io/reverse-shell-generator/)
+- [9] [revshellgen — генератор reverse-shell, написаний на Python 3](https://github.com/t0thkr1s/revshellgen)
+- [10] [rsg (ReverShellGenerator) — інструмент для створення різних способів отримання зворотної оболонки](https://github.com/mthbernardes/rsg)
 
 {{#include ../../banners/hacktricks-training.md}}
