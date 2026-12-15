@@ -161,6 +161,7 @@
   - [리버스 셸 - Windows](generic-hacking/reverse-shells/windows.md)
   - [리버스 셸 - Linux](generic-hacking/reverse-shells/linux.md)
   - [완전한 TTY](generic-hacking/reverse-shells/full-ttys.md)
+- [기존 RCE 채널을 통한 포워드 셸](generic-hacking/forward-shells-over-rce.md)
 - [로컬 서비스를 인터넷에 공개하기](generic-hacking/expose-local-to-the-internet.md)
 - [익스플로잇 검색](generic-hacking/search-exploits.md)
 - [터널링 및 포트 포워딩](generic-hacking/tunneling-and-port-forwarding.md)
