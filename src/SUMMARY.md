@@ -161,6 +161,7 @@
   - [Reverse-Shells – Windows](generic-hacking/reverse-shells/windows.md)
   - [Reverse-Shells – Linux](generic-hacking/reverse-shells/linux.md)
   - [Vollständige TTYs](generic-hacking/reverse-shells/full-ttys.md)
+- [Shells über einen bestehenden RCE-Kanal weiterleiten](generic-hacking/forward-shells-over-rce.md)
 - [Lokale Dienste dem Internet zugänglich machen](generic-hacking/expose-local-to-the-internet.md)
 - [Exploits suchen](generic-hacking/search-exploits.md)
 - [Tunneln und Portweiterleitung](generic-hacking/tunneling-and-port-forwarding.md)
