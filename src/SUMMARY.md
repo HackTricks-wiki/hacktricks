@@ -161,6 +161,7 @@
   - [Omgekeerde skulpe - Windows](generic-hacking/reverse-shells/windows.md)
   - [Omgekeerde skulpe - Linux](generic-hacking/reverse-shells/linux.md)
   - [Volledige TTY’s](generic-hacking/reverse-shells/full-ttys.md)
+- [Voorwaartse skulpe oor ’n bestaande RCE-kanaal](generic-hacking/forward-shells-over-rce.md)
 - [Stel plaaslike dienste aan die internet bloot](generic-hacking/expose-local-to-the-internet.md)
 - [Soek uitbuitings](generic-hacking/search-exploits.md)
 - [Tonnelvorming en poortaanstuur](generic-hacking/tunneling-and-port-forwarding.md)
