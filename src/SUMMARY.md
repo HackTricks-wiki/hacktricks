@@ -161,6 +161,7 @@
   - [Powłoki zwrotne — Windows](generic-hacking/reverse-shells/windows.md)
   - [Powłoki zwrotne — Linux](generic-hacking/reverse-shells/linux.md)
   - [Pełne TTY](generic-hacking/reverse-shells/full-ttys.md)
+- [Przekazywanie powłok przez istniejący kanał RCE](generic-hacking/forward-shells-over-rce.md)
 - [Udostępnianie usług lokalnych w Internecie](generic-hacking/expose-local-to-the-internet.md)
 - [Wyszukiwanie exploitów](generic-hacking/search-exploits.md)
 - [Tunelowanie i przekierowywanie portów](generic-hacking/tunneling-and-port-forwarding.md)
