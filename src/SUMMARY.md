@@ -161,6 +161,7 @@
   - [Ters Kabuklar - Windows](generic-hacking/reverse-shells/windows.md)
   - [Ters Kabuklar - Linux](generic-hacking/reverse-shells/linux.md)
   - [Tam TTY'ler](generic-hacking/reverse-shells/full-ttys.md)
+- [Mevcut RCE Kanalı Üzerinden İleri Yönlü Kabuklar](generic-hacking/forward-shells-over-rce.md)
 - [Yerel Hizmetleri İnternete Açma](generic-hacking/expose-local-to-the-internet.md)
 - [Exploit Ara](generic-hacking/search-exploits.md)
 - [Tünelleme ve Port Yönlendirme](generic-hacking/tunneling-and-port-forwarding.md)
