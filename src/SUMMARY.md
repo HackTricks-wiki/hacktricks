@@ -161,6 +161,7 @@
   - [रिवर्स शेल - Windows](generic-hacking/reverse-shells/windows.md)
   - [रिवर्स शेल - Linux](generic-hacking/reverse-shells/linux.md)
   - [पूर्ण TTY](generic-hacking/reverse-shells/full-ttys.md)
+- [मौजूदा RCE चैनल पर फ़ॉरवर्ड शेल्स](generic-hacking/forward-shells-over-rce.md)
 - [स्थानीय सेवाओं को इंटरनेट पर उजागर करना](generic-hacking/expose-local-to-the-internet.md)
 - [एक्सप्लॉइट खोजें](generic-hacking/search-exploits.md)
 - [टनलिंग और पोर्ट फ़ॉरवर्डिंग](generic-hacking/tunneling-and-port-forwarding.md)
