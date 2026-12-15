@@ -161,6 +161,7 @@
   - [Shell za Kugeuza - Windows](generic-hacking/reverse-shells/windows.md)
   - [Shell za Kugeuza - Linux](generic-hacking/reverse-shells/linux.md)
   - [TTY Kamili](generic-hacking/reverse-shells/full-ttys.md)
+- [Elekeza Shells kupitia Kituo cha RCE Kilichopo](generic-hacking/forward-shells-over-rce.md)
 - [Kufichua Huduma za Ndani kwa Intaneti](generic-hacking/expose-local-to-the-internet.md)
 - [Tafuta Matumizi ya Mianya ya Usalama](generic-hacking/search-exploits.md)
 - [Upitishaji wa Trafiki Kwenye Tunnel na Uelekezaji Upya wa Milango](generic-hacking/tunneling-and-port-forwarding.md)
