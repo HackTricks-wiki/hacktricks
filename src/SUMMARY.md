@@ -161,6 +161,7 @@
   - [Obrnute ljuske – Windows](generic-hacking/reverse-shells/windows.md)
   - [Obrnute ljuske – Linux](generic-hacking/reverse-shells/linux.md)
   - [Potpuni TTY terminali](generic-hacking/reverse-shells/full-ttys.md)
+- [Prosleđivanje shell-ova preko postojećeg RCE kanala](generic-hacking/forward-shells-over-rce.md)
 - [Izlaganje lokalnih servisa internetu](generic-hacking/expose-local-to-the-internet.md)
 - [Pretraživanje eksploita](generic-hacking/search-exploits.md)
 - [Tunelovanje i prosleđivanje portova](generic-hacking/tunneling-and-port-forwarding.md)
