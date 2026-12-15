@@ -161,6 +161,7 @@
   - [リバースシェル - Windows](generic-hacking/reverse-shells/windows.md)
   - [リバースシェル - Linux](generic-hacking/reverse-shells/linux.md)
   - [完全なTTY](generic-hacking/reverse-shells/full-ttys.md)
+- [既存のRCEチャネル上でのフォワードシェル](generic-hacking/forward-shells-over-rce.md)
 - [ローカルサービスをインターネットに公開する](generic-hacking/expose-local-to-the-internet.md)
 - [エクスプロイトを検索する](generic-hacking/search-exploits.md)
 - [トンネリングとポートフォワーディング](generic-hacking/tunneling-and-port-forwarding.md)
