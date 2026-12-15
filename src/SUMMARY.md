@@ -161,6 +161,7 @@
   - [Interpréteurs de commandes inversés — Windows](generic-hacking/reverse-shells/windows.md)
   - [Interpréteurs de commandes inversés — Linux](generic-hacking/reverse-shells/linux.md)
   - [Terminaux TTY complets](generic-hacking/reverse-shells/full-ttys.md)
+- [Shells redirigés via un canal RCE existant](generic-hacking/forward-shells-over-rce.md)
 - [Exposer des services locaux à Internet](generic-hacking/expose-local-to-the-internet.md)
 - [Rechercher des exploits](generic-hacking/search-exploits.md)
 - [Tunnellisation et redirection de ports](generic-hacking/tunneling-and-port-forwarding.md)
