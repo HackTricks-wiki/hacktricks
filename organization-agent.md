@@ -2,14 +2,14 @@
 
 ## Principles
 
-- One home per mechanism; link entry points; split by task. Main owns general techniques; Cloud owns provider/IAM. Use public URLs. Preserve unique content before deletion; redirect old routes.
+- One home per mechanism; link entry points; split by task. Main owns general techniques; Cloud owns provider/IAM. Use URLs; preserve content and redirect deleted routes.
 
 ## Canonical boundaries
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
 - ADB TCP/5555 → `src/network-services-pentesting/5555-android-debug-bridge.md`; Android `adb-commands.md` is tool reference; mDNS links to service testing.
-- DNSCat: tunnel → Generic Hacking; plain PCAP decode → Forensics.
-- Messenger receipt timing and WhatsApp prekey refills are sibling mechanisms in Generic Methodologies, linked from Privacy communications.
+- DNSCat: tunnel → Generic Hacking; PCAP decode → Forensics.
+- Messenger receipt timing and WhatsApp prekey refills → Generic Methodologies; Privacy links there.
 - SSDP/UPnP/IGD/EvilSSDP → `src/network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md`; methodology/AD link there.
 - Rlogin/Rsh trusted-host → `src/network-services-pentesting/pentesting-rlogin.md`; Rexec separate.
 - SCMR PsExec/WinExec/SMBExec/SharpMove SCMExec → `src/windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
@@ -37,9 +37,9 @@
 - Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `src/AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE is the overview. Python/Linux sudo link to the deep dive.
 - WSGI/uWSGI, Zabbix, CCTV → Network 80/443.
 - Python expression probe → `src/generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web links there.
-- Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local CLI delivery → Phishing Methodology.
+- Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local delivery → Phishing.
 - eSIM/eUICC, Java Card and OTA/APDU → `src/mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
-- Android interception: CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; user-CA trust → `make-apk-accept-ca-certificate.md`; pinning → `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
+- Android CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; user-CA trust → `make-apk-accept-ca-certificate.md`; pinning → `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
 - Rooting-framework manager auth bypass → `src/mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux links there; kernel exploits stay Binary.
 - vManage local ConfD/REST/import → `src/network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md`; UDP/12346 separate.
 - macOS AppleDouble/ACL quarantine → `src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md`; FS Tricks/Gatekeeper link; Gatekeeper keeps other variants.
@@ -64,7 +64,7 @@
 - Unsorted-bin `global_max_fast` → `src/binary-exploitation/libc-heap/unsorted-bin-attack.md`; fastbin `__free_hook` PoCs → `src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md`. Distinct cases.
 - UDP RPC/Anno 1404 file transfer → `src/network-services-pentesting/custom-udp-rpc-file-transfer.md`; not HTTP. Asset relocation stays Binary.
 - Cross-language SAST/C++ review → Generic code-review tools; web/AI link there.
-
+- Forward shell over existing RCE (outbound blocked) → `src/generic-hacking/forward-shells-over-rce.md`; reverse-shell pages link there. Not connect-back or TTY upgrade.
 - Deserialization → `src/pentesting-web/deserialization/README.md`: surface-first links; SUMMARY groups by language. JSF ViewState and ASP.NET `__VIEWSTATE` remain distinct.
 
 ## Lookup terms
@@ -75,7 +75,6 @@
 
 ## Deferred
 
-- Audit Network 80/443 and the SMB WMI/DCOM tool snippets by task; keep unique command variants.
-- Consider splitting `src/macos-hardening/macos-auto-start-locations.md` only after mapping its many distinct startup surfaces and inbound links.
-- Audit Blockchain/Privacy cryptocurrency.
-- Audit Windows AppLocker/EFS/gMSA/LAPS/CLM.
+- Audit Network 80/443 and SMB WMI/DCOM; keep command variants.
+- Map macOS auto-start surfaces/links before splitting.
+- Windows Security Controls duplicate: `authentication-credentials-uac-and-efs.md` and its `README.md`. Union details/citations before deletion.
