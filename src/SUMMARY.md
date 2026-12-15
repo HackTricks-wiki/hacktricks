@@ -161,6 +161,7 @@
   - [反向 Shell - Windows](generic-hacking/reverse-shells/windows.md)
   - [反向 Shell - Linux](generic-hacking/reverse-shells/linux.md)
   - [完整 TTY](generic-hacking/reverse-shells/full-ttys.md)
+- [通过现有 RCE 通道转发 Shells](generic-hacking/forward-shells-over-rce.md)
 - [将本地服务暴露到互联网](generic-hacking/expose-local-to-the-internet.md)
 - [搜索漏洞利用](generic-hacking/search-exploits.md)
 - [隧道与端口转发](generic-hacking/tunneling-and-port-forwarding.md)
