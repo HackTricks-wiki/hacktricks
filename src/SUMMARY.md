@@ -161,6 +161,7 @@
   - [Shell inversi - Windows](generic-hacking/reverse-shells/windows.md)
   - [Shell inversi - Linux](generic-hacking/reverse-shells/linux.md)
   - [TTY completi](generic-hacking/reverse-shells/full-ttys.md)
+- [Shell di inoltro su un canale RCE esistente](generic-hacking/forward-shells-over-rce.md)
 - [Esporre i servizi locali a Internet](generic-hacking/expose-local-to-the-internet.md)
 - [Cercare exploit](generic-hacking/search-exploits.md)
 - [Tunneling e inoltro delle porte](generic-hacking/tunneling-and-port-forwarding.md)
