@@ -161,6 +161,7 @@
   - [Shell ngược - Windows](generic-hacking/reverse-shells/windows.md)
   - [Shell ngược - Linux](generic-hacking/reverse-shells/linux.md)
   - [TTY đầy đủ](generic-hacking/reverse-shells/full-ttys.md)
+- [Chuyển tiếp các shell qua một kênh RCE hiện có](generic-hacking/forward-shells-over-rce.md)
 - [Đưa các dịch vụ cục bộ ra Internet](generic-hacking/expose-local-to-the-internet.md)
 - [Tìm kiếm Exploit](generic-hacking/search-exploits.md)
 - [Tunneling và Port Forwarding](generic-hacking/tunneling-and-port-forwarding.md)
