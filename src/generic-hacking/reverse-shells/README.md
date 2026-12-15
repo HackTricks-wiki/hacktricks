@@ -8,6 +8,8 @@
 
 ## [Shells - Windows](windows.md)
 
+If a reverse connection cannot be established but command execution remains available, see [forward shells over an existing RCE channel](../forward-shells-over-rce.md).
+
 ## Virtualized Windows payload execution
 
 {{#ref}}
