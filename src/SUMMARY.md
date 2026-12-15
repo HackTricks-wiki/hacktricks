@@ -161,6 +161,7 @@
   - [Αντίστροφα Κελύφη - Windows](generic-hacking/reverse-shells/windows.md)
   - [Αντίστροφα Κελύφη - Linux](generic-hacking/reverse-shells/linux.md)
   - [Πλήρη TTY](generic-hacking/reverse-shells/full-ttys.md)
+- [Κελύφη προώθησης μέσω ενός υπάρχοντος καναλιού RCE](generic-hacking/forward-shells-over-rce.md)
 - [Έκθεση Τοπικών Υπηρεσιών στο Διαδίκτυο](generic-hacking/expose-local-to-the-internet.md)
 - [Αναζήτηση Εκμεταλλεύσεων](generic-hacking/search-exploits.md)
 - [Διοχέτευση Σήραγγας και Προώθηση Θυρών](generic-hacking/tunneling-and-port-forwarding.md)

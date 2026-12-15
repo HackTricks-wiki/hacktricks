@@ -1,14 +1,16 @@
-# Reverse Shells
+# <span class="translation-source-anchor" id="reverse-shells"></span>Αντίστροφα κελύφη
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## [Shells - Linux](linux.md)
+## <span class="translation-source-anchor" id="shells---linux"></span>[Κελύφη - Linux](linux.md)
 
 ---
 
-## [Shells - Windows](windows.md)
+## <span class="translation-source-anchor" id="shells---windows"></span>[Κελύφη - Windows](windows.md)
 
-## Εκτέλεση payload σε εικονικοποιημένα Windows
+Αν δεν είναι δυνατή η δημιουργία αντίστροφης σύνδεσης, αλλά η εκτέλεση εντολών παραμένει διαθέσιμη, δείτε τις [προωθημένες συνδέσεις κελύφους μέσω υπάρχοντος καναλιού RCE](../forward-shells-over-rce.md).
+
+## <span class="translation-source-anchor" id="virtualized-windows-payload-execution"></span>Εκτέλεση φορτίου Windows σε εικονικό περιβάλλον
 
 {{#ref}}
 ../../windows-hardening/virtualized-payload-execution.md
@@ -16,36 +18,36 @@
 
 ---
 
-## [MSFVenom - CheatSheet](msfvenom.md)
+## <span class="translation-source-anchor" id="msfvenom---cheatsheet"></span>[MSFVenom - Συνοπτικός οδηγός](msfvenom.md)
 
 ---
 
-## [Full TTYs](full-ttys.md)
+## <span class="translation-source-anchor" id="full-ttys"></span>[Πλήρη TTY](full-ttys.md)
 
-Για να κάνετε έναν τοπικό listener προσβάσιμο μέσω internet, δείτε [επιλογές για δημόσια HTTP και TCP tunnels](../expose-local-to-the-internet.md).
+Για να είναι ένας τοπικός ακροατής προσβάσιμος μέσω διαδικτύου, δείτε τις [επιλογές δημόσιων σηράγγων HTTP και TCP](../expose-local-to-the-internet.md).
 
 ---
 
-## Εργαλεία shell αυτόματης δημιουργίας
+## <span class="translation-source-anchor" id="auto-generated-shell-tools"></span>Εργαλεία κελύφους αυτόματης δημιουργίας
 
-Πολλά βοηθητικά εργαλεία web και γραμμής εντολών μπορούν να δημιουργούν payloads bind και reverse shell για διαφορετικούς interpreters και λειτουργικά συστήματα:
+Αρκετά βοηθητικά εργαλεία ιστού και γραμμής εντολών μπορούν να δημιουργήσουν φορτία κελύφους σύνδεσης και αντίστροφου κελύφους για διάφορους διερμηνευτές και λειτουργικά συστήματα:
 
-- Τα **reverse-shell.sh** και **revshells.com** παρέχουν generators payloads μέσω browser.<sup>[[1]](#references)[[2]](#references)</sup>
-- Τα **Shellerator**, **ShellPop**, **ShellReverse**, **Reverse Shell Generator**, **revshellgen** και **rsg** δημιουργούν payloads μέσω της γραμμής εντολών ή ενός τοπικού interface.<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[8]](#references)[[9]](#references)[[10]](#references)</sup>
-- Το **xc** είναι ένα μικρό cross-platform reverse shell για Linux και Windows.<sup>[[7]](#references)</sup>
-- Το **pyminifier** δεν είναι generator shell, αλλά μπορεί να κάνει minify ή obfuscate Python payloads όταν αυτή η μετατροπή είναι χρήσιμη.<sup>[[6]](#references)</sup>
+- Τα **reverse-shell.sh** και **revshells.com** παρέχουν προγράμματα δημιουργίας φορτίων μέσω προγράμματος περιήγησης.<sup>[[1]](#references)[[2]](#references)</sup>
+- Τα **Shellerator**, **ShellPop**, **ShellReverse**, **Reverse Shell Generator**, **revshellgen**, και το **rsg** δημιουργούν φορτία από τη γραμμή εντολών ή μέσω τοπικού περιβάλλοντος.<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[8]](#references)[[9]](#references)[[10]](#references)</sup>
+- Το **xc** είναι ένα μικρό, διαλειτουργικό αντίστροφο κέλυφος για Linux και Windows.<sup>[[7]](#references)</sup>
+- Το **pyminifier** δεν είναι πρόγραμμα δημιουργίας κελύφους, αλλά μπορεί να ελαχιστοποιήσει ή να αποκρύψει φορτία Python όταν αυτή η μετατροπή είναι χρήσιμη.<sup>[[6]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [reverse-shell.sh - Δημιουργός reverse shell](https://reverse-shell.sh/)
-- [2] [revshells.com - Δημιουργός reverse shell](https://www.revshells.com/)
-- [3] [Shellerator - Εργαλείο CLI για τη δημιουργία bind και reverse shells σε πολλές γλώσσες](https://github.com/ShutdownRepo/shellerator)
-- [4] [ShellPop - Εκτέλεσε shells σαν μάστορας](https://github.com/0x00-0x00/ShellPop)
-- [5] [ShellReverse - Δημιουργός reverse shell για python, perl, ruby, bash, netcat, php, java, powershell κ.λπ.](https://github.com/cybervaca/ShellReverse)
-- [6] [pyminifier - Minifier/obfuscator κώδικα Python](https://liftoff.github.io/pyminifier/)
-- [7] [xc - Μικρό reverse shell για Linux και Windows](https://github.com/xct/xc/)
-- [8] [Reverse Shell Generator](https://weibell.github.io/reverse-shell-generator/)
-- [9] [revshellgen - Δημιουργός reverse shell γραμμένος σε Python 3](https://github.com/t0thkr1s/revshellgen)
-- [10] [rsg (ReverShellGenerator) - Εργαλείο για τη δημιουργία διάφορων τρόπων εκτέλεσης reverse shell](https://github.com/mthbernardes/rsg)
+- [1] [reverse-shell.sh - Πρόγραμμα δημιουργίας αντίστροφου κελύφους](https://reverse-shell.sh/)
+- [2] [revshells.com - Πρόγραμμα δημιουργίας αντίστροφου κελύφους](https://www.revshells.com/)
+- [3] [Shellerator - Εργαλείο CLI για τη δημιουργία κελυφών σύνδεσης και αντίστροφων κελυφών σε πολλές γλώσσες](https://github.com/ShutdownRepo/shellerator)
+- [4] [ShellPop - Δημιουργήστε κελύφη σαν επαγγελματίας](https://github.com/0x00-0x00/ShellPop)
+- [5] [ShellReverse - Δημιουργός αντίστροφων κελυφών για python, perl, ruby, bash, netcat, php, java, powershell κ.λπ.](https://github.com/cybervaca/ShellReverse)
+- [6] [pyminifier - Ελαχιστοποιητής/αποκρυπτογράφος κώδικα Python](https://liftoff.github.io/pyminifier/)
+- [7] [xc - Μικρό αντίστροφο κέλυφος για Linux και Windows](https://github.com/xct/xc/)
+- [8] [Πρόγραμμα δημιουργίας αντίστροφου κελύφους](https://weibell.github.io/reverse-shell-generator/)
+- [9] [revshellgen - Πρόγραμμα δημιουργίας αντίστροφου κελύφους γραμμένο σε Python 3](https://github.com/t0thkr1s/revshellgen)
+- [10] [rsg (ReverShellGenerator) - Εργαλείο για τη δημιουργία διαφόρων τρόπων δημιουργίας reverse shell](https://github.com/mthbernardes/rsg)
 
 {{#include ../../banners/hacktricks-training.md}}
