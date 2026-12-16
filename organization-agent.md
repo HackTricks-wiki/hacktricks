@@ -18,7 +18,7 @@
 - POSIX CPU timer TOCTOU/ptrace → `src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
 - AI serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → Web; MCP testing → AI.
 - WebRTC DTLS/ICE race DoS → `src/network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
-- OT safety → `src/industrial-control-systems/README.md`; Modbus → `src/network-services-pentesting/pentesting-modbus.md`; OPC UA/BACnet in Network.
+- OT safety/chooser → `src/industrial-control-systems/README.md`; Modbus, IEC, DNP3, CIP, PROFINET, OPC UA, BACnet details stay in Network.
 - Android imaging/LiME → `src/generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md`; Mobile owns app tests; malware separate.
 - Firmware acquisition/decryption/updates/boot → `src/hardware-physical-access/firmware-analysis/README.md`; XFlash Carbonara and Synology PAT/SPK stay.
 - Referer leakage/Referrer-Policy → `src/pentesting-web/referer-header-and-referrer-policy.md`; OAuth links there.
