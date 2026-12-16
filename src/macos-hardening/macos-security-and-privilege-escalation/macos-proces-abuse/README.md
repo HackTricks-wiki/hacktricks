@@ -249,6 +249,8 @@ Non-interactive Bash reads **`BASH_ENV`**; interactive POSIX shells read **`ENV`
 macos-bash-applications-injection.md
 {{#endref}}
 
+If a privileged service inserts a filesystem-event path into a shell command, see [filesystem paths passed to a root shell](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). This is distinct from shell startup-file injection.
+
 ### Shell stdin command smuggling
 
 Starting `/bin/zsh -s` makes the shell read a program from standard input. Therefore, a downloader that copies an untrusted structured document into the child's stdin without parsing it first has turned the whole document into shell source. One observed loader fed a public iCalendar file through an anonymous pipe line by line. Calendar metadata failed as commands, but zsh continued until it reached executable lines placed after `DESCRIPTION:`. Those lines downloaded and launched the next application bundle. The carrier's expected content type and trusted hosting did not make this safe; the dangerous boundary was passing its bytes to an interpreter.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ In [**this blog post**](https://knight.sc/reverse%20engineering/2019/04/15/detec
 
 Note that to call that function you need to be **the same uid** as the one running the process or **root** (and it returns info about the process, not a way to inject code).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## References
 
@@ -365,4 +367,3 @@ Note that to call that function you need to be **the same uid** as the one runni
 - [4] [Scott Knight - Detecting task modifications](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - A new version of the MacSync macOS stealer targets crypto enthusiasts and developers](https://securelist.com/macsync-new-version/121383/)
 - [6] [Python command-line and environment — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}

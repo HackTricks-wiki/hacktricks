@@ -291,6 +291,23 @@ Pay special attention to helpers that:
 
 For more details on helper authorization bugs check [this page](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### Filesystem paths passed to a root shell
+
+A privileged file-monitoring agent can turn an ordinary file creation into code execution if it formats the event's `srcFile` or `trgfile` path into a command and runs it with `NSTask` as `/bin/bash -c`. In the reported Proofpoint ITM macOS agent versions 4.4.3.148–5.0.1, the root FAM service did this when OneDrive Known Folder Move (KFM) reported changes under a managed `~/Documents` or `~/Desktop`. Double quotes around the path did **not** protect it: Bash still evaluates `$(...)` and backticks inside double quotes.<sup>[[11]](#references)</sup>
+
+For an authorized test, confirm that FAM runs as root and receives events from a OneDrive KFM-managed directory. The controlled filename must contain the shell syntax literally, without executing it in the creating shell. A filename cannot contain `/`, so a substitution that includes a path cannot be used as a single filename. Verify the service's effective identity rather than inferring it from a marker file's ownership.<sup>[[11]](#references)</sup>
+
+**Nonworking filename probe:** The example below does not create the intended file. The `/` in the literal substitution is treated as a path separator, not part of a filename, so the final read cannot establish root execution.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+The same path-to-shell mistake also occurred during Microsoft Information Protection (MIP) label checks on `.docx`, `.xlsx`, and `.pptx` files: `OITMIPLabels.initWithFile:` built a shell command for `/usr/bin/file`, while `getXMLFromDoc:` built one for `unzip -p` and `docProps/custom.xml`. This is an **alternative trigger of the same injection**, not a separate exploit primitive; confirm that the label-processing feature actually handles the controlled file before testing it.<sup>[[11]](#references)</sup>
+
+For binary review, inspect `NSTask setLaunchPath:` call sites in the ARM64 Mach-O agent, follow uses of the `/bin/bash` string, and trace `NSString stringWithFormat:` arguments back to filesystem-event or document paths. Use `fs_usage` to correlate file creation, FileProvider delivery, and service processing. The reported methods shared the shell launch pattern; see [macOS app inspection](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage) for tracing basics.<sup>[[11]](#references)</sup>
+
 ### PackageKit script environment inheritance (CVE-2024-27822)
 
 Until Apple fixed it in **Sonoma 14.5**, **Ventura 13.6.7** and **Monterey 12.7.5**, user-initiated installs via **`Installer.app`** / **`PackageKit.framework`** could execute **PKG scripts as root inside the current user's environment**. That means a package using **`#!/bin/zsh`** would load the attacker's **`~/.zshenv`** and run it as **root** when the victim installed the package.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ This can be useful to escalate privileges:
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## References
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [macOS LPE via the .localized directory](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: macOS malware posing as clipboard manager app](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - MacSync under the microscope](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Proofpoint ITM macOS root command injection via FAM](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)
