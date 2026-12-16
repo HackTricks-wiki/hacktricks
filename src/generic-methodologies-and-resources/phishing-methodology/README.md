@@ -417,6 +417,12 @@ Se, por qualquer motivo, você quiser clonar o site, consulte a página a seguir
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Isca de reparo de certificado controlada por C2 em um site comprometido
+
+JavaScript injetado em um site legítimo pode restringir uma isca de watering hole a visitantes do Windows e ao host pretendido, e então consultar um endpoint do operador antes de substituir a página. Em um fluxo observado, `GET /image-check?t=<datetime>` permitia que o servidor selecionasse visitantes por IP e geolocalização: **HTTP 200 mantinha a página real**, enquanto a ausência de resposta fazia com que um aviso falso de certificado do Chrome, localizado, a substituísse. Trata-se de uma troca de página no lado do cliente, não de um erro de TLS do navegador; o ramo de C2 indisponível é a isca, portanto uma verificação malsucedida não deixa a página intacta.<sup>[[16]](#references)</sup>
+
+O botão **Instalar certificado** do aviso enviava `POST /report-url` com JSON contendo `window.location.href` e iniciava o download de um MSI. O instalador ainda exigia que o usuário o executasse. Após a execução, o backdoor enviava `/register-ip`; em visitas posteriores a esse host, o servidor poderia então retornar a resposta da página normal. As três solicitações distinguem a seleção de visitantes, um clique e a execução; o download, por si só, não comprova que o instalador foi executado.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Documentos e arquivos com backdoor
 
 Em algumas avaliações de phishing (principalmente para equipes vermelhas), você também vai querer **enviar arquivos que contenham algum tipo de backdoor** (talvez um C2 ou simplesmente algo que acione uma autenticação).\
@@ -725,5 +731,4 @@ O erro direcionava os candidatos para uma página de “configuração recomenda
 - [13] [IoCs e amostras do ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Expondo o AdFection: como a Discover-Tech transformou anúncios direcionados em um canal para spyware mercenário sem necessidade de interação](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [Pesquisa de Segurança da JFrog - Entrevista Contagiosa - A Uma Entrevista de uma Infecção](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research - Nem tudo que reluz é ouro](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
