@@ -417,6 +417,12 @@ WRITE HERE SOME SIGNATURE OF SOMEONE FROM THE COMPANY
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Παγίδα επισκευής πιστοποιητικού με πύλη C2 σε παραβιασμένο ιστότοπο
+
+Ενσωματωμένη JavaScript σε νόμιμο ιστότοπο μπορεί να περιορίσει μια παγίδα τύπου watering hole σε επισκέπτες Windows και στον προορισμένο κεντρικό υπολογιστή και, στη συνέχεια, να ελέγξει ένα τελικό σημείο χειριστή πριν αντικαταστήσει τη σελίδα. Σε μία παρατηρημένη ροή, το `GET /image-check?t=<datetime>` επέτρεπε στον διακομιστή να επιλέγει επισκέπτες βάσει IP και γεωγραφικής τοποθεσίας: το **HTTP 200 διατηρούσε την πραγματική σελίδα**, ενώ η απουσία απόκρισης προκαλούσε την αντικατάστασή της από μια τοπικοποιημένη πλαστή προειδοποίηση πιστοποιητικού Chrome. Πρόκειται για αλλαγή σελίδας από την πλευρά του πελάτη, όχι για σφάλμα TLS του προγράμματος περιήγησης· ο κλάδος μη διαθεσιμότητας του C2 είναι η παγίδα, επομένως ένας αποτυχημένος έλεγχος δεν αφήνει τη σελίδα ανέπαφη.<sup>[[16]](#references)</sup>
+
+Το κουμπί **Εγκατάσταση πιστοποιητικού** της προειδοποίησης έστελνε `POST /report-url` με JSON που περιείχε το `window.location.href` και ξεκινούσε τη λήψη ενός MSI. Το πρόγραμμα εγκατάστασης εξακολουθούσε να απαιτεί από τον χρήστη να το εκτελέσει. Μετά την εκτέλεση, η κερκόπορτα έστελνε `/register-ip`· ο διακομιστής μπορούσε τότε, σε επόμενες επισκέψεις σε αυτόν τον κεντρικό υπολογιστή, να επιστρέψει την απόκριση της κανονικής σελίδας. Τα τρία αιτήματα διακρίνουν την επιλογή επισκέπτη, το κλικ και την εκτέλεση· η απλή λήψη δεν αποδεικνύει ότι εκτελέστηκε το πρόγραμμα εγκατάστασης.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Έγγραφα και αρχεία με κερκόπορτα
 
 Σε ορισμένες αξιολογήσεις ηλεκτρονικού «ψαρέματος» (κυρίως για ομάδες Red Team), θα θέλετε επίσης να **στείλετε αρχεία που περιέχουν κάποιου είδους κερκόπορτα** (ίσως ένα C2 ή απλώς κάτι που θα ενεργοποιήσει μια διαδικασία ελέγχου ταυτότητας).\
@@ -725,5 +731,4 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [13] [IoC και δείγματα του ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Αποκαλύπτοντας το AdFection: πώς η Discover-Tech μετέτρεψε τις στοχευμένες διαφημίσεις σε δίαυλο διανομής εμπορικού λογισμικού κατασκοπείας μηδενικού κλικ](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [Έρευνα Ασφαλείας της JFrog - Contagious Interview - Μία συνέντευξη μακριά από τη μόλυνση](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research - Δεν είναι χρυσός ό,τι λάμπει](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

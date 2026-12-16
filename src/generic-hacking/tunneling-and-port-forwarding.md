@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 Ο κανόνας είναι μόνιμος, επομένως απαριθμήστε τον με την εντολή `netsh interface portproxy show v4tov4` και καταργήστε τον ρητά μετά τη δοκιμή. Να θυμάστε ότι το `portproxy` παρέχει μόνο προώθηση· το τείχος προστασίας του υπολογιστή πρέπει επίσης να επιτρέπει τη θύρα ακρόασης.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Απόκρυψη θύρας με βάση την πηγή μέσω WinDivert
+
+Με δικαιώματα διαχειριστή για τη φόρτωση ενός προγράμματος οδήγησης πακέτων, ένα εμφύτευμα Windows μπορεί να διατηρεί τον listener του σε μια υψηλή τοπική θύρα, ενώ εμφανίζει μια υπάρχουσα θύρα υπηρεσίας σε έναν επιλεγμένο ελεγκτή. Στη σχεδίαση WinDivert που αναφέρθηκε, το εισερχόμενο φίλτρο ταίριαζε **και στα δύο** : τη δημόσια θύρα προορισμού TCP και μια διαμορφωμένη IP προέλευσης, άλλαζε τον προορισμό στον τοπικό listener της κερκόπορτας και άλλαζε τις θύρες προέλευσης εξερχόμενων πακέτων στη δημόσια θύρα υπηρεσίας. Σε αντίθεση με το `netsh portproxy` ή μια γενική [ανακατεύθυνση PortBender](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), αυτό το φίλτρο αφήνει τη δημόσια θύρα διαθέσιμη στη νόμιμη υπηρεσία για άλλες διευθύνσεις προέλευσης.<sup>[[68]](#references)</sup>
+
+Το εμφύτευμα έλεγχε τις ανακατευθυνόμενες συνδέσεις για το `0x11223344`· μόνο οι συνεδρίες που ταίριαζαν έφταναν στην επεξεργασία εντολών. Προωθούσε τις συνεδρίες που δεν ταίριαζαν στην πραγματική υπηρεσία στη θύρα `127.0.0.1:<external_port>`, επομένως μια εσφαλμένη ενεργοποίηση δεν χρειάζεται να διακόψει τη λειτουργία της υπηρεσίας. Αυτό το μοτίβο απαιτεί το πρόγραμμα οδήγησης, έναν εσωτερικό ακροατή, φιλτράρισμα πηγής, **αμφίδρομη** αναδιαμόρφωση θυρών και μια λειτουργική εφεδρική διαδρομή· η αναδιαμόρφωση μόνο των εισερχόμενων πακέτων δεν θα διατηρούσε την αναμενόμενη εξωτερική θύρα στις απαντήσεις.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP και Proxifier
 
 Πρέπει να έχετε **πρόσβαση RDP στο σύστημα**.\
@@ -652,7 +658,7 @@ Tunnel 2222:<attackers_machine>:443
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>Δημιουργία τούνελ DNS
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Ιώδιο
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ o.Run "stl.exe -m 256M -drive file=tc.qcow2,if=ide -netdev user,id=n0,hostfwd=tc
 - [65] [Διαμόρφωση του Yggdrasil: σύνδεση με ομότιμους κόμβους](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Συχνές ερωτήσεις για το Yggdrasil: ανωνυμία και διασυνδέσεις ομότιμων κόμβων](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Κερκόπορτα MythicRatatoskr με υποστήριξη Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research - Δεν είναι χρυσός ό,τι λάμπει](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
