@@ -249,6 +249,8 @@ Non-interactive Bash reads **`BASH_ENV`**; interactive POSIX shells read **`ENV`
 macos-bash-applications-injection.md
 {{#endref}}
 
+For the distinct case where a root service passes a [filesystem-event path into `/bin/bash -c`](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell), see macOS privilege escalation.
+
 ### Shell stdin command smuggling
 
 Starting `/bin/zsh -s` makes the shell read a program from standard input. Therefore, a downloader that copies an untrusted structured document into the child's stdin without parsing it first has turned the whole document into shell source. One observed loader fed a public iCalendar file through an anonymous pipe line by line. Calendar metadata failed as commands, but zsh continued until it reached executable lines placed after `DESCRIPTION:`. Those lines downloaded and launched the next application bundle. The carrier's expected content type and trusted hosting did not make this safe; the dangerous boundary was passing its bytes to an interpreter.<sup>[[5]](#references)</sup>
