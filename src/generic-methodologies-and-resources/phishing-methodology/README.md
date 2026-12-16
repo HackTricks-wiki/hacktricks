@@ -417,6 +417,12 @@ Ako iz bilo kog razloga želite da klonirate veb-sajt, posetite sledeću stranic
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Mamac za popravku sertifikata pod C2 kontrolom na kompromitovanom sajtu
+
+Ubrizgani JavaScript na legitimnom sajtu može da ograniči mamac tipa „watering hole“ na posetioce koji koriste Windows i predviđeni host, a zatim da proveri operatorsku krajnju tačku pre nego što zameni stranicu. U jednom zabeleženom toku, `GET /image-check?t=<datetime>` je omogućio serveru da bira posetioce prema IP adresi i geolokaciji: **HTTP 200 je prikazivao pravu stranicu**, dok je izostanak odgovora doveo do toga da je zameni lokalizovano lažno Chrome upozorenje o sertifikatu. Ovo je zamena stranice na strani klijenta, a ne TLS greška pregledača; grana u kojoj C2 nije dostupan predstavlja mamac, pa neuspešna provera ne ostavlja stranicu neizmenjenom.<sup>[[16]](#references)</sup>
+
+Dugme **Instaliraj sertifikat** u upozorenju slalo je `POST /report-url` sa JSON-om koji sadrži `window.location.href` i pokretalo preuzimanje MSI-ja. I dalje je bilo potrebno da korisnik pokrene instalacioni program. Nakon izvršavanja, backdoor je slao `/register-ip`; server je potom prilikom narednih poseta tom hostu mogao da vrati odgovor za normalnu stranicu. Tri zahteva razlikuju izbor posetilaca, klik i izvršavanje; samo preuzimanje ne dokazuje da je instalacioni program pokrenut.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Dokumenti i datoteke sa ubačenim zadnjim vratima
 
 U nekim fišing procenama (uglavnom za Red timove) možda ćete želeti i da **pošaljete datoteke koje sadrže neku vrstu zadnjih vrata** (možda C2, a možda samo nešto što će pokrenuti autentifikaciju).\
@@ -725,5 +731,4 @@ Greška je kandidate upućivala na stranicu „preporučene konfiguracije za VS 
 - [13] [ESET GhostChat IoC-ovi i uzorci](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Razotkrivanje AdFectiona: kako je Discover-Tech pretvorio ciljane oglase u kanal za plaćenički špijunski softver bez potrebe za klikom](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog Security Research - Zarazni intervju - Samo jedan intervju do infekcije](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research – Nije sve što sija zlato](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

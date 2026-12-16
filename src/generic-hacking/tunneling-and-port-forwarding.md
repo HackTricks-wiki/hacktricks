@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 Pravilo je trajno, zato ga pronađite komandom `netsh interface portproxy show v4tov4` i izričito uklonite nakon testiranja. Imajte na umu da `portproxy` omogućava samo prosleđivanje; zaštitni zid računara mora da dozvoljava i port na kom se osluškuje.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Прикривање порта условљено изворном адресом помоћу алата WinDivert
+
+Уз администраторски приступ потребан за учитавање управљачког програма за пакете, имплант на Windows систему може да задржи слушање на високом локалном порту, а да изабраном контролеру представља постојећи сервисни порт. У описаном решењу заснованом на алату WinDivert, улазни филтер је подударао **и** јавни одредишни TCP порт и конфигурисану изворну IP адресу, преусмеравао одредиште на локални порт за ослушкивање бацкдора и мењао изворне портове одлазног саобраћаја у јавни сервисни порт. За разлику од `netsh portproxy` или општег [преусмеравања алатом PortBender](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), овај филтер оставља јавни порт доступним легитимном сервису за друге изворне адресе.<sup>[[68]](#references)</sup>
+
+Имплант је проверавао да ли преусмерене везе садрже `0x11223344`; само подударне сесије стизале су до обраде команди. Preusmeravao je sesije koje se ne podudaraju na stvarnu uslugu na `127.0.0.1:<external_port>`, tako da pogrešan okidač ne mora da prekine rad usluge. Ovaj obrazac zahteva upravljački program, interni osluškivač, filtriranje izvora, **dvosmerno** preusmeravanje portova i ispravnu rezervnu putanju; preusmeravanje samo dolaznih paketa ne bi sačuvalo očekivani spoljni port u odgovorima.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP i Proxifier
 
 Potrebno je da imate **RDP pristup sistemu**.\
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy) je Microsoftov alat za izradu obrnutih proksija
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>DNS tuneliranje
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Јод
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1087,11 +1093,11 @@ Check Point описује IIS модул ShadowPad-а као модул кој�
 - [31] [iodine README](https://code.kryo.se/iodine/README.html)
 - [32] [dnscat2 README](https://raw.githubusercontent.com/iagox86/dnscat2/master/README.md)
 - [33] [dnscat2-powershell README](https://raw.githubusercontent.com/lukebaggett/dnscat2-powershell/master/README.md)
-- [34] [proxychains-ng README](https://raw.githubusercontent.com/rofl0r/proxychains-ng/master/README)
+- [34] [README за proxychains-ng](https://raw.githubusercontent.com/rofl0r/proxychains-ng/master/README)
 - [35] [proxyresolv](https://github.com/haad/proxychains/blob/master/src/proxyresolv)
 - [36] [RFC 1035: Имена домена — имплементација и спецификација](https://www.rfc-editor.org/rfc/rfc1035)
 - [37] [Hans](https://code.gerade.org/hans/)
-- [38] [ptunnel-ng README](https://raw.githubusercontent.com/utoni/ptunnel-ng/master/README.md)
+- [38] [README за ptunnel-ng](https://raw.githubusercontent.com/utoni/ptunnel-ng/master/README.md)
 - [39] [CLI агента ngrok](https://ngrok.com/docs/agent/cli)
 - [40] [интерфејс за преглед веба у ngrok-у](https://ngrok.com/docs/agent/web-inspection-interface)
 - [41] [виртуелни хостови ngrok-а](https://ngrok.com/docs/using-ngrok-with/virtualHosts)
@@ -1105,7 +1111,7 @@ Check Point описује IIS модул ShadowPad-а као модул кој�
 - [49] [frp XTCP](https://gofrp.org/en/docs/features/xtcp/)
 - [50] [frp SSH tunelski mrežni prolaz](https://gofrp.org/en/docs/features/common/ssh/)
 - [51] [Dokumentacija za QEMU mrežu](https://www.qemu.org/docs/master/system/devices/net.html)
-- [52] [wstunnel README](https://github.com/erebe/wstunnel/blob/main/README.md)
+- [52] [README за wstunnel](https://github.com/erebe/wstunnel/blob/main/README.md)
 - [53] [Izvorni repozitorijum NetSPI BOFScale](https://github.com/NetSPI/BOFscale)
 - [54] [BOFScale: Tailnet iza CDN-a, napravljen pomoću BOF-PE-a](https://www.netspi.com/blog/technical-blog/red-teaming/bofscale-a-cdn-fronted-tailnet-from-a-bof-pe/)
 - [55] [Microsoft Learn - komande Dev Tunnels CLI-ja](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/cli-commands)
@@ -1115,11 +1121,10 @@ Check Point описује IIS модул ShadowPad-а као модул кој�
 - [59] [FortiGuard Labs - ClingSTUN Linux backdoor zloupotrebljava javnu STUN infrastrukturu](https://www.fortinet.com/blog/threat-research/clingstun-linux-backdoor-abuses-public-stun-infrastructure)
 - [60] [RFC 8489 - pomoćni alati za prolazak sesija kroz NAT (STUN)](https://www.rfc-editor.org/rfc/rfc8489.html)
 - [61] [RFC 4787 - zahtevi za ponašanje NAT-a kod unicast UDP-a](https://www.rfc-editor.org/rfc/rfc4787.html)
-- [62] [Tailcat README](https://github.com/tailscale/tailcat/blob/main/README.md)
+- [62] [Прочитај ме за Tailcat](https://github.com/tailscale/tailcat/blob/main/README.md)
 - [63] [Malwarebytes - Kothamine malver koristi Tailscale-ov tailcat da bi izbegao mrežnu detekciju](https://www.malwarebytes.com/blog/threat-intel/2026/09/kothamine-malware-uses-tailscales-tailcat-to-evade-network-detection)
-- [64] [Yggstack README](https://github.com/yggdrasil-network/yggstack)
+- [64] [Прочитај ме за Yggstack](https://github.com/yggdrasil-network/yggstack)
 - [65] [Yggdrasil konfiguracija: povezivanje sa čvorovima](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil FAQ: anonimnost i povezivanje sa čvorovima](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: backdoor MythicRatatoskr sa podrškom za Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research – Nije sve što sija zlato](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
