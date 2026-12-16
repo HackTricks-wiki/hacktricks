@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 Kural kalıcıdır; bu nedenle `netsh interface portproxy show v4tov4` ile listeleyin ve test ettikten sonra açıkça kaldırın. `portproxy`'nin yalnızca yönlendirme sağladığını unutmayın; ana makinenin güvenlik duvarı da dinleme portuna izin vermelidir.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>WinDivert ile kaynak adresine göre filtrelenen bağlantı noktası gizleme
+
+Paket sürücüsü yüklemek için yönetici erişimiyle, bir Windows implantı dinleyicisini yüksek numaralı bir yerel bağlantı noktasında tutarken seçili bir denetleyiciye mevcut bir hizmet bağlantı noktasını gösterebilir. Bildirilen WinDivert tasarımında gelen trafik filtresi, **hem** genel TCP hedef bağlantı noktasını hem de yapılandırılmış bir kaynak IP adresini eşleştiriyor, hedefi arka kapının yerel dinleyicisine yönlendiriyor ve giden trafiğin kaynak bağlantı noktalarını genel hizmet bağlantı noktası olarak değiştiriyordu. `netsh portproxy` veya genel bir [PortBender yönlendirmesinden](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) farklı olarak, bu filtre, diğer kaynak adresleri için genel bağlantı noktasını meşru hizmete açık bırakır.<sup>[[68]](#references)</sup>
+
+İmplant, yönlendirilen bağlantılarda `0x11223344` değerini kontrol ediyordu; yalnızca eşleşen oturumlar komut işlemeye ulaşıyordu. Eşleşmeyen oturumları `127.0.0.1:<external_port>` üzerindeki gerçek hizmete yönlendiriyordu; bu nedenle hatalı bir tetikleyicinin hizmeti bozması gerekmez. Bu düzen için sürücü, dahili bir dinleyici, kaynak filtreleme, **çift yönlü** bağlantı noktası yeniden yazımı ve çalışan bir yedek yol gerekir; yalnızca gelen paketleri yeniden yazmak, yanıtlarda beklenen harici bağlantı noktasını korumaz.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP ve Proxifier
 
 **Sistem üzerinde RDP erişiminiz** olmalıdır.\
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy), Microsoft'un .NET ters proxy araç setidir. Bu
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>DNS Tünelleme
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>İyot
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -749,7 +755,7 @@ Kanal, her alt alan adı etiketini DNS'in 63 sekizlik sınırının içinde tuta
 
 ## <span class="translation-source-anchor" id="icmp-tunneling"></span>ICMP Tünelleme
 
-### Hans
+### <span class="translation-source-anchor" id="hans"></span>Ellerinden
 
 [https://github.com/friedrich/hans](https://github.com/friedrich/hans)\
 [https://github.com/albertzak/hanstunnel](https://github.com/albertzak/hanstunnel)
@@ -1121,5 +1127,4 @@ Aynı raporda varsayılanlar, joker karakterli dinleyiciler, paket şifre çözm
 - [65] [Yggdrasil yapılandırması: eşlere bağlanma](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil SSS: anonimlik ve eş bağlantıları](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Yggdrasil destekli MythicRatatoskr arka kapısı](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research - Parlayan Her Şey Altın Değildir](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

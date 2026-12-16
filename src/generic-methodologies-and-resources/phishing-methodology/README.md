@@ -417,6 +417,12 @@ Herhangi bir nedenle web sitesini klonlamak istiyorsanız şu sayfaya göz atın
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Ele geçirilmiş bir sitede C2 denetimli sertifika onarımı tuzağı
+
+Meşru bir siteye enjekte edilen JavaScript, sulama deliği tuzağını Windows ziyaretçileriyle ve hedef ana makineyle sınırlandırabilir, ardından sayfayı değiştirmeden önce bir operatör uç noktasını yoklayabilir. Gözlemlenen akışlardan birinde, `GET /image-check?t=<datetime>` sunucunun ziyaretçileri IP ve coğrafi konuma göre seçmesini sağladı: **HTTP 200 gerçek sayfayı korudu**, yanıt alınamaması ise yerelleştirilmiş sahte bir Chrome sertifika uyarısının sayfanın yerini almasına neden oldu. Bu, tarayıcı kaynaklı bir TLS hatası değil, istemci tarafında sayfa değişimidir; C2'ye ulaşılamayan dal tuzak sayfasını gösterir, dolayısıyla denetimin başarısız olması sayfanın olduğu gibi kalmasına yol açmaz.<sup>[[16]](#references)</sup>
+
+Uyarıdaki **Sertifika yükle** düğmesi, `POST /report-url` isteğini `window.location.href` içeren JSON ile gönderdi ve bir MSI indirmesi başlattı. Yükleyicinin çalıştırılması yine de kullanıcıya bağlıydı. Çalıştırıldıktan sonra arka kapı `/register-ip` isteğini gönderdi; sunucu daha sonraki ziyaretlerde bu ana makineye normal sayfa yanıtını döndürebilirdi. Bu üç istek; ziyaretçi seçimini, tıklamayı ve çalıştırmayı birbirinden ayırır; tek başına indirme, yükleyicinin çalıştırıldığını kanıtlamaz.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Arka Kapı İçeren Belgeler ve Dosyalar
 
 Bazı kimlik avı değerlendirmelerinde (özellikle Red Team çalışmalarında) **bir tür arka kapı içeren dosyalar da göndermek** isteyebilirsiniz (belki bir C2 ya da yalnızca kimlik doğrulamayı tetikleyecek bir şey).\
@@ -725,5 +731,4 @@ Hata, adayları “önerilen VS Code yapılandırması” sayfasına yönlendiri
 - [13] [ESET GhostChat IoC'leri ve örnekleri](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection'ın Perde Arkası: Discover-Tech, Hedefli Reklamları Sıfır Tıklamalı Paralı Casus Yazılımlar için Nasıl Bir Dağıtım Hattına Dönüştürdü?](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog Güvenlik Araştırması - Bulaşıcı Mülakat - Enfeksiyona Bir Mülakat Kaldı](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Araştırması - Göründüğü Kadar Parlak Değil](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
