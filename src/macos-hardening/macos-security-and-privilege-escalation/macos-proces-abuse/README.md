@@ -1,4 +1,4 @@
-# <span class="translation-source-anchor" id="macos-process-abuse"></span>Zloupotreba macOS procesa
+# <span class="translation-source-anchor" id="macos-process-abuse"></span>Злоупотреба процеса у macOS-у
 
 {{#include ../../../banners/hacktricks-training.md}}
 
@@ -249,6 +249,8 @@ Neinteraktivni Bash čita **`BASH_ENV`**; interaktivne POSIX ljuske čitaju **`E
 macos-bash-applications-injection.md
 {{#endref}}
 
+Ako privilegovana usluga umeće putanju do događaja sistema datoteka u komandu ljuske, pogledajte [putanje sistema datoteka prosleđene ljusci sa administratorskim privilegijama](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Ovo se razlikuje od ubacivanja sadržaja u datoteku za pokretanje ljuske.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Ubacivanje komandi preko standardnog ulaza ljuske
 
 Pokretanjem `/bin/zsh -s` ljuska čita program sa standardnog ulaza. Prema tome, program za preuzimanje koji kopira nepouzdan strukturirani dokument u standardni ulaz podređenog procesa, a da ga prethodno ne obradi, pretvara ceo dokument u izvorni kod ljuske. U jednom uočenom slučaju, učitavač je red po red prosleđivao javnu iCalendar datoteku kroz anonimnu cev. Metapodaci kalendara nisu uspeli kao komande, ali je zsh nastavio sve dok nije naišao na izvršive redove postavljene posle `DESCRIPTION:`. Ti redovi su preuzeli i pokrenuli sledeći aplikativni paket. Očekivani tip sadržaja i pouzdano hostovanje nosioca nisu ga učinili bezbednim; opasna granica nastala je prosleđivanjem njegovih bajtova interpreteru.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ U [**ovoj objavi na blogu**](https://knight.sc/reverse%20engineering/2019/04/15/
 
 Imajte na umu da za pozivanje te funkcije morate imati **isti UID** kao proces ili biti **root** (funkcija vraća informacije o procesu, ali ne omogućava ubacivanje koda u njega).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
@@ -365,4 +367,3 @@ Imajte na umu da za pozivanje te funkcije morate imati **isti UID** kao proces i
 - [4] [Scott Knight — Otkrivanje izmena zadataka](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist — Nova verzija kradljivca podataka MacSync za macOS cilja ljubitelje kriptovaluta i programere](https://securelist.com/macsync-new-version/121383/)
 - [6] [Python komandna linija i okruženje — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
