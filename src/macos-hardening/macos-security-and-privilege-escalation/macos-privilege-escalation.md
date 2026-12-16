@@ -291,6 +291,23 @@ done
 
 Για περισσότερες λεπτομέρειες σχετικά με σφάλματα εξουσιοδότησης βοηθητικών προγραμμάτων, δείτε [αυτή τη σελίδα](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Διαδρομές συστήματος αρχείων που περνούν σε κέλυφος με δικαιώματα root
+
+Ένας προνομιούχος agent παρακολούθησης αρχείων μπορεί να μετατρέψει τη δημιουργία ενός συνηθισμένου αρχείου σε εκτέλεση κώδικα, αν μορφοποιήσει τη διαδρομή `srcFile` ή `trgfile` του συμβάντος σε εντολή και την εκτελέσει με το `NSTask` ως `/bin/bash -c`. Στις αναφερόμενες εκδόσεις 4.4.3.148–5.0.1 του agent Proofpoint ITM για macOS, η υπηρεσία FAM με δικαιώματα root το έκανε αυτό όταν το OneDrive Known Folder Move (KFM) ανέφερε αλλαγές σε έναν διαχειριζόμενο φάκελο `~/Documents` ή `~/Desktop`. Τα διπλά εισαγωγικά γύρω από τη διαδρομή **δεν** την προστάτευαν: το Bash εξακολουθεί να αξιολογεί το `$(...)` και τα backticks μέσα σε διπλά εισαγωγικά.<sup>[[11]](#references)</sup>
+
+Για μια εξουσιοδοτημένη δοκιμή, επιβεβαιώστε ότι το FAM εκτελείται ως root και λαμβάνει συμβάντα από έναν κατάλογο που διαχειρίζεται το OneDrive KFM. Το ελεγχόμενο όνομα αρχείου πρέπει να περιέχει κυριολεκτικά τη σύνταξη του κελύφους, χωρίς να την εκτελεί το κέλυφος δημιουργίας. Ένα όνομα αρχείου δεν μπορεί να περιέχει `/`, επομένως δεν μπορεί να χρησιμοποιηθεί ως ενιαίο όνομα αρχείου μια υποκατάσταση που περιλαμβάνει διαδρομή. Επαληθεύστε την πραγματική ταυτότητα της υπηρεσίας αντί να τη συμπεραίνετε από την ιδιοκτησία ενός αρχείου-δείκτη.<sup>[[11]](#references)</sup>
+
+**Μη λειτουργικός έλεγχος ονόματος αρχείου:** Το παρακάτω παράδειγμα δεν δημιουργεί το επιθυμητό αρχείο. Το `/` μέσα στην κυριολεκτική υποκατάσταση αντιμετωπίζεται ως διαχωριστικό διαδρομής και όχι ως τμήμα ονόματος αρχείου, επομένως η τελική ανάγνωση δεν μπορεί να αποδείξει εκτέλεση με δικαιώματα root.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Το ίδιο σφάλμα μετατροπής διαδρομής σε εντολή κελύφους εμφανίστηκε και κατά τους ελέγχους ετικετών Microsoft Information Protection (MIP) σε αρχεία `.docx`, `.xlsx` και `.pptx`: η `OITMIPLabels.initWithFile:` δημιουργούσε εντολή κελύφους για το `/usr/bin/file`, ενώ η `getXMLFromDoc:` δημιουργούσε μία για το `unzip -p` και το `docProps/custom.xml`. Πρόκειται για μια **εναλλακτική ενεργοποίηση της ίδιας έγχυσης**, όχι για ξεχωριστό μηχανισμό εκμετάλλευσης· επιβεβαιώστε ότι η λειτουργία επεξεργασίας ετικετών χειρίζεται πράγματι το ελεγχόμενο αρχείο πριν από τη δοκιμή.<sup>[[11]](#references)</sup>
+
+Για την ανάλυση του δυαδικού αρχείου, εξετάστε τα σημεία κλήσης του `NSTask setLaunchPath:` στον agent Mach-O ARM64, ακολουθήστε τις χρήσεις της συμβολοσειράς `/bin/bash` και εντοπίστε την προέλευση των ορισμάτων του `NSString stringWithFormat:` μέχρι τις διαδρομές συμβάντων συστήματος αρχείων ή εγγράφων. Χρησιμοποιήστε το `fs_usage` για να συσχετίσετε τη δημιουργία αρχείων, την παράδοσή τους από το FileProvider και την επεξεργασία τους από την υπηρεσία. Οι αναφερόμενες μέθοδοι χρησιμοποιούσαν το ίδιο μοτίβο εκκίνησης κελύφους· δείτε την [επιθεώρηση εφαρμογών macOS](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage) για βασικές αρχές ιχνηλάτησης.<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>Κληρονόμηση περιβάλλοντος σεναρίων του PackageKit (CVE-2024-27822)
 
 Μέχρι να το διορθώσει η Apple στα **Sonoma 14.5**, **Ventura 13.6.7** και **Monterey 12.7.5**, οι εγκαταστάσεις που ξεκινούσε ο χρήστης μέσω του **`Installer.app`** / **`PackageKit.framework`** μπορούσαν να εκτελούν **σενάρια PKG ως root μέσα στο περιβάλλον του τρέχοντος χρήστη**. Αυτό σημαίνει ότι ένα πακέτο που χρησιμοποιεί **`#!/bin/zsh`** θα φόρτωνε το **`~/.zshenv`** του εισβολέα και θα το εκτελούσε ως **root** όταν το θύμα εγκαθιστούσε το πακέτο.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ macos-security-protections/macos-tcc/macos-tcc-bypasses/README.md
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [Κλιμάκωση τοπικών προνομίων στο macOS μέσω του καταλόγου .localized](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: κακόβουλο λογισμικό macOS που μεταμφιέζεται σε εφαρμογή διαχείρισης πρόχειρου](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - Το MacSync στο μικροσκόπιο](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Έγχυση εντολών root στο macOS μέσω του FAM στο Proofpoint ITM](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

@@ -249,6 +249,8 @@ macos-.net-applications-injection.md
 macos-bash-applications-injection.md
 {{#endref}}
 
+Αν μια προνομιούχα υπηρεσία εισάγει μια διαδρομή συμβάντος συστήματος αρχείων σε μια εντολή κελύφους, δείτε την ενότητα [διαδρομές συστήματος αρχείων που περνούν σε κέλυφος root](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Αυτό διαφέρει από την έγχυση σε αρχείο εκκίνησης κελύφους.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Λαθραία εισαγωγή εντολών μέσω της τυπικής εισόδου του κελύφους
 
 Η εκκίνηση του `/bin/zsh -s` κάνει το κέλυφος να διαβάσει ένα πρόγραμμα από την τυπική είσοδο. Επομένως, αν ένα πρόγραμμα λήψης αντιγράψει ένα μη έμπιστο δομημένο έγγραφο στην τυπική είσοδο της θυγατρικής διεργασίας χωρίς να το αναλύσει πρώτα, μετατρέπει ολόκληρο το έγγραφο σε πηγαίο κώδικα κελύφους. Ένας loader που παρατηρήθηκε διοχέτευε γραμμή προς γραμμή ένα δημόσιο αρχείο iCalendar μέσω ανώνυμου σωλήνα. Τα μεταδεδομένα του ημερολογίου απέτυχαν ως εντολές, αλλά το zsh συνέχισε μέχρι να φτάσει σε εκτελέσιμες γραμμές που είχαν τοποθετηθεί μετά το `DESCRIPTION:`. Αυτές οι γραμμές κατέβαζαν και εκκινούσαν το επόμενο πακέτο εφαρμογής. Ο αναμενόμενος τύπος περιεχομένου του φορέα και η αξιόπιστη φιλοξενία του δεν το καθιστούσαν ασφαλές· το επικίνδυνο όριο ήταν η παράδοση των byte του σε έναν διερμηνευτή.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ macos-vim-applications-injection.md
 
 Σημειώστε ότι για να καλέσετε αυτήν τη συνάρτηση πρέπει να έχετε **το ίδιο UID** με τον χρήστη που εκτελεί τη διεργασία ή να είστε **root** (και επιστρέφει πληροφορίες για τη διεργασία, όχι τρόπο εισαγωγής κώδικα).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
@@ -365,4 +367,3 @@ macos-vim-applications-injection.md
 - [4] [Scott Knight — Ανίχνευση τροποποιήσεων εργασιών](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist — Μια νέα έκδοση του κλέφτη δεδομένων MacSync για macOS στοχεύει λάτρεις των κρυπτονομισμάτων και προγραμματιστές](https://securelist.com/macsync-new-version/121383/)
 - [6] [Γραμμή εντολών και περιβάλλον της Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
