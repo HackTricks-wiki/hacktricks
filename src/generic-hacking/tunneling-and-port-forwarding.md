@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 Quy tắc này tồn tại lâu dài, vì vậy hãy liệt kê quy tắc bằng `netsh interface portproxy show v4tov4` và xóa quy tắc rõ ràng sau khi thử nghiệm. Hãy nhớ rằng `portproxy` chỉ thực hiện chuyển tiếp; tường lửa máy chủ cũng phải cho phép cổng đang lắng nghe.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Ngụy trang cổng dựa trên nguồn bằng WinDivert
+
+Khi có quyền quản trị để tải trình điều khiển gói tin, một implant Windows có thể duy trì trình lắng nghe trên một cổng cục bộ cao, đồng thời hiển thị cổng dịch vụ hiện có với một máy điều khiển được chọn. Trong thiết kế WinDivert được mô tả, bộ lọc chiều vào khớp với **cả hai** yếu tố: cổng đích TCP công khai và một địa chỉ IP nguồn được cấu hình; sau đó, bộ lọc đổi đích đến trình lắng nghe cục bộ của cửa hậu và đổi cổng nguồn chiều ra thành cổng dịch vụ công khai. Khác với `netsh portproxy` hoặc một [quy tắc chuyển hướng PortBender](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) tổng quát, bộ lọc này để cổng công khai khả dụng cho dịch vụ hợp pháp đối với các địa chỉ nguồn khác.<sup>[[68]](#references)</sup>
+
+Implant kiểm tra các kết nối được chuyển hướng để tìm `0x11223344`; chỉ những phiên khớp mới được chuyển đến bước xử lý lệnh. Nó chuyển tiếp các phiên không khớp đến dịch vụ thực trên `127.0.0.1:<external_port>`, vì vậy một điều kiện kích hoạt không chính xác không nhất thiết làm gián đoạn dịch vụ. Mẫu này cần trình điều khiển, một bộ lắng nghe nội bộ, lọc nguồn, viết lại cổng **hai chiều** và một đường dự phòng hoạt động; chỉ viết lại các gói tin đi vào sẽ không giữ được cổng bên ngoài như mong đợi trong các gói tin phản hồi.<sup>[[68]](#references)</sup>
+
 ## SocksOverRDP & Proxifier
 
 Bạn cần có **quyền truy cập RDP vào hệ thống**.\
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy) là bộ công cụ proxy ngược .NET của M
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>Đường hầm DNS
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Iốt
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Báo cáo tương tự trình bày chi tiết các giá trị mặc định, tr�
 - [65] [Cấu hình Yggdrasil: kết nối với các peer](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Câu hỏi thường gặp về Yggdrasil: tính ẩn danh và kết nối ngang hàng](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Cửa hậu MythicRatatoskr tích hợp Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research - Không phải thứ gì lấp lánh cũng là vàng](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

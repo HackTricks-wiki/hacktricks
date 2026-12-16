@@ -417,6 +417,12 @@ Nếu vì bất kỳ lý do nào bạn muốn sao chép trang web, hãy xem tran
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Mồi nhử sửa chứng chỉ do C2 kiểm soát trên một trang web bị xâm nhập
+
+JavaScript được chèn vào một trang web hợp pháp có thể giới hạn mồi nhử kiểu watering-hole cho khách truy cập dùng Windows và máy chủ dự định nhắm tới, rồi thăm dò một điểm cuối của người điều hành trước khi thay thế trang. Trong một luồng đã quan sát, `GET /image-check?t=<datetime>` cho phép máy chủ chọn khách truy cập theo IP và vị trí địa lý: **HTTP 200 giữ nguyên trang thật**, còn khi không có phản hồi, một cảnh báo chứng chỉ Chrome giả được bản địa hóa sẽ thay thế trang. Đây là thao tác thay trang ở phía máy khách, không phải lỗi TLS của trình duyệt; nhánh C2 không khả dụng chính là mồi nhử, vì vậy kiểm tra thất bại không khiến trang được giữ nguyên.<sup>[[16]](#references)</sup>
+
+Nút **Cài đặt chứng chỉ** trong cảnh báo gửi `POST /report-url` kèm JSON chứa `window.location.href` và bắt đầu tải xuống một tệp MSI. Trình cài đặt vẫn yêu cầu người dùng chạy nó. Sau khi thực thi, cửa hậu gửi `/register-ip`; sau đó, máy chủ có thể trả về phản hồi trang bình thường trong những lần truy cập tiếp theo vào máy chủ đó. Ba yêu cầu giúp phân biệt việc chọn khách truy cập, một cú nhấp chuột và việc thực thi; chỉ tải xuống không chứng minh rằng trình cài đặt đã chạy.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Tài liệu & Tệp cài cửa hậu
 
 Trong một số đợt đánh giá lừa đảo (chủ yếu dành cho Đội Đỏ), bạn cũng sẽ muốn **gửi các tệp có chứa một dạng cửa hậu nào đó** (có thể là C2 hoặc chỉ là thứ gì đó kích hoạt xác thực).\
@@ -725,5 +731,4 @@ Thông báo lỗi hướng ứng viên đến một trang “cấu hình VS Code
 - [13] [IoC và mẫu GhostChat của ESET](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Vạch trần AdFection: Cách Discover-Tech biến quảng cáo nhắm mục tiêu thành đường dây phát tán phần mềm gián điệp đánh thuê không cần nhấp chuột](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [Nghiên cứu bảo mật JFrog - Phỏng vấn lây nhiễm - Chỉ cách một cuộc phỏng vấn là bị nhiễm](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research - Không phải tất cả những gì lấp lánh đều là vàng](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
