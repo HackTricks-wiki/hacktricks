@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 Reguła jest trwała, dlatego wyświetl ją poleceniem `netsh interface portproxy show v4tov4` i po testach usuń ją ręcznie. Pamiętaj, że `portproxy` zapewnia tylko przekierowanie; zapora hosta musi również zezwalać na port nasłuchujący.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Maskowanie portu zależne od źródła za pomocą WinDivert
+
+Mając uprawnienia administratora wymagane do załadowania sterownika pakietów, implant działający w systemie Windows może nasłuchiwać na wysokim porcie lokalnym, jednocześnie udostępniając wybranemu kontrolerowi istniejący port usługi. W opisanym projekcie WinDivert filtr przychodzący dopasowywał **zarówno** publiczny port docelowy TCP, jak i skonfigurowany źródłowy adres IP, zmieniał adres docelowy na lokalny port nasłuchujący backdoora, a porty źródłowe ruchu wychodzącego zmieniał na publiczny port usługi. W przeciwieństwie do `netsh portproxy` lub ogólnego [przekierowania PortBender](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), ten filtr pozostawia publiczny port dostępny dla legalnej usługi z pozostałych adresów źródłowych.<sup>[[68]](#references)</sup>
+
+Implant sprawdzał, czy przekierowane połączenia zawierają `0x11223344`; tylko pasujące sesje trafiały do obsługi poleceń. Przekazywał niedopasowane sesje do rzeczywistej usługi na `127.0.0.1:<external_port>`, więc nieprawidłowy wyzwalacz nie musi zakłócać działania usługi. Ten wzorzec wymaga sterownika, wewnętrznego nasłuchującego, filtrowania źródła, **dwukierunkowego** przekierowywania portów i działającej ścieżki awaryjnej; przekierowanie tylko pakietów przychodzących nie zachowałoby oczekiwanego portu zewnętrznego w odpowiedziach.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP i Proxifier
 
 Musisz mieć **dostęp RDP do systemu**.\
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy) to zestaw narzędzi Microsoftu oparty na .NET d
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>Tunelowanie DNS
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Jod
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Ten sam raport szczegółowo opisuje wartości domyślne, nasłuchiwacze z symbo
 - [65] [Konfiguracja Yggdrasil: łączenie się z peerami](https://yggdrasil-network.github.io/configuration.html)
 - [66] [FAQ Yggdrasil: anonimowość i peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: backdoor MythicRatatoskr z obsługą Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research — Nie wszystko złoto, co się świeci](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

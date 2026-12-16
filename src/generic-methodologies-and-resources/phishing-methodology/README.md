@@ -417,6 +417,12 @@ Jeśli z jakiegoś powodu chcesz sklonować witrynę, odwiedź następującą st
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Przynęta z naprawą certyfikatu sterowana przez C2 na zaatakowanej witrynie
+
+Wstrzyknięty kod JavaScript w legalnej witrynie może ograniczyć przynętę typu watering hole do użytkowników systemu Windows i docelowego hosta, a następnie sprawdzić punkt końcowy operatora przed podmianą strony. W zaobserwowanym przebiegu `GET /image-check?t=<datetime>` serwer wybierał odwiedzających na podstawie adresu IP i geolokalizacji: **odpowiedź HTTP 200 oznaczała wyświetlenie prawdziwej strony**, natomiast brak odpowiedzi powodował zastąpienie jej lokalizowanym, fałszywym ostrzeżeniem Chrome o certyfikacie. To podmiana strony po stronie klienta, a nie błąd TLS przeglądarki; przynętą jest ścieżka, w której C2 jest niedostępne, więc nieudane sprawdzenie nie pozostawia strony bez zmian.<sup>[[16]](#references)</sup>
+
+Przycisk **Zainstaluj certyfikat** w ostrzeżeniu wysyłał żądanie `POST /report-url` z JSON-em zawierającym `window.location.href` i rozpoczynał pobieranie pliku MSI. Instalator nadal wymagał uruchomienia przez użytkownika. Po uruchomieniu backdoor wysyłał żądanie `/register-ip`; podczas kolejnych wizyt na tym hoście serwer mógł wtedy zwrócić odpowiedź, która wyświetlała normalną stronę. Te trzy żądania pozwalają odróżnić wybór odwiedzającego, kliknięcie i uruchomienie; samo pobranie nie dowodzi, że instalator został uruchomiony.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Dokumenty i pliki z backdoorem
 
 W niektórych testach phishingowych (głównie dla zespołów Red Team) możesz chcieć również **wysyłać pliki zawierające jakiś rodzaj backdoora** (na przykład C2 albo coś, co wywoła uwierzytelnianie).\
@@ -725,5 +731,4 @@ Komunikat o błędzie kierował kandydatów na stronę „zalecanej konfiguracji
 - [13] [Wskaźniki kompromitacji i próbki ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Ujawnienie kampanii AdFection: jak Discover-Tech przekształciło reklamy ukierunkowane w kanał dystrybucji najemnego oprogramowania szpiegującego niewymagającego interakcji użytkownika](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog Security Research – Zakaźna rozmowa kwalifikacyjna – jedna rozmowa dzieli Cię od infekcji](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research — Nie wszystko złoto, co się świeci](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
