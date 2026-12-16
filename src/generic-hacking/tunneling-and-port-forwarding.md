@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 Правило є постійним, тому перегляньте його за допомогою `netsh interface portproxy show v4tov4` і явно видаліть після тестування. Пам’ятайте, що `portproxy` забезпечує лише переспрямування; брандмауер хоста також має дозволяти порт прослуховування.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Маскування порту з фільтрацією за джерелом за допомогою WinDivert
+
+Маючи права адміністратора для завантаження драйвера пакетів, імплант для Windows може залишати слухач на високому локальному порту, водночас представляючи вибраному контролеру порт наявної служби. У описаній реалізації WinDivert вхідний фільтр перевіряв **і** публічний порт призначення TCP, і налаштовану IP-адресу джерела, змінював адресу призначення на локальний порт слухача бекдора, а порт джерела вихідних пакетів — на публічний порт служби. На відміну від `netsh portproxy` або загального [перенаправлення PortBender](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), цей фільтр залишає публічний порт доступним для легітимної служби з інших IP-адрес джерела.<sup>[[68]](#references)</sup>
+
+Імплант перевіряв перенаправлені підключення на наявність `0x11223344`; лише відповідні сесії переходили до обробки команд. Він переспрямовував сесії, які не відповідали умовам, до справжньої служби на `127.0.0.1:<external_port>`, тож хибний тригер не обов’язково виведе службу з ладу. Для цього підходу потрібні драйвер, внутрішній слухач, фільтрація джерела, **двонапрямне** переписування портів і робочий резервний шлях; переписування лише вхідних пакетів не зберегло б очікуваний зовнішній порт у відповідях.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP і Proxifier
 
 Потрібен **доступ до системи через RDP**.\
@@ -1121,5 +1127,4 @@ o.Run "stl.exe -m 256M -drive file=tc.qcow2,if=ide -netdev user,id=n0,hostfwd=tc
 - [65] [Конфігурація Yggdrasil: підключення до вузлів-учасників](https://yggdrasil-network.github.io/configuration.html)
 - [66] [FAQ Yggdrasil: анонімність і підключення до вузлів-учасників](https://yggdrasil-network.github.io/faq.html)
 - [67] [Дослідження ESET: бекдор MythicRatatoskr із підтримкою Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research — Не все те золото, що блищить](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

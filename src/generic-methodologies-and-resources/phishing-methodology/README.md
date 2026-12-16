@@ -417,6 +417,12 @@ WRITE HERE SOME SIGNATURE OF SOMEONE FROM THE COMPANY
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Принада з відновленням сертифіката, керована через C2, на скомпрометованому сайті
+
+Впроваджений JavaScript на легітимному сайті може обмежити приманку типу «водопій» відвідувачами Windows і цільовим хостом, а потім опитати кінцеву точку оператора, перш ніж замінити сторінку. В одному зі спостережуваних сценаріїв `GET /image-check?t=<datetime>` сервер відбирав відвідувачів за IP-адресою та геолокацією: **HTTP 200 залишав справжню сторінку**, а за відсутності відповіді її замінювало локалізоване підроблене попередження Chrome про сертифікат. Це заміна сторінки на боці клієнта, а не помилка TLS у браузері; гілка зі недоступним C2 і є приманкою, тож невдала перевірка не залишає сторінку без змін.<sup>[[16]](#references)</sup>
+
+Кнопка попередження **Install certificate** надсилала `POST /report-url` із JSON, що містив `window.location.href`, і запускала завантаження MSI. Для інсталятора все одно потрібно було, щоб користувач запустив його. Після виконання бекдор надсилав `/register-ip`; під час наступних відвідувань цього хоста сервер міг повернути відповідь для звичайної сторінки. Три запити дають змогу розрізнити вибір відвідувача, клік і виконання; саме завантаження не доводить, що інсталятор запустили.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Документи й файли з бекдором
 
 Під час деяких фішингових тестів (переважно для Red Team) вам також може знадобитися **надсилати файли з певним типом бекдору** (можливо, C2 або щось, що спричинить автентифікацію).\
@@ -725,5 +731,4 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [13] [Індикатори компрометації та зразки ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Викриття AdFection: як Discover-Tech перетворила таргетовану рекламу на канал для шпигунського ПЗ найманців без взаємодії з боку жертви](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [Дослідження безпеки JFrog — Contagious Interview — один крок до зараження](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research — Не все те золото, що блищить](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
