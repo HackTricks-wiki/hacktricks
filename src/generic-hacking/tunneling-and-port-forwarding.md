@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 Die reël is aanhoudend, dus lys dit met `netsh interface portproxy show v4tov4` en verwyder dit uitdruklik ná toetsing. Onthou dat `portproxy` slegs aanstuur verskaf; die gasheermuur moet ook die luisterpoort toelaat.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Bron-gefiltreerde poortvermomming met WinDivert
+
+Met administratiewe toegang om ’n pakkettedrywer te laai, kan ’n Windows-inplanting sy luisteraar op ’n hoë plaaslike poort hou terwyl dit ’n bestaande dienspoort aan ’n gekose beheerder voorhou. In die gerapporteerde WinDivert-ontwerp het die inkomende filter **beide** die openbare TCP-bestemmingspoort en ’n opgestelde bron-IP-adres ooreengestem, die bestemming na die agterdeur se plaaslike luisteraar herlei en die uitgaande bronpoorte na die openbare dienspoort herlei. Anders as `netsh portproxy` of ’n algemene [PortBender-herleiding](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), laat hierdie filter die openbare poort beskikbaar vir die wettige diens vir ander bronadresse.<sup>[[68]](#references)</sup>
+
+Die inplanting het herleide verbindings vir `0x11223344` nagegaan; slegs sessies wat daarmee ooreengestem het, het opdragverwerking bereik. Dit het sessies wat nie ooreenstem nie na die werklike diens op `127.0.0.1:<external_port>` aangestuur, so ’n verkeerde sneller hoef nie die diens te ontwrig nie. Hierdie patroon vereis die drywer, ’n interne luisteraar, bronfiltrering, **tweerigting-** poortherskrywing en ’n werkende terugvalroete; die herskrywing van slegs inkomende pakkies sou nie die verwagte eksterne poort in antwoorde behou nie.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP en Proxifier
 
 Jy moet **RDP-toegang tot die stelsel hê**.\
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy) is Microsoft se .NET-gereedskapstel vir omgekee
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>DNS-tonneling
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Jodium
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Dieselfde verslag beskryf die verstekwaardes, jokertekenluisteraars, pakkietekso
 - [65] [Yggdrasil-konfigurasie: verbinding met eweknieë](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil-VGV: anonimiteit en eweknieverbindinge](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: MythicRatatoskr-agterdeur met Yggdrasil-ondersteuning](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research – Nie Alles Wat Blink Is Goud Nie](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

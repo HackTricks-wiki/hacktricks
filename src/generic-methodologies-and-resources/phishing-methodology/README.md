@@ -417,6 +417,12 @@ As jy om enige rede die webwerf wil kloon, kyk na die volgende bladsy:
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>C2-beheerde sertifikaatherstellokmiddel op ’n gekompromitteerde webwerf
+
+JavaScript wat op ’n wettige webwerf ingevoeg is, kan ’n lokmiddel by ’n watergat beperk tot Windows-besoekers en die bedoelde gasheer, en dan ’n operateur-eindpunt raadpleeg voordat die bladsy vervang word. In een waargenome verloop het `GET /image-check?t=<datetime>` die bediener toegelaat om besoekers volgens IP-adres en geoligging te kies: **HTTP 200 het die regte bladsy behou**, terwyl geen antwoord daartoe gelei het dat ’n gelokaliseerde, vals Chrome-sertifikaatwaarskuwing dit vervang het. Dit is ’n kliëntkant-bladsywisseling, nie ’n TLS-fout van die blaaier nie; die tak waar C2 nie beskikbaar is nie, is die lokmiddel, dus laat ’n mislukte kontrole die bladsy nie onaangeraak nie.<sup>[[16]](#references)</sup>
+
+Die waarskuwing se **Installeer sertifikaat** -knoppie het `POST /report-url` met JSON wat `window.location.href` bevat, gestuur en ’n MSI-aflaai begin. Die installeerder het steeds vereis dat die gebruiker dit laat loop. Ná uitvoering het die agterdeur `/register-ip` gestuur; die bediener kon dan tydens latere besoeke aan daardie gasheer die antwoord vir die normale bladsy terugstuur. Die drie versoeke onderskei besoekerseleksie, ’n klik en uitvoering; ’n aflaai alleen bewys nie dat die installeerder geloop het nie.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Agterdeurdeurdokumente en -lêers
 
 In sommige uitvissingassesserings (hoofsaaklik vir Rooispanne) sal jy dalk ook **lêers wil stuur wat ’n soort agterdeur bevat** (dalk ’n C2, of dalk net iets wat ’n verifikasie sal aktiveer).\
@@ -725,5 +731,4 @@ Die fout het kandidate na ’n bladsy met ’n “aanbevole VS Code-konfigurasie
 - [13] [ESET GhostChat IoC’s en monsters](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection ontbloot: Hoe Discover-Tech geteikende advertensies in ’n kanaal vir spioenware te huur wat sonder ’n klik aktiveer, omskep het](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog-sekuriteitsnavorsing - Aansteeklike onderhoud - Een onderhoud weg van infeksie](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point-navorsing – Nie alles wat blink, is goud nie](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
