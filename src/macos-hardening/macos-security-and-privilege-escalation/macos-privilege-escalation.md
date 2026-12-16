@@ -291,6 +291,23 @@ Presta particolare attenzione agli helper che:
 
 Per ulteriori dettagli sui bug nell’autorizzazione degli helper, consulta [questa pagina](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Percorsi del filesystem passati a una shell con privilegi di root
+
+Un agente con privilegi di monitoraggio dei file può trasformare la normale creazione di un file in esecuzione di codice se formatta il percorso `srcFile` o `trgfile` dell'evento in un comando e lo esegue con `NSTask` come `/bin/bash -c`. Nelle versioni dell'agente macOS Proofpoint ITM 4.4.3.148–5.0.1 segnalate, il servizio FAM con privilegi di root faceva proprio questo quando OneDrive Known Folder Move (KFM) segnalava modifiche in `~/Documents` o `~/Desktop` gestite. Le virgolette doppie attorno al percorso **non** lo proteggevano: Bash continua a valutare `$(...)` e gli apici inversi all'interno delle virgolette doppie.<sup>[[11]](#references)</sup>
+
+Per un test autorizzato, verifica che FAM venga eseguito come root e riceva eventi da una directory gestita da OneDrive KFM. Il nome file controllato deve contenere letteralmente la sintassi della shell, senza eseguirla nella shell che lo crea. Un nome file non può contenere `/`, quindi non è possibile usare come singolo nome file una sostituzione che includa un percorso. Verifica l'identità effettiva del servizio invece di dedurla dalla proprietà di un file marcatore.<sup>[[11]](#references)</sup>
+
+**Probe con nome file non funzionante:** L'esempio seguente non crea il file previsto. Il carattere `/` nella sostituzione letterale viene trattato come separatore di percorso, non come parte di un nome file, quindi la lettura finale non può dimostrare l'esecuzione con privilegi di root.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Lo stesso errore di passaggio del percorso alla shell si verificava anche durante i controlli delle etichette di Microsoft Information Protection (MIP) sui file `.docx`, `.xlsx` e `.pptx`: `OITMIPLabels.initWithFile:` costruiva un comando shell per `/usr/bin/file`, mentre `getXMLFromDoc:` ne costruiva uno per `unzip -p` e `docProps/custom.xml`. Si tratta di un'**alternativa per attivare la stessa iniezione**, non di una primitiva di exploit distinta; prima di testarla, verifica che la funzionalità di elaborazione delle etichette gestisca effettivamente il file controllato.<sup>[[11]](#references)</sup>
+
+Per l'analisi binaria, esamina i punti di chiamata di `NSTask setLaunchPath:` nell'agente Mach-O ARM64, segui gli utilizzi della stringa `/bin/bash` e risali dagli argomenti di `NSString stringWithFormat:` ai percorsi degli eventi del filesystem o dei documenti. Usa `fs_usage` per correlare la creazione dei file, la consegna tramite FileProvider e l'elaborazione da parte del servizio. I metodi segnalati condividevano lo schema di avvio della shell; per le nozioni di base sull'analisi, consulta [ispezione delle app macOS](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage).<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>Ereditarietà dell’ambiente degli script di PackageKit (CVE-2024-27822)
 
 Fino alla correzione da parte di Apple in **Sonoma 14.5**, **Ventura 13.6.7** e **Monterey 12.7.5**, le installazioni avviate dall’utente tramite **`Installer.app`** / **`PackageKit.framework`** potevano eseguire **gli script PKG come root nell’ambiente dell’utente corrente**. Ciò significa che un pacchetto che usa **`#!/bin/zsh`** avrebbe caricato il file **`~/.zshenv`** dell’aggressore ed eseguito il suo contenuto come **root** quando la vittima installava il pacchetto.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ Questo può essere utile per elevare i privilegi:
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [LPE su macOS tramite la directory .localized](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: malware per macOS che si spaccia per un'app di gestione degli appunti](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - MacSync sotto la lente d'ingrandimento](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Iniezione di comandi root su macOS in Proofpoint ITM tramite FAM](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

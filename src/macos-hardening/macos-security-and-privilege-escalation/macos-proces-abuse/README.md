@@ -249,6 +249,8 @@ Bash non interattiva legge **`BASH_ENV`**; le shell POSIX interattive leggono **
 macos-bash-applications-injection.md
 {{#endref}}
 
+Se un servizio con privilegi inserisce un percorso di evento del filesystem in un comando shell, consulta [percorsi del filesystem passati a una shell root](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Questo è distinto dall'iniezione nei file di avvio della shell.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Iniezione di comandi tramite stdin della shell
 
 Avviare `/bin/zsh -s` fa sì che la shell legga un programma dallo standard input. Pertanto, un programma di download che copia un documento strutturato non attendibile nello stdin del processo figlio senza prima analizzarlo trasforma l'intero documento in codice sorgente della shell. Un loader osservato ha passato un file iCalendar pubblico tramite una pipe anonima, riga per riga. I metadati del calendario non venivano interpretati come comandi, ma zsh continuava fino a raggiungere righe eseguibili inserite dopo `DESCRIPTION:`. Quelle righe scaricavano e avviavano il bundle applicativo successivo. Il tipo di contenuto previsto dal vettore e l'affidabilità del suo hosting non lo rendevano sicuro; il confine pericoloso era il passaggio dei suoi byte a un interprete.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ In [**questo post del blog**](https://knight.sc/reverse%20engineering/2019/04/15
 
 Nota che per chiamare questa funzione devi avere **lo stesso uid** del processo in esecuzione oppure essere **root** (e la funzione restituisce informazioni sul processo, non un modo per iniettarvi codice).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
@@ -364,5 +366,4 @@ Nota che per chiamare questa funzione devi avere **lo stesso uid** del processo 
 - [3] [Metnew - Perché le app Electron non possono conservare i tuoi segreti in modo riservato: opzione --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
 - [4] [Scott Knight - Rilevamento delle modifiche alle attività](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - Una nuova versione del malware stealer MacSync per macOS prende di mira gli appassionati di criptovalute e gli sviluppatori](https://securelist.com/macsync-new-version/121383/)
-- [6] [Riga di comando e ambiente di Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
+- [6] [Riga di comando e ambiente Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
