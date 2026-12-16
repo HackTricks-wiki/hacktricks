@@ -44,9 +44,16 @@ This is a physical-process hazard, not a safe live-system proof of concept. Wher
 
 ## Protocol entry points
 
-- [Modbus testing](../network-services-pentesting/pentesting-modbus.md) covers Modbus TCP, serial variants, function codes, and register access.
-- [OPC UA testing](../network-services-pentesting/4840-pentesting-opc-ua.md) covers the industrial data-exchange service.
-- [BACnet testing](../network-services-pentesting/47808-udp-bacnet.md) covers building-automation control networks.
+The protocol-specific testing chapters live in Network Services; choose the protocol observed on the target rather than treating this OT assessment overview as a substitute for its service checks:
+
+- [Modbus (TCP and serial variants)](../network-services-pentesting/pentesting-modbus.md) covers function codes and register access.
+- [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) covers the MMS service and related GOOSE/SV traffic.
+- [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) covers service enumeration and control points.
+- [DNP3](../network-services-pentesting/20000-pentesting-dnp3.md) covers function codes and control semantics.
+- [EtherNet/IP (CIP)](../network-services-pentesting/44818-ethernetip.md) covers device identity and CIP enumeration.
+- [PROFINET IO](../network-services-pentesting/pentesting-profinet.md) covers DCP, RT, and CM-RPC.
+- [OPC UA](../network-services-pentesting/4840-pentesting-opc-ua.md) covers the industrial data-exchange service.
+- [BACnet](../network-services-pentesting/47808-udp-bacnet.md) covers building-automation control networks.
 
 ## References
 
