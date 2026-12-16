@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 La regla es persistente, así que enumérala con `netsh interface portproxy show v4tov4` y elimínala explícitamente después de probarla. Recuerda que `portproxy` solo proporciona reenvío; el firewall del host también debe permitir el puerto de escucha.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Camuflaje de puertos condicionado por el origen con WinDivert
+
+Con acceso administrativo para cargar un controlador de paquetes, un implante de Windows puede mantener su servicio de escucha en un puerto local alto y, al mismo tiempo, presentar el puerto de un servicio existente a un controlador seleccionado. En el diseño de WinDivert descrito, el filtro entrante coincidía con **ambos** el puerto TCP de destino público y una IP de origen configurada, reescribía el destino para dirigirlo al servicio de escucha local de la puerta trasera y reescribía los puertos de origen salientes para que fueran el puerto del servicio público. A diferencia de `netsh portproxy` o de una [redirección general de PortBender](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), este filtro deja el puerto público disponible para el servicio legítimo desde otras direcciones de origen.<sup>[[68]](#references)</sup>
+
+El implante comprobaba si las conexiones redirigidas contenían `0x11223344`; solo las sesiones coincidentes llegaban al procesamiento de comandos. Reenvió las sesiones que no coincidían al servicio real en `127.0.0.1:<external_port>`, así que un activador incorrecto no tiene por qué interrumpir el servicio. Este patrón requiere el controlador, un receptor interno, filtrado de origen, reescritura de puertos **bidireccional** y una ruta alternativa operativa; reescribir solo los paquetes entrantes no conservaría el puerto externo esperado en las respuestas.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP y Proxifier
 
 Debes tener **acceso RDP al sistema**.\
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy) es el conjunto de herramientas de proxy inverso
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>Tunelización DNS
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Yodo
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ El mismo informe detalla los valores predeterminados, los escuchas comodín, el 
 - [65] [Configuración de Yggdrasil: conexión con pares](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Preguntas frecuentes de Yggdrasil: anonimato y conexión entre pares](https://yggdrasil-network.github.io/faq.html)
 - [67] [Investigación de ESET: puerta trasera MythicRatatoskr con Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research - No todo lo que reluce es oro](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
