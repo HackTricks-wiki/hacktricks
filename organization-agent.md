@@ -2,7 +2,7 @@
 
 ## Principles
 
-- One home per mechanism; link entry points; split by task. Main owns general techniques; Cloud owns provider/IAM. Use URLs; preserve content and redirect deleted routes.
+- One home per mechanism; link entry points; split by task. Main owns general techniques; Cloud owns provider/IAM. Preserve content and redirect deleted routes.
 
 ## Canonical boundaries
 
@@ -12,6 +12,7 @@
 - Messenger receipt timing and WhatsApp prekey refills → Generic Methodologies; Privacy links there.
 - SSDP/UPnP/IGD/EvilSSDP → `src/network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md`; methodology/AD link there.
 - Rlogin/Rsh trusted-host → `src/network-services-pentesting/pentesting-rlogin.md`; Rexec separate.
+- rusersd RPC 100002 (not port 1026) → `src/network-services-pentesting/pentesting-rusersd.md` under rpcbind; AFP TCP/548 → `src/network-services-pentesting/548-pentesting-afp.md`. Old routes redirect.
 - SCMR PsExec/WinExec/SMBExec/SharpMove SCMExec → `src/windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
 - Impacket Task Scheduler `atexec`/SMB `\\pipe\\atsvc` → `src/windows-hardening/lateral-movement/atexec.md#impacket-atexec-via-smb`; silver-ticket variants stay with AD.
 - POSIX CPU timer TOCTOU/ptrace → `src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
@@ -33,11 +34,11 @@
 - 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other HTTP behavior → `src/pentesting-web/special-http-headers.md`.
 - PHP temp-upload LFI crash → `src/pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; LFI variants distinct.
 - Chosen-input MD5/`0e` → `src/crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type juggling → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct.
-- AI fuzzing/PoV/patching → `src/AI/AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md`; review → `src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md`.
+- AI fuzzing/PoV/patching → AI-assisted fuzzing; review → AI-assisted source review.
 - Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `src/AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE is the overview. Python/Linux sudo link to the deep dive.
 - WSGI/uWSGI, Zabbix, CCTV → Network 80/443.
 - Python expression probe → `src/generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web links there.
-- Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local delivery → Phishing.
+- Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local → Phishing.
 - eSIM/eUICC, Java Card and OTA/APDU → `src/mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
 - Android CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; user-CA trust → `make-apk-accept-ca-certificate.md`; pinning → `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
 - Rooting-framework manager auth bypass → `src/mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux links there; kernel exploits stay Binary.
@@ -57,7 +58,7 @@
 - Adobe Reader PDF-upload XXE/SOP → `src/pentesting-web/file-upload/README.md#pdf-upload-adobe-reader-xxe-and-same-origin-policy-bypass`.
 - FTP bounce scan → `src/network-services-pentesting/pentesting-ftp/ftp-bounce-attack.md`; relay → `ftp-bounce-protocol-relay.md`.
 - Office VBA/UserForms → `src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms`; Revit → Binary.
-- AD CS overview/enrollment/PKINIT/Schannel/hardening → `src/windows-hardening/active-directory-methodology/ad-certificates.md`; ESC exploitation/theft/persistence in siblings.
+- AD CS overview/enrollment/PKINIT/Schannel/hardening → `src/windows-hardening/active-directory-methodology/ad-certificates.md`; ESC exploits in siblings.
 - Cross-surface tools → `src/generic-methodologies-and-resources/third-party-tools-and-resources.md`.
 - SQLMap flags/`--eval`/tamper → `src/pentesting-web/sql-injection/sqlmap.md`; stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
 - Disk/media analysis → Forensics; hidden-data triage → `src/stego/workflow/README.md`; audio extraction → `src/stego/audio/README.md`.
@@ -75,6 +76,6 @@
 
 ## Deferred
 
-- Audit Network 80/443 and SMB WMI/DCOM; keep command variants.
-- Map macOS auto-start surfaces/links before splitting.
-- Windows Security Controls duplicate: `authentication-credentials-uac-and-efs.md` and its `README.md`. Union details/citations before deletion.
+- Audit Network 80/443 and SMB WMI/DCOM.
+- Map macOS auto-start links before split.
+- Windows Security Controls flat/index duplicate: union details and citations before deletion.
