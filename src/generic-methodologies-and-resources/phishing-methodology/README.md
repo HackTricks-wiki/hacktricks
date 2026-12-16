@@ -417,6 +417,12 @@ WRITE HERE SOME SIGNATURE OF SOMEONE FROM THE COMPANY
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>C2 게이트형 인증서 복구 유인책이 적용된 침해 사이트
+
+정상 사이트에 삽입된 JavaScript는 워터링홀 유인책의 대상을 Windows 방문자와 지정된 호스트로 제한한 다음, 페이지를 교체하기 전에 운영자 엔드포인트에 폴링할 수 있습니다. 관찰된 흐름 중 하나에서는 `GET /image-check?t=<datetime>`를 통해 서버가 IP와 지리적 위치에 따라 방문자를 선택했습니다. **HTTP 200 응답이 오면 실제 페이지를 유지**하고, 응답이 없으면 현지화된 가짜 Chrome 인증서 경고로 페이지를 대체했습니다. 이는 브라우저 TLS 오류가 아니라 클라이언트 측 페이지 교체입니다. C2에 연결할 수 없는 경우가 유인책이므로, 검사가 실패해도 페이지가 그대로 유지되지는 않습니다.<sup>[[16]](#references)</sup>
+
+경고의 **인증서 설치** 버튼은 JSON에 `window.location.href`를 담아 `POST /report-url` 요청을 보내고 MSI 다운로드를 시작했습니다. 그래도 설치 프로그램을 실행하려면 사용자의 조작이 필요했습니다. 실행 후 백도어는 `/register-ip`를 전송했고, 이후 해당 호스트를 다시 방문하면 서버가 정상 페이지 응답을 반환할 수 있었습니다. 세 가지 요청은 방문자 선택, 클릭, 실행을 구분합니다. 다운로드만으로는 설치 프로그램이 실행됐다고 입증할 수 없습니다.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>백도어가 포함된 문서 및 파일
 
 일부 피싱 평가(주로 레드팀 평가)에서는 **일종의 백도어가 포함된 파일을 보내고 싶을 수 있습니다** (C2일 수도 있고, 인증을 유도하는 파일일 수도 있습니다).\
@@ -725,5 +731,4 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [13] [ESET GhostChat IoC 및 샘플](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection의 실체: Discover-Tech가 표적 광고를 제로 클릭 용병 스파이웨어의 유통 경로로 바꾼 방법](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog 보안 연구 - Contagious Interview - 감염까지 한 번의 면접](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [체크포인트 리서치 - 반짝인다고 모두 금은 아니다](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

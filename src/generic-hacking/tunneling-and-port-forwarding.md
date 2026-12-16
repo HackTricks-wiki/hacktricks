@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 이 규칙은 영구적으로 유지되므로 `netsh interface portproxy show v4tov4`로 규칙을 열거하고 테스트 후 명시적으로 삭제하세요. `portproxy`는 포워딩만 제공하므로 호스트 방화벽에서도 수신 포트를 허용해야 합니다.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>WinDivert를 이용한 소스 제한 포트 위장
+
+패킷 드라이버를 로드할 관리자 권한이 있으면, Windows 임플란트는 높은 로컬 포트에서 리스너를 유지하면서 선택된 컨트롤러에는 기존 서비스 포트를 사용하는 것처럼 보이게 할 수 있습니다. 보고된 WinDivert 설계에서는 인바운드 필터가 공용 TCP 목적지 포트와 구성된 소스 IP **모두**를 일치시킨 뒤, 목적지를 백도어의 로컬 리스너로 바꾸고 아웃바운드 소스 포트를 공용 서비스 포트로 바꿨습니다. `netsh portproxy` 또는 일반적인 [PortBender 리디렉션](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)과 달리, 이 필터는 다른 소스 주소에서 오는 연결에 대해 공용 포트를 정상 서비스가 계속 사용할 수 있게 합니다.<sup>[[68]](#references)</sup>
+
+임플란트는 리디렉션된 연결에서 `0x11223344`를 확인했으며, 일치하는 세션만 명령 처리 단계에 도달했습니다. 일치하지 않는 세션은 `127.0.0.1:<external_port>`의 실제 서비스로 전달했으므로, 잘못된 트리거가 서비스 중단으로 이어질 필요는 없었습니다. 이 패턴에는 드라이버, 내부 리스너, 소스 필터링, **양방향** 포트 재작성, 그리고 정상적으로 작동하는 대체 경로가 필요합니다. 인바운드 패킷만 재작성하면 응답에서 예상된 외부 포트가 유지되지 않습니다.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP 및 Proxifier
 
 **시스템에 RDP로 액세스할 수 있어야 합니다**.\
@@ -652,7 +658,7 @@ YARP(Yet Another Reverse Proxy)는 Microsoft의 .NET 리버스 프록시 툴킷�
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>DNS 터널링
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>요오드
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Check Point는 ShadowPad의 IIS 모듈이 `HttpAddUrl`을 통해 URL 접두사�
 - [65] [Yggdrasil 구성: 피어에 연결하기](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil FAQ: 익명성 및 피어링](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Yggdrasil 기능이 적용된 MythicRatatoskr 백도어](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [체크 포인트 리서치 - 빛나는 것이 모두 금은 아니다](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
