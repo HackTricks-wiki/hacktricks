@@ -417,6 +417,12 @@ WRITE HERE SOME SIGNATURE OF SOMEONE FROM THE COMPANY
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>C2 门控的受感染网站证书修复诱饵
+
+在合法网站中注入的 JavaScript 可以将水坑式诱饵限制为 Windows 访客和目标主机，然后轮询操作者端点，再替换页面。在观察到的一种流程中，`GET /image-check?t=<datetime>`服务器通过 IP 和地理位置筛选访客：**HTTP 200 会显示真实页面**，而未收到响应则会以本地化的虚假 Chrome 证书警告替换页面。这是客户端页面替换，并非浏览器 TLS 错误；C2 不可用时会显示诱饵，因此检查失败不会让页面保持原样。<sup>[[16]](#references)</sup>
+
+警告中的**安装证书**按钮会发送包含 `window.location.href` 的 JSON，并通过 `POST /report-url` 发起 MSI 下载。安装程序仍需用户运行。执行后，后门会发送 `/register-ip`；之后访问该主机时，服务器便可返回正常页面响应。这三个请求分别体现访客筛选、点击和执行；仅有下载并不能证明安装程序已运行。<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>含后门的文档和文件
 
 在某些钓鱼评估中（主要针对红队），您还需要**发送包含某种后门的文件**（可能是 C2，也可能只是触发身份验证的内容）。\
@@ -725,5 +731,4 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [13] [ESET GhostChat IoC 与样本](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [揭露 AdFection：Discover-Tech 如何将定向广告变成零点击雇佣间谍软件的传播渠道](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog 安全研究——Contagious Interview：距离感染只差一场面试](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point 研究部门——闪闪发光的未必都是金子](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

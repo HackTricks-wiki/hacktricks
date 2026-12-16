@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 该规则会持久保留，因此请使用 `netsh interface portproxy show v4tov4` 枚举规则，并在测试后明确将其删除。请注意，`portproxy` 只提供转发功能；主机防火墙也必须允许监听端口。<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>使用 WinDivert 进行基于源地址限制的端口伪装
+
+获得加载数据包驱动程序所需的管理员权限后，Windows 植入程序可以让监听器继续使用较高的本地端口，同时向选定的控制端呈现一个现有服务端口。在报告所述的 WinDivert 设计中，入站筛选器同时匹配**公共 TCP 目标端口和**配置的源 IP，将目标地址改写为后门的本地监听器，并将出站源端口改写为公共服务端口。与`netsh portproxy`或通用的[PortBender 重定向](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)不同， 此筛选器会让其他源地址仍能访问合法服务所用的公共端口。<sup>[[68]](#references)</sup>
+
+植入程序会检查重定向连接是否包含`0x11223344`；只有匹配的会话才会进入命令处理流程。它会将不匹配的会话转发到 `127.0.0.1:<external_port>` 上的真实服务，因此错误的触发条件不一定会导致服务中断。这种模式需要驱动程序、内部侦听器、源过滤、**双向**端口重写以及有效的回退路径；仅重写入站数据包无法在回复中保留预期的外部端口。<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP 和 Proxifier
 
 你需要拥有**对系统的 RDP 访问权限**。\
@@ -652,7 +658,7 @@ YARP（Yet Another Reverse Proxy，另一款反向代理）是微软的 .NET 反
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>DNS 隧道
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>碘
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Check Point 指出，ShadowPad 的 IIS 模块会通过 `HttpAddUrl` 绑定 URL �
 - [65] [Yggdrasil 配置：连接到对等节点](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil 常见问题：匿名性与对等连接](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research：支持 Yggdrasil 的 MythicRatatoskr 后门](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research - 并非所有闪闪发光的东西都是金子](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
