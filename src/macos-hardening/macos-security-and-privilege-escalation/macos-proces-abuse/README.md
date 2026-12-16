@@ -249,6 +249,8 @@ macos-.net-applications-injection.md
 macos-bash-applications-injection.md
 {{#endref}}
 
+如果特权服务将文件系统事件路径插入 shell 命令，请参阅[传递给 root shell 的文件系统路径](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell)。这与 shell 启动文件注入不同。
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Shell 标准输入命令注入
 
 启动 `/bin/zsh -s` 会让 shell 从标准输入读取程序。因此，下载器若未经解析就将不可信的结构化文档复制到子进程的标准输入中，就等于把整份文档变成了 shell 源代码。曾观察到一个加载器逐行通过匿名管道传入一个公开的 iCalendar 文件。日历元数据作为命令执行失败，但 zsh 继续处理，直到遇到放在 `DESCRIPTION:` 后面的可执行行。这些行下载并启动了下一个应用程序包。载体的预期内容类型和可信托管并不能保证安全；危险之处在于将其字节交给解释器。<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ macos-vim-applications-injection.md
 
 请注意，要调用该函数，你必须与运行该进程的用户具有**相同的 uid**，或者是 **root**（该函数返回的是进程信息，而不是注入代码的方法）。
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
@@ -364,5 +366,4 @@ macos-vim-applications-injection.md
 - [3] [Metnew - 为什么 Electron 应用无法机密地存储你的秘密：--inspect 选项](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
 - [4] [Scott Knight - 检测任务修改](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - MacSync macOS 新版窃密程序瞄准加密货币爱好者和开发者](https://securelist.com/macsync-new-version/121383/)
-- [6] [Python 命令行和环境 — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
+- [6] [Python 命令行与环境 — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)

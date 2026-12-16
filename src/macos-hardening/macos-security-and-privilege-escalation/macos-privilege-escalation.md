@@ -47,7 +47,7 @@ sudo ls
 
 ### <span class="translation-source-anchor" id="dock-impersonation"></span>冒充 Dock 应用
 
-通过一些**社会工程手段**，你可以在 Dock 中**冒充例如 Google Chrome**，实际上执行自己的脚本：
+通过一些**社会工程**手段，你可以在 Dock 中**冒充例如 Google Chrome**，并实际执行自己的脚本：
 
 {{#tabs}}
 {{#tab name="Chrome Impersonation"}}
@@ -291,6 +291,23 @@ done
 
 有关辅助程序授权漏洞的更多详情，请查看[此页面](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md)。
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>传递给 root shell 的文件系统路径
+
+具有特权的文件监控代理可能会将普通文件创建转变为代码执行：如果它把事件的 `srcFile` 或 `trgfile` 路径格式化为命令，并通过 `NSTask` 以 `/bin/bash -c` 运行，就会出现这种情况。据报告，在 Proofpoint ITM macOS 代理 4.4.3.148–5.0.1 版本中，当 OneDrive 已知文件夹移动 (KFM) 报告受管理的 `~/Documents` 或 `~/Desktop` 下发生更改时，root FAM 服务会执行此操作。在路径两侧加上双引号**并不能**保护它：Bash 仍会对双引号内的 `$(...)` 和反引号进行求值。<sup>[[11]](#references)</sup>
+
+进行经授权的测试时，请确认 FAM 以 root 身份运行，并能接收来自 OneDrive KFM 管理目录的事件。受控文件名必须按字面包含 shell 语法，且不能在创建该文件的 shell 中执行这些语法。文件名不能包含 `/`，因此，包含路径的替换语法不能用作单个文件名。请验证服务的有效身份，而不要根据标记文件的所有权推断身份。<sup>[[11]](#references)</sup>
+
+**无效的文件名探测：** 以下示例不会创建预期文件。字面替换语法中的 `/` 会被视为路径分隔符，而不是文件名的一部分，因此，最终的读取操作无法证明代码以 root 身份执行。<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+在 Microsoft Information Protection (MIP) 检查 `.docx`、`.xlsx` 和 `.pptx` 文件的标签时，也出现了相同的路径传入 shell 错误：`OITMIPLabels.initWithFile:` 为 `/usr/bin/file` 构造了 shell 命令， 而 `getXMLFromDoc:` 则为 `unzip -p` 和 `docProps/custom.xml` 构造了 shell 命令。这是**同一注入的另一种触发方式**，而非独立的利用原语；测试前请确认标签处理功能确实会处理受控文件。<sup>[[11]](#references)</sup>
+
+进行二进制审查时，请检查 ARM64 Mach-O 代理中 `NSTask setLaunchPath:` 的调用位置，追踪 `/bin/bash` 字符串的使用，并将 `NSString stringWithFormat:` 的参数追溯到文件系统事件或文档路径。使用 `fs_usage` 关联文件创建、FileProvider 交付和服务处理过程。据报告，这些方法采用了相同的 shell 启动模式；有关追踪基础知识，请参阅 [macOS 应用检查](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage)。<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>PackageKit 脚本环境继承（CVE-2024-27822）
 
 在 Apple 于 **Sonoma 14.5**、**Ventura 13.6.7** 和 **Monterey 12.7.5** 中修复此问题之前， 用户发起的安装若通过 **`Installer.app`** / **`PackageKit.framework`** 进行，可能会以 root 身份在当前用户的环境中执行 **PKG 脚本**。这意味着，使用 **`#!/bin/zsh`** 的软件包会加载攻击者的 **`~/.zshenv`**，并在受害者安装软件包时以 **root** 身份运行它。<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ macos-security-protections/macos-tcc/macos-tcc-bypasses/README.md
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [通过 .localized 目录在 macOS 上实现本地权限提升](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer：伪装成剪贴板管理器应用的 macOS 恶意软件](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - 深入剖析 MacSync](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Proofpoint ITM macOS 通过 FAM 实现的 root 命令注入](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)
