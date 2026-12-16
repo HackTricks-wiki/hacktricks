@@ -22,7 +22,7 @@ Linux 또는 다른 유닉스 계열 시스템에 영향을 미치는 많은 권
 
 ## <span class="translation-source-anchor" id="user-interaction"></span>사용자 상호작용
 
-### <span class="translation-source-anchor" id="sudo-hijacking"></span>Sudo 하이재킹
+### <span class="translation-source-anchor" id="sudo-hijacking"></span>Sudo 가로채기
 
 원본은 [Linux 권한 상승 게시물의 Sudo 하이재킹 기법](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#sudo-hijacking)에서 확인할 수 있습니다.
 
@@ -291,6 +291,23 @@ done
 
 헬퍼 권한 부여 버그에 관한 자세한 내용은 [이 페이지](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md)를 확인하세요.
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>루트 셸에 전달되는 파일 시스템 경로
+
+권한이 높은 파일 모니터링 에이전트는 이벤트의 `srcFile` 또는 `trgfile` 경로를 명령어에 넣고 `NSTask`를 `/bin/bash -c`로 실행하면 일반적인 파일 생성을 코드 실행으로 바꿀 수 있습니다. 보고된 Proofpoint ITM macOS 에이전트 버전 4.4.3.148–5.0.1에서는 OneDrive 알려진 폴더 이동(KFM)이 관리 대상 `~/Documents` 또는 `~/Desktop`의 변경 사항을 보고할 때 루트 권한의 FAM 서비스가 이렇게 처리했습니다. 경로를 큰따옴표로 묶어도 **보호되지** 않습니다. Bash는 큰따옴표 안에서도 `$(...)`와 백틱을 여전히 평가합니다.<sup>[[11]](#references)</sup>
+
+승인된 테스트에서는 FAM이 루트로 실행되고 OneDrive KFM 관리 디렉터리의 이벤트를 받는지 확인하세요. 제어할 파일 이름에는 셸 구문이 문자 그대로 포함되어야 하며, 파일을 만드는 셸에서 해당 구문을 실행해서는 안 됩니다. 파일 이름에는 `/`를 넣을 수 없으므로 경로를 포함하는 치환 구문을 파일 이름 하나로 사용할 수 없습니다. 표식 파일의 소유권으로 추정하지 말고 서비스의 실제 유효 사용자 권한을 확인하세요.<sup>[[11]](#references)</sup>
+
+**작동하지 않는 파일 이름 프로브:** 아래 예시는 의도한 파일을 만들지 않습니다. 리터럴 치환 구문의 `/`는 파일 이름의 일부가 아니라 경로 구분자로 처리되므로, 최종 읽기로는 루트 권한 실행을 입증할 수 없습니다.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+같은 경로-셸 처리 오류는 `.docx`, `.xlsx`, `.pptx` 파일의 Microsoft Information Protection(MIP) 레이블을 확인할 때도 발생했습니다. `OITMIPLabels.initWithFile:`은 `/usr/bin/file`용 셸 명령을 구성했고, `getXMLFromDoc:`은 `unzip -p` 및 `docProps/custom.xml`용 명령을 구성했습니다. 이는 별개의 익스플로잇 원시 기능이 아니라 **같은 인젝션의 대체 트리거**입니다. 테스트하기 전에 레이블 처리 기능이 제어된 파일을 실제로 처리하는지 확인하세요.<sup>[[11]](#references)</sup>
+
+바이너리를 검토할 때 ARM64 Mach-O 에이전트에서 `NSTask setLaunchPath:` 호출 지점을 살펴보고, `/bin/bash` 문자열의 사용처를 추적한 다음, `NSString stringWithFormat:`에 전달되는 인수를 파일 시스템 이벤트 또는 문서 경로까지 거슬러 올라가 확인하세요. `fs_usage`를 사용해 파일 생성, FileProvider 전달, 서비스 처리를 서로 연관 지어 확인하세요. 보고된 메서드들은 셸을 실행하는 패턴을 공유했습니다. 추적의 기본 사항은 [macOS 앱 검사](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage)를 참조하세요.<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>PackageKit 스크립트 환경 상속 (CVE-2024-27822)
 
 Apple이 **Sonoma 14.5**, **Ventura 13.6.7** 및 **Monterey 12.7.5**에서 이를 수정하기 전까지, 사용자가 시작한 **`Installer.app`** / **`PackageKit.framework`** 를 통한 설치는 **현재 사용자의 환경에서 PKG 스크립트를 root 권한으로 실행할** 수 있었습니다. 즉, 패키지에서 **`#!/bin/zsh`** 를 사용하면 피해자가 패키지를 설치할 때 공격자의 **`~/.zshenv`** 을 불러와 **root** 권한으로 실행할 수 있었습니다.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ macos-security-protections/macos-tcc/macos-tcc-bypasses/README.md
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [.localized 디렉터리를 통한 macOS LPE](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: 클립보드 관리자 앱으로 위장한 macOS 악성코드](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - 현미경으로 살펴본 MacSync](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Proofpoint ITM macOS FAM을 통한 루트 명령어 삽입](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

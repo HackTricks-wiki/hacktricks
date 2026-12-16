@@ -119,7 +119,7 @@ Mach-O는 스레드가 종료될 때 스레드 로컬 변수를 관리하기 위
 
 #### <span class="translation-source-anchor" id="nice-and-renice"></span>Nice와 Renice
 
-1. **Nice:**
+1. **좋습니다:**
    - 프로세스의 `nice` 값은 우선순위에 영향을 주는 숫자입니다. 각 프로세스의 nice 값은 -20(가장 높은 우선순위)부터 19(가장 낮은 우선순위)까지입니다. 프로세스가 생성될 때의 기본 nice 값은 일반적으로 0입니다.
    - nice 값이 낮을수록(-20에 가까울수록) 프로세스가 더 “이기적으로” 동작해, nice 값이 더 높은 다른 프로세스보다 더 많은 CPU 시간을 할당받습니다.
 2. **우선순위 재설정:**
@@ -249,6 +249,8 @@ macos-.net-applications-injection.md
 macos-bash-applications-injection.md
 {{#endref}}
 
+권한이 높은 서비스가 파일 시스템 이벤트 경로를 셸 명령에 삽입하는 경우에는 [루트 셸에 전달되는 파일 시스템 경로](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell)를 참조하세요. 이는 셸 시작 파일 삽입과는 별개입니다.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>셸 표준 입력 명령 밀어넣기
 
 `/bin/zsh -s`로 셸을 시작하면 셸은 표준 입력에서 프로그램을 읽습니다. 따라서 신뢰할 수 없는 구조화 문서를 먼저 파싱하지 않고 자식 프로세스의 표준 입력으로 복사하는 다운로더는 문서 전체를 셸 소스로 바꿔 버립니다. 관찰된 한 로더는 공개 iCalendar 파일을 익명 파이프를 통해 한 줄씩 전달했습니다. 캘린더 메타데이터는 명령으로 실행되지 않았지만, zsh는 `DESCRIPTION:` 뒤에 삽입된 실행 가능한 줄에 도달할 때까지 계속 실행했습니다. 그 줄들은 다음 애플리케이션 번들을 다운로드하고 실행했습니다. 전달 데이터의 예상 콘텐츠 유형과 신뢰할 수 있는 호스팅만으로는 안전하지 않았습니다. 위험한 경계는 그 바이트를 인터프리터에 전달한 것이었습니다.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ macos-vim-applications-injection.md
 
 이 함수를 호출하려면 프로세스를 실행 중인 사용자와 **UID가 같아야** 하거나 **root**여야 합니다(이 함수는 프로세스에 관한 정보를 반환할 뿐, 코드를 주입하는 방법을 제공하지는 않습니다).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
@@ -365,4 +367,3 @@ macos-vim-applications-injection.md
 - [4] [Scott Knight - 태스크 변경 탐지](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - MacSync macOS 정보 탈취 악성코드 새 버전, 암호화폐 애호가와 개발자 겨냥](https://securelist.com/macsync-new-version/121383/)
 - [6] [Python 명령줄 및 환경 — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
