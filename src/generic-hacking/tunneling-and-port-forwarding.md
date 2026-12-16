@@ -919,6 +919,14 @@ cloudflared tunnel run mytunnel
 
 The connector establishes outbound connections and, by default, negotiates QUIC with fallback to HTTP/2; do not assume every deployment uses TCP/443. Run it with only the privileges required by your deployment.<sup>[[43]](#references)[[47]](#references)</sup>
 
+## Xray VLESS/REALITY reverse pivot
+
+Xray can carry a VLESS connection over REALITY on TCP/443. In one intrusion, the client configuration sat beside the executable as `config.json` and was sometimes removed after launch; the recovered settings used legitimate-looking TLS destinations.<sup>[[68]](#references)</sup> The report does not show enough of the configuration to determine whether Xray's **reverse-proxy mode** was enabled. A normal VLESS outbound (even with a local SOCKS inbound) is an outbound proxy, not automatically a public-to-internal port mapping.<sup>[[69]](#references)</sup>
+
+For a true reverse pivot in current Xray, set `reverse.tag` on the **public server's VLESS inbound client** and on the **internal host's VLESS outbound** using the same VLESS ID. Route the public-facing listener to the resulting reverse outbound tag, and route the internal reverse inbound tag to the permitted internal service. The two tag strings are local identifiers and need not match across hosts.<sup>[[69]](#references)</sup> Do not copy older examples with a top-level `reverse` block: current Xray rejects that legacy format.<sup>[[70]](#references)</sup>
+
+If REALITY protects the VLESS transport, configure the public inbound with a camouflage `target`, allowed `serverNames`, a server private key, and `shortIds`. The internal outbound needs the matching `serverName`, key material, and `shortId`; current REALITY documentation calls the client key field `password` (older examples use `publicKey`). `target` is the decoy TLS endpoint, **not** the public Xray server address.<sup>[[71]](#references)</sup> Validate the configuration before launch with `xray run -test -c config.json`; check the installed Xray version against the chosen field names.<sup>[[71]](#references)[[72]](#references)</sup>
+
 ## FRP (Fast Reverse Proxy)
 
 [`frp`](https://github.com/fatedier/frp) is a Go reverse proxy supporting **TCP, UDP, HTTP/S, STCP/SUDP, TCPMUX, and XTCP**. XTCP uses P2P hole punching whose success depends on NAT. Starting with **v0.53.0** it can act as an **SSH Tunnel Gateway**, so a target host can use the stock OpenSSH client without an `frpc` binary.<sup>[[48]](#references)[[49]](#references)[[50]](#references)</sup>
@@ -1121,5 +1129,10 @@ The same report details the defaults, wildcard listeners, packet decryption, rel
 - [65] [Yggdrasil configuration: connecting to peers](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil FAQ: anonymity and peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: MythicRatatoskr Yggdrasil-enabled backdoor](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+- [68] [Securelist - Citrus ransomware](https://securelist.com/citrus-ransomware/121879)
+- [69] [Project X - VLESS Reverse Proxy Examples](https://xtls.github.io/en/document/level-2/vless_reverse.html)
+- [70] [Project X - Legacy Reverse Proxy](https://xtls.github.io/en/config/reverse.html)
+- [71] [Project X - REALITY transport](https://xtls.github.io/en/config/transports/reality.html)
+- [72] [Project X - Command Line Parameters](https://xtls.github.io/en/document/command)
 
 {{#include ../banners/hacktricks-training.md}}
