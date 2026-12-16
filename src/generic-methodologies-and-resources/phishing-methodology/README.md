@@ -417,6 +417,12 @@ Si, pour une raison quelconque, vous souhaitez cloner le site Web, consultez la 
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Leurre de réparation de certificat contrôlé par C2 sur un site compromis
+
+Du JavaScript injecté sur un site légitime peut réserver un leurre de point d’eau aux visiteurs sous Windows et à l’hôte visé, puis interroger un point de terminaison de l’opérateur avant de remplacer la page. Dans un flux observé, `GET /image-check?t=<datetime>` permettait au serveur de sélectionner les visiteurs selon leur adresse IP et leur géolocalisation : **une réponse HTTP 200 conservait la page réelle**, tandis qu’une absence de réponse entraînait son remplacement par un faux avertissement Chrome de certificat, localisé. Il s’agit d’un remplacement de page côté client, et non d’une erreur TLS du navigateur ; la branche sans réponse du C2 constitue le leurre : un échec de la vérification ne laisse donc pas la page intacte.<sup>[[16]](#references)</sup>
+
+Le bouton **Installer le certificat** de l’avertissement envoyait `POST /report-url` avec un corps JSON contenant `window.location.href` et lançait le téléchargement d’un fichier MSI. L’installateur nécessitait toujours que l’utilisateur l’exécute. Après son exécution, la porte dérobée envoyait `/register-ip` ; le serveur pouvait alors renvoyer la réponse correspondant à la page normale lors de visites ultérieures de cet hôte. Les trois requêtes permettent de distinguer la sélection des visiteurs, un clic et l’exécution ; un téléchargement à lui seul ne prouve pas que l’installateur a été exécuté.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Documents et fichiers compromis
 
 Dans certaines évaluations d’hameçonnage (principalement pour les équipes Red Team), vous voudrez également **envoyer des fichiers contenant une sorte de porte dérobée** (peut-être un C2, ou simplement quelque chose qui déclenchera une authentification).\
@@ -725,5 +731,4 @@ L’erreur redirigeait les candidats vers une page de « configuration recommand
 - [13] [Indicateurs de compromission et échantillons de GhostChat d’ESET](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Révélation d’AdFection : comment Discover-Tech a transformé les publicités ciblées en vecteur de logiciels espions mercenaires sans clic](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [Recherche sur la sécurité JFrog - Contagious Interview - À un entretien de l’infection](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research - Tout ce qui brille n’est pas de l’or](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
