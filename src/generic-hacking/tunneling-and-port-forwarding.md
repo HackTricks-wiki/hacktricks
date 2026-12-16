@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 यह नियम स्थायी होता है, इसलिए `netsh interface portproxy show v4tov4` से इसकी सूची देखें और परीक्षण के बाद इसे स्पष्ट रूप से हटाएँ। याद रखें कि `portproxy` केवल फ़ॉरवर्डिंग की सुविधा देता है; होस्ट फ़ायरवॉल को भी सुनने वाले पोर्ट की अनुमति देनी होगी।<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>WinDivert के साथ स्रोत-आधारित पोर्ट छद्मावरण
+
+पैकेट ड्राइवर लोड करने के लिए प्रशासनिक पहुँच मिलने पर, Windows इम्प्लांट अपने लिसनर को एक ऊँचे स्थानीय पोर्ट पर रख सकता है, जबकि चुने गए नियंत्रक को किसी मौजूदा सेवा पोर्ट के रूप में दिखता है। बताए गए WinDivert डिज़ाइन में, इनबाउंड फ़िल्टर **दोनों**—सार्वजनिक TCP गंतव्य पोर्ट और कॉन्फ़िगर किए गए स्रोत IP—से मेल खाता था, गंतव्य को बैकडोर के स्थानीय लिसनर पर पुनर्लिखित करता था और आउटबाउंड स्रोत पोर्ट को सार्वजनिक सेवा पोर्ट पर पुनर्लिखित करता था। `netsh portproxy` या किसी सामान्य [PortBender रीडायरेक्ट](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) के विपरीत, यह फ़िल्टर अन्य स्रोत पतों के लिए सार्वजनिक पोर्ट को वैध सेवा के इस्तेमाल हेतु उपलब्ध रखता है।<sup>[[68]](#references)</sup>
+
+इम्प्लांट ने पुनर्निर्देशित कनेक्शनों में `0x11223344` की जाँच की; केवल मेल खाने वाले सत्र ही कमांड प्रोसेसिंग तक पहुँचे। इसने मेल न खाने वाले सत्रों को `127.0.0.1:<external_port>` पर वास्तविक सेवा तक अग्रेषित किया, इसलिए गलत ट्रिगर से सेवा बाधित होना ज़रूरी नहीं है। इस पैटर्न के लिए ड्राइवर, एक आंतरिक लिसनर, स्रोत फ़िल्टरिंग, **द्विदिश** पोर्ट री-राइटिंग और एक कार्यशील फ़ॉलबैक पथ आवश्यक हैं; केवल आने वाले पैकेटों को री-राइट करने से जवाबों में अपेक्षित बाहरी पोर्ट बरकरार नहीं रहता।<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP और Proxifier
 
 आपके पास **सिस्टम पर RDP पहुँच** होनी चाहिए।\
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy) Microsoft का .NET रिवर्स-प्
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>DNS टनलिंग
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>आयोडीन
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Check Point के अनुसार, ShadowPad का IIS मॉड्यू�
 - [65] [Yggdrasil कॉन्फ़िगरेशन: पीयर्स से कनेक्ट करना](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil FAQ: गुमनामी और पीयरिंग](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: MythicRatatoskr Yggdrasil-सक्षम बैकडोर](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [चेक पॉइंट रिसर्च - हर चमकती चीज़ सोना नहीं होती](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

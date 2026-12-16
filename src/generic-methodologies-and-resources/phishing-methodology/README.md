@@ -417,6 +417,12 @@ WRITE HERE SOME SIGNATURE OF SOMEONE FROM THE COMPANY
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>समझौता की गई साइट पर C2-नियंत्रित प्रमाणपत्र-मरम्मत का झाँसा
+
+किसी वैध साइट पर इंजेक्ट किया गया JavaScript, वॉटरिंग-होल के झाँसे को केवल Windows उपयोगकर्ताओं और लक्षित होस्ट तक सीमित कर सकता है, फिर पेज बदलने से पहले ऑपरेटर एंडपॉइंट से संपर्क कर सकता है। देखे गए एक प्रवाह में, `GET /image-check?t=<datetime>` ने सर्वर को IP और भौगोलिक स्थान के आधार पर आगंतुकों का चयन करने दिया: **HTTP 200 मिलने पर असली पेज दिखा**, जबकि कोई जवाब न मिलने पर उसकी जगह स्थानीय भाषा में Chrome का नकली प्रमाणपत्र चेतावनी पेज आ गया। यह क्लाइंट-साइड पेज स्वैप है, ब्राउज़र की TLS त्रुटि नहीं; अनुपलब्ध C2 वाला पथ ही झाँसा है, इसलिए जाँच विफल होने पर पेज जस का तस नहीं रहता।<sup>[[16]](#references)</sup>
+
+चेतावनी में मौजूद **प्रमाणपत्र इंस्टॉल करें** बटन ने JSON सहित `POST /report-url` भेजा, जिसमें `window.location.href` शामिल था, और MSI डाउनलोड शुरू किया। इंस्टॉलर को चलाने के लिए अब भी उपयोगकर्ता की आवश्यकता थी। चलाए जाने के बाद, बैकडोर ने `/register-ip` भेजा; इसके बाद सर्वर उस होस्ट पर अगली विज़िट में सामान्य-पेज वाला जवाब दे सकता था। ये तीन अनुरोध आगंतुक के चयन, क्लिक और निष्पादन में अंतर बताते हैं; केवल डाउनलोड से यह साबित नहीं होता कि इंस्टॉलर चला।<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>बैकडोर वाले दस्तावेज़ और फ़ाइलें
 
 कुछ फ़िशिंग आकलनों में (मुख्यतः रेड टीमों के लिए) आप **किसी तरह का बैकडोर रखने वाली फ़ाइलें भी भेजना चाहेंगे** (हो सकता है कोई C2, या शायद ऐसी कोई चीज़ जो प्रमाणीकरण शुरू कर दे)।\
@@ -725,5 +731,4 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [13] [ESET GhostChat के IoC और नमूने](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection का पर्दाफ़ाश: Discover-Tech ने लक्षित विज्ञापनों को ज़ीरो-क्लिक भाड़े के स्पाइवेयर की राह में कैसे बदला](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog सुरक्षा अनुसंधान - संक्रामक इंटरव्यू - संक्रमण से बस एक इंटरव्यू दूर](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [चेक पॉइंट रिसर्च - जो चमकता है, वह सब सोना नहीं होता](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
