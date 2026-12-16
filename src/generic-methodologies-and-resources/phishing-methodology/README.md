@@ -417,6 +417,12 @@ If for any reason you want to clone the website check the following page:
 clone-a-website.md
 {{#endref}}
 
+## C2-gated certificate-repair lure on a compromised site
+
+Injected JavaScript on a legitimate site can restrict a watering-hole lure to Windows visitors and the intended host, then poll an operator endpoint before replacing the page. In one observed flow, `GET /image-check?t=<datetime>` let the server select visitors by IP and geolocation: **HTTP 200 kept the real page**, while no response caused a localized fake Chrome certificate warning to replace it. This is a client-side page swap, not a browser TLS error; the unavailable-C2 branch is the lure, so a failed check does not leave the page untouched.<sup>[[16]](#references)</sup>
+
+The warning's **Install certificate** button sent `POST /report-url` with JSON containing `window.location.href` and started an MSI download. The installer still required the user to run it. After execution, the backdoor sent `/register-ip`; the server could then return the normal-page response on later visits to that host. The three requests distinguish visitor selection, a click, and execution; a download alone does not prove that the installer ran.<sup>[[16]](#references)</sup>
+
 ## Backdoored Documents & Files
 
 In some phishing assessments (mainly for Red Teams) you will want to also **send files containing some kind of backdoor** (maybe a C2 or maybe just something that will trigger an authentication).\
@@ -725,5 +731,4 @@ The error directed candidates to a “recommended VS Code configuration” page.
 - [13] [ESET GhostChat IoCs and samples](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Exposing AdFection: How Discover-Tech Turned Targeted Ads Into a Pipeline for Zero-Click Mercenary Spyware](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog Security Research - Contagious Interview - One Interview Away From Infection](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research - Not All That Glitters Is Gold](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
