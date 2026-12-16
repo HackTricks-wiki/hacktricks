@@ -577,9 +577,9 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 The rule is persistent, so enumerate it with `netsh interface portproxy show v4tov4` and remove it explicitly after testing. Remember that `portproxy` provides forwarding only; the host firewall must also permit the listening port.<sup>[[24]](#references)</sup>
 
-### Source-gated port camouflage with WinDivert
+## Source-gated port camouflage with WinDivert
 
-With administrative access to load a packet driver, a Windows implant can keep its listener on a high local port while presenting an existing service port to a selected controller. In the reported WinDivert design, the inbound filter matched **both** the public TCP destination port and a configured source IP, rewrote the destination to the backdoor's local listener, and rewrote outbound source ports to the public service port. This differs from a general `netsh portproxy` or [PortBender redirect](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md): it reserves the public port for the legitimate service except for selected traffic.<sup>[[68]](#references)</sup>
+With administrative access to load a packet driver, a Windows implant can keep its listener on a high local port while presenting an existing service port to a selected controller. In the reported WinDivert design, the inbound filter matched **both** the public TCP destination port and a configured source IP, rewrote the destination to the backdoor's local listener, and rewrote outbound source ports to the public service port. Unlike `netsh portproxy` or a general [PortBender redirect](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), this filter leaves the public port available to the legitimate service for other source addresses.<sup>[[68]](#references)</sup>
 
 The implant checked redirected connections for `0x11223344`; only matching sessions reached command processing. It forwarded nonmatching sessions to the real service on `127.0.0.1:<external_port>`, so an incorrect trigger need not break the service. This pattern requires the driver, an internal listener, source filtering, **bidirectional** port rewriting, and a working fallback path; rewriting only inbound packets would not preserve the expected external port in replies.<sup>[[68]](#references)</sup>
 
@@ -1128,5 +1128,3 @@ The same report details the defaults, wildcard listeners, packet decryption, rel
 - [66] [Yggdrasil FAQ: anonymity and peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: MythicRatatoskr Yggdrasil-enabled backdoor](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
 - [68] [Check Point Research - Not All That Glitters Is Gold](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
-
-{{#include ../banners/hacktricks-training.md}}
