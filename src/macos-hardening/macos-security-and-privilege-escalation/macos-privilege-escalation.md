@@ -291,6 +291,23 @@ Zwróć szczególną uwagę na pomocniki, które:
 
 Więcej informacji o błędach autoryzacji pomocników znajdziesz na [tej stronie](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Ścieżki systemu plików przekazywane do powłoki z uprawnieniami roota
+
+Agent monitorujący pliki z uprawnieniami roota może zmienić zwykłe utworzenie pliku w wykonanie kodu, jeśli formatuje ścieżkę `srcFile` lub `trgfile` ze zdarzenia jako polecenie i uruchamia je za pomocą `NSTask` jako `/bin/bash -c`. W zgłoszonych wersjach agenta Proofpoint ITM dla macOS 4.4.3.148–5.0.1 usługa FAM działająca jako root robiła to, gdy funkcja OneDrive Known Folder Move (KFM) zgłaszała zmiany w zarządzanym katalogu `~/Documents` lub `~/Desktop`. Cudzysłowy wokół ścieżki **nie** chroniły jej: Bash nadal interpretuje `$(...)` i odwrotne apostrofy wewnątrz cudzysłowów.<sup>[[11]](#references)</sup>
+
+W ramach autoryzowanego testu potwierdź, że FAM działa jako root i otrzymuje zdarzenia z katalogu zarządzanego przez OneDrive KFM. Kontrolowana nazwa pliku musi dosłownie zawierać składnię powłoki, bez jej wykonywania w powłoce tworzącej plik. Nazwa pliku nie może zawierać `/`, dlatego nie można użyć jako pojedynczej nazwy pliku podstawienia, które zawiera ścieżkę. Sprawdź efektywną tożsamość usługi, zamiast wnioskować o niej na podstawie właściciela pliku znacznika.<sup>[[11]](#references)</sup>
+
+**Nieskuteczna próba z nazwą pliku:** Poniższy przykład nie tworzy zamierzonego pliku. Znak `/` w dosłownym podstawieniu jest traktowany jako separator ścieżki, a nie część nazwy pliku, więc końcowy odczyt nie może potwierdzić wykonania jako root.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Ten sam błąd polegający na przekazaniu ścieżki do powłoki występował również podczas sprawdzania etykiet Microsoft Information Protection (MIP) w plikach `.docx`, `.xlsx` i `.pptx`: `OITMIPLabels.initWithFile:` budowała polecenie powłoki dla `/usr/bin/file`, a `getXMLFromDoc:` budowała je dla `unzip -p` i `docProps/custom.xml`. To **alternatywny sposób wywołania tego samego wstrzyknięcia**, a nie odrębny mechanizm wykorzystania podatności; przed testem potwierdź, że funkcja przetwarzania etykiet rzeczywiście obsługuje kontrolowany plik.<sup>[[11]](#references)</sup>
+
+Podczas analizy binarnej sprawdź miejsca wywołań `NSTask setLaunchPath:` w agencie ARM64 Mach-O, prześledź użycie ciągu `/bin/bash` i sprawdź, czy argumenty `NSString stringWithFormat:` pochodzą ze ścieżek zdarzeń systemu plików lub dokumentów. Użyj `fs_usage`, aby skorelować tworzenie plików, dostarczanie ich przez FileProvider i przetwarzanie przez usługę. Zgłoszone metody korzystały z tego samego wzorca uruchamiania powłoki; podstawy śledzenia opisano w artykule [inspekcja aplikacji macOS](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage).<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>Dziedziczenie środowiska skryptów PackageKit (CVE-2024-27822)
 
 Dopóki Apple nie naprawiło tego w wersjach **Sonoma 14.5**, **Ventura 13.6.7** i **Monterey 12.7.5**, instalacje inicjowane przez użytkownika za pomocą **`Installer.app`** / **`PackageKit.framework`** mogły uruchamiać **skrypty PKG jako root w środowisku bieżącego użytkownika**. Oznacza to, że pakiet używający **`#!/bin/zsh`** wczytywałby plik **`~/.zshenv`** atakującego i uruchamiał go jako **root** , gdy ofiara instalowała pakiet.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ Może to być przydatne do eskalacji uprawnień:
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [Lokalna eskalacja uprawnień w macOS przez katalog .localized](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs — PamStealer: złośliwe oprogramowanie dla macOS podszywające się pod aplikację do zarządzania schowkiem](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist — MacSync pod lupą](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox — wstrzyknięcie polecenia z uprawnieniami roota w Proofpoint ITM na macOS za pośrednictwem FAM](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

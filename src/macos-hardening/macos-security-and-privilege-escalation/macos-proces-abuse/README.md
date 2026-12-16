@@ -119,10 +119,10 @@ Zrozumienie priorytetów wątków wymaga przyjrzenia się temu, jak system opera
 
 #### <span class="translation-source-anchor" id="nice-and-renice"></span>Nice i renice
 
-1. **Nice:**
+1. **Nieźle:**
    - Wartość `nice` procesu to liczba wpływająca na jego priorytet. Wartość nice każdego procesu mieści się w zakresie od -20 (najwyższy priorytet) do 19 (najniższy priorytet). Domyślna wartość nice przypisywana nowemu procesowi wynosi zazwyczaj 0.
    - Niższa wartość nice (bliższa -20) sprawia, że proces jest bardziej „samolubny” i otrzymuje więcej czasu procesora niż inne procesy o wyższych wartościach nice.
-2. **Renice:**
+2. **Zmień priorytet:**
    - `renice` to polecenie służące do zmiany wartości nice już uruchomionego procesu. Można go użyć do dynamicznego dostosowania priorytetu procesów, zwiększając lub zmniejszając przydzielany im czas procesora w zależności od nowych wartości nice.
    - Na przykład, jeśli proces tymczasowo potrzebuje więcej zasobów procesora, można obniżyć jego wartość nice za pomocą polecenia `renice`.
 
@@ -249,6 +249,8 @@ Nieinteraktywna powłoka Bash odczytuje **`BASH_ENV`**; interaktywne powłoki PO
 macos-bash-applications-injection.md
 {{#endref}}
 
+Jeśli uprzywilejowana usługa wstawia ścieżkę zdarzenia systemu plików do polecenia powłoki, zobacz [ścieżki systemu plików przekazywane do powłoki roota](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). To odrębny problem od wstrzykiwania do plików startowych powłoki.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Przemycanie poleceń powłoki przez standardowe wejście
 
 Uruchomienie `/bin/zsh -s` powoduje, że powłoka odczytuje program ze standardowego wejścia. Dlatego program pobierający, który bez wcześniejszego parsowania kopiuje niezaufany dokument o ustrukturyzowanej postaci do standardowego wejścia procesu potomnego, zamienia cały dokument w kod źródłowy powłoki. W jednym zaobserwowanym przypadku moduł ładujący przekazywał publicznie dostępny plik iCalendar wiersz po wierszu przez potok anonimowy. Metadane kalendarza nie działały jako polecenia, ale zsh kontynuował działanie, aż dotarł do wykonywalnych wierszy umieszczonych za `DESCRIPTION:`. Te wiersze pobierały i uruchamiały kolejny pakiet aplikacji. Oczekiwany typ zawartości nośnika ani zaufany hosting nie czyniły tego bezpiecznym; niebezpieczną granicą było przekazanie jego bajtów interpreterowi.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ W [**tym wpisie na blogu**](https://knight.sc/reverse%20engineering/2019/04/15/d
 
 Pamiętaj, że aby wywołać tę funkcję, musisz mieć **ten sam identyfikator użytkownika (uid)** co proces albo być użytkownikiem **root** (funkcja zwraca informacje o procesie, a nie umożliwia wstrzyknięcia kodu).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
@@ -364,5 +366,4 @@ Pamiętaj, że aby wywołać tę funkcję, musisz mieć **ten sam identyfikator 
 - [3] [Metnew — Dlaczego aplikacje Electron nie mogą bezpiecznie przechowywać twoich sekretów: opcja --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
 - [4] [Scott Knight — Wykrywanie modyfikacji zadań](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist — Nowa wersja złodzieja informacji MacSync na macOS atakuje entuzjastów kryptowalut i programistów](https://securelist.com/macsync-new-version/121383/)
-- [6] [Python — wiersz poleceń i środowisko — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
+- [6] [Wiersz poleceń i środowisko Pythona — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
