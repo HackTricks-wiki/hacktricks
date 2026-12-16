@@ -22,7 +22,7 @@ Linuxやその他のUnix系システムに影響する権限昇格手法の多�
 
 ## <span class="translation-source-anchor" id="user-interaction"></span>ユーザー操作
 
-### <span class="translation-source-anchor" id="sudo-hijacking"></span>Sudo の乗っ取り
+### <span class="translation-source-anchor" id="sudo-hijacking"></span>Sudoの乗っ取り
 
 元の[「Sudo Hijacking」手法は、Linuxの権限昇格に関する記事](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#sudo-hijacking)で確認できます。
 
@@ -47,7 +47,7 @@ sudo ls
 
 ### <span class="translation-source-anchor" id="dock-impersonation"></span>Dockでのなりすまし
 
-**ソーシャルエンジニアリング**を使えば、Dock内で**たとえばGoogle Chromeになりすまし**、実際には自分のスクリプトを実行させることができます：
+**ソーシャルエンジニアリング**を利用すれば、Dock内で**たとえばGoogle Chromeになりすまし**、実際には独自のスクリプトを実行できます:
 
 {{#tabs}}
 {{#tab name="Chrome Impersonation"}}
@@ -291,6 +291,23 @@ done
 
 ヘルパーの認可に関するバグの詳細は、[こちらのページ](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md)をご覧ください。
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>rootシェルに渡されるファイルシステムパス
+
+特権で動作するファイル監視エージェントは、イベントの`srcFile`または`trgfile`パスをコマンド文字列に整形し、`/bin/bash -c`として`NSTask`で実行すると、通常のファイル作成をコード実行に変えてしまうことがあります。報告されているProofpoint ITM macOSエージェントのバージョン4.4.3.148～5.0.1では、OneDrive Known Folder Move（KFM）が管理対象の`~/Documents`または`~/Desktop`内の変更を報告した際、root権限のFAMサービスがこの処理を行っていました。パスを二重引用符で囲んでも**保護されません**。Bashは二重引用符内でも`$(...)`やバッククォートを評価します。<sup>[[11]](#references)</sup>
+
+許可を得たテストでは、FAMがrootとして実行され、OneDrive KFMの管理対象ディレクトリからイベントを受け取っていることを確認してください。制御対象のファイル名には、作成シェルで実行されないよう、シェル構文をそのまま含める必要があります。ファイル名には`/`を含められないため、パスを含む置換構文を単一のファイル名として使用することはできません。マーカーファイルの所有者から推測するのではなく、サービスの実効ユーザーIDを確認してください。<sup>[[11]](#references)</sup>
+
+**動作しないファイル名プローブ：** 以下の例では、意図したファイルは作成されません。リテラルの置換構文にある`/`はファイル名の一部ではなくパス区切りとして扱われるため、最後の読み取りではroot権限での実行を確認できません。<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+同じパスをシェルに渡す誤りは、`.docx`、`.xlsx`、`.pptx`ファイルのMicrosoft Information Protection（MIP）ラベル確認でも発生していました。`OITMIPLabels.initWithFile:`は`/usr/bin/file`用のシェルコマンドを組み立て、一方、`getXMLFromDoc:`は`unzip -p`と`docProps/custom.xml`用のコマンドを組み立てていました。これは**同じインジェクションを引き起こす別のトリガー**であり、別個のエクスプロイト手法ではありません。テスト前に、ラベル処理機能が実際に制御対象のファイルを処理することを確認してください。<sup>[[11]](#references)</sup>
+
+バイナリを調べるには、ARM64 Mach-Oエージェント内の`NSTask setLaunchPath:`の呼び出し箇所を確認し、`/bin/bash`文字列の使用箇所を追跡するとともに、`NSString stringWithFormat:`の引数をファイルシステムイベントまたはドキュメントのパスまでたどってください。`fs_usage`を使って、ファイル作成、FileProviderによる配信、サービスによる処理の関連を確認してください。報告された各メソッドには共通のシェル起動パターンがありました。トレースの基本については[macOSアプリの調査](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage)を参照してください。<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>PackageKitスクリプト環境の継承（CVE-2024-27822）
 
 Appleが**Sonoma 14.5**、**Ventura 13.6.7**、**Monterey 12.7.5**で修正するまで、ユーザーが開始した **`Installer.app`**／**`PackageKit.framework`** 経由のインストールでは、**PKGスクリプトが現在のユーザーの環境内でrootとして実行される**可能性がありました。つまり、**`#!/bin/zsh`** を使用するパッケージは、被害者がインストールすると、攻撃者の **`~/.zshenv`** を読み込み、それを**root**として実行します。<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ macos-security-protections/macos-tcc/macos-tcc-bypasses/README.md
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [.localizedディレクトリを介したmacOSのLPE](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer：クリップボード管理アプリを装うmacOSマルウェア](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - 顕微鏡下のMacSync](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Proofpoint ITM macOSのFAM経由のrootコマンドインジェクション](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

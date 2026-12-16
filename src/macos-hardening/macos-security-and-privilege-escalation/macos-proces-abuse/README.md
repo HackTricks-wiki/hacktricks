@@ -249,6 +249,8 @@ macos-.net-applications-injection.md
 macos-bash-applications-injection.md
 {{#endref}}
 
+特権サービスがファイルシステムイベントのパスをシェルコマンドに挿入する場合は、[rootシェルに渡されるファイルシステムパス](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell)を参照してください。これはシェル起動ファイルへのインジェクションとは異なります。
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>シェルの標準入力を介したコマンドの密輸
 
 `/bin/zsh -s` を起動すると、シェルは標準入力からプログラムを読み込みます。そのため、信頼できない構造化文書を解析せずに子プロセスの標準入力へコピーするダウンローダーは、文書全体をシェルのソースコードにしてしまいます。実際に確認されたローダーの一つは、公開されているiCalendarファイルを匿名パイプ経由で1行ずつ渡していました。カレンダーのメタデータはコマンドとしては失敗しましたが、zshは`DESCRIPTION:`の後に置かれた実行可能な行に到達するまで処理を続けました。その行は次のアプリケーションバンドルをダウンロードして起動しました。データの種類が想定どおりで、ホスティング元が信頼できても、安全になるわけではありません。危険な境界は、そのバイト列をインタープリターに渡すことでした。<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ macos-vim-applications-injection.md
 
 この関数を呼び出すには、対象プロセスを実行しているユーザーと**同じuid**であるか、**root**である必要があります（この関数が返すのはプロセスの情報であり、コードを注入する手段ではありません）。
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
@@ -364,5 +366,4 @@ macos-vim-applications-injection.md
 - [3] [Metnew — Electronアプリが秘密情報を機密に保管できない理由：--inspectオプション](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
 - [4] [Scott Knight — タスクの改変を検知する](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist — MacSync macOS情報窃取マルウェアの新バージョン、暗号資産愛好家と開発者を標的に](https://securelist.com/macsync-new-version/121383/)
-- [6] [Pythonのコマンドラインと環境 — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
+- [6] [Python コマンドラインと環境 — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
