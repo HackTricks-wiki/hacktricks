@@ -291,6 +291,23 @@ Let veral op hulpprogramme wat:
 
 Vir meer besonderhede oor foute in hulpverlenigingsmagtiging, kyk na [hierdie bladsy](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Lêerstelsel paaie wat aan ’n worteldop deurgegee word
+
+’n Bevoorregte lêermoniteringsagent kan ’n gewone lêerskepping in kode-uitvoering omskep as dit die gebeurtenis se `srcFile`- of `trgfile`-pad in ’n opdrag formateer en dit met `NSTask` as `/bin/bash -c` uitvoer. In die gerapporteerde Proofpoint ITM macOS-agentweergawes 4.4.3.148–5.0.1 het die wortel-FAM-diens dit gedoen wanneer OneDrive Known Folder Move (KFM) veranderinge onder ’n bestuurde `~/Documents`- of `~/Desktop`-gids aangemeld het. Dubbele aanhalingstekens om die pad het dit **nie** beskerm nie: Bash evalueer steeds `$(...)` en agterste aanhalingstekens binne dubbele aanhalingstekens.<sup>[[11]](#references)</sup>
+
+Vir ’n gemagtigde toets, bevestig dat FAM as wortel loop en gebeurtenisse van ’n OneDrive KFM-bestuurde gids ontvang. Die beheerde lêernaam moet die dop-sintaksis letterlik bevat, sonder dat dit in die dop wat dit skep uitgevoer word. ’n Lêernaam kan nie `/` bevat nie, dus kan ’n vervanging wat ’n pad insluit nie as ’n enkele lêernaam gebruik word nie. Verifieer die diens se effektiewe identiteit eerder as om dit uit ’n merkerlêer se eienaarskap af te lei.<sup>[[11]](#references)</sup>
+
+**Nie-werkende lêernaamtoets:** Die voorbeeld hieronder skep nie die beoogde lêer nie. Die `/` in die letterlike vervanging word as ’n padskeier behandel, nie as deel van ’n lêernaam nie; daarom kan die finale leesbewerking nie wortel-uitvoering bevestig nie.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Dieselfde fout met die pad-na-dop het ook voorgekom tydens Microsoft Information Protection (MIP)-etiketkontroles op `.docx`-, `.xlsx`- en `.pptx`-lêers: `OITMIPLabels.initWithFile:` het ’n dopopdrag vir `/usr/bin/file` saamgestel, terwyl `getXMLFromDoc:` een vir `unzip -p` en `docProps/custom.xml` saamgestel het. Dit is ’n **alternatiewe sneller vir dieselfde inspuiting**, nie ’n afsonderlike ontginningsprimitief nie; bevestig dat die etiketverwerkingsfunksie die beheerde lêer werklik hanteer voordat jy dit toets.<sup>[[11]](#references)</sup>
+
+Vir binêre ondersoek, inspekteer `NSTask setLaunchPath:`-aanroeppunte in die ARM64 Mach-O-agent, volg gebruike van die `/bin/bash`-string, en spoor `NSString stringWithFormat:`-argumente terug na lêerstelselgebeurtenis- of dokumentpaaie. Gebruik `fs_usage` om lêerskepping, FileProvider-aflewering en diensverwerking met mekaar te vergelyk. Die gerapporteerde metodes het die dopbekendstellingspatroon gedeel; sien [macOS-toepassinginspeksie](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage) vir die basiese beginsels van nasporing.<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>Oorerwing van PackageKit-skripomgewings (CVE-2024-27822)
 
 Totdat Apple dit in **Sonoma 14.5**, **Ventura 13.6.7** en **Monterey 12.7.5** reggestel het, kon installasies wat deur die gebruiker begin is via **`Installer.app`** / **`PackageKit.framework`** **PKG-skripte as root binne die huidige gebruiker se omgewing uitvoer**. Dit beteken dat ’n pakket wat **`#!/bin/zsh`** gebruik, die aanvaller se **`~/.zshenv`** sou laai en dit as **root** uitvoer wanneer die slagoffer die pakket installeer.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ Dit kan nuttig wees om voorregte te eskaleer:
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [macOS-LPE via die .localized-gids](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: macOS-wanware wat hom as ’n knipbordbestuurder-toepassing voordoen](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - MacSync onder die loep](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Proofpoint ITM macOS-wortelopdrag-inspuiting via FAM](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

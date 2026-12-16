@@ -249,6 +249,8 @@ Nie-interaktiewe Bash lees **`BASH_ENV`**; interaktiewe POSIX-skulpe lees **`ENV
 macos-bash-applications-injection.md
 {{#endref}}
 
+As ’n bevoorregte diens ’n lêerstelselgebeurtenis se pad in ’n shell-opdrag invoeg, sien [lêerstelselpaadjies wat aan ’n root-shell deurgegee word](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Dit verskil van inspuiting in ’n shell se opstartlêer.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Dop-stdin-opdraginsmokkelary
 
 As jy `/bin/zsh -s` begin, lees die dop ’n program vanaf standaardinvoer. Daarom verander ’n aflaaier wat ’n onbetroubare gestruktureerde dokument na die kindproses se stdin kopieer sonder om dit eers te ontleed, die hele dokument in dopbronkode. Een waargenome laaier het ’n openbare iCalendar-lêer reël vir reël deur ’n anonieme pyp gevoer. Kalendermetadata het as opdragte misluk, maar zsh het voortgegaan totdat dit uitvoerbare reëls bereik het wat ná `DESCRIPTION:` geplaas is. Daardie reëls het die volgende toepassingsbundel afgelaai en begin. Die draer se verwagte inhoudstipe en betroubare gasheer het dit nie veilig gemaak nie; die gevaarlike grens was om die grepe aan ’n tolk deur te gee.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ In [**hierdie blogplasing**](https://knight.sc/reverse%20engineering/2019/04/15/
 
 Let daarop dat jy **dieselfde uid** as die een wat die proses uitvoer, of **root** moet wees om daardie funksie aan te roep (en dit gee inligting oor die proses terug, nie ’n manier om kode in te spuit nie).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
@@ -365,4 +367,3 @@ Let daarop dat jy **dieselfde uid** as die een wat die proses uitvoer, of **root
 - [4] [Scott Knight – Opsporing van taakwysigings](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist – ’n Nuwe weergawe van die MacSync-macOS-diefstalprogram teiken kripto-entoesiaste en ontwikkelaars](https://securelist.com/macsync-new-version/121383/)
 - [6] [Python-opdragreël en omgewing — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
