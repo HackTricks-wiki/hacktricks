@@ -249,7 +249,7 @@ Non-interactive Bash reads **`BASH_ENV`**; interactive POSIX shells read **`ENV`
 macos-bash-applications-injection.md
 {{#endref}}
 
-For the distinct case where a root service passes a [filesystem-event path into `/bin/bash -c`](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell), see macOS privilege escalation.
+If a privileged service inserts a filesystem-event path into a shell command, see [filesystem paths passed to a root shell](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). This is distinct from shell startup-file injection.
 
 ### Shell stdin command smuggling
 
@@ -357,7 +357,7 @@ In [**this blog post**](https://knight.sc/reverse%20engineering/2019/04/15/detec
 
 Note that to call that function you need to be **the same uid** as the one running the process or **root** (and it returns info about the process, not a way to inject code).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## References
 
@@ -367,4 +367,3 @@ Note that to call that function you need to be **the same uid** as the one runni
 - [4] [Scott Knight - Detecting task modifications](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - A new version of the MacSync macOS stealer targets crypto enthusiasts and developers](https://securelist.com/macsync-new-version/121383/)
 - [6] [Python command-line and environment — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
