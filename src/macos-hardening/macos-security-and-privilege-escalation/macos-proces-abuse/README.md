@@ -249,6 +249,8 @@ macos-.net-applications-injection.md
 macos-bash-applications-injection.md
 {{#endref}}
 
+Якщо привілейована служба вставляє шлях до файлової системи в команду оболонки, див. [шляхи до файлової системи, передані оболонці root](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Це не те саме, що ін’єкція у файл запуску оболонки.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Підміна команд через stdin оболонки
 
 Запуск `/bin/zsh -s` змушує оболонку читати програму зі стандартного вводу. Отже, завантажувач, який без попереднього аналізу копіює недовірений структурований документ у stdin дочірнього процесу, перетворює весь документ на код оболонки. В одному з виявлених випадків завантажувач передавав загальнодоступний файл iCalendar через анонімний канал, рядок за рядком. Метадані календаря не спрацьовували як команди, але zsh продовжував роботу, доки не натрапив на виконувані рядки, розміщені після `DESCRIPTION:`. Ці рядки завантажували й запускали наступний пакет програми. Очікуваний тип вмісту й надійний хостинг не робили носій безпечним; небезпечним було передавання його байтів інтерпретатору.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ macos-vim-applications-injection.md
 
 Зверніть увагу: щоб викликати цю функцію, потрібно мати **той самий uid** , що й процес, або бути **root** (функція повертає інформацію про процес, а не дає змоги впровадити код).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
@@ -365,4 +367,3 @@ macos-vim-applications-injection.md
 - [4] [Scott Knight — виявлення змін завдань](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist — нова версія викрадача даних MacSync для macOS націлена на шанувальників криптовалют і розробників](https://securelist.com/macsync-new-version/121383/)
 - [6] [Командний рядок і середовище Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}

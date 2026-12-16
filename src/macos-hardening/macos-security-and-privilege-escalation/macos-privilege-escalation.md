@@ -291,6 +291,23 @@ done
 
 Докладніше про помилки авторизації допоміжних засобів дивіться [на цій сторінці](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Шляхи файлової системи, передані оболонці з правами root
+
+Агент моніторингу файлів із підвищеними привілеями може перетворити звичайне створення файлу на виконання коду, якщо вставить шлях `srcFile` або `trgfile` із події в команду й запустить її за допомогою `NSTask` як `/bin/bash -c`. У версіях агента Proofpoint ITM для macOS 4.4.3.148–5.0.1, про які повідомлялося, служба FAM із правами root робила це, коли OneDrive Known Folder Move (KFM) повідомляв про зміни в керованій папці `~/Documents` або `~/Desktop`. Подвійні лапки навколо шляху **не** захищали його: Bash і далі обробляє `$(...)` і зворотні апострофи всередині подвійних лапок.<sup>[[11]](#references)</sup>
+
+Для авторизованого тестування перевірте, що FAM працює з правами root і отримує події з каталогу, яким керує OneDrive KFM. Контрольоване ім’я файлу має містити синтаксис оболонки буквально, без його виконання в оболонці, що створює файл. Ім’я файлу не може містити `/`, тому підстановку зі шляхом не можна використати як одне ім’я файлу. Перевірте фактичну ідентичність служби, а не робіть висновок на підставі власника файлу-маркера.<sup>[[11]](#references)</sup>
+
+**Неробоча перевірка імені файлу:** наведений нижче приклад не створює потрібний файл. Символ `/` у буквальному записі підстановки трактується як роздільник шляху, а не як частина імені файлу, тому остаточне зчитування не може підтвердити виконання з правами root.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Така сама помилка перетворення шляху на команду оболонки траплялася і під час перевірки міток Microsoft Information Protection (MIP) у файлах `.docx`, `.xlsx` і `.pptx`: `OITMIPLabels.initWithFile:` формував команду оболонки для `/usr/bin/file`, а `getXMLFromDoc:` формував команду для `unzip -p` і `docProps/custom.xml`. Це **альтернативний тригер тієї самої ін’єкції**, а не окремий примітив експлуатації; перш ніж тестувати, переконайтеся, що функція обробки міток справді працює з контрольованим файлом.<sup>[[11]](#references)</sup>
+
+Для аналізу бінарного файлу перевірте місця виклику `NSTask setLaunchPath:` в агенті Mach-O для ARM64, відстежте використання рядка `/bin/bash` і простежте аргументи `NSString stringWithFormat:` до шляхів із подій файлової системи або документів. Використовуйте `fs_usage`, щоб зіставити створення файлу, доставлення через FileProvider і обробку службою. У методах, про які повідомлялося, використовувався спільний шаблон запуску оболонки; основи трасування описано в матеріалі [«Перевірка програм macOS»](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage).<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>Успадкування середовища сценаріями PackageKit (CVE-2024-27822)
 
 До виправлення Apple у **Sonoma 14.5**, **Ventura 13.6.7** і **Monterey 12.7.5**, ініційовані користувачем інсталяції через **`Installer.app`** / **`PackageKit.framework`** могли запускати **сценарії PKG від імені root у середовищі поточного користувача**. Це означає, що пакет із **`#!/bin/zsh`** завантажував би **`~/.zshenv`** зловмисника й запускав його від імені **root** , коли жертва встановила б пакет.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ macos-security-protections/macos-tcc/macos-tcc-bypasses/README.md
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [Локальне підвищення привілеїв у macOS через каталог .localized](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs — PamStealer: шкідливе ПЗ для macOS, що маскується під застосунок для керування буфером обміну](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist — MacSync під мікроскопом](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox — впровадження команд із правами root через FAM у Proofpoint ITM для macOS](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)
