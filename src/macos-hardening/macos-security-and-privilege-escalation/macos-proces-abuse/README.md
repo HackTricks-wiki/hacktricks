@@ -25,7 +25,7 @@ Além disso, `posix_spawn` aceita configurações de **`posix_spawnattr`** que c
 
 Quando um processo termina, envia o **código de retorno ao processo pai** (se o pai tiver terminado, o novo pai será o PID 1) com o sinal `SIGCHLD`. O pai precisa obter esse valor chamando `wait4()` ou `waitid()`; até que isso aconteça, o filho permanece em estado zumbi, no qual ainda aparece na lista, mas não consome recursos.
 
-### PIDs
+### <span class="translation-source-anchor" id="pids"></span>IDs de processo
 
 PIDs, ou identificadores de processo, identificam um processo único. No XNU, os **PIDs** têm **64 bits** , aumentam monotonamente e **nunca dão a volta** (para evitar abusos).
 
@@ -249,6 +249,8 @@ O Bash não interativo lê **`BASH_ENV`**; shells POSIX interativos leem **`ENV`
 macos-bash-applications-injection.md
 {{#endref}}
 
+Se um serviço privilegiado inserir um caminho de evento do sistema de arquivos em um comando do shell, consulte [caminhos do sistema de arquivos passados para um shell raiz](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Isso é diferente da injeção em arquivos de inicialização do shell.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Injeção de comandos pela entrada padrão do shell
 
 Iniciar `/bin/zsh -s` faz com que o shell leia um programa da entrada padrão. Portanto, um downloader que copie um documento estruturado não confiável para a entrada padrão do processo filho sem analisá-lo primeiro transforma o documento inteiro em código-fonte do shell. Um carregador observado transmitiu um arquivo iCalendar público por um pipe anônimo, linha por linha. Os metadados do calendário falharam como comandos, mas o zsh continuou até encontrar linhas executáveis colocadas depois de `DESCRIPTION:`. Essas linhas baixaram e iniciaram o próximo pacote de aplicativos. O tipo de conteúdo esperado e a hospedagem confiável do arquivo transportador não o tornaram seguro; o limite perigoso era passar seus bytes para um interpretador.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ Em [**esta publicação no blog**](https://knight.sc/reverse%20engineering/2019/
 
 Observe que, para chamar essa função, é necessário ter **o mesmo UID** do processo em execução ou ser **root** (e ela retorna informações sobre o processo, não uma forma de injetar código).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
@@ -365,4 +367,3 @@ Observe que, para chamar essa função, é necessário ter **o mesmo UID** do pr
 - [4] [Scott Knight — Detectando modificações de tarefas](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist — Uma nova versão do ladrão de informações MacSync para macOS tem como alvo entusiastas de criptomoedas e desenvolvedores](https://securelist.com/macsync-new-version/121383/)
 - [6] [Linha de comando e ambiente do Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
