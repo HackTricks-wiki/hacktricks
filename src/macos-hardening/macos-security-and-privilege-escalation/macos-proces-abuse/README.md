@@ -1,4 +1,4 @@
-# <span class="translation-source-anchor" id="macos-process-abuse"></span>macOS प्रक्रियाओं का दुरुपयोग
+# <span class="translation-source-anchor" id="macos-process-abuse"></span>macOS प्रोसेस का दुरुपयोग
 
 {{#include ../../../banners/hacktricks-training.md}}
 
@@ -249,6 +249,8 @@ macos-.net-applications-injection.md
 macos-bash-applications-injection.md
 {{#endref}}
 
+यदि कोई विशेषाधिकार-प्राप्त सेवा फ़ाइल सिस्टम इवेंट का पाथ शेल कमांड में डालती है, तो [रूट शेल को दिए गए फ़ाइल सिस्टम पाथ](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell) देखें। यह शेल की स्टार्टअप फ़ाइल में इंजेक्शन से अलग है।
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>शेल के stdin में कमांड की घुसपैठ
 
 `/bin/zsh -s` शुरू करने से शेल मानक इनपुट से प्रोग्राम पढ़ता है। इसलिए, जो डाउनलोडर किसी अविश्वसनीय संरचित दस्तावेज़ को पहले पार्स किए बिना चाइल्ड प्रोसेस के stdin में कॉपी करता है, वह पूरे दस्तावेज़ को शेल स्रोत में बदल देता है। एक देखे गए लोडर ने सार्वजनिक iCalendar फ़ाइल को अनाम पाइप से पंक्ति-दर-पंक्ति भेजा। कैलेंडर का मेटाडेटा कमांड के रूप में विफल रहा, लेकिन zsh तब तक चलता रहा जब तक उसे `DESCRIPTION:` के बाद रखी गई निष्पादन योग्य पंक्तियाँ नहीं मिल गईं। उन पंक्तियों ने अगला एप्लिकेशन बंडल डाउनलोड करके लॉन्च किया। फ़ाइल के अपेक्षित सामग्री प्रकार और विश्वसनीय होस्टिंग ने इसे सुरक्षित नहीं बनाया; ख़तरे की सीमा उसकी बाइट्स को इंटरप्रेटर तक पहुँचाना था।<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ macos-vim-applications-injection.md
 
 ध्यान दें कि इस फ़ंक्शन को कॉल करने के लिए आपका उस प्रोसेस को चलाने वाले उपयोगकर्ता के **समान uid** का होना या **root** होना ज़रूरी है (और यह प्रोसेस की जानकारी देता है, कोड इंजेक्ट करने का तरीका नहीं)।
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
@@ -364,5 +366,4 @@ macos-vim-applications-injection.md
 - [3] [Metnew - Electron ऐप्स आपके रहस्यों को गोपनीय रूप से क्यों नहीं रख सकते: --inspect विकल्प](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
 - [4] [Scott Knight - टास्क में बदलाव का पता लगाना](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - MacSync macOS स्टीलर का नया संस्करण क्रिप्टो उत्साही लोगों और डेवलपरों को निशाना बनाता है](https://securelist.com/macsync-new-version/121383/)
-- [6] [Python कमांड-लाइन और वातावरण — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
+- [6] [Python कमांड-लाइन और परिवेश — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)

@@ -22,7 +22,7 @@ Linux या अन्य Unix-जैसी प्रणालियों क�
 
 ## <span class="translation-source-anchor" id="user-interaction"></span>उपयोगकर्ता की सहभागिता
 
-### <span class="translation-source-anchor" id="sudo-hijacking"></span>Sudo हाइजैकिंग
+### <span class="translation-source-anchor" id="sudo-hijacking"></span>Sudo का दुरुपयोग
 
 आप मूल [sudo हाइजैकिंग तकनीक Linux विशेषाधिकार-वृद्धि पोस्ट में](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#sudo-hijacking) पा सकते हैं।
 
@@ -291,6 +291,23 @@ done
 
 हेल्पर प्राधिकरण संबंधी बग के बारे में अधिक जानकारी के लिए [यह पृष्ठ](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md) देखें।
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>रूट शेल को दिए गए फ़ाइलसिस्टम पथ
+
+विशेषाधिकार-प्राप्त फ़ाइल-मॉनिटरिंग एजेंट किसी सामान्य फ़ाइल निर्माण को कोड निष्पादन में बदल सकता है, यदि वह इवेंट का `srcFile` या `trgfile` पथ किसी कमांड में फ़ॉर्मैट करके उसे `/bin/bash -c` के रूप में `NSTask` से चलाता है। रिपोर्ट किए गए Proofpoint ITM macOS एजेंट संस्करण 4.4.3.148–5.0.1 में, रूट FAM सेवा ऐसा तब करती थी जब OneDrive Known Folder Move (KFM), प्रबंधित `~/Documents` या `~/Desktop` के अंतर्गत बदलावों की सूचना देता था। पथ के चारों ओर दोहरे उद्धरण चिह्न लगाने से इसकी **रक्षा नहीं** होती: Bash दोहरे उद्धरण चिह्नों के भीतर भी `$(...)` और बैकटिक का मूल्यांकन करता है।<sup>[[11]](#references)</sup>
+
+अधिकृत परीक्षण के लिए, पुष्टि करें कि FAM रूट के रूप में चलता है और OneDrive KFM-प्रबंधित डायरेक्टरी से इवेंट प्राप्त करता है। नियंत्रित फ़ाइलनाम में शेल सिंटैक्स अक्षरशः होना चाहिए, और उसे बनाने वाले शेल में उसका निष्पादन नहीं होना चाहिए। फ़ाइलनाम में `/` नहीं हो सकता, इसलिए पथ शामिल करने वाले सब्स्टिट्यूशन को एकल फ़ाइलनाम के रूप में इस्तेमाल नहीं किया जा सकता। मार्कर फ़ाइल के स्वामित्व से अनुमान लगाने के बजाय सेवा की प्रभावी पहचान सत्यापित करें।<sup>[[11]](#references)</sup>
+
+**काम न करने वाली फ़ाइलनाम जाँच:** नीचे दिया गया उदाहरण इच्छित फ़ाइल नहीं बनाता। लिटरल सब्स्टिट्यूशन में मौजूद `/` को पथ विभाजक माना जाता है, फ़ाइलनाम का हिस्सा नहीं; इसलिए अंतिम रीड से रूट के रूप में निष्पादन की पुष्टि नहीं हो सकती।<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Microsoft Information Protection (MIP) लेबल जाँच के दौरान `.docx`, `.xlsx`, और `.pptx` फ़ाइलों पर भी पथ को शेल में भेजने की यही गलती हुई: `OITMIPLabels.initWithFile:` ने `/usr/bin/file` के लिए शेल कमांड बनाया, जबकि `getXMLFromDoc:` ने `docProps/custom.xml` के लिए `unzip -p` कमांड बनाया। यह उसी इंजेक्शन का **वैकल्पिक ट्रिगर** है, कोई अलग एक्सप्लॉइट प्रिमिटिव नहीं; परीक्षण से पहले पुष्टि करें कि लेबल-प्रोसेसिंग सुविधा वास्तव में नियंत्रित फ़ाइल को संभालती है।<sup>[[11]](#references)</sup>
+
+बाइनरी समीक्षा के लिए, ARM64 Mach-O एजेंट में `NSTask setLaunchPath:` कॉल साइटों की जाँच करें, `/bin/bash` स्ट्रिंग के उपयोगों का पता लगाएँ, और `NSString stringWithFormat:` के आर्ग्युमेंट को फ़ाइलसिस्टम इवेंट या दस्तावेज़ पथों तक ट्रेस करें। फ़ाइल निर्माण, FileProvider डिलीवरी और सेवा द्वारा प्रोसेसिंग के बीच संबंध देखने के लिए `fs_usage` का इस्तेमाल करें। रिपोर्ट किए गए तरीकों में शेल लॉन्च का पैटर्न समान था; ट्रेसिंग की बुनियादी जानकारी के लिए [macOS ऐप निरीक्षण](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage) देखें।<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>PackageKit स्क्रिप्ट परिवेश इनहेरिटेंस (CVE-2024-27822)
 
 जब तक Apple ने इसे **Sonoma 14.5**, **Ventura 13.6.7** और **Monterey 12.7.5** में ठीक नहीं किया था, उपयोगकर्ता द्वारा शुरू किए गए **`Installer.app`** / **`PackageKit.framework`** के ज़रिए इंस्टॉलेशन, **वर्तमान उपयोगकर्ता के परिवेश में PKG स्क्रिप्ट को root के रूप में चला सकते थे**। इसका अर्थ है कि **`#!/bin/zsh`** का उपयोग करने वाला पैकेज हमलावर की **`~/.zshenv`** लोड करके उसे तब **root** के रूप में चला सकता था, जब पीड़ित पैकेज इंस्टॉल करता था।<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ macos-security-protections/macos-tcc/macos-tcc-bypasses/README.md
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [.localized डायरेक्टरी के ज़रिए macOS LPE](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: क्लिपबोर्ड मैनेजर ऐप का रूप धारण करने वाला macOS मैलवेयर](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - माइक्रोस्कोप के नीचे MacSync](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Proofpoint ITM macOS FAM के ज़रिए रूट कमांड इंजेक्शन](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)
