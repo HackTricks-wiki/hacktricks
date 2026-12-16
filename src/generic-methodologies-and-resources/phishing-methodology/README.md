@@ -417,6 +417,12 @@ WRITE HERE SOME SIGNATURE OF SOMEONE FROM THE COMPANY
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>侵害されたサイト上のC2判定型証明書修復誘導
+
+正規サイトに挿入されたJavaScriptは、Windowsの訪問者と標的ホストにウォータリングホール型の誘導を限定し、ページを差し替える前にオペレーターのエンドポイントをポーリングできます。観測されたあるフローでは、`GET /image-check?t=<datetime>`によってサーバーがIPアドレスと位置情報で訪問者を選別していました。**HTTP 200なら本物のページを表示**し、応答がなければ、ローカライズされた偽のChrome証明書警告に差し替えていました。これはブラウザーのTLSエラーではなく、クライアント側でページを差し替える動作です。C2が利用できない場合に誘導が表示されるため、チェックに失敗してもページはそのままではありません。<sup>[[16]](#references)</sup>
+
+警告内の**証明書をインストール**ボタンを押すと、`POST /report-url`が送信され、`window.location.href`を含むJSONが渡されるとともに、MSIのダウンロードが開始されました。インストーラーの実行には、引き続きユーザーの操作が必要でした。実行後、バックドアは`/register-ip`を送信し、その後そのホストにアクセスした際には、サーバーが通常ページを返せるようになりました。この3つのリクエストから、訪問者の選別、クリック、実行を区別できます。ダウンロードだけでは、インストーラーが実行された証拠にはなりません。<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>バックドアを仕込んだドキュメントとファイル
 
 一部のフィッシング評価（主にレッドチーム向け）では、**何らかのバックドアを含むファイルを送信**することもあります（C2の場合もあれば、認証をトリガーするだけのものの場合もあります）。\
@@ -725,5 +731,4 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 - [13] [ESET GhostChatのIoCとサンプル](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFectionの実態を暴く：Discover-Techはいかにしてターゲティング広告をゼロクリック型傭兵スパイウェアの配信経路へと変えたのか](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog セキュリティリサーチ - Contagious Interview - 感染まであと一度の面接](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research - 光るものすべてが金とは限らない](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

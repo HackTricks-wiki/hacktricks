@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 このルールは永続的なため、`netsh interface portproxy show v4tov4`で列挙し、テスト後に明示的に削除してください。`portproxy`は転送のみを提供する点にも注意してください。リッスンポートはホストのファイアウォールでも許可する必要があります。<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>WinDivertを使用した送信元制限付きポートカモフラージュ
+
+パケットドライバーを読み込むための管理者権限があれば、Windowsインプラントはリスナーを高いローカルポートで待ち受けさせたまま、選択したコントローラーには既存のサービス用ポートを提示できます。報告されたWinDivertの設計では、受信フィルターはパブリックTCP宛先ポートと設定済みの送信元IPの**両方**に一致するパケットを対象とし、宛先をバックドアのローカルリスナーに書き換え、送信元ポートをパブリックサービス用ポートに書き換えていました。`netsh portproxy`や一般的な[PortBenderによるリダイレクト](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)とは異なり、このフィルターは、他の送信元アドレスからの接続に対して、正規のサービスがパブリックポートを引き続き利用できるようにします。<sup>[[68]](#references)</sup>
+
+インプラントはリダイレクトされた接続に`0x11223344`が含まれているか確認し、一致したセッションだけがコマンド処理に進みました。一致しないセッションを`127.0.0.1:<external_port>`上の実サービスに転送するため、トリガーが誤っていてもサービスが停止するとは限りません。このパターンには、ドライバー、内部リスナー、送信元フィルタリング、**双方向**のポート書き換え、そして機能するフォールバック経路が必要です。受信パケットだけを書き換えても、返信で期待される外部ポートを維持できません。<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDPとProxifier
 
 **システムへのRDPアクセス**が必要です。\
@@ -652,7 +658,7 @@ YARP（Yet Another Reverse Proxy）は、Microsoftの.NETリバースプロキ�
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>DNSトンネリング
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>ヨウ素
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Check Pointは、ShadowPadのIISモジュールが`HttpAddUrl`を通じてURLプ
 - [65] [Yggdrasilの構成：ピアへの接続](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil FAQ：匿名性とピアリング](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research：Yggdrasil対応バックドアMythicRatatoskr](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research - 光るものすべてが金とは限らない](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
