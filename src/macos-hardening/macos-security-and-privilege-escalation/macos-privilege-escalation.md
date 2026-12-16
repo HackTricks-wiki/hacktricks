@@ -291,6 +291,23 @@ Portez une attention particulière aux assistants qui :
 
 Pour plus de détails sur les failles d’autorisation des programmes auxiliaires, consultez [cette page](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Chemins de système de fichiers transmis à un shell root
+
+Un agent privilégié de surveillance des fichiers peut transformer la création d’un fichier ordinaire en exécution de code s’il formate le chemin `srcFile` ou `trgfile` de l’événement dans une commande et l’exécute avec `NSTask` via `/bin/bash -c`. Dans les versions signalées de l’agent macOS Proofpoint ITM, de 4.4.3.148 à 5.0.1, le service FAM exécuté en root faisait cela lorsque OneDrive Known Folder Move (KFM) signalait des changements dans un dossier `~/Documents` ou `~/Desktop` géré. Les guillemets doubles autour du chemin ne le protégeaient **pas** : Bash évalue toujours `$(...)` et les accents graves entre guillemets doubles.<sup>[[11]](#references)</sup>
+
+Pour un test autorisé, confirmez que FAM s’exécute en tant que root et reçoit des événements d’un répertoire géré par OneDrive KFM. Le nom de fichier contrôlé doit contenir littéralement la syntaxe du shell, sans l’exécuter dans le shell qui crée le fichier. Un nom de fichier ne peut pas contenir `/` ; une substitution qui comprend un chemin ne peut donc pas être utilisée comme nom de fichier unique. Vérifiez l’identité effective du service au lieu de la déduire de la propriété d’un fichier témoin.<sup>[[11]](#references)</sup>
+
+**Sonde de nom de fichier non fonctionnelle :** L’exemple ci-dessous ne crée pas le fichier attendu. Le `/` dans la substitution littérale est traité comme un séparateur de chemin, et non comme une partie du nom de fichier ; la lecture finale ne peut donc pas démontrer une exécution en root.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+La même erreur de transmission d’un chemin au shell se produisait également lors des vérifications d’étiquettes Microsoft Information Protection (MIP) sur les fichiers `.docx`, `.xlsx` et `.pptx` : `OITMIPLabels.initWithFile:` construisait une commande shell pour `/usr/bin/file`, tandis que `getXMLFromDoc:` en construisait une pour `unzip -p` et `docProps/custom.xml`. Il s’agit d’un **déclencheur alternatif de la même injection**, et non d’un mécanisme d’exploitation distinct ; confirmez que la fonctionnalité de traitement des étiquettes traite effectivement le fichier contrôlé avant de le tester.<sup>[[11]](#references)</sup>
+
+Pour l’analyse binaire, examinez les points d’appel de `NSTask setLaunchPath:` dans l’agent Mach-O ARM64, suivez les utilisations de la chaîne `/bin/bash` et remontez les arguments de `NSString stringWithFormat:` jusqu’aux chemins des événements du système de fichiers ou des documents. Utilisez `fs_usage` pour mettre en corrélation la création de fichiers, la livraison par FileProvider et le traitement par le service. Les méthodes signalées utilisaient le même schéma de lancement du shell ; consultez [l’inspection des applications macOS](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage) pour connaître les bases du traçage.<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>Héritage de l’environnement des scripts PackageKit (CVE-2024-27822)
 
 Jusqu’à ce qu’Apple corrige le problème dans **Sonoma 14.5**, **Ventura 13.6.7** et **Monterey 12.7.5**, les installations lancées par l’utilisateur via **`Installer.app`** / **`PackageKit.framework`** pouvaient exécuter des **scripts PKG en tant que root dans l’environnement de l’utilisateur courant**. Cela signifie qu’un paquet utilisant **`#!/bin/zsh`** chargeait le fichier **`~/.zshenv`** de l’attaquant et l’exécutait en tant que **root** lorsque la victime installait le paquet.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ Cela peut être utile pour élever des privilèges :
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Références
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [Élévation de privilèges locale sur macOS via le répertoire .localized](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer : un logiciel malveillant macOS qui se fait passer pour une application de gestion du presse-papiers](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - MacSync à la loupe](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - injection de commande root macOS dans Proofpoint ITM via FAM](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

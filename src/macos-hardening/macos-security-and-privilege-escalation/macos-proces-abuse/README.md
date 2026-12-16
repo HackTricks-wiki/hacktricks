@@ -1,4 +1,4 @@
-# <span class="translation-source-anchor" id="macos-process-abuse"></span>Abus de processus sous macOS
+# <span class="translation-source-anchor" id="macos-process-abuse"></span>Abus des processus macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
@@ -249,6 +249,8 @@ Bash non interactif lit **`BASH_ENV`** ; les shells POSIX interactifs lisent **`
 macos-bash-applications-injection.md
 {{#endref}}
 
+Si un service privilégié insère un chemin d’événement de système de fichiers dans une commande shell, consultez [les chemins de système de fichiers transmis à un shell root](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Il s’agit d’un problème distinct de l’injection dans un fichier de démarrage du shell.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Dissimulation de commandes dans l’entrée standard du shell
 
 Lancer `/bin/zsh -s` fait lire au shell un programme depuis l’entrée standard. Par conséquent, un téléchargeur qui copie un document structuré non fiable dans l’entrée standard du processus enfant sans l’analyser au préalable transforme tout le document en code source shell. Un chargeur observé a transmis ligne par ligne un fichier iCalendar public par un tube anonyme. Les métadonnées du calendrier n’ont pas été interprétées comme des commandes, mais zsh a continué jusqu’à atteindre des lignes exécutables placées après `DESCRIPTION:`. Ces lignes ont téléchargé et lancé le bundle d’application suivant. Le type de contenu attendu du support et son hébergement de confiance ne rendaient pas cette méthode sûre ; la frontière dangereuse consistait à transmettre ses octets à un interpréteur.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ Dans [**cet article de blog**](https://knight.sc/reverse%20engineering/2019/04/1
 
 Notez que pour appeler cette fonction, vous devez avoir **le même UID** que le processus concerné ou être **root** (elle renvoie des informations sur le processus, mais ne permet pas d’y injecter du code).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Références
 
@@ -365,4 +367,3 @@ Notez que pour appeler cette fonction, vous devez avoir **le même UID** que le 
 - [4] [Scott Knight — Détection des modifications de tâches](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist — Une nouvelle version du voleur macOS MacSync cible les adeptes des cryptomonnaies et les développeurs](https://securelist.com/macsync-new-version/121383/)
 - [6] [Ligne de commande et environnement Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
