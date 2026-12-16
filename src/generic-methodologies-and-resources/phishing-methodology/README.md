@@ -417,6 +417,12 @@ Wenn Sie die Website aus irgendeinem Grund klonen möchten, sehen Sie sich die f
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>C2-gesteuerter Köder zur Zertifikatsreparatur auf einer kompromittierten Website
+
+Eingeschleustes JavaScript auf einer legitimen Website kann den Watering-Hole-Köder auf Windows-Besucher und den vorgesehenen Host beschränken und anschließend einen Operator-Endpunkt abfragen, bevor es die Seite ersetzt. Bei einem beobachteten Ablauf `GET /image-check?t=<datetime>` konnte der Server Besucher anhand ihrer IP-Adresse und Geolokalisierung auswählen: **HTTP 200 ließ die echte Seite bestehen**, während bei ausbleibender Antwort eine lokalisierte gefälschte Chrome-Zertifikatswarnung an ihre Stelle trat. Dies ist ein clientseitiger Seitenaustausch und kein TLS-Fehler des Browsers; der Köder wird im Zweig mit nicht verfügbarem C2 angezeigt, sodass eine fehlgeschlagene Prüfung die Seite nicht unverändert lässt.<sup>[[16]](#references)</sup>
+
+Die Schaltfläche **Zertifikat installieren** in der Warnung sendete `POST /report-url` mit JSON, das `window.location.href` enthielt, und startete einen MSI-Download. Das Installationsprogramm musste weiterhin vom Benutzer ausgeführt werden. Nach der Ausführung sendete die Hintertür `/register-ip`; bei späteren Besuchen dieses Hosts konnte der Server dann mit der Antwort für die normale Seite reagieren. Die drei Anfragen unterscheiden zwischen Besucherauswahl, Klick und Ausführung; ein Download allein beweist nicht, dass das Installationsprogramm ausgeführt wurde.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Mit Backdoors versehene Dokumente und Dateien
 
 Bei manchen Phishing-Tests (vor allem bei Red Teams) möchten Sie möglicherweise auch **Dateien mit einer Art Backdoor versenden** (vielleicht eine C2 oder einfach etwas, das eine Authentifizierung auslöst).\
@@ -725,5 +731,4 @@ Der Fehler verwies Kandidat:innen auf eine Seite mit einer „empfohlenen VS-Cod
 - [13] [ESET GhostChat: IoCs und Samples](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [AdFection aufgedeckt: Wie Discover-Tech gezielte Werbung in eine Pipeline für Zero-Click-Söldner-Spyware verwandelte](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [JFrog-Sicherheitsforschung – Contagious Interview – Nur ein Vorstellungsgespräch von einer Infektion entfernt](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research – Nicht alles, was glänzt, ist Gold](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

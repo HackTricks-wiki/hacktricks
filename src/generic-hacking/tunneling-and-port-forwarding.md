@@ -550,7 +550,7 @@ echo y | plink.exe -l <Our_valid_username> -pw <valid_password> [-P <port>] -R <
 echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0.41 #Local port 9090 to out port 9090
 ```
 
-## Windows netsh
+## Windows-netsh
 
 ### Port2Port
 
@@ -576,6 +576,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 ```
 
 Die Regel ist persistent. Rufen Sie sie daher mit `netsh interface portproxy show v4tov4` auf und entfernen Sie sie nach dem Test ausdrücklich. Beachten Sie, dass `portproxy` nur die Weiterleitung übernimmt; die Hostfirewall muss den Empfangsport ebenfalls freigeben.<sup>[[24]](#references)</sup>
+
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Quelladressengebundenes Port-Tarnen mit WinDivert
+
+Mit Administratorrechten zum Laden eines Pakettreibers kann ein Windows-Implantat seinen Listener an einem hohen lokalen Port betreiben und einem ausgewählten Controller zugleich einen vorhandenen Dienstport präsentieren. Im beschriebenen WinDivert-Design stimmte der eingehende Filter mit **sowohl** dem öffentlichen TCP-Zielport als auch einer konfigurierten Quell-IP-Adresse überein, änderte das Ziel in den lokalen Listener der Hintertür und änderte ausgehende Quellports in den öffentlichen Dienstport. Im Gegensatz zu `netsh portproxy` oder einer allgemeinen [PortBender-Umleitung](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) lässt dieser Filter den öffentlichen Port für den legitimen Dienst bei Verbindungen von anderen Quelladressen verfügbar.<sup>[[68]](#references)</sup>
+
+Das Implantat prüfte umgeleitete Verbindungen auf `0x11223344`; nur übereinstimmende Sitzungen gelangten zur Befehlsverarbeitung. Es leitete nicht übereinstimmende Sitzungen an den echten Dienst auf `127.0.0.1:<external_port>` weiter, sodass ein falscher Auslöser den Dienst nicht beeinträchtigen muss. Dieses Muster erfordert den Treiber, einen internen Listener, eine Quellfilterung, eine **bidirektionale** Portumschreibung und einen funktionierenden Fallback-Pfad; würden nur eingehende Pakete umgeschrieben, bliebe der erwartete externe Port in den Antworten nicht erhalten.<sup>[[68]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP und Proxifier
 
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy) ist Microsofts .NET-Toolkit für Reverse-Proxys
 
 ## DNS-Tunneling
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Jod
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Derselbe Bericht erläutert die unten zusammengefassten Standardeinstellungen, W
 - [65] [Yggdrasil-Konfiguration: Verbindung zu Peers](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Yggdrasil-FAQ: Anonymität und Peering](https://yggdrasil-network.github.io/faq.html)
 - [67] [ESET Research: Yggdrasil-fähige Backdoor MythicRatatoskr](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research – Nicht alles, was glänzt, ist Gold](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
