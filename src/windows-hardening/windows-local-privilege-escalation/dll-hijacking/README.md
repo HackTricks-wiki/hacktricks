@@ -74,6 +74,14 @@ Practical notes:
 - This is useful with **signed Microsoft/vendor binaries** because the trusted EXE remains untouched while the malicious managed assembly executes in-process.
 - If you already have a writable installer/update directory, AppDomainManager hijacking can be used as the **first stage**, followed by classic DLL sideloading or reflective loading for later stages.
 
+### .NET Framework native-image cache replacement with a native entry point
+
+This is a **CLR native-image lookup**, not a Win32 DLL search-order hijack. With prior rights to write the .NET Framework native-image cache, an operator can replace the cached `.ni.dll` for a managed dependency. When the application requests that assembly, the CLR maps the cached image first. In ESET's Exchange example, a loader was manually placed under `C:\Windows\assembly\NativeImages_v4.0.30319_64\...\Microsoft.Exchange.Search.Mdb.ni.dll`; the framework-version suffix and cache subdirectories are installation-specific. The malicious image's native entry point ran, then the runtime loaded the real assembly and JIT-compiled its methods because the replacement supplied no corresponding native method bodies. A mere matching filename elsewhere does not trigger this lookup.<sup>[[37]](#references)[[38]](#references)</sup>
+
+The same loader uses a mixed-mode .NET header with `COMIMAGE_FLAGS_NATIVE_ENTRYPOINT` (`0x10`). Its native DLL entry path initializes the CLR through `_CorDllMain`; the CLR processes `VTableFixups` slots containing managed-method metadata tokens and replaces them with callable thunks. A `FromUnmanaged` fixup lets the native entry point call a managed method that has no apparent IL caller. Thus a decompiler's managed entry-point view can be misleading, but the method does **not** run before CLR initialization. Check both the CLI header and native entry-point disassembly when analyzing such a file.<sup>[[37]](#references)[[38]](#references)</sup>
+
+The same mixed-mode bridge also permits a non-.NET host to load the payload through an ordinary DLL load. ESET observed `WmiPrvSE.exe` loading a proxy `wbemcomn.dll` from `System32\wbem`, which forwarded exports to the real library while its native initialization executed. That proxying mechanism is already described under [DLL Proxifying](#dll-proxifying); the cache variant is distinct because its trigger is the CLR's native-image resolution.<sup>[[37]](#references)[[38]](#references)</sup>
+
 ### Signed AppDomainManager type as a configuration-file gadget
 
 The usual AppDomainManager config hijack above points at an attacker assembly. A different .NET Framework path uses a **signed assembly**, staged alongside the host or otherwise resolvable, whose manager type reads attacker-controlled sidecar data. The attacker still needs control of the managed host's adjacent `.exe.config` and the secondary files; a signature on the selected assembly does not make its configuration input safe. The config mechanism is established AppDomainManager behavior, while the signed-type chaining below was observed in the NetamLoader analysis.<sup>[[16]](#references)[[17]](#references)[[35]](#references)</sup>
@@ -898,3 +906,6 @@ Defensive pivots
 - [34] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – NetamLoader XAML-based .NET loading framework](https://securelist.com/netamloader/121676)
 - [36] [ESET Research – SlippyNunchucks hijacks Sogou Input Method’s brand promotion mechanism](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [ESET Research – Cereal technical white paper](https://web-assets.esetstatic.com/wls/en/papers/white-papers/turla-cereal-tricks.pdf)
+- [38] [ESET Research – Exchange for breakfast](https://www.welivesecurity.com/en/eset-research/exchange-for-breakfast-turlas-cereal-tricks-are-not-for-kids/)
+{{#include ../../../banners/hacktricks-training.md}}

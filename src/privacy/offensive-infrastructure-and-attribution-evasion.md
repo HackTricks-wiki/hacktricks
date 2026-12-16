@@ -227,6 +227,12 @@ A defender or investigator builds a graph from:
 
 For an authorized red team, synthetic personas should be documented to the exercise controller, use organization-owned recovery/payment channels, avoid impersonating real uninvolved people, and have a planned retirement. The SOC may remain blind; the operation must not become unaccountable.
 
+## Victim-hosted passive HTTP command endpoint
+
+A compromised public web server can serve as the **operator-facing C2 endpoint** without an outbound beacon or separate attacker-controlled domain. In the observed Exchange case, a .NET `HttpListener` waited on HTTPS URI prefixes under OWA, Autodiscover, and ActiveSync-like paths. A request was only treated as a command after format, decryption, and integrity checks; invalid requests were redirected to an Exchange-style error page. The server's ordinary public address remained the ingress point, so this is not the same as a [dead-drop resolver](#web-services-and-dead-drop-resolvers) that merely publishes another endpoint.<sup>[[18]](#references)[[19]](#references)</sup>
+
+The operational constraint is that `HttpListener` does not provide TLS itself: HTTPS needs an SSL certificate already bound to the port by the operating system. On the compromised Exchange servers, the existing HTTPS setup met that requirement. This design needs post-compromise code execution on the server and an operator able to reach the inbound URL; disguising a path alone does not grant access. The related [Exchange transport-agent in-memory hook](../network-services-pentesting/pentesting-smtp/exchange-transport-agent-hijacking.md) is a separate mail-collection technique.<sup>[[18]](#references)[[19]](#references)</sup>
+
 ## Emerging compound patterns to threat-model
 
 The following are **defender-driven compositions**, not claims that a named actor has deployed each exact design. They combine already observed primitives and are useful purple-team hypotheses.
@@ -314,5 +320,7 @@ If one ordinary provider can fill every column, the architecture provides concea
 - [15] [Unit 42 - Blinder Tunnel Campaign Targets Iraqi Infrastructure](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
 - [16] [RemControl: AI Built the Overlays. Victims Lose their PINs](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
 - [17] [Check Point Research — Tricks from the Past Deployed via Signed ChatGPT and Claude Binaries](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+- [18] [ESET Research – Cereal technical white paper](https://web-assets.esetstatic.com/wls/en/papers/white-papers/turla-cereal-tricks.pdf)
+- [19] [ESET Research – Exchange for breakfast](https://www.welivesecurity.com/en/eset-research/exchange-for-breakfast-turlas-cereal-tricks-are-not-for-kids/)
 
 {{#include ../banners/hacktricks-training.md}}
