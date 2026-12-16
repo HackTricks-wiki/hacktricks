@@ -417,6 +417,12 @@ Ikiwa kwa sababu yoyote unataka kuunda nakala ya tovuti, angalia ukurasa ufuatao
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Chambo cha kurekebisha cheti kinachodhibitiwa na C2 kwenye tovuti iliyoathiriwa
+
+JavaScript iliyoingizwa kwenye tovuti halali inaweza kuzuia chambo cha shimo la maji kwa wageni wanaotumia Windows na seva pangishi iliyokusudiwa, kisha kuwasiliana na kituo cha opereta kabla ya kubadilisha ukurasa. Katika mtiririko mmoja ulioonekana, `GET /image-check?t=<datetime>` uliwezesha seva kuchagua wageni kwa IP na eneo la kijiografia: **HTTP 200 ilihifadhi ukurasa halisi**, ilhali kutopokea jibu kulisababisha onyo bandia la cheti cha Chrome lililowekwa katika lugha ya eneo kuchukua nafasi yake. Huu ni ubadilishaji wa ukurasa unaofanywa upande wa mteja, si hitilafu ya TLS ya kivinjari; tawi la C2 lisilopatikana ndilo chambo, kwa hiyo ukaguzi unaposhindwa ukurasa hauachwi bila kubadilishwa.<sup>[[16]](#references)</sup>
+
+Kitufe cha onyo cha **Sakinisha cheti** kilituma `POST /report-url` kikiwa na JSON yenye `window.location.href` na kuanzisha upakuaji wa MSI. Bado ilimbidi mtumiaji kuendesha kisakinishi. Baada ya kutekelezwa, mlango wa nyuma ulituma `/register-ip`; seva ingeweza kisha kurudisha jibu la ukurasa wa kawaida kwenye ziara zilizofuata za seva pangishi hiyo. Maombi hayo matatu hutofautisha uteuzi wa mgeni, kubofya na utekelezaji; upakuaji pekee hauthibitishi kwamba kisakinishi kiliendeshwa.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Nyaraka na Faili Zenye Milango ya Nyuma
 
 Katika baadhi ya tathmini za hadaa (hasa kwa Timu Nyekundu) utataka pia **kutuma faili zilizo na aina fulani ya mlango wa nyuma** (labda C2 au kitu kitakachochochea uthibitishaji).\
@@ -725,5 +731,4 @@ Hitilafu hiyo ilielekeza wagombea kwenye ukurasa wa “usanidi wa VS Code unaope
 - [13] [Viashiria vya kuathiriwa (IoC) na sampuli za ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Kufichua AdFection: Jinsi Discover-Tech Ilivyogeuza Matangazo Yanayolengwa Kuwa Mkondo wa Usambazaji wa Programu za Ujasusi za Kukodi Zinazohitaji Kutobofya](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [Utafiti wa Usalama wa JFrog - Mahojiano Yenye Kuambukiza - Mahojiano Moja Tu Kabla ya Kuambukizwa](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Utafiti wa Check Point - Si Kila Kinachomeremeta ni Dhahabu](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)

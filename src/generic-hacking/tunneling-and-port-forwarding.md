@@ -577,6 +577,12 @@ atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
 
 Sheria hii ni endelevu, kwa hiyo ihesabu kwa kutumia `netsh interface portproxy show v4tov4` na uiondoe mwenyewe baada ya kuijaribu. Kumbuka kwamba `portproxy` husambaza trafiki pekee; ngome ya seva pangishi lazima pia iruhusu mlango wa kusikilizia.<sup>[[24]](#references)</sup>
 
+## <span class="translation-source-anchor" id="source-gated-port-camouflage-with-windivert"></span>Ufichaji wa bandari unaotegemea chanzo kwa kutumia WinDivert
+
+Ikiwa na ufikiaji wa msimamizi ili kupakia kiendeshi cha pakiti, programu hasidi ya Windows inaweza kuweka msikilizaji wake kwenye bandari ya juu ya ndani huku ikiwasilisha bandari ya huduma iliyopo kwa kidhibiti kilichochaguliwa. Katika usanifu wa WinDivert ulioripotiwa, kichujio cha trafiki inayoingia kililingana na **zote mbili** bandari ya TCP ya lengwa la umma na anwani ya IP ya chanzo iliyosanidiwa, kikaelekeza upya lengwa kwa msikilizaji wa ndani wa mlango wa nyuma, na kikaelekeza upya bandari za chanzo za trafiki inayotoka kwenye bandari ya huduma ya umma. Tofauti na `netsh portproxy` au [uelekezaji upya wa PortBender](../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) wa jumla, kichujio hiki huacha bandari ya umma ikipatikana kwa huduma halali kwa anwani nyingine za chanzo.<sup>[[68]](#references)</sup>
+
+Programu hasidi ilikagua miunganisho iliyoelekezwa upya kwa `0x11223344`; ni vipindi vilivyolingana pekee vilivyofikishwa kwenye uchakataji wa amri. Ilielekeza vipindi visivyolingana kwenye huduma halisi kwenye `127.0.0.1:<external_port>`, kwa hivyo kichochezi kisicho sahihi hakipaswi kuharibu huduma. Mchoro huu unahitaji kiendeshi, msikilizaji wa ndani, uchujaji wa chanzo, uandikaji upya wa milango **wa pande zote mbili** , na njia mbadala inayofanya kazi; kuandika upya pakiti zinazoingia pekee hakungehifadhi mlango wa nje uliotarajiwa katika majibu.<sup>[[68]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP na Proxifier
 
 Unahitaji kuwa na **ufikiaji wa RDP kwenye mfumo**.\
@@ -652,7 +658,7 @@ YARP (Yet Another Reverse Proxy) ni zana ya Microsoft ya .NET ya kutengeneza pro
 
 ## <span class="translation-source-anchor" id="dns-tunneling"></span>Uwekaji handaki wa DNS
 
-### Iodine
+### <span class="translation-source-anchor" id="iodine"></span>Iodini
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
@@ -1121,5 +1127,4 @@ Ripoti hiyo hiyo inaeleza mipangilio chaguomsingi, visikilizaji vya wildcard, us
 - [65] [Usanidi wa Yggdrasil: kuunganisha kwa rika](https://yggdrasil-network.github.io/configuration.html)
 - [66] [Maswali Yanayoulizwa Mara kwa Mara kuhusu Yggdrasil: kutokujulikana na kuunganisha rika](https://yggdrasil-network.github.io/faq.html)
 - [67] [Utafiti wa ESET: Mlango wa nyuma wa MythicRatatoskr unaotumia Yggdrasil](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
-
-{{#include ../banners/hacktricks-training.md}}
+- [68] [Check Point Research - Si Kila Kinachong'aa ni Dhahabu](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
