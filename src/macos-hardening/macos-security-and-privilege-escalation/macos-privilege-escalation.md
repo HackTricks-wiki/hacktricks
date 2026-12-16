@@ -291,6 +291,23 @@ done
 
 Yardımcı yetkilendirme hataları hakkında daha fazla ayrıntı için [bu sayfaya](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md) göz atın.
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Kök kabuğuna iletilen dosya sistemi yolları
+
+Ayrıcalıklı bir dosya izleme aracısı, olayın `srcFile` veya `trgfile` yolunu bir komuta biçimlendirip `NSTask` ile `/bin/bash -c` olarak çalıştırırsa sıradan bir dosya oluşturma işlemini kod yürütmeye dönüştürebilir. Bildirilen Proofpoint ITM macOS aracısı 4.4.3.148–5.0.1 sürümlerinde, OneDrive Bilinen Klasör Taşıma (KFM) yönetilen bir `~/Documents` veya `~/Desktop` altında değişiklik bildirdiğinde kök ayrıcalıklarıyla çalışan FAM hizmeti bunu yapıyordu. Yolun çevresindeki çift tırnaklar onu **korumuyordu** : Bash, çift tırnakların içindeki `$(...)` ve ters tırnakları yine de değerlendirir.<sup>[[11]](#references)</sup>
+
+Yetkili bir test için FAM'in kök olarak çalıştığını ve OneDrive KFM tarafından yönetilen bir dizinden olay aldığını doğrulayın. Denetimli dosya adı, oluşturan kabukta çalıştırılmadan, kabuk sözdizimini harfiyen içermelidir. Bir dosya adı `/` içeremez; bu nedenle yol içeren bir ikame, tek bir dosya adı olarak kullanılamaz. Hizmetin etkin kimliğini, bir işaretçi dosyasının sahipliğinden çıkarım yapmak yerine doğrulayın.<sup>[[11]](#references)</sup>
+
+**Çalışmayan dosya adı denemesi:** Aşağıdaki örnek amaçlanan dosyayı oluşturmaz. Harfiyen yazılmış ikamedeki `/`, dosya adının parçası olarak değil, yol ayırıcı olarak değerlendirilir; bu nedenle son okuma, kök ayrıcalıklarıyla kod yürütüldüğünü kanıtlayamaz.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Aynı yolu kabuğa aktarma hatası, Microsoft Information Protection (MIP) etiket denetimleri sırasında `.docx`, `.xlsx` ve `.pptx` dosyalarında da meydana geldi: `OITMIPLabels.initWithFile:`, `/usr/bin/file` için bir kabuk komutu oluşturuyordu, `getXMLFromDoc:` ise `unzip -p` ve `docProps/custom.xml` için bir komut oluşturuyordu. Bu, ayrı bir istismar yöntemi değil, **aynı enjeksiyonun alternatif bir tetikleyicisidir**; test etmeden önce etiket işleme özelliğinin denetimli dosyayı gerçekten işlediğini doğrulayın.<sup>[[11]](#references)</sup>
+
+İkili dosya incelemesi için ARM64 Mach-O aracısındaki `NSTask setLaunchPath:` çağrı noktalarını inceleyin, `/bin/bash` dizgesinin kullanım yerlerini izleyin ve `NSString stringWithFormat:` bağımsız değişkenlerini dosya sistemi olayı veya belge yollarına kadar takip edin. Dosya oluşturma, FileProvider teslimi ve hizmetin işlemesini ilişkilendirmek için `fs_usage` kullanın. Bildirilen yöntemlerde aynı kabuk başlatma kalıbı kullanılıyordu; izleme temelleri için [macOS uygulamalarını inceleme](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage) bölümüne bakın.<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>PackageKit betik ortamı devralma (CVE-2024-27822)
 
 Apple bunu **Sonoma 14.5**, **Ventura 13.6.7** ve **Monterey 12.7.5** sürümlerinde düzeltene kadar, kullanıcının başlattığı yüklemeler, **`Installer.app`** / **`PackageKit.framework`** aracılığıyla **geçerli kullanıcının ortamında root olarak PKG betiklerini çalıştırabiliyordu**. Bu, **`#!/bin/zsh`** kullanan bir paketin saldırganın **`~/.zshenv`** dosyasını yükleyip kurban paketi yüklediğinde bunu **root** olarak çalıştırabileceği anlamına gelir.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ Bu, ayrıcalıkları yükseltmek için kullanılabilir:
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [.localized dizini üzerinden macOS'te yerel ayrıcalık yükseltme](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: pano yöneticisi uygulaması gibi görünen macOS zararlı yazılımı](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - MacSync mercek altında](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Proofpoint ITM macOS kök komut enjeksiyonu, FAM aracılığıyla](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

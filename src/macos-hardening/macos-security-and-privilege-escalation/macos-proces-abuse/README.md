@@ -1,4 +1,4 @@
-# <span class="translation-source-anchor" id="macos-process-abuse"></span>macOS Süreç Kötüye Kullanımı
+# <span class="translation-source-anchor" id="macos-process-abuse"></span>macOS İşlem İstismarı
 
 {{#include ../../../banners/hacktricks-training.md}}
 
@@ -249,6 +249,8 @@ Etkileşimsiz Bash **`BASH_ENV`** dosyasını; etkileşimli POSIX kabukları **`
 macos-bash-applications-injection.md
 {{#endref}}
 
+Ayrıcalıklı bir hizmet, dosya sistemi olayı yolunu bir kabuk komutuna ekliyorsa [kök kabuğa aktarılan dosya sistemi yolları](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell) konusuna bakın. Bu, kabuk başlangıç dosyası enjeksiyonundan farklıdır.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Kabuk stdin'i üzerinden komut sokuşturma
 
 `/bin/zsh -s` başlatıldığında kabuk, standart girdiden bir program okur. Bu nedenle, güvenilmeyen yapılandırılmış bir belgeyi önce ayrıştırmadan çocuğun stdin'ine kopyalayan bir indirme aracı, belgenin tamamını kabuk kaynak koduna dönüştürmüş olur. Gözlemlenen bir yükleyici, herkese açık bir iCalendar dosyasını anonim bir boru hattı üzerinden satır satır aktardı. Takvim üstverileri komut olarak başarısız oldu, ancak zsh `DESCRIPTION:` sonrasına yerleştirilmiş çalıştırılabilir satırlara ulaşana kadar devam etti. Bu satırlar, sonraki uygulama paketini indirip başlattı. Taşıyıcının beklenen içerik türüne sahip olması ve güvenilir bir yerde barındırılması bunu güvenli kılmadı; tehlikeli sınır, baytlarının bir yorumlayıcıya aktarılmasıydı.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ Ayrıca Homebrew, Python'ı çoğunlukla `/opt/homebrew` dizininin altına yükl
 
 Bu işlevi çağırmak için süreci çalıştıranla **aynı uid'ye** veya **root** yetkisine sahip olmanız gerektiğini unutmayın (işlev kod enjekte etme yolu değil, süreç hakkında bilgi döndürür).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
@@ -365,4 +367,3 @@ Bu işlevi çağırmak için süreci çalıştıranla **aynı uid'ye** veya **ro
 - [4] [Scott Knight - Görev değişikliklerini tespit etme](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - MacSync macOS bilgi hırsızının yeni sürümü, kripto meraklılarını ve geliştiricileri hedef alıyor](https://securelist.com/macsync-new-version/121383/)
 - [6] [Python komut satırı ve ortamı — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
