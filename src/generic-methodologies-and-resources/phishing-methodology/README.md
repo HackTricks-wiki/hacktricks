@@ -417,6 +417,12 @@ Se per qualsiasi motivo vuoi clonare il sito web, consulta la seguente pagina:
 clone-a-website.md
 {{#endref}}
 
+## <span class="translation-source-anchor" id="c2-gated-certificate-repair-lure-on-a-compromised-site"></span>Esca per la riparazione di certificati, controllata tramite C2, su un sito compromesso
+
+JavaScript iniettato in un sito legittimo può limitare un’esca watering hole ai visitatori Windows e all’host previsto, quindi interrogare un endpoint dell’operatore prima di sostituire la pagina. In un flusso osservato, `GET /image-check?t=<datetime>` il server selezionava i visitatori in base all’indirizzo IP e alla geolocalizzazione: **HTTP 200 manteneva la pagina reale**, mentre l’assenza di risposta faceva sì che un falso avviso di certificato di Chrome, localizzato, la sostituisse. Si tratta di una sostituzione della pagina lato client, non di un errore TLS del browser; il ramo con C2 non disponibile è l’esca, quindi un controllo fallito non lascia intatta la pagina.<sup>[[16]](#references)</sup>
+
+Il pulsante **Installa certificato** dell’avviso inviava `POST /report-url` con JSON contenente `window.location.href` e avviava il download di un MSI. L’utente doveva comunque eseguire il programma di installazione. Dopo l’esecuzione, la backdoor inviava `/register-ip`; alle visite successive a quell’host, il server poteva quindi restituire la risposta con la pagina normale. Le tre richieste distinguono la selezione dei visitatori, un clic e l’esecuzione; il solo download non dimostra che il programma di installazione sia stato eseguito.<sup>[[16]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Documenti e file con backdoor
 
 In alcune valutazioni di phishing (principalmente per i Red Team) potresti voler anche **inviare file contenenti una backdoor di qualche tipo** (magari un C2 o semplicemente qualcosa che attivi un'autenticazione).\
@@ -725,5 +731,4 @@ L'errore indirizzava i candidati a una pagina con una «configurazione consiglia
 - [13] [Indicatori di compromissione e campioni di ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
 - [14] [Smascherare AdFection: come Discover-Tech ha trasformato la pubblicità mirata in un canale per spyware mercenario senza clic](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 - [15] [Ricerca sulla sicurezza di JFrog - Contagious Interview - Un colloquio dall'infezione](https://research.jfrog.com/post/accurasofthire-fake-interview)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Check Point Research: non è tutto oro quel che luccica](https://research.checkpoint.com/2026/not-all-that-glitters-is-gold-tracking-copperdragons-sparrow-framework-around-the-globe/)
