@@ -291,6 +291,23 @@ Zingatia hasa wasaidizi ambao:
 
 Kwa maelezo zaidi kuhusu hitilafu za uidhinishaji wa visaidizi, angalia [ukurasa huu](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Njia za mfumo wa faili zinazopitishwa kwa ganda la root
+
+Wakala wa ufuatiliaji wa faili wenye mapendeleo ya juu anaweza kubadilisha uundaji wa faili ya kawaida kuwa utekelezaji wa msimbo ikiwa ataumbiza njia ya `srcFile` au `trgfile` ya tukio kuwa amri na kuiendesha kwa `NSTask` kama `/bin/bash -c`. Katika matoleo ya wakala wa macOS wa Proofpoint ITM 4.4.3.148–5.0.1 yaliyoripotiwa, huduma ya root ya FAM ilifanya hivi OneDrive Known Folder Move (KFM) iliporipoti mabadiliko katika `~/Documents` au `~/Desktop` inayosimamiwa. Alama za kunukuu mbili kuzunguka njia **haziku** ilinda: Bash bado hutathmini `$(...)` na alama za nyuma za kunukuu zilizo ndani ya alama za kunukuu mbili.<sup>[[11]](#references)</sup>
+
+Kwa jaribio lililoidhinishwa, thibitisha kuwa FAM inaendeshwa kama root na inapokea matukio kutoka kwenye saraka inayosimamiwa na OneDrive KFM. Jina la faili linalodhibitiwa lazima liwe na sintaksia ya ganda kama ilivyo, bila kuitekeleza katika ganda linalounda faili. Jina la faili haliwezi kuwa na `/`, kwa hiyo ubadilishaji unaojumuisha njia hauwezi kutumika kama jina moja la faili. Thibitisha utambulisho halisi wa huduma badala ya kuutegemea umiliki wa faili ya alama.<sup>[[11]](#references)</sup>
+
+**Jaribio la jina la faili lisilofanya kazi:** Mfano ulio hapa chini hauundi faili iliyokusudiwa. `/` iliyo ndani ya ubadilishaji halisi huchukuliwa kama kitenganishi cha njia, wala si sehemu ya jina la faili, kwa hiyo usomaji wa mwisho hauwezi kuthibitisha utekelezaji wa root.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Kosa hilohilo la njia hadi ganda lilitokea pia wakati wa ukaguzi wa lebo za Microsoft Information Protection (MIP) kwenye faili za `.docx`, `.xlsx`, na `.pptx`: `OITMIPLabels.initWithFile:` iliunda amri ya ganda kwa ajili ya `/usr/bin/file`, ilhali `getXMLFromDoc:` iliunda amri ya `unzip -p` na `docProps/custom.xml`. Hii ni **kichochezi mbadala cha sindikizo hilohilo**, si mbinu tofauti ya unyonyaji; thibitisha kuwa kipengele cha uchakataji wa lebo kinashughulikia faili inayodhibitiwa kabla ya kukijaribu.<sup>[[11]](#references)</sup>
+
+Kwa ukaguzi wa jozi, chunguza maeneo ya miito ya `NSTask setLaunchPath:` katika wakala wa ARM64 Mach-O, fuatilia matumizi ya mfuatano wa `/bin/bash`, na fuatilia hoja za `NSString stringWithFormat:` hadi kwenye njia za matukio ya mfumo wa faili au hati. Tumia `fs_usage` kuoanisha uundaji wa faili, uwasilishaji wa FileProvider, na uchakataji wa huduma. Mbinu zilizoripotiwa zilishiriki muundo wa uanzishaji wa ganda; tazama [ukaguzi wa programu za macOS](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage) kwa misingi ya ufuatiliaji.<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>Urithishaji wa mazingira ya hati za PackageKit (CVE-2024-27822)
 
 Kabla Apple haijarekebisha tatizo hili katika **Sonoma 14.5**, **Ventura 13.6.7** na **Monterey 12.7.5**, usakinishaji ulioanzishwa na mtumiaji kupitia **`Installer.app`** / **`PackageKit.framework`** ungeweza kutekeleza **hati za PKG kama root ndani ya mazingira ya mtumiaji wa sasa**. Hiyo inamaanisha kuwa kifurushi kinachotumia **`#!/bin/zsh`** kingepakia **`~/.zshenv`** ya mshambuliaji na kuiendesha kama **root** mwathiriwa alipokuwa akisakinisha kifurushi.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ Hii inaweza kusaidia kuongeza mapendeleo:
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [LPE kwenye macOS kupitia saraka ya .localized](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: programu hasidi ya macOS inayojifanya kuwa programu ya kudhibiti ubao wa kunakili](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - MacSync chini ya darubini](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Uingizaji wa amri ya root kwenye macOS kupitia FAM katika Proofpoint ITM](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)

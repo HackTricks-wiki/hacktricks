@@ -249,6 +249,8 @@ Bash isiyoingiliana husoma **`BASH_ENV`**; shell za POSIX zinazoingiliana husoma
 macos-bash-applications-injection.md
 {{#endref}}
 
+Ikiwa huduma yenye mapendeleo itaingiza njia ya tukio la mfumo wa faili kwenye amri ya ganda, angalia [njia za mfumo wa faili zinazopitishwa kwenye ganda la root](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Hili ni tofauti na uingizaji wa maudhui kwenye faili za uanzishaji wa ganda.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Kuingiza amri za Shell kupitia stdin
 
 Kuanzisha `/bin/zsh -s` husababisha shell kusoma programu kutoka kwenye ingizo la kawaida. Kwa hiyo, kipakua kinachonakili hati iliyopangwa isiyoaminika hadi kwenye stdin ya mchakato tanzu bila kuichanganua kwanza hugeuza hati nzima kuwa msimbo chanzo wa shell. Kipakiaji kimoja kilichoonekana kilipitisha faili ya umma ya iCalendar kupitia bomba lisilo na jina, mstari kwa mstari. Metadata ya kalenda ilishindwa kutekelezwa kama amri, lakini zsh iliendelea hadi ilipofikia mistari inayoweza kutekelezwa iliyowekwa baada ya `DESCRIPTION:`. Mistari hiyo ilipakua na kuzindua kifurushi kilichofuata cha programu. Aina ya maudhui iliyotarajiwa ya chombo hicho na upangishaji wake unaoaminika havikukifanya kiwe salama; mpaka hatari ulikuwa kupeleka baiti zake kwa kitafsiri.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ Katika [**chapisho hili la blogu**](https://knight.sc/reverse%20engineering/2019
 
 Kumbuka kuwa ili kuita chaguo hilo la kukokotoa, lazima uwe na **uid ileile** na ile inayoendesha mchakato, au uwe **root** (na hurejesha maelezo kuhusu mchakato, si njia ya kudunga msimbo).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
@@ -364,5 +366,4 @@ Kumbuka kuwa ili kuita chaguo hilo la kukokotoa, lazima uwe na **uid ileile** na
 - [3] [Metnew - Kwa nini programu za Electron haziwezi kuhifadhi siri zako kwa usiri: chaguo la --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
 - [4] [Scott Knight - Kutambua mabadiliko ya kazi](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - Toleo jipya la mwizi wa macOS MacSync linalenga wapenda sarafu za kripto na wasanidi programu](https://securelist.com/macsync-new-version/121383/)
-- [6] [Mstari wa amri na mazingira ya Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}
+- [6] [Mstari wa amri wa Python na mazingira — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
