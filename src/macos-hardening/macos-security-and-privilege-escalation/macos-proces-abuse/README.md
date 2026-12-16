@@ -249,6 +249,8 @@ Bash không tương tác đọc **`BASH_ENV`**; các shell POSIX tương tác đ
 macos-bash-applications-injection.md
 {{#endref}}
 
+Nếu một dịch vụ có đặc quyền chèn đường dẫn sự kiện hệ thống tệp vào lệnh shell, hãy xem [đường dẫn hệ thống tệp được truyền cho shell root](../macos-privilege-escalation.md#filesystem-paths-passed-to-a-root-shell). Điều này khác với việc chèn mã vào tệp khởi động shell.
+
 ### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Nhúng lệnh Shell vào stdin
 
 Khởi chạy `/bin/zsh -s` khiến shell đọc chương trình từ đầu vào chuẩn. Do đó, nếu trình tải xuống chép một tài liệu có cấu trúc không đáng tin cậy vào stdin của tiến trình con mà không phân tích tài liệu trước, toàn bộ tài liệu sẽ trở thành mã nguồn shell. Một trình tải được ghi nhận đã truyền từng dòng của một tệp iCalendar công khai qua một đường ống ẩn danh. Siêu dữ liệu lịch không chạy được dưới dạng lệnh, nhưng zsh tiếp tục cho đến khi gặp các dòng có thể thực thi được đặt sau `DESCRIPTION:`. Các dòng đó tải xuống và khởi chạy gói ứng dụng tiếp theo. Loại nội dung dự kiến của dữ liệu và nơi lưu trữ đáng tin cậy không khiến cách làm này an toàn; ranh giới nguy hiểm nằm ở việc chuyển các byte của nó cho một trình thông dịch.<sup>[[5]](#references)</sup>
@@ -355,7 +357,7 @@ Trong [**bài viết blog này**](https://knight.sc/reverse%20engineering/2019/0
 
 Lưu ý rằng để gọi hàm này, bạn cần có **cùng UID** với người dùng đang chạy tiến trình đó hoặc là **root** (hàm này trả về thông tin về tiến trình, chứ không cung cấp cách tiêm mã).
 
-
+{{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
@@ -365,4 +367,3 @@ Lưu ý rằng để gọi hàm này, bạn cần có **cùng UID** với ngư�
 - [4] [Scott Knight - Phát hiện các sửa đổi tác vụ](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
 - [5] [Kaspersky Securelist - Phiên bản mới của phần mềm đánh cắp dữ liệu MacSync trên macOS nhắm đến những người đam mê tiền mã hóa và nhà phát triển](https://securelist.com/macsync-new-version/121383/)
 - [6] [Dòng lệnh và môi trường Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
-{{#include ../../../banners/hacktricks-training.md}}

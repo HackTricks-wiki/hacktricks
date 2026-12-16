@@ -291,6 +291,23 @@ done
 
 Để biết thêm chi tiết về các lỗi trong cơ chế ủy quyền của helper, hãy xem [trang này](macos-proces-abuse/macos-ipc-inter-process-communication/macos-xpc/macos-xpc-authorization.md).
 
+### <span class="translation-source-anchor" id="filesystem-paths-passed-to-a-root-shell"></span>Đường dẫn hệ thống tệp được truyền vào shell chạy với quyền root
+
+Một tác nhân giám sát tệp có đặc quyền có thể biến việc tạo tệp thông thường thành thực thi mã nếu định dạng đường dẫn `srcFile` hoặc `trgfile` của sự kiện thành một lệnh rồi chạy lệnh đó bằng `NSTask` dưới dạng `/bin/bash -c`. Trong các phiên bản tác nhân Proofpoint ITM cho macOS được báo cáo là 4.4.3.148–5.0.1, dịch vụ FAM chạy quyền root đã làm điều này khi OneDrive Known Folder Move (KFM) báo có thay đổi trong thư mục `~/Documents` hoặc `~/Desktop` được quản lý. Đặt đường dẫn trong dấu ngoặc kép **không** bảo vệ được nó: Bash vẫn đánh giá `$(...)` và dấu huyền bên trong dấu ngoặc kép.<sup>[[11]](#references)</sup>
+
+Để thử nghiệm được cấp phép, hãy xác nhận FAM chạy với quyền root và nhận sự kiện từ một thư mục do OneDrive KFM quản lý. Tên tệp được kiểm soát phải chứa nguyên văn cú pháp shell, không thực thi cú pháp đó trong shell tạo tệp. Tên tệp không thể chứa `/`, vì vậy không thể dùng một phép thay thế có chứa đường dẫn làm tên tệp đơn lẻ. Hãy xác minh danh tính hiệu lực của dịch vụ thay vì suy luận từ quyền sở hữu của tệp dấu mốc.<sup>[[11]](#references)</sup>
+
+**Phép thăm dò tên tệp không hoạt động:** Ví dụ bên dưới không tạo được tệp mong muốn. `/` trong phép thay thế nguyên văn được xem là dấu phân cách đường dẫn, không phải một phần của tên tệp, vì vậy thao tác đọc cuối cùng không thể xác nhận việc thực thi với quyền root.<sup>[[11]](#references)</sup>
+
+```bash
+touch "$HOME/Documents/"'$(id > /tmp/fam-root-proof)'
+cat /tmp/fam-root-proof
+```
+
+Lỗi tương tự khi chuyển đường dẫn thành lệnh shell cũng xảy ra trong quá trình kiểm tra nhãn Microsoft Information Protection (MIP) trên các tệp `.docx`, `.xlsx` và `.pptx`: `OITMIPLabels.initWithFile:` tạo lệnh shell cho `/usr/bin/file`, trong khi `getXMLFromDoc:` tạo lệnh cho `unzip -p` và `docProps/custom.xml`. Đây là **một cách kích hoạt khác của cùng lỗ hổng chèn lệnh**, không phải một cơ chế khai thác riêng; hãy xác nhận tính năng xử lý nhãn thực sự xử lý tệp được kiểm soát trước khi thử nghiệm.<sup>[[11]](#references)</sup>
+
+Để rà soát nhị phân, hãy kiểm tra các vị trí gọi `NSTask setLaunchPath:` trong tác nhân Mach-O ARM64, lần theo các chỗ sử dụng chuỗi `/bin/bash` và truy vết các đối số `NSString stringWithFormat:` về các đường dẫn sự kiện hệ thống tệp hoặc tài liệu. Dùng `fs_usage` để đối chiếu thời điểm tạo tệp, chuyển giao FileProvider và xử lý của dịch vụ. Các phương thức được báo cáo có chung cách khởi chạy shell; xem [kiểm tra ứng dụng macOS](macos-apps-inspecting-debugging-and-fuzzing/index.html#fs_usage) để biết các kiến thức cơ bản về truy vết.<sup>[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="packagekit-script-environment-inheritance-cve-2024-27822"></span>Kế thừa môi trường tập lệnh PackageKit (CVE-2024-27822)
 
 Cho đến khi Apple khắc phục lỗi này trong **Sonoma 14.5**, **Ventura 13.6.7** và **Monterey 12.7.5**, các lượt cài đặt do người dùng khởi chạy thông qua **`Installer.app`** / **`PackageKit.framework`** có thể thực thi **tập lệnh PKG với quyền root trong môi trường của người dùng hiện tại**. Điều đó có nghĩa là một gói sử dụng **`#!/bin/zsh`** sẽ tải **`~/.zshenv`** của kẻ tấn công và chạy tệp đó với quyền **root** khi nạn nhân cài đặt gói.<sup>[[3]](#references)</sup>
@@ -406,8 +423,6 @@ macos-security-protections/macos-tcc/macos-tcc-bypasses/README.md
 macos-files-folders-and-binaries/macos-sensitive-locations.md
 {{#endref}}
 
-
-
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
@@ -422,3 +437,4 @@ macos-files-folders-and-binaries/macos-sensitive-locations.md
 - [8] [LPE trên macOS thông qua thư mục .localized](https://theevilbit.github.io/posts/localized/)
 - [9] [Jamf Threat Labs - PamStealer: mã độc macOS giả dạng ứng dụng quản lý bảng tạm](https://www.jamf.com/blog/pamstealer-macos-infostealer-applescript-rust/)
 - [10] [Kaspersky Securelist - MacSync được soi xét kỹ lưỡng](https://securelist.com/macsync-new-version/121383/)
+- [11] [Bishop Fox - Chèn lệnh root macOS qua FAM trong Proofpoint ITM](https://bishopfox.com/blog/proofpoint-itm-4-4-3-148-5-0-1)
