@@ -469,8 +469,6 @@
     --searchresults-li-bg: hsl(0, 0%, 11%);
     --search-mark-bg: #a2cff5;
 
-    --sponsor-fg: var(--fg);
-
     --color-scheme: dark;
 
     /* Same as `--icons` */
@@ -554,8 +552,6 @@
     --searchresults-border-color: #888;
     --searchresults-li-bg: #e4f2fe;
     --search-mark-bg: #a2cff5;
-
-    --sponsor-fg: var(--fg);
 
     --color-scheme: light;
 

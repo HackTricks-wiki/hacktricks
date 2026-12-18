@@ -15,13 +15,11 @@ command = "python3 ./hacktricks-preprocessor.py"
 env = "prod"
 
 [output.html]
-additional-css = ["theme/tabs.css", "theme/pagetoc.css", "theme/discount.css"]
+additional-css = ["theme/tabs.css", "theme/pagetoc.css"]
 additional-js = [
     "theme/tabs.js",
     "theme/pagetoc.js",
     "theme/ht_searcher.js",
-    "theme/sponsor.js",
-    "theme/discount.js",
     "theme/motion.js"
 ]
 no-section-label = true

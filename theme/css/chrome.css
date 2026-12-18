@@ -1583,12 +1583,6 @@ figure, figcaption{
     text-align: center;
 }
 
-.sponsor-logo img,
-#hacktricks-friends ~ h3 + figure img {
-    max-height: 100px;
-    width: auto;
-}
-
 li.chapter-item a.external-link::after {
     content: "↗";
     font-family: inherit;
