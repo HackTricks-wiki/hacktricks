@@ -71,8 +71,7 @@ body {
 
 html.motion-paused .bg-animation,
 html.motion-paused .grid-overlay,
-html.motion-paused .particle,
-html.motion-paused #ht-ai-btn {
+html.motion-paused .particle {
     animation-play-state: paused !important;
 }
 
@@ -82,15 +81,8 @@ html.motion-reduced .particles {
     display: none !important;
 }
 
-html.motion-reduced .particle,
-html.motion-reduced #ht-ai-btn {
+html.motion-reduced .particle {
     animation: none !important;
-}
-
-html.motion-reduced #ht-ai-btn {
-    background: linear-gradient(45deg, #b31328, #d42d3f) !important;
-    background-size: auto !important;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,15 +92,8 @@ html.motion-reduced #ht-ai-btn {
         display: none !important;
     }
 
-    .particle,
-    #ht-ai-btn {
+    .particle {
         animation: none !important;
-    }
-
-    #ht-ai-btn {
-        background: linear-gradient(45deg, #b31328, #d42d3f) !important;
-        background-size: auto !important;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3) !important;
     }
 }
 

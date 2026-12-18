@@ -305,35 +305,6 @@
     --admonition-caution-bg: hsl(28, 42%, 19%);
     --admonition-caution-border: hsl(28, 42%, 30%);
     --admonition-caution-accent: #ffb25b;
-    --ht-ai-panel-bg: hsl(220, 22%, 12%);
-    --ht-ai-panel-fg: #e9edf3;
-    --ht-ai-header-bg: hsl(220, 24%, 14%);
-    --ht-ai-border: hsl(220, 18%, 24%);
-    --ht-ai-chat-bg: hsl(220, 22%, 11%);
-    --ht-ai-input-bg: hsl(220, 24%, 12%);
-    --ht-ai-field-bg: hsl(220, 18%, 16%);
-    --ht-ai-muted: #aab3c2;
-    --ht-ai-accent: #ff6b6b;
-    --ht-ai-accent-fg: #1a0d0d;
-    --ht-ai-user-bg: #ff6b6b;
-    --ht-ai-user-fg: #1a0d0d;
-    --ht-ai-bot-bg: hsl(220, 16%, 18%);
-    --ht-ai-bot-fg: #e6edf6;
-    --ht-ai-context-bg: hsl(220, 14%, 20%);
-    --ht-ai-context-fg: #cbd5e1;
-    --ht-ai-fab-bg: linear-gradient(135deg, #ff6b6b, #ffb25b, #6bb2ff);
-    --ht-ai-fab-fg: #0b0f16;
-    --ht-ai-fab-border: rgba(255, 255, 255, 0.12);
-    --ht-ai-tooltip-bg: hsl(220, 18%, 18%);
-    --ht-ai-tooltip-fg: #f1f5f9;
-    --ht-ai-shadow: rgba(0, 0, 0, 0.45);
-    --ht-ai-overlay-bg: rgba(8, 12, 18, 0.6);
-    --ht-ai-resizer-bg: rgba(255, 255, 255, 0.06);
-    --ht-ai-resizer-border: rgba(255, 255, 255, 0.12);
-    --ht-ai-resizer-bg-hover: rgba(255, 255, 255, 0.12);
-    --ht-ai-resizer-border-hover: rgba(255, 255, 255, 0.22);
-    --ht-ai-resizer-bg-active: rgba(255, 255, 255, 0.2);
-    --ht-ai-resizer-handle: rgba(255, 255, 255, 0.35);
 }
 
 .hacktricks-light {
@@ -353,35 +324,6 @@
     --admonition-caution-bg: hsl(28, 100%, 92%);
     --admonition-caution-border: hsl(28, 80%, 78%);
     --admonition-caution-accent: #b85c00;
-    --ht-ai-panel-bg: hsl(210, 40%, 98%);
-    --ht-ai-panel-fg: #111827;
-    --ht-ai-header-bg: hsl(210, 50%, 96%);
-    --ht-ai-border: hsl(210, 30%, 86%);
-    --ht-ai-chat-bg: #ffffff;
-    --ht-ai-input-bg: hsl(210, 40%, 96%);
-    --ht-ai-field-bg: #ffffff;
-    --ht-ai-muted: #6b7280;
-    --ht-ai-accent: #496dff;
-    --ht-ai-accent-fg: #ffffff;
-    --ht-ai-user-bg: #496dff;
-    --ht-ai-user-fg: #ffffff;
-    --ht-ai-bot-bg: hsl(210, 30%, 94%);
-    --ht-ai-bot-fg: #111827;
-    --ht-ai-context-bg: hsl(210, 30%, 92%);
-    --ht-ai-context-fg: #334155;
-    --ht-ai-fab-bg: linear-gradient(135deg, #496dff, #9a6a00, #ff6b6b);
-    --ht-ai-fab-fg: #ffffff;
-    --ht-ai-fab-border: rgba(0, 0, 0, 0.08);
-    --ht-ai-tooltip-bg: #111827;
-    --ht-ai-tooltip-fg: #ffffff;
-    --ht-ai-shadow: rgba(14, 24, 36, 0.18);
-    --ht-ai-overlay-bg: rgba(15, 23, 42, 0.35);
-    --ht-ai-resizer-bg: rgba(0, 0, 0, 0.06);
-    --ht-ai-resizer-border: rgba(0, 0, 0, 0.12);
-    --ht-ai-resizer-bg-hover: rgba(0, 0, 0, 0.12);
-    --ht-ai-resizer-border-hover: rgba(0, 0, 0, 0.22);
-    --ht-ai-resizer-bg-active: rgba(0, 0, 0, 0.2);
-    --ht-ai-resizer-handle: rgba(0, 0, 0, 0.35);
 }
 
 .rust {
@@ -527,8 +469,6 @@
     --searchresults-li-bg: hsl(0, 0%, 11%);
     --search-mark-bg: #a2cff5;
 
-    --sponsor-fg: var(--fg);
-
     --color-scheme: dark;
 
     /* Same as `--icons` */
@@ -612,8 +552,6 @@
     --searchresults-border-color: #888;
     --searchresults-li-bg: #e4f2fe;
     --search-mark-bg: #a2cff5;
-
-    --sponsor-fg: var(--fg);
 
     --color-scheme: light;
 
