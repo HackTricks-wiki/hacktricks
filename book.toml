@@ -22,8 +22,7 @@ additional-js = [
     "theme/ht_searcher.js",
     "theme/sponsor.js",
     "theme/discount.js",
-    "theme/motion.js",
-    "theme/ai.js"
+    "theme/motion.js"
 ]
 no-section-label = true
 preferred-dark-theme = "hacktricks-dark"
