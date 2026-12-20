@@ -22,7 +22,6 @@
   - [Εξειδικευμένα ερωτήματα αναζήτησης και διαρροές στο Github](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Δοκιμές διείσδυσης δικτύου](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [Ασφάλεια DDS/RTPS και πλαστοπροσωπία υπηρεσιών](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [Επιθέσεις EIGRP](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [Επιθέσεις GLBP και HSRP](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [Παράκαμψη IDS και IPS](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Δοκιμές διείσδυσης σε υπηρεσίες δικτύου
 
 - [4222 Δοκιμές διείσδυσης στο Nats](network-services-pentesting/4222-pentesting-nats.md)
+- [Ανακάλυψη DDS/RTPS και πλαστοπροσωπία υπηρεσίας](network-services-pentesting/dds-rtps-security.md)
 - [Δοκιμές διείσδυσης στο JDWP - Πρωτόκολλο αποσφαλμάτωσης Java μέσω ενσύρματης σύνδεσης](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Δοκιμές διείσδυσης σε εκτυπωτές$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [Δοκιμές διείσδυσης στο SAP](network-services-pentesting/pentesting-sap.md)

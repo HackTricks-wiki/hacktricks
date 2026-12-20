@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+Για το βήμα αποκρυπτογράφησης υλικολογισμικού σε μια αλυσίδα πρόσβασης σε υπηρεσία DDS/RTPS, δείτε [το σύνθετο pivot Unitree UPK](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access).
 
 ## <span class="translation-source-anchor" id="introduction"></span>**Εισαγωγή**
 
