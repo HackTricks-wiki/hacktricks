@@ -46,6 +46,7 @@ Bu, canlı bir sistemde güvenli bir kavram kanıtı değil, fiziksel süreç ka
 
 Protokole özgü test bölümleri Ağ Hizmetleri'nde yer alır; bu OT değerlendirme genel bakışını hizmet kontrollerinin yerine koymak yerine, hedefte gözlemlenen protokolü seçin:
 
+- [DDS/RTPS keşfi ve hizmet kimliğine bürünme](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface), robotik ve diğer gerçek zamanlı sistemlerde katılımcı, konu ve hizmet ağ geçidi güven sınırlarını kapsar.
 - [Modbus (TCP ve seri çeşitleri)](../network-services-pentesting/pentesting-modbus.md), işlev kodlarını ve yazmaç erişimini ele alır.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md), MMS hizmetini ve ilgili GOOSE/SV trafiğini ele alır.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md), hizmet numaralandırmasını ve kontrol noktalarını ele alır.

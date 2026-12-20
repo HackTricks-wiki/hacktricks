@@ -22,7 +22,6 @@
   - [Github Dorkları ve Sızıntıları](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Ağ Sızma Testi](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [DDS/RTPS Güvenliği ve Hizmet Taklidi](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [EIGRP Saldırıları](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [GLBP ve HSRP Saldırıları](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [IDS ve IPS Atlatma](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Ağ Hizmetleri Sızma Testi
 
 - [4222 NATS Sızma Testi](network-services-pentesting/4222-pentesting-nats.md)
+- [DDS/RTPS Keşfi ve Hizmet Taklidi](network-services-pentesting/dds-rtps-security.md)
 - [JDWP - Java Debug Wire Protocol Sızma Testi](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Yazıcı Sızma Testi$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [SAP Sızma Testi](network-services-pentesting/pentesting-sap.md)

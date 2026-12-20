@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+Bir DDS/RTPS hizmet erişim zincirindeki donanım yazılımı şifre çözme adımı için [Unitree UPK birleşik pivotuna](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access) bakın.
 
 ## <span class="translation-source-anchor" id="introduction"></span>**Giriş**
 
