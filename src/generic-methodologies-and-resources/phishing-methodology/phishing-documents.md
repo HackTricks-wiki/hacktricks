@@ -70,6 +70,20 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` avec des fragments de charge utile dans les cellules
+
+Une macro `.xlsm` peut conserver un exécutable encodé dans les cellules d’une feuille de calcul plutôt que dans le code source VBA. Dans l’exemple rapporté, `Workbook_Open` appelle une routine qui concatène le contenu Base64 à partir de `Sheets("Sheet 1").Range("D11")` vers le bas jusqu’à une cellule vide, le décode, l’écrit sous `%ProgramData%`, puis le lance. La macro doit être activée ou autorisée à s’exécuter automatiquement ; l’extrait montre uniquement la reconstitution à partir des cellules, et non les fonctions auxiliaires de décodage et d’écriture de fichier.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+La routine signalée écrit le fichier et le lance uniquement lorsque `Dir(payload) = ""`. Si ce chemin existe déjà, elle ignore ces deux actions lors des ouvertures suivantes.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Supprimer manuellement les métadonnées
 
 Accédez à **Fichier > Informations > Inspecter le document > Inspecter le document** pour ouvrir l’Inspecteur de document. Cliquez sur **Inspecter** , puis sur **Tout supprimer** à côté de **Propriétés du document et informations personnelles**.
@@ -437,5 +451,6 @@ Consultez la page sur les **emplacements permettant de voler des identifiants NT
 - [13] [Microsoft Learn - commande ftp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - Type d’action personnalisée 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn - Options de traitement du retour des actions personnalisées](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn - Options de traitement des valeurs de retour des actions personnalisées](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - Gorbag : des orcs à la frontière (livre blanc)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - Gorbag : des orcs à la frontière, collecte de renseignements en Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
