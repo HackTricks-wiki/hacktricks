@@ -3,6 +3,7 @@
   "segment_outputs": {
     "src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md": "8cbfb1f99f5a0f77f6a7b7e279c0d01c1a08318b",
     "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "fdab220b0abe8899e067bb1731424e903d61b481",
+    "src/AI/AI-Prompts.md": "73f186d0470831aadef8b799afa66305548d523e",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "940f52980207c8d2f9f04cbdf8b5603ba9f5dd41",
     "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "748a8cadbd4497379f277e4e229a7c57cbeee1da",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "b9ae48e4b4fd7e541e0c40cd197c58f756fb05e3",
@@ -186,7 +187,7 @@
     "src/AI/AI-Model-Data-Preparation-and-Evaluation.md": "146af88bbc02d24c46822b146e89b8d612c5390d",
     "src/AI/AI-Model-Tools-and-Platforms.md": "78b84addeea7eab11c58ca45106515b5191eaf2c",
     "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
-    "src/AI/AI-Prompts.md": "850900eddbd58bd19af017b62488d3369c92ac67",
+    "src/AI/AI-Prompts.md": "dbfbf7161315fff584e7c908b867212a137369e9",
     "src/AI/AI-Reinforcement-Learning-Algorithms.md": "efad8d208faaa047170ae1d9a1387246445a26db",
     "src/AI/AI-Risk-Frameworks.md": "952c2b5550e61743a1f46dee27757fe9add78b82",
     "src/AI/AI-Supervised-Learning-Algorithms.md": "38f08759a5aed06421cfb5c1136541da183c9012",

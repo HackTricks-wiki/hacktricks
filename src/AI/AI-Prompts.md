@@ -580,6 +580,7 @@ Một tình huống thực tế công khai tiêu biểu là **SearchLeak** trong
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Bộ dữ liệu mở theo giấy phép CC BY 4.0 (JSON/CSV, DOI Zenodo `10.5281/zenodo.24054569`) bao gồm 52 kỹ thuật tiêm lệnh đã được ghi nhận, các CVE về LLM/MCP được NVD xác minh và các sự cố (API JSON: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Vượt qua WAF cho lời nhắc
 
