@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` con frammenti del payload nelle celle
+
+Una macro `.xlsm` può conservare un eseguibile codificato nelle celle del foglio di lavoro anziché nel codice sorgente VBA. Nell'esempio riportato, `Workbook_Open` chiama una routine che concatena i dati Base64 a partire da `Sheets("Sheet 1").Range("D11")` e proseguendo verso il basso fino a una cella vuota, li decodifica, li scrive in `%ProgramData%` e li avvia. La macro deve essere abilitata o autorizzata a essere eseguita automaticamente; l'estratto mostra solo la ricostruzione dei dati dalle celle, non le routine helper per la decodifica e la scrittura dei file.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+La routine riportata scrive e avvia il file solo quando `Dir(payload) = ""`. Se il percorso esiste già, alle aperture successive salta entrambe le operazioni.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Rimuovere manualmente i metadati
 
-Vai a **File > Informazioni > Verifica documento > Verifica documento** per aprire Verifica documento. Fai clic su **Verifica** , quindi su **Rimuovi tutto** accanto a **Proprietà del documento e informazioni personali**.
+Vai a **File > Info > Ispeziona documento > Ispeziona documento** per aprire lo strumento di controllo del documento. Fai clic su **Controlla** e poi su **Rimuovi tutto** accanto a **Proprietà del documento e informazioni personali**.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Estensione DOC
 
@@ -437,5 +451,6 @@ Consulta la pagina sui **luoghi in cui sottrarre credenziali NTLM**:
 - [13] [Microsoft Learn - comando ftp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - Tipo di azione personalizzata 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn - Opzioni di elaborazione del valore restituito delle azioni personalizzate](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn - Opzioni di elaborazione dei valori restituiti delle azioni personalizzate](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - Gorbag: gli orchi al confine (white paper)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [Ricerca ESET - Gorbag: gli orchi al confine raccolgono informazioni di intelligence dall'Ucraina](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
