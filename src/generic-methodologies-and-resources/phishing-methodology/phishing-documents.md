@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` với các mảnh dữ liệu tải trọng trong ô
+
+Macro `.xlsm` có thể lưu tệp thực thi đã mã hóa trong các ô của trang tính thay vì trong mã nguồn VBA. Trong ví dụ được báo cáo, `Workbook_Open` gọi một thủ tục nối chuỗi Base64 từ `Sheets("Sheet 1").Range("D11")` trở xuống cho đến ô trống, giải mã chuỗi, ghi tệp vào `%ProgramData%`, rồi khởi chạy tệp. Macro phải được bật hoặc được phép tự động chạy; đoạn trích chỉ cho thấy việc ghép lại dữ liệu từ các ô, chứ không có các hàm giải mã và ghi tệp.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Quy trình được báo cáo chỉ ghi và khởi chạy tệp khi `Dir(payload) = ""`. Nếu đường dẫn đó đã tồn tại, quy trình sẽ bỏ qua cả hai thao tác trong những lần mở tiếp theo.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Xóa siêu dữ liệu theo cách thủ công
 
-Đi tới **Tệp > Thông tin > Kiểm tra tài liệu > Kiểm tra tài liệu** để mở Trình kiểm tra tài liệu. Nhấp vào **Kiểm tra** , sau đó nhấp vào **Xóa tất cả** bên cạnh **Thuộc tính tài liệu và thông tin cá nhân**.
+Đi tới **Tệp > Thông tin > Kiểm tra Tài liệu > Kiểm tra Tài liệu** để mở Trình kiểm tra Tài liệu. Nhấp vào **Kiểm tra** , sau đó nhấp vào **Xóa tất cả** bên cạnh **Thuộc tính Tài liệu và Thông tin Cá nhân**.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Phần mở rộng Doc
 
@@ -437,5 +451,6 @@ Xem trang về **các cách đánh cắp thông tin đăng nhập NTLM**:
 - [13] [Microsoft Learn - lệnh ftp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - Loại hành động tùy chỉnh 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn - Tùy chọn xử lý giá trị trả về của hành động tùy chỉnh](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn - Các tùy chọn xử lý giá trị trả về của hành động tùy chỉnh](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - Gorbag: Orcs at the border (báo cáo chuyên đề)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [Nghiên cứu của ESET - Gorbag: Orcs at the border thu thập thông tin tình báo từ Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
