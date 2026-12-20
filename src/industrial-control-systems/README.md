@@ -46,6 +46,7 @@ Dit is ’n gevaar vir die fisiese proses, nie ’n veilige bewys-van-konsep op 
 
 Die hoofstukke oor protokolspesifieke toetsing is onder Netwerkdienste; kies die protokol wat op die teiken waargeneem is, eerder as om hierdie oorsig van OT-assesserings as ’n plaasvervanger vir die dienstoetse daarvan te gebruik:
 
+- [DDS/RTPS-ontdekking en diensnabootsing](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) dek die vertrouensgrense van deelnemers, onderwerpe en dienspoorte in robotika en ander intydse stelsels.
 - [Modbus (TCP- en seriële variante)](../network-services-pentesting/pentesting-modbus.md) dek funksiekodes en registertoegang.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) dek die MMS-diens en verwante GOOSE/SV-verkeer.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) dek diensenumerasie en beheerpunte.

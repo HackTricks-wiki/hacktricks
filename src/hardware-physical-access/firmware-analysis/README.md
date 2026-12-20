@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+Vir die firmware-dekripsiestap in ’n DDS/RTPS-dienstoegangsketting, sien [die Unitree UPK-saamgestelde spilpunt](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access).
 
 ## <span class="translation-source-anchor" id="introduction"></span>**Inleiding**
 

@@ -22,7 +22,6 @@
   - [GitHub-dorks en -lekkasies](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Netwerkpenetrasietoetsing](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [DDS/RTPS-sekuriteit en diensnabootsing](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [EIGRP-aanvalle](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [GLBP- en HSRP-aanvalle](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [Ontduiking van IDS en IPS](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Penetrasietoetsing van netwerkdienste
 
 - [4222 Penetrasietoetsing van Nats](network-services-pentesting/4222-pentesting-nats.md)
+- [DDS/RTPS-ontdekking en diensnabootsing](network-services-pentesting/dds-rtps-security.md)
 - [Penetrasietoetsing van JDWP – Java-ontfoutdraadprotokol](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Penetrasietoetsing van drukkers$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [Penetrasietoetsing van SAP](network-services-pentesting/pentesting-sap.md)
