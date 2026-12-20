@@ -72,7 +72,7 @@ proc.Create "powershell <beacon line generated>
 
 #### Excel `Workbook_Open` with payload fragments in cells
 
-An `.xlsm` can keep the executable as Base64 fragments in worksheet cells instead of in the VBA source. In an observed dropper, `Workbook_Open` calls a routine that reads `Sheets("Sheet 1").Range("D11")` and successive rows until an empty cell, decodes the concatenated string, writes the executable under `%ProgramData%`, and launches it. This requires the macro to run; the fragment below shows only the cell-reconstruction step, not the decoding and file-writing helpers.<sup>[[17]](#references)[[18]](#references)</sup>
+An `.xlsm` macro can keep an encoded executable in worksheet cells rather than in the VBA source. In the reported example, `Workbook_Open` calls a routine that concatenates Base64 from `Sheets("Sheet 1").Range("D11")` downward until an empty cell, decodes it, writes it under `%ProgramData%`, and launches it. The macro must be enabled or allowed to run automatically; the excerpt shows only cell reconstruction, not the decoding and file-writing helpers.<sup>[[17]](#references)[[18]](#references)</sup>
 
 ```vba
 Set payload_range = Sheets("Sheet 1").Range("D11")
@@ -82,11 +82,11 @@ Do While payload_range.Value <> ""
 Loop
 ```
 
-The observed routine checks `Dir(payload) = ""` before writing and running the output file. If that file already exists, reopening the workbook does not launch it again.<sup>[[17]](#references)</sup>
+The reported routine writes and launches the file only when `Dir(payload) = ""`. If that path already exists, it skips both actions on subsequent opens.<sup>[[17]](#references)</sup>
 
 #### Manually remove metadata
 
-Fo to **File > Info > Inspect Document > Inspect Document**, which will bring up the Document Inspector. Click **Inspect** and then **Remove All** next to **Document Properties and Personal Information**.
+Go to **File > Info > Inspect Document > Inspect Document**, which will bring up the Document Inspector. Click **Inspect** and then **Remove All** next to **Document Properties and Personal Information**.
 
 #### Doc Extension
 
@@ -454,4 +454,3 @@ Check the page about **places to steal NTLM creds**:
 - [16] [Microsoft Learn - Custom Action Return Processing Options](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Orcs at the border (white paper)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Gorbag: Orcs at the border harvesting intelligence from Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
-{{#include ../../banners/hacktricks-training.md}}
