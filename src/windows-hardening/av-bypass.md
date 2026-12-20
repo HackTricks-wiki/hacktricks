@@ -369,6 +369,23 @@ Try{#Ams1 bypass technic nº 2
 
 此外，还有许多其他技术可用于通过 PowerShell 绕过 AMSI；请查看[**此页面**](basic-powershell-for-pentesters/index.html#amsi-bypass)和[**此代码库**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell)，了解更多信息。
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>通过不匹配的 AST 节点进行 PowerShell ScriptBlock 伪装
+
+PowerShell `ScriptBlockAst` 可以将一个已解析代码块的**源范围**与另一个代码块的**可执行 `EndBlock`** 组合起来。<sup>[[58]](#references)[[59]](#references)</sup> AMSI 和脚本块日志记录可能会收到 良性源范围，而 PowerShell 编译替换后的语句。<sup>[[58]](#references)</sup>与上述 `amsi.dll` 补丁不同，这种方法不会修改 AMSI。<sup>[[58]](#references)</sup>这种不匹配仅适用于特制的脚本块， 而不适用于进程中后续运行的脚本。<sup>[[58]](#references)</sup>
+
+下面这个无害示例构造了这种不匹配并调用结果。源范围显示 `Hello`；复制来的结束块却运行 `World`。<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+已发布的 PowerShell 代码片段会构造 `$sb`，但**不会**调用它；要在这个独立示例中展示这种不匹配，需要使用 `& $sb`。其中未使用的 `System.Net.WebClient` 初始化并不属于 AST 机制。<sup>[[59]](#references)[[60]](#references)</sup>脚本块日志记录可能会记录误导性文本， 但模块日志记录仍可能暴露实际运行的命令。<sup>[[58]](#references)[[60]](#references)</sup>这并不能完全绕过日志记录。单独的[PowerShell 模块和 cmdlet 解析示例](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions)有不同的前提条件。
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>AMSI COM 扫描指针重定向，而非修补 `AmsiScanBuffer`
 
 另一种进程本地绕过方式不会改动 `AmsiScanBuffer` 入口点。据报告，在 64 位 .NET 加载器中，会通过 CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec` 创建一个 AMSI COM 对象；`Marshal.GetIUnknownForObject()` 会返回接口指针，其偏移 `0x18` 处的虚函数表槽位被用作扫描调用目标。加载器使用一段简短的 x64 存根代码修补 `Console.Clear()` 的原生指针，通过 `VirtualProtect()` 将该虚函数表项改为指向存根代码，随后恢复原始页面保护属性。这要求指针宽度为 64 位且 COM 布局符合预期；这并非适用于任意 AMSI 接口或版本的通用偏移量。较早观察到的阶段包括[已签名的 AppDomainManager 旁加载](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget)和 [RESX 反序列化](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml)。<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [tprtdll-Injection 概述与导出项清单](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Trusted-twin 自注入 PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Trusted-twin 跨进程注入 PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [ScriptBlock 偷渡研究论文](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [BC-SECURITY ScriptBlock Smuggling PowerShell 概念验证](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [iPurple ScriptBlock Smuggling 技术分析](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
