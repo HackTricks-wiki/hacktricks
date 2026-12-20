@@ -46,6 +46,7 @@ Esto representa un peligro para el proceso físico, no una prueba de concepto se
 
 Los capítulos de pruebas específicas de cada protocolo se encuentran en Servicios de red; elija el protocolo observado en el objetivo en lugar de tratar este resumen de evaluación de OT como sustituto de las comprobaciones de sus servicios:
 
+- [El descubrimiento y la suplantación de servicios de DDS/RTPS](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) abarcan los límites de confianza de participantes, temas y puertas de enlace de servicios en robótica y otros sistemas en tiempo real.
 - [Modbus (variantes TCP y serie)](../network-services-pentesting/pentesting-modbus.md) abarca los códigos de función y el acceso a registros.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) abarca el servicio MMS y el tráfico GOOSE/SV relacionado.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) abarca la enumeración de servicios y los puntos de control.
