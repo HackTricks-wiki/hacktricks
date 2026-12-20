@@ -22,7 +22,6 @@
   - [GitHub Dorks 与泄露](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [网络渗透测试](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [DDS/RTPS 安全与服务冒充](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [EIGRP 攻击](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [GLBP 与 HSRP 攻击](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [IDS 与 IPS 规避](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 网络服务渗透测试
 
 - [4222 NATS 渗透测试](network-services-pentesting/4222-pentesting-nats.md)
+- [DDS/RTPS 发现与服务冒充](network-services-pentesting/dds-rtps-security.md)
 - [JDWP 渗透测试 - Java 调试线路协议](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [打印机渗透测试$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [SAP 渗透测试](network-services-pentesting/pentesting-sap.md)

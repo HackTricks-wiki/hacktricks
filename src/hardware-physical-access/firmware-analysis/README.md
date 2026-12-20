@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+有关 DDS/RTPS 服务访问链中的固件解密步骤，请参阅[Unitree UPK 复合枢轴](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access)。
 
 ## <span class="translation-source-anchor" id="introduction"></span>**简介**
 

@@ -46,6 +46,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 
 针对特定协议的测试章节位于“网络服务”中；请根据目标上观察到的协议选择相应章节，不要将本 OT 评估概览当作其服务检查的替代品：
 
+- [DDS/RTPS 发现与服务冒充](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface)涵盖机器人及其他实时系统中的参与者、主题和服务网关信任边界。
 - [Modbus（TCP 和串行变体）](../network-services-pentesting/pentesting-modbus.md)介绍功能码和寄存器访问。
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md)介绍 MMS 服务及相关 GOOSE/SV 流量。
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md)介绍服务枚举和控制点。
