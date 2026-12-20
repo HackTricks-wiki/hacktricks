@@ -369,6 +369,23 @@ Kỹ thuật này ban đầu được phát hiện bởi [@RastaMouse](https://t
 
 Ngoài ra còn nhiều kỹ thuật khác được dùng để vượt qua AMSI bằng PowerShell; hãy xem [**trang này**](basic-powershell-for-pentesters/index.html#amsi-bypass) và [**kho lưu trữ này**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) để tìm hiểu thêm.
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Đánh tráo ScriptBlock PowerShell bằng các nút AST không khớp
+
+Một `ScriptBlockAst` của PowerShell có thể kết hợp **phạm vi mã nguồn** của một khối đã phân tích cú pháp với **`EndBlock` có thể thực thi** của một khối khác.<sup>[[58]](#references)[[59]](#references)</sup> AMSI và Ghi nhật ký khối tập lệnh có thể nhận phạm vi lành tính trong khi PowerShell biên dịch các câu lệnh được thay thế.<sup>[[58]](#references)</sup> Khác với các bản vá `amsi.dll` ở trên, cách này không sửa đổi AMSI.<sup>[[58]](#references)</sup> Sự không khớp chỉ áp dụng cho khối tập lệnh được tạo thủ công, chứ không áp dụng cho các tập lệnh tiếp theo trong tiến trình.<sup>[[58]](#references)</sup>
+
+Ví dụ vô hại sau đây tạo ra sự không khớp đó và gọi thực thi kết quả. Phạm vi mã cho biết `Hello`; khối kết thúc được sao chép thay vào đó sẽ chạy `World`.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Các đoạn mã PowerShell đã công bố tạo `$sb` nhưng **không** gọi thực thi nó; cần có `& $sb` để minh họa sự không khớp trong ví dụ độc lập này. Phần khởi tạo `System.Net.WebClient` không được sử dụng của chúng không thuộc cơ chế AST.<sup>[[59]](#references)[[60]](#references)</sup> Ghi nhật ký khối tập lệnh có thể ghi lại văn bản gây hiểu lầm, nhưng ghi nhật ký mô-đun vẫn có thể để lộ các lệnh được thực thi.<sup>[[58]](#references)[[60]](#references)</sup> Đây không phải là cách vượt qua hoàn toàn việc ghi nhật ký. [Ví dụ riêng về mô-đun PowerShell và cách phân giải lệnh ghép](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) có các điều kiện tiên quyết khác.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Chuyển hướng con trỏ quét AMSI COM thay vì vá `AmsiScanBuffer`
 
 Một cách vượt qua khác chỉ tác động trong phạm vi tiến trình, không sửa đổi điểm vào `AmsiScanBuffer`. Trong trình tải .NET 64 bit được báo cáo, một đối tượng AMSI COM được tạo từ CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` trả về con trỏ giao diện, và khe vtable tại độ lệch `0x18` được dùng làm đích gọi hàm quét. Trình tải vá con trỏ gốc của `Console.Clear()` bằng một đoạn mã x64 ngắn, đổi mục vtable đó sang đoạn mã dưới `VirtualProtect()`, rồi khôi phục quyền bảo vệ trang ban đầu. Độ rộng con trỏ 64 bit và bố cục COM dự kiến đều là điều kiện tiên quyết; đây không phải độ lệch dùng chung cho mọi giao diện AMSI hoặc bản dựng tùy ý. Các giai đoạn được quan sát trước đó là [tải sidecar AppDomainManager đã ký](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) và [giải tuần tự hóa RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [Tổng quan về tprtdll-Injection và danh mục hàm xuất](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [PoC tự tiêm Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [PoC tiêm vào tiến trình khác của Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Bài nghiên cứu về kỹ thuật lén đưa ScriptBlock](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [PoC PowerShell về kỹ thuật ScriptBlock Smuggling của BC-SECURITY](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [Bài viết phân tích kỹ thuật ScriptBlock Smuggling của iPurple](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
