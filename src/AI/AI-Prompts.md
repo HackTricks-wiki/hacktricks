@@ -580,6 +580,7 @@ Dobrym publicznym studium przypadku jest **SearchLeak** w usłudze Microsoft 365
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Otwarty zbiór danych na licencji CC BY 4.0 (JSON/CSV, DOI Zenodo `10.5281/zenodo.24054569`) obejmujący 52 udokumentowane techniki wstrzykiwania promptów, zweryfikowane przez NVD CVE dotyczące LLM/MCP oraz incydenty (interfejs API JSON: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Omijanie zapór WAF dla promptów
 
