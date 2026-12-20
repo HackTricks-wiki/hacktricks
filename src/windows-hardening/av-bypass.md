@@ -115,6 +115,27 @@ The right answer is probably the latter. Taking mimikatz as an example, it's pro
 > [!TIP]
 > When modifying your payloads for evasion, make sure to **turn off automatic sample submission** in defender, and please, seriously, **DO NOT UPLOAD TO VIRUSTOTAL** if your goal is achieving evasion in the long run. If you want to check if your payload gets detected by a particular AV, install it on a VM, try to turn off the automatic sample submission, and test it there until you're satisfied with the result.
 
+## GPU-assisted XOR unpacking
+
+A Windows packer can keep its next stage encrypted in a patched legitimate DLL, start that DLL with `rundll32.exe`, and run the XOR transform in a GPU compute shader instead of a CPU loop. This is **not DLL side-loading**: the library's own code is modified, rather than a separate dependency being substituted. In the observed Armoury variant, the GPU output is another shellcode stage, not the final module.<sup>[[58]](#references)</sup>
+
+The OpenGL shader uses 256 invocations per workgroup and `std430` shader-storage buffers at bindings 0 (input), 1 (key) and 2 (output).<sup>[[58]](#references)</sup> A host needs an OpenGL context with compute-shader support (core OpenGL 4.3) and must bind key and result buffers large enough for the input length.<sup>[[59]](#references)</sup> This is the core transform from the observed shader:<sup>[[58]](#references)</sup>
+
+```glsl
+#version 430
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) buffer DataBuffer { uint data[]; };
+layout(std430, binding = 1) buffer KeyBuffer { uint key[]; };
+layout(std430, binding = 2) buffer ResultBuffer { uint result[]; };
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= data.length()) return;
+    result[i] = data[i] ^ key[i];
+}
+```
+
+Unlike the earlier OpenCL variant, which indexed its key with `i % key_length`, this shader reads `key[i]` directly.<sup>[[58]](#references)</sup> The key buffer therefore needs at least as many `uint` elements as the data buffer; a short repeating key cannot be passed unchanged.<sup>[[58]](#references)[[59]](#references)</sup> GPU execution changes where the unpacking happens, but does not make the decrypted stage intrinsically invisible after it is consumed by the host.<sup>[[58]](#references)</sup> For the downloader's separate logon persistence behavior, see [`Run` and `StartupApproved`](windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md#startupapproved-state-for-a-run-entry).
+
 ## EXEs vs DLLs
 
 Whenever it's possible, always **prioritize using DLLs for evasion**, in my experience, DLL files are usually **way less detected** and analyzed, so it's a very simple trick to use in order to avoid detection in some cases (if your payload has some way of running as a DLL of course).
@@ -1622,5 +1643,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [tprtdll-Injection overview and export inventory](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Trusted-twin self-injection PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Trusted-twin cross-process injection PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Kaspersky Securelist – A USB worm’s second life: Retadup spreading CoffeeLoader](https://securelist.com/retadup-delivers-coffeeloader/121908/)
+- [59] [Khronos – OpenGL 4.3 Core Profile Specification](https://registry.khronos.org/OpenGL/specs/gl/glspec43.core.pdf)
 
 {{#include ../banners/hacktricks-training.md}}

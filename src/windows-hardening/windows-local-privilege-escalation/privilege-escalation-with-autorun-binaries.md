@@ -81,6 +81,16 @@ The same content boundary exists when a higher-privileged person **manually open
 
 Registry keys known as **Run** and **RunOnce** are designed to automatically execute programs every time a user logs into the system. The command line assigned as a key's data value is limited to 260 characters or less.<sup>[[2]](#references)</sup>
 
+### `StartupApproved` state for a `Run` entry
+
+Task Manager's Startup switch is stored separately from the executable command in `Run`.<sup>[[10]](#references)</sup> A matching `Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run` binary value uses the **same value name** and the matching HKCU or HKLM hive.<sup>[[9]](#references)[[10]](#references)</sup> The CoffeeLoader example used `08 00 00 00 00 00 00 00 00 00 00 00` to keep its `rundll32.exe` DLL autorun enabled while making the Task Manager disable control unavailable.<sup>[[9]](#references)</sup> This is a UI obstacle, not a privilege boundary: removing the underlying `Run` value still removes that autorun.<sup>[[10]](#references)</sup>
+
+For a matching HKCU `Run` value named `b79faace.dll`, the additional state was equivalent to:<sup>[[9]](#references)[[10]](#references)</sup>
+
+```cmd
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run" /v "b79faace.dll" /t REG_BINARY /d 080000000000000000000000 /f
+```
+
 **Service runs** (can control automatic startup of services during boot):
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
@@ -396,5 +406,7 @@ autorunsc.exe -m -nobanner -a * -ct /accepteula
 - [6] [Metasploit Wrap-Up 04/03/2026](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-04-03-2026)
 - [7] [Metasploit PR #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
 - [8] [Microsoft Learn – Security Contexts for Tasks](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks)
+- [9] [Kaspersky Securelist – A USB worm’s second life: Retadup spreading CoffeeLoader](https://securelist.com/retadup-delivers-coffeeloader/121908/)
+- [10] [Nutanix – Windows OS Optimization Essentials, Part 4: Startup Items](https://www.nutanix.com/en_sg/blog/windows-os-optimization-essentials-part-4-startup-items)
 
 {{#include ../../banners/hacktricks-training.md}}
