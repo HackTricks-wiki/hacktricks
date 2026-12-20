@@ -369,6 +369,23 @@ Bu gönderi yayımlandığında bunun muhtemelen işaretleneceğini unutmayın; 
 
 PowerShell ile AMSI'yi atlamak için kullanılan başka birçok teknik de vardır; daha fazla bilgi edinmek için [**bu sayfaya**](basic-powershell-for-pentesters/index.html#amsi-bypass) ve [**bu depoya**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) göz atın.
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Uyumsuz AST düğümleriyle PowerShell ScriptBlock gizleme
+
+Bir PowerShell `ScriptBlockAst`, ayrıştırılmış bir bloğun **kaynak kapsamını** başka bir bloğun **çalıştırılabilir `EndBlock`** bölümüyle birleştirebilir.<sup>[[58]](#references)[[59]](#references)</sup> AMSI ve Komut Dosyası Bloğu Günlüğü, zararsız kapsamı alırken PowerShell, yerine konan ifadeleri derleyebilir.<sup>[[58]](#references)</sup> Yukarıdaki `amsi.dll` yamalarından farklı olarak bu, AMSI'yi değiştirmez.<sup>[[58]](#references)</sup> Bu uyumsuzluk, süreçteki sonraki komut dosyalarını değil, hazırlanmış komut dosyası bloğunu etkiler, süreçteki sonraki komut dosyalarını değil.<sup>[[58]](#references)</sup>
+
+Aşağıdaki zararsız örnek bu uyumsuzluğu oluşturur ve sonucu çağırır. Kapsamda `Hello` yazar; kopyalanan bitiş bloğu bunun yerine `World` çalıştırır.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Yayımlanmış PowerShell kod parçacıkları `$sb` nesnesini oluşturur, ancak onu **çağırmaz** ; bu bağımsız örnekte uyumsuzluğu göstermek için `& $sb` gerekir. Kullanılmayan `System.Net.WebClient` başlatma işlemleri AST mekanizmasının parçası değildir.<sup>[[59]](#references)[[60]](#references)</sup> Komut Dosyası Bloğu Günlüğü yanıltıcı metin kaydedebilir, ancak modül günlüğü çalıştırılan komutları yine de açığa çıkarabilir.<sup>[[58]](#references)[[60]](#references)</sup> Bu, günlük kaydını tamamen atlatmaz. Ayrı [PowerShell modülü ve cmdlet çözümleme örneğinin](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) önkoşulları farklıdır.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>`AmsiScanBuffer` yaması yerine AMSI COM tarama işaretçisi yönlendirmesi
 
 Başka bir süreç içi atlatma yöntemi, `AmsiScanBuffer` giriş noktasına dokunmaz. Bildirilen 64 bit .NET yükleyicisinde, CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec` kullanılarak bir AMSI COM nesnesi oluşturulur; `Marshal.GetIUnknownForObject()` arayüz işaretçisini verir ve `0x18` ofsetindeki vtable yuvası tarama çağrısı hedefi olarak kullanılır. Yükleyici, `Console.Clear()` için yerel işaretçiye küçük bir x64 saplaması yazar, `VirtualProtect()` altında bu vtable girdisini saplamaya yönlendirir ve ardından özgün sayfa korumasını geri yükler. Hem 64 bit işaretçi genişliği hem de beklenen COM yerleşimi ön koşuldur; bu, rastgele AMSI arayüzleri veya derlemeleri için genel bir ofset değildir. Daha önce gözlemlenen aşamalar [imzalı AppDomainManager yan yükleyici yüklemesi](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) ve [RESX serileştirmesinin kaldırılması](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [tprtdll enjeksiyonuna genel bakış ve dışa aktarma envanteri](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Trusted-twin kendi kendine enjeksiyon PoC'si](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Trusted-twin süreçler arası enjeksiyon PoC'si](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Araştırma makalesi: ScriptBlock Smuggling](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [BC-SECURITY PowerShell ScriptBlock kaçakçılığı PoC'si](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [iPurple ScriptBlock Smuggling yazısı](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
