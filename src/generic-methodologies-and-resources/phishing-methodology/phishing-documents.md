@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>सेल में पेलोड के अंशों वाला Excel `Workbook_Open`
+
+एक `.xlsm` मैक्रो, एन्कोड किए गए निष्पादन योग्य को VBA स्रोत के बजाय वर्कशीट की कोशिकाओं में रख सकता है। रिपोर्ट किए गए उदाहरण में, `Workbook_Open` एक रूटीन को कॉल करता है, जो खाली कोशिका मिलने तक `Sheets("Sheet 1").Range("D11")` से नीचे की Base64 सामग्री को जोड़ता है, उसे डिकोड करता है, `%ProgramData%` के अंतर्गत लिखता है और उसे लॉन्च करता है। मैक्रो को सक्षम करना होगा या उसे स्वचालित रूप से चलने की अनुमति देनी होगी; अंश में केवल कोशिकाओं से पुनर्निर्माण दिखाया गया है, डिकोडिंग और फ़ाइल-लेखन वाले हेल्पर नहीं।<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+रिपोर्ट की गई रूटीन फ़ाइल को केवल तभी लिखती और लॉन्च करती है, जब `Dir(payload) = ""` हो। अगर वह पाथ पहले से मौजूद है, तो बाद में फ़ाइल खोलने पर यह दोनों कार्रवाइयाँ छोड़ देती है।<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>मेटाडेटा मैन्युअल रूप से हटाएँ
 
-**फ़ाइल > जानकारी > दस्तावेज़ का निरीक्षण करें > दस्तावेज़ का निरीक्षण करें** पर जाएँ, इससे दस्तावेज़ निरीक्षक खुल जाएगा। **निरीक्षण करें** पर क्लिक करें और फिर **दस्तावेज़ गुण और व्यक्तिगत जानकारी** के आगे **सभी हटाएँ** पर क्लिक करें।
+**फ़ाइल > जानकारी > दस्तावेज़ का निरीक्षण करें > दस्तावेज़ का निरीक्षण करें** पर जाएँ; इससे दस्तावेज़ निरीक्षक खुल जाएगा। **निरीक्षण करें** पर क्लिक करें और फिर **दस्तावेज़ गुण और व्यक्तिगत जानकारी** के आगे **सभी हटाएँ** पर क्लिक करें।
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Doc एक्सटेंशन
 
@@ -438,4 +452,5 @@ zbarimg --quiet image-*.png page-*.png
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - कस्टम एक्शन प्रकार 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
 - [16] [Microsoft Learn - कस्टम एक्शन रिटर्न प्रोसेसिंग विकल्प](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [17] [Virus Bulletin - गोरबाग: सीमा पर ऑर्क (श्वेत पत्र)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - गोरबाग: सीमा पर ऑर्क्स, यूक्रेन से खुफिया जानकारी जुटाते हुए](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
