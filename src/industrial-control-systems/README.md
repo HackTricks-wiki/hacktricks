@@ -46,6 +46,7 @@ Si tratta di un pericolo per il processo fisico, non di una prova di concetto si
 
 I capitoli sui test specifici per protocollo si trovano in Servizi di rete; scegliere il protocollo osservato sul bersaglio invece di considerare questa panoramica della valutazione OT come sostitutiva dei controlli sui relativi servizi:
 
+- [La scoperta DDS/RTPS e la falsificazione dei servizi](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) riguarda i confini di fiducia di partecipanti, argomenti e gateway di servizio nella robotica e in altri sistemi in tempo reale.
 - [Modbus (varianti TCP e seriali)](../network-services-pentesting/pentesting-modbus.md) tratta i codici funzione e l’accesso ai registri.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) tratta il servizio MMS e il traffico GOOSE/SV correlato.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) tratta l’enumerazione dei servizi e i punti di controllo.

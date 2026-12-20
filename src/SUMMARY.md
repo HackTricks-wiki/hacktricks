@@ -22,7 +22,6 @@
   - [Dork e fughe di dati su GitHub](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Test di penetrazione delle reti](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [Sicurezza DDS/RTPS e impersonificazione dei servizi](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [Attacchi EIGRP](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [Attacchi GLBP e HSRP](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [Elusione di IDS e IPS](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Test di penetrazione dei servizi di rete
 
 - [4222 Test di penetrazione di Nats](network-services-pentesting/4222-pentesting-nats.md)
+- [Rilevamento DDS/RTPS e impersonificazione del servizio.](network-services-pentesting/dds-rtps-security.md)
 - [Test di penetrazione di JDWP - Protocollo di debug di Java](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Test di penetrazione delle stampanti$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [Test di penetrazione di SAP](network-services-pentesting/pentesting-sap.md)
