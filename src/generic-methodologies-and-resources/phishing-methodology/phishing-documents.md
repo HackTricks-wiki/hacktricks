@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>셀에 페이로드 조각이 들어 있는 Excel `Workbook_Open`
+
+`.xlsm` 매크로는 VBA 소스에 넣는 대신 워크시트 셀에 인코딩된 실행 파일을 저장할 수 있습니다. 보고된 사례에서 `Workbook_Open`은 빈 셀이 나올 때까지 `Sheets("Sheet 1").Range("D11")`부터 Base64 문자열을 이어 붙이고, 이를 디코딩해 `%ProgramData%` 아래에 기록한 다음 실행하는 루틴을 호출합니다. 매크로가 실행되도록 허용하거나 자동 실행되도록 설정해야 합니다. 발췌문에는 셀에서 데이터를 재구성하는 부분만 나와 있으며, 디코딩 및 파일 쓰기 도우미는 포함되어 있지 않습니다.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+보고된 루틴은 `Dir(payload) = ""`일 때만 파일을 쓰고 실행합니다. 해당 경로가 이미 있으면 이후에 열 때는 두 작업을 모두 건너뜁니다.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>메타데이터 수동 제거
 
-**파일 > 정보 > 문서 검사 > 문서 검사**로 이동하면 문서 검사기가 열립니다. **검사**를 클릭한 다음 **문서 속성 및 개인 정보** 옆의 **모두 제거**를 클릭합니다.
+**파일 > 정보 > 문서 검사 > 문서 검사**로 이동하면 문서 검사기가 열립니다. **문서 속성 및 개인 정보** 옆의 **검사**를 클릭한 다음 **모두 제거**를 클릭합니다.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>문서 확장자
 
@@ -438,4 +452,5 @@ zbarimg --quiet image-*.png page-*.png
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - 사용자 지정 작업 유형 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
 - [16] [Microsoft Learn - 사용자 지정 작업 반환 처리 옵션](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [17] [Virus Bulletin - Gorbag: 국경의 오크(백서)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - Gorbag: 우크라이나에서 정보를 수집하는 국경의 오크](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
