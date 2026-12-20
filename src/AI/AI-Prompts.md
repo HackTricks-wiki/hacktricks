@@ -580,6 +580,7 @@ https://chatgpt.com/?q={URL-ENCODED_PROMPT_PAYLOAD}
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Відкритий набір даних за ліцензією CC BY 4.0 (JSON/CSV, DOI Zenodo `10.5281/zenodo.24054569`), що охоплює 52 задокументовані методи ін’єкції промптів, підтверджені NVD CVE для LLM/MCP та інциденти (JSON API: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Обхід WAF для промптів
 

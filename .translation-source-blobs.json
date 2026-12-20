@@ -4,6 +4,7 @@
   "segment_outputs": {
     "src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md": "32f1f4c03f0c4048d88f74fe2843ea6cdaf09d57",
     "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "e904d097b1a722b5febdb9e235d8b8a1809f997a",
+    "src/AI/AI-Prompts.md": "97ba6aa6a5eb75a8dd9bb6a936166e02137d330d",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "e47a0801b51991774477cb2b0c729f1edcf9612b",
     "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "c69db8760aa75411d921ae1de22d5e9134867caf",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "ae7824b08226549f1d826503d7c35e6eb71cf036",
@@ -189,7 +190,7 @@
     "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "4c21f02ba02dbf21f71e0faed191c411d0500871",
     "src/AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md": "7752fd908e36b3130d02ea1d35dfa06519ebcdea",
     "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
-    "src/AI/AI-Prompts.md": "850900eddbd58bd19af017b62488d3369c92ac67",
+    "src/AI/AI-Prompts.md": "dbfbf7161315fff584e7c908b867212a137369e9",
     "src/AI/AI-Reinforcement-Learning-Algorithms.md": "efad8d208faaa047170ae1d9a1387246445a26db",
     "src/AI/AI-Supervised-Learning-Algorithms.md": "38f08759a5aed06421cfb5c1136541da183c9012",
     "src/AI/AI-Unsupervised-Learning-Algorithms.md": "4b5953e2fcf301d25db8bcdef24acc025bf79c6d",
