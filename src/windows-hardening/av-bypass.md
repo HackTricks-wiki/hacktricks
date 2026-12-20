@@ -371,9 +371,9 @@ There are also many other techniques used to bypass AMSI with powershell, check 
 
 ### PowerShell ScriptBlock smuggling via mismatched AST nodes
 
-A PowerShell `ScriptBlockAst` can be assembled with the **source extent** from one parsed block and the **executable `EndBlock`** from another.<sup>[[58]](#references)[[59]](#references)</sup> PowerShell can send the benign extent to AMSI and Script Block Logging while compiling the substituted statements.<sup>[[58]](#references)</sup> Unlike the `amsi.dll` patches above, this does not modify AMSI; it only affects the crafted script block, not all later scripts in the process.<sup>[[58]](#references)[[60]](#references)</sup>
+A PowerShell `ScriptBlockAst` can combine the **source extent** of one parsed block with the **executable `EndBlock`** of another.<sup>[[58]](#references)[[59]](#references)</sup> AMSI and Script Block Logging can receive the benign extent while PowerShell compiles the substituted statements.<sup>[[58]](#references)</sup> Unlike the `amsi.dll` patches above, this does not modify AMSI.<sup>[[58]](#references)</sup> The mismatch applies to the crafted script block, not to subsequent scripts in the process.<sup>[[58]](#references)</sup>
 
-The following harmless probe constructs that mismatch and invokes the result. The extent says `Hello`; the copied end block runs `World` instead.<sup>[[59]](#references)[[60]](#references)</sup>
+The following harmless example constructs that mismatch and invokes the result. The extent says `Hello`; the copied end block runs `World` instead.<sup>[[59]](#references)</sup>
 
 ```powershell
 $shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
@@ -384,7 +384,7 @@ $sb = $ast.GetScriptBlock()
 & $sb
 ```
 
-The proof-of-concept sources construct `$sb` but do **not** invoke it; `& $sb` is needed to see the mismatch in this standalone example. The unused `System.Net.WebClient` initialization in those snippets is not part of the AST mechanism.<sup>[[59]](#references)[[60]](#references)</sup> Script Block Logging can record the misleading text, but other telemetry can still reveal commands that run; this is not a complete logging bypass.<sup>[[58]](#references)[[60]](#references)</sup> For the separate [PowerShell module/cmdlet resolution issue](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions), see Basic PowerShell for Pentesters.
+The published PowerShell snippets construct `$sb` but do **not** invoke it; `& $sb` is needed to show the mismatch in this standalone example. Their unused `System.Net.WebClient` initialization is not part of the AST mechanism.<sup>[[59]](#references)[[60]](#references)</sup> Script Block Logging can record misleading text, but module logging can still expose commands that run.<sup>[[58]](#references)[[60]](#references)</sup> This is not a complete logging bypass. The separate [PowerShell module and cmdlet-resolution example](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) has different prerequisites.
 
 ### AMSI COM scan-pointer redirection instead of `AmsiScanBuffer` patching
 
