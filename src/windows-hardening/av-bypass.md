@@ -369,6 +369,23 @@ Cette technique a été découverte initialement par [@RastaMouse](https://twitt
 
 Il existe également de nombreuses autres techniques permettant de contourner AMSI avec PowerShell. Consultez [**cette page**](basic-powershell-for-pentesters/index.html#amsi-bypass) et [**ce dépôt**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) pour en savoir plus.
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Dissimulation de ScriptBlock PowerShell au moyen de nœuds AST incompatibles
+
+Un `ScriptBlockAst` PowerShell peut combiner l’**étendue source** d’un bloc analysé avec le **`EndBlock` exécutable** d’un autre.<sup>[[58]](#references)[[59]](#references)</sup> AMSI et la journalisation des blocs de script peuvent recevoir l’étendue bénigne tandis que PowerShell compile les instructions substituées.<sup>[[58]](#references)</sup> Contrairement aux correctifs `amsi.dll` ci-dessus, cela ne modifie pas AMSI.<sup>[[58]](#references)</sup> L’incompatibilité concerne le bloc de script conçu à cet effet, et non les scripts ultérieurs exécutés dans le processus.<sup>[[58]](#references)</sup>
+
+L’exemple inoffensif suivant crée cette incompatibilité et exécute le résultat. L’étendue indique `Hello` ; le bloc de fin copié exécute plutôt `World`.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Les extraits PowerShell publiés construisent `$sb`, mais ne l’invoquent **pas** ; `& $sb` est nécessaire pour illustrer l’incompatibilité dans cet exemple autonome. Leur initialisation inutilisée de `System.Net.WebClient` ne fait pas partie du mécanisme AST.<sup>[[59]](#references)[[60]](#references)</sup> La journalisation des blocs de script peut consigner un texte trompeur, mais la journalisation des modules peut tout de même révéler les commandes exécutées.<sup>[[58]](#references)[[60]](#references)</sup> Il ne s’agit pas d’un contournement complet de la journalisation. L’[exemple distinct de résolution des modules et des applets de commande PowerShell](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) a d’autres prérequis.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Redirection du pointeur d’analyse COM d’AMSI plutôt que correctif de `AmsiScanBuffer`
 
 Un autre contournement local au processus laisse le point d’entrée `AmsiScanBuffer` intact. Dans le chargeur .NET 64 bits décrit, un objet COM AMSI est créé à partir du CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec` ; `Marshal.GetIUnknownForObject()` fournit le pointeur d’interface, et son emplacement de vtable au décalage `0x18` sert de cible à l’appel d’analyse. Le chargeur modifie un pointeur natif de `Console.Clear()` à l’aide d’un petit stub x64, remplace cette entrée de vtable par le stub avec `VirtualProtect()`, puis restaure la protection initiale de la page. La largeur de pointeur 64 bits et la disposition COM attendue sont toutes deux des prérequis ; il ne s’agit pas d’un décalage générique applicable à des interfaces AMSI ou à des versions quelconques. Les étapes précédemment observées sont le [chargement d’un fichier compagnon signé AppDomainManager](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) et la [désérialisation RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [Présentation de tprtdll-Injection et inventaire des exports](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Preuve de concept d'auto-injection Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Preuve de concept d'injection interprocessus Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Article de recherche sur le détournement de blocs de script](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [PoC PowerShell de dissimulation de ScriptBlock BC-SECURITY](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [Article d’iPurple sur la dissimulation de ScriptBlock](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
