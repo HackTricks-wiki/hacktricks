@@ -580,6 +580,7 @@ https://chatgpt.com/?q={URL-ENCODED_PROMPT_PAYLOAD}
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Ανοιχτό σύνολο δεδομένων CC BY 4.0 (JSON/CSV, Zenodo DOI `10.5281/zenodo.24054569`) που καλύπτει 52 τεκμηριωμένες τεχνικές έγχυσης προτροπών, CVE για LLM/MCP επαληθευμένα από το NVD και περιστατικά (JSON API: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Παράκαμψη WAF προτροπών
 
