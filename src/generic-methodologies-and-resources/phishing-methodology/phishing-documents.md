@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Hücrelerde yük parçacıkları bulunan Excel `Workbook_Open`
+
+Bir `.xlsm` makrosu, kodlanmış bir yürütülebilir dosyayı VBA kaynağında değil, çalışma sayfası hücrelerinde tutabilir. Aktarılan örnekte `Workbook_Open`, `Sheets("Sheet 1").Range("D11")` konumundan başlayıp boş bir hücreye ulaşana kadar Base64 verilerini birleştiren, bunların kodunu çözen, `%ProgramData%` altına yazan ve çalıştıran bir yordamı çağırır. Makronun etkinleştirilmiş veya otomatik çalışmasına izin verilmiş olması gerekir; alıntıda yalnızca hücrelerden verinin yeniden oluşturulması gösteriliyor, kod çözme ve dosyaya yazma yardımcıları gösterilmiyor.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Bildirilen rutin, dosyayı yalnızca `Dir(payload) = ""` olduğunda yazar ve başlatır. Bu yol zaten varsa, sonraki açılışlarda bu iki işlemi de atlar.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Meta verileri elle kaldırma
 
-**Dosya > Bilgi > Belgeyi İncele > Belgeyi İncele** seçeneğine giderek Belge Denetçisi'ni açın. **İncele** 'ye, ardından **Belge Özellikleri ve Kişisel Bilgiler**'in yanındaki **Tümünü Kaldır** 'a tıklayın.
+Belge Denetçisi'ni açmak için **Dosya > Bilgi > Belgeyi İncele > Belgeyi İncele** adımlarını izleyin. **Belge Özellikleri ve Kişisel Bilgiler** seçeneğinin yanındaki **İncele** 'ye, ardından **Tümünü Kaldır** 'a tıklayın.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Doc Uzantısı
 
@@ -437,5 +451,6 @@ Kodunu çözülmüş hedefleri ve yönlendirmeleri, kimlik doğrulaması yapmada
 - [13] [Microsoft Learn - ftp komutu](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - Özel Eylem Türü 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn - Özel Eylem Dönüş İşleme Seçenekleri](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn - Özel Eylem Döndürme İşleme Seçenekleri](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - Gorbag: Sınırdaki Orklar (teknik inceleme)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - Gorbag: Sınırdaki Orklar Ukrayna'dan istihbarat topluyor](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
