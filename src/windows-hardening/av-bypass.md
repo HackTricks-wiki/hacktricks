@@ -369,6 +369,23 @@ Try{#Ams1 bypass technic nº 2
 
 PowerShellでAMSIを回避する手法はほかにも数多くあります。詳しくは[**こちらのページ**](basic-powershell-for-pentesters/index.html#amsi-bypass)と[**こちらのリポジトリ**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell)をご覧ください。
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>不一致なASTノードを介したPowerShell ScriptBlockのすり替え
+
+PowerShellの`ScriptBlockAst`では、ある解析済みブロックの**ソース範囲**と、別のブロックの**実行可能な`EndBlock`** を組み合わせられます。<sup>[[58]](#references)[[59]](#references)</sup>AMSIとScript Block Loggingには、無害な範囲が渡される一方で、PowerShellは置き換えられたステートメントをコンパイルします。<sup>[[58]](#references)</sup>上記の`amsi.dll`パッチとは異なり、これはAMSIを変更しません。<sup>[[58]](#references)</sup>この不一致が適用されるのは細工されたスクリプトブロックであり、プロセス内の後続のスクリプトには 適用されません。<sup>[[58]](#references)</sup>
+
+次の無害な例では、この不一致を作り出して結果を実行します。範囲には`Hello`と記されていますが、コピーされたendブロックは代わりに`World`を実行します。<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+公開されているPowerShellスニペットは`$sb`を作成しますが、これを**実行しません**。この単独の例で不一致を示すには`& $sb`が必要です。使われていない`System.Net.WebClient`の初期化は、ASTの仕組みとは無関係です。<sup>[[59]](#references)[[60]](#references)</sup>Script Block Loggingには誤解を招くテキストが記録されることがありますが、モジュールのログには、実行されたコマンドが記録される可能性があります。<sup>[[58]](#references)[[60]](#references)</sup>これは完全なログ回避ではありません。別個の[PowerShellモジュールとコマンドレット解決の例](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions)には、異なる前提条件があります。
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>`AmsiScanBuffer`のパッチ適用ではなく、AMSI COMのスキャンポインターをリダイレクトする
 
 別のプロセス内回避手法では、`AmsiScanBuffer`のエントリポイントには手を加えません。報告されている64ビット.NETローダーでは、CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`からAMSI COMオブジェクトを作成し、`Marshal.GetIUnknownForObject()`でインターフェースポインターを取得します。さらに、オフセット`0x18`にあるそのvtableスロットをスキャン呼び出しのターゲットとして使用します。このローダーは、`Console.Clear()`のネイティブポインターに小さなx64スタブを適用し、`VirtualProtect()`を使ってそのvtableエントリーをスタブに変更した後、ページの保護属性を元に戻します。これは64ビットのポインター幅と想定されるCOMレイアウトの両方を前提としています。任意のAMSIインターフェースやビルドに適用できる汎用オフセットではありません。それ以前に確認された段階は[署名済みAppDomainManagerサイドカーの読み込み](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget)と [RESXのデシリアライズ](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml)です。<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [tprtdll-Injectionの概要とエクスポート一覧](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Trusted-twinの自己インジェクションPoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Trusted-twinのプロセス間インジェクションPoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [ScriptBlock Smugglingに関する研究論文](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [BC-SECURITY PowerShell ScriptBlock の密輸 PoC](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [iPurple ScriptBlock Smuggling の解説記事](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
