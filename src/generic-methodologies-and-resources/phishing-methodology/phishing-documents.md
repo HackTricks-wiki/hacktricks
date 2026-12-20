@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` са фрагментима payload-а у ћелијама
+
+Макро у `.xlsm` датотеци може да чува кодирани извршни фајл у ћелијама радног листа, уместо у VBA изворном коду. У описаном примеру, `Workbook_Open` позива рутину која спаја Base64 податке из `Sheets("Sheet 1").Range("D11")` и наредних ћелија све до празне, декодира их, уписује у `%ProgramData%` и покреће. Макро мора бити омогућен или му мора бити дозвољено аутоматско покретање; одломак приказује само реконструкцију из ћелија, а не помоћне функције за декодирање и уписивање датотеке.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Пријављена рутина уписује датотеку и покреће је само када је `Dir(payload) = ""`. Ако та путања већ постоји, при наредним отварањима прескаче обе радње.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Ручно уклањање метаподатака
 
-Идите на **File > Info > Inspect Document > Inspect Document**, чиме ће се отворити Document Inspector. Кликните на **Inspect** , а затим на **Remove All** поред опције **Document Properties and Personal Information**.
+Идите на **Датотека > Информације > Провери документ > Провери документ**, чиме ће се отворити Провера документa. Кликните на **Провери** , а затим на **Уклони све** поред ставке **Својства документа и лични подаци**.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Екстензија DOC
 
@@ -437,5 +451,6 @@ Pogledajte stranicu o **mestima za krađu NTLM akreditiva**:
 - [13] [Microsoft Learn – ftp komanda](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS – Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn – prilagođeni tip radnje 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn – opcije obrade povratne vrednosti prilagođene radnje](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn - Опције обраде повратне вредности прилагођене радње](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - Горбаг: Орци на граници (бели документ)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - Горбаг: Орци на граници прикупљају обавештајне податке из Украјине](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
