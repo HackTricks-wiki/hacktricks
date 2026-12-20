@@ -46,6 +46,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 
 프로토콜별 테스트 장은 네트워크 서비스에 있습니다. 이 OT 평가 개요를 서비스 점검의 대체물로 여기지 말고, 대상에서 관찰된 프로토콜을 선택하세요:
 
+- [DDS/RTPS 검색 및 서비스 사칭](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface)은 로보틱스 및 기타 실시간 시스템에서 참가자, 토픽, 서비스 게이트웨이의 신뢰 경계를 다룹니다.
 - [Modbus(TCP 및 직렬 변형)](../network-services-pentesting/pentesting-modbus.md)에서는 기능 코드와 레지스터 액세스를 다룹니다.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md)에서는 MMS 서비스 및 관련 GOOSE/SV 트래픽을 다룹니다.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md)에서는 서비스 열거 및 제어 지점을 다룹니다.

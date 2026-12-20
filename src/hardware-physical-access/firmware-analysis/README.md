@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+DDS/RTPS 서비스 액세스 체인의 펌웨어 복호화 단계는 [Unitree UPK 복합 피벗](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access)을 참조하세요.
 
 ## <span class="translation-source-anchor" id="introduction"></span>**소개**
 

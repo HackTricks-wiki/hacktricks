@@ -22,7 +22,6 @@
   - [GitHub 도크 및 유출](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [네트워크 침투 테스트](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [DDS/RTPS 보안 및 서비스 사칭](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [EIGRP 공격](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [GLBP 및 HSRP 공격](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [IDS 및 IPS 우회](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 네트워크 서비스 침투 테스트
 
 - [4222 Nats 침투 테스트](network-services-pentesting/4222-pentesting-nats.md)
+- [DDS/RTPS 탐색 및 서비스 사칭](network-services-pentesting/dds-rtps-security.md)
 - [JDWP - Java Debug Wire Protocol 침투 테스트](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [프린터 침투 테스트$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [SAP 침투 테스트](network-services-pentesting/pentesting-sap.md)
