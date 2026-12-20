@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+Đối với bước giải mã phần mềm cơ sở trong chuỗi truy cập dịch vụ DDS/RTPS, hãy xem [bước pivot kết hợp Unitree UPK](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access).
 
 ## <span class="translation-source-anchor" id="introduction"></span>**Giới thiệu**
 

@@ -22,7 +22,6 @@
   - [Dork và rò rỉ trên GitHub](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Pentesting mạng](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [Bề mặt tấn công DDS/RTPS và giả mạo dịch vụ](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [Tấn công EIGRP](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [Tấn công GLBP và HSRP](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [Né tránh IDS và IPS](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Kiểm thử xâm nhập dịch vụ mạng
 
 - [Kiểm thử xâm nhập NATS 4222](network-services-pentesting/4222-pentesting-nats.md)
+- [Khám phá DDS/RTPS và giả mạo dịch vụ](network-services-pentesting/dds-rtps-security.md)
 - [Kiểm thử xâm nhập JDWP - Giao thức gỡ lỗi Java](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Kiểm thử xâm nhập máy in$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [Kiểm thử xâm nhập SAP](network-services-pentesting/pentesting-sap.md)

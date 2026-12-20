@@ -46,6 +46,7 @@ Sau khi có quyền truy cập quản trị, hãy xác định các bộ điều
 
 Các chương kiểm thử theo từng giao thức nằm trong mục Dịch vụ mạng; hãy chọn giao thức quan sát được trên mục tiêu thay vì coi phần tổng quan đánh giá OT này là phần thay thế cho các bước kiểm tra dịch vụ tương ứng:
 
+- [Giả mạo khám phá DDS/RTPS và dịch vụ](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) bao quát các ranh giới tin cậy của bên tham gia, chủ đề và cổng dịch vụ trong lĩnh vực robot và các hệ thống thời gian thực khác.
 - [Modbus (các biến thể TCP và nối tiếp)](../network-services-pentesting/pentesting-modbus.md) đề cập đến mã chức năng và quyền truy cập thanh ghi.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) đề cập đến dịch vụ MMS và lưu lượng GOOSE/SV liên quan.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) đề cập đến liệt kê dịch vụ và các điểm điều khiển.
