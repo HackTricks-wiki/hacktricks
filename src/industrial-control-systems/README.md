@@ -46,6 +46,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 
 プロトコル固有のテストについては、「ネットワークサービス」の各章を参照してください。このOTアセスメントの概要を各サービスの確認の代わりにするのではなく、対象で観測されたプロトコルを選択してください。
 
+- [DDS/RTPSのディスカバリーとサービスのなりすまし](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface)は、ロボティクスやその他のリアルタイムシステムにおける参加者、トピック、サービスゲートウェイの信頼境界を対象としています。
 - [Modbus（TCPおよびシリアル版）](../network-services-pentesting/pentesting-modbus.md)では、ファンクションコードとレジスターへのアクセスを扱います。
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md)では、MMSサービスと関連するGOOSE/SVトラフィックを扱います。
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md)では、サービスの列挙と制御ポイントを扱います。

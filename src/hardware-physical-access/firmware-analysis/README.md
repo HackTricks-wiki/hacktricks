@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+DDS/RTPSサービスアクセスチェーンにおけるファームウェア復号の手順については、[Unitree UPK複合ピボット](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access)を参照してください。
 
 ## <span class="translation-source-anchor" id="introduction"></span>**はじめに**
 

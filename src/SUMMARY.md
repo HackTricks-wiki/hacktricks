@@ -22,7 +22,6 @@
   - [Githubの検索演算子と情報漏えい](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [ネットワークのペネトレーションテスト](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [DDS/RTPSのセキュリティとサービスのなりすまし](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [EIGRP攻撃](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [GLBPとHSRPへの攻撃](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [IDSとIPSの回避](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 ネットワークサービスのペネトレーションテスト
 
 - [4222 NATSのペネトレーションテスト](network-services-pentesting/4222-pentesting-nats.md)
+- [DDS/RTPSの発見とサービスのなりすまし](network-services-pentesting/dds-rtps-security.md)
 - [JDWPのペネトレーションテスト - Javaデバッグワイヤープロトコル](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [プリンターのペネトレーションテスト$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [SAPのペネトレーションテスト](network-services-pentesting/pentesting-sap.md)
