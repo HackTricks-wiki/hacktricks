@@ -369,6 +369,23 @@ This technique was initially discovered by [@RastaMouse](https://twitter.com/_Ra
 
 There are also many other techniques used to bypass AMSI with powershell, check out [**this page**](basic-powershell-for-pentesters/index.html#amsi-bypass) and [**this repo**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) to learn more about them.
 
+### PowerShell ScriptBlock smuggling via mismatched AST nodes
+
+A PowerShell `ScriptBlockAst` can be assembled with the **source extent** from one parsed block and the **executable `EndBlock`** from another.<sup>[[58]](#references)[[59]](#references)</sup> PowerShell can send the benign extent to AMSI and Script Block Logging while compiling the substituted statements.<sup>[[58]](#references)</sup> Unlike the `amsi.dll` patches above, this does not modify AMSI; it only affects the crafted script block, not all later scripts in the process.<sup>[[58]](#references)[[60]](#references)</sup>
+
+The following harmless probe constructs that mismatch and invokes the result. The extent says `Hello`; the copied end block runs `World` instead.<sup>[[59]](#references)[[60]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+The proof-of-concept sources construct `$sb` but do **not** invoke it; `& $sb` is needed to see the mismatch in this standalone example. The unused `System.Net.WebClient` initialization in those snippets is not part of the AST mechanism.<sup>[[59]](#references)[[60]](#references)</sup> Script Block Logging can record the misleading text, but other telemetry can still reveal commands that run; this is not a complete logging bypass.<sup>[[58]](#references)[[60]](#references)</sup> For the separate [PowerShell module/cmdlet resolution issue](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions), see Basic PowerShell for Pentesters.
+
 ### AMSI COM scan-pointer redirection instead of `AmsiScanBuffer` patching
 
 Another process-local bypass leaves the `AmsiScanBuffer` entry point untouched. In the reported 64-bit .NET loader, an AMSI COM object is created from CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` yields the interface pointer, and its vtable slot at offset `0x18` is used as the scan-call target. The loader patches a native pointer for `Console.Clear()` with a small x64 stub, changes that vtable entry to the stub under `VirtualProtect()`, then restores the original page protection. Both the 64-bit pointer width and the expected COM layout are prerequisites; this is not a generic offset for arbitrary AMSI interfaces or builds. The earlier observed stages are [signed AppDomainManager sidecar loading](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) and [RESX deserialization](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [tprtdll-Injection overview and export inventory](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Trusted-twin self-injection PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Trusted-twin cross-process injection PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [ScriptBlock Smuggling research paper](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [BC-SECURITY ScriptBlock Smuggling PowerShell PoC](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [iPurple ScriptBlock Smuggling writeup](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
