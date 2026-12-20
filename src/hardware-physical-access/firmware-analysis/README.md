@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+DDS/RTPS सेवा-अभिगम शृंखला में फ़र्मवेयर डिक्रिप्शन चरण के लिए, [Unitree UPK के संयुक्त पिवट](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access) देखें।
 
 ## <span class="translation-source-anchor" id="introduction"></span>**परिचय**
 

@@ -46,6 +46,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 
 प्रोटोकॉल-विशिष्ट परीक्षण अध्याय Network Services में हैं; लक्ष्य पर देखे गए प्रोटोकॉल को चुनें, इस OT आकलन अवलोकन को उसकी सेवा-जाँच का विकल्प न मानें:
 
+- [DDS/RTPS खोज और सेवा प्रतिरूपण](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) रोबोटिक्स और अन्य रीयल-टाइम प्रणालियों में प्रतिभागियों, विषयों और सेवा-गेटवे की विश्वास सीमाओं को कवर करता है।
 - [Modbus (TCP और serial variants)](../network-services-pentesting/pentesting-modbus.md) में फ़ंक्शन कोड और रजिस्टर एक्सेस शामिल हैं।
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) में MMS सेवा और संबंधित GOOSE/SV ट्रैफ़िक शामिल हैं।
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) में सेवा गणना और नियंत्रण बिंदु शामिल हैं।

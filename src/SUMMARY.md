@@ -22,7 +22,6 @@
   - [GitHub डॉर्क्स और लीक](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [नेटवर्क का पैठ-परीक्षण](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [DDS/RTPS सुरक्षा और सेवा प्रतिरूपण](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [EIGRP हमले](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [GLBP और HSRP हमले](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [IDS और IPS से बचाव](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 नेटवर्क सेवाओं का पैठ परीक्षण
 
 - [4222 Nats का पैठ परीक्षण](network-services-pentesting/4222-pentesting-nats.md)
+- [DDS/RTPS खोज और सेवा प्रतिरूपण](network-services-pentesting/dds-rtps-security.md)
 - [JDWP का पैठ परीक्षण - Java डीबग वायर प्रोटोकॉल](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [प्रिंटरों का पैठ परीक्षण$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [SAP का पैठ परीक्षण](network-services-pentesting/pentesting-sap.md)
