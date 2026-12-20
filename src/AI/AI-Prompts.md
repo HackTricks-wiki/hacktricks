@@ -45,7 +45,7 @@ Uma vulnerabilidade de injeção de prompt ocorre quando um usuário consegue in
 
 O vazamento de prompt é um tipo específico de ataque de injeção de prompt no qual o invasor tenta fazer com que o modelo de IA revele suas **instruções internas, prompts de sistema ou outras informações confidenciais** que não deveria divulgar. Isso pode ser feito elaborando perguntas ou solicitações que levem o modelo a revelar seus prompts ocultos ou dados confidenciais.
 
-### Jailbreak
+### <span class="translation-source-anchor" id="jailbreak"></span>Fuga da prisão
 
 Um ataque de jailbreak é uma técnica usada para **contornar os mecanismos de segurança ou as restrições** de um modelo de IA, permitindo que o invasor faça o **modelo executar ações ou gerar conteúdo que normalmente recusaria**. Isso pode envolver manipular a entrada do modelo de modo que ele ignore suas diretrizes de segurança ou restrições éticas integradas.
 
@@ -580,6 +580,7 @@ Um bom estudo de caso público é o **SearchLeak** no Microsoft 365 Copilot Ente
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Conjunto de dados aberto CC BY 4.0 (JSON/CSV, DOI do Zenodo `10.5281/zenodo.24054569`) que abrange 52 técnicas documentadas de injeção de prompt, CVEs de LLM/MCP verificadas pelo NVD e incidentes (API JSON: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Contorno de WAF de prompts
 
