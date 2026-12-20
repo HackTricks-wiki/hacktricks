@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>在 Excel 的 `Workbook_Open` 中使用单元格存放负载片段
+
+`.xlsm` 宏可以将编码后的可执行文件存放在工作表单元格中，而不是 VBA 源代码里。在报告的示例中，`Workbook_Open` 会调用一个例程，从 `Sheets("Sheet 1").Range("D11")` 开始向下拼接单元格中的 Base64 内容，直到遇到空单元格，然后对其解码，将其写入 `%ProgramData%` 下，并启动它。必须启用宏或允许其自动运行；摘录仅展示了单元格重组过程，没有展示解码和写入文件的辅助函数。<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+报告中的例程仅在 `Dir(payload) = ""` 时写入并启动文件。如果该路径已存在，则后续打开时会跳过这两个操作。<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>手动删除元数据
 
-转到 **文件 > 信息 > 检查文档 > 检查文档**，打开“文档检查器”。点击**检查**，然后点击**文档属性和个人信息**旁边的**全部删除**。
+转到 **文件 > 信息 > 检查文档 > 检查文档**，打开“文档检查器”。点击 **检查**，然后点击 **文档属性和个人信息**旁边的 **全部删除**。
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Doc 扩展名
 
@@ -438,4 +452,5 @@ zbarimg --quiet image-*.png page-*.png
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - 自定义操作类型 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
 - [16] [Microsoft Learn - 自定义操作返回处理选项](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [17] [Virus Bulletin - Gorbag：边境上的兽人（白皮书）](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - Gorbag：边境上的兽人从乌克兰收集情报](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
