@@ -580,6 +580,7 @@ Dobar javni prikaz slučaja je **SearchLeak** u Microsoft 365 Copilot Enterprise
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Отворени скуп података под лиценцом CC BY 4.0 (JSON/CSV, Zenodo DOI `10.5281/zenodo.24054569`) који обухвата 52 документоване технике убризгавања упита, CVE-ове за LLM/MCP проверене у NVD-у и инциденте (JSON API: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Zaobilaženje WAF-a za promptove
 
