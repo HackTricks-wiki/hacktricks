@@ -46,6 +46,7 @@ This is a physical-process hazard, not a safe live-system proof of concept. Wher
 
 The protocol-specific testing chapters live in Network Services; choose the protocol observed on the target rather than treating this OT assessment overview as a substitute for its service checks:
 
+- [DDS/RTPS discovery and service impersonation](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) covers participant, topic, and service-gateway trust boundaries in robotics and other real-time systems.
 - [Modbus (TCP and serial variants)](../network-services-pentesting/pentesting-modbus.md) covers function codes and register access.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) covers the MMS service and related GOOSE/SV traffic.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) covers service enumeration and control points.
