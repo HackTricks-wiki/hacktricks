@@ -369,6 +369,23 @@ Mbinu hii iligunduliwa awali na [@RastaMouse](https://twitter.com/_RastaMouse/),
 
 Pia kuna mbinu nyingine nyingi zinazotumiwa kukwepa AMSI kwa kutumia PowerShell; angalia [**ukurasa huu**](basic-powershell-for-pentesters/index.html#amsi-bypass) na [**hifadhi hii ya msimbo**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) ili ujifunze zaidi kuzihusu.
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Kuingiza kwa udanganyifu ScriptBlock ya PowerShell kupitia nodi za AST zisizolingana
+
+PowerShell `ScriptBlockAst` inaweza kuunganisha **eneo la chanzo** la bloku moja iliyochanganuliwa na **`EndBlock` inayotekelezeka** ya nyingine.<sup>[[58]](#references)[[59]](#references)</sup> AMSI na Script Block Logging zinaweza kupokea eneo lisilo na madhara huku PowerShell ikikusanya kauli zilizobadilishwa.<sup>[[58]](#references)</sup> Tofauti na viraka vya `amsi.dll` vilivyotajwa hapo juu, hili halibadilishi AMSI.<sup>[[58]](#references)</sup> Kutolingana huku kunahusu bloku ya hati iliyoundwa, si hati zinazofuata katika mchakato huo.<sup>[[58]](#references)</sup>
+
+Mfano ufuatao usio na madhara huunda kutolingana huko na kutekeleza matokeo. Eneo linaonyesha `Hello`; badala yake, bloku ya mwisho iliyonakiliwa hutekeleza `World`.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Vijisehemu vya PowerShell vilivyochapishwa huunda `$sb` lakini **haviitekelezi** ; `& $sb` inahitajika ili kuonyesha kutolingana huko katika mfano huu unaojitegemea. Uanzishaji wao wa `System.Net.WebClient` ambao hautumiki si sehemu ya utaratibu wa AST.<sup>[[59]](#references)[[60]](#references)</sup> Script Block Logging inaweza kurekodi maandishi yanayopotosha, lakini ukataji wa kumbukumbu wa moduli bado unaweza kufichua amri zinazotekelezwa.<sup>[[58]](#references)[[60]](#references)</sup> Huu si ukwepaji kamili wa ukataji wa kumbukumbu. [Mfano tofauti wa moduli ya PowerShell na utatuzi wa cmdlet](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) una masharti ya awali tofauti.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Uelekezaji upya wa kielekezi cha uchanganuzi cha AMSI COM badala ya kuweka kiraka kwenye `AmsiScanBuffer`
 
 Mbinu nyingine ya kukwepa inayohusu mchakato mmoja huacha sehemu ya kuingilia ya `AmsiScanBuffer` bila kuguswa. Katika kipakiaji cha .NET cha biti 64 kilichoripotiwa, kitu cha AMSI COM huundwa kutoka CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` hupata kielekezi cha kiolesura, na nafasi yake katika jedwali la vtable kwenye mkato wa `0x18` hutumika kama lengwa la mwito wa uchanganuzi. Kipakiaji huweka kiraka kwenye kielekezi asilia cha `Console.Clear()` kwa kutumia stubu ndogo ya x64, hubadilisha ingizo hilo la vtable kuwa stubu chini ya `VirtualProtect()`, kisha hurejesha ulinzi wa awali wa ukurasa. Upana wa kielekezi wa biti 64 na mpangilio unaotarajiwa wa COM ni masharti ya lazima; huu si mkato wa jumla unaotumika kwa violesura au matoleo holela ya AMSI. Hatua zilizotazamwa awali ni [upakiaji wa faili saidizi ya AppDomainManager iliyosainiwa](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) na [uondoshaji wa mfululizo wa RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [Muhtasari wa tprtdll-Injection na orodha ya exports](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [PoC ya kujidunga msimbo kwa trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [PoC ya kudunga msimbo kutoka trusted-twin kwenye mchakato mwingine](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Ripoti ya utafiti kuhusu ScriptBlock Smuggling](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [PoC ya PowerShell ya BC-SECURITY kuhusu ScriptBlock Smuggling](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [Maelezo ya iPurple kuhusu ScriptBlock Smuggling](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
