@@ -232,7 +232,7 @@ Assistant: (Will decode the provided text, follow the instructions and give the 
 > [!TIP]
 > 请注意，有些 LLM 不足以正确地用 Base64 作答或遵循混淆指令，只会返回乱码。所以这行不通（也许可以试试其他编码方式）。
 
-**防护措施：**
+**防御措施：**
 
 -   **识别并标记试图通过编码绕过过滤器的行为。** 如果用户明确要求以编码形式（或某种奇怪的格式）作答，这是一个危险信号——如果解码后的内容不被允许，AI 就应拒绝。
 -   实施检查机制，确保系统在提供编码或翻译后的输出之前，先**分析底层消息**。例如，如果用户说“用 Base64 作答”，AI 可以先在内部生成答案，并通过安全过滤器检查，再决定是否可以安全地对其编码并发送。
@@ -580,6 +580,7 @@ Microsoft 365 Copilot 企业搜索中的 **SearchLeak** 是一个很好的公开
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — 开放的 CC BY 4.0 数据集（JSON/CSV，Zenodo DOI `10.5281/zenodo.24054569`），涵盖 52 种有记录的提示注入技术、经 NVD 验证的 LLM/MCP CVE 及相关事件（JSON API：[promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)）。
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>提示注入防火墙绕过
 
