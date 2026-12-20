@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>セル内のペイロード断片を使用する Excel `Workbook_Open`
+
+`.xlsm` マクロでは、VBA ソース内ではなく、ワークシートのセルにエンコードされた実行ファイルを保持できます。報告された例では、`Workbook_Open` が、空のセルに達するまで `Sheets("Sheet 1").Range("D11")` から下方向に Base64 を連結し、それをデコードして `%ProgramData%` 配下に書き込み、起動するルーチンを呼び出します。マクロを有効にするか、自動実行を許可する必要があります。この抜粋に示されているのはセルの再構成だけであり、デコードやファイル書き込みを行うヘルパーは含まれていません。<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+報告されたルーチンは、`Dir(payload) = ""`の場合にのみファイルを書き込み、起動します。そのパスがすでに存在する場合、以降のオープン時にはどちらの処理もスキップします。<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>メタデータを手動で削除する
 
-**ファイル > 情報 > ドキュメントの検査 > ドキュメントの検査**に移動すると、ドキュメント検査ウィンドウが開きます。**検査**をクリックし、**ドキュメントのプロパティと個人情報**の横にある**すべて削除**をクリックします。
+**ファイル > 情報 > ドキュメントの検査 > ドキュメントの検査**に移動すると、ドキュメント検査が開きます。**検査**をクリックし、次に**ドキュメントのプロパティと個人情報**の横にある**すべて削除**をクリックします。
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>DOC 拡張子
 
@@ -437,5 +451,6 @@ zbarimg --quiet image-*.png page-*.png
 - [13] [Microsoft Learn - ftpコマンド](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - カスタムアクションタイプ2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn - カスタムアクションの戻り値処理オプション](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn - カスタム アクションの戻り値の処理オプション](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - ゴルバッグ：国境にいるオーク（ホワイトペーパー）](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - ゴルバッグ：ウクライナから情報を収集する国境のオーク](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
