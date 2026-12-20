@@ -369,6 +369,23 @@ Try{#Ams1 bypass technic nº 2
 
 Існує також багато інших методів обходу AMSI за допомогою PowerShell. Щоб дізнатися більше, перегляньте [**цю сторінку**](basic-powershell-for-pentesters/index.html#amsi-bypass) і [**цей репозиторій**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell).
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Підміна ScriptBlock у PowerShell за допомогою невідповідних вузлів AST
+
+PowerShell `ScriptBlockAst` може поєднати **діапазон вихідного коду** одного розібраного блока з **виконуваним `EndBlock`** іншого.<sup>[[58]](#references)[[59]](#references)</sup> AMSI та журналювання блоків скриптів можуть отримати нешкідливий діапазон, тоді як PowerShell компілює підставлені інструкції.<sup>[[58]](#references)</sup> На відміну від наведених вище патчів `amsi.dll`, це не змінює AMSI.<sup>[[58]](#references)</sup> Невідповідність стосується створеного блока скрипту, а не наступних скриптів у процесі.<sup>[[58]](#references)</sup>
+
+Наведений нижче нешкідливий приклад створює цю невідповідність і запускає результат. У діапазоні зазначено `Hello`; натомість скопійований кінцевий блок виконує `World`.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Опубліковані фрагменти PowerShell створюють `$sb`, але **не** запускають його; щоб показати невідповідність у цьому окремому прикладі, потрібен `& $sb`. Невикористана ініціалізація `System.Net.WebClient` у них не є частиною механізму AST.<sup>[[59]](#references)[[60]](#references)</sup> Журналювання блоків скриптів може записувати оманливий текст, але журналювання модулів усе ще може виявити виконувані команди.<sup>[[58]](#references)[[60]](#references)</sup> Це не повний обхід журналювання. Окремий [приклад модуля PowerShell і визначення командлетів](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) має інші передумови.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Перенаправлення вказівника сканування AMSI COM замість патчінгу `AmsiScanBuffer`
 
 Інший обхід, що діє лише в межах процесу, залишає точку входу `AmsiScanBuffer` незмінною. У описаному 64-бітному завантажувачі .NET об’єкт AMSI COM створюється з CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` повертає вказівник на інтерфейс, а слот його віртуальної таблиці методів зі зміщенням `0x18` використовується як ціль виклику сканування. Завантажувач патчить нативний вказівник для `Console.Clear()` невеликим x64-стабом, змінює цей запис у віртуальній таблиці методів на стаб за допомогою `VirtualProtect()`, а потім відновлює початковий захист сторінки. Для цього потрібні і 64-бітна ширина вказівника, і очікувана структура COM; це не універсальне зміщення для довільних інтерфейсів AMSI чи збірок. Раніше спостережені етапи: [завантаження сайдкара з підписаним AppDomainManager](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) та [десеріалізація RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [Огляд tprtdll-Injection та перелік експортованих функцій](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [PoC самовпровадження Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [PoC міжпроцесного впровадження Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Дослідження приховування вмісту в блоці сценарію](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [PoC для контрабанди ScriptBlock у PowerShell від BC-SECURITY](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [опис контрабанди ScriptBlock від iPurple](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
