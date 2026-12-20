@@ -369,6 +369,23 @@ Try{#Ams1 bypass technic nº 2
 
 PowerShell에서 AMSI를 우회하는 데 사용되는 다른 기법도 많습니다. 자세히 알아보려면 [**이 페이지**](basic-powershell-for-pentesters/index.html#amsi-bypass)와 [**이 저장소**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell)를 확인하세요.
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>PowerShell ScriptBlock은 AST 노드 불일치를 통해 스크립트 블록을 숨길 수 있음
+
+PowerShell `ScriptBlockAst`는 파싱된 한 블록의 **소스 범위**와 다른 블록의 **실행 가능한 `EndBlock`** 을 결합할 수 있습니다.<sup>[[58]](#references)[[59]](#references)</sup> AMSI와 스크립트 블록 로깅은 PowerShell이 대체된 문을 컴파일하는 동안 정상적인 범위를 수신할 수 있습니다.<sup>[[58]](#references)</sup> 위의 `amsi.dll` 패치와 달리, 이 방법은 AMSI를 수정하지 않습니다.<sup>[[58]](#references)</sup> 이 불일치는 조작된 스크립트 블록에만 적용되며, 프로세스에서 이후에 실행되는 스크립트에는 적용되지 않습니다.<sup>[[58]](#references)</sup>
+
+다음의 무해한 예제는 이 불일치를 구성하고 결과를 호출합니다. 범위에는 `Hello`라고 표시되지만, 복사된 종료 블록은 대신 `World`를 실행합니다.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+공개된 PowerShell 코드 조각은 `$sb`를 구성하지만 이를 호출**하지는 않습니다** . 단독 예제에서 불일치를 보여 주려면 `& $sb`가 필요합니다. 사용되지 않는 `System.Net.WebClient` 초기화는 AST 메커니즘과 관련이 없습니다.<sup>[[59]](#references)[[60]](#references)</sup> 스크립트 블록 로깅에는 오해를 불러일으키는 텍스트가 기록될 수 있지만, 모듈 로깅으로는 실행되는 명령을 여전히 확인할 수 있습니다.<sup>[[58]](#references)[[60]](#references)</sup> 이는 로깅을 완전히 우회하는 방법이 아닙니다. 별도의 [PowerShell 모듈 및 cmdlet 확인 예제](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions)에는 다른 사전 요구 사항이 있습니다.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>`AmsiScanBuffer` 패치 대신 AMSI COM 검색 포인터 리디렉션
 
 또 다른 프로세스 로컬 우회 방식은 `AmsiScanBuffer` 진입점을 그대로 둡니다. 보고된 64비트 .NET 로더에서는 CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`로 AMSI COM 객체를 생성합니다. `Marshal.GetIUnknownForObject()`는 인터페이스 포인터를 반환하며, 오프셋 `0x18`에 있는 해당 vtable 슬롯을 검색 호출 대상으로 사용합니다. 로더는 `Console.Clear()`의 네이티브 포인터를 작은 x64 스텁으로 패치하고, `VirtualProtect()`를 사용해 해당 vtable 항목을 스텁으로 변경한 다음 원래 페이지 보호를 복원합니다. 64비트 포인터 너비와 예상되는 COM 레이아웃이 모두 전제 조건입니다. 이 오프셋은 임의의 AMSI 인터페이스나 빌드에 적용되는 일반적인 값이 아닙니다. 앞서 관찰된 단계는 [서명된 AppDomainManager 사이드카 로딩](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget)과 [RESX 역직렬화](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml)입니다.<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [tprtdll-Injection 개요 및 내보내기 목록](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Trusted-twin 자체 주입 PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Trusted-twin 프로세스 간 주입 PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [스크립트 블록 밀반입 연구 논문](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [BC-SECURITY ScriptBlock 밀수 PowerShell PoC](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [iPurple 스크립트 블록 밀수 분석 글](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
