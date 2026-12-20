@@ -369,6 +369,23 @@ Ta technika została pierwotnie odkryta przez [@RastaMouse](https://twitter.com/
 
 Istnieje też wiele innych technik omijania AMSI w PowerShellu. Więcej informacji znajdziesz na [**tej stronie**](basic-powershell-for-pentesters/index.html#amsi-bypass) i w [**tym repozytorium**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell).
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Przemycanie ScriptBlock w PowerShellu za pomocą niedopasowanych węzłów AST
+
+PowerShellowy `ScriptBlockAst` może łączyć **zakres źródłowy** jednego przeanalizowanego bloku z **wykonywalnym `EndBlock`** innego.<sup>[[58]](#references)[[59]](#references)</sup> AMSI i rejestrowanie bloków skryptu mogą otrzymać nieszkodliwy zakres, podczas gdy PowerShell kompiluje podstawione instrukcje.<sup>[[58]](#references)</sup> W przeciwieństwie do opisanych wyżej poprawek `amsi.dll` nie modyfikuje to AMSI.<sup>[[58]](#references)</sup> Niedopasowanie dotyczy spreparowanego bloku skryptu, a nie kolejnych skryptów w procesie.<sup>[[58]](#references)</sup>
+
+Poniższy nieszkodliwy przykład tworzy takie niedopasowanie i wywołuje wynik. Zakres mówi `Hello`; skopiowany blok końcowy uruchamia zamiast tego `World`.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Opublikowane fragmenty kodu PowerShell tworzą `$sb`, ale go **nie** wywołują; aby pokazać niedopasowanie w tym samodzielnym przykładzie, potrzebne jest `& $sb`. Niewykorzystywana inicjalizacja `System.Net.WebClient` nie jest częścią mechanizmu AST.<sup>[[59]](#references)[[60]](#references)</sup> Rejestrowanie bloków skryptu może zapisywać mylący tekst, ale rejestrowanie modułów nadal może ujawnić uruchamiane polecenia.<sup>[[58]](#references)[[60]](#references)</sup> Nie jest to całkowite obejście rejestrowania. Osobny [przykład modułu PowerShell i rozpoznawania poleceń cmdlet](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) ma inne wymagania wstępne.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Przekierowanie wskaźnika skanowania AMSI COM zamiast modyfikowania `AmsiScanBuffer`
 
 Inna metoda obejścia działająca lokalnie w procesie pozostawia punkt wejścia `AmsiScanBuffer` bez zmian. W opisanym 64-bitowym module ładującym .NET obiekt COM AMSI jest tworzony na podstawie CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` zwraca wskaźnik interfejsu, a jego gniazdo w vtable pod przesunięciem `0x18` jest używane jako cel wywołania skanowania. Moduł ładujący modyfikuje natywny wskaźnik funkcji `Console.Clear()`, zastępując go krótkim kodem pośredniczącym x64, zmienia ten wpis vtable na kod pośredniczący za pomocą `VirtualProtect()`, a następnie przywraca pierwotną ochronę strony. Wymagane są zarówno 64-bitowa szerokość wskaźnika, jak i oczekiwany układ COM; nie jest to ogólne przesunięcie dla dowolnych interfejsów AMSI ani kompilacji. Wcześniej zaobserwowane etapy to [ładowanie podpisanego pliku pobocznego AppDomainManager](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) oraz [deserializacja RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [Omówienie tprtdll-Injection i wykaz eksportów](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Proof of concept samodzielnego wstrzykiwania Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Proof of concept wstrzykiwania między procesami Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Artykuł badawczy o przemycaniu ScriptBlocków](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [BC-SECURITY — PoC przemycania bloków skryptów PowerShell](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [Opis przemycania bloków skryptów iPurple](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
