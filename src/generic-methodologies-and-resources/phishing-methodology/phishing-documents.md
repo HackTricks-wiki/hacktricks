@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` με τμήματα ωφέλιμου φορτίου σε κελιά
+
+Μια μακροεντολή `.xlsm` μπορεί να αποθηκεύει ένα κωδικοποιημένο εκτελέσιμο αρχείο σε κελιά του φύλλου εργασίας αντί στον πηγαίο κώδικα VBA. Στο παράδειγμα που αναφέρθηκε, η `Workbook_Open` καλεί μια ρουτίνα που συνενώνει δεδομένα Base64 από το `Sheets("Sheet 1").Range("D11")` και τα επόμενα κελιά μέχρι να συναντήσει ένα κενό κελί, τα αποκωδικοποιεί, τα γράφει στη θέση `%ProgramData%` και τα εκκινεί. Η μακροεντολή πρέπει να είναι ενεργοποιημένη ή να επιτρέπεται να εκτελείται αυτόματα· το απόσπασμα δείχνει μόνο την ανασύνθεση των δεδομένων από τα κελιά, όχι τις βοηθητικές συναρτήσεις αποκωδικοποίησης και εγγραφής αρχείων.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Η αναφερόμενη ρουτίνα γράφει το αρχείο και το εκκινεί μόνο όταν `Dir(payload) = ""`. Αν αυτή η διαδρομή υπάρχει ήδη, παραλείπει και τις δύο ενέργειες στα επόμενα ανοίγματα.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Μη αυτόματη κατάργηση μεταδεδομένων
 
-Μεταβείτε στο **Αρχείο > Πληροφορίες > Έλεγχος εγγράφου > Έλεγχος εγγράφου**, για να ανοίξετε τον Έλεγχο εγγράφου. Κάντε κλικ στην επιλογή **Έλεγχος** και, στη συνέχεια, στην επιλογή **Κατάργηση όλων** δίπλα στις **Ιδιότητες εγγράφου και προσωπικές πληροφορίες**.
+Μεταβείτε στο **Αρχείο > Πληροφορίες > Επιθεώρηση εγγράφου > Επιθεώρηση εγγράφου**, για να ανοίξει ο Επιθεωρητής εγγράφων. Κάντε κλικ στην επιλογή **Επιθεώρηση** και, στη συνέχεια, στην επιλογή **Κατάργηση όλων** δίπλα στην επιλογή **Ιδιότητες εγγράφου και προσωπικές πληροφορίες**.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Επέκταση DOC
 
@@ -438,4 +452,5 @@ zbarimg --quiet image-*.png page-*.png
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - Τύπος προσαρμοσμένης ενέργειας 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
 - [16] [Microsoft Learn - Επιλογές επεξεργασίας επιστροφής προσαρμοσμένης ενέργειας](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [17] [Virus Bulletin - Gorbag: Ορκ στα σύνορα (λευκή βίβλος)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [Έρευνα της ESET - Gorbag: Ορκ στα σύνορα συλλέγουν πληροφορίες από την Ουκρανία](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
