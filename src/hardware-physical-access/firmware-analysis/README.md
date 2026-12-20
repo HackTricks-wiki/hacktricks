@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+Pour l’étape de déchiffrement du micrologiciel dans une chaîne d’accès aux services DDS/RTPS, consultez [le pivot composite Unitree UPK](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access).
 
 ## **Introduction**
 
