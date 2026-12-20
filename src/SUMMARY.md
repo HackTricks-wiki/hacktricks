@@ -22,7 +22,6 @@
   - [Dorki i wycieki na GitHubie](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Testy penetracyjne sieci](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [Bezpieczeństwo DDS/RTPS i podszywanie się pod usługi](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [Ataki na EIGRP](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [Ataki na GLBP i HSRP](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [Omijanie systemów IDS i IPS](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Testy penetracyjne usług sieciowych
 
 - [4222 Testy penetracyjne Nats](network-services-pentesting/4222-pentesting-nats.md)
+- [Odkrywanie DDS/RTPS i podszywanie się pod usługę](network-services-pentesting/dds-rtps-security.md)
 - [Testy penetracyjne JDWP — protokołu Java Debug Wire Protocol](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Testy penetracyjne drukarek$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [Testy penetracyjne SAP](network-services-pentesting/pentesting-sap.md)

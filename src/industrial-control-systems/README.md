@@ -46,6 +46,7 @@ Jest to zagrożenie dla procesu fizycznego, a nie bezpieczny dowód słuszności
 
 Rozdziały dotyczące testowania poszczególnych protokołów znajdują się w sekcji Usługi sieciowe; wybierz protokół zaobserwowany w systemie docelowym, zamiast traktować ten przegląd oceny OT jako zamiennik testów jego usług:
 
+- [Podszywanie się pod mechanizmy wykrywania DDS/RTPS i usługi](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) obejmuje granice zaufania między uczestnikami, tematami i bramami usług w robotyce oraz innych systemach czasu rzeczywistego.
 - [Modbus (TCP i warianty szeregowe)](../network-services-pentesting/pentesting-modbus.md) omawia kody funkcji i dostęp do rejestrów.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) omawia usługę MMS i powiązany ruch GOOSE/SV.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) omawia rozpoznawanie usług i punkty sterowania.

@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+Informacje na temat etapu deszyfrowania oprogramowania układowego w łańcuchu dostępu do usługi DDS/RTPS znajdziesz w [złożonym pivocie UPK firmy Unitree](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access).
 
 ## <span class="translation-source-anchor" id="introduction"></span>**Wprowadzenie**
 
