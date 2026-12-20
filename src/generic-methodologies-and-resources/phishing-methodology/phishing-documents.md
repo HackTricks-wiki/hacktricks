@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` met loonfragmenten in selle
+
+’n `.xlsm`-makro kan ’n geënkodeerde uitvoerbare lêer in werkblad selle hou eerder as in die VBA-bron. In die gerapporteerde voorbeeld roep `Workbook_Open` ’n roetine aan wat Base64 vanaf `Sheets("Sheet 1").Range("D11")` afwaarts aaneenlas totdat dit ’n leë sel bereik, dit dekodeer, dit onder `%ProgramData%` skryf en dit begin. Die makro moet geaktiveer wees of toegelaat word om outomaties te loop; die uittreksel wys slegs selrekonstruksie, nie die dekoderings- en lêerskryfhulpfunksies nie.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Die gerapporteerde roetine skryf en begin die lêer slegs wanneer `Dir(payload) = ""`. As daardie pad reeds bestaan, slaan dit albei handelinge by daaropvolgende oopmaak oor.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Verwyder metadata handmatig
 
-Gaan na **Lêer > Inligting > Inspekteer dokument > Inspekteer dokument**, wat die Dokumentinspekteur sal oopmaak. Klik **Inspekteer** en dan **Verwyder alles** langs **Dokumenteienskappe en persoonlike inligting**.
+Gaan na **Lêer > Inligting > Inspekteer dokument > Inspekteer dokument**, wat die dokumentinspekteur sal oopmaak. Klik op **Inspekteer** en dan op **Verwyder alles** langs **Dokumenteienskappe en persoonlike inligting**.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Doc-uitbreiding
 
@@ -437,5 +451,6 @@ Gaan die bladsy oor **plekke waar NTLM-aanmeldbesonderhede gesteel word** na:
 - [13] [Microsoft Learn - ftp-opdrag](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - Pasgemaakte aksietipe 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn - Verwerkingsopsies vir terugkeer van pasgemaakte aksies](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn - Pasgemaakte aksie se terugkeer-verwerkingsopsies](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - Gorbag: Orke by die grens (witskrif)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - Gorbag: Orke by die grens oes intelligensie uit Oekraïne](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
