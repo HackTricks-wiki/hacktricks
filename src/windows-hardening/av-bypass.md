@@ -369,6 +369,23 @@ Try{#Ams1 bypass technic nº 2
 
 PowerShell के साथ AMSI को बायपास करने की कई अन्य तकनीकें भी इस्तेमाल की जाती हैं। इनके बारे में अधिक जानने के लिए [**यह पेज**](basic-powershell-for-pentesters/index.html#amsi-bypass) और [**यह रिपॉज़िटरी**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) देखें।
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>बेमेल AST नोड्स के ज़रिए PowerShell ScriptBlock की स्मगलिंग
+
+एक PowerShell `ScriptBlockAst` एक पार्स किए गए ब्लॉक की **स्रोत सीमा** को दूसरे ब्लॉक के **निष्पादन योग्य `EndBlock`** के साथ जोड़ सकता है।<sup>[[58]](#references)[[59]](#references)</sup> AMSI और Script Block Logging को निर्दोष स्रोत सीमा मिल सकती है, जबकि PowerShell प्रतिस्थापित स्टेटमेंट्स को कंपाइल करता है।<sup>[[58]](#references)</sup> ऊपर दिए गए `amsi.dll` पैचों के विपरीत, यह AMSI को संशोधित नहीं करता।<sup>[[58]](#references)</sup> यह बेमेल तैयार की गई स्क्रिप्ट ब्लॉक पर लागू होता है, प्रोसेस में बाद में चलने वाली स्क्रिप्टों पर नहीं।<sup>[[58]](#references)</sup>
+
+निम्नलिखित अहानिकर उदाहरण यह बेमेल बनाकर परिणाम को चलाता है। स्रोत सीमा में `Hello` लिखा है; कॉपी किया गया एंड ब्लॉक इसके बजाय `World` चलाता है।<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+प्रकाशित PowerShell स्निपेट्स `$sb` बनाते हैं, लेकिन उसे चलाते **नहीं** ; इस स्टैंडअलोन उदाहरण में बेमेल दिखाने के लिए `& $sb` आवश्यक है। उनका अप्रयुक्त `System.Net.WebClient` इनिशियलाइज़ेशन AST तंत्र का हिस्सा नहीं है।<sup>[[59]](#references)[[60]](#references)</sup> Script Block Logging भ्रामक पाठ दर्ज कर सकता है, लेकिन मॉड्यूल लॉगिंग चलने वाली कमांडों को उजागर कर सकती है।<sup>[[58]](#references)[[60]](#references)</sup> यह लॉगिंग को पूरी तरह बायपास नहीं करता। अलग [PowerShell मॉड्यूल और cmdlet-रिज़ॉल्यूशन उदाहरण](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) की पूर्वापेक्षाएँ अलग हैं।
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>`AmsiScanBuffer` पैच करने के बजाय AMSI COM स्कैन-पॉइंटर रीडायरेक्शन
 
 एक अन्य प्रोसेस-लोकल बायपास में `AmsiScanBuffer` का एंट्री पॉइंट अछूता रहता है। रिपोर्ट किए गए 64-बिट .NET लोडर में, CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec` से AMSI COM ऑब्जेक्ट बनाया जाता है; `Marshal.GetIUnknownForObject()` से इंटरफ़ेस पॉइंटर मिलता है, और ऑफ़सेट `0x18` पर उसका vtable स्लॉट स्कैन-कॉल टारगेट के रूप में इस्तेमाल होता है। लोडर `Console.Clear()` के नेटिव पॉइंटर को छोटे x64 स्टब से पैच करता है, `VirtualProtect()` के तहत उस vtable एंट्री को स्टब पर सेट करता है, फिर पेज की मूल सुरक्षा बहाल करता है। इसके लिए 64-बिट पॉइंटर की चौड़ाई और अपेक्षित COM लेआउट—दोनों का होना ज़रूरी है; यह मनमाने AMSI इंटरफ़ेस या बिल्ड के लिए कोई सामान्य ऑफ़सेट नहीं है। पहले देखे गए चरण हैं: [हस्ताक्षरित AppDomainManager साइडकार लोडिंग](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) और [RESX डिसेरियलाइज़ेशन](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml)।<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [tprtdll-Injection का अवलोकन और एक्सपोर्ट इन्वेंटरी](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [Trusted-twin सेल्फ-इंजेक्शन PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [Trusted-twin क्रॉस-प्रोसेस इंजेक्शन PoC](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [स्क्रिप्टब्लॉक स्मगलिंग शोधपत्र](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [BC-SECURITY PowerShell ScriptBlock स्मगलिंग PoC](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [iPurple ScriptBlock Smuggling का विवरण](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
