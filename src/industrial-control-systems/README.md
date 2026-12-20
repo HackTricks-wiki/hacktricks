@@ -46,6 +46,7 @@ Dies ist eine Gefährdung des physischen Prozesses und kein sicherer Machbarkeit
 
 Die protokollspezifischen Testkapitel finden Sie unter Netzwerkdienste. Wählen Sie das beim Zielsystem beobachtete Protokoll aus, statt diese Übersicht zur OT-Bewertung als Ersatz für die dienstspezifischen Prüfungen zu verwenden:
 
+- [Impersonation bei DDS/RTPS-Erkennung und -Diensten](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) umfasst Vertrauensgrenzen für Teilnehmer, Topics und Service-Gateways in der Robotik und anderen Echtzeitsystemen.
 - [Modbus (TCP und serielle Varianten)](../network-services-pentesting/pentesting-modbus.md) behandelt Funktionscodes und den Registerzugriff.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) behandelt den MMS-Dienst und den zugehörigen GOOSE-/SV-Datenverkehr.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) behandelt die Diensterkennung und Steuerpunkte.
