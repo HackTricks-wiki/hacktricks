@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` yenye vipande vya payload katika seli
+
+Macro ya `.xlsm` inaweza kuhifadhi programu inayotekelezeka iliyosimbwa katika seli za laha ya kazi badala ya katika chanzo cha VBA. Katika mfano ulioripotiwa, `Workbook_Open` huita utaratibu unaounganisha Base64 kutoka `Sheets("Sheet 1").Range("D11")` kwenda chini hadi seli tupu, huisimbua, huiandika katika `%ProgramData%`, na kuiwasha. Macro lazima iwezeshwe au iruhusiwe kujiendesha kiotomatiki; dondoo linaonyesha tu uundaji upya kutoka seli, si visaidizi vya kusimbua na kuandika faili.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Utaratibu ulioripotiwa huandika na kuzindua faili tu wakati `Dir(payload) = ""`. Ikiwa njia hiyo tayari ipo, huruka hatua zote mbili kwenye ufunguzi unaofuata.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Ondoa metadata wewe mwenyewe
 
-Nenda kwenye **Faili > Maelezo > Kagua Hati > Kagua Hati**, ambapo Kihakiki Hati kitaonekana. Bofya **Kagua** kisha **Ondoa Zote** kando ya **Sifa za Hati na Taarifa za Kibinafsi**.
+Nenda kwenye **Faili > Maelezo > Kagua Hati > Kagua Hati**, hatua hiyo itafungua Kikaguzi cha Hati. Bofya **Kagua** kisha **Ondoa Zote** karibu na **Sifa za Hati na Taarifa za Kibinafsi**.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Kiendelezi cha DOC
 
@@ -437,5 +451,6 @@ Angalia ukurasa kuhusu **maeneo ya kuiba vitambulisho vya NTLM**:
 - [13] [Microsoft Learn - amri ya ftp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - Aina ya Kitendo Maalum 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn - Chaguo za Kuchakata Matokeo ya Kitendo Maalum](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn - Chaguo za Usindikaji wa Urejeshaji wa Kitendo Maalum](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - Gorbag: Orcs kwenye mpaka (waraka mweupe)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [Utafiti wa ESET - Gorbag: Orcs kwenye mpaka wakikusanya taarifa za kijasusi kutoka Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
