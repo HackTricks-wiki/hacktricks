@@ -369,6 +369,23 @@ Try{#Ams1 bypass technic nº 2
 
 Υπάρχουν επίσης πολλές άλλες τεχνικές παράκαμψης του AMSI με το PowerShell· δείτε [**αυτή τη σελίδα**](basic-powershell-for-pentesters/index.html#amsi-bypass) και [**αυτό το αποθετήριο**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) για να μάθετε περισσότερα.
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Παράκαμψη του ScriptBlock στο PowerShell μέσω ασύμβατων κόμβων AST
+
+Ένα `ScriptBlockAst` του PowerShell μπορεί να συνδυάζει την **έκταση πηγαίου κώδικα** ενός αναλυμένου block με το **εκτελέσιμο `EndBlock`** ενός άλλου.<sup>[[58]](#references)[[59]](#references)</sup> Το AMSI και η καταγραφή Script Block μπορούν να λάβουν την αβλαβή έκταση, ενώ το PowerShell μεταγλωττίζει τις αντικατασταθείσες εντολές.<sup>[[58]](#references)</sup> Σε αντίθεση με τις παραπάνω τροποποιήσεις του `amsi.dll`, αυτό δεν τροποποιεί το AMSI.<sup>[[58]](#references)</sup> Η ασυμφωνία αφορά το κατασκευασμένο script block, όχι τα επόμενα script στη διεργασία.<sup>[[58]](#references)</sup>
+
+Το ακόλουθο ακίνδυνο παράδειγμα κατασκευάζει αυτή την ασυμφωνία και καλεί το αποτέλεσμα. Η έκταση αναφέρει `Hello`· το αντιγραμμένο end block εκτελεί αντί γι’ αυτό το `World`.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Τα δημοσιευμένα αποσπάσματα PowerShell κατασκευάζουν το `$sb` αλλά **δεν** το καλούν· απαιτείται το `& $sb` για να φανεί η ασυμφωνία σε αυτό το αυτοτελές παράδειγμα. Η αχρησιμοποίητη αρχικοποίηση του `System.Net.WebClient` δεν αποτελεί μέρος του μηχανισμού AST.<sup>[[59]](#references)[[60]](#references)</sup> Η καταγραφή Script Block μπορεί να καταγράψει παραπλανητικό κείμενο, αλλά η καταγραφή λειτουργικών μονάδων μπορεί και πάλι να αποκαλύψει εντολές που εκτελούνται.<sup>[[58]](#references)[[60]](#references)</sup> Αυτό δεν αποτελεί πλήρη παράκαμψη της καταγραφής. Το ξεχωριστό [παράδειγμα επίλυσης λειτουργικών μονάδων και cmdlet του PowerShell](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) έχει διαφορετικές προϋποθέσεις.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Ανακατεύθυνση του δείκτη σάρωσης AMSI COM αντί για επιδιόρθωση του `AmsiScanBuffer`
 
 Μια άλλη παράκαμψη τοπική στη διεργασία αφήνει ανέπαφο το σημείο εισόδου `AmsiScanBuffer`. Στον αναφερόμενο φορτωτή .NET 64 bit, δημιουργείται ένα αντικείμενο AMSI COM από το CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`· η `Marshal.GetIUnknownForObject()` επιστρέφει τον δείκτη διεπαφής και η θέση της στον πίνακα vtable με μετατόπιση `0x18` χρησιμοποιείται ως στόχος της κλήσης σάρωσης. Ο φορτωτής επιδιορθώνει έναν εγγενή δείκτη της `Console.Clear()` με ένα μικρό stub x64, αλλάζει αυτήν την εγγραφή vtable ώστε να δείχνει στο stub μέσω της `VirtualProtect()` και, στη συνέχεια, επαναφέρει την αρχική προστασία σελίδας. Απαιτούνται τόσο πλάτος δείκτη 64 bit όσο και η αναμενόμενη διάταξη COM· αυτό δεν είναι γενική μετατόπιση για αυθαίρετες διεπαφές AMSI ή εκδόσεις. Τα στάδια που είχαν παρατηρηθεί νωρίτερα είναι η [φόρτωση υπογεγραμμένου sidecar AppDomainManager](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) και η [αποσειριοποίηση RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [Επισκόπηση του tprtdll-Injection και καταγραφή των εξαγόμενων συναρτήσεων](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [PoC αυτοέγχυσης Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [PoC έγχυσης μεταξύ διεργασιών Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Ερευνητική εργασία για το ScriptBlock Smuggling](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [PoC για λαθραία μεταφορά ScriptBlock του BC-SECURITY στο PowerShell](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [ανάλυση του iPurple για τη λαθραία μεταφορά ScriptBlock](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
