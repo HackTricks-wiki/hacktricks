@@ -580,6 +580,7 @@ Un buon caso di studio pubblico è **SearchLeak** in Microsoft 365 Copilot Enter
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Dataset aperto CC BY 4.0 (JSON/CSV, DOI Zenodo `10.5281/zenodo.24054569`) che documenta 52 tecniche di prompt injection, CVE LLM/MCP verificati da NVD e incidenti (API JSON: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Aggirare i WAF per i prompt
 
