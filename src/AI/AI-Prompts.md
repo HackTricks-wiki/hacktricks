@@ -580,6 +580,7 @@ AI支援型の検索／チャット製品の中には、`?q=`などのURLパラ�
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — 52件の文書化されたプロンプトインジェクション手法、NVDで検証済みのLLM/MCP関連CVE、およびインシデントを収録した、CC BY 4.0のオープンデータセット（JSON/CSV、Zenodo DOI `10.5281/zenodo.24054569`）。（JSON API：[promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)）。
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>プロンプトWAFのバイパス
 
