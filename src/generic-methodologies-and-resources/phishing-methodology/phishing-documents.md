@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` mit Payload-Fragmenten in Zellen
+
+Ein `.xlsm`-Makro kann eine codierte ausführbare Datei in Arbeitsblattzellen statt im VBA-Quellcode speichern. Im beschriebenen Beispiel ruft `Workbook_Open` eine Routine auf, die Base64 ab `Sheets("Sheet 1").Range("D11")` zeilenweise zusammenfügt, bis eine leere Zelle erreicht ist, die Daten dekodiert, unter `%ProgramData%` speichert und die Datei startet. Das Makro muss aktiviert sein oder automatisch ausgeführt werden dürfen; der Auszug zeigt nur die Rekonstruktion aus Zellen, nicht die Hilfsfunktionen zum Dekodieren und Schreiben der Datei.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Die gemeldete Routine schreibt die Datei und startet sie nur, wenn `Dir(payload) = ""`. Wenn dieser Pfad bereits vorhanden ist, überspringt sie beide Aktionen bei allen folgenden Öffnungen.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Metadaten manuell entfernen
 
-Gehen Sie zu **Datei > Informationen > Auf Probleme überprüfen > Dokument überprüfen**. Dadurch wird der Dokumentinspektor geöffnet. Klicken Sie auf **Überprüfen** und anschließend neben **Dokumenteigenschaften und persönliche Informationen** auf **Alle entfernen** .
+Gehen Sie zu **Datei > Informationen > Dokument prüfen > Dokument prüfen**. Dadurch wird der Dokumentinspektor geöffnet. Klicken Sie neben **Dokumenteigenschaften und persönliche Informationen** auf **Prüfen** und anschließend auf **Alle entfernen** .
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>DOC-Erweiterung
 
@@ -437,5 +451,6 @@ Lesen Sie die Seite über **Orte zum Stehlen von NTLM-Anmeldedaten**:
 - [13] [Microsoft Learn – ftp-Befehl](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS – Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn – Benutzerdefinierter Aktionstyp 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn – Optionen zur Verarbeitung der Rückgabe benutzerdefinierter Aktionen](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn – Optionen zur Verarbeitung der Rückgabe von benutzerdefinierten Aktionen](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin – Gorbag: Orks an der Grenze (Whitepaper)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research – Gorbag: Orks an der Grenze sammeln Informationen aus der Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
