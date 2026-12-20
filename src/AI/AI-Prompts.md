@@ -580,6 +580,7 @@ https://chatgpt.com/?q={URL-ENCODED_PROMPT_PAYLOAD}
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — 52 प्रलेखित प्रॉम्प्ट इंजेक्शन तकनीकों को शामिल करने वाला खुला CC BY 4.0 डेटासेट (JSON/CSV, Zenodo DOI `10.5281/zenodo.24054569`), NVD-सत्यापित LLM/MCP CVE और घटनाएँ (JSON API: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>प्रॉम्प्ट WAF बाईपास
 
