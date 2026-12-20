@@ -580,6 +580,7 @@ Eine gute öffentlich zugängliche Fallstudie ist **SearchLeak** in Microsoft 36
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Offener Datensatz unter CC BY 4.0 (JSON/CSV, Zenodo-DOI `10.5281/zenodo.24054569`) zu 52 dokumentierten Prompt-Injection-Techniken, NVD-verifizierten LLM-/MCP-CVEs und Vorfällen (JSON-API: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Prompt-WAF-Umgehung
 
