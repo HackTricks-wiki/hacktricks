@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` z fragmentami ładunku w komórkach
+
+Makro `.xlsm` może przechowywać zakodowany plik wykonywalny w komórkach arkusza, zamiast w kodzie źródłowym VBA. W opisywanym przykładzie `Workbook_Open` wywołuje procedurę, która łączy ciąg Base64 z komórek począwszy od `Sheets("Sheet 1").Range("D11")`, aż do napotkania pustej komórki, dekoduje go, zapisuje w lokalizacji `%ProgramData%` i uruchamia. Makro musi być włączone lub dopuszczone do automatycznego uruchamiania; fragment pokazuje jedynie odtwarzanie zawartości komórek, a nie funkcje pomocnicze do dekodowania i zapisywania pliku.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Zgłoszona procedura zapisuje i uruchamia plik tylko wtedy, gdy `Dir(payload) = ""`. Jeśli ta ścieżka już istnieje, przy kolejnych otwarciach pomija obie czynności.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Ręczne usuwanie metadanych
 
-Przejdź do **Plik > Informacje > Inspekcja dokumentu > Inspekcja dokumentu**, aby otworzyć Inspektora dokumentów. Kliknij **Inspekcja** , a następnie **Usuń wszystko** obok **Właściwości dokumentu i informacje osobiste**.
+Przejdź do **Plik > Informacje > Inspekcja dokumentu > Inspekcja dokumentu**, aby otworzyć Inspektora dokumentów. Kliknij **Inspekcja** , a następnie **Usuń wszystko** obok sekcji **Właściwości dokumentu i informacje osobiste**.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Rozszerzenie DOC
 
@@ -437,5 +451,6 @@ Zobacz stronę o **miejscach służących do wykradania danych logowania NTLM**:
 - [13] [Microsoft Learn – polecenie ftp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS – Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn – typ akcji niestandardowej 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn – opcje przetwarzania zwracanych wartości akcji niestandardowej](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn — opcje przetwarzania zwracanych wartości akcji niestandardowych](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin — Gorbag: Orkowie na granicy (opracowanie)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research — Gorbag: Orkowie na granicy pozyskujący informacje wywiadowcze z Ukrainy](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
