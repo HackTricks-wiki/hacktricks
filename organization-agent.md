@@ -18,7 +18,7 @@
 - POSIX CPU timer TOCTOU/ptrace → `src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
 - AI serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → Web; MCP testing → AI.
 - WebRTC DTLS/ICE race DoS → `src/network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
-- OT safety/chooser → `src/industrial-control-systems/README.md`; Modbus, IEC, DNP3, CIP, PROFINET, OPC UA, BACnet details stay in Network.
+- OT safety → `industrial-control-systems/README.md`; protocol tests → Network. DDS/RTPS and its compound-pivot case study → `network-services-pentesting/dds-rtps-security.md`; cross-surface entry points link there.
 - Android imaging/LiME → `src/generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md`; Mobile owns app tests; malware separate.
 - Firmware acquisition/decryption/updates/boot → `src/hardware-physical-access/firmware-analysis/README.md`; XFlash Carbonara and Synology PAT/SPK stay.
 - Referer leakage/Referrer-Policy → `src/pentesting-web/referer-header-and-referrer-policy.md`; OAuth links there.
@@ -40,7 +40,7 @@
 - Python expression probe → `src/generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web links there.
 - Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local → Phishing.
 - eSIM/eUICC, Java Card and OTA/APDU → `src/mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
-- Android CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; user-CA trust → `make-apk-accept-ca-certificate.md`; pinning → `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
+- Android CA/proxy → `android-app-pentesting/install-burp-certificate.md`; user-CA trust → `make-apk-accept-ca-certificate.md`; pinning → `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
 - Rooting-framework manager auth bypass → `src/mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux links there; kernel exploits stay Binary.
 - vManage local ConfD/REST/import → `src/network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md`; UDP/12346 separate.
 - macOS AppleDouble/ACL quarantine → `src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md`; FS Tricks/Gatekeeper link; Gatekeeper keeps other variants.
@@ -48,9 +48,9 @@
 - MIFARE Classic balance tampering → `src/hardware-physical-access/radio-hacking/pentesting-rfid.md#mifare-classic-offline-stored-value-tampering-broken-crypto1`; Proxmark is tool reference.
 - Flipper iButton actions → `src/hardware-physical-access/radio-hacking/flipper-zero/fz-ibutton.md`; `radio-hacking/ibutton.md` owns 1-Wire background. Hub links both directly.
 - PostgreSQL `lo_import`/`dblink_connect` exfiltration → `src/pentesting-web/sql-injection/postgresql-injection/README.md`; other dblink tasks remain separate.
-- Legacy PHP `safe_mode` Windows command-path, `fopen`, Linux `proc_open` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/legacy-php-safe-mode-bypasses.md`; Perl extension stays separate.
+- Legacy PHP `safe_mode` command-path, `fopen`, `proc_open` → `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/legacy-php-safe-mode-bypasses.md`; Perl extension separate.
 - Apache `mod_cgi` handler → `src/network-services-pentesting/pentesting-web/cgi.md`; PHP `disable_functions` links there; not Shellshock.
-- PHP `pcntl_exec` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/README.md#pcntl_exec-command-execution-with-disabled-functions`.
+- PHP `pcntl_exec` → `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/README.md#pcntl_exec-command-execution-with-disabled-functions`.
 - CSS `@import` → CSS injection; LESS distinct.
 - PHAR metadata injection → `src/pentesting-web/deserialization/phar-deserialization.md`; File Inclusion retains distinct code-include example and links there.
 - Format-string arbitrary-write `FmtStr` template → `src/binary-exploitation/format-strings/README.md#pwntools-template`; arbitrary-read examples stay separate.
@@ -76,6 +76,5 @@
 
 ## Deferred
 
-- Audit Network 80/443 and SMB WMI/DCOM.
-- Map macOS auto-start links before split.
+- Audit Network 80/443 and SMB WMI/DCOM; map macOS auto-start links before split.
 - Windows Security Controls flat/index duplicate: union details and citations before deletion.
