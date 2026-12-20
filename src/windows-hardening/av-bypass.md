@@ -369,6 +369,23 @@ Questa tecnica è stata scoperta inizialmente da [@RastaMouse](https://twitter.c
 
 Esistono anche molte altre tecniche per eludere AMSI con PowerShell: per saperne di più, consulta [**questa pagina**](basic-powershell-for-pentesters/index.html#amsi-bypass) e [**questo repository**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell).
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Furto di ScriptBlock PowerShell tramite nodi AST non corrispondenti
+
+Un `ScriptBlockAst` di PowerShell può combinare l’**estensione sorgente** di un blocco analizzato con l’**`EndBlock` eseguibile** di un altro.<sup>[[58]](#references)[[59]](#references)</sup> AMSI e la registrazione dei blocchi di script possono ricevere l’estensione innocua mentre PowerShell compila le istruzioni sostituite.<sup>[[58]](#references)</sup> A differenza delle patch a `amsi.dll` descritte sopra, questa tecnica non modifica AMSI.<sup>[[58]](#references)</sup> La discrepanza riguarda il blocco di script creato ad arte, non gli script successivi nel processo.<sup>[[58]](#references)</sup>
+
+Il seguente esempio innocuo crea questa discrepanza ed esegue il risultato. L’estensione contiene `Hello`; il blocco finale copiato esegue invece `World`.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Gli snippet PowerShell pubblicati creano `$sb` ma **non** lo eseguono; per mostrare la discrepanza in questo esempio autonomo è necessario `& $sb`. L’inizializzazione inutilizzata di `System.Net.WebClient` non fa parte del meccanismo AST.<sup>[[59]](#references)[[60]](#references)</sup> La registrazione dei blocchi di script può registrare testo fuorviante, ma la registrazione dei moduli può comunque rivelare i comandi eseguiti.<sup>[[58]](#references)[[60]](#references)</sup> Non si tratta di un’elusione completa della registrazione. Il [diverso esempio relativo ai moduli PowerShell e alla risoluzione dei cmdlet](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) ha prerequisiti differenti.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Reindirizzamento del puntatore di scansione COM di AMSI anziché applicare patch a `AmsiScanBuffer`
 
 Un altro bypass locale al processo lascia intatto il punto di ingresso `AmsiScanBuffer`. Nel loader .NET a 64 bit descritto, viene creato un oggetto COM AMSI dal CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` restituisce il puntatore all'interfaccia e lo slot della relativa vtable all'offset `0x18` viene usato come destinazione della chiamata di scansione. Il loader applica una patch a un puntatore nativo di `Console.Clear()` con un piccolo stub x64, modifica quella voce della vtable affinché punti allo stub usando `VirtualProtect()`, quindi ripristina la protezione originale della pagina. Sono prerequisiti sia la larghezza del puntatore a 64 bit sia il layout COM previsto; non si tratta di un offset generico valido per interfacce AMSI o build arbitrarie. Le fasi osservate in precedenza sono il [caricamento di un sidecar firmato AppDomainManager](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) e la [deserializzazione RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1166,7 +1183,7 @@ Détections
 - Monitoraggio dell'integrità dei file nei binari di Defender e nelle directory Platform; creazioni o modifiche inattese di file da parte di processi con flag di processo protetto.
 - Telemetria ETW/EDR: cerca processi creati con `CREATE_PROTECTED_PROCESS` e un uso anomalo del livello PPL da parte di binari non AV.
 
-Misure di mitigazione
+Mitigazioni
 - WDAC/Integrità del codice: limita quali binari firmati possono essere eseguiti come PPL e con quali processi padre; blocca l'invocazione di ClipUp al di fuori dei contesti legittimi.
 - Gestione dei servizi: limita la creazione e la modifica dei servizi ad avvio automatico e monitora la manipolazione dell'ordine di avvio.
 - Assicurati che la protezione antimanomissione di Defender e le protezioni di avvio anticipato siano abilitate; analizza gli errori di avvio che indicano il danneggiamento di un binario.
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [Panoramica di tprtdll-Injection e inventario delle esportazioni](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [PoC di auto-iniezione Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [PoC di iniezione cross-process Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [Articolo di ricerca sullo ScriptBlock Smuggling](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [PoC di BC-SECURITY sullo ScriptBlock Smuggling di PowerShell](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [Analisi di iPurple sullo ScriptBlock Smuggling](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
