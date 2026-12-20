@@ -22,7 +22,6 @@
   - [Dorks na Uvujaji wa GitHub](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Upimaji wa Kupenya kwenye Mtandao](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [Usalama wa DDS/RTPS na Uigaji wa Huduma](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [Mashambulizi ya EIGRP](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [Mashambulizi ya GLBP na HSRP](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [Kukwepa IDS na IPS](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Upimaji wa Kupenya kwa Huduma za Mtandao
 
 - [4222 Upimaji wa Kupenya kwa NATS](network-services-pentesting/4222-pentesting-nats.md)
+- [Ugunduzi wa DDS/RTPS na Uigaji wa Huduma](network-services-pentesting/dds-rtps-security.md)
 - [Upimaji wa Kupenya kwa JDWP - Java Debug Wire Protocol](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Upimaji wa Kupenya kwa Printa$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [Upimaji wa Kupenya kwa SAP](network-services-pentesting/pentesting-sap.md)

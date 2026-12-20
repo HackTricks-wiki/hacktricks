@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+Kwa hatua ya kusimbua programu dhibiti katika mnyororo wa ufikiaji wa huduma wa DDS/RTPS, tazama [mgeuko changamani wa Unitree UPK](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access).
 
 ## <span class="translation-source-anchor" id="introduction"></span>**Utangulizi**
 

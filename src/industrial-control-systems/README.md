@@ -46,6 +46,7 @@ Hii ni hatari kwa mchakato halisi wa kimwili, si uthibitisho salama wa dhana kwe
 
 Sura za majaribio mahususi kwa itifaki ziko kwenye Huduma za Mtandao; chagua itifaki iliyoonekana kwenye kifaa lengwa badala ya kuchukulia muhtasari huu wa tathmini ya OT kuwa mbadala wa ukaguzi wa huduma husika:
 
+- [Ugunduzi wa DDS/RTPS na uigaji wa huduma](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) unahusu mipaka ya uaminifu ya washiriki, mada na lango la huduma katika roboti na mifumo mingine ya wakati halisi.
 - [Modbus (aina za TCP na mfululizo)](../network-services-pentesting/pentesting-modbus.md) inahusu misimbo ya vitendaji na ufikiaji wa rejista.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) inahusu huduma ya MMS na trafiki husika ya GOOSE/SV.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) inahusu uorodheshaji wa huduma na sehemu za udhibiti.
