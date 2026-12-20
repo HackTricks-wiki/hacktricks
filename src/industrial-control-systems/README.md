@@ -46,6 +46,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 
 Розділи з перевірки окремих протоколів наведено в розділі «Мережеві служби»; виберіть протокол, виявлений на цільовій системі, замість того щоб вважати цей огляд оцінювання OT заміною перевірок відповідної служби:
 
+- [Виявлення DDS/RTPS та підміна сервісу](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) охоплюють межі довіри учасників, тем і сервісних шлюзів у робототехніці та інших системах реального часу.
 - [Modbus (варіанти TCP і послідовний)](../network-services-pentesting/pentesting-modbus.md) охоплює коди функцій і доступ до регістрів.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) охоплює службу MMS і пов’язаний трафік GOOSE/SV.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) охоплює перелік служб і точки керування.

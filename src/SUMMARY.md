@@ -22,7 +22,6 @@
   - [Дорки GitHub та витоки даних](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Пентестинг мереж](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [Безпека DDS/RTPS та видавання себе за службу](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [Атаки на EIGRP](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [Атаки на GLBP та HSRP](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [Обхід IDS та IPS](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Тестування на проникнення мережевих служб
 
 - [4222 — тестування на проникнення NATS](network-services-pentesting/4222-pentesting-nats.md)
+- [Виявлення DDS/RTPS та імітація служби](network-services-pentesting/dds-rtps-security.md)
 - [Тестування на проникнення JDWP — протоколу налагодження Java](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Тестування на проникнення принтерів$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [Тестування на проникнення SAP](network-services-pentesting/pentesting-sap.md)
