@@ -580,6 +580,7 @@ https://chatgpt.com/?q={URL-ENCODED_PROMPT_PAYLOAD}
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — 문서화된 프롬프트 인젝션 기법 52가지, NVD에서 검증한 LLM/MCP CVE 및 사고를 다루는 CC BY 4.0 오픈 데이터셋(JSON/CSV, Zenodo DOI `10.5281/zenodo.24054569`), NVD에서 검증한 LLM/MCP CVE 및 사고(JSON API: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>프롬프트 WAF 우회
 
