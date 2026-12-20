@@ -580,6 +580,7 @@ Un bon exemple public est **SearchLeak** dans la recherche d’entreprise de Mic
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Jeu de données ouvert sous licence CC BY 4.0 (JSON/CSV, DOI Zenodo `10.5281/zenodo.24054569`) couvrant 52 techniques documentées d’injection de prompt, des CVE LLM/MCP vérifiées par la NVD et des incidents (API JSON : [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Contournement du WAF par prompt
 
