@@ -70,9 +70,23 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### <span class="translation-source-anchor" id="excel-workbook_open-with-payload-fragments-in-cells"></span>Excel `Workbook_Open` із фрагментами корисного навантаження в клітинках
+
+Макрос `.xlsm` може зберігати закодований виконуваний файл у клітинках аркуша, а не у вихідному коді VBA. У наведеному прикладі `Workbook_Open` викликає процедуру, яка об’єднує дані Base64, починаючи з `Sheets("Sheet 1").Range("D11")` і рухаючись униз до порожньої клітинки, декодує їх, записує файл у `%ProgramData%` і запускає його. Щоб макрос запустився, його потрібно ввімкнути або дозволити автоматичний запуск; у фрагменті показано лише відновлення даних із клітинок, а не допоміжні засоби декодування та запису файлу.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+Згадана процедура записує файл і запускає його лише тоді, коли `Dir(payload) = ""`. Якщо цей шлях уже існує, під час наступних відкриттів вона пропускає обидві дії.<sup>[[17]](#references)</sup>
+
 #### <span class="translation-source-anchor" id="manually-remove-metadata"></span>Видалення метаданих вручну
 
-Перейдіть до **Файл > Відомості > Перевірити документ > Перевірити документ**, щоб відкрити Інспектор документів. Натисніть **Перевірити** , а потім **Видалити все** поруч із пунктом **Властивості документа та особиста інформація**.
+Перейдіть до розділу **Файл > Відомості > Перевірити документ > Перевірити документ**, щоб відкрити інспектор документів. Натисніть **Перевірити** , а потім **Видалити все** поруч із пунктом **Властивості документа та особисті відомості**.
 
 #### <span class="translation-source-anchor" id="doc-extension"></span>Розширення DOC
 
@@ -437,5 +451,6 @@ zbarimg --quiet image-*.png page-*.png
 - [13] [Microsoft Learn — команда ftp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp)
 - [14] [LOLBAS — Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn — тип спеціальної дії 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
-- [16] [Microsoft Learn — параметри обробки результату спеціальної дії](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
-{{#include ../../banners/hacktricks-training.md}}
+- [16] [Microsoft Learn — Параметри обробки результатів користувацьких дій](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin — Горбаг: орки на кордоні (технічний звіт)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [Дослідження ESET — Горбаг: орки на кордоні збирають розвіддані в Україні](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
