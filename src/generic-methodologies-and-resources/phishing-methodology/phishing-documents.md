@@ -70,6 +70,20 @@ Set proc = GetObject("winmgmts:\\.\root\cimv2:Win32_Process")
 proc.Create "powershell <beacon line generated>
 ```
 
+#### Excel `Workbook_Open` with payload fragments in cells
+
+An `.xlsm` can keep the executable as Base64 fragments in worksheet cells instead of in the VBA source. In an observed dropper, `Workbook_Open` calls a routine that reads `Sheets("Sheet 1").Range("D11")` and successive rows until an empty cell, decodes the concatenated string, writes the executable under `%ProgramData%`, and launches it. This requires the macro to run; the fragment below shows only the cell-reconstruction step, not the decoding and file-writing helpers.<sup>[[17]](#references)[[18]](#references)</sup>
+
+```vba
+Set payload_range = Sheets("Sheet 1").Range("D11")
+Do While payload_range.Value <> ""
+    base64_payload = base64_payload & payload_range.Value
+    Set payload_range = payload_range.Offset(1, 0)
+Loop
+```
+
+The observed routine checks `Dir(payload) = ""` before writing and running the output file. If that file already exists, reopening the workbook does not launch it again.<sup>[[17]](#references)</sup>
+
 #### Manually remove metadata
 
 Fo to **File > Info > Inspect Document > Inspect Document**, which will bring up the Document Inspector. Click **Inspect** and then **Remove All** next to **Document Properties and Personal Information**.
@@ -438,4 +452,6 @@ Check the page about **places to steal NTLM creds**:
 - [14] [LOLBAS - Ftp.exe](https://lolbas-project.github.io/lolbas/Binaries/Ftp/)
 - [15] [Microsoft Learn - Custom Action Type 2](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-type-2)
 - [16] [Microsoft Learn - Custom Action Return Processing Options](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
+- [17] [Virus Bulletin - Gorbag: Orcs at the border (white paper)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
+- [18] [ESET Research - Gorbag: Orcs at the border harvesting intelligence from Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
 {{#include ../../banners/hacktricks-training.md}}
