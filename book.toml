@@ -31,6 +31,7 @@ default-theme = "hacktricks-light"
 hash-files = false
 
 [output.html.redirect]
+"/generic-methodologies-and-resources/pentesting-network/dds-rtps-security.html" = "../../network-services-pentesting/dds-rtps-security.html"
 "/network-services-pentesting/584-pentesting-afp.html" = "548-pentesting-afp.html"
 "/network-services-pentesting/1026-pentesting-rusersd.html" = "pentesting-rusersd.html"
 "/network-services-pentesting/pentesting-web/code-review-tools.html" = "../../generic-methodologies-and-resources/code-review-tools.html"
