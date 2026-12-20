@@ -369,6 +369,23 @@ Ovu tehniku je prvobitno otkrio [@RastaMouse](https://twitter.com/_RastaMouse/) 
 
 Постоје и многе друге технике за заобилажење AMSI-ја у PowerShell-у. Погледајте [**ову страницу**](basic-powershell-for-pentesters/index.html#amsi-bypass) и [**овај репозиторијум**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) да бисте сазнали више.
 
+### <span class="translation-source-anchor" id="powershell-scriptblock-smuggling-via-mismatched-ast-nodes"></span>Krijumčarenje PowerShell ScriptBlock-a pomoću nepodudarnih AST čvorova
+
+PowerShell `ScriptBlockAst` može da kombinuje **opseg izvornog koda** jednog raščlanjenog bloka sa **izvršnim `EndBlock`** drugog.<sup>[[58]](#references)[[59]](#references)</sup> AMSI i evidencija Script Block mogu da prime bezazleni opseg, dok PowerShell kompajlira zamenjene naredbe.<sup>[[58]](#references)</sup> Za razliku od prethodnih zakrpa za `amsi.dll`, ovo ne menja AMSI.<sup>[[58]](#references)</sup> Nepodudaranje se odnosi na kreirani blok skripte, a ne na naredne skripte u procesu.<sup>[[58]](#references)</sup>
+
+Sledeći bezazleni primer pravi ovo nepodudaranje i poziva dobijeni rezultat. U opsegu piše `Hello`; kopirani završni blok umesto toga izvršava `World`.<sup>[[59]](#references)</sup>
+
+```powershell
+$shown = [ScriptBlock]::Create("Write-Output 'Hello'").Ast
+$run = [ScriptBlock]::Create("Write-Output 'World'").Ast
+$ast = [System.Management.Automation.Language.ScriptBlockAst]::new(
+    $shown.Extent, $null, $null, $null, $run.EndBlock.Copy(), $null)
+$sb = $ast.GetScriptBlock()
+& $sb
+```
+
+Objavljeni PowerShell isečci koda konstruišu `$sb`, ali ga **ne** pozivaju; `& $sb` je potrebno da bi se prikazalo nepoklapanje u ovom samostalnom primeru. Njihova neiskorišćena inicijalizacija `System.Net.WebClient` nije deo AST mehanizma.<sup>[[59]](#references)[[60]](#references)</sup> Evidencija Script Block može da beleži obmanjujući tekst, ali evidencija modula i dalje može da otkrije izvršene naredbe.<sup>[[58]](#references)[[60]](#references)</sup> Ovo nije potpuno zaobilaženje evidencije. Zaseban [primer PowerShell modula i razrešavanja cmdlet-a](basic-powershell-for-pentesters/#psmodulepath-and-cmdlet-name-collisions) ima drugačije preduslove.
+
 ### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Преусмеравање показивача скенирања AMSI COM-а уместо закрпљивања функције `AmsiScanBuffer`
 
 Још један начин заобилажења унутар процеса не мења улазну тачку `AmsiScanBuffer`. У пријављеном 64-битном .NET учитавачу, AMSI COM објекат се креира из CLSID-а `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` даје показивач на интерфејс, а његов слот у табели виртуелних функција на померају `0x18` користи се као циљ позива за скенирање. Учитавач закрпљује изворни показивач функције `Console.Clear()` малим x64 стубом, мења тај унос у табели виртуелних функција тако да показује на стуб помоћу `VirtualProtect()`, а затим враћа првобитну заштиту странице. Предуслови су и ширина 64-битног показивача и очекивани COM распоред; ово није универзално померање које важи за произвољне AMSI интерфејсе или верзије. Раније уочене фазе су [учитавање потписаног AppDomainManager пратећег фајла](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) и [десеријализација RESX-а](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
@@ -1622,5 +1639,8 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [55] [Преглед tprtdll-Injection-а и попис извоза](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
 - [56] [PoC за самоубацивање Trusted-twin-а](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
 - [57] [PoC за убацивање Trusted-twin-а у други процес](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [58] [istraživački rad o krijumčarenju ScriptBlock-a](https://www.mdpi.com/2624-800X/4/2/8)
+- [59] [BC-SECURITY PoC za prikrivanje ScriptBlock-a u PowerShell-u](https://github.com/BC-SECURITY/ScriptBlock-Smuggling/blob/main/ScriptBlockSmuggling.ps1)
+- [60] [iPurple tekst o prikrivanju ScriptBlock-a](https://ipurple.team/2026/11/11/scriptblock-smuggling/)
 
 {{#include ../banners/hacktricks-training.md}}
