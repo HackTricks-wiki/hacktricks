@@ -580,6 +580,7 @@ Hızlı inceleme kontrol listesi:
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — 52 belgelenmiş istem enjeksiyonu tekniğini kapsayan, CC BY 4.0 lisanslı açık veri kümesi (JSON/CSV, Zenodo DOI `10.5281/zenodo.24054569`), NVD tarafından doğrulanmış LLM/MCP CVE’leri ve olaylar (JSON API: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>İstem WAF'ını Atlatma
 
