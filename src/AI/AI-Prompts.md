@@ -580,6 +580,7 @@ Mfano mzuri wa umma ni **SearchLeak** katika Microsoft 365 Copilot Enterprise Se
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)
 - [https://github.com/Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox)
 - [https://github.com/Azure/PyRIT](https://github.com/Azure/PyRIT)
+- [https://github.com/koeseo/promptinjections-dataset](https://github.com/koeseo/promptinjections-dataset) — Seti huria ya data ya CC BY 4.0 (JSON/CSV, Zenodo DOI `10.5281/zenodo.24054569`) inayohusu mbinu 52 zilizorekodiwa za kudunga maagizo, CVEs za LLM/MCP zilizothibitishwa na NVD, na matukio (API ya JSON: [promptinjections.de/api/v1/](https://promptinjections.de/api/v1/index.json)).
 
 ## <span class="translation-source-anchor" id="prompt-waf-bypass"></span>Kukwepa WAF ya Vidokezo
 
