@@ -46,6 +46,7 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 
 Поглавља о тестирању специфичном за протокол налазе се у одељку Мрежне услуге; изаберите протокол уочен на циљном систему уместо да овај преглед процене OT окружења сматрате заменом за провере његових услуга:
 
+- [Otkrivanje i lažno predstavljanje servisa DDS/RTPS](../network-services-pentesting/dds-rtps-security.md#ddsrtps-attack-surface) obuhvata granice poverenja učesnika, tema i servisnih prolaza u robotici i drugim sistemima u realnom vremenu.
 - [Modbus (TCP и серијске варијанте)](../network-services-pentesting/pentesting-modbus.md) обрађује кодове функција и приступ регистрима.
 - [IEC 61850 MMS](../network-services-pentesting/102-pentesting-iec-61850-mms.md) обрађује MMS услугу и повезани GOOSE/SV саобраћај.
 - [IEC 60870-5-104](../network-services-pentesting/2404-pentesting-iec-60870-5-104.md) обрађује пописивање услуга и контролне тачке.

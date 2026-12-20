@@ -2,9 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-{{#ref}}
-../../generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md
-{{#endref}}
+Za korak dešifrovanja firmvera u lancu pristupa DDS/RTPS usluzi, pogledajte [složeni pivot Unitree UPK](../../network-services-pentesting/dds-rtps-security.md#compound-pivots-exposed-by-dds-service-access).
 
 ## <span class="translation-source-anchor" id="introduction"></span>**Uvod**
 

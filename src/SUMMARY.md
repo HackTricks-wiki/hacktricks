@@ -22,7 +22,6 @@
   - [GitHub dorkovi i curenja podataka](generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md)
 - [Testiranje penetracije mreže](generic-methodologies-and-resources/pentesting-network/README.md)
   - [DHCPv6](generic-methodologies-and-resources/pentesting-network/dhcpv6.md)
-  - [Bezbednost DDS/RTPS-a i lažno predstavljanje servisa](generic-methodologies-and-resources/pentesting-network/dds-rtps-security.md)
   - [Napadi na EIGRP](generic-methodologies-and-resources/pentesting-network/eigrp-attacks.md)
   - [Napadi na GLBP i HSRP](generic-methodologies-and-resources/pentesting-network/glbp-and-hsrp-attacks.md)
   - [Izbegavanje IDS-a i IPS-a](generic-methodologies-and-resources/pentesting-network/ids-evasion.md)
@@ -546,6 +545,7 @@
 # 👽 Testiranje penetracije mrežnih usluga
 
 - [4222 Testiranje penetracije Nats](network-services-pentesting/4222-pentesting-nats.md)
+- [DDS/RTPS otkrivanje i lažno predstavljanje servisa](network-services-pentesting/dds-rtps-security.md)
 - [Testiranje penetracije JDWP - Java protokol za otklanjanje grešaka](network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md)
 - [Testiranje penetracije štampača$$external:http://hacking-printers.net/wiki/index.php/Main_Page$$]()
 - [Testiranje penetracije SAP-a](network-services-pentesting/pentesting-sap.md)
