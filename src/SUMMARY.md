@@ -752,6 +752,7 @@
 # 🏭 Sistemas de Controle Industrial / OT
 
 - [Avaliação e segurança de OT/ICS](industrial-control-systems/README.md)
+  - [Abuso do controlador supervisório de refrigeração](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Teste de intrusão em aplicações Web
 
