@@ -752,6 +752,7 @@
 # 🏭 Industrial Control Systems / OT
 
 - [OT/ICS Assessment and Safety](industrial-control-systems/README.md)
+  - [Supervisory Refrigeration Controller Abuse](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Pentesting Web
 
