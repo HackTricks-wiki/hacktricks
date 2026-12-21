@@ -20,27 +20,7 @@ W miarę możliwości preferuj pasywne rozpoznanie i istniejącą dokumentację 
 
 Ta sama wiedza o architekturze wspiera działania obronne, takie jak inwentaryzacja zasobów, segmentacja sieci, monitorowanie, reagowanie na incydenty i zarządzanie podatnościami oparte na ryzyku.<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="supervisory-refrigeration-controller-abuse"></span>Nadużycie sterownika nadzorującego system chłodniczy
-
-Sterownik zarządzający systemem chłodniczym koordynuje pracę sprężarek i sterowników witryn chłodniczych, ale sam ich nie chłodzi. Dostęp do jego interfejsu zarządzania może więc dać kontrolę nad wieloma urządzeniami podrzędnymi za pośrednictwem zwykłego rozpowszechniania konfiguracji. Różni się to od zmiany ustawień pojedynczego termostatu lub bezpośredniego sterowania sprężarką.<sup>[[3]](#references)[[4]](#references)</sup>
-
-### <span class="translation-source-anchor" id="date-derived-maintenance-code-login"></span>Logowanie kodem serwisowym wyliczanym na podstawie daty
-
-W przypadku podatnych sterowników zarządzających firmy Danfoss alternatywny mechanizm logowania XML akceptuje kod wyliczony na podstawie daty sterownika zamiast hasła do konta.<sup>[[2]](#references)[[3]](#references)</sup> W modelach SM800 i SC255, zespół Synacktiv prześledził atrybuty `eds_only` i `quantum_only` przez funkcje `xml_load_file` i `check_authorize` aż do funkcji `check_code_of_day`. W swoim komunikacie informuje również, że `read_date_time` w `xml.cgi` ujawnia datę sterownika bez uwierzytelniania.<sup>[[2]](#references)</sup> Claroty znalazło odpowiadającą ścieżkę `getauth` w AK-SM 800A, ale zredagowało atrybuty wyzwalające; nie należy zakładać, że nazwy atrybutów ze starszych modeli będą działać na tej platformie.<sup>[[3]](#references)</sup>
-
-Synacktiv opisuje niezabezpieczone uwierzytelnianiem zapytanie o datę w następujący sposób:<sup>[[2]](#references)</sup>
-
-```bash
-curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
-```
-
-Kod nie zawiera sekretu specyficznego dla urządzenia: odtworzenie algorytmu z [oprogramowania układowego](../hardware-physical-access/firmware-analysis/) może umożliwić uzyskanie poświadczenia ważnego dla danej daty w urządzeniach z tą samą podatną implementacją.<sup>[[2]](#references)[[3]](#references)</sup> Najpierw potwierdź model i wersję oprogramowania układowego. Sama odpowiedź z datą nie dowodzi, że dostępne jest alternatywne logowanie ani że uzyskano sesję.
-
-### <span class="translation-source-anchor" id="bulk-configuration-and-defrost-heater-abuse"></span>Masowa konfiguracja i nadużycie grzałek odszraniania
-
-Po uzyskaniu dostępu administracyjnego ustal, które sterowniki urządzeń chłodniczych są przypisane do menedżera systemu oraz czy jego funkcja dystrybucji konfiguracji może aktualizować je jednocześnie. Zmiana wartości zadanej urządzenia chłodniczego zwykle ogrzewa szafę jedynie do temperatury otoczenia. Aby ogrzać ją powyżej temperatury otoczenia, należy sterować elektryczną grzałką odszraniania parownika: odszranianie zatrzymuje chłodzenie i uruchamia grzałkę do chwili zakończenia cyklu przez czujnik lub timer. Zmiana metody odszraniania, harmonogramu, temperatury zakończenia i limitu czasu może sprawić, że grzałka pozostanie włączona. Menedżer może rozesłać te zmiany do wielu urządzeń chłodniczych i wyłączyć powiązane alarmy, przekształcając pojedyncze naruszenie zabezpieczeń systemu nadzorczego w zmianę procesu obejmującą cały sklep.<sup>[[4]](#references)</sup>
-
-Jest to zagrożenie dla procesu fizycznego, a nie bezpieczny dowód słuszności koncepcji w działającym systemie. Jeśli są obecne, wyłączniki termiczne mogą ograniczać pracę grzałki, ale jej ciągłe działanie nadal może przegrzać istniejące, osłabione połączenie elektryczne. Konfigurację i jej wpływ weryfikuj wyłącznie w zatwierdzonym laboratorium lub zgodnie z planem bezpieczeństwa procesu operatora.<sup>[[4]](#references)</sup>
+Przykład sterowania nadzorczego układami chłodniczymi w konkretnym modelu znajdziesz w sekcji [logowanie kodem serwisowym opartym na dacie oraz nadużycia związane z konfiguracją zbiorczą i grzałką odszraniającą](supervisory-refrigeration-controller-abuse.md).
 
 ## <span class="translation-source-anchor" id="protocol-entry-points"></span>Punkty wejścia protokołów
 
@@ -59,8 +39,5 @@ Rozdziały dotyczące testowania poszczególnych protokołów znajdują się w s
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [NIST SP 800-82 Rev. 3 — przewodnik po zabezpieczaniu technologii operacyjnej (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
-- [2] [Synacktiv — obejście uwierzytelniania w sterownikach Danfoss System-Managers SM800 i SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
-- [3] [Zespół Claroty Team82 — zamroź sterownik, rozmroź żywność](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
-- [4] [Pen Test Partners — do podgrzania lodówki nie potrzeba ataku ze strony państwa](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
 
 {{#include ../banners/hacktricks-training.md}}

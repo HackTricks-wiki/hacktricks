@@ -752,6 +752,7 @@
 # 🏭 Przemysłowe systemy sterowania / OT
 
 - [Ocena OT/ICS i bezpieczeństwo](industrial-control-systems/README.md)
+  - [Nadużycie nadrzędnego sterownika chłodniczego](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Testy penetracyjne aplikacji internetowych
 
