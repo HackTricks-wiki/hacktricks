@@ -96,6 +96,12 @@ rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump <lsass pid> lsass.dmp full
 
 **你可以通过** [**lssasy**](https://github.com/Hackndo/lsassy)。
 
+**基于序号的调用：** `rundll32.exe` 可以使用 `#+000024` 调用同一个 `comsvcs.dll` 导出函数，而不必指定 `MiniDump`。在报告的案例中，`tasklist` 和 `find` 确定了 LSASS 的 PID。这会改变命令行，但不会改变转储 LSASS 所需的访问权限。输出文件不必使用 `.dmp` 扩展名。<sup>[[19]](#references)</sup>
+
+```cmd
+rundll32.exe C:\Windows\System32\comsvcs.dll,#+000024 <lsass_pid> C:\Windows\Temp\lsass.dmp full
+```
+
 ### <span class="translation-source-anchor" id="dumping-lsass-with-task-manager"></span>**使用任务管理器转储 lsass**
 
 1. 右键单击任务栏，然后单击“任务管理器”
@@ -559,9 +565,6 @@ NCryptSignHash(...)
 - 针对**Chrome 内存转储**或可疑的跨进程内存访问发出警报。
 - 调查反复出现的**Google 密码管理器恢复 PIN**提示或意外的重新注册。
 - 请记住，同步通行密钥的 WebAuthn **`signCount`** 通常没有参考价值，因为它可能保持不变，因此传统的克隆检测效果有限。
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Unit 42 – 对多年未被发现、针对高价值行业的行动展开调查](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
@@ -582,4 +585,4 @@ NCryptSignHash(...)
 - [16] [S12 DumpNTDS.cpp](https://github.com/S12cybersecurity/HandleRedirect/blob/main/DumpNTDS/DumpNTDS/DumpNTDS.cpp)
 - [17] [VMkatz - 支持的输入和快速入门](https://github.com/nikaiw/VMkatz)
 - [18] [0xdf - HTB：检查点](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
-{{#include ../../banners/hacktricks-training.md}}
+- [19] [Unit 42 – QUIC 与 Covert：新型 HTTP/3 驱动的 RAT 瞄准东南亚政府](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)

@@ -776,7 +776,11 @@ Check Point 描述了 Ink Dragon 如何利用一个**三文件组合**部署 Sha
 * 由于可执行文件仍受信任，大多数允许列表控制只需应对放在其旁边的恶意 DLL。重点定制加载器 DLL；已签名的父程序通常可以原样运行。
 * ShadowPad 解密器要求 TMP 数据块位于加载器旁边且可写，以便在映射后将文件内容清零。在载荷加载完成前，保持目录可写；载荷进入内存后，为了行动安全（OPSEC），可以安全地删除 TMP 文件。
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS 引导程序 + 暂存归档旁加载链（finger → tar/curl → WMI）
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>嵌入在经过修改的侧加载宿主中的载荷
+
+与使用单独加密 Blob 的侧加载布局不同，此变体会将 XOR 加密的 shellcode **存储在经过修改的宿主可执行文件中**。可执行文件侧加载相邻的加载器 DLL 时，DLL 会读取并解密嵌入的阶段，然后在内存中运行它。两个文件缺一不可：用未经修改的副本替换经过修改的可执行文件会移除嵌入的阶段。不要假定宿主仍保留原始签名或哈希。<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS 引导程序 + 暂存归档旁加载链（finger → tar/curl → WMI）
 
 操作者将 DLL 旁加载与 LOLBAS 结合，使磁盘上唯一的自定义文件成为放在受信任 EXE 旁边的恶意 DLL：<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - [34] [Kaspersky Securelist – FlashHole 行动](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – 基于 XAML 的 .NET 加载框架 NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [ESET 研究——SlippyNunchucks 劫持搜狗输入法的品牌推广机制](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [第 42 单元 – QUIC 与 Covert：新型 HTTP/3 驱动型远程访问木马瞄准东南亚各国政府](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
