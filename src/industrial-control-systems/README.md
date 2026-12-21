@@ -20,27 +20,7 @@ Privilégiez, dans la mesure du possible, la découverte passive et la documenta
 
 Les mêmes connaissances architecturales contribuent aux activités défensives telles que l’inventaire des actifs, la segmentation du réseau, la surveillance, la réponse aux incidents et la gestion des vulnérabilités fondée sur les risques.<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="supervisory-refrigeration-controller-abuse"></span>Détournement du contrôleur central de réfrigération
-
-Un gestionnaire de système de réfrigération coordonne les compresseurs et les contrôleurs des vitrines réfrigérées, mais ne refroidit pas lui-même les vitrines. L’accès à son interface de gestion peut donc donner le contrôle de nombreux appareils subordonnés par le biais de la distribution normale des configurations. Cela diffère de la modification d’un seul thermostat ou du pilotage direct d’un compresseur.<sup>[[3]](#references)[[4]](#references)</sup>
-
-### <span class="translation-source-anchor" id="date-derived-maintenance-code-login"></span>Connexion avec un code de maintenance dérivé de la date
-
-Sur les gestionnaires de système Danfoss concernés, une connexion XML alternative accepte un code dérivé de la date du contrôleur plutôt que le mot de passe d’un compte.<sup>[[2]](#references)[[3]](#references)</sup> Sur les SM800 et SC255, Synacktiv a suivi les attributs `eds_only` et `quantum_only` via `xml_load_file` et `check_authorize` jusqu’à `check_code_of_day`. Son avis indique également que `read_date_time` sur `xml.cgi` divulgue la date du contrôleur sans authentification.<sup>[[2]](#references)</sup> Claroty a trouvé une voie `getauth` correspondante sur l’AK-SM 800A, mais a expurgé les attributs qui la déclenchent ; il ne faut pas supposer que les noms d’attributs des anciens modèles fonctionneront sur cette plateforme.<sup>[[3]](#references)</sup>
-
-Synacktiv décrit comme suit la requête de date sans authentification :<sup>[[2]](#references)</sup>
-
-```bash
-curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
-```
-
-Le code ne comporte aucun secret propre à l’appareil : retrouver l’algorithme à partir du [micrologiciel](../hardware-physical-access/firmware-analysis/) peut permettre d’obtenir un identifiant valide à une date donnée pour les appareils utilisant la même implémentation vulnérable .<sup>[[2]](#references)[[3]](#references)</sup> Vérifiez d’abord le modèle et le micrologiciel. Une réponse contenant une date ne prouve pas à elle seule que l’autre méthode de connexion est disponible ni qu’une session a été établie.
-
-### <span class="translation-source-anchor" id="bulk-configuration-and-defrost-heater-abuse"></span>Configuration groupée et détournement des résistances de dégivrage
-
-Après avoir obtenu un accès administratif, repérez les régulateurs de meubles frigorifiques associés au gestionnaire de système et vérifiez si sa fonction de distribution de configuration peut les mettre à jour simultanément. Une modification de la consigne d’un meuble frigorifique ne le réchauffe généralement que jusqu’à la température ambiante. Pour le chauffer au-delà de la température ambiante, l’élément de commande concerné est la résistance électrique de dégivrage de l’évaporateur du régulateur du meuble : le dégivrage arrête le refroidissement et active cette résistance jusqu’à ce qu’un capteur ou une minuterie mette fin au cycle. Modifier la méthode de dégivrage, la programmation, la température de fin de dégivrage et la durée maximale peut maintenir la résistance activée. Le gestionnaire peut diffuser ces modifications à de nombreux meubles et désactiver les alarmes associées, transformant ainsi la compromission d’un seul système de supervision en modification des processus à l’échelle du magasin.<sup>[[4]](#references)</sup>
-
-Il s’agit d’un danger pour le processus physique, et non d’une preuve de concept pouvant être testée sans risque sur un système en service. Le cas échéant, les limiteurs thermiques peuvent restreindre le fonctionnement de la résistance, mais un fonctionnement continu peut tout de même provoquer la surchauffe d’une connexion électrique déjà fragilisée. Ne validez la configuration et ses effets que dans un laboratoire autorisé ou conformément au plan de sécurité des processus de l’exploitant.<sup>[[4]](#references)</sup>
+Pour un exemple propre à un modèle de commande de supervision des meubles frigorifiques, consultez [la connexion par code de maintenance dérivé de la date et l’exploitation abusive de la configuration groupée/des résistances de dégivrage](supervisory-refrigeration-controller-abuse.md).
 
 ## <span class="translation-source-anchor" id="protocol-entry-points"></span>Points d’entrée des protocoles
 
@@ -59,8 +39,5 @@ Les chapitres de test propres à chaque protocole se trouvent dans la section Se
 ## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [NIST SP 800-82 Rev. 3 - Guide de sécurité des technologies opérationnelles (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
-- [2] [Synacktiv - Contournement de l’authentification dans les System-Managers SM800 et SC255 de Danfoss](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
-- [3] [Claroty Team82 - Geler le contrôleur, décongeler les aliments](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
-- [4] [Pen Test Partners - Pas besoin d’un État-nation pour réchauffer un réfrigérateur](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
 
 {{#include ../banners/hacktricks-training.md}}
