@@ -752,6 +752,7 @@
 # 🏭 औद्योगिक नियंत्रण प्रणालियाँ / OT
 
 - [OT/ICS मूल्यांकन और सुरक्षा](industrial-control-systems/README.md)
+  - [पर्यवेक्षी प्रशीतन नियंत्रक का दुरुपयोग](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ वेब का पैठ परीक्षण
 
