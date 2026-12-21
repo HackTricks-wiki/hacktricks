@@ -665,7 +665,7 @@ OPSEC-stilte
 
 Sneller en volharding via Toeganklikheidskonfigurasie
 - Gebruikerskonteks (HKCU): `reg add "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Accessibility" /v configuration /t REG_SZ /d "Narrator" /f`
-- Winlogon/SYSTEM (HKLM): `reg add "HKLM\Software\Microsoft\Windows NT\CurrentVersion\Accessibility" /v configuration /t REG_SZ /d "Narrator" /f`
+- Winlogon/STELSEL (HKLM): `reg add "HKLM\Software\Microsoft\Windows NT\CurrentVersion\Accessibility" /v configuration /t REG_SZ /d "Narrator" /f`
 - Met bogenoemde laai die begin van Narrator die geplante DLL. Druk CTRL+WIN+ENTER op die beveiligde werkskerm (aanmeldskerm) om Narrator te begin; jou DLL loop as SYSTEM op die beveiligde werkskerm.
 
 SYSTEM-uitvoering geaktiveer deur RDP (laterale beweging)
@@ -776,7 +776,11 @@ Tegniekenotas:
 * Omdat die uitvoerbare lêer vertrou bly, hoef die meeste toelaatlysbeheermaatreëls net te verseker dat jou kwaadwillige DLL langsaan staan. Fokus op die aanpassing van die laaier-DLL; die getekende ouerproses kan gewoonlik onveranderd loop.
 * ShadowPad se dekripteerder verwag dat die TMP-blob langs die laaier lê en skryfbaar is, sodat dit die lêer kan nulmaak nadat dit gekarteer is. Hou die vouer skryfbaar totdat die loonvrag gelaai is; sodra dit in geheue is, kan die TMP-lêer veilig geskrap word vir OPSEC.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS-stager + gefaseerde argief-sideload-ketting (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Loonvrag ingebed in ’n aangepaste sylaai-gasheer
+
+Anders as ’n sylaai-uitleg met ’n afsonderlike geënkripteerde blob, stoor hierdie variant XOR-geënkripteerde dopkode **binne ’n aangepaste gasheertoepassing**. Wanneer die uitvoerbare lêer die aangrensende laai-DLL sylaai, lees en dekripteer die DLL daardie ingebedde stadium en voer dit in die geheue uit. Albei lêers is nodig: as die aangepaste uitvoerbare lêer met ’n onveranderde kopie vervang word, word die ingebedde stadium verwyder. Moenie aanvaar dat die gasheer sy oorspronklike handtekening of hash behou nie.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS-stager + gefaseerde argief-sideload-ketting (finger → tar/curl → WMI)
 
 Operateurs kombineer DLL-sideloading met LOLBAS, sodat die enigste pasgemaakte artefak op skyf die kwaadwillige DLL langs die vertroude EXE is:<sup>[[1]](#references)</sup>
 
@@ -870,7 +874,7 @@ Verdedigende ondersoekpunte
 - [6] [Check Point Research – Nimbus Manticore ontplooi nuwe wanware wat Europa teiken](https://research.checkpoint.com/2025/nimbus-manticore-deploys-new-malware-targeting-europe/)
 - [7] [TrustedSec – Hack-cessibility: Wanneer DLL-kapings Windows-hulpmiddels teëkom](https://trustedsec.com/blog/hack-cessibility-when-dll-hijacks-meet-windows-helpers)
 - [8] [PoC – api0cradle/Narrator-dll](https://github.com/api0cradle/Narrator-dll)
-- [9] [Sysinternals Process Monitor](https://learn.microsoft.com/sysinternals/downloads/procmon)
+- [9] [Sysinternals-prosesmonitor](https://learn.microsoft.com/sysinternals/downloads/procmon)
 - [10] [Unit 42 – Digitale dubbelgangers: Ontleding van ontwikkelende nabootsingsveldtogte wat Gh0st RAT versprei](https://unit42.paloaltonetworks.com/impersonation-campaigns-deliver-gh0st-rat/)
 - [11] [Unit 42 – Belange wat saamvloei: Ontleding van bedreigingsgroepe wat ’n Suidoos-Asiatiese regering teiken](https://unit42.paloaltonetworks.com/espionage-campaigns-target-se-asian-government-org/)
 - [12] [Check Point Research – Binne-in Ink Dragon: Onthulling van die aflosnetwerk en die innerlike werking van ’n sluipende offensiewe operasie](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
@@ -898,3 +902,4 @@ Verdedigende ondersoekpunte
 - [34] [Kaspersky Securelist – Operasie FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – NetamLoader se XAML-gebaseerde .NET-laairaamwerk](https://securelist.com/netamloader/121676)
 - [36] [ESET Research – SlippyNunchucks kaap Sogou Input Method se handelsmerkpromosiemeganisme](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Eenheid 42 – QUIC en Covert: Nuwe HTTP/3-aangedrewe RAT’s teiken Suidoos-Asiatiese regerings](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
