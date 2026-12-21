@@ -20,27 +20,7 @@
 
 同じアーキテクチャの知識は、資産台帳の作成、ネットワーク分割、監視、インシデント対応、リスクに基づく脆弱性管理などの防御活動にも役立ちます。<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="supervisory-refrigeration-controller-abuse"></span>冷凍設備の監視制御装置の悪用
-
-冷凍システムマネージャーは、圧縮機やショーケースのコントローラーを連携させますが、それ自体がショーケースを冷却するわけではありません。したがって、その管理インターフェースへのアクセスは、通常の設定配布を通じて、多数の下位デバイスを制御する手段になり得ます。これは、サーモスタットを1台変更したり、圧縮機を直接駆動したりすることとは異なります。<sup>[[3]](#references)[[4]](#references)</sup>
-
-### <span class="translation-source-anchor" id="date-derived-maintenance-code-login"></span>日付から生成される保守コードによるログイン
-
-影響を受けるDanfoss製システムマネージャーでは、代替のXMLログインが、アカウントのパスワードではなく、コントローラーの日付から生成されたコードを受け入れます。<sup>[[2]](#references)[[3]](#references)</sup>SM800およびSC255では、Synacktivは、`eds_only`属性と`quantum_only`属性を、`xml_load_file`および`check_authorize`を経由して`check_code_of_day`まで追跡しました。同社のアドバイザリでは、`read_date_time`を`xml.cgi`で実行すると、認証なしでコントローラーの日付が漏えいすることも示されています。<sup>[[2]](#references)</sup>Clarotyは、AK-SM 800Aにも対応する`getauth`の経路を確認しましたが、トリガー属性は伏せられており、旧モデルの属性名がこのプラットフォームでも機能すると想定すべきではありません。<sup>[[3]](#references)</sup>
-
-Synacktivは、認証不要の日付照会について次のように説明しています。<sup>[[2]](#references)</sup>
-
-```bash
-curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
-```
-
-このコードにはデバイス固有の秘密情報はありません。[ファームウェア](../hardware-physical-access/firmware-analysis/)からアルゴリズムを復元すれば、同じ影響を受ける 実装を使うデバイスで、日付に基づく有効な認証情報を生成できる可能性があります。<sup>[[2]](#references)[[3]](#references)</sup>まずモデルとファームウェアを確認してください。日付の応答だけでは、別のログイン方法が存在することも、セッションを取得したことも証明できません。
-
-### <span class="translation-source-anchor" id="bulk-configuration-and-defrost-heater-abuse"></span>一括設定とデフロストヒーターの悪用
-
-管理者アクセスを取得したら、システムマネージャーに登録されているショーケースコントローラーと、設定配信機能でそれらを一括更新できるかどうかを確認します。ショーケースの設定温度を変更しても、通常は庫内が室温近くまで暖まるにとどまります。周囲温度を超えて加熱するには、ショーケースコントローラーの電気式蒸発器デフロストヒーターが関係します。デフロスト中は冷却が停止し、センサーまたはタイマーでサイクルが終了するまでヒーターが作動します。デフロスト方式、スケジュール、終了温度、制限時間を変更すると、代わりにヒーターを作動し続けさせることができます。マネージャーから多数のショーケースに変更を配信し、関連アラームを抑制することで、1件の監視システム侵害を店舗全体のプロセス変更へと発展させる可能性があります。<sup>[[4]](#references)</sup>
-
-これは物理プロセス上の危険であり、稼働中のシステムで安全に実証できる概念実証ではありません。サーマルカットアウトが備わっていればヒーターの動作を制限できる場合がありますが、連続運転によって、もともと劣化していた電気接続部が過熱する可能性はなお残ります。設定と影響の検証は、承認済みのラボ、または運用者のプロセス安全計画に従ってのみ実施してください。<sup>[[4]](#references)</sup>
+冷蔵ケースに対する監視制御のモデル固有の例については、[日付から生成されるメンテナンスコードを使ったログインと、一括設定／除霜ヒーターの悪用](supervisory-refrigeration-controller-abuse.md)を参照してください。
 
 ## <span class="translation-source-anchor" id="protocol-entry-points"></span>プロトコルのエントリーポイント
 
@@ -59,8 +39,5 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [NIST SP 800-82 Rev. 3 - 運用技術（OT）セキュリティガイド](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
-- [2] [Synacktiv - Danfoss System-Managers SM800およびSC255の認証バイパス](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
-- [3] [Claroty Team82 - コントローラーを停止して、食品を解凍する](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
-- [4] [Pen Test Partners - 冷蔵庫を温めるのに国家レベルの攻撃者は必要ない](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
 
 {{#include ../banners/hacktricks-training.md}}

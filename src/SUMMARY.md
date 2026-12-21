@@ -752,6 +752,7 @@
 # 🏭 産業制御システム / OT
 
 - [OT/ICSの評価と安全性](industrial-control-systems/README.md)
+  - [監視用冷凍コントローラーの悪用](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Webのペネトレーションテスト
 
