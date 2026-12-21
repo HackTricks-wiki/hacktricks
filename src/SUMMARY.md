@@ -752,6 +752,7 @@
 # 🏭 Βιομηχανικά συστήματα ελέγχου / OT
 
 - [Αξιολόγηση και ασφάλεια OT/ICS](industrial-control-systems/README.md)
+  - [Κατάχρηση Εποπτικού Ελεγκτή Ψύξης](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Δοκιμή διείσδυσης στον Ιστό
 
