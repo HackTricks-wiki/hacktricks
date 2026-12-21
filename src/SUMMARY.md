@@ -752,6 +752,7 @@
 # 🏭 Endüstriyel Kontrol Sistemleri / OT
 
 - [OT/ICS Değerlendirmesi ve Emniyeti](industrial-control-systems/README.md)
+  - [Üst Düzey Soğutma Kontrolörünün Kötüye Kullanımı](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Web Sızma Testi
 

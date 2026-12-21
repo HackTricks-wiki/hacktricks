@@ -20,27 +20,7 @@ Mümkün olduğunda pasif keşfi ve mevcut mühendislik belgelerini tercih edin.
 
 Aynı mimari bilgi; varlık envanteri, ağ bölümlendirme, izleme, olay müdahalesi ve risk temelli güvenlik açığı yönetimi gibi savunma faaliyetlerini de destekler.<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="supervisory-refrigeration-controller-abuse"></span>Üst düzey soğutma kontrol cihazlarının kötüye kullanılması
-
-Bir soğutma sistemi yöneticisi, kompresör ve reyon kontrol cihazlarını koordine eder ancak reyonları kendisi soğutmaz. Bu nedenle yönetim arayüzüne erişim, normal yapılandırma dağıtımı yoluyla çok sayıda alt cihazın kontrolünü sağlayabilir. Bu, tek bir termostatı değiştirmekten veya bir kompresörü doğrudan çalıştırmaktan farklıdır.<sup>[[3]](#references)[[4]](#references)</sup>
-
-### <span class="translation-source-anchor" id="date-derived-maintenance-code-login"></span>Tarihe dayalı bakım koduyla oturum açma
-
-Etkilenen Danfoss sistem yöneticilerinde, alternatif bir XML oturum açma yöntemi hesap parolası yerine denetleyicinin tarihinden türetilen bir kodu kabul eder.<sup>[[2]](#references)[[3]](#references)</sup> SM800 ve SC255 modellerinde, Synacktiv, `eds_only` ve `quantum_only` özniteliklerinin `xml_load_file` ve `check_authorize` üzerinden `check_code_of_day` işlevine kadar olan izini sürdü. Danışma bildirimi ayrıca, kimlik doğrulaması olmadan denetleyicinin tarihini açığa çıkardığını gösteriyor: `read_date_time`, `xml.cgi` üzerinde çalışıyor.<sup>[[2]](#references)</sup> Claroty, AK-SM 800A üzerinde buna karşılık gelen bir `getauth` yolu buldu; ancak tetikleyici özniteliklerini sansürledi; eski modellerin öznitelik adlarının bu platformda çalışacağı varsayılmamalıdır.<sup>[[3]](#references)</sup>
-
-Synacktiv, kimlik doğrulaması gerektirmeyen tarih sorgusunu şöyle belgeliyor:<sup>[[2]](#references)</sup>
-
-```bash
-curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
-```
-
-Kodda cihaza özgü bir gizli bilgi yoktur: [bellenimden](../hardware-physical-access/firmware-analysis/) algoritmanın çıkarılması, etkilenen aynı uygulamaya sahip cihazlar için tarihe bağlı geçerli bir kimlik bilgisi sağlayabilir.<sup>[[2]](#references)[[3]](#references)</sup> Önce modeli ve bellenim sürümünü doğrulayın. Tek başına bir tarih yanıtı, alternatif oturum açma yönteminin mevcut olduğunu veya bir oturum açıldığını kanıtlamaz.
-
-### <span class="translation-source-anchor" id="bulk-configuration-and-defrost-heater-abuse"></span>Toplu yapılandırma ve defrost ısıtıcısının kötüye kullanılması
-
-Yönetici erişimi sağlandıktan sonra, sistem yöneticisinin eşlediği vitrin denetleyicilerini ve yapılandırma dağıtım işlevinin bunları birlikte güncelleyip güncelleyemediğini belirleyin. Vitrin ayar sıcaklığını değiştirmek normalde kabini yalnızca oda sıcaklığına doğru ısıtır. Ortam sıcaklığının üzerine çıkarmak için ilgili kontrol, vitrin denetleyicisinin elektrikli evaporatör defrost ısıtıcısıdır: defrost sırasında soğutma durur ve bir sensör ya da zamanlayıcı döngüyü sonlandırana kadar bu ısıtıcı çalışır. Defrost yöntemini, programını, sonlandırma sıcaklığını ve zaman sınırını değiştirmek, ısıtıcının bunun yerine sürekli etkin kalmasına neden olabilir. Yönetici bu değişiklikleri birçok vitrinde dağıtabilir ve ilgili alarmları bastırabilir; böylece tek bir üst düzey sistem ihlali, mağaza genelinde bir süreç değişikliğine dönüşür.<sup>[[4]](#references)</sup>
-
-Bu, canlı bir sistemde güvenli bir kavram kanıtı değil, fiziksel süreç kaynaklı bir tehlikedir. Varsa termal kesiciler ısıtıcının çalışmasını sınırlayabilir; ancak sürekli çalışma, önceden zayıflamış bir elektrik bağlantısının aşırı ısınmasına yine de yol açabilir. Yapılandırmayı ve etkileri yalnızca onaylı bir laboratuvarda veya işletmecinin süreç güvenliği planına uygun biçimde doğrulayın.<sup>[[4]](#references)</sup>
+Soğutma reyonları üzerindeki denetleyici kontrolün modele özgü bir örneği için [tarihten türetilmiş bakım koduyla oturum açma ve toplu yapılandırma/defrost ısıtıcısı istismarı](supervisory-refrigeration-controller-abuse.md) bölümüne bakın.
 
 ## <span class="translation-source-anchor" id="protocol-entry-points"></span>Protokol giriş noktaları
 
@@ -59,8 +39,5 @@ Protokole özgü test bölümleri Ağ Hizmetleri'nde yer alır; bu OT değerlend
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [NIST SP 800-82 Rev. 3 - Operasyonel Teknoloji (OT) Güvenliği Kılavuzu](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
-- [2] [Synacktiv - Danfoss System-Managers SM800 ve SC255'te kimlik doğrulama atlatma](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
-- [3] [Claroty Team82 - Kontrol Cihazını Dondurun, Yiyecekleri Çözün](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
-- [4] [Pen Test Partners - Bir buzdolabını ısıtmak için ulus devlet olmanız gerekmez](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
 
 {{#include ../banners/hacktricks-training.md}}
