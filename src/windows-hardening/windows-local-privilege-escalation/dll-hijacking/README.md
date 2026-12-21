@@ -776,6 +776,10 @@ Tradecraft notes:
 * Because the executable stays trusted, most allowlisting controls only need your malicious DLL to sit alongside it. Focus on customizing the loader DLL; the signed parent can typically run untouched.
 * ShadowPad’s decryptor expects the TMP blob to live next to the loader and be writable so it can zero the file after mapping. Keep the directory writable until the payload loads; once in memory the TMP file can safely be deleted for OPSEC.
 
+### Payload embedded in the side-loading host
+
+The encrypted stage need not be a separate blob beside the DLL. In one variant, the attacker **modified the host executable** to hold XOR-encrypted shellcode, then placed a loader DLL next to it. Launching the host caused it to side-load that DLL; the DLL read the encrypted bytes **from the host executable**, decoded them and executed the payload in memory. This requires both the altered host and its matching loader; substituting an untouched copy of the application removes the embedded stage. Unlike the signed-host triad above, do not assume the host PE is pristine when examining this layout.<sup>[[37]](#references)</sup>
+
 ### LOLBAS stager + staged archive sideloading chain (finger → tar/curl → WMI)
 
 Operators pair DLL sideloading with LOLBAS so the only custom artifact on disk is the malicious DLL next to the trusted EXE:<sup>[[1]](#references)</sup>
@@ -898,3 +902,5 @@ Defensive pivots
 - [34] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – NetamLoader XAML-based .NET loading framework](https://securelist.com/netamloader/121676)
 - [36] [ESET Research – SlippyNunchucks hijacks Sogou Input Method’s brand promotion mechanism](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Unit 42 – QUIC and Covert: Novel HTTP/3-Powered RATs Target Southeast Asian Governments](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
+{{#include ../../../banners/hacktricks-training.md}}
