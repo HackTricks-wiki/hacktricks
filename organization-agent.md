@@ -2,9 +2,9 @@
 
 ## Principles
 
-- One home per mechanism; link entry points; split by task. Main owns general techniques; Cloud owns provider/IAM. Preserve content and redirect deleted routes.
+- One home per mechanism; link entry points; split by task. Main owns general, Cloud provider/IAM. Preserve content; redirect deleted routes.
 
-## Canonical boundaries
+## Boundaries
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
 - ADB TCP/5555 → `src/network-services-pentesting/5555-android-debug-bridge.md`; Android `adb-commands.md` is tool reference; mDNS links to service testing.
@@ -18,7 +18,7 @@
 - POSIX CPU timer TOCTOU/ptrace → `src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
 - AI serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → Web; MCP testing → AI.
 - WebRTC DTLS/ICE race DoS → `src/network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
-- OT safety → `industrial-control-systems/README.md`; protocol tests → Network. DDS/RTPS and its compound-pivot case study → `network-services-pentesting/dds-rtps-security.md`; cross-surface entry points link there.
+- OT safety/protocol entry → `industrial-control-systems/README.md`; refrigeration case → `industrial-control-systems/supervisory-refrigeration-controller-abuse.md`; protocol tests → Network; DDS/RTPS → `network-services-pentesting/dds-rtps-security.md`.
 - Android imaging/LiME → `src/generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md`; Mobile owns app tests; malware separate.
 - Firmware acquisition/decryption/updates/boot → `src/hardware-physical-access/firmware-analysis/README.md`; XFlash Carbonara and Synology PAT/SPK stay.
 - Referer leakage/Referrer-Policy → `src/pentesting-web/referer-header-and-referrer-policy.md`; OAuth links there.
@@ -76,5 +76,5 @@
 
 ## Deferred
 
-- Audit Network 80/443 and SMB WMI/DCOM; map macOS auto-start links before split.
-- Windows Security Controls flat/index duplicate: union details and citations before deletion.
+- Audit Network 80/443, SMB WMI/DCOM, macOS auto-start before splitting.
+- Windows Security Controls duplicate: union details/citations before deletion.
