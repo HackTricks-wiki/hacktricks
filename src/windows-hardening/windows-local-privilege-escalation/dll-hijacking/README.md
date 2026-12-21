@@ -776,7 +776,11 @@ Check Pointは、Ink Dragonが**3ファイルのトライアド**を使ってSha
 * 実行ファイルは信頼されたままなので、多くの許可リスト制御では、悪意のあるDLLをその隣に置くだけで済みます。ローダーDLLのカスタマイズに注力してください。署名済みの親プロセスは通常、そのまま実行できます。
 * ShadowPadの復号器は、マッピング後にファイルをゼロ化できるよう、TMP blobがローダーの隣にあり、書き込み可能であることを想定しています。ペイロードが読み込まれるまではディレクトリを書き込み可能にしておきます。メモリ上に読み込まれた後は、OPSECのためTMPファイルを安全に削除できます。
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBASステージャー＋ステージング済みアーカイブのサイドローディングチェーン（finger → tar/curl → WMI）
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>改変されたサイドローディング用ホストに埋め込まれたペイロード
+
+別個の暗号化 blob を使用するサイドローディング構成とは異なり、この亜種では XOR 暗号化されたシェルコードを**改変されたホスト実行ファイル内に**格納します。実行ファイルが隣接するローダー DLL をサイドロードすると、DLL は埋め込まれたステージを読み取って復号し、メモリ内で実行します。両方のファイルが必要です。改変された実行ファイルを未改変のコピーに置き換えると、埋め込まれたステージが失われます。ホストが元の署名やハッシュを保持しているとは限りません。<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBASステージャー＋ステージング済みアーカイブのサイドローディングチェーン（finger → tar/curl → WMI）
 
 オペレーターはDLLサイドローディングとLOLBASを組み合わせ、ディスク上のカスタムアーティファクトを、信頼されたEXEの隣に置く悪意のあるDLLだけにします。<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - [34] [カスペルスキー・セキュアリスト – フラッシュホール作戦](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – XAMLベースの.NETローディングフレームワーク、NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [ESETの調査 – SlippyNunchucksがSogou入力メソッドのブランドプロモーション機能を乗っ取る](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [ユニット42 – QUICとCovert：東南アジアの政府機関を標的とするHTTP/3を利用した新型RAT](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
