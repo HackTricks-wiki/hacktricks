@@ -127,6 +127,8 @@ tshark -r capture.pcapng -Y "tls.handshake.type == 1" -T fields \
   -e tls.handshake.ja3 -e tls.handshake.ja4
 ```
 
+For a reversed TLS role where the listening appliance emits the ClientHello, see [FortiGate FGFM fingerprinting](../../../network-services-pentesting/541-tcp-pentesting-fortigate-fgfm.md#collect-and-identify-the-clienthello).
+
 ### ECH: do not mistake the outer SNI for the origin
 
 Encrypted ClientHello (ECH) can place a public cover name in the visible outer SNI while encrypting the inner name. Therefore, an SNI-only domain inventory can attribute ECH traffic to the wrong origin. The ECH extension alone is not proof that ECH succeeded: clients can send a GREASE ECH extension. On Wireshark 4.2+, find outer ECH offers with the following filter and treat the reported SNI as a cover candidate, not the requested site.<sup>[[5]](#references)[[8]](#references)</sup>
