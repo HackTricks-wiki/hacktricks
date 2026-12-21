@@ -776,7 +776,11 @@ Check Point ने बताया कि Ink Dragon, डिस्क पर म
 * चूँकि निष्पादन योग्य फ़ाइल विश्वसनीय बनी रहती है, इसलिए अधिकांश अनुमति-सूची नियंत्रणों को केवल आपकी दुर्भावनापूर्ण DLL का उसके बगल में होना रोकना होता है। लोडर DLL को अनुकूलित करने पर ध्यान दें; हस्ताक्षरित पैरेंट आम तौर पर बिना बदलाव के चल सकती है।
 * ShadowPad का डिक्रिप्टर अपेक्षा करता है कि TMP ब्लॉब लोडर के बगल में हो और लिखने योग्य हो, ताकि मैपिंग के बाद वह फ़ाइल को शून्य कर सके। पेलोड लोड होने तक डायरेक्टरी को लिखने योग्य रखें; मेमोरी में आने के बाद OPSEC के लिए TMP फ़ाइल को सुरक्षित रूप से हटाया जा सकता है।
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS स्टेजर + स्टेज्ड आर्काइव साइडलोडिंग चेन (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>संशोधित साइड-लोडिंग होस्ट में एम्बेड किया गया पेलोड
+
+अलग एन्क्रिप्टेड ब्लॉब वाले साइड-लोडिंग लेआउट के विपरीत, इस वैरिएंट में XOR-एन्क्रिप्टेड शेलकोड **संशोधित होस्ट एक्ज़िक्यूटेबल के अंदर** संग्रहीत होता है। जब एक्ज़िक्यूटेबल पास की लोडर DLL को साइड-लोड करता है, तो DLL उस एम्बेडेड चरण को पढ़कर डिक्रिप्ट करती है और मेमोरी में चलाती है। दोनों फ़ाइलें ज़रूरी हैं: संशोधित एक्ज़िक्यूटेबल की जगह बिना संशोधन वाली कॉपी रखने से एम्बेडेड चरण हट जाता है। यह न मानें कि होस्ट का मूल हस्ताक्षर या हैश बरकरार है।<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS स्टेजर + स्टेज्ड आर्काइव साइडलोडिंग चेन (finger → tar/curl → WMI)
 
 ऑपरेटर DLL साइडलोडिंग को LOLBAS के साथ जोड़ते हैं, ताकि डिस्क पर मौजूद एकमात्र कस्टम आर्टिफ़ैक्ट विश्वसनीय EXE के बगल में रखी दुर्भावनापूर्ण DLL हो:<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - [34] [कैस्पर्स्की सिक्योरलिस्ट – ऑपरेशन फ्लैशहोल](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [कैस्पर्स्की सिक्योरलिस्ट – NetamLoader का XAML-आधारित .NET लोडिंग फ़्रेमवर्क](https://securelist.com/netamloader/121676)
 - [36] [ESET रिसर्च – SlippyNunchucks ने Sogou इनपुट मेथड के ब्रांड प्रचार तंत्र को हाईजैक किया](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [इकाई 42 – QUIC और Covert: HTTP/3-संचालित नए RAT दक्षिण-पूर्व एशियाई सरकारों को निशाना बनाते हैं](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
