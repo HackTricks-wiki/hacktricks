@@ -776,7 +776,11 @@ Vidokezo vya mbinu za uendeshaji:
 * Kwa kuwa faili inayotekelezeka hubaki kuaminika, vidhibiti vingi vya kuruhusu faili maalum huhitaji tu DLL yako hasidi iwekwe kando yake. Lenga kubinafsisha DLL ya kipakiaji; faili mama iliyotiwa saini kwa kawaida inaweza kuendeshwa bila kubadilishwa.
 * Kisimbuaji cha ShadowPad kinatarajia mkusanyiko wa TMP uwe kando ya kipakiaji na uweze kuandikwa ili kiweze kufuta faili baada ya kuipakia kwenye ramani. Acha saraka iweze kuandikwa hadi mzigo upakiwe; ukiwa kwenye kumbukumbu, faili ya TMP inaweza kufutwa kwa usalama kwa ajili ya OPSEC.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Kipandikizi cha LOLBAS + mnyororo wa kupakia kando kutoka kwenye kumbukumbu iliyowekwa (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Payload iliyopachikwa ndani ya programu mwenyeji iliyorekebishwa
+
+Tofauti na mpangilio wa kupakia pembeni wenye blobu iliyosimbwa kwa njia fiche kando, toleo hili huhifadhi shellcode iliyosimbwa kwa XOR **ndani ya programu ya mwenyeji iliyorekebishwa**. Programu inapopakia DLL ya kipakiaji iliyo karibu kupitia upakiaji wa pembeni, DLL husoma na kusimbua hatua hiyo iliyopachikwa, kisha huiendesha kwenye kumbukumbu. Faili zote mbili zinahitajika: kubadilisha programu iliyorekebishwa na nakala ambayo haijarekebishwa huondoa hatua iliyopachikwa. Usidhani kuwa programu mwenyeji bado ina sahihi au heshi yake ya awali.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Kipandikizi cha LOLBAS + mnyororo wa kupakia kando kutoka kwenye kumbukumbu iliyowekwa (finger → tar/curl → WMI)
 
 Waendeshaji huunganisha upakiaji wa DLL kando na LOLBAS ili kifaa pekee maalum kwenye diski kiwe DLL hasidi iliyo kando ya EXE inayoaminika:<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ Viashiria vya uchunguzi wa kujihami
 - [34] [Kaspersky Securelist – Operesheni FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Mfumo wa upakiaji wa .NET unaotegemea XAML wa NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [ESET Research – SlippyNunchucks inateka utaratibu wa kukuza chapa wa Sogou Input Method](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Kitengo cha 42 – QUIC na Covert: RAT mpya zinazoendeshwa na HTTP/3 zinalenga serikali za Kusini-mashariki mwa Asia](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
