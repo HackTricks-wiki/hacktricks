@@ -752,6 +752,7 @@
 # 🏭 Mifumo ya Udhibiti wa Viwandani / OT
 
 - [Tathmini ya OT/ICS na Usalama](industrial-control-systems/README.md)
+  - [Matumizi Mabaya ya Kidhibiti cha Usimamizi wa Majokofu](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Upimaji wa kupenya kwenye Wavuti
 
