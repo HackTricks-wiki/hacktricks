@@ -776,7 +776,11 @@ Saldırı tekniği notları:
 * Çalıştırılabilir dosya güvenilir kaldığından, çoğu izin listesi denetimi için yalnızca kötü amaçlı DLL'nizin onun yanına yerleştirilmesi yeterlidir. Yükleyici DLL'sini özelleştirmeye odaklanın; imzalı üst süreç genellikle değiştirilmeden çalıştırılabilir.
 * ShadowPad'in şifre çözücüsü, TMP blob'un yükleyicinin yanında bulunmasını ve eşleme sonrasında dosyayı sıfırlayabilmek için yazılabilir olmasını bekler. Yük yüklenene kadar dizini yazılabilir tutun; belleğe alındıktan sonra OPSEC amacıyla TMP dosyası güvenle silinebilir.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS hazırlayıcısı + aşamalı arşiv yan yükleme zinciri (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Değiştirilmiş bir yan yükleme ana bilgisayarına gömülü yük
+
+Ayrı bir şifrelenmiş blob içeren yan yükleme düzeninden farklı olarak bu varyant, XOR ile şifrelenmiş kabuk kodunu **değiştirilmiş bir ana bilgisayar yürütülebilir dosyasının içine** yerleştirir. Yürütülebilir dosya bitişiğindeki yükleyici DLL’yi yan yüklediğinde, DLL gömülü aşamayı okur, şifresini çözer ve bellekte çalıştırır. Her iki dosya da gereklidir: değiştirilmiş yürütülebilir dosyayı değiştirilmemiş bir kopyayla değiştirmek, gömülü aşamayı ortadan kaldırır. Ana bilgisayarın özgün imzasını veya karmasını koruduğunu varsaymayın.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS hazırlayıcısı + aşamalı arşiv yan yükleme zinciri (finger → tar/curl → WMI)
 
 Operatörler, diskteki tek özel yapım öğenin güvenilir EXE'nin yanındaki kötü amaçlı DLL olması için DLL yan yüklemeyi LOLBAS ile birleştirir:<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ Savunma açısından incelenecek noktalar
 - [34] [Kaspersky Securelist – FlashHole Operasyonu](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – XAML tabanlı .NET yükleme çerçevesi NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [ESET Araştırması – SlippyNunchucks, Sogou Giriş Yöntemi’nin marka tanıtım mekanizmasını ele geçiriyor](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Birim 42 – QUIC ve Covert: Güneydoğu Asya Hükûmetlerini Hedef Alan Yeni HTTP/3 Destekli RAT'ler](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
