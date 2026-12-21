@@ -752,6 +752,7 @@
 # 🏭 Hệ thống Điều khiển Công nghiệp / OT
 
 - [Đánh giá và An toàn OT/ICS](industrial-control-systems/README.md)
+  - [Lạm dụng bộ điều khiển giám sát hệ thống lạnh](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Kiểm thử xâm nhập web
 
