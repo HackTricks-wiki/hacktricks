@@ -96,6 +96,12 @@ rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump <lsass pid> lsass.dmp full
 
 **Μπορείτε να αυτοματοποιήσετε αυτήν τη διαδικασία με το** [**lssasy**](https://github.com/Hackndo/lsassy).
 
+**Επίκληση βάσει ordinal:** Το `rundll32.exe` μπορεί να καλέσει την ίδια εξαγωγή του `comsvcs.dll` ως `#+000024`, αντί να κατονομάσει το `MiniDump`. Στην αναφερόμενη περίπτωση, τα `tasklist` και `find` εντόπισαν το PID του LSASS. Αυτό αλλάζει τη γραμμή εντολών, όχι την απαιτούμενη πρόσβαση για τη δημιουργία dump του LSASS. Το αρχείο εξόδου δεν χρειάζεται να έχει επέκταση `.dmp`.<sup>[[19]](#references)</sup>
+
+```cmd
+rundll32.exe C:\Windows\System32\comsvcs.dll,#+000024 <lsass_pid> C:\Windows\Temp\lsass.dmp full
+```
+
 ### <span class="translation-source-anchor" id="dumping-lsass-with-task-manager"></span>**Απόρριψη μνήμης του lsass με τη Διαχείριση εργασιών**
 
 1. Κάντε δεξί κλικ στη γραμμή εργασιών και επιλέξτε «Διαχείριση εργασιών»
@@ -559,9 +565,6 @@ NCryptSignHash(...)
 - Ειδοποιήστε για **αποτυπώματα μνήμης του Chrome** ή ύποπτη πρόσβαση στη μνήμη μεταξύ διεργασιών.
 - Διερευνήστε επαναλαμβανόμενες προτροπές για το **PIN ανάκτησης του Google Password Manager** ή μη αναμενόμενη νέα εγγραφή.
 - Να θυμάστε ότι το WebAuthn **`signCount`** συχνά δεν είναι χρήσιμο για συγχρονισμένα passkey, επειδή μπορεί να παραμένει σταθερό· έτσι, ο κλασικός εντοπισμός κλώνων είναι αναποτελεσματικός.
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Unit 42 – Έρευνα σχετικά με χρόνια μη εντοπισμένων επιχειρήσεων που στοχεύουν τομείς υψηλής αξίας](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
@@ -581,5 +584,5 @@ NCryptSignHash(...)
 - [15] [Microsoft Learn: Προστασία και διαχείριση διαπιστευτηρίων](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/credentials-protection-and-management)
 - [16] [S12 DumpNTDS.cpp](https://github.com/S12cybersecurity/HandleRedirect/blob/main/DumpNTDS/DumpNTDS/DumpNTDS.cpp)
 - [17] [VMkatz - υποστηριζόμενες είσοδοι και γρήγορη εκκίνηση](https://github.com/nikaiw/VMkatz)
-- [18] [0xdf - HTB: Σημείο ελέγχου](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
-{{#include ../../banners/hacktricks-training.md}}
+- [18] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+- [19] [Unit 42 – QUIC and Covert: Νέα RAT βασισμένα στο HTTP/3 στοχεύουν κυβερνήσεις της Νοτιοανατολικής Ασίας](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)

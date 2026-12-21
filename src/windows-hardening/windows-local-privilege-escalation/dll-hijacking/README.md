@@ -776,7 +776,11 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD r, LPVOID) {
 * Επειδή το εκτελέσιμο αρχείο παραμένει αξιόπιστο, τα περισσότερα συστήματα ελέγχου λίστας επιτρεπόμενων χρειάζεται μόνο να έχουν το κακόβουλο DLL δίπλα του. Εστιάστε στην προσαρμογή του DLL φόρτωσης· το υπογεγραμμένο γονικό αρχείο συνήθως μπορεί να εκτελεστεί χωρίς αλλαγές.
 * Ο αποκρυπτογράφος του ShadowPad αναμένει ότι το blob TMP βρίσκεται δίπλα στο πρόγραμμα φόρτωσης και είναι εγγράψιμο, ώστε να μπορεί να μηδενίσει το αρχείο μετά τη χαρτογράφηση. Διατηρήστε τον κατάλογο εγγράψιμο μέχρι να φορτωθεί το payload· μόλις αυτό βρεθεί στη μνήμη, το αρχείο TMP μπορεί να διαγραφεί με ασφάλεια για λόγους OPSEC.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Αλυσιδωτή διαδικασία σταδιοποίησης με LOLBAS και πλευρική φόρτωση αρχειοθετημένου αρχείου (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Φορτίο ενσωματωμένο σε τροποποιημένο εκτελέσιμο πρόγραμμα side-loading
+
+Σε αντίθεση με μια διάταξη side-loading με ξεχωριστό κρυπτογραφημένο blob, αυτή η παραλλαγή αποθηκεύει κρυπτογραφημένο με XOR shellcode **μέσα σε ένα τροποποιημένο εκτελέσιμο αρχείο-ξενιστή**. Όταν το εκτελέσιμο φορτώνει μέσω side-loading το παρακείμενο DLL loader, το DLL διαβάζει και αποκρυπτογραφεί αυτό το ενσωματωμένο στάδιο και το εκτελεί στη μνήμη. Απαιτούνται και τα δύο αρχεία: η αντικατάσταση του τροποποιημένου εκτελέσιμου με ένα μη τροποποιημένο αντίγραφο αφαιρεί το ενσωματωμένο στάδιο. Μην υποθέτετε ότι το εκτελέσιμο αρχείο-ξενιστής διατηρεί την αρχική υπογραφή ή το αρχικό hash.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Αλυσιδωτή διαδικασία σταδιοποίησης με LOLBAS και πλευρική φόρτωση αρχειοθετημένου αρχείου (finger → tar/curl → WMI)
 
 Οι χειριστές συνδυάζουν την πλευρική φόρτωση DLL με LOLBAS, ώστε το μοναδικό προσαρμοσμένο τεχνούργημα στον δίσκο να είναι το κακόβουλο DLL δίπλα στο αξιόπιστο EXE:<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - [34] [Kaspersky Securelist – Επιχείρηση FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Πλαίσιο φόρτωσης .NET βασισμένο σε XAML, NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [Έρευνα της ESET – Το SlippyNunchucks εκμεταλλεύεται τον μηχανισμό προώθησης επωνυμίας του Sogou Input Method](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Ενότητα 42 – QUIC και Covert: Νέα RAT που βασίζονται στο HTTP/3 στοχεύουν κυβερνήσεις της Νοτιοανατολικής Ασίας](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
