@@ -752,6 +752,7 @@
 # 🏭 工业控制系统 / OT
 
 - [OT/ICS 评估与安全](industrial-control-systems/README.md)
+  - [制冷监控控制器滥用](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Web 渗透测试
 
