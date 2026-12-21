@@ -96,6 +96,12 @@ rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump <lsass pid> lsass.dmp full
 
 **Puedes automatizar este proceso con** [**lssasy**](https://github.com/Hackndo/lsassy).
 
+**Invocación basada en ordinal:** `rundll32.exe` puede invocar la misma exportación de `comsvcs.dll` usando `#+000024` en lugar de especificar `MiniDump`. En el caso descrito, `tasklist` y `find` identificaron el PID de LSASS. Esto cambia la línea de comandos, no el acceso necesario para volcar LSASS. El archivo de salida no necesita tener la extensión `.dmp`.<sup>[[19]](#references)</sup>
+
+```cmd
+rundll32.exe C:\Windows\System32\comsvcs.dll,#+000024 <lsass_pid> C:\Windows\Temp\lsass.dmp full
+```
+
 ### <span class="translation-source-anchor" id="dumping-lsass-with-task-manager"></span>**Volcado de lsass con el Administrador de tareas**
 
 1. Haz clic con el botón derecho en la barra de tareas y haz clic en Administrador de tareas
@@ -559,9 +565,6 @@ Esto significa que **la vinculación al hardware impide la exportación fuera de
 - Generar una alerta ante **volcados de memoria de Chrome** o accesos sospechosos a memoria entre procesos.
 - Investigar las solicitudes repetidas del **PIN de recuperación de Google Password Manager** o las reincorporaciones inesperadas.
 - Recordar que, a menudo, **`signCount`** de WebAuthn no resulta útil para las passkeys sincronizadas, porque puede permanecer constante; por eso, la detección clásica de clones es poco eficaz.
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Unit 42: una investigación sobre años de operaciones no detectadas dirigidas a sectores de alto valor](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
@@ -581,5 +584,5 @@ Esto significa que **la vinculación al hardware impide la exportación fuera de
 - [15] [Microsoft Learn: protección y administración de credenciales](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/credentials-protection-and-management)
 - [16] [S12 DumpNTDS.cpp](https://github.com/S12cybersecurity/HandleRedirect/blob/main/DumpNTDS/DumpNTDS/DumpNTDS.cpp)
 - [17] [VMkatz: entradas compatibles y guía de inicio rápido](https://github.com/nikaiw/VMkatz)
-- [18] [0xdf - HTB: Punto de control](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
-{{#include ../../banners/hacktricks-training.md}}
+- [18] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+- [19] [Unit 42 – QUIC and Covert: Nuevos RAT basados en HTTP/3 atacan a gobiernos del sudeste asiático](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)

@@ -776,7 +776,11 @@ Notas sobre las tácticas:
 * Como el ejecutable sigue siendo de confianza, la mayoría de los controles de listas de permitidos solo requieren que tu DLL maliciosa esté junto a él. Céntrate en personalizar la DLL de carga; por lo general, el archivo principal firmado puede ejecutarse sin modificaciones.
 * El descifrador de ShadowPad espera que el blob TMP esté junto al cargador y que tenga permisos de escritura para poder sobrescribir el archivo con ceros después de asignarlo. Mantén el directorio con permisos de escritura hasta que se cargue la carga útil; una vez en memoria, puedes eliminar el archivo TMP sin riesgo por motivos de OPSEC.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Cadena de carga mediante LOLBAS y carga lateral de un archivo por etapas (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Carga útil incrustada en un ejecutable anfitrión modificado
+
+A diferencia de un diseño de carga lateral con un blob cifrado independiente, esta variante almacena código de shell cifrado con XOR **dentro de un ejecutable anfitrión modificado**. Cuando el ejecutable carga lateralmente la DLL de carga adyacente, la DLL lee y descifra esa etapa incrustada y la ejecuta en memoria. Se requieren ambos archivos: reemplazar el ejecutable modificado por una copia sin modificar elimina la etapa incrustada. No supongas que el anfitrión conserva su firma o hash original.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Cadena de carga mediante LOLBAS y carga lateral de un archivo por etapas (finger → tar/curl → WMI)
 
 Los operadores combinan la carga lateral de DLL con LOLBAS para que el único artefacto personalizado en el disco sea la DLL maliciosa junto al EXE de confianza:<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ Pistas para la defensa
 - [34] [Kaspersky Securelist – Operación FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Framework de carga .NET basado en XAML NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [Investigación de ESET: SlippyNunchucks secuestra el mecanismo de promoción de marca de Sogou Input Method](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Unidad 42: QUIC y Covert: novedosos RAT basados en HTTP/3 dirigidos a gobiernos del sudeste asiático](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
