@@ -776,7 +776,11 @@ Ghi chú về chiến thuật:
 * Vì tệp thực thi vẫn được tin cậy, phần lớn biện pháp kiểm soát danh sách cho phép chỉ cần DLL độc hại của bạn nằm cạnh nó. Tập trung tùy chỉnh DLL bộ nạp; thường có thể để nguyên tiến trình cha có chữ ký.
 * Trình giải mã của ShadowPad yêu cầu khối dữ liệu TMP nằm cạnh bộ nạp và có thể ghi được để nó xóa trắng tệp sau khi ánh xạ. Hãy giữ thư mục ở trạng thái có thể ghi cho đến khi tải trọng được nạp; sau khi vào bộ nhớ, có thể xóa tệp TMP an toàn để bảo đảm OPSEC.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Chuỗi tải chặng đầu LOLBAS + nạp DLL bên cạnh từ tệp lưu trữ theo từng giai đoạn (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Payload được nhúng trong một chương trình chủ đã chỉnh sửa để tải DLL bên cạnh
+
+Không giống bố cục tải DLL bên cạnh có một blob mã hóa riêng, biến thể này lưu shellcode được mã hóa XOR **bên trong tệp thực thi chủ đã chỉnh sửa**. Khi tệp thực thi tải DLL bộ nạp nằm bên cạnh, DLL sẽ đọc và giải mã giai đoạn được nhúng này rồi chạy nó trong bộ nhớ. Cần có cả hai tệp: thay tệp thực thi đã chỉnh sửa bằng bản sao chưa chỉnh sửa sẽ loại bỏ giai đoạn được nhúng. Đừng cho rằng chương trình chủ vẫn giữ nguyên chữ ký hoặc mã băm ban đầu.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Chuỗi tải chặng đầu LOLBAS + nạp DLL bên cạnh từ tệp lưu trữ theo từng giai đoạn (finger → tar/curl → WMI)
 
 Kẻ vận hành kết hợp nạp DLL bên cạnh với LOLBAS để trên đĩa, hiện vật tùy chỉnh duy nhất là DLL độc hại nằm cạnh EXE đáng tin cậy:<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ Các hướng điều tra phòng thủ
 - [34] [Kaspersky Securelist – Chiến dịch FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Khung tải .NET dựa trên XAML NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [Nghiên cứu của ESET – SlippyNunchucks chiếm quyền cơ chế quảng bá thương hiệu của Bộ gõ Sogou](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Unit 42 – QUIC và Covert: Các RAT mới được hỗ trợ bởi HTTP/3 nhắm vào chính phủ Đông Nam Á](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
