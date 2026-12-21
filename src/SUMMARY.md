@@ -752,6 +752,7 @@
 # 🏭 Industrielle Steuerungssysteme / OT
 
 - [OT/ICS-Bewertung und Sicherheit](industrial-control-systems/README.md)
+  - [Missbrauch des übergeordneten Kälteanlagenreglers](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Penetrationstests im Web
 
