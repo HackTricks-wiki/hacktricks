@@ -752,6 +752,7 @@
 # 🏭 Industriële beheerstelsels / OT
 
 - [OT/ICS-assessering en veiligheid](industrial-control-systems/README.md)
+  - [Misbruik van toesighoudende verkoelingsbeheerder](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Penetrasietoetsing van web
 
