@@ -776,7 +776,11 @@ Check Point는 Ink Dragon이 핵심 페이로드를 디스크에서 암호화된
 * 실행 파일은 신뢰된 상태로 남으므로 대부분의 허용 목록 제어는 악성 DLL이 실행 파일과 나란히 위치하는지만 확인하면 됩니다. 로더 DLL을 맞춤화하는 데 집중하세요. 서명된 상위 프로세스는 대개 수정 없이 실행할 수 있습니다.
 * ShadowPad 복호화기는 TMP 블롭이 로더와 같은 위치에 있고, 매핑 후 파일을 0으로 덮어쓸 수 있도록 쓰기 가능해야 한다고 가정합니다. 페이로드가 로드될 때까지 디렉터리에 쓰기 권한을 유지하세요. 메모리에 로드된 후에는 OPSEC를 위해 TMP 파일을 안전하게 삭제할 수 있습니다.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS 스테이저 + 스테이징된 아카이브 사이드로딩 체인(Finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>수정된 사이드로딩 호스트에 삽입된 페이로드
+
+별도의 암호화된 블롭을 사용하는 사이드로딩 레이아웃과 달리, 이 변형은 XOR로 암호화된 셸코드를 **수정된 호스트 실행 파일 내부에** 저장합니다. 실행 파일이 인접한 로더 DLL을 사이드로딩하면, DLL은 삽입된 스테이지를 읽고 복호화한 다음 메모리에서 실행합니다. 두 파일이 모두 필요합니다. 수정된 실행 파일을 수정되지 않은 사본으로 바꾸면 삽입된 스테이지가 제거됩니다. 호스트가 원래 서명이나 해시를 유지한다고 가정하지 마세요.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS 스테이저 + 스테이징된 아카이브 사이드로딩 체인(Finger → tar/curl → WMI)
 
 공격자는 DLL 사이드로딩에 LOLBAS를 결합해 디스크에 있는 사용자 지정 아티팩트가 신뢰된 EXE 옆의 악성 DLL뿐이도록 합니다.<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - [34] [Kaspersky Securelist – 플래시홀 작전](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – XAML 기반 .NET 로딩 프레임워크 NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [ESET 리서치 – SlippyNunchucks가 Sogou 입력기의 브랜드 홍보 메커니즘을 악용](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [유닛 42 – QUIC 및 Covert: 동남아시아 정부를 표적으로 삼는 새로운 HTTP/3 기반 RAT](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)

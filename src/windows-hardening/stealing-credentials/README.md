@@ -96,6 +96,12 @@ rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump <lsass pid> lsass.dmp full
 
 **이 프로세스를 자동화하려면** [**lssasy**](https://github.com/Hackndo/lsassy)를 사용할 수 있습니다.
 
+**서수 기반 호출:** `rundll32.exe`는 `MiniDump`를 지정하는 대신 `#+000024`를 사용해 동일한 `comsvcs.dll` 내보내기를 호출할 수 있습니다. 보고된 사례에서는 `tasklist`와 `find`로 LSASS PID를 확인했습니다. 이는 명령줄만 바꿀 뿐, LSASS 덤프에 필요한 접근 권한은 바꾸지 않습니다. 출력 파일의 확장자가 `.dmp`일 필요는 없습니다.<sup>[[19]](#references)</sup>
+
+```cmd
+rundll32.exe C:\Windows\System32\comsvcs.dll,#+000024 <lsass_pid> C:\Windows\Temp\lsass.dmp full
+```
+
 ### <span class="translation-source-anchor" id="dumping-lsass-with-task-manager"></span>**작업 관리자로 lsass 덤프하기**
 
 1. 작업 표시줄을 마우스 오른쪽 버튼으로 클릭한 다음 작업 관리자를 클릭합니다.
@@ -559,9 +565,6 @@ NCryptSignHash(...)
 - **Chrome 메모리 덤프** 또는 의심스러운 프로세스 간 메모리 접근이 발생하면 경고를 발생시킵니다.
 - **Google 비밀번호 관리자 복구 PIN**을 반복적으로 요구하거나 예상치 못한 재온보딩이 발생하는지 조사합니다.
 - 동기화된 패스키에서는 WebAuthn **`signCount`** 가 일정하게 유지될 수 있어 유용하지 않은 경우가 많으므로, 기존의 복제 탐지 방식은 효과가 약하다는 점을 기억하세요.
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Unit 42 – 고가치 분야를 겨냥한 수년간의 미탐지 작전 조사](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
@@ -581,5 +584,5 @@ NCryptSignHash(...)
 - [15] [Microsoft Learn: 자격 증명 보호 및 관리](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/credentials-protection-and-management)
 - [16] [S12 DumpNTDS.cpp](https://github.com/S12cybersecurity/HandleRedirect/blob/main/DumpNTDS/DumpNTDS/DumpNTDS.cpp)
 - [17] [VMkatz - 지원되는 입력 및 빠른 시작](https://github.com/nikaiw/VMkatz)
-- [18] [0xdf - HTB: 체크포인트](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
-{{#include ../../banners/hacktricks-training.md}}
+- [18] [0xdf - HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+- [19] [Unit 42 – QUIC 및 Covert: 동남아시아 정부를 노리는 새로운 HTTP/3 기반 RAT](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
