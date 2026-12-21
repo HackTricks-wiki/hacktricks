@@ -752,6 +752,7 @@
 # 🏭 Промислові системи керування / OT
 
 - [Оцінювання OT/ICS та безпека](industrial-control-systems/README.md)
+  - [Зловживання контролером холодильного обладнання диспетчерського рівня](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Тестування вебсистем на проникнення
 
