@@ -776,7 +776,11 @@ Hinweise zu den Vorgehensweisen:
 * Da die ausführbare Datei vertrauenswürdig bleibt, müssen die meisten Allowlisting-Kontrollen lediglich sicherstellen, dass deine schädliche DLL daneben liegt. Konzentriere dich darauf, die Loader-DLL anzupassen; der signierte übergeordnete Prozess kann in der Regel unverändert ausgeführt werden.
 * Der ShadowPad-Entschlüsseler erwartet, dass sich das TMP-Blob neben dem Loader befindet und beschreibbar ist, damit er die Datei nach dem Abbilden auf null setzen kann. Lass das Verzeichnis beschreibbar, bis die Payload geladen ist; sobald sie sich im Speicher befindet, kann die TMP-Datei aus OPSEC-Gründen sicher gelöscht werden.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS-Stager + Sideloading-Kette mit bereitgestelltem Archiv (Finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Nutzlast in einem modifizierten Side-Loading-Host eingebettet
+
+Anders als bei einem Side-Loading-Layout mit einem separaten verschlüsselten Blob speichert diese Variante XOR-verschlüsselten Shellcode **in einer modifizierten Host-Executable**. Wenn die Executable die benachbarte Loader-DLL per Side-Loading lädt, liest die DLL diese eingebettete Stufe aus, entschlüsselt sie und führt sie im Arbeitsspeicher aus. Beide Dateien werden benötigt: Wird die modifizierte Executable durch eine unveränderte Kopie ersetzt, geht die eingebettete Stufe verloren. Gehen Sie nicht davon aus, dass der Host seine ursprüngliche Signatur oder seinen ursprünglichen Hash beibehält.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS-Stager + Sideloading-Kette mit bereitgestelltem Archiv (Finger → tar/curl → WMI)
 
 Angreifer kombinieren DLL-Sideloading mit LOLBAS, sodass das einzige benutzerdefinierte Artefakt auf der Festplatte die schädliche DLL neben der vertrauenswürdigen EXE ist:<sup>[[1]](#references)</sup>
 
@@ -895,6 +899,7 @@ Ansatzpunkte für die Abwehr
 - [31] [Microsoft Learn – PE-Format](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format)
 - [32] [FortiGuard Labs – Aufdeckung einer in legitimer Software eingebetteten SectopRAT-Variante](https://www.fortinet.com/blog/threat-research/uncovering-a-sectoprat-variant-embedded-in-legitimate-software)
 - [33] [Mandiant – LIGHTSHOW stehlen (Teil eins)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
-- [34] [Kaspersky Securelist – Operation FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
+- [34] [Kaspersky Securelist – Aktion FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – XAML-basiertes .NET-Ladeframework NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [ESET Research – SlippyNunchucks kapert den Markenwerbemechanismus der Sogou-Eingabemethode](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Unit 42 – QUIC and Covert: Neue HTTP/3-gestützte RATs zielen auf Regierungen in Südostasien](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
