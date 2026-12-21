@@ -752,6 +752,7 @@
 # 🏭 산업 제어 시스템 / OT
 
 - [OT/ICS 평가 및 안전](industrial-control-systems/README.md)
+  - [상위 냉동 제어기 악용](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ 웹 침투 테스트
 
