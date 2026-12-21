@@ -776,7 +776,11 @@ Check Point описала, як Ink Dragon розгортає ShadowPad за д
 * Оскільки виконуваний файл залишається довіреним, більшості засобів контролю списків дозволених програм достатньо, щоб поруч із ним лежала ваша шкідлива DLL. Зосередьтеся на налаштуванні DLL-завантажувача; підписаний батьківський процес зазвичай можна запускати без змін.
 * Дешифратор ShadowPad очікує, що TMP-блок даних буде поруч із завантажувачем і матиме дозвіл на запис, щоб після відображення в пам’ять можна було обнулити файл. Залиште каталог доступним для запису, доки корисне навантаження не завантажиться; після цього TMP-файл можна безпечно видалити для забезпечення OPSEC.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Ланцюжок із LOLBAS-стейджером і завантаженням DLL з архіву (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Корисне навантаження, вбудоване в модифікований виконуваний файл для сайдлоадингу
+
+На відміну від схеми сайдлоадингу з окремим зашифрованим двійковим файлом, цей варіант зберігає XOR-зашифрований шелкод **усередині модифікованого виконуваного файла**. Коли виконуваний файл завантажує DLL-завантажувач із тієї самої теки, DLL зчитує й розшифровує вбудований етап, а потім запускає його в пам’яті. Потрібні обидва файли: заміна модифікованого виконуваного файла незміненою копією видаляє вбудований етап. Не припускайте, що хост зберігає початковий цифровий підпис або хеш.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Ланцюжок із LOLBAS-стейджером і завантаженням DLL з архіву (finger → tar/curl → WMI)
 
 Оператори поєднують підвантаження DLL з LOLBAS, щоб єдиним створеним ними артефактом на диску була шкідлива DLL поруч із довіреним EXE-файлом:<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ C:\ProgramData\USOShared\tcc.exe -nostdlib -run conf.c
 - [34] [Kaspersky Securelist – Операція FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Фреймворк завантаження .NET на основі XAML NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [Дослідження ESET — SlippyNunchucks викрадає механізм просування бренду методу введення Sogou](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Розділ 42 – QUIC і Covert: нові RAT на базі HTTP/3 націлені на уряди Південно-Східної Азії](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
