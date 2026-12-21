@@ -96,6 +96,12 @@ rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump <lsass pid> lsass.dmp full
 
 **Ovaj proces možete automatizovati pomoću** [**lssasy**](https://github.com/Hackndo/lsassy).
 
+**Позивање на основу ординалног броја:** `rundll32.exe` може да позове исти извоз из `comsvcs.dll` као `#+000024`, уместо да наведе `MiniDump`. У описаном случају, `tasklist` и `find` су идентификовали PID процеса LSASS-а. Ово мења командну линију, а не потребан приступ за прављење думпа процеса LSASS. Излазна датотека не мора да има екстензију `.dmp`.<sup>[[19]](#references)</sup>
+
+```cmd
+rundll32.exe C:\Windows\System32\comsvcs.dll,#+000024 <lsass_pid> C:\Windows\Temp\lsass.dmp full
+```
+
 ### <span class="translation-source-anchor" id="dumping-lsass-with-task-manager"></span>**Pravljenje dumpa lsass-a pomoću Upravljača zadacima**
 
 1. Kliknite desnim tasterom miša na traku zadataka, a zatim kliknite na Upravljač zadacima
@@ -559,9 +565,6 @@ NCryptSignHash(...)
 - Upozorite na **izbacivanje sadržaja Chrome memorije** ili sumnjiv pristup memoriji između procesa.
 - Istražite ponovljene zahteve za **PIN za oporavak u Google Password Manager-u** ili neočekivano ponovno uključivanje.
 - Imajte na umu da WebAuthn **`signCount`** često nije koristan za sinhronizovane pristupne ključeve jer može ostati nepromenjen, pa je klasično otkrivanje klonova nepouzdano.
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Unit 42 – Istraga o godinama neotkrivenih operacija usmerenih na sektore od velikog značaja](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
@@ -582,4 +585,4 @@ NCryptSignHash(...)
 - [16] [S12 DumpNTDS.cpp](https://github.com/S12cybersecurity/HandleRedirect/blob/main/DumpNTDS/DumpNTDS/DumpNTDS.cpp)
 - [17] [VMkatz – подржани улази и брзи почетак](https://github.com/nikaiw/VMkatz)
 - [18] [0xdf – HTB: Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
-{{#include ../../banners/hacktricks-training.md}}
+- [19] [Unit 42 – QUIC и Covert: Нови RAT-ови засновани на HTTP/3 циљају владе југоисточне Азије](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)

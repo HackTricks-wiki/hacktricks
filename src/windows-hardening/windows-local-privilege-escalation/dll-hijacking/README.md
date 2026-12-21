@@ -665,7 +665,7 @@ Tišina u pogledu OPSEC-a
 
 Pokretanje i održavanje pristupa putem konfiguracije pristupačnosti
 - Korisnički kontekst (HKCU): `reg add "HKCU\Software\Microsoft\Windows NT\CurrentVersion\Accessibility" /v configuration /t REG_SZ /d "Narrator" /f`
-- Winlogon/SYSTEM (HKLM): `reg add "HKLM\Software\Microsoft\Windows NT\CurrentVersion\Accessibility" /v configuration /t REG_SZ /d "Narrator" /f`
+- Winlogon/SISTEM (HKLM): `reg add "HKLM\Software\Microsoft\Windows NT\CurrentVersion\Accessibility" /v configuration /t REG_SZ /d "Narrator" /f`
 - Uz navedeno, pokretanjem Naratora učitava se ubačeni DLL. Na bezbednoj radnoj površini (ekranu za prijavu), pritisnite CTRL+WIN+ENTER da biste pokrenuli Naratora; vaš DLL se izvršava kao SYSTEM na bezbednoj radnoj površini.
 
 Izvršavanje SYSTEM-a pokrenuto RDP-om (lateralno kretanje)
@@ -776,7 +776,11 @@ Napomene o taktikama:
 * Pošto izvršna datoteka ostaje pouzdana, većina kontrola dozvoljenih lista zahteva samo da vaša zlonamerna DLL datoteka bude pored nje. Usredsredite se na prilagođavanje DLL datoteke za učitavanje; potpisani roditeljski proces obično može da se pokrene bez izmena.
 * ShadowPad-ov dešifrator očekuje da se TMP blob nalazi pored programa za učitavanje i da može da se upisuje u njega kako bi obrisao sadržaj datoteke nakon mapiranja. Ostavite direktorijum upisivim dok se sadržaj ne učita; kada se nađe u memoriji, TMP datoteka može bezbedno da se izbriše radi OPSEC-a.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS program za postavljanje + lanac bočnog učitavanja arhive (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Payload ugrađen u izmenjeni host izvršni fajl
+
+Za razliku od rasporeda sa bočnim učitavanjem i zasebnim šifrovanim blobom, ova varijanta čuva XOR-om šifrovani shellcode **unutar izmenjenog host izvršnog fajla**. Kada izvršni fajl bočno učita susedni loader DLL, DLL čita i dešifruje ugrađenu fazu i pokreće je u memoriji. Potrebna su oba fajla: zamenom izmenjenog izvršnog fajla neizmenjenom kopijom uklanja se ugrađena faza. Ne pretpostavljajte da je host zadržao originalni potpis ili hash.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>LOLBAS program za postavljanje + lanac bočnog učitavanja arhive (finger → tar/curl → WMI)
 
 Operateri kombinuju bočno učitavanje DLL-a sa LOLBAS-om, tako da je jedini prilagođeni artefakt na disku zlonamerna DLL datoteka pored pouzdane EXE datoteke:<sup>[[1]](#references)</sup>
 
@@ -892,9 +896,10 @@ Odbrambeni pokazatelji
 - [28] [Microsoft Learn – Izvorni izvozi pomoću Native AOT-a](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/interop#native-exports)
 - [29] [Microsoft Learn – ModuleInitializerAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.runtime.compilerservices.moduleinitializerattribute?view=net-7.0)
 - [30] [Microsoft Learn – Redosled pretraživanja biblioteka sa dinamičkim povezivanjem](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
-- [31] [Microsoft Learn – PE format](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format)
+- [31] [Microsoft Learn – PE формат](https://learn.microsoft.com/en-us/windows/win32/debug/pe-format)
 - [32] [FortiGuard Labs – Otkrivanje varijante SectopRAT-a ugrađene u legitimni softver](https://www.fortinet.com/blog/threat-research/uncovering-a-sectoprat-variant-embedded-in-legitimate-software)
 - [33] [Mandiant – Krađa LIGHTSHOW-a (prvi deo)](https://cloud.google.com/blog/topics/threat-intelligence/lightshow-north-korea-unc2970/)
 - [34] [Kaspersky Securelist – Operacija FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Framework za učitavanje .NET-a zasnovan na NetamLoader XAML-u](https://securelist.com/netamloader/121676)
 - [36] [ESET istraživanje – SlippyNunchucks otima mehanizam za promociju brenda Sogou metode unosa](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Jedinica 42 – QUIC i Covert: Novi RAT-ovi zasnovani na HTTP/3 ciljaju vlade jugoistočne Azije](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
