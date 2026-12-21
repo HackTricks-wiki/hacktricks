@@ -752,6 +752,7 @@
 # 🏭 Industrijski kontrolni sistemi / OT
 
 - [Procena OT/ICS-a i bezbednost](industrial-control-systems/README.md)
+  - [Zloupotreba nadzornog kontrolera rashladnog sistema](industrial-control-systems/supervisory-refrigeration-controller-abuse.md)
 
 # 🕸️ Testiranje penetracije veba
 

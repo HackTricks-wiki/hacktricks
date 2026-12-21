@@ -20,27 +20,7 @@ Kad god je moguće, dajte prednost pasivnom otkrivanju i postojećoj inženjersk
 
 Isto znanje o arhitekturi pomaže i u odbrambenim aktivnostima, kao što su popis sredstava, segmentacija mreže, nadzor, odgovor na incidente i upravljanje ranjivostima zasnovano na riziku.<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="supervisory-refrigeration-controller-abuse"></span>Zloupotreba nadzornog kontrolera za hlađenje
-
-Upravljač rashladnog sistema koordinira rad kompresorskih i rashladnih kontrolera, ali sam ne hladi rashladne vitrine. Zato pristup njegovom interfejsu za upravljanje može omogućiti kontrolu nad mnogim podređenim uređajima putem uobičajene distribucije konfiguracije. To se razlikuje od promene podešavanja jednog termostata ili direktnog upravljanja kompresorom.<sup>[[3]](#references)[[4]](#references)</sup>
-
-### <span class="translation-source-anchor" id="date-derived-maintenance-code-login"></span>Prijava pomoću koda izvedenog iz datuma za održavanje
-
-Na pogođenim Danfoss upravljačima sistema, alternativna XML prijava prihvata kod izveden iz datuma kontrolera umesto lozinke naloga.<sup>[[2]](#references)[[3]](#references)</sup> Na modelima SM800 i SC255, Synacktiv je pratio atribute `eds_only` i `quantum_only` kroz funkcije `xml_load_file` i `check_authorize` do funkcije `check_code_of_day`. Његов саветодавни билтен такође показује да `read_date_time` на `xml.cgi` открива датум контролера без аутентификације.<sup>[[2]](#references)</sup> Claroty је пронашао одговарајући пут `getauth` на AK-SM 800A, али је редиговао атрибуте који покрећу функцију; не треба претпостављати да називи атрибута са старијих модела функционишу на тој платформи.<sup>[[3]](#references)</sup>
-
-Synacktiv документује неаутентификовани упит за датум на следећи начин:<sup>[[2]](#references)</sup>
-
-```bash
-curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
-```
-
-Код не садржи тајну специфичну за уређај: реконструисање алгоритма из [фирмвера](../hardware-physical-access/firmware-analysis/) може да доведе до добијања акредитива важећег за датум за уређаје са истом рањивом имплементацијом.<sup>[[2]](#references)[[3]](#references)</sup> Прво потврдите модел и фирмвер. Сам одговор са датумом не доказује да је алтернативна пријава доступна нити да је сесија успостављена.
-
-### <span class="translation-source-anchor" id="bulk-configuration-and-defrost-heater-abuse"></span>Масовна конфигурација и злоупотреба грејача за одлеђивање
-
-Након стицања административног приступа, утврдите који су ормари повезани са системским менаџером и да ли његова функција дистрибуције конфигурације може да их ажурира истовремено. Промена задате вредности температуре ормара обично га загрева само до собне температуре. За загревање изнад температуре околине користи се електрични грејач испаривача контролера ормара: током одлеђивања хлађење се зауставља, а грејач ради док сензор или тајмер не прекине циклус. Променом метода одлеђивања, распореда, температуре завршетка и временског ограничења, грејач уместо тога може остати укључен. Менаџер може да дистрибуира те промене на велики број ормара и да потисне повезане аларме, претварајући један надзорни систем са компромитованим приступом у промену процеса у целој продавници.<sup>[[4]](#references)</sup>
-
-Ово је опасност по физички процес, а не безбедан доказ концепта за систем у раду. Тамо где постоје, термички прекидачи могу ограничити рад грејача, али непрекидан рад и даље може прегрејати већ ослабљен електрични спој. Конфигурацију и утицај проверавајте само у одобреној лабораторији или у складу са планом оператера за безбедност процеса.<sup>[[4]](#references)</sup>
+Za primer nadzornog upravljanja rashladnim vitrinama specifičan za određeni model, pogledajte [prijavu pomoću datuma izvedenog koda za održavanje i zloupotrebu masovne konfiguracije/grejača za odmrzavanje](supervisory-refrigeration-controller-abuse.md).
 
 ## <span class="translation-source-anchor" id="protocol-entry-points"></span>Улазне тачке протокола
 
@@ -59,8 +39,5 @@ curl -k -d '<cmd action="read_date_time"/>' https://<controller>/xml.cgi
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [NIST SP 800-82 Rev. 3 — Водич за безбедност оперативне технологије (OT)](https://csrc.nist.gov/pubs/sp/800/82/r3/final)
-- [2] [Synacktiv — Заобилажење аутентификације у системима Danfoss System-Managers SM800 и SC255](https://www.synacktiv.com/sites/default/files/2023-10/synacktiv-danfoss-sm800-sc255-sc355-auth-bypass.pdf)
-- [3] [Claroty Team82 — Замрзните контролер, одмрзните храну](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers)
-- [4] [Pen Test Partners — Не треба вам држава да бисте загрејали фрижидер](https://pentestpartners.com/security-blog/you-dont-need-a-nation-state-to-warm-up-a-fridge)
 
 {{#include ../banners/hacktricks-training.md}}
