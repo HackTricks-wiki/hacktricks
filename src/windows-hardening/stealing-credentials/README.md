@@ -96,6 +96,12 @@ rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump <lsass pid> lsass.dmp full
 
 **Vous pouvez automatiser ce processus avec** [**lssasy**](https://github.com/Hackndo/lsassy).
 
+**Invocation par ordinal :** `rundll32.exe` peut appeler le même export de `comsvcs.dll` sous le numéro `#+000024`, au lieu de nommer `MiniDump`. Dans le cas rapporté, `tasklist` et `find` ont permis d’identifier le PID de LSASS. Cela modifie la ligne de commande, pas les accès nécessaires pour effectuer un vidage de LSASS. Le fichier de sortie n’a pas besoin d’avoir l’extension `.dmp`.<sup>[[19]](#references)</sup>
+
+```cmd
+rundll32.exe C:\Windows\System32\comsvcs.dll,#+000024 <lsass_pid> C:\Windows\Temp\lsass.dmp full
+```
+
 ### <span class="translation-source-anchor" id="dumping-lsass-with-task-manager"></span>**Dump de lsass avec le Gestionnaire des tâches**
 
 1. Faites un clic droit sur la barre des tâches, puis cliquez sur Gestionnaire des tâches
@@ -559,9 +565,6 @@ Cela signifie que **la liaison matérielle empêche l’exportation vers un autr
 - Déclencher une alerte en cas de **vidage de la mémoire de Chrome** ou d’accès suspect à la mémoire entre processus.
 - Rechercher des invites répétées de **code PIN de récupération du Gestionnaire de mots de passe Google** ou des reconfigurations inattendues.
 - Gardez à l’esprit que le **`signCount`** WebAuthn est souvent inutile pour les clés d’accès synchronisées, car il peut rester constant ; la détection classique des clones est donc peu fiable.
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Unit 42 – Enquête sur des années d’opérations passées inaperçues ciblant des secteurs de haute valeur](https://unit42.paloaltonetworks.com/cl-unk-1068-targets-critical-sectors/)
@@ -581,5 +584,5 @@ Cela signifie que **la liaison matérielle empêche l’exportation vers un autr
 - [15] [Microsoft Learn : protection et gestion des informations d’identification](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/credentials-protection-and-management)
 - [16] [S12 DumpNTDS.cpp](https://github.com/S12cybersecurity/HandleRedirect/blob/main/DumpNTDS/DumpNTDS/DumpNTDS.cpp)
 - [17] [VMkatz - entrées prises en charge et démarrage rapide](https://github.com/nikaiw/VMkatz)
-- [18] [0xdf - HTB : Checkpoint](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
-{{#include ../../banners/hacktricks-training.md}}
+- [18] [0xdf - HTB : Point de contrôle](https://0xdf.gitlab.io/2026/10/24/htb-checkpoint.html)
+- [19] [Unit 42 – QUIC et Covert : de nouveaux RAT propulsés par HTTP/3 ciblent les gouvernements d’Asie du Sud-Est](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)

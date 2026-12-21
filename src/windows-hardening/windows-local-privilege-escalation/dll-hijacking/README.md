@@ -776,7 +776,11 @@ Notes sur les techniques :
 * Comme l’exécutable reste considéré comme fiable, la plupart des contrôles de liste d’autorisation exigent seulement que votre DLL malveillante se trouve à ses côtés. Concentrez-vous sur la personnalisation de la DLL de chargement ; le programme parent signé peut généralement s’exécuter sans modification.
 * Le déchiffreur de ShadowPad s’attend à ce que le blob TMP se trouve à côté du chargeur et soit accessible en écriture afin de pouvoir remettre le fichier à zéro après le mappage. Gardez le répertoire accessible en écriture jusqu’au chargement de la charge utile ; une fois celle-ci en mémoire, le fichier TMP peut être supprimé sans risque pour l’OPSEC.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Chaîne de chargement latéral avec stager LOLBAS et archive intermédiaire (Finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Charge utile intégrée à un hôte modifié pour le chargement latéral
+
+Contrairement à une configuration de chargement latéral avec un blob chiffré distinct, cette variante stocke du shellcode chiffré par XOR **dans un exécutable hôte modifié**. Lorsque l’exécutable charge latéralement la DLL de chargeur adjacente, celle-ci lit et déchiffre cette étape intégrée, puis l’exécute en mémoire. Les deux fichiers sont nécessaires : remplacer l’exécutable modifié par une copie non modifiée supprime l’étape intégrée. Ne présumez pas que l’hôte conserve sa signature ou son hachage d’origine.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Chaîne de chargement latéral avec stager LOLBAS et archive intermédiaire (Finger → tar/curl → WMI)
 
 Les opérateurs associent le chargement latéral de DLL à LOLBAS afin que le seul artefact personnalisé sur le disque soit la DLL malveillante placée à côté de l’EXE fiable :<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ Pistes défensives
 - [34] [Kaspersky Securelist – Opération FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Framework de chargement .NET NetamLoader basé sur XAML](https://securelist.com/netamloader/121676)
 - [36] [ESET Research – SlippyNunchucks détourne le mécanisme de promotion de la marque de la méthode de saisie Sogou](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Unité 42 – QUIC et Covert : de nouveaux RAT basés sur HTTP/3 ciblent les gouvernements d’Asie du Sud-Est](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
