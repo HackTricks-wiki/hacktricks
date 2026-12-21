@@ -776,7 +776,11 @@ Note sulle tecniche operative:
 * Poiché l'eseguibile continua a essere considerato attendibile, per la maggior parte dei controlli di allowlisting è sufficiente che la DLL malevola si trovi accanto a esso. Concentratevi sulla personalizzazione della DLL loader; in genere il processo padre firmato può essere eseguito senza modifiche.
 * Il decryptor di ShadowPad si aspetta che il blob TMP si trovi accanto al loader e sia scrivibile, così da poter azzerare il file dopo la mappatura. Mantenete la directory scrivibile finché il payload non viene caricato; una volta in memoria, il file TMP può essere eliminato senza rischi per l'OPSEC.
 
-### <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Stager LOLBAS + catena di sideloading con archivio preparato (finger → tar/curl → WMI)
+## <span class="translation-source-anchor" id="payload-embedded-in-a-modified-side-loading-host"></span>Payload incorporato in un host modificato per il sideloading
+
+A differenza di una configurazione di sideloading con un blob crittografato separato, questa variante memorizza shellcode crittografato con XOR **all’interno di un eseguibile host modificato**. Quando l’eseguibile carica tramite sideloading la DLL loader adiacente, la DLL legge e decrittografa lo stage incorporato e lo esegue in memoria. Sono necessari entrambi i file: sostituendo l’eseguibile modificato con una copia non modificata si rimuove lo stage incorporato. Non presumere che l’host mantenga la firma o l’hash originali.<sup>[[37]](#references)</sup>
+
+## <span class="translation-source-anchor" id="lolbas-stager--staged-archive-sideloading-chain-finger--tarcurl--wmi"></span>Stager LOLBAS + catena di sideloading con archivio preparato (finger → tar/curl → WMI)
 
 Gli operatori associano il sideloading di DLL a LOLBAS, così che l'unico artefatto personalizzato su disco sia la DLL malevola accanto all'EXE attendibile:<sup>[[1]](#references)</sup>
 
@@ -898,3 +902,4 @@ Indicatori difensivi
 - [34] [Kaspersky Securelist – Operazione FlashHole](https://securelist.com/lazarus-operation-flashhole/121541/)
 - [35] [Kaspersky Securelist – Framework di caricamento .NET basato su XAML NetamLoader](https://securelist.com/netamloader/121676)
 - [36] [ESET Research – SlippyNunchucks dirotta il meccanismo di promozione del marchio di Sogou Input Method](https://welivesecurity.com/en/eset-research/slippynunchucks-hijacks-sogou-input-methods-brand-promotion-mechanism-to-distribute-malware)
+- [37] [Unit 42 – QUIC e Covert: nuovi RAT basati su HTTP/3 prendono di mira i governi del Sud-est asiatico](https://unit42.paloaltonetworks.com/custom-rats-target-southeast-asia-governments)
