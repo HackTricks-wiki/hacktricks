@@ -2,7 +2,7 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="overview"></span>Genel bakış
+## <span class="translation-source-anchor" id="overview"></span>Genel Bakış
 
 Linux **kontrol grupları** , süreçleri muhasebe, sınırlama, önceliklendirme ve politika uygulama amacıyla bir araya getirmek için kullanılan çekirdek mekanizmasıdır. Ad alanları esas olarak kaynakların görünümünü yalıtmakla ilgiliyse, cgroups daha çok bir süreç kümesinin bu kaynakların **ne kadarını** tüketebileceğini ve bazı durumlarda **hangi kaynak sınıflarıyla** etkileşime girebileceğini düzenler. Kullanıcı doğrudan hiç bakmasa bile kapsayıcılar sürekli cgroups kullanır; çünkü neredeyse her modern çalışma zamanı, çekirdeğe "bu süreçler şu iş yüküne ait ve bunlara uygulanacak kaynak kuralları şunlar" demenin bir yoluna ihtiyaç duyar.
 
@@ -15,6 +15,8 @@ Güvenlik açısından cgroups iki ayrı nedenle önem taşır. İlk olarak, hat
 Kullanımda olan iki temel cgroup modeli vardır. **cgroup v1** birden çok denetleyici hiyerarşisi sunar ve eski istismar yazıları çoğu zaman buradaki tuhaf ve kimi zaman gereğinden güçlü anlambilim etrafında şekillenir. **cgroup v2** daha birleşik bir hiyerarşi ve genellikle daha temiz bir davranış biçimi sunar. Modern dağıtımlar giderek daha fazla cgroup v2'yi tercih ediyor; ancak karma veya eski ortamlar hâlâ mevcut olduğundan, gerçek sistemleri incelerken her iki model de önemini koruyor.
 
 Bu fark önemlidir; çünkü cgroup v1'de **`release_agent`** özelliğinin kötüye kullanılması gibi en bilinen kapsayıcıdan kaçış öykülerinden bazıları, özellikle eski cgroup davranışlarıyla ilişkilidir. Bir blogda cgroup istismarı görüp bunu düşünmeden yalnızca modern cgroup v2 kullanan bir sisteme uygulayan okur, hedefte gerçekte nelerin mümkün olduğunu yanlış anlayabilir.
+
+cgroup v2 ad alanı girişinde devralınmış bir geçiş tanımlayıcısının kötüye kullanılması için [cgroup ad alanı](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors) bölümüne bakın.
 
 ## <span class="translation-source-anchor" id="inspection"></span>İnceleme
 
@@ -56,13 +58,13 @@ cat /sys/fs/cgroup/pids.max 2>/dev/null
 
 Bu örnekler kullanışlıdır; çünkü çalışma zamanı bayrağı ile çekirdek dosya arayüzü arasındaki bağlantıyı kurmaya yardımcı olurlar. Çalışma zamanı kuralı sihirli bir şekilde uygulamaz; ilgili cgroup ayarlarını yazar ve ardından çekirdeğin bu ayarları süreç ağacına uygulamasını sağlar.
 
-## <span class="translation-source-anchor" id="runtime-kullanımı"></span><span class="translation-source-anchor" id="runtime-usage"></span>Çalışma Zamanı Kullanımı
+## <span class="translation-source-anchor" id="runtime-usage"></span>Çalışma Zamanı Kullanımı
 
 Docker, Podman, containerd ve CRI-O, olağan işleyişlerinin bir parçası olarak cgroup'lara güvenir. Aralarındaki farklar genellikle cgroups kullanıp kullanmadıklarıyla değil, **hangi varsayılanları seçtikleri**, **systemd ile nasıl etkileşim kurdukları**, **rootless yetki devrinin nasıl işlediği** ve **yapılandırmanın ne kadarının motor düzeyinde, ne kadarının orkestrasyon düzeyinde denetlendiği** ile ilgilidir.
 
 Kubernetes'te kaynak istekleri ve sınırları eninde sonunda düğümdeki cgroup yapılandırmasına dönüşür. Pod YAML'ından çekirdeğin uygulamasına giden yol kubelet, CRI çalışma zamanı ve OCI çalışma zamanından geçer; ancak kuralı nihayetinde uygulayan çekirdek mekanizması yine cgroup'lardır. Incus/LXC ortamlarında da cgroup'lar yoğun biçimde kullanılır; özellikle sistem kapsayıcıları genellikle daha zengin bir süreç ağacına ve sanal makine benzeri operasyonel beklentilere sahip olduğundan.
 
-## <span class="translation-source-anchor" id="yanlış-yapılandırmalar-ve-breakoutlar"></span><span class="translation-source-anchor" id="misconfigurations-and-breakouts"></span>Yanlış Yapılandırmalar ve Kaçışlar
+## <span class="translation-source-anchor" id="misconfigurations-and-breakouts"></span>Yanlış Yapılandırmalar ve Kaçışlar
 
 Cgroup güvenliğiyle ilgili klasik konu, yazılabilir **cgroup v1 `release_agent`** mekanizmasıdır. Bu modelde saldırgan doğru cgroup dosyalarına yazabiliyor, `notify_on_release` özelliğini etkinleştirebiliyor ve `release_agent` içinde tutulan yolu denetleyebiliyorsa, cgroup boşaldığında çekirdek ana makinedeki başlangıç ad alanlarında saldırganın seçtiği bir yolu çalıştırabilir. Eski kaynakların cgroup denetleyicilerinin yazılabilirliğine, bağlama seçeneklerine ve ad alanı/yetki koşullarına bu kadar çok dikkat vermesinin nedeni budur.
 
@@ -103,7 +105,7 @@ cat /o
 
 Bu PoC, bir yükün yolunu `release_agent` içine yazar, cgroup’un serbest bırakılmasını tetikler ve ardından ana makinede oluşturulan çıktı dosyasını okur.
 
-### <span class="translation-source-anchor" id="okunabilir-adım-adım-açıklama"></span><span class="translation-source-anchor" id="readable-walk-through"></span>Adım Adım Açıklama
+### <span class="translation-source-anchor" id="readable-walk-through"></span>Adım Adım Açıklama
 
 Aynı fikri adımlara bölünce anlamak kolaylaşır.<sup>[[1]](#references)</sup>
 
@@ -143,7 +145,7 @@ cat /output
 
 Bunun sonucunda yük, ana makine tarafında ana makinenin root ayrıcalıklarıyla çalıştırılır. Gerçek bir açıktan yararlanmada yük genellikle bir kanıt dosyası yazar, ters kabuk başlatır veya ana makinenin durumunu değiştirir.
 
-### <span class="translation-source-anchor" id="procpidroot-kullanılan-relative-path-variant"></span><span class="translation-source-anchor" id="relative-path-variant-using-procpidroot"></span>`/proc/<pid>/root` ile Göreli Yol Varyantı
+### <span class="translation-source-anchor" id="relative-path-variant-using-procpidroot"></span>`/proc/<pid>/root` ile Göreli Yol Varyantı
 
 Bazı ortamlarda, konteyner dosya sisteminin ana makinedeki yolu belirgin değildir veya depolama sürücüsü tarafından gizlenmiştir. Bu durumda yük yolu, `/proc/<pid>/root/...` üzerinden ifade edilebilir; burada `<pid>`, mevcut konteynerdeki bir sürece ait ana makine PID’sidir. Göreli yolun kaba kuvvetle bulunması varyantının temeli budur:<sup>[[2]](#references)</sup>
 
@@ -262,7 +264,7 @@ Burada dikkat edilmesi gerekenler:
 
 **cgroup v1**, yazılabilir denetleyici bağlamaları ve güçlü yeteneklere ya da zayıf seccomp/AppArmor korumasına sahip bir kapsayıcıyla karşılaşırsanız, bu bileşim dikkatle incelenmelidir. cgroups genellikle sıkıcı bir kaynak yönetimi konusu olarak görülür; ancak tarihsel olarak, “kaynak denetimi” ile “ana makine üzerinde etki” arasındaki sınırın varsayıldığı kadar net olmaması nedeniyle, en öğretici kapsayıcı kaçış zincirlerinden bazılarının parçası olmuştur.
 
-## <span class="translation-source-anchor" id="runtime-varsayılanları"></span><span class="translation-source-anchor" id="runtime-defaults"></span>Çalışma Zamanı Varsayılanları
+## <span class="translation-source-anchor" id="runtime-defaults"></span>Çalışma Zamanı Varsayılanları
 
 | Çalışma zamanı / platform | Varsayılan durum | Varsayılan davranış | Yaygın manuel zayıflatma yöntemleri |
 | --- | --- | --- | --- |
@@ -273,10 +275,11 @@ Burada dikkat edilmesi gerekenler:
 
 Önemli ayrım şudur: **cgroup'ların varlığı** genellikle varsayılandır; **kullanışlı kaynak kısıtlamaları** ise açıkça yapılandırılmadıkça genellikle isteğe bağlıdır.
 
-## <span class="translation-source-anchor" id="referanslar"></span><span class="translation-source-anchor" id="references"></span>Kaynaklar
+
+
+## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Docker kapsayıcı kaçışlarını anlama](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Ayrıcalıklı Kapsayıcıdan Kaçış - Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Cgroup'ları Etkileyen Yeni Linux Güvenlik Açığı CVE-2022-0492: Kapsayıcılar Kaçabilir mi?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Yeni Linux Güvenlik Açığı CVE-2022-0492 Cgroups’u Etkiliyor: Kapsayıcılar Kaçabilir mi?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}

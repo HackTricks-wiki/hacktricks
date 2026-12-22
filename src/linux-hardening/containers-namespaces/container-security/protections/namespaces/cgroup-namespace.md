@@ -2,7 +2,7 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="overview"></span>Genel bakış
+## <span class="translation-source-anchor" id="overview"></span>Genel Bakış
 
 cgroup ad alanı cgroup’ların yerini almaz ve kaynak sınırlarını kendi başına uygulamaz. Bunun yerine, süreç için **cgroup hiyerarşisinin nasıl göründüğünü** değiştirir. Başka bir deyişle, görünür cgroup yolu bilgilerini sanallaştırır; böylece iş yükü, ana makinenin tüm hiyerarşisi yerine kapsayıcıya özel bir görünüm görür.
 
@@ -99,6 +99,26 @@ readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 ```
 
+### <span class="translation-source-anchor" id="inherited-cgroup-v2-migration-descriptors"></span>Üst Süreçten Devralınan cgroup v2 Taşıma Tanımlayıcıları
+
+**Daha ayrıcalıklı bir süreç tarafından açılmış yazılabilir bir `cgroup.procs` dosya tanımlayıcısı** , kimlik bilgileri değiştikten sonra da taşıma yetkisini koruyabilir; özel bir cgroup ad alanı oluşturmak bu tanımlayıcıyı geçersiz kılmaz. Yönetici, saldırganın denetimindeki bir ad alanına `nsenter --join-cgroup` ile girip orada bir program çalıştırdığında bunu göz önünde bulundurun: `nsenter -C` komutundan farklı olarak `--join-cgroup`, yeni süreci hedefin cgroup'una da taşır. Düzeltme uygulanmamış util-linux sürümlerinde, ayrıcalıklı olarak açılmış bu tanımlayıcı, kimlik bilgileri düşürülüp hedef program çalıştırıldıktan sonra da kullanılabilir durumda kalabilir. Çekirdek, taşıma işlemini yalnızca yazanın geçerli UID'sine göre değil, tanımlayıcıyla birlikte saklanan açan sürecin kimlik bilgilerine göre denetler.<sup>[[3]](#references)[[4]](#references)</sup>
+
+Çalıştırılan programdan başlayarak önce devralınmış bir tanımlayıcı arayın, ardından **yazıcının PID ad alanında görünen, atılabilir bir PID** ile deneyin. Mevcut tanımlayıcıya yazın; `/proc/self/fd/N` yolunu veya cgroup yolunu yeniden açmak, geçerli kimlik bilgilerini kullanır ve devralınmış tanımlayıcı çalışsa bile başarısız olabilir.<sup>[[3]](#references)</sup>
+
+```bash
+for fd in /proc/$$/fd/*; do
+  case "$(readlink "$fd" 2>/dev/null)" in
+    */cgroup.procs) printf '%s -> %s\n' "${fd##*/}" "$(readlink "$fd")" ;;
+  esac
+done
+# Set FD to an inherited writable cgroup.procs descriptor and PID to a test process.
+python3 -c 'import os,sys; os.write(int(sys.argv[1]), (sys.argv[2]+"\n").encode())' "$FD" "$PID"
+```
+
+Hedef geçerli PID ad alanının dışındaysa, ana makine tarafındaki bir süreç tanımlayıcıyı almalı (örneğin `SCM_RIGHTS` aracılığıyla) ve ana makinede görülebilen bir PID sağlamalıdır. Başarılı bir geçiş, ana makine sürecini hedef cgroup'un kaynak veya dondurma denetimlerine tabi tutabilir; bu, ana makine kodunun yürütülmesi ya da kendiliğinden gerçekleşen bir ayrıcalık yükseltme **değildir** . Bunun için ayrıcalıklı bir operatörün, tanımlayıcıyı sızdıran bir yardımcı programı çalıştırması gerekir.<sup>[[3]](#references)</sup>
+
+`nsdelegate` etkin olduğunda cgroup v2, bu ad alanının içinden ad alanı sınırını aşan geçişleri reddeder; gösterilen sınır ötesi etkinin gerçekleşmesi için ana makine tarafında bir aracı gerekir.<sup>[[2]](#references)[[3]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="full-example-shared-cgroup-namespace--writable-cgroup-v1"></span>Tam Örnek: Paylaşılan cgroup Ad Alanı + Yazılabilir cgroup v1
 
 cgroup ad alanı tek başına genellikle kaçış için yeterli değildir. Pratikte ayrıcalık yükseltme, ana makineyi açığa çıkaran cgroup yolları yazılabilir cgroup v1 arayüzleriyle birleştirildiğinde gerçekleşir:
@@ -135,9 +155,12 @@ Burada dikkat edilmesi gerekenler:
 
 Cgroup ad alanı, birincil bir kaçış önleme mekanizması olarak değil, görünürlüğü güçlendiren bir katman olarak ele alınmalıdır. Ana makinenin cgroup yapısını gereksiz yere açığa çıkarmak, saldırgana keşif açısından değer sağlar.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [cgroup_namespaces(7) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Denetim Grubu v2 — Linux Çekirdeği belgeleri](https://docs.kernel.org/admin-guide/cgroup-v2.html)
-
+- [3] [nsenter --join-cgroup kök cgroup geçiş yetkisini sızdırıyor](https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj)
+- [4] [nsenter: yetki sızıntısını önlemek için katılımdan sonra cgroup.procs fd'sini kapat](https://github.com/util-linux/util-linux/commit/286dd3ff41526b582ef48830de239dffbaa61f90)
 {{#include ../../../../../banners/hacktricks-training.md}}
