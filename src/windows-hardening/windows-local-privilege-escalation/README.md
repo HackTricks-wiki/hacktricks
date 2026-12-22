@@ -413,7 +413,7 @@ Veeam Backup & Replication と Cloud Connect は、コアバックアップサ�
 
 攻撃の流れについて詳しくは、[https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>を確認してください
 
-## 常に昇格インストール
+## AlwaysInstallElevated
 
 これら2つのレジスタが**有効**（値が**0x1**）**の場合**、任意の権限のユーザーが**インストール** （実行）できる `*.msi` ファイルは、NT AUTHORITY\\**SYSTEM** として実行されます。
 
@@ -856,6 +856,8 @@ Invoke-PrivescCheck -Extended -Audit
 ```
 
 > 通常のユーザーがサービスを再起動できない場合は、起動時に自動起動するか、障害発生時に再起動する設定になっているか、またはそのサービスを利用するアプリケーションを通じて間接的に起動できるかを確認してください。
+
+書き込み可能なサービス EXE でも、実行中のプロセスによってロックされている場合があります。**.NET Framework サービス**に書き込み可能な隣接ファイル `<service>.exe.config` がある場合、構成が不正だと次回の再起動時に CLR が失敗し、`Main()` の実行前に EXE のロックが解除されることがあります。プロセスが終了するとバイナリを置き換えられますが、実行にはその後のサービス起動が必要です。これは、EXE を置き換えずに書き込み可能な構成ファイルを使用する [AppDomainManager 構成の乗っ取り](dll-hijacking/index.html)に代わる方法です。バイナリを置き換えるには EXE への書き込みアクセスも必要であり、マネージドな置き換えファイルを起動するには有効な構成ファイルが必要です。<sup>[[45]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>サービスレジストリの変更権限
 
@@ -2554,7 +2556,7 @@ sc start newservicename
 > [!TIP]
 > サービスバイナリを作成する際は、有効なサービスであること、または必要な処理を素早く実行することを確認してください。有効なサービスでない場合、20秒で終了させられます。
 
-### <span class="translation-source-anchor" id="alwaysinstallelevated-1"></span>AlwaysInstallElevated
+### AlwaysInstallElevated
 
 High Integrityのプロセスから、**AlwaysInstallElevatedのレジストリエントリを有効にし**、_**.msi**_ ラッパーを使ってリバースシェルを**インストール**できます。\
 [関連するレジストリキーと、_.msi_ パッケージのインストール方法について詳しくはこちら。](#alwaysinstallelevated)
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Microsoft Windows Installerフォルダー削除による権限昇格](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [マイクロソフト セキュリティ レスポンス センター - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall：NTへの足取りをたどり直す AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Windows MIDI Servicesの共有メモリオフセットに関する権限昇格アドバイザリ](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - Windows MIDI Services の共有メモリオフセットに関する権限昇格アドバイザリ](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - ロックされた .NET サービス実行ファイルの置き換え](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
