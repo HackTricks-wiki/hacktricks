@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > Ako servis ne dozvoljava običnom korisniku da ga ponovo pokrene, proverite da li se automatski pokreće pri podizanju sistema, da li radnja pri grešci ponovo pokreće servis ili može li ga aplikacija koja ga koristi posredno aktivirati.
 
+Покренути процес и даље може да закључава EXE сервис који се може уписивати. Ако **сервис .NET Framework-а** има суседну датотеку `<service>.exe.config` у коју може да се уписује, неисправна конфигурација може да доведе до отказивања CLR-а при следећем поновном покретању, чиме се ослобађа EXE пре покретања функције `Main()`. Када се процес заврши, бинарна датотека може да се замени; извршавање и даље зависи од накнадног покретања сервиса. Ово је алтернатива за [отмицу конфигурације AppDomainManager-а](dll-hijacking/index.html), која користи конфигурациону датотеку у коју може да се уписује, а да се EXE не замени. За замену бинарне датотеке потребан је и приступ за упис у EXE, а замена којом се управља захтева исправну конфигурацију да би се покренула.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Dozvole za izmenu registra servisa
 
 Proverite da li možete da izmenite neki ključ registra servisa.\
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence – eskalacija privilegija brisanjem fascikle programa Microsoft Windows Installer](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Microsoft Security Response Center – CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec – Total Recall: vraćanje koracima do NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group – bezbednosno upozorenje o eskalaciji privilegija putem pomeraja u deljenoj memoriji Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group – savetodavno obaveštenje o eskalaciji privilegija putem pomeraja deljene memorije u Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia – zamena zaključane .NET servisne izvršne datoteke](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
