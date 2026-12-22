@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Επιλογή με βάση τον τύπο των αποδεικτικών στοιχείων
+
+Χρησιμοποιήστε την ενότητα **Ψηφιακή εγκληματολογία** στην πλοήγηση του βιβλίου ή επιλέξτε ένα σημείο εκκίνησης ανάλογα με τα αποδεικτικά στοιχεία που έχετε ήδη. Οι παρακάτω ενότητες περιλαμβάνουν επίσης συνδέσμους προς τεχνουργήματα για συγκεκριμένες πλατφόρμες και ανάλυση κακόβουλου λογισμικού.
+
+| Αποδεικτικό στοιχείο ή εργασία | Ξεκινήστε εδώ |
+| --- | --- |
+| Συσκευή ή είδωλο δίσκου προς απόκτηση | [Απόκτηση και επαλήθευση ειδώλου](image-acquisition-and-mount.md#acquisition) |
+| Είδωλο προς προσάρτηση για εξέταση | [Προσάρτηση ειδώλων και χειρισμός εχθρικών συστημάτων αρχείων](image-acquisition-and-mount.md#mount) |
+| Είδωλο μνήμης | [Ανάλυση αποτυπώματος μνήμης και Volatility](memory-dump-analysis/README.md#volatility) |
+| Μικρό αποτύπωμα σφάλματος | [Εξέταση αναφοράς σφάλματος Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Καταγραφή δικτυακής κίνησης | [Εξέταση PCAP και εξαγωγή πληροφοριών](pcap-inspection/README.md#extract-information) |
+| Αρχεία καταγραφής Zeek | [Ανάλυση αρχείων καταγραφής συνδέσεων και DNS του Zeek](pcap-inspection/README.md#zeek) |
+| Ανακτημένο τεχνούργημα εφαρμογής ή μορφότυπου αρχείου | [Εξέταση ειδική για λογισμικό και τύπο αρχείου](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Δημιουργία και Προσάρτηση Εικόνας
 
 
