@@ -216,6 +216,25 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Перепакування кореневої файлової системи SquashFS у необроблений образ флеш-пам’яті
+
+Щоб змінити кореневу файлову систему SquashFS у необробленому дампі флеш-пам’яті, визначте початок і розмір розділу за таблицею розділів пристрою, а потім витягніть лише цю область. У задокументованому дампі Contra Pocket Player обсягом 128 МіБ коренева файлова система починається з LBA 32768 і займає 133120 секторів по 512 байтів (65 МіБ). Перебудуйте її з початковими параметрами стиснення gzip і розміром блока 131072 байти. Перш ніж записувати результат у копію повного дампа, перевірте, чи він поміщається в розділ. Запис через RockUSB залежить від конкретного пристрою; цей процес не обходить перевірку підпису прошивки на інших пристроях.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Для розпакування та перепакування використовуйте файлову систему з урахуванням регістру. Ця коренева файлова система містить символічні посилання і `libMali.so`, і `libmali.so`. На томі macOS, що не розрізняє регістр, `unsquashfs` не може створити обидва посилання; відсутнє посилання може завадити запуску RetroArch після повторного прошивання. Перш ніж перебудовувати образ, перевірте, що після розпакування збереглися обидва посилання.<sup>[[20]](#references)</sup>
+
+Відомості про інтерпретацію таблиці розділів див. у розділі [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table). Про контекст перевірки підпису читайте в розділі [Цілісність прошивки](firmware-integrity.md).
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Відновлення розділених вбудованих кореневих файлових систем
 
 Якщо дамп сирого eMMC/SSD містить коректний заголовок файлової системи, але зміщення метаданих виходять за межі номінального розділу, не поспішайте вважати його пошкодженим. Вбудований код завантаження може зібрати справжній кореневий пристрій із кількох фізичних діапазонів за допомогою Device Mapper, тож видобування одного розділу GPT дасть лише перший сегмент.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [17] [Власні сценарії пристроїв і корисне навантаження IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [Виправлені двійники IoTPwnBench і посібник зі створення прошивки](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [Скрипт вибору збірки IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Модифікація портативної консолі My Arcade Contra Pocket Player — частина II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
