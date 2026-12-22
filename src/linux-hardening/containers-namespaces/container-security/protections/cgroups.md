@@ -16,6 +16,8 @@ W użyciu są dwa główne modele cgroups. **cgroup v1** udostępnia wiele hiera
 
 Ta różnica jest istotna, ponieważ niektóre z najsłynniejszych przypadków ucieczki z kontenera, takie jak nadużycia **`release_agent`** w cgroup v1, są ściśle związane ze starszym działaniem cgroups. Czytelnik, który natrafi na blogu na exploit dotyczący cgroup, a następnie bezrefleksyjnie zastosuje go w nowoczesnym systemie korzystającym wyłącznie z cgroup v2, prawdopodobnie błędnie oceni, co jest możliwe w danym środowisku.
 
+Informacje o nadużyciach związanych z dołączaniem do przestrzeni nazw cgroup v2 przy użyciu odziedziczonego deskryptora migracji znajdziesz w sekcji [przestrzeń nazw cgroup](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
+
 ## <span class="translation-source-anchor" id="inspection"></span>Inspekcja
 
 Najszybszy sposób, by sprawdzić, gdzie znajduje się bieżąca powłoka:
@@ -273,10 +275,11 @@ Jeśli odkryjesz **cgroup v1**, zapisywalne montowania kontrolerów oraz kontene
 
 Ważna różnica polega na tym, że **istnienie cgroup** jest zazwyczaj domyślne, natomiast **użyteczne ograniczenia zasobów** są często opcjonalne, o ile nie zostaną jawnie skonfigurowane.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Zrozumienie ucieczek z kontenerów Docker](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Ucieczka z uprzywilejowanego kontenera — release_agent w grupach kontrolnych](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Nowa luka w Linuksie CVE-2022-0492 dotycząca cgroups: czy kontenery mogą uciec?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Nowa luka w zabezpieczeniach Linuksa CVE-2022-0492 dotycząca cgroups: czy kontenery mogą się wydostać?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
