@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > Hizmet sıradan bir kullanıcının hizmeti yeniden başlatmasına izin vermiyorsa, açılışta otomatik başlayıp başlamadığını, hata durumunda yeniden başlatma eylemi olup olmadığını veya onu kullanan uygulama tarafından dolaylı olarak tetiklenip tetiklenemeyeceğini kontrol edin.
 
+Yazılabilir bir hizmet EXE’si, çalışan işlemi tarafından hâlâ kilitlenmiş olabilir. Yazılabilir bir bitişik **.NET Framework hizmetinde** `<service>.exe.config` varsa, hatalı yapılandırma CLR’ın sonraki yeniden başlatmada başarısız olmasına ve `Main()` çalışmadan önce EXE’nin kilidinin açılmasına neden olabilir. İşlem sonlandıktan sonra ikili dosya değiştirilebilir; yürütme yine de hizmetin daha sonra başlatılmasına bağlıdır. Bu, EXE’yi değiştirmeden yazılabilir yapılandırmayı kullanan [AppDomainManager yapılandırma ele geçirmesine](dll-hijacking/index.html) bir alternatiftir. İkili dosyayı değiştirmek için EXE’ye yazma erişimi de gerekir ve yönetilen bir ikamenin başlatılabilmesi için geçerli bir yapılandırma gerekir.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Hizmet kayıt defteri değiştirme izinleri
 
 Herhangi bir hizmet kayıt defteri girdisini değiştirip değiştiremeyeceğinizi kontrol etmelisiniz.\
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Microsoft Windows Installer Klasörünü Silerek Ayrıcalık Yükseltme](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Microsoft Güvenlik Yanıt Merkezi - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall: NT'ye Dönüş Yolunda Adımlarınızı Yeniden İzlemek AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Windows MIDI Hizmetleri paylaşımlı bellek ofsetleri ayrıcalık yükseltme önerisi](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - Windows MIDI Services paylaşılan bellek ofsetleri ayrıcalık yükseltme güvenlik önerisi](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - kilitli .NET hizmet yürütülebilir dosyasının değiştirilmesi](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
