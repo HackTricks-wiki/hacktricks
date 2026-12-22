@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Choisir selon le type de preuve
+
+Utilisez la section **Informatique légale** dans la navigation du livre, ou choisissez un point de départ correspondant aux preuves dont vous disposez. Les sections ci-dessous renvoient également vers des artefacts propres à chaque plateforme et vers l’analyse des logiciels malveillants.
+
+| Preuve ou tâche | Commencer ici |
+| --- | --- |
+| Appareil ou image disque à acquérir | [Acquisition et vérification d’images](image-acquisition-and-mount.md#acquisition) |
+| Image à monter pour examen | [Montage d’images et gestion des systèmes de fichiers hostiles](image-acquisition-and-mount.md#mount) |
+| Image mémoire | [Analyse de vidages mémoire et Volatility](memory-dump-analysis/README.md#volatility) |
+| Petit vidage sur incident | [Examen des rapports d’incident Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Capture réseau | [Examen de fichiers PCAP et extraction d’informations](pcap-inspection/README.md#extract-information) |
+| Journaux Zeek | [Analyse des journaux de connexion et DNS de Zeek](pcap-inspection/README.md#zeek) |
+| Artefact d’application récupéré ou de format de fichier | [Examen spécifique aux logiciels et aux types de fichiers](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Créer et monter une image
 
 
