@@ -216,6 +216,25 @@ Alternatif olarak aşağıdaki komut da çalıştırılabilir.
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Ham bir flash imajındaki SquashFS kök dosya sistemini yeniden paketleme
+
+Ham bir flash dökümündeki SquashFS kök dosya sistemini değiştirmek için hedefin bölüm tablosundan bölümün başlangıç ve uzunluk bilgilerini alın, ardından yalnızca bu bölgeyi ayırın. Belgelenen 128 MiB'lık Contra Pocket Player dökümünde kök dosya sistemi LBA 32768'de başlar ve 133120 adet 512 baytlık sektör (65 MiB) uzunluğundadır. Özgün gzip sıkıştırmasını ve 131072 baytlık blok boyutunu kullanarak yeniden oluşturun. Tam dökümün bir kopyasına yazmadan önce sonucun bölüme sığdığını kontrol edin. Son RockUSB yazma işlemi cihaza özeldir; bu iş akışı diğer cihazlardaki ürün yazılımı imza denetimlerini atlatmaz.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Çıkarma ve yeniden paketleme için büyük/küçük harfe duyarlı bir dosya sistemi kullanın. Bu kök dosya sistemi hem `libMali.so` hem de `libmali.so` sembolik bağlantılarını içerir. Büyük/küçük harfe duyarsız bir macOS biriminde `unsquashfs` ikisini birden oluşturamaz; eksik bağlantı, yeniden flash işleminden sonra RetroArch'ın başlatılmasını engelleyebilir. İmajı yeniden oluşturmadan önce çıkarma işlemi sırasında her iki bağlantının da korunduğunu kontrol edin.<sup>[[20]](#references)</sup>
+
+Bölüm tablosunun yorumlanması için [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table) bölümüne bakın. İmza doğrulaması hakkında bağlam için [Ürün Yazılımı Bütünlüğü](firmware-integrity.md) bölümüne bakın.
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Bölünmüş gömülü kök dosya sistemlerini yeniden oluşturma
 
 Ham bir eMMC/SSD dökümü geçerli bir dosya sistemi başlığı içeriyor, ancak meta veri ofsetleri nominal bölüm sınırlarını aşıyorsa bunu hemen bozuk olarak sınıflandırmayın. Gömülü önyükleme kodu, Device Mapper ile birden fazla fiziksel aralıktan gerçek kök aygıtını oluşturabilir; bu nedenle tek bir GPT bölümünü çıkarmak yalnızca ilk parçayı verir.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ Bu, "şifrelenmiş aygıt yazılımı" sorununu daha genel bir probleme dönüş
 - [17] [IoTPwnBench yerel cihaz senaryoları ve yükleri](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench düzeltilmiş ikizler ve ürün yazılımı oluşturma kılavuzu](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [IoTPwnBench derleme seçici betiği](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [My Arcade Contra Cep Oyuncusu'nu Hackleme - Bölüm II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
