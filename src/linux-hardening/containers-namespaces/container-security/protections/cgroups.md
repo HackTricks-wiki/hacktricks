@@ -16,6 +16,8 @@ Linux **제어 그룹**은 계정 관리, 제한, 우선순위 지정 및 정책
 
 차이가 중요한 이유는 cgroup v1에서 **`release_agent`** 를 악용한 사례처럼 가장 유명한 컨테이너 탈출 사례 중 일부가 구형 cgroup의 동작 방식과 밀접하게 관련되어 있기 때문입니다. 블로그에서 cgroup 익스플로잇을 접한 독자가 이를 최신 cgroup v2 전용 시스템에 무작정 적용한다면 대상 시스템에서 실제로 가능한 일이 무엇인지 오해할 가능성이 높습니다.
 
+상속된 마이그레이션 디스크립터를 악용해 cgroup v2 네임스페이스에 진입하는 경우는 [cgroup 네임스페이스](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors)를 참조하세요.
+
 ## <span class="translation-source-anchor" id="inspection"></span>살펴보기
 
 현재 셸이 어디에 있는지 가장 빠르게 확인하는 방법은 다음과 같습니다.
@@ -273,10 +275,11 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 중요한 차이는 **cgroup의 존재**는 대개 기본값인 반면, **유용한 리소스 제한**은 명시적으로 구성하지 않는 한 선택 사항인 경우가 많다는 점입니다.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Docker 컨테이너 탈출 이해하기](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [권한 있는 컨테이너 탈출 - Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [cgroup에 영향을 미치는 새로운 Linux 취약점 CVE-2022-0492: 컨테이너가 탈출할 수 있을까?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Cgroups에 영향을 미치는 새로운 Linux 취약점 CVE-2022-0492: 컨테이너가 탈출할 수 있을까요?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}

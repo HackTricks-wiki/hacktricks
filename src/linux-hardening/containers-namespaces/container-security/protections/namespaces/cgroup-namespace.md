@@ -99,6 +99,26 @@ readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 ```
 
+### <span class="translation-source-anchor" id="inherited-cgroup-v2-migration-descriptors"></span>상속된 cgroup v2 마이그레이션 파일 디스크립터
+
+**더 높은 권한을 가진 프로세스가 연 `cgroup.procs` 쓰기 가능 파일 디스크립터는** 자격 증명이 바뀐 뒤에도 마이그레이션 권한을 유지할 수 있습니다. 비공개 cgroup 네임스페이스를 만들어도 해당 디스크립터는 무효화되지 않습니다. 관리자가 `nsenter --join-cgroup`를 사용해 공격자가 제어하는 네임스페이스에 들어가 그 안에서 프로그램을 실행할 때 이 점을 확인하세요. `nsenter -C`와 달리 `--join-cgroup`는 새 프로세스도 대상의 cgroup으로 이동시킵니다. 패치되지 않은 util-linux에서는 권한을 낮추고 대상 프로그램을 실행한 뒤에도 권한이 높은 상태에서 열어 둔 해당 디스크립터를 계속 사용할 수 있습니다. 커널은 마이그레이션 권한을 확인할 때 작성자의 현재 UID만 보는 것이 아니라 해당 디스크립터에 저장된 파일 개방자의 자격 증명을 확인합니다.<sup>[[3]](#references)[[4]](#references)</sup>
+
+실행된 프로그램에서 먼저 상속된 파일 디스크립터를 찾은 다음, **작성자의 PID 네임스페이스에서 보이는 폐기 가능한 PID**를 대상으로 테스트합니다. 기존 파일 디스크립터에 씁니다. `/proc/self/fd/N` 또는 cgroup 경로를 다시 열면 현재 자격 증명이 사용되므로, 상속된 파일 디스크립터는 작동하더라도 실패할 수 있습니다.<sup>[[3]](#references)</sup>
+
+```bash
+for fd in /proc/$$/fd/*; do
+  case "$(readlink "$fd" 2>/dev/null)" in
+    */cgroup.procs) printf '%s -> %s\n' "${fd##*/}" "$(readlink "$fd")" ;;
+  esac
+done
+# Set FD to an inherited writable cgroup.procs descriptor and PID to a test process.
+python3 -c 'import os,sys; os.write(int(sys.argv[1]), (sys.argv[2]+"\n").encode())' "$FD" "$PID"
+```
+
+대상이 현재 PID 네임스페이스 밖에 있다면 호스트 측 프로세스가 파일 디스크립터를 전달받고(예: `SCM_RIGHTS`를 통해) 호스트에서 보이는 PID를 제공해야 합니다. 마이그레이션에 성공하면 호스트 프로세스가 대상 cgroup의 리소스 제어 또는 동결 제어를 받게 될 수 있습니다. 이는 호스트 코드 실행이나 자율적인 권한 상승이 **아닙니다** . 권한이 있는 운영자가 파일 디스크립터를 유출하는 헬퍼를 호출해야 합니다.<sup>[[3]](#references)</sup>
+
+`nsdelegate`가 설정된 경우 cgroup v2는 해당 네임스페이스 내부에서 cgroup 네임스페이스 경계를 넘는 마이그레이션을 거부합니다. 따라서 여기서 시연한 경계 간 효과를 얻으려면 호스트 측 릴레이가 필요합니다.<sup>[[2]](#references)[[3]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="full-example-shared-cgroup-namespace--writable-cgroup-v1"></span>전체 예시: 공유 cgroup 네임스페이스와 쓰기 가능한 cgroup v1
 
 cgroup 네임스페이스만으로는 대개 탈출하기에 충분하지 않습니다. 실제 권한 상승은 호스트를 드러내는 cgroup 경로와 쓰기 가능한 cgroup v1 인터페이스가 결합될 때 발생합니다:
@@ -135,9 +155,12 @@ mount | grep cgroup
 
 cgroup 네임스페이스는 주된 탈출 방지 메커니즘이 아니라 가시성을 강화하는 계층으로 취급해야 합니다. 호스트 cgroup 구조를 불필요하게 노출하면 공격자가 정찰할 수 있는 정보가 늘어납니다.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [cgroup_namespaces(7) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Control Group v2 — Linux 커널 문서](https://docs.kernel.org/admin-guide/cgroup-v2.html)
-
+- [3] [nsenter --join-cgroup가 루트 cgroup 마이그레이션 권한을 유출함](https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj)
+- [4] [nsenter: 권한 유출을 방지하려면 조인 후 cgroup.procs fd를 닫으세요](https://github.com/util-linux/util-linux/commit/286dd3ff41526b582ef48830de239dffbaa61f90)
 {{#include ../../../../../banners/hacktricks-training.md}}
