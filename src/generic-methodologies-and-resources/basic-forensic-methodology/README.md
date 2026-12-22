@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Izaberite prema vrsti dokaza
+
+Koristite odeljak **Digitalna forenzika** u navigaciji knjige ili izaberite početnu tačku za dokaze koje već imate. Odeljci u nastavku sadrže i veze ka artefaktima specifičnim za određene platforme i analizi zlonamernog softvera.
+
+| Dokaz ili zadatak | Počnite ovde |
+| --- | --- |
+| Uređaj ili slika diska koju treba pribaviti | [Pribavljanje i verifikacija slike](image-acquisition-and-mount.md#acquisition) |
+| Slika koju treba montirati radi ispitivanja | [Montiranje slika i rukovanje neprijateljskim sistemima datoteka](image-acquisition-and-mount.md#mount) |
+| Slika memorije | [Analiza memorijskih ispisa i Volatility](memory-dump-analysis/README.md#volatility) |
+| Mali ispis pada sistema | [Pregled izveštaja o padu sistema u formatu minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Mrežni zapis | [Pregled PCAP zapisa i izdvajanje informacija](pcap-inspection/README.md#extract-information) |
+| Zeek dnevnici | [Analiza Zeek dnevnika veza i DNS-a](pcap-inspection/README.md#zeek) |
+| Oporavljeni artefakt aplikacije ili formata datoteke | [Pregled specifičan za softver i tip datoteke](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Прављење и монтирање слике
 
 
