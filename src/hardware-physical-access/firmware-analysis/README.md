@@ -216,6 +216,25 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>rawフラッシュイメージ内のSquashFS rootfsの再パッキング
+
+rawフラッシュダンプ内のSquashFSルートファイルシステムを変更するには、対象デバイスのパーティションテーブルからパーティションの開始位置と長さを取得し、その領域だけを切り出します。記録されている128 MiBのContra Pocket Playerダンプでは、rootfsはLBA 32768から始まり、133120個の512バイトセクター（65 MiB）にわたります。元のgzip圧縮方式と131072バイトのブロックサイズで再構築します。フルダンプのコピーに書き込む前に、結果がパーティションに収まることを確認してください。最後のRockUSB書き込みはデバイス固有です。この手順で、ほかのデバイスのファームウェア署名チェックを回避することはできません。<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+展開と再パッキングには、大文字と小文字を区別するファイルシステムを使用してください。このrootfsには、`libMali.so`と`libmali.so`の両方のシンボリックリンクが含まれています。大文字と小文字を区別しないmacOSボリュームでは、`unsquashfs`は両方を作成できません。欠落したリンクがあると、再フラッシュ後にRetroArchが起動しないことがあります。イメージを再構築する前に、展開後も両方のリンクが残っていることを確認してください。<sup>[[20]](#references)</sup>
+
+パーティションテーブルの解釈については[GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table)を、署名検証については[ファームウェアの整合性](firmware-integrity.md)を参照してください。
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>分割された組み込みルートファイルシステムの再構築
 
 raw eMMC/SSDダンプに有効なファイルシステムヘッダーが含まれているものの、メタデータのオフセットが公称パーティションの範囲を超えている場合は、すぐに破損と判断しないでください。組み込みのブートコードは、Device Mapperを使って複数の物理範囲から実際のルートデバイスを構成することがあります。そのため、GPTパーティションを1つだけ切り出しても、得られるのは最初のセグメントだけです。<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [17] [IoTPwnBench ネイティブデバイスのシナリオとペイロード](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench 修正済みツインとファームウェア構築ガイド](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [IoTPwnBench ビルド選択スクリプト](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [My Arcade Contra Pocket Playerのハッキング - パートII](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
