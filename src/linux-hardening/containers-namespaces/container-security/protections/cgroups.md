@@ -16,6 +16,8 @@
 
 Η διαφορά έχει σημασία, επειδή ορισμένες από τις πιο γνωστές ιστορίες διαφυγής από κοντέινερ, όπως η κατάχρηση του **`release_agent`** στο cgroup v1, συνδέονται πολύ συγκεκριμένα με την παλαιότερη συμπεριφορά των cgroup. Ένας αναγνώστης που βλέπει σε ένα ιστολόγιο μια εκμετάλλευση ευπάθειας cgroup και την εφαρμόζει άκριτα σε ένα σύγχρονο σύστημα που χρησιμοποιεί αποκλειστικά cgroup v2 είναι πιθανό να παρερμηνεύσει τι είναι πραγματικά δυνατό στον στόχο.
 
+Για κατάχρηση εισόδου σε χώρο ονομάτων cgroup v2 με χρήση κληρονομημένου περιγραφέα μετεγκατάστασης, ανατρέξτε στον [χώρο ονομάτων cgroup](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
+
 ## <span class="translation-source-anchor" id="inspection"></span>Επιθεώρηση
 
 Ο ταχύτερος τρόπος να δείτε πού βρίσκεται το τρέχον κέλυφός σας είναι ο εξής:
@@ -273,10 +275,11 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 Η σημαντική διάκριση είναι ότι η **ύπαρξη cgroup** είναι συνήθως προεπιλεγμένη, ενώ οι **χρήσιμοι περιορισμοί πόρων** είναι συχνά προαιρετικοί, εκτός αν ρυθμιστούν ρητά.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Κατανόηση των αποδράσεων από κοντέινερ Docker](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Απόδραση από προνομιακό κοντέινερ - release_agent των Control Groups](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Νέα ευπάθεια Linux CVE-2022-0492 που επηρεάζει τα cgroups: Μπορούν να αποδράσουν τα κοντέινερ;](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Νέα ευπάθεια Linux CVE-2022-0492 που επηρεάζει τα Cgroups: Μπορούν να διαφύγουν τα κοντέινερ;](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
