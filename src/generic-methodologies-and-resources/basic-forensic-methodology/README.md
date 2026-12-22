@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>証拠の種類から選ぶ
+
+書籍のナビゲーションにある**デジタルフォレンジック**のセクションを使うか、手元にある証拠に応じた入口を選んでください。以下のセクションからは、プラットフォーム固有のアーティファクトやマルウェア解析にもアクセスできます。
+
+| 証拠または作業 | 最初に見る項目 |
+| --- | --- |
+| 取得するデバイスまたはディスクイメージ | [イメージの取得と検証](image-acquisition-and-mount.md#acquisition) |
+| 調査のためにマウントするイメージ | [イメージのマウントと悪意のあるファイルシステムの取り扱い](image-acquisition-and-mount.md#mount) |
+| メモリイメージ | [メモリダンプの解析とVolatility](memory-dump-analysis/README.md#volatility) |
+| 小容量のクラッシュダンプ | [ミニダンプのクラッシュレポート調査](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| ネットワークキャプチャ | [PCAPの調査と情報抽出](pcap-inspection/README.md#extract-information) |
+| Zeekログ | [Zeekの接続ログとDNSログの解析](pcap-inspection/README.md#zeek) |
+| 復元したアプリケーションまたはファイル形式のアーティファクト | [ソフトウェアやファイル形式に特化した調査](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>イメージの作成とマウント
 
 
