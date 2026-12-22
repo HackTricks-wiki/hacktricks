@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Chọn theo loại chứng cứ
+
+Sử dụng mục **Điều tra số** trong điều hướng sách hoặc chọn điểm bắt đầu phù hợp với chứng cứ bạn đã có. Các mục bên dưới cũng liên kết đến hiện vật dành riêng cho từng nền tảng và phân tích phần mềm độc hại.
+
+| Chứng cứ hoặc tác vụ | Bắt đầu tại đây |
+| --- | --- |
+| Thiết bị hoặc ảnh đĩa cần thu thập | [Thu thập và xác minh ảnh](image-acquisition-and-mount.md#acquisition) |
+| Ảnh cần gắn để kiểm tra | [Gắn ảnh và xử lý hệ thống tệp không đáng tin cậy](image-acquisition-and-mount.md#mount) |
+| Ảnh bộ nhớ | [Phân tích bản kết xuất bộ nhớ và Volatility](memory-dump-analysis/README.md#volatility) |
+| Bản kết xuất sự cố nhỏ | [Kiểm tra báo cáo sự cố Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Bản ghi lưu lượng mạng | [Kiểm tra PCAP và trích xuất thông tin](pcap-inspection/README.md#extract-information) |
+| Nhật ký Zeek | [Phân tích nhật ký kết nối và DNS của Zeek](pcap-inspection/README.md#zeek) |
+| Ứng dụng hoặc hiện vật định dạng tệp được khôi phục | [Kiểm tra theo phần mềm và loại tệp](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Tạo và gắn kết ảnh đĩa
 
 
