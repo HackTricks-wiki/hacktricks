@@ -216,6 +216,25 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>在原始闪存映像中重新打包 SquashFS 根文件系统
+
+要修改原始闪存转储中的 SquashFS 根文件系统，请从目标设备的分区表中获取分区的起始位置和长度，然后仅提取该区域。在有文档记载的 128 MiB Contra Pocket Player 转储中，根文件系统从 LBA 32768 开始，包含 133120 个 512 字节扇区（65 MiB）。使用原始 gzip 压缩方式和 131072 字节的块大小重新构建。在将其写入完整转储的副本之前，检查结果是否适合该分区。最终的 RockUSB 写入操作因设备而异；此工作流程不会绕过其他设备上的固件签名检查。<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+提取和重新打包时请使用区分大小写的文件系统。此根文件系统同时包含 `libMali.so` 和 `libmali.so` 符号链接。在不区分大小写的 macOS 卷上，`unsquashfs` 无法同时创建这两个链接；缺少的链接可能导致重新刷写后 RetroArch 无法启动。重新构建映像前，请检查这两个链接在提取后是否都保留下来。<sup>[[20]](#references)</sup>
+
+有关分区表的解读，请参阅 [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table)。有关签名验证的背景信息，请参阅 [固件完整性](firmware-integrity.md)。
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>重建拆分的嵌入式根文件系统
 
 如果原始 eMMC/SSD 转储中包含有效的文件系统头，但其元数据偏移超出了标称分区范围，不要立即将其判定为损坏。嵌入式启动代码可能会通过 Device Mapper 将多个物理范围组合成实际的根设备，因此只提取一个 GPT 分区只能得到第一个片段。<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [17] [IoTPwnBench 原生设备场景和有效载荷](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench 修正后的孪生设备及固件构建指南](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [IoTPwnBench 构建选择器脚本](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [破解 My Arcade Contra 便携游戏机——第二部分](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
