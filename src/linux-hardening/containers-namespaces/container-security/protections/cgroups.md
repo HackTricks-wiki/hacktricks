@@ -1,4 +1,4 @@
-# cgroups
+# <span class="translation-source-anchor" id="cgroups"></span>grupos de control
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
@@ -15,6 +15,8 @@ Desde el punto de vista de la seguridad, los cgroups son importantes por dos mot
 Existen dos modelos principales de cgroups en uso. **cgroup v1** expone varias jerarquías de controladores, y los análisis de exploits antiguos suelen girar en torno a la semántica peculiar y, a veces, excesivamente potente disponible en ese modelo. **cgroup v2** introduce una jerarquía más unificada y, en general, un comportamiento más limpio. Las distribuciones modernas optan cada vez más por cgroup v2, pero aún hay entornos mixtos o heredados, lo que significa que ambos modelos siguen siendo relevantes al analizar sistemas reales.
 
 La diferencia importa porque algunas de las historias más conocidas de escapes de contenedores, como el abuso de **`release_agent`** en cgroup v1, están estrechamente ligadas al comportamiento de las versiones antiguas de cgroups. Quien encuentre un exploit de cgroups en un blog y lo aplique a ciegas a un sistema moderno que solo use cgroup v2 probablemente no entenderá lo que realmente es posible en el objetivo.
+
+Para el abuso de entrada en espacios de nombres de cgroup v2 relacionado con un descriptor de migración heredado, consulta [espacio de nombres de cgroup](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
 
 ## <span class="translation-source-anchor" id="inspection"></span>Inspección
 
@@ -266,17 +268,18 @@ Si descubres **cgroup v1**, montajes de controladores con permisos de escritura 
 
 | Entorno de ejecución / plataforma | Estado predeterminado | Comportamiento predeterminado | Formas habituales de debilitarlo manualmente |
 | --- | --- | --- | --- |
-| Docker Engine | Activado de forma predeterminada | Los contenedores se asignan automáticamente a cgroups; los límites de recursos son opcionales, salvo que se establezcan mediante opciones | omitir `--memory`, `--pids-limit`, `--cpus`, `--blkio-weight`; `--device`; `--privileged` |
+| Motor de Docker | Activados de forma predeterminada | Los contenedores se asignan automáticamente a cgroups; los límites de recursos son opcionales, salvo que se establezcan mediante opciones | omitir `--memory`, `--pids-limit`, `--cpus`, `--blkio-weight`; `--device`; `--privileged` |
 | Podman | Activados de forma predeterminada | `--cgroups=enabled` es el valor predeterminado; los valores predeterminados del espacio de nombres cgroup varían según la versión de cgroup (`private` en cgroup v2, `host` en algunas configuraciones de cgroup v1) | `--cgroups=disabled`, `--cgroupns=host`, acceso relajado a los dispositivos, `--privileged` |
 | Kubernetes | Activados de forma predeterminada a través del entorno de ejecución | El entorno de ejecución del nodo asigna pods y contenedores a cgroups; el control detallado de los recursos depende de `resources.requests` / `resources.limits` | omitir las solicitudes/límites de recursos, acceso privilegiado a dispositivos, configuración incorrecta del entorno de ejecución a nivel del host |
 | containerd / CRI-O | Activados de forma predeterminada | los cgroups forman parte de la gestión normal del ciclo de vida | configuraciones directas del entorno de ejecución que relajan los controles de dispositivos o exponen interfaces cgroup v1 heredadas con permisos de escritura |
 
 La distinción importante es que la **existencia de cgroups** suele ser predeterminada, mientras que las **restricciones de recursos útiles** suelen ser opcionales, salvo que se configuren explícitamente.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Cómo entender las fugas de contenedores Docker](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Escape de un contenedor privilegiado: release_agent de los grupos de control](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Nueva vulnerabilidad de Linux CVE-2022-0492 que afecta a cgroups: ¿pueden escapar los contenedores?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Nueva vulnerabilidad de Linux CVE-2022-0492 que afecta a los cgroups: ¿pueden escapar los contenedores?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
