@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Wybierz według rodzaju dowodów
+
+Skorzystaj z sekcji **Informatyka śledcza** w nawigacji książki albo wybierz punkt wyjścia odpowiadający dowodom, które już masz. Poniższe sekcje zawierają również odnośniki do artefaktów specyficznych dla platform oraz analizy złośliwego oprogramowania.
+
+| Dowód lub zadanie | Zacznij tutaj |
+| --- | --- |
+| Urządzenie lub obraz dysku do pozyskania | [Pozyskiwanie i weryfikacja obrazu](image-acquisition-and-mount.md#acquisition) |
+| Obraz do zamontowania w celu analizy | [Montowanie obrazów i obsługa niebezpiecznych systemów plików](image-acquisition-and-mount.md#mount) |
+| Obraz pamięci | [Analiza zrzutu pamięci i Volatility](memory-dump-analysis/README.md#volatility) |
+| Mały zrzut awaryjny | [Analiza raportu o awarii w formacie minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Przechwycony ruch sieciowy | [Analiza plików PCAP i ekstrakcja informacji](pcap-inspection/README.md#extract-information) |
+| Logi Zeek | [Analiza logów połączeń i DNS w Zeek](pcap-inspection/README.md#zeek) |
+| Odzyskany artefakt aplikacji lub formatu pliku | [Analiza specyficzna dla oprogramowania i typu pliku](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Tworzenie i montowanie obrazu
 
 
