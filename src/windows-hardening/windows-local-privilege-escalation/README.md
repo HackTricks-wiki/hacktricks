@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > If the service does not allow a normal user to restart it, check whether it starts automatically on boot, has a failure action that relaunches it, or can be triggered indirectly by the application using it.
 
+A writable EXE may still be locked while the service runs. For a **.NET Framework service** whose adjacent `<service>.exe.config` is also writable, an invalid config can make the CLR fail during the next scheduled restart, before the service reaches `Main()`. Once the process exits and releases the EXE, replace the binary and let the service start again. This is a fallback to [AppDomainManager configuration hijacking](dll-hijacking/index.html), which can run managed code without replacing the locked EXE; neither path works without write access to the relevant file and an actual service restart.<sup>[[45]](#references)</sup>
+
 ### Services registry modify permissions
 
 You should check if you can modify any service registry.\
@@ -2690,4 +2692,5 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [42] [Microsoft Security Response Center - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall: Retracing Your Steps Back to NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
 - [44] [NCC Group - Windows MIDI Services shared-memory offsets privilege escalation advisory](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - locked .NET service executable replacement](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
