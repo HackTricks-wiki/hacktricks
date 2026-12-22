@@ -16,6 +16,8 @@ Daar is twee belangrike cgroup-modelle in gebruik. **cgroup v1** stel verskeie b
 
 Die verskil is belangrik omdat sommige van die bekendste verhale oor ontsnapping uit houers, soos misbruik van **`release_agent`** in cgroup v1, baie spesifiek met ouer cgroup-gedrag verband hou. ’n Leser wat ’n cgroup-uitbuiting op ’n blog sien en dit dan blindelings op ’n moderne stelsel wat slegs cgroup v2 gebruik toepas, sal waarskynlik verkeerd verstaan wat werklik op die teiken moontlik is.
 
+Vir cgroup v2-naamruimtebetredingsmisbruik waarby ’n geërfde migrasiebeskrywer betrokke is, sien [cgroup-naamruimte](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
+
 ## <span class="translation-source-anchor" id="inspection"></span>Inspeksie
 
 Die vinnigste manier om te sien waar jou huidige dop geleë is, is:
@@ -273,10 +275,11 @@ As jy **cgroup v1**, skryfbare beheerder-koppelings en ’n houer ontdek wat ook
 
 Die belangrike onderskeid is dat **die bestaan van cgroups** gewoonlik die verstek is, terwyl **bruikbare hulpbronbeperkings** dikwels opsioneel is, tensy dit uitdruklik gekonfigureer word.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Verstaan Docker-houerontsnappings](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Ontsnapping uit ’n bevoorregte houer – Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Nuwe Linux-kwesbaarheid CVE-2022-0492 wat cgroups raak: kan houers ontsnap?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Nuwe Linux-kwesbaarheid CVE-2022-0492 wat Cgroups raak: Kan houers ontsnap?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
