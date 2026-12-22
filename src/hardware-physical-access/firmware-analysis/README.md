@@ -216,6 +216,25 @@ Sau đó, các tệp sẽ nằm trong thư mục "`squashfs-root`".
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Đóng gói lại rootfs SquashFS bên trong ảnh flash thô
+
+Để sửa đổi hệ thống tệp gốc SquashFS trong bản dump flash thô, hãy lấy vị trí bắt đầu và dung lượng phân vùng từ bảng phân vùng của thiết bị đích, rồi chỉ trích xuất vùng đó. Trong bản dump Contra Pocket Player 128 MiB được ghi chép, rootfs bắt đầu tại LBA 32768 và chiếm 133120 sector, mỗi sector 512 byte (65 MiB). Tạo lại với kiểu nén gzip ban đầu và kích thước khối 131072 byte. Kiểm tra để bảo đảm kết quả vừa với phân vùng trước khi ghi vào một bản sao của toàn bộ bản dump. Thao tác ghi RockUSB cuối cùng tùy thuộc vào thiết bị; quy trình này không vượt qua các bước kiểm tra chữ ký firmware trên những thiết bị khác.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Hãy dùng hệ thống tệp phân biệt chữ hoa chữ thường để trích xuất và đóng gói lại. Rootfs này chứa cả liên kết tượng trưng `libMali.so` và `libmali.so`. Trên ổ đĩa macOS không phân biệt chữ hoa chữ thường, `unsquashfs` không thể tạo cả hai; liên kết bị thiếu có thể khiến RetroArch không khởi chạy sau khi nạp lại firmware. Hãy kiểm tra để bảo đảm cả hai liên kết vẫn còn sau khi trích xuất, trước khi tạo lại ảnh.<sup>[[20]](#references)</sup>
+
+Để biết cách diễn giải bảng phân vùng, xem [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table). Để tìm hiểu bối cảnh xác minh chữ ký, xem [Tính toàn vẹn của firmware](firmware-integrity.md).
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Tái dựng hệ thống tệp gốc nhúng bị chia tách
 
 Nếu bản dump eMMC/SSD thô chứa tiêu đề hệ thống tệp hợp lệ nhưng các độ lệch siêu dữ liệu vượt quá phân vùng danh định, đừng vội kết luận dữ liệu bị hỏng. Mã khởi động nhúng có thể dùng Device Mapper để ghép thiết bị gốc thực tế từ nhiều dải vật lý, vì vậy việc trích xuất một phân vùng GPT chỉ tạo ra phân đoạn đầu tiên.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ Như vậy, vấn đề "firmware được mã hóa" trở thành một bài to�
 - [17] [Các kịch bản và payload thiết bị gốc của IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [Hướng dẫn xây dựng firmware và các bản sao số đã hiệu chỉnh của IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [Tập lệnh chọn bản dựng IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Độ chế My Arcade Contra Pocket Player - Phần II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
