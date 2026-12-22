@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Nach Beweisart auswählen
+
+Verwenden Sie den Abschnitt **Digitale Forensik** in der Buchnavigation oder wählen Sie einen Einstiegspunkt passend zu den Beweisen, die Ihnen bereits vorliegen. Die folgenden Abschnitte verweisen außerdem auf plattformspezifische Artefakte und Malware-Analysen.
+
+| Beweis oder Aufgabe | Hier starten |
+| --- | --- |
+| Gerät oder Datenträgerabbild, das erstellt werden soll | [Datenträgerabbilder erstellen und überprüfen](image-acquisition-and-mount.md#acquisition) |
+| Abbild, das zur Untersuchung eingebunden werden soll | [Abbilder einbinden und mit nicht vertrauenswürdigen Dateisystemen umgehen](image-acquisition-and-mount.md#mount) |
+| Speicherabbild | [Analyse von Speicherabbildern und Volatility](memory-dump-analysis/README.md#volatility) |
+| Kleines Speicherabbild eines Absturzes | [Untersuchung von Minidump-Absturzberichten](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Netzwerkaufzeichnung | [PCAP untersuchen und Informationen extrahieren](pcap-inspection/README.md#extract-information) |
+| Zeek-Protokolle | [Analyse von Zeek-Verbindungs- und DNS-Protokollen](pcap-inspection/README.md#zeek) |
+| Wiederhergestelltes Artefakt einer Anwendung oder eines Dateiformats | [Anwendungsspezifische und dateitypspezifische Untersuchung](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Erstellen und Einbinden eines Images
 
 
