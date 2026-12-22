@@ -216,6 +216,25 @@ Files will be in "`squashfs-root`" directory afterwards.
 
 `$ ubidump.py <bin>`
 
+### Repacking a SquashFS rootfs inside a raw flash image
+
+For a physical-access firmware modification, first take the rootfs start and length from the target's partition table, then carve only that region. The Contra Pocket Player example uses 512-byte sectors: its SquashFS starts at LBA 32768 and spans 133120 sectors (65 MiB). Preserve the original full dump, rebuild the filesystem with its original gzip compression and 131072-byte block size, check that the result fits the partition, and write it back at the same offset. The RockUSB write below is specific to this 128 MiB device; it does not bypass any firmware-signature check on other devices.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Extract and repack on a case-sensitive filesystem. This image has both `libMali.so` and `libmali.so` symlinks; on a typical case-insensitive macOS volume, `unsquashfs` cannot preserve both, and the repacked image breaks RetroArch. Verify the links in the extracted tree before writing the image.<sup>[[20]](#references)</sup>
+
+For partition-table interpretation, see [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table); for the integrity-testing context, see [Firmware Integrity](firmware-integrity.md).
+
 ### Reconstructing split embedded root filesystems
 
 If a raw eMMC/SSD dump contains a valid filesystem header but its metadata offsets extend beyond the nominal partition, do not immediately classify it as corrupt. Embedded boot code can assemble the real root device from multiple physical ranges with Device Mapper, so carving one GPT partition produces only the first segment.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ This turns "encrypted firmware" into a more general problem: **recover the appli
 - [17] [IoTPwnBench native device scenarios and payloads](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench corrected twins and firmware-building guide](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [IoTPwnBench build selector script](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Hacking the My Arcade Contra Pocket Player - Part II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
