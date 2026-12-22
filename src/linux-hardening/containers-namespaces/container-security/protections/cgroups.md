@@ -1,4 +1,4 @@
-# cgroups
+# <span class="translation-source-anchor" id="cgroups"></span>控制组
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
@@ -15,6 +15,8 @@ Linux **控制组**是内核用于将进程归组，以便进行计费、限制�
 目前有两种主要的 cgroup 模型。**cgroup v1** 提供多个控制器层级；较早的漏洞利用文章往往围绕其中一些奇特、有时权限过大的语义展开。**cgroup v2** 引入了更统一的层级结构，整体行为也更加清晰。现代发行版越来越倾向于使用 cgroup v2，但混合环境或旧版环境仍然存在，因此在审查实际系统时，这两种模型都仍然值得关注。
 
 这一区别很重要，因为一些最著名的容器逃逸案例，例如滥用 cgroup v1 中的 **`release_agent`**，与旧版 cgroup 的行为密切相关。如果读者在博客上看到 cgroup 漏洞利用案例，便不加分析地将其套用到仅使用现代 cgroup v2 的系统上，很可能会误判目标系统实际可能遭受的攻击。
+
+有关利用继承的迁移描述符滥用 cgroup v2 命名空间入口的内容，请参阅 [cgroup 命名空间](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors)。
 
 ## <span class="translation-source-anchor" id="inspection"></span>检查
 
@@ -266,17 +268,18 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 | 运行时 / 平台 | 默认状态 | 默认行为 | 常见的手动弱化方式 |
 | --- | --- | --- | --- |
-| Docker Engine | 默认启用 | 容器会自动加入 cgroup；除非通过标志设置，否则资源限制为可选项 | 省略 `--memory`、`--pids-limit`、`--cpus`、`--blkio-weight`；`--device`；`--privileged` |
+| Docker 引擎 | 默认启用 | 容器会自动加入 cgroup；除非通过标志设置，否则资源限制为可选项 | 省略 `--memory`、`--pids-limit`、`--cpus`、`--blkio-weight`；`--device`；`--privileged` |
 | Podman | 默认启用 | `--cgroups=enabled` 为默认值；cgroup 命名空间的默认值因 cgroup 版本而异（cgroup v2 中为 `private`，某些 cgroup v1 配置中为 `host`） | `--cgroups=disabled`、`--cgroupns=host`、放宽设备访问限制、`--privileged` |
 | Kubernetes | 默认通过运行时启用 | Pod 和容器由节点运行时置于 cgroup 中；细粒度资源控制取决于 `resources.requests` / `resources.limits` | 未设置资源请求/限制、特权设备访问、主机级运行时配置错误 |
 | containerd / CRI-O | 默认启用 | cgroup 属于常规生命周期管理的一部分 | 直接修改运行时配置以放宽设备控制，或暴露可写的旧版 cgroup v1 接口 |
 
 重要的区别在于，**cgroup 的存在**通常是默认的，而**有用的资源限制**往往是可选的，除非显式配置。
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [了解 Docker 容器逃逸](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [特权容器逃逸——Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [影响 Cgroups 的新 Linux 漏洞 CVE-2022-0492：容器能否逃逸？](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [影响 Cgroups 的 Linux 新漏洞 CVE-2022-0492：容器能否逃逸？](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
