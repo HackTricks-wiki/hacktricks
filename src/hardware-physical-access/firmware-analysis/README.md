@@ -218,7 +218,7 @@ Files will be in "`squashfs-root`" directory afterwards.
 
 ### Repacking a SquashFS rootfs inside a raw flash image
 
-For a physical-access firmware modification, first take the rootfs start and length from the target's partition table, then carve only that region. The Contra Pocket Player example uses 512-byte sectors: its SquashFS starts at LBA 32768 and spans 133120 sectors (65 MiB). Preserve the original full dump, rebuild the filesystem with its original gzip compression and 131072-byte block size, check that the result fits the partition, and write it back at the same offset. The RockUSB write below is specific to this 128 MiB device; it does not bypass any firmware-signature check on other devices.<sup>[[20]](#references)</sup>
+To modify a SquashFS root filesystem in a raw flash dump, obtain the partition's start and length from the target's partition table, then carve only that region. In the documented 128-MiB Contra Pocket Player dump, the rootfs starts at LBA 32768 and spans 133120 512-byte sectors (65 MiB). Rebuild it with the original gzip compression and 131072-byte block size. Check that the result fits the partition before writing it into a copy of the full dump. The final RockUSB write is device-specific; this workflow does not bypass firmware-signature checks on other devices.<sup>[[20]](#references)</sup>
 
 ```bash
 dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
@@ -231,9 +231,9 @@ dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
 sudo rkflashtool w 0 262144 < nand_modded.bin
 ```
 
-Extract and repack on a case-sensitive filesystem. This image has both `libMali.so` and `libmali.so` symlinks; on a typical case-insensitive macOS volume, `unsquashfs` cannot preserve both, and the repacked image breaks RetroArch. Verify the links in the extracted tree before writing the image.<sup>[[20]](#references)</sup>
+Use a case-sensitive filesystem for extraction and repacking. This rootfs contains both `libMali.so` and `libmali.so` symlinks. On a case-insensitive macOS volume, `unsquashfs` cannot create both; the missing link can prevent RetroArch from launching after reflashing. Check that both links survived extraction before rebuilding the image.<sup>[[20]](#references)</sup>
 
-For partition-table interpretation, see [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table); for the integrity-testing context, see [Firmware Integrity](firmware-integrity.md).
+For partition-table interpretation, see [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table). For signature-verification context, see [Firmware Integrity](firmware-integrity.md).
 
 ### Reconstructing split embedded root filesystems
 
