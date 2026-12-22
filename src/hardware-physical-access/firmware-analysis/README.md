@@ -216,6 +216,25 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>raw 플래시 이미지 안의 SquashFS 루트 파일 시스템 다시 패키징하기
+
+raw 플래시 덤프의 SquashFS 루트 파일 시스템을 수정하려면 대상 장치의 파티션 테이블에서 파티션의 시작 위치와 길이를 확인한 다음 해당 영역만 추출합니다. 문서화된 128MiB Contra Pocket Player 덤프에서는 루트 파일 시스템이 LBA 32768에서 시작하며 512바이트 섹터 133120개(65MiB)에 걸쳐 있습니다. 원래 gzip 압축 방식과 131072바이트 블록 크기를 사용해 다시 빌드합니다. 전체 덤프의 사본에 기록하기 전에 결과물이 파티션 크기에 맞는지 확인합니다. 최종 RockUSB 쓰기 과정은 장치마다 다릅니다. 이 절차는 다른 장치의 펌웨어 서명 검사를 우회하지 않습니다.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+압축을 풀고 다시 패키징할 때는 대소문자를 구분하는 파일 시스템을 사용하세요. 이 루트 파일 시스템에는 `libMali.so`와 `libmali.so` 심볼릭 링크가 모두 들어 있습니다. 대소문자를 구분하지 않는 macOS 볼륨에서는 `unsquashfs`가 둘 다 만들 수 없습니다. 누락된 링크 때문에 다시 플래시한 후 RetroArch가 실행되지 않을 수 있습니다. 이미지를 다시 빌드하기 전에 두 링크가 모두 압축 해제 과정에서 유지되었는지 확인하세요.<sup>[[20]](#references)</sup>
+
+파티션 테이블 해석에 관해서는 [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table)를 참조하세요. 서명 검증에 관한 설명은 [펌웨어 무결성](firmware-integrity.md)을 참조하세요.
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>분할된 임베디드 루트 파일시스템 재구성
 
 원시 eMMC/SSD 덤프에 유효한 파일시스템 헤더가 있지만 메타데이터 오프셋이 명목 파티션 범위를 벗어난다면, 즉시 손상된 것으로 분류하지 마세요. 임베디드 부팅 코드는 Device Mapper를 사용해 여러 물리 범위에서 실제 루트 장치를 구성할 수 있으므로, GPT 파티션 하나만 카빙하면 첫 번째 세그먼트만 얻을 수 있습니다.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [17] [IoTPwnBench 네이티브 디바이스 시나리오 및 페이로드](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench 수정된 트윈 및 펌웨어 빌드 가이드](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [IoTPwnBench 빌드 선택기 스크립트](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [마이 아케이드 콘트라 포켓 플레이어 해킹하기 - 2부](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
