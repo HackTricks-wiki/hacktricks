@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Вибір за типом доказів
+
+Скористайтеся розділом **Цифрова криміналістика** в навігації книги або виберіть початковий пункт відповідно до наявних доказів. У розділах нижче також є посилання на артефакти для конкретних платформ і аналіз шкідливого програмного забезпечення.
+
+| Доказ або завдання | Почніть звідси |
+| --- | --- |
+| Пристрій або образ диска для отримання | [Отримання та перевірка образу](image-acquisition-and-mount.md#acquisition) |
+| Образ для монтування й дослідження | [Монтування образів і робота з ворожими файловими системами](image-acquisition-and-mount.md#mount) |
+| Образ пам’яті | [Аналіз дампа пам’яті та Volatility](memory-dump-analysis/README.md#volatility) |
+| Невеликий дамп аварійного завершення | [Перегляд звітів про збої в minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Мережеве захоплення трафіку | [Перегляд PCAP і вилучення даних](pcap-inspection/README.md#extract-information) |
+| Журнали Zeek | [Аналіз журналів з’єднань і DNS у Zeek](pcap-inspection/README.md#zeek) |
+| Відновлений артефакт програми або формату файлу | [Дослідження з урахуванням програмного забезпечення та типу файлу](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Створення та монтування образу
 
 
