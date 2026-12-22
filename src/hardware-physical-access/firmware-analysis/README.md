@@ -216,6 +216,25 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Επανασυσκευασία ενός rootfs SquashFS μέσα σε ακατέργαστη εικόνα flash
+
+Για να τροποποιήσετε ένα ριζικό σύστημα αρχείων SquashFS σε ένα ακατέργαστο dump flash, βρείτε την αρχή και το μήκος του διαμερίσματος από τον πίνακα διαμερισμάτων της συσκευής-στόχου και, στη συνέχεια, απομονώστε μόνο αυτήν την περιοχή. Στο τεκμηριωμένο dump 128 MiB του Contra Pocket Player, το rootfs ξεκινά στο LBA 32768 και εκτείνεται σε 133120 τομείς των 512 byte (65 MiB). Αναδημιουργήστε το με την αρχική συμπίεση gzip και μέγεθος μπλοκ 131072 byte. Ελέγξτε ότι το αποτέλεσμα χωρά στο διαμέρισμα πριν το γράψετε σε ένα αντίγραφο ολόκληρου του dump. Η τελική εγγραφή μέσω RockUSB εξαρτάται από τη συσκευή· αυτή η διαδικασία δεν παρακάμπτει τους ελέγχους υπογραφής υλικολογισμικού σε άλλες συσκευές.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Χρησιμοποιήστε σύστημα αρχείων με διάκριση πεζών-κεφαλαίων για την εξαγωγή και την επανασυσκευασία. Αυτό το rootfs περιέχει συμβολικούς συνδέσμους τόσο για το `libMali.so` όσο και για το `libmali.so`. Σε τόμο macOS χωρίς διάκριση πεζών-κεφαλαίων, το `unsquashfs` δεν μπορεί να δημιουργήσει και τους δύο· ο σύνδεσμος που λείπει μπορεί να εμποδίσει την εκκίνηση του RetroArch μετά την επανεγγραφή. Ελέγξτε ότι και οι δύο σύνδεσμοι διατηρήθηκαν μετά την εξαγωγή, πριν αναδημιουργήσετε την εικόνα.<sup>[[20]](#references)</sup>
+
+Για την ερμηνεία του πίνακα διαμερισμάτων, δείτε το [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table). Για πληροφορίες σχετικά με την επαλήθευση υπογραφής, δείτε το [Firmware Integrity](firmware-integrity.md).
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Ανασύνθεση διαχωρισμένων ενσωματωμένων συστημάτων αρχείων root
 
 Αν ένα ακατέργαστο αντίγραφο eMMC/SSD περιέχει έγκυρη κεφαλίδα συστήματος αρχείων, αλλά οι μετατοπίσεις των μεταδεδομένων του εκτείνονται πέρα από το ονομαστικό διαμέρισμα, μην το χαρακτηρίσετε αμέσως κατεστραμμένο. Ο ενσωματωμένος κώδικας εκκίνησης μπορεί να συναρμολογήσει την πραγματική συσκευή root από πολλαπλές φυσικές περιοχές με το Device Mapper, επομένως η εξαγωγή δεδομένων από ένα διαμέρισμα GPT παράγει μόνο το πρώτο τμήμα.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [17] [Σενάρια εγγενών συσκευών και ωφέλιμα φορτία του IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [Οδηγός για διορθωμένα ψηφιακά δίδυμα και δημιουργία υλικολογισμικού του IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [Σενάριο επιλογής έκδοσης του IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Χάκινγκ του My Arcade Contra Pocket Player - Μέρος II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
