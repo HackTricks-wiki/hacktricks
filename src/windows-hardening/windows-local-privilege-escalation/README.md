@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > 서비스에서 일반 사용자의 재시작을 허용하지 않는 경우, 부팅 시 자동으로 시작되는지, 실패 시 다시 실행하는 동작이 설정되어 있는지, 또는 해당 서비스를 사용하는 애플리케이션을 통해 간접적으로 트리거할 수 있는지 확인합니다.
 
+쓰기 가능한 서비스 EXE도 실행 중인 프로세스에 의해 여전히 잠겨 있을 수 있습니다. **.NET Framework 서비스**에 쓰기 가능한 인접 `<service>.exe.config`가 있으면, 잘못된 구성으로 인해 다음 재시작 시 CLR이 실패하고 `Main()`이 실행되기 전에 EXE의 잠금이 해제될 수 있습니다. 프로세스가 종료되면 바이너리를 교체할 수 있지만, 실행되려면 이후에 서비스를 시작해야 합니다. 이는 EXE를 교체하지 않고 쓰기 가능한 구성을 사용하는 [AppDomainManager 구성 하이재킹](dll-hijacking/index.html)의 대안입니다. 바이너리를 교체하려면 EXE에 대한 쓰기 권한도 필요하며, 관리 코드로 작성된 교체 파일을 시작하려면 유효한 구성이 필요합니다.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>서비스 레지스트리 수정 권한
 
 서비스 레지스트리를 수정할 수 있는지 확인해야 합니다.\
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Microsoft Windows Installer 폴더 삭제를 통한 권한 상승](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Microsoft 보안 대응 센터 - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - 토털 리콜: NT로 되돌아가는 경로 추적 AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Windows MIDI Services 공유 메모리 오프셋 권한 상승 권고](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - Windows MIDI Services 공유 메모리 오프셋 권한 상승 권고문](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - 잠긴 .NET 서비스 실행 파일 교체](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
