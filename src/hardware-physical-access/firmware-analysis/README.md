@@ -216,6 +216,25 @@ Lêers sal daarna in die "`squashfs-root`"-gids wees.
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Herverpakking van ’n SquashFS-rootfs binne ’n rou flitsbeeld
+
+Om ’n SquashFS-wortellêerstelsel in ’n rou flitsstorting te wysig, bepaal die partisie se beginpunt en lengte uit die teiken se partisietabel en sny dan slegs daardie gebied uit. In die gedokumenteerde 128-MiB Contra Pocket Player-storting begin die rootfs by LBA 32768 en beslaan dit 133120 sektore van 512 grepe (65 MiB). Herbou dit met die oorspronklike gzip-kompressie en ’n blokgrootte van 131072 grepe. Maak seker dat die resultaat in die partisie pas voordat jy dit in ’n kopie van die volledige storting skryf. Die finale RockUSB-skryfproses is toestelspesifiek; hierdie werkvloei omseil nie firmware-handtekeningkontroles op ander toestelle nie.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Gebruik ’n lêerstelsel wat hooflettergevoelig is vir onttrekking en herverpakking. Hierdie rootfs bevat beide `libMali.so`- en `libmali.so`-simboliese skakels. Op ’n hoofletter-onsensitiewe macOS-volume kan `unsquashfs` nie albei skep nie; die ontbrekende skakel kan verhoed dat RetroArch begin nadat dit weer geflits is. Maak seker dat albei skakels die onttrekking oorleef het voordat jy die beeld herbou.<sup>[[20]](#references)</sup>
+
+Sien [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table) vir inligting oor die interpretasie van partisietabelle. Sien [Firmware-integriteit](firmware-integrity.md) vir konteks oor handtekeningverifikasie.
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Herstel van gesplete ingebedde wortellêerstelsels
 
 As ’n rou eMMC/SSD-storting ’n geldige lêerstelselkopskrif bevat, maar die metadata-afsetwaardes buite die nominale partisie strek, moet dit nie onmiddellik as korrup geklassifiseer word nie. Ingebedde selflaaikode kan die werklike worteltoestel uit verskeie fisiese reekse met Device Mapper saamstel, dus lewer die uitsny van een GPT-partisie slegs die eerste segment.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ Dit verander “geënkripteerde firmware” in ’n meer algemene probleem: **he
 - [17] [IoTPwnBench-inheemse toestelscenario's en loonvragte](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench-gekorrigeerde tweelinge en gids vir fermwarebou](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [IoTPwnBench-boukieserskrip](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Die My Arcade Contra Pocket Player kapwerk – Deel II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
