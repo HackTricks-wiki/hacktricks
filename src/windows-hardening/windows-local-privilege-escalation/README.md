@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > Якщо звичайний користувач не може перезапустити службу, перевірте, чи запускається вона автоматично під час завантаження, чи має дію у разі збою, яка повторно запускає її, або чи можна опосередковано активувати її за допомогою програми, що нею користується.
 
+Файл EXE служби, доступний для запису, усе ще може бути заблокований її запущеним процесом. Якщо **служба .NET Framework** має доступний для запису суміжний `<service>.exe.config`, некоректна конфігурація може спричинити збій CLR під час наступного перезапуску, звільнивши EXE до запуску `Main()`. Після завершення процесу двійковий файл можна замінити; виконання все одно залежить від наступного запуску служби. Це альтернатива [перехопленню конфігурації AppDomainManager](dll-hijacking/index.html), яке використовує доступний для запису файл конфігурації без заміни EXE. Для заміни двійкового файлу також потрібен доступ на запис до EXE, а заміні з керованим кодом потрібна коректна конфігурація для запуску.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Дозволи на зміну розділів реєстру служб
 
 Перевірте, чи можете ви змінювати будь-який розділ реєстру служб.\
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence — підвищення привілеїв через видалення папки інсталятора Microsoft Windows](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Центр реагування на загрози безпеці Microsoft — CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec — Повне пригадування: відстеження шляху назад до NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group — рекомендації щодо підвищення привілеїв через зсуви спільної пам’яті у Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group — рекомендація щодо підвищення привілеїв через зміщення спільної пам’яті Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia — заміна заблокованого виконуваного файла служби .NET](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
