@@ -16,6 +16,8 @@ Es gibt zwei wichtige cgroup-Modelle, die in der Praxis verwendet werden. **cgro
 
 Der Unterschied ist wichtig, weil einige der bekanntesten Geschichten über Container-Ausbrüche, etwa der Missbrauch von **`release_agent`** in cgroup v1, ganz spezifisch mit dem Verhalten älterer cgroups zusammenhängen. Wer in einem Blog von einem cgroup-Exploit liest und ihn anschließend blind auf ein modernes System anwendet, das ausschließlich cgroup v2 nutzt, wird wahrscheinlich falsch einschätzen, was auf dem Zielsystem tatsächlich möglich ist.
 
+Bei Missbrauch des Namespace-Eintritts von cgroup v2 mit einem geerbten Migrationsdeskriptor siehe [cgroup-Namespace](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
+
 ## <span class="translation-source-anchor" id="inspection"></span>Untersuchen
 
 Am schnellsten lässt sich feststellen, wo sich die aktuelle Shell befindet:
@@ -273,10 +275,11 @@ Wenn du **cgroup v1** und beschreibbare Controller-Einhängungen entdeckst und d
 
 Der wichtige Unterschied ist, dass die **Existenz von cgroups** normalerweise Standard ist, während **nützliche Ressourcenbeschränkungen** oft optional sind, sofern sie nicht ausdrücklich konfiguriert werden.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Docker-Container-Ausbrüche verstehen](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Ausbruch aus privilegierten Containern – Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Neue Linux-Sicherheitslücke CVE-2022-0492 betrifft cgroups: Können Container ausbrechen?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Neue Linux-Sicherheitslücke CVE-2022-0492 in Cgroups: Können Container ausbrechen?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
