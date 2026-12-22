@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Kies volgens bewystipe
+
+Gebruik die **Digitale Forensika** -afdeling in die boeknavigasie, of kies ’n beginpunt vir die bewyse wat jy reeds het. Die afdelings hieronder skakel ook na platformspesifieke artefakte en wanware-ontleding.
+
+| Bewyse of taak | Begin hier |
+| --- | --- |
+| Toestel- of skyfbeeld om te bekom | [Verkryging en verifiëring van beelde](image-acquisition-and-mount.md#acquisition) |
+| Beeld om vir ondersoek te monteer | [Montering van beelde en hantering van vyandige lêerstelsels](image-acquisition-and-mount.md#mount) |
+| Geheuebeeld | [Ontleding van geheuestortings en Volatility](memory-dump-analysis/README.md#volatility) |
+| Klein omvalstorting | [Inspeksie van minidump-omvalverslae](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Netwerkvaslegging | [PCAP-inspeksie en inligtingonttrekking](pcap-inspection/README.md#extract-information) |
+| Zeek-logboeke | [Ontleding van Zeek-verbindings- en DNS-logboeke](pcap-inspection/README.md#zeek) |
+| Herwonne toepassing- of lêerformaatartefak | [Inspeksie volgens sagteware- en lêertipe](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Skep en monteer ’n beeld
 
 
