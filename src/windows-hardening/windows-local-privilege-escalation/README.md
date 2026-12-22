@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > Ikiwa huduma hairuhusu mtumiaji wa kawaida kuiwasha upya, angalia kama huanza kiotomatiki mfumo unapowashwa, ina hatua ya hitilafu inayoiwasha tena, au inaweza kuchochewa kwa njia isiyo ya moja kwa moja na programu inayoitumia.
 
+EXE ya huduma inayoweza kuandikwa huenda bado imefungwa na mchakato wake unaoendelea. Ikiwa **huduma ya .NET Framework** ina `<service>.exe.config` ya karibu inayoweza kuandikwa, usanidi ulioharibika unaweza kusababisha CLR ishindwe wakati wa kuwasha upya kunakofuata, na hivyo kuachia EXE kabla ya `Main()` kuendeshwa. Mchakato ukishakamilika, faili ya jozi inaweza kubadilishwa; utekelezaji bado hutegemea kuwashwa kwa huduma baadaye. Hii ni njia mbadala ya [utekaji wa usanidi wa AppDomainManager](dll-hijacking/index.html), unaotumia faili ya usanidi inayoweza kuandikwa bila kubadilisha EXE. Kubadilisha faili ya jozi pia kunahitaji ruhusa ya kuandika kwenye EXE, na faili mbadala inayodhibitiwa inahitaji usanidi halali ili kuanza.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Ruhusa za kurekebisha sajili ya huduma
 
 Unapaswa kuangalia kama unaweza kurekebisha sajili yoyote ya huduma.\
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Kuongeza Haki kupitia Kufuta Folda ya Kisakinishi cha Microsoft Windows](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Kituo cha Majibu ya Usalama cha Microsoft - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Kumbukumbu Kamili: Kufuatilia Upya Hatua Zako Kurudi NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Ushauri kuhusu Kuongezeka kwa Haki kupitia Uhamishaji wa Kumbukumbu ya Pamoja katika Huduma za MIDI za Windows](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - Ushauri kuhusu kupandisha mamlaka kupitia nafasi za kumbukumbu inayoshirikiwa za Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - kubadilisha faili inayotekelezeka ya huduma ya .NET iliyofungwa](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
