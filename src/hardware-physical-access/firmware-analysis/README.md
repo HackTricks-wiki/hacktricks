@@ -216,6 +216,25 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Ponovno pakovanje SquashFS rootfs-a unutar sirove fleš slike
+
+Da biste izmenili SquashFS korenski sistem datoteka u sirovom fleš dump-u, pronađite početak i veličinu particije u tabeli particija ciljnog uređaja, a zatim izdvojite samo tu oblast. U dokumentovanom dump-u Contra Pocket Player-a od 128 MiB, rootfs počinje na LBA 32768 i zauzima 133120 sektora od 512 bajtova (65 MiB). Ponovo ga napravite koristeći originalnu gzip kompresiju i veličinu bloka od 131072 bajta. Proverite da li rezultat staje u particiju pre nego što ga upišete u kopiju celog dump-a. Završni RockUSB upis zavisi od konkretnog uređaja; ovaj postupak ne zaobilazi provere potpisa firmvera na drugim uređajima.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Za izdvajanje i ponovno pakovanje koristite sistem datoteka koji razlikuje velika i mala slova. Ovaj rootfs sadrži simboličke veze i `libMali.so` i `libmali.so`. Na macOS volumenu koji ne razlikuje velika i mala slova, `unsquashfs` ne može da napravi obe; nedostajuća veza može da spreči pokretanje RetroArch-a nakon ponovnog flešovanja. Proverite da li su obe veze sačuvane nakon izdvajanja, pre nego što ponovo napravite sliku.<sup>[[20]](#references)</sup>
+
+Za tumačenje tabele particija pogledajte [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table). Za kontekst provere potpisa pogledajte [Integritet firmvera](firmware-integrity.md).
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Rekonstrukcija podeljenih ugrađenih korenskih sistema datoteka
 
 Ako sirovi eMMC/SSD dump sadrži ispravno zaglavlje sistema datoteka, ali se njegovi pomeraji metapodataka protežu izvan nominalne particije, nemojte ga odmah proglasiti oštećenim. Ugrađeni kod za pokretanje može da sastavi stvarni korenski uređaj iz više fizičkih opsega pomoću Device Mapper-a, pa izdvajanje jedne GPT particije daje samo prvi segment.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ Time „šifrovani firmver” postaje opštiji problem: **oporavite operativne k
 - [17] [IoTPwnBench сценарији и корисни подаци за изворне уређаје](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench исправљени близанци и водич за израду фирмвера](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [IoTPwnBench скрипта за избор израде](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Hakovanje My Arcade Contra Pocket Player uređaja – II deo](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
