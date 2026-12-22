@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > 如果服务不允许普通用户重启，请检查它是否会在启动时自动运行、是否配置了会重新启动服务的故障操作，或者能否由使用该服务的应用间接触发。
 
+可写的服务 EXE 仍可能被其正在运行的进程锁定。如果 **.NET Framework 服务**有一个可写的相邻 `<service>.exe.config`，格式错误的配置可能导致 CLR 在下一次重启时失败，从而在 `Main()` 运行前释放 EXE。进程退出后，二进制文件即可被替换；但执行仍取决于之后是否启动服务。这是 [AppDomainManager 配置劫持](dll-hijacking/index.html)的一种替代方式，后者利用可写配置，而不替换 EXE。替换二进制文件还需要对 EXE 具有写入权限，并且托管替代文件需要有效配置才能启动。<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>服务注册表修改权限
 
 你应检查是否可以修改任何服务注册表项。\
@@ -2663,7 +2665,7 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [15] [Unit 42 – SCADA 系统中存在的特权文件系统漏洞](https://unit42.paloaltonetworks.com/iconics-suite-cve-2025-0921/)
 - [16] [符号链接测试工具 – CreateSymlink 用法](https://github.com/googleprojectzero/symboliclink-testing-tools/blob/main/CreateSymlink/CreateSymlink_readme.txt)
 - [17] [通往过去的链接：滥用 Windows 符号链接](https://infocon.org/cons/SyScan/SyScan%202015%20Singapore/SyScan%202015%20Singapore%20presentations/SyScan15%20James%20Forshaw%20-%20A%20Link%20to%20the%20Past.pdf)
-- [18] [RIP RegPwn – MDSec](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
+- [18] [告别 RegPwn – MDSec](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [19] [RegPwn BOF（Cobalt Strike BOF 移植版）](https://github.com/Flangvik/RegPwnBOF)
 - [20] [ZDI - Node.js 信任陷阱：Windows 上危险的模块解析](https://www.thezdi.com/blog/2026/4/8/nodejs-trust-falls-dangerous-module-resolution-on-windows)
 - [21] [Node.js 模块：从 `node_modules` 文件夹加载](https://nodejs.org/api/modules.html#loading-from-node_modules-folders)
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Microsoft Windows Installer 文件夹删除权限提升](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Microsoft 安全响应中心 - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - 全部回忆：循着脚步回到 NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Windows MIDI Services 共享内存偏移权限提升公告](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - Windows MIDI Services 共享内存偏移量权限提升安全公告](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB：Eloquia - 锁定的 .NET 服务可执行文件替换](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
