@@ -99,6 +99,26 @@ readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 ```
 
+### Inherited cgroup v2 Migration Descriptors
+
+A **writable `cgroup.procs` file descriptor opened by a more privileged process** can retain its migration authority after credentials change; creating a private cgroup namespace does not revoke that descriptor. Check this when an administrator enters an attacker-controlled namespace with `nsenter --join-cgroup` and runs a program there: unlike `nsenter -C`, `--join-cgroup` also moves the new process into the target's cgroup. On unpatched util-linux, that privileged-opened descriptor can remain available after dropping credentials and executing the target program. The kernel checks migration using the opener credentials stored with that descriptor, not simply the current UID of the writer.<sup>[[3]](#references)[[4]](#references)</sup>
+
+From the executed program, first look for an inherited descriptor, then test against a **disposable PID visible in the writer's PID namespace**. Write to the existing descriptor; reopening `/proc/self/fd/N` or the cgroup path would use the current credentials and can fail even when the inherited descriptor works.<sup>[[3]](#references)</sup>
+
+```bash
+for fd in /proc/$$/fd/*; do
+  case "$(readlink "$fd" 2>/dev/null)" in
+    */cgroup.procs) printf '%s -> %s\n' "${fd##*/}" "$(readlink "$fd")" ;;
+  esac
+done
+# Set FD to an inherited writable cgroup.procs descriptor and PID to a test process.
+python3 -c 'import os,sys; os.write(int(sys.argv[1]), (sys.argv[2]+"\n").encode())' "$FD" "$PID"
+```
+
+If the target is outside the current PID namespace, a host-side process must receive the descriptor (for example through `SCM_RIGHTS`) and supply a host-visible PID. A successful migration can put a host process under resource or freezer controls of the destination cgroup; it is **not** host code execution or an autonomous privilege escalation. This requires a privileged operator to invoke a helper that leaks the descriptor.<sup>[[3]](#references)</sup>
+
+With `nsdelegate`, cgroup v2 rejects migration across the cgroup namespace boundary from inside that namespace; the host-side relay is needed for the demonstrated cross-boundary effect.<sup>[[2]](#references)[[3]](#references)</sup>
+
 ### Full Example: Shared cgroup Namespace + Writable cgroup v1
 
 The cgroup namespace alone is usually not enough for escape. The practical escalation happens when host-revealing cgroup paths are combined with writable cgroup v1 interfaces:
@@ -135,9 +155,12 @@ What is interesting here:
 
 The cgroup namespace should be treated as a visibility-hardening layer rather than as a primary escape-prevention mechanism. Exposing host cgroup structure unnecessarily adds reconnaissance value for the attacker.
 
+
+
 ## References
 
 - [1] [cgroup_namespaces(7) — Linux manual page](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Control Group v2 — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)
-
+- [3] [nsenter --join-cgroup leaks root cgroup migration authority](https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj)
+- [4] [nsenter: close cgroup.procs fd after join to prevent authority leak](https://github.com/util-linux/util-linux/commit/286dd3ff41526b582ef48830de239dffbaa61f90)
 {{#include ../../../../../banners/hacktricks-training.md}}
