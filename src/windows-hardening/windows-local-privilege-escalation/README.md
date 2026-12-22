@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > Wenn ein normaler Benutzer den Dienst nicht neu starten kann, prüfen Sie, ob er beim Systemstart automatisch gestartet wird, eine Fehleraktion zum erneuten Starten eingerichtet ist oder er indirekt durch die Anwendung ausgelöst werden kann, die ihn verwendet.
 
+Eine beschreibbare Dienst-EXE kann weiterhin durch den laufenden Prozess gesperrt sein. Wenn ein **.NET Framework-Dienst** über eine beschreibbare benachbarte `<service>.exe.config` verfügt, kann eine fehlerhafte Konfiguration dazu führen, dass die CLR beim nächsten Neustart fehlschlägt und die EXE freigibt, bevor `Main()` ausgeführt wird. Sobald der Prozess beendet ist, kann die Binärdatei ersetzt werden; die Ausführung hängt weiterhin davon ab, dass der Dienst anschließend gestartet wird. Dies ist eine Alternative zum [Hijacking der AppDomainManager-Konfiguration](dll-hijacking/index.html), bei dem die beschreibbare Konfiguration verwendet wird, ohne die EXE zu ersetzen. Zum Ersetzen der Binärdatei ist außerdem Schreibzugriff auf die EXE erforderlich, und eine verwaltete Ersatzdatei benötigt eine gültige Konfiguration, um zu starten.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Änderungsberechtigungen für die Dienstregistrierung
 
 Sie sollten prüfen, ob Sie eine Dienstregistrierung ändern können.\
@@ -2420,7 +2422,7 @@ Die zusammengefasste Technik sieht folgendermaßen aus:
     - Dadurch wird **ein Rollback eingeleitet**.
 
 - Schritt 13: SYSTEM installiert Ihre DLL
-    - Windows Installer:
+    - Windows-Installer:
         - Liest Ihre schädliche `.rbs`.
         - Kopiert Ihre `.rbf`-DLL an den Zielort.
     - Sie haben nun Ihre **schädliche DLL in einem von SYSTEM geladenen Pfad**.
@@ -2685,9 +2687,10 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [37] [blog.ropnop.com – SSH-Private-Keys aus dem SSH-Agent von Windows 10 extrahieren](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent)
 - [38] [SpecterOps – Unternehmensupdate-Server in Backdoor-Fabriken verwandeln (0_o) – Teil 1](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-1/)
 - [39] [SpecterOps – Unternehmensupdate-Server in Backdoor-Fabriken verwandeln (0_o) – Teil 2](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-2/)
-- [40] [bagelByt3s – NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious)
+- [40] [bagelByt3s – NichtWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious)
 - [41] [Exodus Intelligence – Rechteausweitung durch Löschen des Microsoft-Windows-Installer-Ordners](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Microsoft Security Response Center – CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec – Total Recall: Die eigenen Schritte zurück zu NT nachverfolgen AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group – Sicherheitshinweis zur Rechteausweitung durch Shared-Memory-Offsets bei Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group – Sicherheitswarnung zur Rechteausweitung durch Manipulation von Offsets im gemeinsamen Speicher von Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia – Austausch einer gesperrten .NET-Dienstdatei](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
