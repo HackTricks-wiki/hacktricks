@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Scegli in base al tipo di evidenza
+
+Usa la sezione **Digital Forensics** nella navigazione del libro oppure scegli un punto di partenza in base alle evidenze che hai già. Le sezioni seguenti rimandano anche ad artefatti specifici delle piattaforme e all’analisi del malware.
+
+| Evidenza o attività | Inizia qui |
+| --- | --- |
+| Dispositivo o immagine disco da acquisire | [Acquisizione e verifica delle immagini](image-acquisition-and-mount.md#acquisition) |
+| Immagine da montare per l’esame | [Montaggio delle immagini e gestione di file system non affidabili](image-acquisition-and-mount.md#mount) |
+| Immagine della memoria | [Analisi dei dump di memoria e Volatility](memory-dump-analysis/README.md#volatility) |
+| Piccolo dump di arresto anomalo | [Esame dei report di arresto anomalo in formato minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Acquisizione di rete | [Esame dei file PCAP ed estrazione di informazioni](pcap-inspection/README.md#extract-information) |
+| Log Zeek | [Analisi dei log di connessione e DNS di Zeek](pcap-inspection/README.md#zeek) |
+| Artefatto recuperato di un’applicazione o di un formato di file | [Esame specifico per software e tipo di file](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Creazione e montaggio di un'immagine
 
 
