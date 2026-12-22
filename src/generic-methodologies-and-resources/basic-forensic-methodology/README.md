@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Kanıt türüne göre seçin
+
+Kitap gezinmesindeki **Dijital Adli Bilişim** bölümünü kullanın veya elinizdeki kanıt için bir başlangıç noktası seçin. Aşağıdaki bölümler ayrıca platforma özgü artefaktlara ve kötü amaçlı yazılım analizine bağlantılar içerir.
+
+| Kanıt veya görev | Buradan başlayın |
+| --- | --- |
+| Alınacak cihaz veya disk imajı | [İmaj alma ve doğrulama](image-acquisition-and-mount.md#acquisition) |
+| İnceleme için bağlanacak imaj | [İmajları bağlama ve güvenilmeyen dosya sistemlerini işleme](image-acquisition-and-mount.md#mount) |
+| Bellek imajı | [Bellek dökümü analizi ve Volatility](memory-dump-analysis/README.md#volatility) |
+| Küçük çökme dökümü | [Minidump çökme raporunu inceleme](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Ağ yakalaması | [PCAP inceleme ve bilgi çıkarma](pcap-inspection/README.md#extract-information) |
+| Zeek günlükleri | [Zeek bağlantı ve DNS günlük analizi](pcap-inspection/README.md#zeek) |
+| Kurtarılmış uygulama veya dosya biçimi artefaktı | [Yazılıma ve dosya türüne özgü inceleme](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>İmaj Oluşturma ve Bağlama
 
 
