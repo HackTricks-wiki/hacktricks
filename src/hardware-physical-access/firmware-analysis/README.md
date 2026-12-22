@@ -216,6 +216,25 @@ Pliki znajdą się później w katalogu „`squashfs-root`”.
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Przepakowywanie głównego systemu plików SquashFS w surowym obrazie pamięci flash
+
+Aby zmodyfikować główny system plików SquashFS w surowym zrzucie pamięci flash, odczytaj początek i długość partycji z tabeli partycji urządzenia docelowego, a następnie wyodrębnij tylko ten obszar. W udokumentowanym zrzucie Contra Pocket Player o rozmiarze 128 MiB główny system plików zaczyna się przy LBA 32768 i obejmuje 133120 sektorów po 512 bajtów (65 MiB). Odbuduj go, używając oryginalnej kompresji gzip i rozmiaru bloku 131072 bajtów. Przed zapisaniem obrazu do kopii całego zrzutu sprawdź, czy wynik mieści się na partycji. Końcowy zapis przez RockUSB zależy od urządzenia; ta procedura nie omija kontroli podpisu oprogramowania układowego na innych urządzeniach.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Do wyodrębniania i przepakowywania użyj systemu plików rozróżniającego wielkość liter. Ten główny system plików zawiera dowiązania symboliczne zarówno `libMali.so`, jak i `libmali.so`. Na woluminie macOS, który nie rozróżnia wielkości liter, `unsquashfs` nie może utworzyć obu; brakujące dowiązanie może uniemożliwić uruchomienie RetroArch po ponownym flashowaniu. Przed odbudową obrazu sprawdź, czy oba dowiązania przetrwały wyodrębnianie.<sup>[[20]](#references)</sup>
+
+Informacje o interpretacji tabel partycji znajdziesz w sekcji [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table). Kontekst weryfikacji podpisów opisano w sekcji [Integralność oprogramowania układowego](firmware-integrity.md).
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Odtwarzanie podzielonych wbudowanych systemów plików root
 
 Jeśli zrzut surowych danych eMMC/SSD zawiera prawidłowy nagłówek systemu plików, ale przesunięcia metadanych wykraczają poza nominalną partycję, nie uznawaj go od razu za uszkodzony. Wbudowany kod rozruchowy może złożyć właściwe urządzenie główne z wielu zakresów fizycznych przy użyciu Device Mapper, więc wyodrębnienie jednej partycji GPT daje tylko pierwszy segment.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ To zmienia problem „zaszyfrowanego oprogramowania układowego” w bardziej og
 - [17] [Scenariusze urządzeń natywnych i ładunki IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [Poprawione bliźniaki IoTPwnBench i przewodnik tworzenia oprogramowania układowego](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [Skrypt wyboru kompilacji IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Hakowanie przenośnej konsoli My Arcade Contra — część II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
