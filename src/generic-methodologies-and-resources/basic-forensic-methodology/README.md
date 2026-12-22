@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>按证据类型选择
+
+在书籍导航中选择 **数字取证** 部分，或根据已有证据选择一个入口。以下各部分还链接到特定平台的工件和恶意软件分析内容。
+
+| 证据或任务 | 从这里开始 |
+| --- | --- |
+| 待采集的设备或磁盘映像 | [映像采集与验证](image-acquisition-and-mount.md#acquisition) |
+| 待挂载以供检查的映像 | [挂载映像并处理具有恶意性的文件系统](image-acquisition-and-mount.md#mount) |
+| 内存映像 | [内存转储分析与 Volatility](memory-dump-analysis/README.md#volatility) |
+| 小型崩溃转储 | [Minidump 崩溃报告检查](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| 网络捕获文件 | [PCAP 检查与信息提取](pcap-inspection/README.md#extract-information) |
+| Zeek 日志 | [Zeek 连接与 DNS 日志分析](pcap-inspection/README.md#zeek) |
+| 恢复的应用程序或文件格式工件 | [针对特定软件和文件类型的检查](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>创建和挂载镜像
 
 
