@@ -413,7 +413,7 @@ Znajdź **exploit w** [**https://github.com/Dec0ne/KrbRelayUp**](https://github.
 
 Więcej informacji o przebiegu ataku znajdziesz w [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
 
-## AlwaysInstallElevated
+## Zawsze instaluj z podwyższonymi uprawnieniami
 
 **Jeśli** te 2 wpisy w rejestrze są **włączone** (wartość wynosi **0x1**), użytkownicy z dowolnymi uprawnieniami mogą **instalować** (uruchamiać) pliki `*.msi` jako NT AUTHORITY\\**SYSTEM**.
 
@@ -441,7 +441,7 @@ Write-UserAddMSI
 
 Uruchom utworzony plik binarny, aby eskalować uprawnienia.
 
-### MSI Wrapper
+### <span class="translation-source-anchor" id="msi-wrapper"></span>Opakowanie MSI
 
 Przeczytaj ten samouczek, aby dowiedzieć się, jak utworzyć wrapper MSI za pomocą tego narzędzia. Pamiętaj, że możesz opakować plik „**.bat**”, jeśli **po prostu** chcesz **uruchomić** **wiersze poleceń**
 
@@ -856,6 +856,8 @@ Invoke-PrivescCheck -Extended -Audit
 ```
 
 > Jeśli zwykły użytkownik nie może ponownie uruchomić usługi, sprawdź, czy uruchamia się ona automatycznie podczas rozruchu, czy jej akcja w przypadku awarii ponownie ją uruchamia albo czy aplikacja korzystająca z niej może wyzwolić ją pośrednio.
+
+Zapisywalny plik EXE usługi może być nadal zablokowany przez działający proces. Jeśli **usługa .NET Framework** ma zapisywalny plik `<service>.exe.config` w tym samym katalogu, nieprawidłowa konfiguracja może uniemożliwić CLR uruchomienie przy następnym restarcie, zwalniając plik EXE, zanim zostanie wykonane `Main()`. Po zakończeniu procesu można podmienić plik binarny; jego wykonanie nadal wymaga późniejszego uruchomienia usługi. Jest to alternatywa dla [przejęcia konfiguracji AppDomainManager](dll-hijacking/index.html), które wykorzystuje zapisywalny plik konfiguracyjny bez podmieniania pliku EXE. Podmiana pliku binarnego wymaga również dostępu do zapisu do pliku EXE, a zarządzany plik zastępczy wymaga prawidłowej konfiguracji, aby się uruchomić.<sup>[[45]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Uprawnienia do modyfikowania rejestru usług
 
@@ -2554,7 +2556,7 @@ sc start newservicename
 > [!TIP]
 > Tworząc plik binarny usługi, upewnij się, że jest to prawidłowa usługa albo że plik binarny szybko wykonuje niezbędne działania, ponieważ zostanie zakończony po 20 sekundach, jeśli nie będzie prawidłową usługą.
 
-### AlwaysInstallElevated
+### <span class="translation-source-anchor" id="alwaysinstallelevated-1"></span>AlwaysInstallElevated
 
 Z procesu o wysokim poziomie integralności możesz spróbować **włączyć wpisy rejestru AlwaysInstallElevated** , a następnie **zainstalować** powłokę zwrotną za pomocą pakietu _**.msi**_ .\
 [Więcej informacji o powiązanych kluczach rejestru i sposobie instalacji pakietu _.msi_ znajdziesz tutaj.](#alwaysinstallelevated)
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence — Podniesienie uprawnień przez usunięcie folderu Instalatora Microsoft Windows](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Microsoft Security Response Center — CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec — Total Recall: odtwarzanie kroków prowadzących z powrotem do NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group — komunikat o podniesieniu uprawnień przez przesunięcia pamięci współdzielonej w usługach MIDI systemu Windows](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group — zalecenie dotyczące eskalacji uprawnień przez przesunięcia w pamięci współdzielonej usług MIDI systemu Windows](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia — podmiana zablokowanego pliku wykonywalnego usługi .NET](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
