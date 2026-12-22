@@ -1,4 +1,4 @@
-# cgroups
+# <span class="translation-source-anchor" id="cgroups"></span>grupos de controle
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
@@ -15,6 +15,8 @@ Do ponto de vista da segurança, os cgroups são importantes por dois motivos di
 Existem dois modelos principais de cgroup em uso. O **cgroup v1** expõe várias hierarquias de controladores, e relatos antigos de exploits costumam girar em torno da semântica peculiar e, às vezes, excessivamente poderosa disponível ali. O **cgroup v2** introduz uma hierarquia mais unificada e, em geral, um comportamento mais simples. As distribuições modernas estão adotando cada vez mais o cgroup v2, mas ainda existem ambientes mistos ou legados, o que significa que ambos os modelos continuam relevantes na análise de sistemas reais.
 
 A diferença importa porque algumas das histórias mais famosas de escape de contêineres, como o abuso de **`release_agent`** no cgroup v1, estão muito especificamente ligadas ao comportamento mais antigo dos cgroups. Quem encontra um exploit de cgroup em um blog e o aplica cegamente a um sistema moderno que usa apenas cgroup v2 provavelmente entenderá mal o que é realmente possível no alvo.
+
+Para abuso de entrada de namespace cgroup v2 envolvendo um descritor de migração herdado, consulte [namespace cgroup](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
 
 ## <span class="translation-source-anchor" id="inspection"></span>Inspeção
 
@@ -56,7 +58,7 @@ cat /sys/fs/cgroup/pids.max 2>/dev/null
 
 Esses exemplos são úteis porque ajudam a relacionar a opção do runtime à interface de arquivos do kernel. O runtime não impõe a regra por mágica; ele grava as configurações relevantes de cgroups e, em seguida, deixa o kernel aplicá-las à árvore de processos.
 
-## <span class="translation-source-anchor" id="runtime-usage"></span>Uso do runtime
+## <span class="translation-source-anchor" id="runtime-usage"></span>Uso em tempo de execução
 
 Docker, Podman, containerd e CRI-O dependem de cgroups como parte da operação normal. As diferenças geralmente não dizem respeito ao uso ou não de cgroups, mas a **quais padrões escolhem**, **como interagem com o systemd**, **como funciona a delegação sem root** e **quanto da configuração é controlado no nível do mecanismo em vez de no nível da orquestração**.
 
@@ -254,7 +256,7 @@ find /sys/fs/cgroup -maxdepth 3 -name release_agent 2>/dev/null   # Legacy v1 br
 cat /proc/1/cgroup                                         # Compare with PID 1 / host-side process layout
 ```
 
-O que é interessante aqui:
+O que chama a atenção aqui:
 
 - Se `mount | grep cgroup` mostrar **cgroup v1**, relatos mais antigos de escape tornam-se mais relevantes.
 - Se `release_agent` existir e estiver acessível, isso merece investigação mais aprofundada imediatamente.
@@ -264,7 +266,7 @@ Se você descobrir **cgroup v1**, montagens de controlador graváveis e um cont�
 
 ## <span class="translation-source-anchor" id="runtime-defaults"></span>Padrões do ambiente de execução
 
-| Ambiente de execução / plataforma | Estado padrão | Comportamento padrão | Formas comuns de enfraquecimento manual |
+| Ambiente de execução / plataforma | Estado padrão | Comportamento padrão | Enfraquecimento manual comum |
 | --- | --- | --- | --- |
 | Docker Engine | Ativado por padrão | Os contêineres são colocados automaticamente em cgroups; os limites de recursos são opcionais, a menos que sejam definidos por meio de sinalizadores | omitir `--memory`, `--pids-limit`, `--cpus`, `--blkio-weight`; `--device`; `--privileged` |
 | Podman | Ativado por padrão | `--cgroups=enabled` é o padrão; o padrão do namespace cgroup varia conforme a versão do cgroup (`private` no cgroup v2, `host` em algumas configurações do cgroup v1) | `--cgroups=disabled`, `--cgroupns=host`, acesso menos restrito a dispositivos, `--privileged` |
@@ -273,10 +275,11 @@ Se você descobrir **cgroup v1**, montagens de controlador graváveis e um cont�
 
 A distinção importante é que a **existência de cgroups** costuma ser padrão, enquanto as **restrições úteis de recursos** costumam ser opcionais, a menos que sejam configuradas explicitamente.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Entendendo escapes de contêineres Docker](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Escape de contêiner privilegiado - release_agent dos grupos de controle](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Nova vulnerabilidade do Linux CVE-2022-0492 afeta cgroups: os contêineres podem escapar?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Nova vulnerabilidade do Linux CVE-2022-0492 que afeta cgroups: os contêineres podem escapar?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
