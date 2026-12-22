@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > As ’n gewone gebruiker nie die diens kan herbegin nie, kyk of dit outomaties tydens die opstart begin, ’n mislukkingsaksie het wat dit weer begin, of indirek geaktiveer kan word deur die toepassing wat dit gebruik.
 
+’n Skryfbare diens-EXE kan steeds deur die lopende proses gesluit wees. As ’n **.NET Framework-diens** ’n skryfbare aangrensende `<service>.exe.config` het, kan ’n misvormde konfigurasie veroorsaak dat die CLR tydens die volgende herbegin misluk, waardeur die EXE vrygestel word voordat `Main()` loop. Sodra die proses beëindig, kan die binêre lêer vervang word; uitvoering hang steeds van ’n daaropvolgende diensbegin af. Dit is ’n alternatief vir [AppDomainManager-konfigurasiekaping](dll-hijacking/index.html), wat die skryfbare konfigurasie gebruik sonder om die EXE te vervang. Binêre vervanging vereis ook skryftoegang tot die EXE, en ’n bestuurde vervanging benodig ’n geldige konfigurasie om te begin.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Wysigtoestemmings vir diensregisterinskrywings
 
 Jy moet nagaan of jy enige diensregisterinskrywing kan wysig.\
@@ -1295,7 +1297,7 @@ Werklike voorbeelde van ontbrekende opsionele modules wat by hierdie patroon pas
 
 ## <span class="translation-source-anchor" id="network"></span>Netwerk
 
-### <span class="translation-source-anchor" id="shares"></span>Gedeelde bronne
+### <span class="translation-source-anchor" id="shares"></span>Gedeelde vouers
 
 ```bash
 net view #Get a list of computers
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Voorregteverhoging deur die verwydering van die Microsoft Windows Installer-lêergids](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Microsoft-sekuriteitsreaksiesentrum - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall: Volg jou stappe terug na NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Advies oor voorregteverhoging deur geheue-offsets in Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - advies oor voorregte-eskalasie via Windows MIDI Services-gedeeldegeheue-afsetwaardes](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - vervanging van ’n geslote .NET-diensuitvoerbare lêer](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
