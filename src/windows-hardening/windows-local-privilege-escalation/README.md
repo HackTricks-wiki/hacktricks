@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > Nếu dịch vụ không cho phép người dùng thông thường khởi động lại, hãy kiểm tra xem dịch vụ có tự khởi động khi máy bật hay không, có hành động khi gặp lỗi để khởi chạy lại hay không, hoặc có thể được kích hoạt gián tiếp bởi ứng dụng sử dụng dịch vụ đó hay không.
 
+Một tệp EXE dịch vụ có quyền ghi vẫn có thể bị tiến trình đang chạy khóa. Nếu một **dịch vụ .NET Framework** có tệp `<service>.exe.config` liền kề cho phép ghi, cấu hình sai định dạng có thể khiến CLR gặp lỗi ở lần khởi động lại tiếp theo, giải phóng tệp EXE trước khi `Main()` chạy. Sau khi tiến trình thoát, có thể thay thế tệp nhị phân; việc thực thi vẫn phụ thuộc vào lần khởi động dịch vụ tiếp theo. Đây là một phương án thay thế cho [chiếm quyền bằng cấu hình AppDomainManager](dll-hijacking/index.html), vốn sử dụng tệp cấu hình có quyền ghi mà không thay thế tệp EXE. Việc thay thế tệp nhị phân cũng đòi hỏi quyền ghi vào tệp EXE, và tệp thay thế được quản lý cần có cấu hình hợp lệ để khởi động.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Quyền sửa đổi khóa registry dịch vụ
 
 Bạn nên kiểm tra xem mình có thể sửa đổi khóa registry dịch vụ nào không.\
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Nâng quyền thông qua xóa thư mục Windows Installer của Microsoft](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Trung tâm Ứng phó Bảo mật Microsoft - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall: Lần theo các bước quay lại NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Bản tin khuyến cáo về nâng quyền thông qua độ lệch bộ nhớ dùng chung của Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - Khuyến cáo về leo thang đặc quyền thông qua độ lệch bộ nhớ dùng chung của Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - thay thế tệp thực thi dịch vụ .NET bị khóa](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
