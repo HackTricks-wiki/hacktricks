@@ -413,7 +413,7 @@ Windows **डोमेन** परिवेशों में विशिष�
 
 हमले के प्रवाह के बारे में अधिक जानकारी के लिए देखें [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
 
-## <span class="translation-source-anchor" id="हमेशा-इंसटॉल-किया-गया"></span>AlwaysInstallElevated
+## AlwaysInstallElevated
 
 **यदि** ये 2 रजिस्टर **सक्षम** हैं (मान **0x1** है), तो किसी भी विशेषाधिकार वाले उपयोगकर्ता **इंस्टॉल** कर सकते हैं (निष्पादित) `*.msi` फ़ाइलों को NT AUTHORITY\\**SYSTEM** के रूप में।
 
@@ -856,6 +856,8 @@ Invoke-PrivescCheck -Extended -Audit
 ```
 
 > यदि सेवा सामान्य उपयोगकर्ता को इसे रीस्टार्ट करने की अनुमति नहीं देती है, तो जाँचें कि क्या यह बूट पर अपने-आप शुरू होती है, इसमें ऐसी विफलता कार्रवाई है जो इसे फिर से शुरू करती है, या इसका उपयोग करने वाले एप्लिकेशन से इसे अप्रत्यक्ष रूप से ट्रिगर किया जा सकता है।
+
+लिखने योग्य सेवा EXE अपने चल रहे प्रोसेस द्वारा अब भी लॉक हो सकता है। यदि किसी **.NET Framework सेवा** के पास लिखने योग्य `<service>.exe.config` है, तो खराब कॉन्फ़िगरेशन के कारण अगले रीस्टार्ट पर CLR विफल हो सकता है और `Main()` चलने से पहले EXE अनलॉक हो सकता है। प्रोसेस बंद हो जाने के बाद बाइनरी को बदला जा सकता है; हालांकि, निष्पादन के लिए सेवा को बाद में फिर से शुरू करना आवश्यक है। यह [AppDomainManager कॉन्फ़िगरेशन हाइजैकिंग](dll-hijacking/index.html) का एक विकल्प है, जिसमें EXE को बदले बिना लिखने योग्य कॉन्फ़िगरेशन का उपयोग किया जाता है। बाइनरी को बदलने के लिए EXE पर लिखने की अनुमति भी आवश्यक है, और किसी प्रबंधित प्रतिस्थापन को शुरू होने के लिए वैध कॉन्फ़िगरेशन चाहिए।<sup>[[45]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>सेवा रजिस्ट्री में बदलाव की अनुमतियाँ
 
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Microsoft Windows Installer फ़ोल्डर डिलीट प्रिविलेज एस्केलेशन](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [माइक्रोसॉफ्ट सुरक्षा प्रतिक्रिया केंद्र - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall: NT तक अपने कदमों के निशान फिर से खोजना AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Windows MIDI Services साझा-मेमोरी ऑफ़सेट प्रिविलेज एस्केलेशन सलाह](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - Windows MIDI Services साझा-मेमोरी ऑफ़सेट विशेषाधिकार वृद्धि संबंधी परामर्श](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - लॉक की गई .NET सेवा निष्पादन योग्य फ़ाइल को बदलना](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
