@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Chagua kulingana na aina ya ushahidi
+
+Tumia sehemu ya **Uchunguzi wa Kidijitali** katika urambazaji wa kitabu, au chagua mahali pa kuanzia kulingana na ushahidi ulionao. Sehemu zilizo hapa chini pia zina viungo vya mabaki mahususi ya mifumo na uchanganuzi wa programu hasidi.
+
+| Ushahidi au kazi | Anzia hapa |
+| --- | --- |
+| Kifaa au taswira ya diski ya kupata | [Upatikanaji na uthibitishaji wa taswira](image-acquisition-and-mount.md#acquisition) |
+| Taswira ya kupachika kwa uchunguzi | [Kupachika taswira na kushughulikia mifumo ya faili hasidi](image-acquisition-and-mount.md#mount) |
+| Taswira ya kumbukumbu | [Uchanganuzi wa dump ya kumbukumbu na Volatility](memory-dump-analysis/README.md#volatility) |
+| Dump ndogo ya hitilafu | [Ukaguzi wa ripoti za hitilafu za minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Kinasa cha mtandao | [Ukaguzi wa PCAP na utoaji wa taarifa](pcap-inspection/README.md#extract-information) |
+| Kumbukumbu za Zeek | [Uchanganuzi wa kumbukumbu za miunganisho na DNS za Zeek](pcap-inspection/README.md#zeek) |
+| Mabaki yaliyorejeshwa ya programu au umbizo la faili | [Ukaguzi mahususi wa programu na aina ya faili](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Kuunda na Kuweka Picha ya Diski
 
 
