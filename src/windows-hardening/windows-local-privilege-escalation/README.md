@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > Αν η υπηρεσία δεν επιτρέπει σε έναν κανονικό χρήστη να την επανεκκινήσει, ελέγξτε αν ξεκινά αυτόματα κατά την εκκίνηση, αν διαθέτει ενέργεια αποτυχίας που την εκκινεί ξανά ή αν μπορεί να ενεργοποιηθεί έμμεσα από την εφαρμογή που τη χρησιμοποιεί.
 
+Ένα εγγράψιμο εκτελέσιμο αρχείο υπηρεσίας μπορεί να παραμένει κλειδωμένο από τη διεργασία που το εκτελεί. Αν μια υπηρεσία **.NET Framework** έχει ένα εγγράψιμο παρακείμενο `<service>.exe.config`, μια κακοσχηματισμένη διαμόρφωση μπορεί να κάνει το CLR να αποτύχει κατά την επόμενη επανεκκίνηση, απελευθερώνοντας το εκτελέσιμο αρχείο πριν εκτελεστεί η `Main()`. Μόλις τερματιστεί η διεργασία, το δυαδικό αρχείο μπορεί να αντικατασταθεί· η εκτέλεση εξακολουθεί να εξαρτάται από την επόμενη εκκίνηση της υπηρεσίας. Αυτή είναι μια εναλλακτική στην [παραβίαση μέσω διαμόρφωσης του AppDomainManager](dll-hijacking/index.html), η οποία χρησιμοποιεί το εγγράψιμο αρχείο διαμόρφωσης χωρίς να αντικαθιστά το εκτελέσιμο αρχείο. Η αντικατάσταση του δυαδικού αρχείου απαιτεί επίσης δικαίωμα εγγραφής στο εκτελέσιμο αρχείο, ενώ ένα διαχειριζόμενο αρχείο αντικατάστασης χρειάζεται έγκυρη διαμόρφωση για να εκκινηθεί.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Δικαιώματα τροποποίησης μητρώου υπηρεσιών
 
 Θα πρέπει να ελέγξετε αν μπορείτε να τροποποιήσετε κάποιο κλειδί μητρώου υπηρεσίας.\
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Κλιμάκωση προνομίων μέσω διαγραφής φακέλου του Windows Installer της Microsoft](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Κέντρο απόκρισης ασφαλείας της Microsoft - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall: Ανατρέχοντας τα βήματά σας μέχρι το NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Συμβουλευτικό δελτίο κλιμάκωσης προνομίων μέσω των μετατοπίσεων κοινόχρηστης μνήμης στις υπηρεσίες MIDI των Windows](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - Συμβουλευτική για κλιμάκωση προνομίων μέσω μετατοπίσεων κοινόχρηστης μνήμης στις υπηρεσίες MIDI των Windows](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB: Eloquia - αντικατάσταση κλειδωμένου εκτελέσιμου αρχείου υπηρεσίας .NET](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
