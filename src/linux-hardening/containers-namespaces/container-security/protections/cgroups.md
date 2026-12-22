@@ -16,6 +16,8 @@ Linux **групи керування** — це механізм ядра, як
 
 Ця відмінність важлива, оскільки деякі найвідоміші історії про вихід із контейнерів, як-от зловживання **`release_agent`** у cgroup v1, безпосередньо пов’язані зі старою поведінкою cgroups. Читач, який натрапив на опис експлойту cgroup у блозі й бездумно застосовує його до сучасної системи, що використовує лише cgroup v2, найімовірніше неправильно зрозуміє, що саме можливо в цільовій системі.
 
+Щодо зловживання входом у простір імен cgroup v2 із використанням успадкованого дескриптора міграції див. [простір імен cgroup](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
+
 ## <span class="translation-source-anchor" id="inspection"></span>Перевірка
 
 Найшвидший спосіб з’ясувати, де саме перебуває ваша поточна оболонка:
@@ -273,10 +275,11 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 Важливо розрізняти: **наявність cgroup** зазвичай є типовою, тоді як **корисні обмеження ресурсів** часто є необов’язковими, якщо їх явно не налаштовано.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Розуміння виходу контейнерів Docker за межі ізоляції](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Вихід із привілейованого контейнера — release_agent у групах керування](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Нова вразливість Linux CVE-2022-0492, що впливає на cgroups: чи можуть контейнери вийти за межі ізоляції?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Нова вразливість Linux CVE-2022-0492, що впливає на cgroups: чи можуть контейнери втекти?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
