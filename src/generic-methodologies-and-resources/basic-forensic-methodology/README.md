@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>증거 유형별 선택
+
+책 탐색 메뉴에서 **디지털 포렌식** 섹션을 이용하거나, 이미 보유한 증거에 맞는 시작 지점을 선택하세요. 아래 섹션에서는 플랫폼별 아티팩트 및 악성코드 분석으로도 이동할 수 있습니다.
+
+| 증거 또는 작업 | 여기서 시작 |
+| --- | --- |
+| 확보할 장치 또는 디스크 이미지 | [이미지 확보 및 검증](image-acquisition-and-mount.md#acquisition) |
+| 조사를 위해 마운트할 이미지 | [이미지 마운트 및 악성 파일 시스템 처리](image-acquisition-and-mount.md#mount) |
+| 메모리 이미지 | [메모리 덤프 분석 및 Volatility](memory-dump-analysis/README.md#volatility) |
+| 소형 크래시 덤프 | [미니덤프 크래시 보고서 검사](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| 네트워크 캡처 | [PCAP 검사 및 정보 추출](pcap-inspection/README.md#extract-information) |
+| Zeek 로그 | [Zeek 연결 및 DNS 로그 분석](pcap-inspection/README.md#zeek) |
+| 복구된 애플리케이션 또는 파일 형식 아티팩트 | [소프트웨어 및 파일 유형별 검사](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>이미지 생성 및 마운트
 
 
