@@ -16,6 +16,8 @@ Linux の**コントロールグループ**は、プロセスをまとめて、�
 
 この違いが重要なのは、cgroup v1 の **`release_agent`** の悪用など、よく知られたコンテナ脱出事例の一部が、古い cgroup の挙動に特有のものだからです。ブログで cgroup のエクスプロイトを見つけ、それを cgroup v2 のみを使用する最新システムに無批判に適用する読者は、対象システムで実際に何が可能なのかを誤解するおそれがあります。
 
+継承された移行記述子を伴う cgroup v2 の名前空間への侵入の悪用については、[cgroup 名前空間](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors)を参照してください。
+
 ## <span class="translation-source-anchor" id="inspection"></span>確認
 
 現在のシェルがどこに属しているかを手早く確認するには、次のコマンドを実行します。
@@ -56,7 +58,7 @@ cat /sys/fs/cgroup/pids.max 2>/dev/null
 
 これらの例は、ランタイムのフラグとカーネルのファイルインターフェースの関係を理解するのに役立ちます。ランタイムが魔法のようにルールを適用しているわけではありません。関連する cgroup 設定を書き込み、その後、カーネルがプロセスツリーに対してルールを適用します。
 
-## <span class="translation-source-anchor" id="runtime-の使用方法"></span><span class="translation-source-anchor" id="runtime-usage"></span>ランタイムでの利用
+## <span class="translation-source-anchor" id="runtime-usage"></span>ランタイムでの利用
 
 Docker、Podman、containerd、CRI-O はいずれも、通常の動作の一環として cgroup を利用します。違いは通常、cgroup を使うかどうかではなく、**どのようなデフォルトを選ぶか**、**systemd とどのように連携するか**、**rootless の委譲がどのように機能するか**、そして**設定のどの程度をエンジンレベルとオーケストレーションレベルのどちらで制御するか**にあります。
 
@@ -68,7 +70,7 @@ cgroup に関する古典的なセキュリティ上の問題は、書き込み�
 
 `release_agent`が利用できない場合でも、cgroup の設定ミスは依然として問題になります。デバイスへのアクセスを過度に許可すると、コンテナからホストデバイスにアクセスできるようになる場合があります。メモリ制限や PID 制限がないと、単純なコード実行がホストの DoS につながる可能性があります。rootless 環境での cgroup 委譲が不十分な場合も、実際にはランタイムが制限を適用できていないにもかかわらず、制限が存在すると防御側が思い込むおそれがあります。
 
-### <span class="translation-source-anchor" id="release_agent-の背景"></span><span class="translation-source-anchor" id="release_agent-background"></span>`release_agent`の概要
+### <span class="translation-source-anchor" id="release_agent-background"></span>`release_agent`の概要
 
 `release_agent`の手法が適用されるのは**cgroup v1**のみです。基本的な仕組みは、cgroup 内の最後のプロセスが終了し、`notify_on_release=1`が設定されていると、カーネルが`release_agent`に保存されたパスのプログラムを実行するというものです。この実行は**ホストの初期名前空間**で行われるため、書き込み可能な`release_agent`がコンテナ脱出の手段になります。
 
@@ -103,7 +105,7 @@ cat /o
 
 このPoCはペイロードのパスを`release_agent`に書き込み、cgroupの解放をトリガーし、その後ホスト上で生成された出力ファイルを読み戻します。
 
-### <span class="translation-source-anchor" id="読みやすい手順"></span><span class="translation-source-anchor" id="readable-walk-through"></span>手順を追った解説
+### <span class="translation-source-anchor" id="readable-walk-through"></span>手順を追った解説
 
 同じ仕組みを手順に分けると、より理解しやすくなります。<sup>[[1]](#references)</sup>
 
@@ -143,7 +145,7 @@ cat /output
 
 その結果、ホストの root 権限でホスト側においてペイロードが実行されます。実際のエクスプロイトでは、通常、ペイロードは証明用ファイルを書き込むか、リバースシェルを起動するか、ホストの状態を変更します。
 
-### <span class="translation-source-anchor" id="procpidroot-を使用した-relative-path-variant"></span><span class="translation-source-anchor" id="relative-path-variant-using-procpidroot"></span>`/proc/<pid>/root`を使った相対パスの亜種
+### <span class="translation-source-anchor" id="relative-path-variant-using-procpidroot"></span>`/proc/<pid>/root`を使った相対パスの亜種
 
 環境によっては、コンテナのファイルシステムへのホスト側のパスが分かりにくかったり、ストレージドライバーによって隠されていたりします。その場合、ペイロードのパスは`/proc/<pid>/root/...`を介して指定できます。ここで`<pid>`は、現在のコンテナ内のプロセスに属するホスト PID です。これが相対パスを総当たりする亜種の基礎です。<sup>[[2]](#references)</sup>
 
@@ -243,7 +245,7 @@ cat /sys/fs/cgroup/cpu.max 2>/dev/null
 
 これらのコマンドを使えば、ワークロードに fork bomb を実行したり、メモリを大量消費したり、書き込み可能なレガシー cgroup インターフェースを悪用したりできる余地があるかどうかを素早く確認できます。
 
-## <span class="translation-source-anchor" id="チェック"></span><span class="translation-source-anchor" id="checks"></span>確認項目
+## <span class="translation-source-anchor" id="checks"></span>確認項目
 
 対象を調査する際、cgroup の確認は、どの cgroup モデルが使われているか、コンテナから書き込み可能なコントローラーパスが見えるか、また`release_agent`のような古い脱出手段がそもそも関係するかを把握するために行います。
 
@@ -273,10 +275,11 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 重要な違いは、**cgroupの存在**は通常デフォルトである一方、**有用なリソース制約**は明示的に設定しない限り、しばしば任意であるという点です。
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Dockerコンテナエスケープの理解](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [特権コンテナのエスケープ - Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [cgroupに影響する新たなLinux脆弱性CVE-2022-0492：コンテナはエスケープできるのか？](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Cgroupsに影響する新たなLinuxの脆弱性CVE-2022-0492：コンテナは脱出できるのか？](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -99,6 +99,26 @@ readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 ```
 
+### <span class="translation-source-anchor" id="inherited-cgroup-v2-migration-descriptors"></span>継承された cgroup v2 移行用ファイル記述子
+
+**より高い権限を持つプロセスが開いた、書き込み可能な `cgroup.procs` ファイル記述子**は、資格情報が変更された後も移行権限を保持することがあります。プライベートな cgroup 名前空間を作成しても、そのファイル記述子は無効になりません。管理者が `nsenter --join-cgroup` を使って攻撃者が制御する名前空間に入り、そこでプログラムを実行する場合は、この点を確認してください。`nsenter -C`とは異なり、`--join-cgroup`は新しいプロセスをターゲットの cgroup にも移動させます。パッチ未適用の util-linux では、特権を持つ状態で開かれたそのファイル記述子は、資格情報を落としてターゲットプログラムを実行した後も引き続き利用できることがあります。カーネルは、書き込み側の現在の UID だけでなく、そのファイル記述子に保存されたオープナーの資格情報を使って移行をチェックします。<sup>[[3]](#references)[[4]](#references)</sup>
+
+実行されたプログラムから、まず継承されたファイルディスクリプターを探し、次に**書き込み側の PID 名前空間で見える使い捨て PID**を指定して試します。既存のファイルディスクリプターに書き込みます。`/proc/self/fd/N`または cgroup パスを開き直すと、現在の資格情報が使われるため、継承されたファイルディスクリプターなら機能する場合でも失敗することがあります。<sup>[[3]](#references)</sup>
+
+```bash
+for fd in /proc/$$/fd/*; do
+  case "$(readlink "$fd" 2>/dev/null)" in
+    */cgroup.procs) printf '%s -> %s\n' "${fd##*/}" "$(readlink "$fd")" ;;
+  esac
+done
+# Set FD to an inherited writable cgroup.procs descriptor and PID to a test process.
+python3 -c 'import os,sys; os.write(int(sys.argv[1]), (sys.argv[2]+"\n").encode())' "$FD" "$PID"
+```
+
+対象が現在の PID 名前空間の外にある場合は、ホスト側のプロセスがファイルディスクリプターを受け取り（たとえば`SCM_RIGHTS`経由で）、ホストから見える PID を指定する必要があります。移行に成功すると、ホストプロセスが移行先 cgroup のリソース制御またはフリーザー制御下に置かれることがありますが、これはホストコードの実行でも、自律的な権限昇格でも**ありません**。これには、特権を持つオペレーターがファイルディスクリプターを漏らすヘルパーを実行する必要があります。<sup>[[3]](#references)</sup>
+
+`nsdelegate`を有効にすると、cgroup v2 はその名前空間内からの cgroup 名前空間境界を越えた移行を拒否します。実証された境界越えの効果には、ホスト側の中継が必要です。<sup>[[2]](#references)[[3]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="full-example-shared-cgroup-namespace--writable-cgroup-v1"></span>具体例：cgroup名前空間の共有と書き込み可能なcgroup v1
 
 cgroup名前空間だけでは、通常、脱出には不十分です。実際に権限昇格が起きるのは、ホストの情報を明らかにするcgroupパスと、書き込み可能なcgroup v1インターフェースが組み合わさった場合です。
@@ -135,9 +155,12 @@ mount | grep cgroup
 
 cgroup名前空間は、主要な脱出防止メカニズムではなく、可視性を強化する層として扱うべきです。ホストのcgroup構造を不必要に公開すると、攻撃者にとって偵察上の価値が生まれます。
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [cgroup_namespaces(7) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
 - [2] [Control Group v2 — Linuxカーネルドキュメント](https://docs.kernel.org/admin-guide/cgroup-v2.html)
-
+- [3] [nsenter --join-cgroup は root の cgroup 移行権限を漏らす](https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj)
+- [4] [nsenter: 権限漏えいを防ぐため、参加後に cgroup.procs の fd を閉じる](https://github.com/util-linux/util-linux/commit/286dd3ff41526b582ef48830de239dffbaa61f90)
 {{#include ../../../../../banners/hacktricks-training.md}}
