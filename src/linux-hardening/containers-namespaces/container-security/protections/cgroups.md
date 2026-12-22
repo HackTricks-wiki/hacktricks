@@ -16,6 +16,8 @@ Kuna miundo miwili mikuu ya cgroup inayotumika. **cgroup v1** hutoa safu nyingi 
 
 Tofauti hii ni muhimu kwa sababu baadhi ya visa maarufu zaidi vya kutoroka kontena, kama vile matumizi mabaya ya **`release_agent`** katika cgroup v1, vinahusiana hasa na tabia ya zamani ya cgroup. Msomaji anayeona unyonyaji wa udhaifu wa cgroup kwenye blogu kisha kuutumia bila kufikiri kwenye mfumo wa kisasa unaotumia cgroup v2 pekee, huenda asielewe ni nini hasa kinachowezekana kwenye mfumo lengwa.
 
+Kwa matumizi mabaya ya kuingia kwenye namespace ya cgroup v2 yanayohusisha descriptor ya uhamishaji iliyorithiwa, tazama [namespace ya cgroup](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
+
 ## <span class="translation-source-anchor" id="inspection"></span>Ukaguzi
 
 Njia ya haraka zaidi ya kuona mahali shell yako ya sasa ilipo ni:
@@ -37,7 +39,7 @@ cat /sys/fs/cgroup/cgroup.subtree_control
 
 Faili hizi huonyesha vidhibiti vilivyopo na vile vilivyokabidhiwa kwa cgroup za watoto. Muundo huu wa ukabidhi ni muhimu katika mazingira yasiyo ya root na yanayosimamiwa na systemd, ambamo runtime inaweza kudhibiti tu sehemu ya utendaji wa cgroup ambayo safu ya mzazi imekabidhi kwa kweli.
 
-## <span class="translation-source-anchor" id="maabara"></span><span class="translation-source-anchor" id="lab"></span>Jaribio la maabara
+## <span class="translation-source-anchor" id="lab"></span>Jaribio la maabara
 
 Njia moja ya kuona cgroup zikifanya kazi ni kuendesha kontena lenye kikomo cha kumbukumbu:
 
@@ -62,7 +64,7 @@ Docker, Podman, containerd na CRI-O zote hutegemea cgroup kama sehemu ya utendak
 
 Katika Kubernetes, maombi na vikomo vya rasilimali hatimaye huwa usanidi wa cgroup kwenye nodi. Njia kutoka YAML ya Pod hadi utekelezaji wa kernel hupitia kubelet, runtime ya CRI na runtime ya OCI, lakini cgroup bado ndizo utaratibu wa kernel unaotekeleza sheria hiyo hatimaye. Katika mazingira ya Incus/LXC, cgroup pia hutumika sana, hasa kwa sababu kontena za mfumo mara nyingi huonyesha mti mpana zaidi wa michakato na matarajio ya kiutendaji yanayofanana zaidi na mashine pepe.
 
-## <span class="translation-source-anchor" id="mipangilio-isiyo-sahihi-na-breakouts"></span><span class="translation-source-anchor" id="misconfigurations-and-breakouts"></span>Mipangilio Isiyo Sahihi na Kukwepa Ulinzi
+## <span class="translation-source-anchor" id="misconfigurations-and-breakouts"></span>Mipangilio Isiyo Sahihi na Kukwepa Ulinzi
 
 Suala la kawaida la usalama wa cgroup linahusu utaratibu wa **`release_agent` unaoweza kuandikwa katika cgroup v1** . Katika muundo huo, ikiwa mshambuliaji angeweza kuandika kwenye faili sahihi za cgroup, kuwezesha `notify_on_release`, na kudhibiti njia iliyohifadhiwa katika `release_agent`, kernel ingeweza kuishia kutekeleza njia iliyochaguliwa na mshambuliaji katika nafasi za majina za awali kwenye seva pangishi, cgroup ilipokuwa tupu. Ndiyo maana makala za zamani za kiufundi huzingatia sana uwezekano wa kuandika vidhibiti vya cgroup, chaguo za kupachika na masharti ya nafasi za majina/uwezo.
 
@@ -103,7 +105,7 @@ cat /o
 
 PoC hii huandika njia ya payload kwenye `release_agent`, huwasha uachiliwaji wa cgroup, kisha husoma faili ya matokeo iliyozalishwa kwenye mfumo mwenyeji.
 
-### <span class="translation-source-anchor" id="maelezo-ya-hatua-kwa-hatua"></span><span class="translation-source-anchor" id="readable-walk-through"></span>Mwongozo Rahisi Kueleweka
+### <span class="translation-source-anchor" id="readable-walk-through"></span>Mwongozo Rahisi Kueleweka
 
 Wazo hilohilo ni rahisi kuelewa zaidi likigawanywa katika hatua.<sup>[[1]](#references)</sup>
 
@@ -262,7 +264,7 @@ Mambo ya kuzingatia hapa:
 
 Ukigundua **cgroup v1**, vipandikizi vya vidhibiti vinavyoweza kuandikwa, na kontena ambalo pia lina uwezo mkubwa au ulinzi dhaifu wa seccomp/AppArmor, mchanganyiko huo unahitaji kuzingatiwa kwa makini. Mara nyingi cgroups huchukuliwa kama mada isiyosisimua ya usimamizi wa rasilimali, lakini kihistoria zimekuwa sehemu ya baadhi ya minyororo yenye mafunzo muhimu zaidi ya kutoroka kutoka kwenye kontena, hasa kwa sababu mpaka kati ya "udhibiti wa rasilimali" na "ushawishi kwa seva pangishi" haukuwa wazi kila wakati kama watu walivyodhani.
 
-## <span class="translation-source-anchor" id="default-za-runtime"></span><span class="translation-source-anchor" id="runtime-defaults"></span>Mipangilio Chaguomsingi ya Mazingira ya Uendeshaji
+## <span class="translation-source-anchor" id="runtime-defaults"></span>Mipangilio Chaguomsingi ya Mazingira ya Uendeshaji
 
 | Mazingira ya uendeshaji / mfumo | Hali chaguomsingi | Tabia chaguomsingi | Njia za kawaida za kudhoofisha mwenyewe |
 | --- | --- | --- | --- |
@@ -273,10 +275,11 @@ Ukigundua **cgroup v1**, vipandikizi vya vidhibiti vinavyoweza kuandikwa, na kon
 
 Tofauti muhimu ni kwamba **uwepo wa cgroup** kwa kawaida huwa chaguomsingi, ilhali **vizuizi muhimu vya rasilimali** mara nyingi ni vya hiari isipokuwa visanidiwe waziwazi.
 
-## <span class="translation-source-anchor" id="marejeo"></span><span class="translation-source-anchor" id="references"></span>Marejeleo
+
+
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kuelewa jinsi ya kutoroka kutoka kwenye kontena la Docker](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Kutoroka kutoka kwenye kontena lenye upendeleo - release_agent ya Control Groups](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Dosari mpya ya Linux CVE-2022-0492 inayoathiri cgroups: Je, kontena zinaweza kutoroka?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Udhaifu Mpya wa Linux CVE-2022-0492 Unaoiathiri Cgroups: Je, Kontena Zinaweza Kutoroka?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
