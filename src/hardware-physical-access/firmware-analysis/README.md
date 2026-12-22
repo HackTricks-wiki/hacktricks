@@ -216,6 +216,25 @@ Los archivos estarán en el directorio «`squashfs-root`» después.
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Reempaquetar un rootfs SquashFS dentro de una imagen flash sin procesar
+
+Para modificar un sistema de archivos raíz SquashFS en un volcado flash sin procesar, obtén el inicio y la longitud de la partición de la tabla de particiones del dispositivo y extrae únicamente esa región. En el volcado documentado de 128 MiB del Contra Pocket Player, el rootfs comienza en el LBA 32768 y ocupa 133120 sectores de 512 bytes (65 MiB). Reconstrúyelo con la compresión gzip original y un tamaño de bloque de 131072 bytes. Comprueba que el resultado quepa en la partición antes de escribirlo en una copia del volcado completo. La escritura final con RockUSB depende del dispositivo; este flujo de trabajo no elude las comprobaciones de firma del firmware en otros dispositivos.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Usa un sistema de archivos que distinga mayúsculas de minúsculas para extraer y reempaquetar. Este rootfs contiene enlaces simbólicos tanto a `libMali.so` como a `libmali.so`. En un volumen de macOS que no distingue mayúsculas de minúsculas, `unsquashfs` no puede crear ambos; la ausencia de uno de los enlaces puede impedir que RetroArch se inicie después de volver a flashear. Comprueba que ambos enlaces hayan sobrevivido a la extracción antes de reconstruir la imagen.<sup>[[20]](#references)</sup>
+
+Para interpretar la tabla de particiones, consulta [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table). Para obtener contexto sobre la verificación de firmas, consulta [Integridad del firmware](firmware-integrity.md).
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Reconstrucción de sistemas de archivos raíz integrados divididos
 
 Si un volcado sin procesar de eMMC/SSD contiene un encabezado de sistema de archivos válido, pero sus desplazamientos de metadatos se extienden más allá de la partición nominal, no lo clasifique inmediatamente como dañado. El código de arranque integrado puede ensamblar el dispositivo raíz real a partir de varios rangos físicos con Device Mapper, por lo que extraer una sola partición GPT solo produce el primer segmento.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ Esto convierte el «firmware cifrado» en un problema más general: **recuperar 
 - [17] [Escenarios y payloads de dispositivos nativos de IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [Guía de firmware y gemelos corregidos de IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [Script selector de compilación de IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Hackear la consola portátil My Arcade Contra - Parte II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
