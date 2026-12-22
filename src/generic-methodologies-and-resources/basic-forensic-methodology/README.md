@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## Choose by evidence type
+
+Use the **Digital Forensics** section in the book navigation, or choose an entry point for the evidence you already have. The sections below also link to platform-specific artifacts and malware analysis.
+
+| Evidence or task | Start here |
+| --- | --- |
+| Device or disk image to acquire | [Image acquisition and verification](image-acquisition-and-mount.md#acquisition) |
+| Image to mount for examination | [Mounting images and handling hostile filesystems](image-acquisition-and-mount.md#mount) |
+| Memory image | [Memory dump analysis and Volatility](memory-dump-analysis/README.md#volatility) |
+| Small crash dump | [Minidump crash-report inspection](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| Network capture | [PCAP inspection and information extraction](pcap-inspection/README.md#extract-information) |
+| Zeek logs | [Zeek connection and DNS log analysis](pcap-inspection/README.md#zeek) |
+| Recovered application or file-format artifact | [Software- and file-type-specific inspection](specific-software-file-type-tricks/README.md) |
+
 ## Creating and Mounting an Image
 
 
