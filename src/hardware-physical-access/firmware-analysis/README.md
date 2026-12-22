@@ -216,6 +216,25 @@ $ dd if=DIR850L_REVB.bin bs=1 skip=1704084 of=dir.squashfs
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>रॉ फ्लैश इमेज के भीतर SquashFS rootfs को दोबारा पैक करना
+
+रॉ फ्लैश डंप में SquashFS रूट फ़ाइल सिस्टम को संशोधित करने के लिए, लक्ष्य डिवाइस की पार्टीशन टेबल से पार्टीशन का प्रारंभ और लंबाई प्राप्त करें, फिर केवल उसी क्षेत्र को निकालें। दस्तावेज़ीकृत 128-MiB Contra Pocket Player डंप में, rootfs LBA 32768 से शुरू होता है और 133120 512-बाइट सेक्टर (65 MiB) तक फैला है। इसे मूल gzip कम्प्रेशन और 131072-बाइट ब्लॉक आकार के साथ फिर से बनाएँ। पूरे डंप की कॉपी में लिखने से पहले जाँच लें कि परिणाम पार्टीशन में समा रहा है। अंतिम RockUSB लेखन डिवाइस-विशिष्ट है; यह कार्यप्रवाह अन्य डिवाइसों पर फ़र्मवेयर-हस्ताक्षर जाँचों को दरकिनार नहीं करता।<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+निकालने और दोबारा पैक करने के लिए केस-सेंसिटिव फ़ाइल सिस्टम का उपयोग करें। इस rootfs में `libMali.so` और `libmali.so` दोनों सिमलिंक मौजूद हैं। केस-इनसेंसिटिव macOS वॉल्यूम पर, `unsquashfs` दोनों नहीं बना सकता; ग़ायब लिंक रीफ़्लैश करने के बाद RetroArch को लॉन्च होने से रोक सकता है। इमेज को दोबारा बनाने से पहले जाँच लें कि निकालने के बाद दोनों लिंक मौजूद हैं।<sup>[[20]](#references)</sup>
+
+पार्टीशन टेबल की व्याख्या के लिए [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table) देखें। हस्ताक्षर-सत्यापन के संदर्भ के लिए [फ़र्मवेयर इंटेग्रिटी](firmware-integrity.md) देखें।
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>विभाजित एम्बेडेड रूट फ़ाइल सिस्टम का पुनर्निर्माण
 
 यदि किसी रॉ eMMC/SSD डंप में वैध फ़ाइल सिस्टम हेडर हो, लेकिन उसके मेटाडेटा ऑफ़सेट नाममात्र पार्टीशन की सीमा से आगे तक हों, तो उसे तुरंत दूषित न मानें। एम्बेडेड बूट कोड Device Mapper की मदद से कई भौतिक रेंजों से वास्तविक रूट डिवाइस बना सकता है, इसलिए GPT के एक पार्टीशन को carve करने पर केवल पहला खंड मिलता है।<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ TOKEN=$(vault operator generate-root -decode="$(printf '%s\n' "$FINAL" | awk '/R
 - [17] [IoTPwnBench नेटिव डिवाइस परिदृश्य और पेलोड](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [IoTPwnBench संशोधित ट्विन और फ़र्मवेयर बनाने की मार्गदर्शिका](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [IoTPwnBench बिल्ड चयनकर्ता स्क्रिप्ट](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [माय आर्केड कॉन्ट्रा पॉकेट प्लेयर को हैक करना - भाग II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
