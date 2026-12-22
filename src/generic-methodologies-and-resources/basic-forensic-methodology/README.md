@@ -2,6 +2,20 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>साक्ष्य के प्रकार के अनुसार चुनें
+
+पुस्तक के नेविगेशन में **डिजिटल फोरेंसिक्स** अनुभाग का उपयोग करें, या आपके पास पहले से मौजूद साक्ष्य के लिए शुरुआती बिंदु चुनें। नीचे दिए गए अनुभागों में प्लेटफ़ॉर्म-विशिष्ट आर्टिफ़ैक्ट और मैलवेयर विश्लेषण के लिंक भी हैं।
+
+| साक्ष्य या कार्य | यहाँ से शुरू करें |
+| --- | --- |
+| अधिग्रहित करने के लिए डिवाइस या डिस्क इमेज | [इमेज अधिग्रहण और सत्यापन](image-acquisition-and-mount.md#acquisition) |
+| जाँच के लिए माउंट की जाने वाली इमेज | [इमेज माउंट करना और संदिग्ध फ़ाइल सिस्टम को संभालना](image-acquisition-and-mount.md#mount) |
+| मेमोरी इमेज | [मेमोरी डंप विश्लेषण और Volatility](memory-dump-analysis/README.md#volatility) |
+| छोटा क्रैश डंप | [मिनी-डंप क्रैश रिपोर्ट का निरीक्षण](memory-dump-analysis/README.md#mini-dump-crash-report) |
+| नेटवर्क कैप्चर | [PCAP का निरीक्षण और जानकारी निकालना](pcap-inspection/README.md#extract-information) |
+| Zeek लॉग | [Zeek कनेक्शन और DNS लॉग विश्लेषण](pcap-inspection/README.md#zeek) |
+| पुनर्प्राप्त एप्लिकेशन या फ़ाइल-फ़ॉर्मैट आर्टिफ़ैक्ट | [सॉफ़्टवेयर और फ़ाइल प्रकार के अनुसार विशिष्ट निरीक्षण](specific-software-file-type-tricks/README.md) |
+
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>इमेज बनाना और माउंट करना
 
 
