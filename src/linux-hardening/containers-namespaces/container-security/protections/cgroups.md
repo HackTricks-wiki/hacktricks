@@ -16,6 +16,8 @@ Esistono due principali modelli di cgroup. **cgroup v1** espone più gerarchie d
 
 La differenza è importante perché alcune delle più note storie di evasione dai container, come gli abusi di **`release_agent`** in cgroup v1, sono strettamente legate al comportamento dei cgroup meno recenti. Chi legge di un exploit cgroup su un blog e lo applica senza pensarci a un sistema moderno che usa solo cgroup v2 probabilmente fraintenderà ciò che è davvero possibile sul sistema bersaglio.
 
+Per l’abuso dell’ingresso in uno spazio dei nomi cgroup v2 che coinvolge un descrittore di migrazione ereditato, consulta [spazio dei nomi cgroup](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
+
 ## <span class="translation-source-anchor" id="inspection"></span>Ispezione
 
 Il modo più rapido per vedere in quale posizione si trova la shell corrente è:
@@ -273,10 +275,11 @@ Se rilevi **cgroup v1**, mount dei controller scrivibili e un container che disp
 
 La distinzione importante è che **l'esistenza dei cgroup** è solitamente predefinita, mentre i **vincoli utili sulle risorse** sono spesso facoltativi, a meno che non vengano configurati esplicitamente.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Capire le evasioni dai container Docker](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Evasione da un container privilegiato - release_agent dei gruppi di controllo](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
 - [3] [Nuova vulnerabilità Linux CVE-2022-0492 che interessa i cgroup: i container possono evadere?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
 {{#include ../../../../banners/hacktricks-training.md}}

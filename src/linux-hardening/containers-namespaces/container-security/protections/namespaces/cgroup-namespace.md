@@ -1,105 +1,142 @@
-# cgroup Namespace
+# <span class="translation-source-anchor" id="cgroup-namespace"></span>Namespace cgroup
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Panoramica
+## <span class="translation-source-anchor" id="overview"></span>Panoramica
 
-Il cgroup namespace non sostituisce i cgroup e non applica direttamente limiti alle risorse. Modifica invece **il modo in cui la gerarchia dei cgroup appare** al processo. In altre parole, virtualizza le informazioni visibili relative al percorso dei cgroup, in modo che il workload visualizzi una prospettiva limitata al container anziché l'intera gerarchia dell'host.
+Il namespace cgroup non sostituisce i cgroup e non applica di per sé limiti alle risorse. Modifica invece **il modo in cui appare la gerarchia dei cgroup** al processo. In altre parole, virtualizza le informazioni visibili sui percorsi dei cgroup, così che il carico di lavoro veda una vista circoscritta al container anziché l'intera gerarchia dell'host.
 
-Si tratta principalmente di una funzionalità di visibilità e riduzione delle informazioni. Contribuisce a far apparire l'ambiente autonomo e rivela meno informazioni sulla struttura dei cgroup dell'host. Può sembrare un aspetto marginale, ma è comunque importante perché una visibilità non necessaria sulla struttura dell'host può agevolare la ricognizione e semplificare le exploit chain dipendenti dall'ambiente.
+Si tratta soprattutto di una funzionalità di visibilità e riduzione delle informazioni. Contribuisce a far apparire l'ambiente autonomo e rivela meno dettagli sulla struttura dei cgroup dell'host. Può sembrare un aspetto di poco conto, ma è comunque importante: la visibilità non necessaria della struttura dell'host può agevolare la ricognizione e semplificare catene di exploit dipendenti dall'ambiente.
 
-## Funzionamento
+## <span class="translation-source-anchor" id="operation"></span>Operazione
 
-Senza un cgroup namespace privato, un processo può visualizzare percorsi dei cgroup relativi all'host, esponendo una parte della gerarchia della macchina maggiore di quella utile. Con un cgroup namespace privato, `/proc/self/cgroup` e le osservazioni correlate diventano più localizzate alla vista del container. Questo è particolarmente utile nei moderni runtime stack che vogliono offrire al workload un ambiente più pulito e che riveli meno informazioni sull'host.
+Senza un namespace cgroup privato, un processo può vedere percorsi cgroup relativi all'host, che espongono una porzione della gerarchia della macchina più ampia del necessario. Con un namespace cgroup privato, `/proc/self/cgroup` e le osservazioni correlate risultano più circoscritti alla vista del container. È particolarmente utile nei moderni stack di runtime che vogliono offrire al carico di lavoro un ambiente più pulito e che riveli meno informazioni sull'host.
 
-La virtualizzazione influisce anche su `/proc/<pid>/mountinfo`, non solo su `/proc/<pid>/cgroup`. Quando leggi un altro processo da una prospettiva di cgroup namespace diversa, i percorsi esterni alla root del tuo namespace vengono mostrati con componenti iniziali `../`, fornendo un indizio utile del fatto che stai osservando al di sopra del tuo sottoalbero delegato. Un dettaglio utile per i lab e il post-exploitation è che un cgroup namespace appena creato spesso necessita di un **cgroupfs remount dall'interno di quel namespace** prima che `mountinfo` rifletta correttamente la nuova root. In caso contrario, potresti continuare a vedere una mount root come `/..`, il che significa che la mount ereditata sta ancora esponendo una vista con root su un antenato, anche se il namespace stesso è già cambiato.<sup>[[1]](#references)</sup>
+La virtualizzazione interessa anche `/proc/<pid>/mountinfo`, non solo `/proc/<pid>/cgroup`. Quando leggi un altro processo da una prospettiva di namespace cgroup diversa, i percorsi esterni alla radice del tuo namespace vengono mostrati con componenti `../` iniziali: un indizio utile del fatto che stai osservando un livello superiore al tuo sottoalbero delegato. Un'importante precisazione per i laboratori e le attività successive alla compromissione: un namespace cgroup appena creato spesso richiede un **remount di cgroupfs dall'interno del namespace** prima che `mountinfo` rifletta correttamente la nuova radice. Altrimenti potresti vedere ancora una radice di mount come `/..`, il che significa che il mount ereditato continua a esporre una vista con radice in un antenato, anche se il namespace stesso è già cambiato.<sup>[[1]](#references)</sup>
 
-## Lab
+## <span class="translation-source-anchor" id="lab"></span>Laboratorio
 
-Puoi ispezionare un cgroup namespace con:
+Puoi esaminare un namespace cgroup con:
+
 ```bash
 sudo unshare --cgroup --mount --fork bash
 cat /proc/self/cgroup
 cat /proc/self/mountinfo | grep cgroup
 ls -l /proc/self/ns/cgroup
 ```
-Se vuoi che `mountinfo` mostri più chiaramente la nuova root del cgroup namespace, rimonta il filesystem cgroup dall'interno del nuovo namespace e confronta di nuovo:
+
+Se vuoi che `mountinfo` mostri più chiaramente la nuova radice del namespace cgroup, rimonta il filesystem cgroup dall'interno del nuovo namespace e confronta di nuovo:
+
 ```bash
 mount --make-rslave /
 umount /sys/fs/cgroup 2>/dev/null
 mount -t cgroup2 none /sys/fs/cgroup 2>/dev/null
 cat /proc/self/mountinfo | grep cgroup
 ```
-E confronta il comportamento a runtime con:
+
+E confronta il comportamento del runtime con:
+
 ```bash
 docker run --rm debian:stable-slim cat /proc/self/cgroup
 docker run --rm --cgroupns=host debian:stable-slim cat /proc/self/cgroup
 ```
-La modifica riguarda soprattutto ciò che il processo può vedere, non l'esistenza o meno dell'enforcement dei cgroup.
 
-## Impatto sulla sicurezza
+La modifica riguarda soprattutto ciò che il processo può vedere, non l'esistenza o meno dell'applicazione delle regole dei cgroup.
 
-Il cgroup namespace va inteso soprattutto come un **visibility-hardening layer**. Da solo non impedirà un breakout se il container dispone di mount cgroup scrivibili, capabilities ampie o di un ambiente cgroup v1 pericoloso. Tuttavia, se il cgroup namespace dell'host è condiviso, il processo apprende maggiori dettagli sull'organizzazione del sistema e potrebbe riuscire più facilmente a mettere in relazione i cgroup path relativi all'host con altre osservazioni.
+## <span class="translation-source-anchor" id="security-impact"></span>Impatto sulla sicurezza
 
-Su **cgroup v2**, il namespace diventa leggermente più importante perché le regole di delegation sono più restrittive. Se la gerarchia è montata con `nsdelegate`, il kernel tratta i cgroup namespace come confini di delegation: i control file degli ancestor dovrebbero rimanere fuori dalla portata del delegatee, mentre le scritture alla root del namespace sono limitate a file sicuri per la delegation, come `cgroup.procs`, `cgroup.threads` e `cgroup.subtree_control`.<sup>[[2]](#references)</sup> Questo non rende comunque il namespace una primitiva di escape di per sé, ma modifica ciò che un workload compromesso può ispezionare e il punto in cui può creare in sicurezza dei sub-cgroup.
+Il namespace cgroup va inteso soprattutto come un **livello di rafforzamento della riservatezza**. Da solo non impedirà un'evasione dal container se questo dispone di mount cgroup scrivibili, capacità estese o un ambiente cgroup v1 pericoloso. Tuttavia, se il namespace cgroup dell'host è condiviso, il processo apprende di più sull'organizzazione del sistema e può riuscire più facilmente a mettere in relazione i percorsi cgroup relativi all'host con altre osservazioni.
 
-Quindi, sebbene questo namespace non sia solitamente il protagonista dei writeup sui container breakout, contribuisce comunque all'obiettivo più ampio di ridurre al minimo il leakage di informazioni sull'host e limitare la cgroup delegation.
+Con **cgroup v2**, il namespace assume un'importanza leggermente maggiore, perché le regole di delega sono più rigide. Se la gerarchia è montata con `nsdelegate`, il kernel tratta gli spazi dei nomi cgroup come confini di delega: i file di controllo degli antenati dovrebbero rimanere fuori dalla portata del delegato, e le scritture nella radice dello spazio dei nomi sono limitate ai file sicuri per la delega, come `cgroup.procs`, `cgroup.threads` e `cgroup.subtree_control`.<sup>[[2]](#references)</sup> Questo non trasforma di per sé lo spazio dei nomi in uno strumento di evasione, ma cambia ciò che un carico di lavoro compromesso può ispezionare e dove può creare in sicurezza sottogruppi cgroup.
 
-## Abuse
+Quindi, sebbene questo spazio dei nomi non sia solitamente protagonista nei resoconti sulle evasioni dai container, contribuisce comunque all'obiettivo più ampio di ridurre al minimo la fuga di informazioni dall'host e limitare la delega cgroup.
 
-Il valore immediato per l'abuse consiste soprattutto nella reconnaissance. Se il cgroup namespace dell'host è condiviso, confronta i path visibili e cerca dettagli della gerarchia che rivelino l'host:
+## <span class="translation-source-anchor" id="abuse"></span>Abuso
+
+Il vantaggio immediato per un uso improprio consiste soprattutto nella ricognizione. Se lo spazio dei nomi cgroup dell'host è condiviso, confronta i percorsi visibili e cerca dettagli della gerarchia che rivelino informazioni sull'host:
+
 ```bash
 readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 cat /proc/1/cgroup 2>/dev/null
 cat /proc/self/mountinfo | grep cgroup
 ```
-Se vengono esposti anche percorsi cgroup scrivibili, combina tale visibilità con una ricerca delle interfacce legacy pericolose:
+
+Se sono esposti anche percorsi cgroup scrivibili, combina questa visibilità con una ricerca delle pericolose interfacce legacy:
+
 ```bash
 find /sys/fs/cgroup -maxdepth 3 -name release_agent 2>/dev/null -exec ls -l {} \;
 find /sys/fs/cgroup -maxdepth 3 -writable 2>/dev/null | head -n 50
 ```
-Il namespace stesso raramente consente un escape immediato, ma spesso rende l'ambiente più facile da mappare prima di testare i primitive di abuso basati sui cgroup.
 
-Un rapido controllo della realtà del runtime aiuta anche a stabilire la priorità dell'attacco. Docker espone `--cgroupns=host|private`, mentre Podman supporta `host`, `private`, `container:<id>` e `ns:<path>`. Nello specifico di Podman, il valore predefinito è solitamente **`host` su cgroup v1** e **`private` su cgroup v2**, quindi identificare semplicemente la versione dei cgroup indica già quale configurazione del namespace è più probabile, prima ancora di ispezionare la configurazione OCI completa.
+Lo spazio dei nomi raramente consente un'evasione immediata, ma spesso rende più semplice mappare l'ambiente prima di testare primitive di abuso basate sui cgroup.
 
-### Modern v2 Recon: Si tratta di un subtree delegato?
+Anche un rapido controllo della situazione effettiva del runtime aiuta a stabilire le priorità del percorso di attacco. Docker espone `--cgroupns=host|private`, mentre Podman supporta `host`, `private`, `container:<id>` e `ns:<path>`. In particolare, per Podman l'impostazione predefinita è in genere **`host` con cgroup v1** e **`private` con cgroup v2**; quindi, identificare semplicemente la versione dei cgroup indica già quale configurazione dello spazio dei nomi è più probabile, prima ancora di esaminare l'intera configurazione OCI.
 
-Sugli host moderni, la domanda interessante spesso non riguarda `release_agent`, ma se il processo corrente si trova all'interno di un subtree **cgroup v2** delegato, con sufficiente visibilità o accesso in scrittura per creare gruppi annidati:
+### <span class="translation-source-anchor" id="modern-v2-recon-is-this-a-delegated-subtree"></span>Ricognizione moderna su v2: si tratta di un sottoalbero delegato?
+
+Sugli host moderni, la domanda interessante spesso non riguarda `release_agent`, ma se il processo corrente si trovi all'interno di un sottoalbero **cgroup v2** delegato, con sufficiente visibilità o accesso in scrittura per creare gruppi annidati:
+
 ```bash
 stat -fc %T /sys/fs/cgroup
 cat /sys/fs/cgroup/cgroup.controllers 2>/dev/null
 cat /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null
 cat /sys/fs/cgroup/cgroup.events 2>/dev/null
 ```
+
 Interpretazione utile:
 
-- `cgroup2fs` significa che ti trovi nella gerarchia unificata v2, quindi le classiche catene `release_agent` riservate alla v1 non dovrebbero essere la tua prima ipotesi.
-- `cgroup.controllers` mostra quali controller sono disponibili dal parent e quindi verso quali controller il subtree corrente potrebbe potenzialmente propagarsi nei children.
-- `cgroup.subtree_control` mostra quali controller sono effettivamente abilitati per i descendants.
-- `cgroup.events` espone `populated=0/1`, utile per monitorare se un subtree è diventato vuoto, ma **non** è una primitive per l'esecuzione di codice sull'host come `release_agent` nella v1.
+- `cgroup2fs` indica che ti trovi nella gerarchia unificata v2; quindi, le catene classiche `release_agent` riservate a v1 non dovrebbero essere la tua prima ipotesi.
+- `cgroup.controllers` mostra quali controller sono disponibili dal genitore e, di conseguenza, a quali controller il sottoalbero corrente potrebbe potenzialmente estendersi nei gruppi figli.
+- `cgroup.subtree_control` mostra quali controller sono effettivamente abilitati per i discendenti.
+- `cgroup.events` espone `populated=0/1`, utile per verificare se un sottoalbero è diventato vuoto, ma **non** è una primitiva per eseguire codice sull'host come `release_agent` in v1.
 
-Se disponi già di privilegi sufficienti per ispezionare direttamente il namespace di un altro processo, confronta le viste con:
+Se disponi già di privilegi sufficienti per ispezionare direttamente lo spazio dei nomi di un altro processo, confronta le visualizzazioni con:
+
 ```bash
 nsenter -t <pid> -C -- bash
 readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 ```
-### Esempio completo: Shared cgroup Namespace + Writable cgroup v1
 
-Il cgroup namespace da solo di solito non è sufficiente per l'escape. L'escalation pratica avviene quando i cgroup paths che rivelano l'host vengono combinati con interfacce cgroup v1 scrivibili:
+### <span class="translation-source-anchor" id="inherited-cgroup-v2-migration-descriptors"></span>Descrittori di migrazione cgroup v2 ereditati
+
+Un **descrittore di file `cgroup.procs` scrivibile, aperto da un processo con privilegi maggiori** può conservare la propria autorità di migrazione anche dopo una modifica delle credenziali; la creazione di uno spazio dei nomi cgroup privato non revoca quel descrittore. Verifica questo caso quando un amministratore entra in uno spazio dei nomi controllato da un aggressore con `nsenter --join-cgroup` e vi esegue un programma: a differenza di `nsenter -C`, `--join-cgroup` sposta anche il nuovo processo nel cgroup di destinazione. Nelle versioni non corrette di util-linux, quel descrittore aperto con privilegi elevati può rimanere disponibile anche dopo la riduzione dei privilegi e l'esecuzione del programma di destinazione. Il kernel verifica la migrazione usando le credenziali di chi ha aperto il descrittore, memorizzate insieme a esso, e non semplicemente l'UID attuale di chi scrive.<sup>[[3]](#references)[[4]](#references)</sup>
+
+Dal programma eseguito, cerca prima un descrittore ereditato, quindi prova con un **PID sacrificabile visibile nello spazio dei nomi PID del processo scrivente**. Scrivi nel descrittore esistente; riaprire `/proc/self/fd/N` o il percorso cgroup userebbe le credenziali correnti e potrebbe non riuscire anche se il descrittore ereditato funziona.<sup>[[3]](#references)</sup>
+
+```bash
+for fd in /proc/$$/fd/*; do
+  case "$(readlink "$fd" 2>/dev/null)" in
+    */cgroup.procs) printf '%s -> %s\n' "${fd##*/}" "$(readlink "$fd")" ;;
+  esac
+done
+# Set FD to an inherited writable cgroup.procs descriptor and PID to a test process.
+python3 -c 'import os,sys; os.write(int(sys.argv[1]), (sys.argv[2]+"\n").encode())' "$FD" "$PID"
+```
+
+Se la destinazione è al di fuori dello spazio dei nomi PID corrente, un processo lato host deve ricevere il descrittore (ad esempio tramite `SCM_RIGHTS`) e fornire un PID visibile dall'host. Una migrazione riuscita può assoggettare un processo host ai controlli delle risorse o del congelamento del cgroup di destinazione; **non** equivale all'esecuzione di codice sull'host né a un'escalation autonoma dei privilegi. È necessario che un operatore privilegiato invochi un helper che esponga il descrittore.<sup>[[3]](#references)</sup>
+
+Con `nsdelegate`, cgroup v2 rifiuta la migrazione oltre il confine dello spazio dei nomi cgroup dall'interno di tale spazio; per ottenere l'effetto dimostrato oltre il confine è necessario un relay lato host.<sup>[[2]](#references)[[3]](#references)</sup>
+
+### <span class="translation-source-anchor" id="full-example-shared-cgroup-namespace--writable-cgroup-v1"></span>Esempio completo: spazio dei nomi cgroup condiviso + cgroup v1 scrivibile
+
+Lo spazio dei nomi cgroup da solo di solito non basta per evadere. L'escalation pratica si verifica quando i percorsi cgroup che rivelano informazioni sull'host sono combinati con interfacce cgroup v1 scrivibili:
+
 ```bash
 cat /proc/self/cgroup
 find /sys/fs/cgroup -maxdepth 3 -name release_agent 2>/dev/null
 find /sys/fs/cgroup -maxdepth 3 -name notify_on_release 2>/dev/null | head
 ```
-Se quei file sono raggiungibili e scrivibili, passa immediatamente al flusso completo di exploitation di `release_agent` descritto in [cgroups.md](../cgroups.md). L'impatto consiste nell'esecuzione di codice sull'host dall'interno del container.
 
-Senza interfacce cgroup scrivibili, l'impatto è solitamente limitato alla ricognizione.
+Se quei file sono accessibili e scrivibili, passa subito al flusso completo di sfruttamento di `release_agent` descritto in [cgroups.md](../cgroups.md). L'impatto è l'esecuzione di codice sull'host dall'interno del container.
 
-## Verifiche
+Senza interfacce cgroup scrivibili, l'impatto è di solito limitato alla ricognizione.
 
-Lo scopo di questi comandi è verificare se il processo dispone di una vista privata del namespace cgroup o se sta apprendendo più informazioni sulla gerarchia dell'host di quante ne siano realmente necessarie.
+## <span class="translation-source-anchor" id="checks"></span>Controlli
+
+Lo scopo di questi comandi è verificare se il processo dispone di una vista privata dello spazio dei nomi cgroup o se sta raccogliendo più informazioni sulla gerarchia dell'host di quante gliene servano davvero.
+
 ```bash
 readlink /proc/self/ns/cgroup       # Namespace identifier for cgroup view
 cat /proc/self/cgroup               # Visible cgroup paths from inside the workload
@@ -108,18 +145,22 @@ stat -fc %T /sys/fs/cgroup          # cgroup2fs -> v2 unified hierarchy
 cat /sys/fs/cgroup/cgroup.controllers 2>/dev/null
 mount | grep cgroup
 ```
-Cosa è interessante qui:
 
-- Se l'identificatore del namespace corrisponde a un processo host di interesse, il cgroup namespace potrebbe essere condiviso.
-- I percorsi che rivelano l'host in `/proc/self/cgroup` o le entry con radice nell'ancestor in `mountinfo` sono utili per la reconnaissance anche quando non sono direttamente sfruttabili.
-- Se è in uso `cgroup2fs`, concentrati sulla delegation, sui controller visibili e sui subtree scrivibili invece di presumere che esistano ancora le vecchie primitive v1.
-- Se anche i mount dei cgroup sono scrivibili, la questione della visibilità diventa molto più importante.
+Cosa è interessante in questo caso:
 
-Il cgroup namespace dovrebbe essere trattato come un layer di hardening della visibilità, non come un meccanismo primario di prevenzione dell'escape. Esporre inutilmente la struttura dei cgroup dell'host aggiunge valore di reconnaissance per l'attacker.
+- Se l'identificatore dello spazio dei nomi corrisponde a quello di un processo host che ti interessa, lo spazio dei nomi cgroup potrebbe essere condiviso.
+- I percorsi che rivelano informazioni sull'host in `/proc/self/cgroup` o le voci con radice in un antenato in `mountinfo` sono utili per la ricognizione anche quando non sono direttamente sfruttabili.
+- Se è in uso `cgroup2fs`, concentrati sulla delega, sui controller visibili e sui sottoalberi scrivibili, invece di presumere che esistano ancora le vecchie primitive v1.
+- Se anche i mount cgroup sono scrivibili, la questione della visibilità diventa molto più importante.
 
-## Riferimenti
+Lo spazio dei nomi cgroup dovrebbe essere considerato un livello di rafforzamento della protezione della visibilità, non un meccanismo primario di prevenzione delle evasioni. Esporre inutilmente la struttura cgroup dell'host fornisce all'attaccante informazioni utili per la ricognizione.
 
-- [1] [cgroup_namespaces(7) — Linux manual page](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
-- [2] [Control Group v2 — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 
+
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
+
+- [1] [cgroup_namespaces(7) — pagina del manuale Linux](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
+- [2] [Control Group v2 — documentazione del kernel Linux](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+- [3] [nsenter --join-cgroup espone l'autorità di migrazione del cgroup root](https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj)
+- [4] [nsenter: chiudi il descrittore di cgroup.procs dopo l'unione per prevenire la fuga di autorità](https://github.com/util-linux/util-linux/commit/286dd3ff41526b582ef48830de239dffbaa61f90)
 {{#include ../../../../../banners/hacktricks-training.md}}
