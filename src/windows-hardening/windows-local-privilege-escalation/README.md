@@ -857,7 +857,7 @@ Invoke-PrivescCheck -Extended -Audit
 
 > If the service does not allow a normal user to restart it, check whether it starts automatically on boot, has a failure action that relaunches it, or can be triggered indirectly by the application using it.
 
-A writable EXE may still be locked while the service runs. For a **.NET Framework service** whose adjacent `<service>.exe.config` is also writable, an invalid config can make the CLR fail during the next scheduled restart, before the service reaches `Main()`. Once the process exits and releases the EXE, replace the binary and let the service start again. This is a fallback to [AppDomainManager configuration hijacking](dll-hijacking/index.html), which can run managed code without replacing the locked EXE; neither path works without write access to the relevant file and an actual service restart.<sup>[[45]](#references)</sup>
+A writable service EXE may still be locked by its running process. If a **.NET Framework service** has a writable adjacent `<service>.exe.config`, malformed configuration can make the CLR fail on the next restart, releasing the EXE before `Main()` runs. Once the process exits, the binary can be replaced; execution still depends on a subsequent service start. This is an alternative to [AppDomainManager configuration hijacking](dll-hijacking/index.html), which uses the writable config without replacing the EXE. Binary replacement also requires write access to the EXE, and a managed replacement needs a valid config to start.<sup>[[45]](#references)</sup>
 
 ### Services registry modify permissions
 
