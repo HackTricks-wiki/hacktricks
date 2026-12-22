@@ -216,6 +216,25 @@ Baadaye, faili zitakuwa kwenye saraka ya "`squashfs-root`".
 
 `$ ubidump.py <bin>`
 
+### <span class="translation-source-anchor" id="repacking-a-squashfs-rootfs-inside-a-raw-flash-image"></span>Kupakia upya mfumo wa faili wa msingi wa SquashFS ndani ya picha ghafi ya flash
+
+Ili kurekebisha mfumo wa faili wa msingi wa SquashFS katika dump ghafi ya flash, pata mwanzo na urefu wa kizigeu kutoka kwenye jedwali la vigawanyo la kifaa lengwa, kisha tenga eneo hilo pekee. Katika dump iliyorekodiwa ya Contra Pocket Player ya MiB 128, mfumo wa faili wa msingi huanzia LBA 32768 na huchukua sekta 133120 za baiti 512 (MiB 65). Ujenge upya kwa kutumia mbano wa awali wa gzip na ukubwa wa bloku wa baiti 131072. Hakikisha matokeo yanatoshea kwenye kizigeu kabla ya kuyaandika kwenye nakala ya dump nzima. Uandishi wa mwisho wa RockUSB hutegemea kifaa; mtiririko huu wa kazi haupuuzi ukaguzi wa sahihi ya programu dhibiti kwenye vifaa vingine.<sup>[[20]](#references)</sup>
+
+```bash
+dd if=nand_dump.bin of=rootfs.squashfs bs=512 skip=32768 count=133120
+unsquashfs -d rootfs/ rootfs.squashfs
+# Edit the extracted rootfs, then rebuild it.
+mksquashfs rootfs/ rootfs_new.squashfs -comp gzip -b 131072 -noappend -no-xattrs
+test "$(stat -c%s rootfs_new.squashfs)" -le 68157440 || exit 1
+cp nand_dump.bin nand_modded.bin
+dd if=rootfs_new.squashfs of=nand_modded.bin bs=512 seek=32768 conv=notrunc
+sudo rkflashtool w 0 262144 < nand_modded.bin
+```
+
+Tumia mfumo wa faili unaotofautisha herufi kubwa na ndogo kwa uchimbuaji na upakiaji upya. Mfumo huu wa faili wa msingi una viungo vya kiishara vya `libMali.so` na `libmali.so`. Kwenye hifadhi ya macOS isiyotofautisha herufi kubwa na ndogo, `unsquashfs` haiwezi kuunda vyote viwili; kiungo kinachokosekana kinaweza kuzuia RetroArch kuanzishwa baada ya kuwasha upya kwa kuandika picha. Hakikisha viungo vyote viwili vimenusurika uchimbuaji kabla ya kujenga upya picha.<sup>[[20]](#references)</sup>
+
+Kwa maelezo ya kutafsiri jedwali la vigawanyo, tazama [GPT](../../generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/#gpt-guid-partition-table). Kwa muktadha wa uthibitishaji wa sahihi, tazama [Uadilifu wa Programu Dhibiti](firmware-integrity.md).
+
 ### <span class="translation-source-anchor" id="reconstructing-split-embedded-root-filesystems"></span>Kuunda upya mifumo ya faili ya root iliyopachikwa iliyogawanywa
 
 Ikiwa nakala ghafi ya eMMC/SSD ina kichwa halali cha mfumo wa faili lakini nafasi za metadata zake zinafika nje ya sehemu ya diski inayotarajiwa, usiihitimishe mara moja kuwa imeharibika. Msimbo wa kuwasha uliopachikwa unaweza kuunda kifaa halisi cha root kutoka kwa masafa mengi halisi kwa kutumia Device Mapper, kwa hiyo kuchonga sehemu moja ya GPT hutoa tu kipande cha kwanza.<sup>[[9]](#references)</sup>
@@ -771,5 +790,6 @@ Hii hubadilisha tatizo la "programu dhibiti iliyosimbwa" kuwa tatizo la jumla za
 - [17] [Matukio na mizigo ya vifaa asilia vya IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/device-payloads.md)
 - [18] [Vifaa pacha vilivyosahihishwa vya IoTPwnBench na mwongozo wa ujenzi wa programu dhibiti](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/docs/adding-a-firmware.md)
 - [19] [Hati ya kuchagua miundo ya IoTPwnBench](https://github.com/Mobile-IoT-Security-Lab/IoTPwnBench/blob/main/scripts/build-all.sh)
+- [20] [Kudukua My Arcade Contra Pocket Player - Sehemu ya II](https://trustedsec.com/blog/hacking-the-my-arcade-contra-pocket-player-part-ii)
 
 {{#include ../../banners/hacktricks-training.md}}
