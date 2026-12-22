@@ -857,6 +857,8 @@ Invoke-PrivescCheck -Extended -Audit
 
 > Si un utilisateur standard ne peut pas redémarrer le service, vérifiez s’il démarre automatiquement au démarrage, si une action en cas d’échec le relance ou si l’application qui l’utilise peut le déclencher indirectement.
 
+Un exécutable de service modifiable peut rester verrouillé par le processus qui l’exécute. Si un **service .NET Framework** possède un fichier `<service>.exe.config` adjacent modifiable, une configuration mal formée peut empêcher le CLR de démarrer lors du prochain redémarrage, libérant ainsi l’EXE avant l’exécution de `Main()`. Une fois le processus terminé, le binaire peut être remplacé ; son exécution dépend toujours d’un démarrage ultérieur du service. Il s’agit d’une alternative au [piratage de la configuration d’AppDomainManager](dll-hijacking/index.html), qui utilise le fichier de configuration modifiable sans remplacer l’EXE. Le remplacement du binaire nécessite également un accès en écriture à l’EXE, et un remplacement managé a besoin d’une configuration valide pour démarrer.<sup>[[45]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Autorisations de modification du registre des services
 
 Vous devriez vérifier si vous pouvez modifier le registre d’un service.\
@@ -2689,5 +2691,6 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [41] [Exodus Intelligence - Élévation de privilèges par suppression du dossier Windows Installer de Microsoft](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Centre de réponse de sécurité Microsoft - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Rappel total : remonter le fil jusqu’à NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Avis sur l’élévation de privilèges par les décalages de mémoire partagée des services MIDI de Windows](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [44] [NCC Group - avis de faille d’élévation de privilèges liée aux décalages de mémoire partagée de Windows MIDI Services](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [45] [HTB : Eloquia - remplacement d’un exécutable de service .NET verrouillé](https://0xdf.gitlab.io/2026/10/17/htb-eloquia.html)
 {{#include ../../banners/hacktricks-training.md}}
