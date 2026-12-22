@@ -16,6 +16,8 @@ Il existe deux grands modèles de cgroups. **cgroup v1** expose plusieurs hiéra
 
 Cette différence est importante, car certaines des histoires d’évasion de conteneur les plus célèbres, comme l’exploitation de **`release_agent`** dans cgroup v1, sont très spécifiquement liées au comportement des anciennes versions de cgroups. Un lecteur qui découvre un exploit lié aux cgroups sur un blogue et l’applique ensuite aveuglément à un système moderne utilisant uniquement cgroup v2 risque de mal comprendre ce qui est réellement possible sur la cible.
 
+Pour les abus de l’entrée dans un espace de noms cgroup v2 impliquant un descripteur de migration hérité, voir [l’espace de noms cgroup](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors).
+
 ## Inspection
 
 Le moyen le plus rapide de savoir où se trouve votre shell actuel est le suivant :
@@ -273,10 +275,11 @@ Si vous découvrez **cgroup v1**, des montages de contrôleurs accessibles en é
 
 La distinction importante est que l’**existence des cgroups** est généralement la valeur par défaut, tandis que les **contraintes de ressources utiles** sont souvent facultatives, sauf si elles sont explicitement configurées.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Comprendre les échappées de conteneurs Docker](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [Évasion d’un conteneur privilégié - release_agent des groupes de contrôle](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [Nouvelle vulnérabilité Linux CVE-2022-0492 touchant les cgroups : les conteneurs peuvent-ils s’échapper ?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [Nouvelle vulnérabilité Linux CVE-2022-0492 affectant les cgroups : les conteneurs peuvent-ils s’échapper ?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
