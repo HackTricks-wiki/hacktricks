@@ -1,105 +1,142 @@
-# cgroup Namespace
+# <span class="translation-source-anchor" id="cgroup-namespace"></span>cgroup नेमस्पेस
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## अवलोकन
+## <span class="translation-source-anchor" id="overview"></span>अवलोकन
 
-cgroup namespace, cgroups को replace नहीं करता और स्वयं resource limits लागू नहीं करता। इसके बजाय, यह बदलता है कि process को **cgroup hierarchy किस प्रकार दिखाई देती है**। दूसरे शब्दों में, यह दिखाई देने वाली cgroup path information को virtualize करता है, ताकि workload को पूरी host hierarchy के बजाय container-scoped view दिखाई दे।
+cgroup नेमस्पेस, cgroups का स्थान नहीं लेता और न ही स्वयं संसाधन सीमाएँ लागू करता है। इसके बजाय, यह प्रक्रिया के लिए **cgroup पदानुक्रम कैसा दिखाई देता है** , इसे बदलता है। दूसरे शब्दों में, यह दिखने वाली cgroup पथ-सूचना को आभासी रूप देता है, ताकि वर्कलोड को पूरे होस्ट पदानुक्रम के बजाय कंटेनर-सीमित दृश्य दिखाई दे।
 
-यह मुख्य रूप से visibility और information-reduction feature है। यह environment को self-contained दिखाने में मदद करता है और host के cgroup layout के बारे में कम जानकारी उजागर करता है। यह मामूली लग सकता है, लेकिन फिर भी महत्वपूर्ण है, क्योंकि host structure की अनावश्यक visibility reconnaissance में सहायता कर सकती है और environment-dependent exploit chains को सरल बना सकती है।
+यह मुख्य रूप से दृश्यता और जानकारी कम करने की सुविधा है। यह परिवेश को आत्मनिर्भर दिखाने और होस्ट के cgroup विन्यास के बारे में कम जानकारी उजागर करने में मदद करता है। यह मामूली लग सकता है, लेकिन फिर भी महत्त्वपूर्ण है, क्योंकि होस्ट की संरचना की अनावश्यक दृश्यता टोही में मदद कर सकती है और परिवेश पर निर्भर एक्सप्लॉइट श्रृंखलाओं को आसान बना सकती है।
 
-## Operation
+## <span class="translation-source-anchor" id="operation"></span>कार्यप्रणाली
 
-Private cgroup namespace के बिना, कोई process host-relative cgroup paths देख सकता है, जो machine की आवश्यकता से अधिक hierarchy उजागर करते हैं। Private cgroup namespace के साथ, `/proc/self/cgroup` और संबंधित observations container के अपने view तक अधिक localized हो जाते हैं। यह विशेष रूप से उन modern runtime stacks में उपयोगी है, जो चाहते हैं कि workload को अधिक साफ और host के बारे में कम जानकारी उजागर करने वाला environment दिखाई दे।
+निजी cgroup नेमस्पेस के बिना, किसी प्रक्रिया को होस्ट के सापेक्ष cgroup पथ दिखाई दे सकते हैं, जो मशीन के पदानुक्रम का उपयोगी सीमा से अधिक हिस्सा उजागर करते हैं। निजी cgroup नेमस्पेस के साथ, `/proc/self/cgroup` और संबंधित निरीक्षण कंटेनर के अपने दृश्य तक अधिक सीमित हो जाते हैं। यह आधुनिक रनटाइम स्टैक्स में विशेष रूप से उपयोगी है, जहाँ वर्कलोड को अधिक साफ़-सुथरा और होस्ट के बारे में कम जानकारी उजागर करने वाला परिवेश दिखाना वांछित होता है।
 
-Virtualization `/proc/<pid>/cgroup` ही नहीं, बल्कि `/proc/<pid>/mountinfo` को भी प्रभावित करता है। जब आप किसी अन्य process को अलग cgroup-namespace perspective से पढ़ते हैं, तो आपके namespace root के बाहर के paths में शुरुआत में `../` components दिखाए जाते हैं। यह एक उपयोगी संकेत है कि आप अपने delegated subtree के ऊपर देख रहे हैं। Labs और post-exploitation के लिए एक महत्वपूर्ण nuance यह है कि freshly created cgroup namespace को अक्सर **उस namespace के अंदर से cgroupfs remount** की आवश्यकता होती है, तभी `mountinfo` नए root को सही रूप से दिखाता है। अन्यथा आपको अभी भी `/..` जैसा mount root दिखाई दे सकता है। इसका अर्थ है कि namespace स्वयं बदल जाने के बावजूद inherited mount अभी भी ancestor-rooted view उजागर कर रहा है।<sup>[[1]](#references)</sup>
+आभासीकरण का असर `/proc/<pid>/mountinfo` पर भी पड़ता है, केवल `/proc/<pid>/cgroup` पर नहीं। जब आप किसी दूसरे cgroup-नेमस्पेस दृष्टिकोण से किसी अन्य प्रक्रिया को पढ़ते हैं, तो आपके नेमस्पेस रूट के बाहर के पथों के आगे `../` घटक दिखते हैं। यह एक उपयोगी संकेत है कि आप अपने सौंपे गए सबट्री से ऊपर की ओर देख रहे हैं। लैब और पोस्ट-एक्सप्लॉइटेशन के लिए एक उपयोगी बारीकी यह है कि नए बनाए गए cgroup नेमस्पेस में अक्सर **उस नेमस्पेस के भीतर से cgroupfs को रीमाउंट करना** ज़रूरी होता है, ताकि `mountinfo` नए रूट को साफ़ तौर पर दर्शाए। अन्यथा आपको अब भी `/..` जैसा माउंट रूट दिखाई दे सकता है। इसका मतलब है कि इनहेरिट किया हुआ माउंट अब भी पूर्वज-रूट वाला दृश्य उजागर कर रहा है, भले ही नेमस्पेस स्वयं पहले ही बदल चुका हो।<sup>[[1]](#references)</sup>
 
-## Lab
+## <span class="translation-source-anchor" id="lab"></span>लैब
 
-आप cgroup namespace का निरीक्षण इस प्रकार कर सकते हैं:
+आप cgroup नेमस्पेस का निरीक्षण इस तरह कर सकते हैं:
+
 ```bash
 sudo unshare --cgroup --mount --fork bash
 cat /proc/self/cgroup
 cat /proc/self/mountinfo | grep cgroup
 ls -l /proc/self/ns/cgroup
 ```
-यदि आप चाहते हैं कि `mountinfo` नया cgroup-namespace root अधिक स्पष्ट रूप से दिखाए, तो नए namespace के अंदर से cgroup filesystem को remount करें और फिर से तुलना करें:
+
+यदि आप चाहते हैं कि `mountinfo` नया cgroup-नेमस्पेस रूट अधिक स्पष्ट रूप से दिखाए, तो नए नेमस्पेस के भीतर से cgroup फ़ाइलसिस्टम को रीमाउंट करें और फिर तुलना करें:
+
 ```bash
 mount --make-rslave /
 umount /sys/fs/cgroup 2>/dev/null
 mount -t cgroup2 none /sys/fs/cgroup 2>/dev/null
 cat /proc/self/mountinfo | grep cgroup
 ```
-और runtime behavior से तुलना करें:
+
+और रनटाइम व्यवहार की तुलना इससे करें:
+
 ```bash
 docker run --rm debian:stable-slim cat /proc/self/cgroup
 docker run --rm --cgroupns=host debian:stable-slim cat /proc/self/cgroup
 ```
-यह बदलाव मुख्यतः इस बात से संबंधित है कि process क्या देख सकता है, न कि इस बात से कि cgroup enforcement मौजूद है या नहीं।
 
-## Security Impact
+यह बदलाव मुख्यतः इस बारे में है कि प्रक्रिया क्या देख सकती है, न कि इस बारे में कि cgroup प्रवर्तन मौजूद है या नहीं।
 
-cgroup namespace को **visibility-hardening layer** के रूप में समझना सबसे उचित है। यह अपने-आप breakout को नहीं रोकेगा, यदि container में writable cgroup mounts, broad capabilities या dangerous cgroup v1 environment मौजूद हो। हालांकि, यदि host cgroup namespace shared है, तो process यह अधिक जान सकता है कि system किस तरह व्यवस्थित है और अन्य observations के साथ host-relative cgroup paths को मिलाना उसके लिए आसान हो सकता है।
+## <span class="translation-source-anchor" id="security-impact"></span>सुरक्षा पर प्रभाव
 
-**cgroup v2** पर namespace कुछ अधिक महत्वपूर्ण हो जाता है, क्योंकि delegation rules अधिक सख्त होते हैं। यदि hierarchy को `nsdelegate` के साथ mount किया गया है, तो kernel cgroup namespaces को delegation boundaries की तरह मानता है: ancestor control files delegatee की पहुंच से बाहर रहने चाहिए, और namespace root पर writes केवल delegation-safe files, जैसे `cgroup.procs`, `cgroup.threads` और `cgroup.subtree_control`, तक सीमित होती हैं।<sup>[[2]](#references)</sup> फिर भी, यह namespace अपने-आप escape primitive नहीं बनता, लेकिन यह बदल देता है कि compromised workload क्या inspect कर सकता है और वह सुरक्षित रूप से कहां sub-cgroups बना सकता है।
+cgroup नेमस्पेस को **दृश्यता को मज़बूत करने वाली परत** के रूप में समझना सबसे उचित है। अपने आप में यह ब्रेकआउट को नहीं रोकता, यदि कंटेनर में लिखने योग्य cgroup माउंट, व्यापक क्षमताएँ या ख़तरनाक cgroup v1 परिवेश हो। हालाँकि, यदि होस्ट cgroup नेमस्पेस साझा किया गया है, तो प्रक्रिया को सिस्टम की संरचना के बारे में अधिक जानकारी मिलती है और होस्ट-सापेक्ष cgroup पथों को अन्य निरीक्षणों से जोड़ना उसके लिए आसान हो सकता है।
 
-इसलिए, हालांकि यह namespace आमतौर पर container breakout writeups का मुख्य विषय नहीं होता, फिर भी यह host information leakage को कम करने और cgroup delegation को सीमित करने के व्यापक लक्ष्य में योगदान देता है।
+**cgroup v2** पर, नेमस्पेस कुछ अधिक महत्त्वपूर्ण होने लगता है, क्योंकि प्रत्यायोजन के नियम अधिक सख़्त हैं। यदि पदानुक्रम को `nsdelegate` के साथ माउंट किया गया है, तो कर्नेल cgroup नेमस्पेस को प्रत्यायोजन की सीमाओं के रूप में मानता है: पूर्वज नियंत्रण फ़ाइलें delegatee की पहुँच से बाहर रहनी चाहिए, और नेमस्पेस रूट पर लिखना केवल प्रत्यायोजन-सुरक्षित फ़ाइलों तक सीमित होता है, जैसे `cgroup.procs`, `cgroup.threads`, और `cgroup.subtree_control`।<sup>[[2]](#references)</sup> इससे नेमस्पेस अपने-आप में बच निकलने का साधन नहीं बन जाता, लेकिन इससे यह बदल जाता है कि समझौता किए गए वर्कलोड की पहुँच में क्या-क्या है और वह सुरक्षित रूप से कहाँ सब-cgroup बना सकता है।
 
-## Abuse
+इसलिए, भले ही कंटेनर से बाहर निकलने की घटनाओं पर लिखे विवरणों में यह नेमस्पेस आम तौर पर मुख्य आकर्षण न हो, फिर भी यह होस्ट की जानकारी के रिसाव को कम करने और cgroup प्रत्यायोजन को सीमित करने के व्यापक लक्ष्य में योगदान देता है।
 
-इसका तत्काल abuse value मुख्यतः reconnaissance है। यदि host cgroup namespace shared है, तो दिखाई देने वाले paths की तुलना करें और host को उजागर करने वाली hierarchy details देखें:
+## <span class="translation-source-anchor" id="abuse"></span>दुरुपयोग
+
+तत्काल दुरुपयोग का लाभ मुख्यतः टोही तक सीमित है। यदि होस्ट cgroup नेमस्पेस साझा किया गया है, तो दिखाई देने वाले पथों की तुलना करें और होस्ट की जानकारी उजागर करने वाले पदानुक्रम के विवरण खोजें:
+
 ```bash
 readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 cat /proc/1/cgroup 2>/dev/null
 cat /proc/self/mountinfo | grep cgroup
 ```
-यदि writable cgroup paths भी exposed हों, तो उस visibility को dangerous legacy interfaces की खोज के साथ मिलाएँ:
+
+यदि लिखने योग्य cgroup पथ भी उपलब्ध हैं, तो इस दृश्यता के साथ खतरनाक पुराने इंटरफ़ेस की खोज को जोड़ें:
+
 ```bash
 find /sys/fs/cgroup -maxdepth 3 -name release_agent 2>/dev/null -exec ls -l {} \;
 find /sys/fs/cgroup -maxdepth 3 -writable 2>/dev/null | head -n 50
 ```
-namespace स्वयं शायद ही कभी तुरंत escape प्रदान करता है, लेकिन cgroup-based abuse primitives का परीक्षण करने से पहले यह अक्सर environment को map करना आसान बना देता है।
 
-एक त्वरित runtime reality check attack path को प्राथमिकता देने में भी मदद करता है। Docker `--cgroupns=host|private` expose करता है, जबकि Podman `host`, `private`, `container:<id>`, और `ns:<path>` support करता है। विशेष रूप से Podman पर, default आमतौर पर **`host` on cgroup v1** और **`private` on cgroup v2** होता है, इसलिए केवल cgroup version की पहचान करने से ही आपको यह पता चल जाता है कि full OCI config inspect करने से पहले कौन-सा namespace posture अधिक संभावित है।
+नेमस्पेस से आम तौर पर तुरंत बच निकलना संभव नहीं होता, लेकिन cgroup-आधारित दुरुपयोग के तरीकों को आज़माने से पहले यह अक्सर परिवेश का नक्शा बनाने में मदद करता है।
 
-### Modern v2 Recon: क्या यह एक Delegated Subtree है?
+हमले का रास्ता प्राथमिकता देने में रनटाइम की त्वरित वास्तविकता-जाँच भी मददगार होती है। Docker `--cgroupns=host|private` विकल्प देता है, जबकि Podman `host`, `private`, `container:<id>`, और `ns:<path>` का समर्थन करता है। विशेष रूप से Podman में, डिफ़ॉल्ट आम तौर पर cgroup v1 पर **`host`** और cgroup v2 पर **`private`** होता है, इसलिए OCI कॉन्फ़िगरेशन की पूरी जाँच करने से पहले ही cgroup संस्करण पहचानने से पता चल जाता है कि कौन-सी नेमस्पेस स्थिति अधिक संभावित है।
 
-आधुनिक hosts पर अक्सर दिलचस्प सवाल `release_agent` नहीं, बल्कि यह होता है कि क्या current process पर्याप्त visibility या write access वाले delegated **cgroup v2** subtree के अंदर है, जिससे nested groups बनाए जा सकें:
+### <span class="translation-source-anchor" id="modern-v2-recon-is-this-a-delegated-subtree"></span>आधुनिक v2 टोही: क्या यह प्रत्यायोजित सबट्री है?
+
+आधुनिक होस्ट पर अक्सर दिलचस्प सवाल `release_agent` नहीं, बल्कि यह होता है कि क्या मौजूदा प्रक्रिया पर्याप्त दृश्यता या लिखने की पहुँच वाले प्रत्यायोजित **cgroup v2** सबट्री में है, ताकि नेस्टेड समूह बनाए जा सकें:
+
 ```bash
 stat -fc %T /sys/fs/cgroup
 cat /sys/fs/cgroup/cgroup.controllers 2>/dev/null
 cat /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null
 cat /sys/fs/cgroup/cgroup.events 2>/dev/null
 ```
+
 उपयोगी व्याख्या:
 
-- `cgroup2fs` का अर्थ है कि आप unified v2 hierarchy में हैं, इसलिए classic v1-only `release_agent` chains को अपना पहला अनुमान नहीं मानना चाहिए।
-- `cgroup.controllers` दिखाता है कि parent से कौन-से controllers उपलब्ध हैं और इसलिए current subtree संभावित रूप से children तक किन controllers को fan out कर सकता है।
-- `cgroup.subtree_control` दिखाता है कि descendants के लिए वास्तव में कौन-से controllers enabled हैं।
-- `cgroup.events` `populated=0/1` दिखाता है, जो यह देखने के लिए उपयोगी है कि subtree empty हुआ है या नहीं, लेकिन यह v1 `release_agent` जैसा host-code-execution primitive **नहीं** है।
+- `cgroup2fs` का अर्थ है कि आप एकीकृत v2 पदानुक्रम में हैं, इसलिए केवल v1 में उपलब्ध क्लासिक `release_agent` शृंखलाओं को अपनी पहली संभावना मानना बंद कर देना चाहिए।
+- `cgroup.controllers` दिखाता है कि पैरेंट से कौन-से कंट्रोलर उपलब्ध हैं और इसलिए मौजूदा सबट्री से बच्चों तक कौन-से कंट्रोलर संभावित रूप से फैलाए जा सकते हैं।
+- `cgroup.subtree_control` दिखाता है कि वंशजों के लिए वास्तव में कौन-से कंट्रोलर सक्षम हैं।
+- `cgroup.events` `populated=0/1` दिखाता है, जो यह देखने में काम आता है कि कोई सबट्री खाली हुई है या नहीं, लेकिन यह v1 के `release_agent` की तरह होस्ट पर कोड चलाने का साधन **नहीं** है।
 
-यदि आपके पास पहले से ही किसी अन्य process namespace का सीधे निरीक्षण करने के लिए पर्याप्त privilege है, तो इनसे views की तुलना करें:
+यदि आपके पास किसी अन्य प्रक्रिया के नेमस्पेस की सीधे जाँच करने के लिए पर्याप्त विशेषाधिकार पहले से हैं, तो इनसे दृश्यों की तुलना करें:
+
 ```bash
 nsenter -t <pid> -C -- bash
 readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 ```
-### पूर्ण उदाहरण: Shared cgroup Namespace + Writable cgroup v1
 
-cgroup namespace अकेले आमतौर पर escape के लिए पर्याप्त नहीं होता। Practical escalation तब होता है जब host-revealing cgroup paths को writable cgroup v1 interfaces के साथ जोड़ा जाता है:
+### <span class="translation-source-anchor" id="inherited-cgroup-v2-migration-descriptors"></span>विरासत में मिले cgroup v2 माइग्रेशन डिस्क्रिप्टर
+
+किसी अधिक विशेषाधिकार प्राप्त प्रक्रिया द्वारा खोली गई **लिखने योग्य `cgroup.procs` फ़ाइल डिस्क्रिप्टर** अपनी माइग्रेशन-संबंधी अनुमति, क्रेडेंशियल बदलने के बाद भी बनाए रख सकती है; निजी cgroup नेमस्पेस बनाने से वह डिस्क्रिप्टर रद्द नहीं होता। जब कोई प्रशासक `nsenter --join-cgroup` के साथ हमलावर-नियंत्रित नेमस्पेस में प्रवेश करता है और वहाँ कोई प्रोग्राम चलाता है, तो इस बात की जाँच करें: `nsenter -C` के विपरीत, `--join-cgroup` नई प्रक्रिया को लक्ष्य के cgroup में भी ले जाता है। पैच न किए गए util-linux में, विशेषाधिकार प्राप्त स्थिति में खोला गया यह डिस्क्रिप्टर क्रेडेंशियल छोड़ने और लक्ष्य प्रोग्राम चलाने के बाद भी उपलब्ध रह सकता है। कर्नेल माइग्रेशन की अनुमति की जाँच उस डिस्क्रिप्टर के साथ संग्रहीत ओपनर के क्रेडेंशियल से करता है, केवल लेखक के मौजूदा UID से नहीं।<sup>[[3]](#references)[[4]](#references)</sup>
+
+निष्पादित प्रोग्राम से, पहले किसी विरासत में मिले डिस्क्रिप्टर को खोजें, फिर **लेखक के PID नेमस्पेस में दिखाई देने वाले किसी अस्थायी PID** के साथ परीक्षण करें। मौजूदा डिस्क्रिप्टर में लिखें; `/proc/self/fd/N` या cgroup पथ को फिर से खोलने पर मौजूदा क्रेडेंशियल इस्तेमाल होंगे और यह विफल हो सकता है, भले ही विरासत में मिला डिस्क्रिप्टर काम करता हो।<sup>[[3]](#references)</sup>
+
+```bash
+for fd in /proc/$$/fd/*; do
+  case "$(readlink "$fd" 2>/dev/null)" in
+    */cgroup.procs) printf '%s -> %s\n' "${fd##*/}" "$(readlink "$fd")" ;;
+  esac
+done
+# Set FD to an inherited writable cgroup.procs descriptor and PID to a test process.
+python3 -c 'import os,sys; os.write(int(sys.argv[1]), (sys.argv[2]+"\n").encode())' "$FD" "$PID"
+```
+
+यदि लक्ष्य मौजूदा PID नेमस्पेस के बाहर है, तो होस्ट-साइड प्रक्रिया को डिस्क्रिप्टर प्राप्त करना होगा (उदाहरण के लिए, `SCM_RIGHTS` के ज़रिए) और होस्ट को दिखाई देने वाला PID देना होगा। सफल माइग्रेशन किसी होस्ट प्रक्रिया को गंतव्य cgroup के संसाधन या फ़्रीज़र नियंत्रणों के अधीन कर सकता है; यह होस्ट कोड निष्पादन या स्वायत्त विशेषाधिकार-वृद्धि **नहीं** है। इसके लिए किसी विशेषाधिकार-प्राप्त ऑपरेटर को डिस्क्रिप्टर लीक करने वाला हेल्पर चलाना होगा।<sup>[[3]](#references)</sup>
+
+`nsdelegate` के साथ, cgroup v2 उस नेमस्पेस के भीतर से cgroup नेमस्पेस सीमा के पार माइग्रेशन को अस्वीकार करता है; दिखाए गए सीमा-पार प्रभाव के लिए होस्ट-साइड रिले आवश्यक है।<sup>[[2]](#references)[[3]](#references)</sup>
+
+### <span class="translation-source-anchor" id="full-example-shared-cgroup-namespace--writable-cgroup-v1"></span>पूरा उदाहरण: साझा cgroup नेमस्पेस + लिखने योग्य cgroup v1
+
+अकेला cgroup नेमस्पेस आम तौर पर बच निकलने के लिए पर्याप्त नहीं होता। व्यावहारिक विशेषाधिकार-वृद्धि तब होती है जब होस्ट की जानकारी उजागर करने वाले cgroup पथों को लिखने योग्य cgroup v1 इंटरफ़ेस के साथ जोड़ा जाता है:
+
 ```bash
 cat /proc/self/cgroup
 find /sys/fs/cgroup -maxdepth 3 -name release_agent 2>/dev/null
 find /sys/fs/cgroup -maxdepth 3 -name notify_on_release 2>/dev/null | head
 ```
-यदि वे files reachable और writable हैं, तो [cgroups.md](../cgroups.md) में दिए गए पूर्ण `release_agent` exploitation flow में तुरंत pivot करें। इसका impact container के अंदर से host code execution है।
 
-Writable cgroup interfaces के बिना, impact आमतौर पर reconnaissance तक सीमित रहता है।
+यदि वे फ़ाइलें सुलभ और लिखने योग्य हैं, तो [cgroups.md](../cgroups.md) में दिए गए पूरे `release_agent` शोषण-प्रवाह पर तुरंत आगे बढ़ें। इसका प्रभाव कंटेनर के भीतर से होस्ट कोड निष्पादन है।
 
-## Checks
+लिखने योग्य cgroup इंटरफ़ेस के बिना, प्रभाव आम तौर पर केवल टोही तक सीमित रहता है।
 
-इन commands का उद्देश्य यह देखना है कि process के पास private cgroup namespace view है या वह host hierarchy के बारे में आवश्यकता से अधिक जानकारी प्राप्त कर रहा है।
+## <span class="translation-source-anchor" id="checks"></span>जाँच
+
+इन कमांडों का उद्देश्य यह देखना है कि प्रक्रिया का cgroup नेमस्पेस दृश्य निजी है या वह होस्ट की पदानुक्रम के बारे में अपनी वास्तविक आवश्यकता से अधिक जानकारी प्राप्त कर रही है।
+
 ```bash
 readlink /proc/self/ns/cgroup       # Namespace identifier for cgroup view
 cat /proc/self/cgroup               # Visible cgroup paths from inside the workload
@@ -108,18 +145,22 @@ stat -fc %T /sys/fs/cgroup          # cgroup2fs -> v2 unified hierarchy
 cat /sys/fs/cgroup/cgroup.controllers 2>/dev/null
 mount | grep cgroup
 ```
-यहां क्या interesting है:
 
-- यदि namespace identifier उस host process से match करता है जिसकी आपको परवाह है, तो cgroup namespace shared हो सकता है।
-- `/proc/self/cgroup` में host-revealing paths या `mountinfo` में ancestor-rooted entries उपयोगी reconnaissance हैं, भले ही वे सीधे exploitable न हों।
-- यदि `cgroup2fs` उपयोग में है, तो पुराने v1 primitives अभी भी मौजूद हैं, ऐसा मानने के बजाय delegation, visible controllers और writable subtrees पर ध्यान दें।
-- यदि cgroup mounts भी writable हैं, तो visibility का प्रश्न और अधिक महत्वपूर्ण हो जाता है।
+यहाँ दिलचस्प बात:
 
-cgroup namespace को primary escape-prevention mechanism के बजाय visibility-hardening layer के रूप में माना जाना चाहिए। Host cgroup structure को अनावश्यक रूप से expose करने से attacker के लिए reconnaissance value बढ़ती है।
+- यदि नेमस्पेस पहचानकर्ता उस होस्ट प्रक्रिया से मेल खाता है जिसकी आपको परवाह है, तो cgroup नेमस्पेस साझा हो सकता है।
+- `/proc/self/cgroup` में होस्ट की जानकारी उजागर करने वाले पथ या `mountinfo` में पूर्वज-रूट वाले प्रविष्टियाँ उपयोगी टोही हैं, भले ही उनका सीधे शोषण न किया जा सके।
+- यदि `cgroup2fs` इस्तेमाल हो रहा है, तो यह मानने के बजाय कि पुराने v1 प्रिमिटिव अब भी मौजूद हैं, डेलीगेशन, दिखाई देने वाले कंट्रोलर और लिखने योग्य सबट्री पर ध्यान दें।
+- यदि cgroup माउंट भी लिखने योग्य हैं, तो दृश्यता का प्रश्न कहीं अधिक महत्वपूर्ण हो जाता है।
+
+cgroup नेमस्पेस को प्राथमिक बचाव-रोकथाम तंत्र के बजाय दृश्यता को सख़्त करने वाली परत के रूप में देखना चाहिए। होस्ट की cgroup संरचना को अनावश्यक रूप से उजागर करने से हमलावर को टोही के लिए अधिक जानकारी मिलती है।
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [cgroup_namespaces(7) — Linux manual page](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
-- [2] [Control Group v2 — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)
-
+- [1] [cgroup_namespaces(7) — Linux मैन्युअल पृष्ठ](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
+- [2] [Control Group v2 — Linux कर्नेल दस्तावेज़](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+- [3] [nsenter --join-cgroup से रूट cgroup माइग्रेशन प्राधिकरण लीक होता है](https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj)
+- [4] [nsenter: प्राधिकरण लीक रोकने के लिए जुड़ने के बाद cgroup.procs fd बंद करें](https://github.com/util-linux/util-linux/commit/286dd3ff41526b582ef48830de239dffbaa61f90)
 {{#include ../../../../../banners/hacktricks-training.md}}

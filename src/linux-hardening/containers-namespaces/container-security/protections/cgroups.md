@@ -16,6 +16,8 @@ Linux **कंट्रोल ग्रुप** कर्नेल का वह
 
 यह अंतर मायने रखता है, क्योंकि कंटेनर-ब्रेकआउट की कुछ सबसे प्रसिद्ध घटनाएँ—जैसे cgroup v1 में **`release_agent`** का दुरुपयोग—बहुत विशिष्ट रूप से पुराने cgroup व्यवहार से जुड़ी हैं। जो पाठक किसी ब्लॉग पर cgroup एक्सप्लॉइट देखकर उसे आधुनिक, केवल cgroup v2 वाली प्रणाली पर बिना सोचे-समझे लागू करता है, उसे इस बात की गलत समझ हो सकती है कि लक्ष्य प्रणाली पर वास्तव में क्या संभव है।
 
+विरासत में मिले माइग्रेशन डिस्क्रिप्टर से जुड़े cgroup v2 नेमस्पेस-एंट्री के दुरुपयोग के लिए, [cgroup नेमस्पेस](namespaces/cgroup-namespace.md#inherited-cgroup-v2-migration-descriptors) देखें।
+
 ## <span class="translation-source-anchor" id="inspection"></span>निरीक्षण
 
 यह जानने का सबसे तेज़ तरीका कि आपका मौजूदा शेल कहाँ स्थित है, यह है:
@@ -143,7 +145,7 @@ cat /output
 
 इसका नतीजा होता है कि पेलोड होस्ट पर, होस्ट के रूट विशेषाधिकारों के साथ निष्पादित होता है। वास्तविक एक्सप्लॉइट में, पेलोड आम तौर पर एक प्रमाण फ़ाइल लिखता है, रिवर्स शेल शुरू करता है या होस्ट की स्थिति में बदलाव करता है।
 
-### <span class="translation-source-anchor" id="procpidroot-का-उपयोग-करने-वाला-relative-path-variant"></span><span class="translation-source-anchor" id="relative-path-variant-using-procpidroot"></span>`/proc/<pid>/root` का इस्तेमाल करने वाला सापेक्ष पाथ वाला रूप
+### <span class="translation-source-anchor" id="relative-path-variant-using-procpidroot"></span>`/proc/<pid>/root` का इस्तेमाल करने वाला सापेक्ष पाथ वाला रूप
 
 कुछ परिवेशों में, कंटेनर फ़ाइल सिस्टम का होस्ट पाथ स्पष्ट नहीं होता या स्टोरेज ड्राइवर की वजह से छिपा होता है। ऐसी स्थिति में, पेलोड का पाथ `/proc/<pid>/root/...` के ज़रिए दिया जा सकता है, जहाँ `<pid>` मौजूदा कंटेनर की किसी प्रक्रिया का होस्ट PID होता है। यही सापेक्ष-पाथ वाले ब्रूट-फ़ोर्स रूप का आधार है:<sup>[[2]](#references)</sup>
 
@@ -273,10 +275,11 @@ cat /proc/1/cgroup                                         # Compare with PID 1 
 
 महत्वपूर्ण अंतर यह है कि **cgroup का अस्तित्व** आमतौर पर डिफ़ॉल्ट होता है, जबकि **उपयोगी संसाधन सीमाएँ** अक्सर वैकल्पिक होती हैं, जब तक कि उन्हें स्पष्ट रूप से कॉन्फ़िगर न किया जाए।
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Docker कंटेनर से बाहर निकलने के तरीकों को समझना](https://blog.trailofbits.com/2019/07/19/understanding-docker-container-escapes/)
 - [2] [विशेषाधिकारयुक्त कंटेनर से बाहर निकलना - Control Groups release_agent](https://blog.ajxchapman.com/posts/2020/11/19/privileged-container-escape.html)
-- [3] [cgroups को प्रभावित करने वाली नई Linux भेद्यता CVE-2022-0492: क्या कंटेनर इससे बाहर निकल सकते हैं?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
-
+- [3] [नया Linux भेद्यता CVE-2022-0492, जो Cgroups को प्रभावित करती है: क्या कंटेनर बाहर निकल सकते हैं?](https://unit42.paloaltonetworks.com/cve-2022-0492-cgroups/)
 {{#include ../../../../banners/hacktricks-training.md}}
