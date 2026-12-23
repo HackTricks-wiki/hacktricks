@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Chagua kulingana na aina ya ushahidi
+
+Kwa faili za EVTX na tafsiri ya vitambulisho vya matukio, tumia [uchanganuzi wa kumbukumbu za matukio za Windows](windows-event-logs.md#log-locations-and-viewers). Kwa ushahidi mwingine wa Windows, chagua familia ya vipengee hapa chini.
+
+| Ushahidi au kazi | Anzia hapa |
+| --- | --- |
+| Arifa, Rekodi ya Shughuli, Recall, au hali ya Notepad | [Vipengee vya shughuli za programu](#generic-windows-artifacts) |
+| Faili zilizofutwa, nakala za kivuli, au urejeshaji wa Office | [Nakala rudufu za faili](#file-backups) |
+| Hati za hivi karibuni na Orodha Rukia | [Vipengee vya Shell](#shell-items) |
+| Historia ya vifaa vinavyoweza kuondolewa | [Vipengee vya USB na SetupAPI](#use-of-windows-usbs) |
+| Hifadhi za barua pepe na viambatisho | [Vipengee vya barua pepe](#emails) |
+| Hifadhidata za vijipicha | [Vijipicha vya picha](#image-thumbnails) |
+| Uchanganuzi wa hive ya Usajili | [Mahali pa hive, zana na mihuri ya muda](#windows-registry-information) |
+| Orodha ya utekelezaji na programu | [Programu zilizotekelezwa](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Viunzi vya Jumla vya Windows
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Arifa za Windows 10
@@ -16,28 +31,28 @@ Hifadhidata iko kwenye `\Users\<username>\AppData\Local\ConnectedDevicesPlatform
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Picha za Windows Recall (Kompyuta za Copilot+)
 
-Recall ni kipengele cha hiari kwenye kompyuta zinazotumika za Windows 11 Copilot+. Matoleo ya sasa husimba kwa njia fiche picha na faharasa yake kwa kutumia funguo zinazohusishwa na Windows Hello na mazingira salama ya VBS. Usichukulie nakala ya hifadhi iliyopatikana nje ya mtandao kuwa hifadhidata ya SQLite ya maandishi wazi; toleo la majaribio la 2024 na muundo uliotolewa zina sifa tofauti za ufikiaji.<sup>[[77]](#references)</sup>
+Recall ni kipengele cha hiari kwenye kompyuta zinazotumika za Windows 11 Copilot+. Matoleo ya sasa husimba kwa njia fiche picha na faharasa yake kwa kutumia funguo zinazohusishwa na Windows Hello na mazingira salama ya VBS. Usichukulie nakala ya hifadhi iliyo nje ya mtandao kuwa hifadhidata ya SQLite ya maandishi wazi; toleo la onyesho la 2024 na muundo uliotolewa vina sifa tofauti za ufikiaji.<sup>[[60]](#references)</sup>
 
-Kwa **kipindi cha Recall kinachoendelea na kilichowezeshwa**, mchakato wa uwasilishaji `AIXHost.exe` wa mtumiaji huyo huyo ni njia tofauti ya ufikiaji. Dhana ya uthibitisho ya TotalRecall Reloaded huingiza DLL kwenye mchakato huo na kuita violesura vyake vya Recall COM. Utoaji wa historia yote bado unahitaji mtumiaji kuthibitisha utambulisho wake kwa Windows Hello; huu si usimbuaji fiche wa nje ya mtandao wala njia ya kukwepa Hello. Mtafiti aliandika kuhusu zana hiyo kwenye Windows 11 ARM64, kwa hiyo hakikisha inaoana na toleo lengwa kabla ya kuitumia.<sup>[[78]](#references)[[77]](#references)</sup>
+Kwa **kipindi cha Recall kinachoendelea na kilichowezeshwa**, mchakato wa uwasilishaji `AIXHost.exe` wa mtumiaji huyo huyo ni njia tofauti ya ufikiaji. Dhana ya uthibitisho ya TotalRecall Reloaded huingiza DLL kwenye mchakato huo na kuita violesura vyake vya Recall COM. Utoaji wa historia yote bado unahitaji mtumiaji kuthibitisha utambulisho wake kwa Windows Hello; huu si usimbuaji fiche wa nje ya mtandao wala njia ya kukwepa Hello. Mtafiti aliandika kumbukumbu za zana hiyo kwenye Windows 11 ARM64, kwa hivyo hakikisha inaoana na muundo lengwa kabla ya kuitumia.<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth` hutumia `GetRecentCaptureThumbnail` kuomba picha kubwa ya kunasa ya hivi punde bila kutumia Hello. Baada ya idhini, `--wait` inaweza kutoa picha za skrini, maandishi ya OCR na metadata za kila picha iliyonaswa, ikiwemo muktadha wa programu na dirisha. Matokeo huandikwa kwenye saraka ya `extraction_*` yenye muhuri wa muda. Haya ni matokeo yanayotegemea toleo kutoka kwenye dhana ya uthibitisho, si hakikisho kwamba Recall imewezeshwa au kwamba kila skrini ilinakiliwa.<sup>[[78]](#references)</sup>
+`--preauth` hutumia `GetRecentCaptureThumbnail` kuomba picha kubwa ya kunasa ya hivi punde bila kutumia Hello. Baada ya idhini, `--wait` inaweza kutoa picha za skrini, maandishi ya OCR na metadata za kila picha iliyonaswa, ikiwemo muktadha wa programu na dirisha. Matokeo huandikwa kwenye saraka ya `extraction_*` yenye muhuri wa muda. Haya ni matokeo yanayotegemea muundo yaliyopatikana kutokana na uthibitisho wa dhana, si hakikisho kwamba Recall imewashwa au kwamba kila skrini ilinaswa.<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Hali ya kipindi cha Notepad ya Windows 11 (maandishi ambayo hayajahifadhiwa)
 
-Kwenye matoleo ya Windows 11 yaliyowezeshwa kurejesha vichupo/vipindi, Notepad iliyosakinishwa kama kifurushi huhifadhi hali ya kila mtumiaji chini ya `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` inaweza kuwa na maandishi kutoka kwenye kichupo ambacho hakijahifadhiwa au mabadiliko ambayo hayajahifadhiwa kwenye kichupo chenye faili, hata kama maandishi hayo hayapo kwenye faili iliyohifadhiwa. `WindowState` hubainisha mpangilio wa vichupo vilivyo wazi na kichupo kinachotumika. Hii hufanya faili za hali kuwa chanzo muhimu baada ya kupata ufikiaji, kwa ajili ya madokezo ya muda, hati na siri zilizobandikwa kimakosa; si sawa na [uchimbaji wa kumbukumbu ya Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) wa zamani.<sup>[[79]](#references)</sup>
+Kwenye matoleo ya Windows 11 yaliyowezeshwa kurejesha vichupo/vipindi, Notepad iliyosakinishwa kama kifurushi huhifadhi hali ya kila mtumiaji chini ya `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` inaweza kuwa na maandishi kutoka kwenye kichupo ambacho hakijahifadhiwa au mabadiliko ambayo hayajahifadhiwa kwenye kichupo chenye faili, hata kama maandishi hayo hayapo kwenye faili iliyohifadhiwa. `WindowState` hubainisha mpangilio wa vichupo vilivyo wazi na kichupo kinachotumika. Hii inafanya faili za hali kuwa chanzo muhimu baada ya kupata ufikiaji wa dokezo za muda, hati za programu na siri zilizobandikwa kimakosa; si sawa na [uchimbaji wa kumbukumbu ya Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) wa zamani.<sup>[[62]](#references)</sup>
 
-Nakili saraka nzima za **zote** `TabState` na `WindowState` kabla ya kufungua, kufunga au kuhariri Notepad: vitendo hivyo vinaweza kuhifadhi au kuondoa vipande vya uhariri ambavyo havijahifadhiwa.<sup>[[79]](#references)</sup> Kisha changanua nakala hizo nje ya mtandao kwa kutumia [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), ambayo huandika CSV ya vichupo/hali ya dirisha na, katika toleo lake lisilo la chini kabisa, taswira za vipande vya uhariri.<sup>[[80]](#references)</sup> Kagua maudhui ya vichupo yaliyorejeshwa na vipande vya uhariri: maandishi yaliyofutwa yanaweza kubaki katika vipande hivyo ingawa kichupo cha sasa kinaonekana kuwa hakina madhara.<sup>[[79]](#references)</sup>
+Nakili saraka **zote** za `TabState` na `WindowState` kabla ya kufungua, kufunga au kuhariri Notepad: vitendo hivyo vinaweza kuhifadhi kwenye diski au kuondoa vipande vya uhariri ambavyo havijahifadhiwa.<sup>[[62]](#references)</sup> Kisha changanua nakala hizo nje ya mtandao ukitumia [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), ambayo huandika CSV ya vichupo/hali ya dirisha na, katika muundo wake usio wa kiwango cha chini, vielelezo vya vipande vya uhariri.<sup>[[63]](#references)</sup> Kagua maudhui ya vichupo yaliyorejeshwa na vipande vya uhariri: maandishi yaliyofutwa yanaweza kubaki katika vipande hivyo huku kichupo cha sasa kikionekana kutokuwa na madhara.<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-Kagua **toleo la programu na mipangilio** ya Notepad kabla ya kufasiri kutokuwepo kwa data: uhifadhi wa hali ya kipindi unaweza kuzimwa.<sup>[[79]](#references)</sup> Katika vichupo vilivyopangiliwa kwa Markdown, maudhui ya sasa huhifadhiwa bila vipande vya awali vya uhariri ambavyo havijahifadhiwa vya kila mbonyezo wa kitufe, kwa hiyo haiwezekani kurejesha mabadiliko kwa kuyacheza tena.<sup>[[82]](#references)</sup> Utafiti wa Notepad 11.2508.38.0 pia uligundua kuwa vichupo vya faili zilizohifadhiwa havionyeshi tena sehemu za awali za `file_content`, hash na muda wa kuandika mara ya mwisho; usidhani kuwa kila toleo huhifadhi faili nzima iliyohifadhiwa.<sup>[[81]](#references)</sup>
+Angalia **toleo la programu ya Notepad na mipangilio yake** kabla ya kutafsiri kutokuwepo kwa data: uhifadhi wa hali ya kipindi unaweza kuzimwa.<sup>[[62]](#references)</sup> Kwenye vichupo vilivyopangiliwa kwa Markdown, maudhui ya sasa huhifadhiwa bila vipande vya awali vya maudhui ambayo hayajahifadhiwa kwa kila kibofyo, hivyo haiwezekani kurejesha mabadiliko yaliyofanywa.<sup>[[65]](#references)</sup> Utafiti kuhusu Notepad 11.2508.38.0 pia uligundua kuwa vichupo vya faili zilizohifadhiwa havionyeshi tena sehemu za awali za `file_content`, heshi na muda wa mwisho wa kuandika; usidhani kuwa kila toleo huhifadhi faili nzima iliyohifadhiwa.<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (Mitiririko Mbadala ya Data)
 
@@ -204,17 +219,17 @@ Barua pepe zina **sehemu 2 za kuvutia: vichwa na maudhui** ya barua pepe. Katika
 - **Nani** alituma barua pepe (anwani ya barua pepe, IP, seva za barua zilizopitisha barua pepe)
 - **Lini** ilitumwa lini
 
-Pia, vichwa vya `References` na `In-Reply-To` vinaweza kuwa na vitambulisho vya ujumbe vinavyotumiwa kuhusisha majibu na mazungumzo.<sup>[[76]](#references)</sup>
+Pia, vichwa vya `References` na `In-Reply-To` vinaweza pia kubeba vitambulisho vya ujumbe vinavyotumiwa kuhusisha majibu na mazungumzo.<sup>[[59]](#references)</sup>
 
 ![Usafishaji wa Plug and Play - Barua pepe: Barua pepe ilitumwa lini](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Programu ya Windows Mail
 
-Programu hii huhifadhi maudhui ya barua pepe katika faili saidizi za maandishi au HTML kwenye njia kama vile `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; mpangilio halisi wa folda na faili zenye nambari unaweza kutofautiana kulingana na kifaa kilichopatikana.<sup>[[75]](#references)</sup>
+Programu hii huhifadhi maudhui ya barua pepe katika faili saidizi za maandishi au HTML katika njia kama vile `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; mpangilio halisi wa folda na faili zenye nambari unaweza kutofautiana kulingana na kisanii.<sup>[[58]](#references)</sup>
 
-**Metadata** ya barua pepe na **anwani** zinaweza kupatikana ndani ya **hifadhidata ya ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[75]](#references)</sup>
+**Metadata** ya barua pepe na **mawasiliano** zinaweza kupatikana ndani ya **hifadhidata ya ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[58]](#references)</sup>
 
-`store.vol` hutumia umbizo la Extensible Storage Engine (ESE). Fanyia kazi nakala na utumie kichanganuaji cha ESE kama vile [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); ikiwa zana inahitaji kiambishi tamati cha `.edb`, badilisha jina la nakala pekee, na uhakiki muundo wa jedwali kabla ya kutegemea jedwali la `Message`.<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol` hutumia umbizo la Extensible Storage Engine (ESE). Fanya kazi kwenye nakala na utumie kichanganuzi cha ESE kama vile [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); ikiwa zana inahitaji kiambishi tamati cha `.edb`, badilisha jina la nakala pekee, na uhakiki muundo wa jedwali kabla ya kutegemea jedwali la `Message`.<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ Mahali faili za data za Outlook zinapohifadhiwa hutofautiana kulingana na toleo 
 
 Njia ya sajili `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` inaweza kubainisha wasifu wa Outlook na usanidi wa faili za data zinazohusiana nao.
 
-Faili za PST zinaweza kuwa na ujumbe, anwani, data ya kalenda na vipengee vingine vya Outlook. Unaweza kukagua nakala kwa kutumia [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[67]](#references)</sup>
+Faili za PST zinaweza kuwa na ujumbe, mawasiliano, data ya kalenda na vipengee vingine vya Outlook. Unaweza kukagua nakala kwa kutumia [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Programu ya Windows Mail - Microsoft Outlook: Unaweza kufungua faili ya PST kwa kutumia zana ya Kernel PST Viewer](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Faili za OST za Microsoft Outlook
 
-**Faili ya OST** ni akiba ya ndani kwa akaunti za Exchange au Microsoft 365; Hali ya Exchange Iliyohifadhiwa kwenye Akiba haitumiki kwa akaunti za POP au IMAP. Kipindi cha kutumia data nje ya mtandao kinaweza kusanidiwa na mara nyingi huwa miezi 12 kwa chaguomsingi, huku vikomo vya ukubwa wa PST/OST vikiwa mipangilio tofauti inayoweza kusanidiwa. Ili kutazama faili la OST, [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html) inaweza kutumika.<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+**Faili ya OST** ni akiba ya ndani kwa akaunti za Exchange au Microsoft 365; Hali ya Exchange Iliyohifadhiwa kwenye Akiba haitumiki kwa akaunti za POP au IMAP. Kipindi cha kutumia data nje ya mtandao kinaweza kusanidiwa na mara nyingi huwa miezi 12 kwa chaguomsingi, huku vikomo vya ukubwa wa PST/OST vikiwa mipangilio tofauti inayoweza kusanidiwa. Ili kuona faili ya OST, unaweza kutumia [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>Kurejesha Viambatisho
 
 Viambatisho vilivyopotea huenda vikaweza kurejeshwa kutoka:
 
 - Kwa usanidi wa zamani wa Outlook/IE: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- Kwa usanidi mpya zaidi wa Outlook/IE11: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[65]](#references)</sup>
+- Kwa usanidi mpya zaidi wa Outlook/IE11: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Faili za Thunderbird MBOX
 
 **Thunderbird** huhifadhi data ya wasifu katika `%APPDATA%\Thunderbird\Profiles`; folda za barua pepe kwa kawaida hutumia faili za mbox zisizo na kiendelezi katika saraka za `Mail` au `ImapMail` mahususi kwa akaunti.<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>Vijipicha vya Picha
+## <span class="translation-source-anchor" id="image-thumbnails"></span>Vijipicha vya Picha
 
 - **Windows XP**: Muhtasari wa vijipicha kwa kawaida ulihifadhiwa katika faili za `thumbs.db` za kila folda.
 - **Folda za mtandao**: Faili ya `thumbs.db` bado inaweza kuundwa kwa folda ya UNC ikiwa tabia husika ya vijipicha imewashwa; usidhani kwamba kila toleo au sera ya Windows huunda faili hiyo.
 - **Windows Vista na matoleo mapya zaidi**: Akiba ya vijipicha ya mfumo huwekwa pamoja katika `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer` ikiwa na faili kama **thumbcache_xxx.db**. [**Thumbsviewer**](https://thumbsviewer.github.io) inaweza kuchanganua faili za zamani za `Thumbs.db`, ilhali [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) inaweza kuchanganua hifadhidata za kisasa za akiba ya vijipicha.<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Taarifa za Sajili ya Windows
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Taarifa za Sajili ya Windows
 
 Sajili ya Windows, ambayo huhifadhi data ya usanidi wa mfumo na mtumiaji, imo ndani ya faili za hive katika:
 
 - `%WINDIR%\System32\Config` kwa hive za mashine zinazohifadhi vifungu mbalimbali vya `HKEY_LOCAL_MACHINE`.
 - `%USERPROFILE%\NTUSER.DAT` kwa hive ya mtumiaji ya `HKEY_CURRENT_USER`.
 - Baadhi ya usakinishaji wa zamani wa Windows huwa na nakala katika `%WINDIR%\System32\Config\RegBack\`; Windows 10 toleo la 1803 na matoleo ya baadaye hayajazi saraka hii kiotomatiki isipokuwa chelezo za mara kwa mara ziwe zimewashwa.<sup>[[34]](#references)[[35]](#references)</sup>
-- Data ya ganda na usajili wa madarasa kwa kila mtumiaji pia kwa kawaida huhifadhiwa katika `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` kwenye Windows za kisasa.<sup>[[34]](#references)[[66]](#references)</sup>
+- Data ya shell na usajili wa madarasa kwa kila mtumiaji pia kwa kawaida huhifadhiwa katika `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` kwenye Windows za kisasa.<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>Zana
 
@@ -282,7 +297,7 @@ Seli za hive zilizofutwa zinaweza kubaki hadi nafasi yake itakapotumiwa tena, la
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>Muda wa Kuandikwa Mara ya Mwisho
 
-Funguo za sajili zina muhuri wa muda wa kuandikwa mara ya mwisho; Windows huufichua kwa ufunguo au ingizo lolote kati ya thamani zake, kwa hivyo thamani si lazima iwe na muhuri wake huru wa muda wa kurekebishwa.<sup>[[69]](#references)</sup>
+Vifunguo vya sajili vina muhuri wa wakati wa maandishi ya mwisho; Windows huufichua kwa ufunguo au ingizo lolote kati ya thamani zake, kwa hiyo thamani si lazima iwe na muhuri wake huru wa wakati wa kurekebishwa.<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ interesting-windows-registry-keys.md
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Programu za Hivi Karibuni za Windows
 
-Katika matoleo ya Windows 10 yanayoionyesha, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` ina vifunguo vidogo vya kila programu vyenye sehemu kama muda wa matumizi ya mwisho na idadi ya uanzishaji; kifaa hiki cha ushahidi kiliondolewa katika matoleo ya baadaye, kwa hivyo thibitisha toleo lengwa.<sup>[[64]](#references)</sup>
+Katika matoleo ya Windows 10 yanayoonyesha kipengele hiki, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` ina vishaufunguo vidogo vya kila programu vyenye sehemu kama vile muda wa matumizi ya mwisho na idadi ya uzinduzi; kisalia hiki kiliondolewa katika matoleo yaliyofuata, kwa hiyo thibitisha toleo lengwa.<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (Kidhibiti cha Shughuli za Chinichini)
 
-Kwenye mifumo inayoonyesha Kidhibiti cha Shughuli za Chinichini, kagua `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` au njia mpya zaidi ya `...\bam\State\UserSettings\{SID}`. Thamani hupangwa kwa SID ya mtumiaji na zinaweza kuwa na njia za programu tekelezi zinazofuatiliwa pamoja na data ya utekelezaji inayofanana na FILETIME; kifaa hiki cha ushahidi hutegemea toleo na kinapaswa kuthibitishwa kwa ushahidi mwingine.<sup>[[63]](#references)</sup>
+Kwenye mifumo inayoonyesha Kidhibiti cha Shughuli za Chinichini, kagua `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` au njia mpya zaidi ya `...\bam\State\UserSettings\{SID}`. Thamani hupangwa kwa SID ya mtumiaji na zinaweza kuwa na njia za faili za vitekelezi zinazofuatiliwa pamoja na data ya utekelezaji inayofanana na FILETIME; kisalia hiki hutegemea toleo na kinapaswa kuthibitishwa kwa ushahidi mwingine.<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Uchoteshaji wa awali wa Windows
 
@@ -387,129 +402,19 @@ Unaweza kutumia [**RecentFileCacheParser**](https://github.com/EricZimmerman/Rec
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Kazi zilizoratibiwa
 
-Ushahidi wa kazi zilizoratibiwa unaweza kupatikana kwenye `C:\Windows\System32\Tasks` kwa kazi za kisasa na `C:\Windows\Tasks` pamoja na faili za `.job` kwa kazi za zamani; kagua umbizo la ufafanuzi wa kazi linalofaa kwa mfumo wa uendeshaji.<sup>[[73]](#references)[[74]](#references)</sup>
+Ushahidi wa kazi zilizopangwa unaweza kupatikana katika `C:\Windows\System32\Tasks` kwa kazi za kisasa na `C:\Windows\Tasks` zenye faili za `.job` kwa kazi za zamani; kagua umbizo la ufafanuzi wa kazi linalofaa kwa mfumo wa uendeshaji.<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>Huduma
 
-Hifadhidata ya Service Control Manager iko chini ya `SYSTEM\CurrentControlSet\Services` (kwa hive ya SYSTEM iliyo nje ya mtandao, kagua ufunguo unaolingana wa seti ya udhibiti); ina usanidi wa huduma na viendeshi kama vile njia za faili zinazotekelezeka na aina za uanzishaji.<sup>[[72]](#references)</sup>
+Hifadhidata ya Service Control Manager iko chini ya `SYSTEM\CurrentControlSet\Services` (kwa hive ya SYSTEM ya nje ya mtandao, kagua ufunguo wa control-set unaolingana); ina usanidi wa huduma na viendeshi kama vile njia za faili zinazotekelezeka na aina za uanzishaji.<sup>[[55]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-store"></span>**Duka la Windows**
 
-Programu za Duka la Windows zilizosakinishwa zinaweza kuwakilishwa chini ya `\ProgramData\Microsoft\Windows\AppRepository\`, ikijumuisha hifadhidata ya **`StateRepository-Machine.srd`**. Muundo wa data na njia hutofautiana kulingana na toleo la Windows.<sup>[[71]](#references)</sup>
+Programu za Windows Store zilizosakinishwa zinaweza kuwakilishwa chini ya `\ProgramData\Microsoft\Windows\AppRepository\`, ikijumuisha hifadhidata **`StateRepository-Machine.srd`**. Muundo na njia hutofautiana kulingana na toleo la Windows.<sup>[[54]](#references)</sup>
 
 Hifadhidata inaweza kuwa na vitambulishi vya programu, nambari za vifurushi na majina ya kuonyesha. Mapengo katika vitambulishi si uthibitisho wa moja kwa moja kwamba programu iliondolewa; thibitisha kwa kulinganisha hali ya kifurushi na sajili.
 
-Usajili wa vifurushi unaweza pia kuonekana chini ya `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft huandika kuhusu ufunguo mdogo wa `Deprovisioned` unaotegemea toleo kwa programu zilizotolewa awali na kuondolewa; usidhani kuwa ufunguo mdogo wa `Deleted` upo katika kila toleo la mfumo.<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Matukio ya Windows
-
-Kulingana na mtoa huduma, matukio ya Windows yanaweza kuwa na:
-
-- Kilichotokea
-- Muhuri wa muda wa `TimeCreated` ambao lazima utafsiriwe kwa kuzingatia muundo wa tukio na muktadha wa muda wa seva pangishi
-- Watumiaji waliohusika
-- Seva pangishi zilizohusika (jina la seva pangishi, IP)
-- Vipengee vilivyofikiwa (faili, folda, printa au huduma).<sup>[[49]](#references)</sup>
-
-Kabla ya Windows Vista, kumbukumbu za matukio kwa kawaida zilitumia umbizo la zamani la mfumo wa jozi chini ya `C:\Windows\System32\config`; Vista na matoleo ya baadaye hutumia umbizo la Windows Event Log, kwa kawaida chini ya `C:\Windows\System32\winevt\Logs`, huku faili za `.evtx` zikiwa na data ya matukio iliyowasilishwa katika XML.<sup>[[46]](#references)[[47]](#references)</sup>
-
-Sajili ya SYSTEM huhifadhi usanidi wa chaneli chini ya **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`**, ikijumuisha njia ya faili iliyosanidiwa na mipangilio ya uhifadhi.<sup>[[47]](#references)</sup>
-
-Zinaweza kutazamwa kwa kutumia Windows Event Viewer (**`eventvwr.msc`**) au zana kama vile [**Event Log Explorer**](https://eventlogxp.com) na [**Kichunguzi cha Evtx/EvtxECmd**](https://ericzimmerman.github.io/#!index.md).<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Kuelewa Uwekaji wa Kumbukumbu za Matukio ya Usalama wa Windows
-
-Katika Vista na matoleo ya baadaye, chaneli ya Usalama huhifadhiwa kwa kawaida kwenye `C:\Windows\System32\winevt\Logs\Security.evtx`. Ukubwa wake wa juu na sera ya kuhifadhi zinaweza kusanidiwa; kwa uwekaji wa kumbukumbu wa mzunguko, rekodi za zamani zinaweza kufutwa faili inapofikia kikomo chake. Chaneli inaweza kurekodi matukio ya uthibitishaji, kuondoka, mapendeleo, sera za ukaguzi na ufikiaji wa vipengee wakati ukaguzi husika umewashwa.<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>Vitambulisho Muhimu vya Matukio kwa Uthibitishaji wa Mtumiaji:
-
-- **Kitambulisho cha Tukio 4624**: Kuingia kwa akaunti kulikofaulu.<sup>[[50]](#references)</sup>
-- **Kitambulisho cha Tukio 4625**: Kuingia kwa akaunti kulikoshindikana.<sup>[[51]](#references)</sup>
-- **Kitambulisho cha Tukio 4634**: Kipindi cha kuingia kilikatishwa.<sup>[[52]](#references)</sup>
-- **Kitambulisho cha Tukio 4647**: Mtumiaji alianzisha kuondoka.<sup>[[53]](#references)</sup>
-- **Kitambulisho cha Tukio 4672**: Mapendeleo maalum yalipewa kipindi kipya cha kuingia; hili ni jambo la kawaida kwa akaunti za mfumo na msimamizi, kwa hivyo si ushahidi wa shughuli hasidi lenyewe.<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>Aina za kuingia zinazorekodiwa kwa kawaida katika 4624, 4625, 4634 na 4647:
-
-- **Shirikishi (2)**: Kuingia shirikishi kwenye kompyuta ya karibu.
-- **Mtandao (3)**: Ufikiaji wa rasilimali iliyoshirikiwa.
-- **Kundi (4)**: Kuingia kwa mchakato wa kundi.
-- **Huduma (5)**: Kuingia kwa huduma.
-- **Kufungua (7)**: Kufungua kituo cha kazi.
-- **NetworkCleartext (8)**: Kuingia kupitia mtandao kunakowasilisha vitambulisho kwa maandishi ya kawaida kwenye kifurushi cha uthibitishaji.
-- **NewCredentials (9)**: Kuingia kunakotumia vitambulisho mbadala vilivyotolewa kwa miunganisho ya nje.
-- **RemoteInteractive (10)**: Kuingia kwa Kompyuta ya Mbali au Huduma za Kituo.
-- **CachedInteractive (11)**: Kuingia shirikishi kwa kutumia vitambulisho vya kikoa vilivyohifadhiwa kwenye akiba.
-- **CachedRemoteInteractive (12)**: Kuingia kwa mbali shirikishi kwa kutumia taarifa zilizohifadhiwa kwenye akiba.
-- **CachedUnlock (13)**: Kufungua kwa kutumia vitambulisho vilivyohifadhiwa kwenye akiba.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>Misimbo ya Hali na Hali Ndogo kwa EventID 4625:
-
-- **0xC0000064**: Hakuna mtumiaji wa aina hiyo.
-- **0xC000006A**: Jina la mtumiaji ni sahihi lakini nenosiri si sahihi.
-- **0xC0000234**: Akaunti imefungwa.
-- **0xC0000072**: Akaunti imezimwa.
-- **0xC000006F**: Kuingia nje ya saa zinazoruhusiwa.
-- **0xC0000070**: Ukiukaji wa kizuizi cha kituo cha kazi.
-- **0xC0000193**: Muda wa akaunti umeisha.
-- **0xC0000071**: Muda wa nenosiri umeisha.
-- **0xC0000133**: Tofauti ya saa kati ya mteja na seva ni kubwa mno.
-- **0xC0000224**: Akaunti lazima ibadilishe nenosiri lake.
-- **0xC0000225**: `STATUS_NOT_FOUND`; msimbo huu pekee hauonyeshi hitilafu ya mfumo wala shambulio.
-- **0xC000015B**: Aina ya kuingia iliyoombwa haijakubaliwa kwa akaunti hii.<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>Kitambulisho cha Tukio 4616:
-
-- **Mabadiliko ya Saa**: Saa ya mfumo ilibadilishwa. Matukio mengi huakisi marekebisho ya kawaida ya huduma ya saa, kwa hiyo linganisha mhusika na chanzo cha saa kabla ya kuyachukulia kama hujuma.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>Vitambulisho vya matukio 12, 13, 1074, 6005, 6006, 6008 na 6009:
-
-- **Muktadha wa nishati na huduma**: Tukio la 12 hurekodi kuwashwa kwa mfumo endeshi, la 13 hurekodi kuzimwa kwake, la 1074 hurekodi kuzimwa au kuwashwa upya kulikopangwa, la 6008 huonyesha kuzimwa kusikotarajiwa, na la 6009 hurekodi toleo la Windows wakati wa kuwasha. Matukio ya 6005 na 6006 huonyesha kuwa huduma ya Rekodi ya Matukio ilianza na kusimama, mtawalia; yenyewe hayathibitishi kuwashwa na kuzimwa kwa mfumo endeshi.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>Kitambulisho cha Tukio 1102:
-
-- **Kufutwa kwa Rekodi**: Tukio la 1102 hurekodi kuwa rekodi ya ukaguzi wa Usalama ilifutwa; chunguza mhusika na matukio yanayohusiana badala ya kudhani nia kutokana na tukio hili pekee.<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>Vitambulisho vya matukio vya ufuatiliaji wa vifaa vya USB:
-
-- **20001 / 20003**: Matukio ya usakinishaji wa kifaa ya `UserPnp`, yanayoweza kusaidia kubaini matumizi au usakinishaji wa kwanza.
-- **10000 / 10100**: Matukio ya `DriverFrameworks-UserMode` yanayoweza kutokea pamoja na shughuli za kifaa.
-- **Kitambulisho cha Tukio 112**: Shughuli ya `DeviceSetupManager/Admin` inayoweza kutoa mihuri ya muda inayohusiana na uingizaji wa kifaa.
-- Mtoa huduma, chaneli na maana ya matukio hutofautiana kulingana na toleo la Windows; kagua jina la mtoa huduma na data ya tukio kabla ya kulipa maana.<sup>[[59]](#references)</sup>
-
-Kwa mifano ya vitendo kuhusu aina za kuingia na nyenzo za kitambulisho zinazohusiana nazo, tazama [mwongozo wa kina wa Altered Security](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them).<sup>[[60]](#references)</sup>
-
-Maelezo ya tukio, yakiwemo aina ya kuingia, hali, hali ndogo, anwani chanzo na sehemu za mchakato, hutoa muktadha wa Kitambulisho cha Tukio 4625; msimbo wa hali au muundo wa kushindwa unaojirudia ni kidokezo cha uchunguzi, si hitimisho.<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Kurejesha Matukio ya Windows
-
-Kwa kuwa kumbukumbu za matukio mara nyingi huandikwa kwa mzunguko, rekodi zilizofutwa kwa kuandikwa upya na kinasa kumbukumbu huenda zisiweze kurejeshwa. Hifadhi nakala ya kiuchunguzi au nakala ya kazi kabla ya kuingiliana na mfumo unaotumika; tumia kichanganuzi au kichimbaji kilichothibitishwa, kama vile **Bulk_extractor** , baada tu ya kuthibitisha kuwa toleo la zana linaunga mkono data lengwa ya `.evtx`, na usichomoe mfumo unaotumika kwa madhumuni ya kujaribu tu kurejesha matukio.<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Kutambua Mashambulizi ya Kawaida kupitia Matukio ya Windows
-
-Kwa marejeleo ya vitambulisho vya matukio kwa matumizi ya vitendo, tazama kiungo kilichopo cha [Red Team Recipe](https://redteamrecipe.com/event-codes/) na uthibitishe mifano yake kwa kutumia nyaraka za mtoa huduma zilizo hapo juu.
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>Mashambulizi ya Kunyakua Nenosiri kwa Nguvu
-
-Linganisha kushindwa kwa kuingia kwa Kitambulisho cha Tukio 4625 kunakojirudia na mafanikio ya baadaye ya 4624, aina ya kuingia, hali, chanzo na muktadha wa akaunti; mfuatano huo ni ishara ya kuchunguza, si uthibitisho wa shambulio.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>Mabadiliko ya Muda
-
-Kitambulisho cha Tukio 4616 hurekodi mabadiliko ya muda wa mfumo, yanayoweza kutatiza uchanganuzi wa mfuatano wa matukio; linganisha na ushahidi wa huduma ya muda na wa mashine.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>Ufuatiliaji wa Vifaa vya USB
-
-Vitambulisho vya matukio ya USB hutegemea mtoa huduma; linganisha `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100, na `DeviceSetupManager/Admin` 112 na mabaki ya SetupAPI na sajili.<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>Matukio ya Nishati ya Mfumo
-
-Tumia 12/13/1074/6008/6009 kwa muktadha wa kuwasha OS, kuzima, kuanzisha upya na kukatika kwa nishati kusikotarajiwa; 6005/6006 huashiria kuanza/kusimama kwa huduma ya Kumbukumbu ya Matukio.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>Kufuta Kumbukumbu
-
-Kitambulisho cha Tukio 1102 cha Usalama hurekodi kuwa kumbukumbu ya ukaguzi wa Usalama imefutwa; kinapaswa kulinganishwa na akaunti na mchakato uliohusika.<sup>[[62]](#references)</sup>
-
-
+Usajili wa vifurushi pia unaweza kuonekana chini ya `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft inaeleza ufunguo mdogo wa `Deprovisioned` unaotegemea toleo kwa programu zilizoondolewa zilizowekwa awali; usidhani kuwa ufunguo mdogo wa `Deleted` upo kwenye kila toleo la mfumo.<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
@@ -558,41 +463,24 @@ Kitambulisho cha Tukio 1102 cha Usalama hurekodi kuwa kumbukumbu ya ukaguzi wa U
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [Muundo wa Faili ya Kumbukumbu ya Matukio](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Ufunguo wa usajili wa kumbukumbu ya matukio](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [Sifa ya tukio la TimeCreated](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [Tukio la 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [Tukio la 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [Tukio la 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [Tukio la 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [Tukio la 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: Thamani za NTSTATUS](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [Tukio 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [Tatua kuwasha upya kusikotarajiwa kwa kutumia kumbukumbu za matukio ya mfumo](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [Tatua kuzimwa kunakoendelea](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Uchunguzi wa kiforensiki wa kifaa cha hifadhi ya USB kwa Windows 10](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Aina bora za kuingia kwenye Windows](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [Kichunguzi cha Kumbukumbu ya Matukio](https://eventlogxp.com)
-- [62] [Tukio 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [Kisimamizi cha shughuli za chinichini](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [Usajili - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Uchapishaji wa Haraka huacha kuchapisha viambatisho vya PDF katika Outlook ya Kompyuta](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Faili za Usajili wa Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Kitazamaji cha Kernel PST](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Kitazamaji cha Kernel OST](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [Zuia programu zilizoondolewa zisirudi wakati wa sasisho](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT: Matokeo ya Majaribio ya FTK na Kitazamaji cha Usajili](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [Hifadhidata ya Huduma Zilizosakinishwa](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [Majukumu](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [Majukumu Yaliyopangwa Hushindwa kwa Hitilafu ya Huduma ya Kipanga Majukumu Haipatikani](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Kupitia hifadhidata ya Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322: Muundo wa Ujumbe wa Intaneti](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Dhibiti Recall kwa wateja wa Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Iliyopakiwa Upya](https://github.com/xaitax/TotalRecall)
-- [79] [Je, dirisha hilo la Notepad ya Windows ni tupu kweli?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [Maktaba ya Jimbo la Notepad na WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Kuchunguza Mabaki ya Windows: Faili za Notepad](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Msaada wa Markdown katika Windows Notepad](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [Kidhibiti shughuli za chinichini](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [Rejesta - Programu za Hivi Karibuni](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Chapisha Haraka husitisha uchapishaji wa viambatisho vya PDF katika Outlook ya Kompyuta](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Faili za Rejesta ya Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Kionyeshi cha Kernel PST](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Kionyeshi cha Kernel OST](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [Zuia programu zilizoondolewa zisirudi wakati wa sasisho](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: Matokeo ya Jaribio la FTK na Kionyeshi cha Rejesta](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [Hifadhidata ya Huduma Zilizosakinishwa](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [Kazi](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Kazi zilizoratibiwa hushindwa kwa hitilafu: Huduma ya Kipanga Kazi haipatikani](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Kuchunguza hifadhidata ya Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: Muundo wa Ujumbe wa Intaneti](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Dhibiti Recall kwa wateja wa Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Imepakiwa Upya](https://github.com/xaitax/TotalRecall)
+- [62] [Je, dirisha hilo la Windows Notepad kweli halina kitu?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Maktaba ya Hali ya Notepad na WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Kuchunguza Mabaki ya Windows: Faili za Notepad](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Msaada wa Markdown katika Notepad ya Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}

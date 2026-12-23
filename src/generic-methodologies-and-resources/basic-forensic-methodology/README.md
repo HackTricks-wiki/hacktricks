@@ -14,6 +14,8 @@ Tumia sehemu ya **Uchunguzi wa Kidijitali** katika urambazaji wa kitabu, au chag
 | Dump ndogo ya hitilafu | [Ukaguzi wa ripoti za hitilafu za minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Kinasa cha mtandao | [Ukaguzi wa PCAP na utoaji wa taarifa](pcap-inspection/README.md#extract-information) |
 | Kumbukumbu za Zeek | [Uchanganuzi wa kumbukumbu za miunganisho na DNS za Zeek](pcap-inspection/README.md#zeek) |
+| Ushahidi wa mfumo wa faili, programu, au sajili ya Windows | [Katalogi ya mabaki ya Windows](windows-forensics/README.md#choose-by-evidence-type) |
+| Kumbukumbu za matukio za Windows (EVTX) | [Mahali pa kumbukumbu, vitazamaji, na uchanganuzi wa matukio](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Mabaki yaliyorejeshwa ya programu au umbizo la faili | [Ukaguzi mahususi wa programu na aina ya faili](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Kuunda na Kuweka Picha ya Diski

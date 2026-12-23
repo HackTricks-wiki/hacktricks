@@ -128,6 +128,7 @@
     - [Mbinu za ZIP](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Mabaki ya Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [Vifunguo vya kuvutia vya sajili ya Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Uchambuzi wa Kumbukumbu ya Matukio ya Windows (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ Faragha
 
 - [Faragha ya Kiushambulizi, Ukwepaji wa Uhusishaji na OPSEC](privacy/README.md)
