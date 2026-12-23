@@ -128,6 +128,7 @@
     - [Trucos con archivos ZIP](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Artefactos de Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [Claves interesantes del Registro de Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Análisis del registro de eventos de Windows (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ Privacidad
 
 - [Privacidad ofensiva, evasión de atribución y OPSEC](privacy/README.md)
