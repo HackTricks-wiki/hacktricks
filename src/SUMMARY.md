@@ -128,6 +128,7 @@
     - [Mẹo với ZIP](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Dấu vết trên Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [Các khóa Registry Windows đáng chú ý](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Phân tích Nhật ký Sự kiện Windows (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ Quyền riêng tư
 
 - [Quyền riêng tư trong tấn công, né tránh quy kết và OPSEC](privacy/README.md)

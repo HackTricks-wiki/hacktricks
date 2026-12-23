@@ -14,6 +14,8 @@ Sử dụng mục **Điều tra số** trong điều hướng sách hoặc chọ
 | Bản kết xuất sự cố nhỏ | [Kiểm tra báo cáo sự cố Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Bản ghi lưu lượng mạng | [Kiểm tra PCAP và trích xuất thông tin](pcap-inspection/README.md#extract-information) |
 | Nhật ký Zeek | [Phân tích nhật ký kết nối và DNS của Zeek](pcap-inspection/README.md#zeek) |
+| Bằng chứng về hệ thống tệp, ứng dụng hoặc sổ đăng ký Windows | [Danh mục hiện vật Windows](windows-forensics/README.md#choose-by-evidence-type) |
+| Nhật ký sự kiện Windows (EVTX) | [Vị trí nhật ký, trình xem và phân tích sự kiện](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Ứng dụng hoặc hiện vật định dạng tệp được khôi phục | [Kiểm tra theo phần mềm và loại tệp](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Tạo và gắn kết ảnh đĩa

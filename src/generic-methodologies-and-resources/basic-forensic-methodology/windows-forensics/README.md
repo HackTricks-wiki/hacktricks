@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Chọn theo loại chứng cứ
+
+Đối với tệp EVTX và cách diễn giải ID sự kiện, hãy xem [phân tích nhật ký sự kiện Windows](windows-event-logs.md#log-locations-and-viewers). Với các bằng chứng Windows khác, hãy chọn một nhóm hiện vật bên dưới.
+
+| Chứng cứ hoặc tác vụ | Bắt đầu tại đây |
+| --- | --- |
+| Thông báo, Dòng thời gian, Recall hoặc trạng thái Notepad | [Hiện vật hoạt động ứng dụng](#generic-windows-artifacts) |
+| Tệp đã xóa, bản sao bóng hoặc khôi phục Office | [Bản sao lưu tệp](#file-backups) |
+| Tài liệu gần đây và Jump List | [Mục Shell](#shell-items) |
+| Lịch sử thiết bị lưu trữ tháo rời | [Hiện vật USB và SetupAPI](#use-of-windows-usbs) |
+| Kho thư và tệp đính kèm | [Hiện vật email](#emails) |
+| Cơ sở dữ liệu hình thu nhỏ | [Hình thu nhỏ](#image-thumbnails) |
+| Phân tích hive Registry | [Vị trí hive, công cụ và dấu thời gian](#windows-registry-information) |
+| Kiểm kê ứng dụng và hoạt động thực thi | [Các chương trình đã thực thi](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Hiện vật Windows chung
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Thông báo Windows 10
@@ -16,28 +31,28 @@ Cơ sở dữ liệu nằm tại `\Users\<username>\AppData\Local\ConnectedDevic
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Ảnh chụp nhanh Windows Recall (PC Copilot+)
 
-Recall được bật theo lựa chọn trên các PC Copilot+ chạy Windows 11 được hỗ trợ. Các bản dựng hiện tại mã hóa ảnh chụp nhanh và chỉ mục bằng khóa gắn với Windows Hello và vùng bảo mật VBS. Không coi bản sao ngoại tuyến của kho dữ liệu là cơ sở dữ liệu SQLite dạng văn bản thuần; bản xem trước năm 2024 và thiết kế đã phát hành có các đặc tính truy cập khác nhau.<sup>[[77]](#references)</sup>
+Recall được bật theo lựa chọn trên các PC Copilot+ chạy Windows 11 được hỗ trợ. Các bản dựng hiện tại mã hóa ảnh chụp nhanh và chỉ mục bằng khóa gắn với Windows Hello và vùng bảo mật VBS. Đừng xem bản sao ngoại tuyến của kho lưu trữ là cơ sở dữ liệu SQLite dạng văn bản thuần; bản xem trước năm 2024 và thiết kế phát hành có các đặc tính truy cập khác nhau.<sup>[[60]](#references)</sup>
 
-Trong **phiên Recall đang hoạt động và được bật**, tiến trình kết xuất `AIXHost.exe` của cùng người dùng là một bề mặt truy cập khác. Bằng chứng khái niệm TotalRecall Reloaded chèn một DLL vào tiến trình đó và gọi các giao diện COM của Recall. Việc trích xuất toàn bộ lịch sử vẫn yêu cầu người dùng xác thực bằng Windows Hello; đây không phải là giải mã ngoại tuyến hay cách vượt qua Hello. Nhà nghiên cứu ghi lại công cụ trên Windows 11 ARM64, vì vậy hãy xác minh khả năng tương thích với bản dựng mục tiêu trước khi sử dụng.<sup>[[78]](#references)[[77]](#references)</sup>
+Trong **phiên Recall đang hoạt động và được bật**, tiến trình kết xuất `AIXHost.exe` của cùng người dùng là một bề mặt truy cập khác. Bằng chứng khái niệm TotalRecall Reloaded chèn một DLL vào tiến trình đó và gọi các giao diện COM của Recall. Việc trích xuất toàn bộ lịch sử vẫn yêu cầu người dùng xác thực bằng Windows Hello; đây không phải là giải mã ngoại tuyến hay cách vượt qua Hello. Nhà nghiên cứu đã ghi nhận công cụ này trên Windows 11 ARM64, vì vậy hãy xác minh khả năng tương thích với bản dựng mục tiêu trước khi dựa vào công cụ.<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth` dùng `GetRecentCaptureThumbnail` để yêu cầu bản kết xuất lớn của ảnh chụp mới nhất mà không cần Hello. Sau khi được cấp quyền, `--wait` có thể trích xuất ảnh chụp màn hình, văn bản OCR và siêu dữ liệu của từng ảnh chụp, bao gồm ngữ cảnh ứng dụng và cửa sổ. Kết quả được ghi vào thư mục `extraction_*` có tên kèm dấu thời gian. Đây là những phát hiện phụ thuộc vào bản dựng, dựa trên bằng chứng khái niệm, không đảm bảo rằng Recall đã được bật hoặc mọi màn hình đều được chụp lại.<sup>[[78]](#references)</sup>
+`--preauth` dùng `GetRecentCaptureThumbnail` để yêu cầu bản kết xuất lớn của ảnh chụp mới nhất mà không cần Hello. Sau khi được cấp quyền, `--wait` có thể trích xuất ảnh chụp màn hình, văn bản OCR và siêu dữ liệu của từng ảnh chụp, bao gồm ngữ cảnh ứng dụng và cửa sổ. Kết quả được ghi vào thư mục `extraction_*` có tên kèm dấu thời gian. Đây là các phát hiện phụ thuộc vào bản dựng từ bản thử nghiệm khái niệm, không phải sự đảm bảo rằng Recall đã được bật hay mọi màn hình đều được ghi lại.<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Trạng thái phiên Notepad trên Windows 11 (văn bản chưa lưu)
 
-Trên các bản dựng Windows 11 đã bật khôi phục tab/phiên, Notepad dạng gói lưu trạng thái riêng cho từng người dùng tại `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` có thể chứa văn bản từ tab chưa lưu hoặc các chỉnh sửa chưa lưu trong tab gắn với tệp, ngay cả khi văn bản đó không có trong tệp đã lưu. `WindowState` xác định thứ tự các tab đang mở và tab hiện hoạt. Điều này khiến các tệp trạng thái trở thành nguồn hữu ích sau khi đã truy cập để tìm ghi chú nháp, tập lệnh và bí mật vô tình được dán vào; điều này không giống với [cách trích xuất bộ nhớ Notepad kiểu cũ](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[79]](#references)</sup>
+Trên các bản dựng Windows 11 đã bật khôi phục tab/phiên, Notepad dạng gói lưu trạng thái riêng cho từng người dùng tại `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` có thể chứa văn bản từ tab chưa lưu hoặc các chỉnh sửa chưa lưu trong tab gắn với tệp, ngay cả khi văn bản đó không có trong tệp đã lưu. `WindowState` xác định thứ tự các tab đang mở và tab hiện hoạt. Điều này khiến các tệp trạng thái trở thành nguồn hữu ích sau khi truy cập để tìm ghi chú nháp, tập lệnh và bí mật vô tình được dán vào; điều này không giống với [trích xuất nội dung Notepad từ bộ nhớ](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) trước đây.<sup>[[62]](#references)</sup>
 
-Sao chép **toàn bộ** các thư mục `TabState` và `WindowState` trước khi mở, đóng hoặc chỉnh sửa Notepad: những thao tác đó có thể ghi đẩy hoặc xóa các đoạn chỉnh sửa chưa lưu.<sup>[[79]](#references)</sup> Sau đó, phân tích các bản sao ngoại tuyến bằng [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), công cụ này xuất CSV cho trạng thái tab/cửa sổ và, trong bản dựng không tối giản, tạo hình ảnh trực quan của các đoạn chỉnh sửa.<sup>[[80]](#references)</sup> Kiểm tra cả nội dung tab được khôi phục lẫn các đoạn chỉnh sửa: văn bản đã xóa vẫn có thể còn trong các đoạn sau, trong khi tab hiện tại trông vô hại.<sup>[[79]](#references)</sup>
+Sao chép **toàn bộ** thư mục `TabState` và thư mục `WindowState` trước khi mở, đóng hoặc chỉnh sửa Notepad: những thao tác đó có thể ghi xuống hoặc xóa các khối chỉnh sửa chưa lưu.<sup>[[62]](#references)</sup> Sau đó, phân tích các bản sao ngoại tuyến bằng [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), công cụ này xuất CSV cho trạng thái thẻ/cửa sổ và, trong bản dựng không tối giản, tạo hình ảnh trực quan của các khối chỉnh sửa.<sup>[[63]](#references)</sup> Kiểm tra cả nội dung thẻ được khôi phục lẫn các khối chỉnh sửa: văn bản đã xóa có thể vẫn còn trong các khối này dù thẻ hiện tại trông vô hại.<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-Kiểm tra **phiên bản ứng dụng và cài đặt** Notepad trước khi diễn giải việc không tìm thấy dữ liệu: tính năng lưu trạng thái phiên có thể đã bị tắt.<sup>[[79]](#references)</sup> Trong các tab được định dạng Markdown, nội dung hiện tại được lưu mà không có những đoạn chưa lưu ghi lại từng lần nhấn phím trước đó, nên không thể phát lại quá trình chỉnh sửa.<sup>[[82]](#references)</sup> Nghiên cứu về Notepad 11.2508.38.0 cũng cho thấy các tab tệp đã lưu không còn hiển thị các trường `file_content`, hàm băm và thời điểm ghi gần nhất trước đây; đừng cho rằng mọi bản dựng đều giữ lại toàn bộ tệp đã lưu.<sup>[[81]](#references)</sup>
+Kiểm tra **phiên bản ứng dụng và cài đặt** của Notepad trước khi diễn giải việc không có dữ liệu: tính năng lưu trữ trạng thái phiên có thể bị tắt.<sup>[[62]](#references)</sup> Trong các tab được định dạng Markdown, nội dung hiện tại được lưu mà không có các phần chưa lưu theo từng lần nhấn phím như trước đây, nên không thể phát lại các chỉnh sửa.<sup>[[65]](#references)</sup> Nghiên cứu về Notepad 11.2508.38.0 cũng phát hiện rằng các tab tệp đã lưu không còn hiển thị các trường `file_content`, mã băm và thời điểm ghi lần cuối trước đây; đừng cho rằng mọi bản dựng đều lưu giữ toàn bộ tệp đã lưu.<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (Luồng dữ liệu thay thế)
 
@@ -125,7 +140,7 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 
 Trong trường hợp này, thông tin sẽ được lưu trong một tệp CSV.
 
-### <span class="translation-source-anchor" id="jumplists"></span>Danh sách Jump List
+### <span class="translation-source-anchor" id="jumplists"></span>Jump List
 
 Jump List là danh sách theo từng ứng dụng gồm các mục gần đây hoặc dành riêng cho tác vụ, có thể là tự động hoặc tùy chỉnh.<sup>[[13]](#references)</sup>
 
@@ -204,17 +219,17 @@ Email chứa **2 phần đáng chú ý: tiêu đề và nội dung** . Trong **t
 - **Ai** đã gửi email (địa chỉ email, IP, máy chủ thư đã chuyển tiếp email)
 - **Khi nào** email được gửi
 
-Ngoài ra, các tiêu đề `References` và `In-Reply-To` có thể chứa ID thư được dùng để liên kết các thư trả lời với một cuộc hội thoại.<sup>[[76]](#references)</sup>
+Ngoài ra, các tiêu đề `References` và `In-Reply-To` có thể chứa ID thư dùng để liên kết các thư trả lời với một cuộc hội thoại.<sup>[[59]](#references)</sup>
 
 ![Dọn dẹp Plug and Play - Email: Email được gửi khi nào](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Ứng dụng Thư Windows
 
-Ứng dụng này lưu nội dung email trong các tệp văn bản hoặc HTML phụ theo những đường dẫn như `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; cấu trúc thư mục và tệp được đánh số chính xác có thể khác nhau tùy hiện vật.<sup>[[75]](#references)</sup>
+Ứng dụng này lưu nội dung email trong các tệp văn bản hoặc HTML phụ theo những đường dẫn như `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; cấu trúc thư mục và tệp được đánh số chính xác có thể khác nhau tùy theo hiện vật.<sup>[[58]](#references)</sup>
 
-**Siêu dữ liệu** của email và **danh bạ** có thể được tìm thấy trong **cơ sở dữ liệu ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[75]](#references)</sup>
+**Siêu dữ liệu** của email và **danh bạ** có thể được tìm thấy trong **cơ sở dữ liệu ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[58]](#references)</sup>
 
-`store.vol` sử dụng định dạng Extensible Storage Engine (ESE). Hãy thao tác trên một bản sao và dùng trình phân tích ESE như [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); nếu công cụ yêu cầu phần mở rộng `.edb`, chỉ đổi tên bản sao, và xác minh lược đồ bảng trước khi dựa vào bảng `Message`.<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol` sử dụng định dạng Extensible Storage Engine (ESE). Hãy làm việc trên một bản sao và sử dụng trình phân tích cú pháp ESE như [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); nếu công cụ yêu cầu phần mở rộng `.edb`, chỉ đổi tên bản sao, và xác minh lược đồ bảng trước khi dựa vào bảng `Message`.<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ Vị trí tệp dữ liệu Outlook thay đổi tùy theo phiên bản và loạ
 
 Đường dẫn registry `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` có thể cho biết hồ sơ Outlook và cấu hình tệp dữ liệu liên quan.
 
-Tệp PST có thể chứa thư, danh bạ, dữ liệu lịch và các mục Outlook khác. Bạn có thể kiểm tra một bản sao bằng [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[67]](#references)</sup>
+Tệp PST có thể chứa thư, danh bạ, dữ liệu lịch và các mục Outlook khác. Bạn có thể kiểm tra một bản sao bằng [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Ứng dụng Thư Windows - Microsoft Outlook: Bạn có thể mở tệp PST bằng công cụ Kernel PST Viewer](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Tệp OST của Microsoft Outlook
 
-**Tệp OST** là bộ nhớ đệm cục bộ cho các tài khoản Exchange hoặc Microsoft 365; Chế độ Exchange được lưu vào bộ đệm không áp dụng cho tài khoản POP hoặc IMAP. Khoảng thời gian ngoại tuyến có thể cấu hình và thường mặc định là 12 tháng, trong khi giới hạn kích thước PST/OST là các cài đặt có thể cấu hình riêng. Có thể sử dụng [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html) để xem tệp OST.<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+**Tệp OST** là bộ nhớ đệm cục bộ cho các tài khoản Exchange hoặc Microsoft 365; Chế độ Exchange được lưu vào bộ đệm không áp dụng cho tài khoản POP hoặc IMAP. Khoảng thời gian ngoại tuyến có thể cấu hình và thường mặc định là 12 tháng, trong khi giới hạn kích thước PST/OST là các cài đặt có thể cấu hình riêng. Để xem tệp OST, bạn có thể sử dụng [**trình xem Kernel OST**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>Truy xuất tệp đính kèm
 
 Có thể khôi phục các tệp đính kèm bị mất từ:
 
 - Đối với cấu hình Outlook/IE cũ: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- Đối với cấu hình Outlook/IE11 mới hơn: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[65]](#references)</sup>
+- Với các cấu hình Outlook/IE11 mới hơn: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Tệp MBOX của Thunderbird
 
 **Thunderbird** lưu dữ liệu hồ sơ trong `%APPDATA%\Thunderbird\Profiles`; các thư mục thư thường dùng tệp mbox không có phần mở rộng trong các thư mục `Mail` hoặc `ImapMail` riêng cho từng tài khoản.<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>Hình thu nhỏ
+## <span class="translation-source-anchor" id="image-thumbnails"></span>Hình thu nhỏ
 
 - **Windows XP**: Bản xem trước hình thu nhỏ thường được lưu trong các tệp `thumbs.db` riêng cho từng thư mục.
 - **Thư mục mạng**: Tệp `thumbs.db` vẫn có thể được tạo cho thư mục UNC khi bật hành vi hình thu nhỏ tương ứng; đừng cho rằng mọi phiên bản Windows hoặc chính sách đều tạo tệp này.
 - **Windows Vista trở lên**: Bộ nhớ đệm hình thu nhỏ của hệ thống được lưu tập trung trong `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer` với các tệp như **thumbcache_xxx.db**. [**Thumbsviewer**](https://thumbsviewer.github.io) có thể phân tích tệp `Thumbs.db` cũ, trong khi [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) có thể phân tích các cơ sở dữ liệu bộ nhớ đệm hình thu nhỏ hiện đại.<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Thông tin về Windows Registry
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Thông tin về Windows Registry
 
 Windows Registry, nơi lưu trữ dữ liệu cấu hình hệ thống và người dùng, nằm trong các tệp hive tại:
 
 - `%WINDIR%\System32\Config` dành cho các hive của máy tính hỗ trợ nhiều khóa con `HKEY_LOCAL_MACHINE`.
 - `%USERPROFILE%\NTUSER.DAT` dành cho hive `HKEY_CURRENT_USER` của người dùng.
 - Một số bản cài đặt Windows cũ có các bản sao trong `%WINDIR%\System32\Config\RegBack\`; Windows 10 phiên bản 1803 trở lên không tự động điền dữ liệu vào thư mục này trừ khi bật sao lưu định kỳ.<sup>[[34]](#references)[[35]](#references)</sup>
-- Trên Windows hiện đại, dữ liệu shell và đăng ký lớp theo từng người dùng cũng thường được lưu trong `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat`.<sup>[[34]](#references)[[66]](#references)</sup>
+- Dữ liệu shell và đăng ký lớp cho từng người dùng cũng thường được lưu trong `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` trên các phiên bản Windows hiện đại.<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>Công cụ
 
@@ -282,7 +297,7 @@ Các ô hive đã xóa có thể vẫn còn cho đến khi vùng lưu trữ củ
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>Thời gian ghi lần cuối
 
-Các khóa Registry có dấu thời gian ghi lần cuối; Windows cung cấp dấu thời gian này cho khóa hoặc bất kỳ mục giá trị nào của khóa, vì vậy một giá trị không nhất thiết có dấu thời gian sửa đổi riêng.<sup>[[69]](#references)</sup>
+Các khóa Registry có dấu thời gian ghi gần nhất; Windows cung cấp dấu thời gian này cho khóa hoặc bất kỳ mục giá trị nào của khóa, vì vậy một giá trị không nhất thiết có dấu thời gian sửa đổi riêng.<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ interesting-windows-registry-keys.md
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Ứng dụng gần đây của Windows
 
-Trên các phiên bản Windows 10 có cung cấp mục này, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` chứa các khóa con theo từng ứng dụng với những trường như thời gian sử dụng gần nhất và số lần khởi chạy; tạo tác này đã bị loại bỏ khỏi các bản phát hành sau, vì vậy hãy xác minh bản dựng mục tiêu.<sup>[[64]](#references)</sup>
+Trên các phiên bản Windows 10 có hiển thị mục này, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` chứa các khóa con cho từng ứng dụng, với những trường như thời điểm sử dụng gần nhất và số lần khởi chạy; hiện vật này đã bị loại bỏ trong các bản phát hành sau, vì vậy hãy xác minh bản dựng mục tiêu.<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (Bộ điều phối hoạt động nền)
 
-Trên các hệ thống có cung cấp Bộ điều phối hoạt động nền, hãy kiểm tra `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` hoặc đường dẫn mới hơn `...\bam\State\UserSettings\{SID}`. Các giá trị được lập khóa theo SID người dùng và có thể chứa đường dẫn tệp thực thi được theo dõi cùng dữ liệu thực thi dạng FILETIME; tạo tác này phụ thuộc vào phiên bản và cần được đối chiếu với bằng chứng khác.<sup>[[63]](#references)</sup>
+Trên các hệ thống có cung cấp Bộ điều phối hoạt động nền, hãy kiểm tra `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` hoặc đường dẫn mới hơn `...\bam\State\UserSettings\{SID}`. Các giá trị được khóa theo SID người dùng và có thể chứa đường dẫn tệp thực thi được theo dõi cùng dữ liệu thực thi dạng FILETIME; hiện vật này phụ thuộc vào phiên bản và cần được đối chiếu với bằng chứng khác.<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Prefetch của Windows
 
@@ -327,7 +342,7 @@ Tên tệp thường có dạng `{program_name}-{hash}.pf`, trong đó hàm băm
 
 ![BAM (Bộ điều phối hoạt động nền) - Windows Prefetch: PECmd.exe -d C: Users student Desktop Prefetch --html "C: Users student Desktop out folder"](<../../../images/image (315).png>)
 
-### Superprefetch
+### <span class="translation-source-anchor" id="superprefetch"></span>Siêu nạp trước
 
 **Superfetch/SysMain** bổ trợ cho Prefetch bằng cách sử dụng các mẫu sử dụng trong quá khứ để cải thiện tốc độ tải. Trên các hệ thống tạo ra chúng, các tệp cơ sở dữ liệu thường được tìm thấy tại `C:\Windows\Prefetch\Ag*.db`; định dạng và sự hiện diện phụ thuộc vào phiên bản.<sup>[[41]](#references)</sup>
 
@@ -387,129 +402,19 @@ Bạn có thể dùng [**RecentFileCacheParser**](https://github.com/EricZimmerm
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Tác vụ đã lên lịch
 
-Bằng chứng về tác vụ đã lên lịch có thể nằm trong `C:\Windows\System32\Tasks` đối với tác vụ hiện đại và `C:\Windows\Tasks` cùng các tệp `.job` đối với tác vụ cũ; hãy kiểm tra định dạng định nghĩa tác vụ phù hợp với hệ điều hành.<sup>[[73]](#references)[[74]](#references)</sup>
+Bằng chứng về tác vụ đã lên lịch có thể nằm trong `C:\Windows\System32\Tasks` đối với tác vụ hiện đại và `C:\Windows\Tasks` cùng các tệp `.job` đối với tác vụ kiểu cũ; hãy kiểm tra định dạng định nghĩa tác vụ phù hợp với hệ điều hành.<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>Dịch vụ
 
-Cơ sở dữ liệu Service Control Manager nằm trong `SYSTEM\CurrentControlSet\Services` (đối với hive SYSTEM ngoại tuyến, hãy kiểm tra khóa control-set tương ứng); cơ sở dữ liệu này chứa cấu hình dịch vụ và trình điều khiển, chẳng hạn như đường dẫn tệp thực thi và kiểu khởi động.<sup>[[72]](#references)</sup>
+Cơ sở dữ liệu Service Control Manager nằm trong `SYSTEM\CurrentControlSet\Services` (đối với tổ hive SYSTEM ngoại tuyến, hãy kiểm tra khóa control-set tương ứng); cơ sở dữ liệu này chứa cấu hình dịch vụ và trình điều khiển, chẳng hạn như đường dẫn tệp thực thi và kiểu khởi động.<sup>[[55]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-store"></span>**Cửa hàng Windows**
 
-Các ứng dụng Windows Store đã cài đặt có thể được lưu trong `\ProgramData\Microsoft\Windows\AppRepository\`, bao gồm cơ sở dữ liệu **`StateRepository-Machine.srd`**. Lược đồ và đường dẫn thay đổi tùy theo phiên bản Windows.<sup>[[71]](#references)</sup>
+Các ứng dụng Windows Store đã cài đặt có thể được biểu diễn trong `\ProgramData\Microsoft\Windows\AppRepository\`, bao gồm cơ sở dữ liệu **`StateRepository-Machine.srd`**. Lược đồ và đường dẫn thay đổi tùy theo phiên bản Windows.<sup>[[54]](#references)</sup>
 
 Cơ sở dữ liệu có thể chứa mã định danh ứng dụng, số gói và tên hiển thị. Việc mã định danh bị khuyết không tự nó chứng minh rằng một ứng dụng đã bị gỡ cài đặt; hãy đối chiếu với trạng thái gói và registry.
 
-Thông tin đăng ký gói cũng có thể xuất hiện trong `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft ghi nhận khóa con `Deprovisioned` dành riêng cho một số phiên bản đối với các ứng dụng đã bị loại khỏi cấu hình cung cấp; đừng cho rằng khóa con `Deleted` tồn tại trên mọi bản dựng.<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Sự kiện Windows
-
-Tùy thuộc vào nhà cung cấp, sự kiện Windows có thể chứa:
-
-- Điều gì đã xảy ra
-- Dấu thời gian `TimeCreated` cần được diễn giải theo lược đồ sự kiện và bối cảnh thời gian của máy chủ
-- Người dùng liên quan
-- Máy chủ liên quan (tên máy chủ, IP)
-- Tài sản được truy cập (tệp, thư mục, máy in hoặc dịch vụ).<sup>[[49]](#references)</sup>
-
-Trước Windows Vista, nhật ký sự kiện thường sử dụng định dạng nhị phân cũ trong `C:\Windows\System32\config`; Vista trở về sau sử dụng định dạng Windows Event Log, thường nằm trong `C:\Windows\System32\winevt\Logs`, với các tệp `.evtx` chứa dữ liệu sự kiện được hiển thị dưới dạng XML.<sup>[[46]](#references)[[47]](#references)</sup>
-
-Registry SYSTEM lưu cấu hình kênh trong **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`**, bao gồm đường dẫn tệp được cấu hình và thiết lập lưu giữ.<sup>[[47]](#references)</sup>
-
-Có thể xem chúng bằng Windows Event Viewer (**`eventvwr.msc`**) hoặc các công cụ như [**Event Log Explorer**](https://eventlogxp.com) và [**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md).<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Tìm hiểu về ghi nhật ký sự kiện bảo mật của Windows
-
-Trên Vista trở lên, kênh Security thường được lưu tại `C:\Windows\System32\winevt\Logs\Security.evtx`. Có thể cấu hình kích thước tối đa và chính sách lưu giữ; với chế độ ghi nhật ký vòng tròn, các bản ghi cũ có thể bị ghi đè khi tệp đạt đến giới hạn. Kênh này có thể ghi lại các sự kiện xác thực, đăng xuất, đặc quyền, chính sách kiểm tra và truy cập đối tượng khi bật tính năng kiểm tra tương ứng.<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>Các ID sự kiện quan trọng về xác thực người dùng:
-
-- **ID sự kiện 4624**: Đăng nhập tài khoản thành công.<sup>[[50]](#references)</sup>
-- **ID sự kiện 4625**: Đăng nhập tài khoản thất bại.<sup>[[51]](#references)</sup>
-- **ID sự kiện 4634**: Phiên đăng nhập đã kết thúc.<sup>[[52]](#references)</sup>
-- **ID sự kiện 4647**: Người dùng chủ động đăng xuất.<sup>[[53]](#references)</sup>
-- **ID sự kiện 4672**: Các đặc quyền đặc biệt được cấp cho một lần đăng nhập mới; điều này thường gặp ở tài khoản hệ thống và quản trị viên, nên tự nó không chứng minh có hoạt động độc hại.<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>Các loại đăng nhập thường được ghi lại trong 4624, 4625, 4634 và 4647:
-
-- **Tương tác (2)**: Đăng nhập tương tác cục bộ.
-- **Mạng (3)**: Truy cập tài nguyên dùng chung.
-- **Hàng loạt (4)**: Đăng nhập của quy trình xử lý hàng loạt.
-- **Dịch vụ (5)**: Đăng nhập dịch vụ.
-- **Mở khóa (7)**: Mở khóa máy trạm.
-- **Văn bản thuần qua mạng (8)**: Đăng nhập qua mạng, gửi thông tin xác thực ở dạng văn bản thuần cho gói xác thực.
-- **Thông tin xác thực mới (9)**: Đăng nhập bằng thông tin xác thực thay thế được cung cấp để kết nối ra ngoài.
-- **Tương tác từ xa (10)**: Đăng nhập qua Remote Desktop hoặc Terminal Services.
-- **Tương tác được lưu đệm (11)**: Đăng nhập tương tác bằng thông tin xác thực miền được lưu đệm.
-- **Tương tác từ xa được lưu đệm (12)**: Đăng nhập tương tác từ xa bằng thông tin xác thực được lưu đệm.
-- **Mở khóa được lưu đệm (13)**: Mở khóa bằng thông tin xác thực được lưu đệm.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>Mã trạng thái và trạng thái phụ cho EventID 4625:
-
-- **0xC0000064**: Không có người dùng như vậy.
-- **0xC000006A**: Tên người dùng chính xác nhưng mật khẩu sai.
-- **0xC0000234**: Tài khoản bị khóa.
-- **0xC0000072**: Tài khoản bị vô hiệu hóa.
-- **0xC000006F**: Đăng nhập ngoài khung giờ được phép.
-- **0xC0000070**: Vi phạm giới hạn máy trạm.
-- **0xC0000193**: Tài khoản đã hết hạn.
-- **0xC0000071**: Mật khẩu đã hết hạn.
-- **0xC0000133**: Chênh lệch thời gian giữa máy khách và máy chủ quá lớn.
-- **0xC0000224**: Tài khoản phải đổi mật khẩu.
-- **0xC0000225**: `STATUS_NOT_FOUND`; riêng mã này không xác định được lỗi hệ thống hay hành vi tấn công.
-- **0xC000015B**: Tài khoản không được cấp quyền sử dụng loại đăng nhập được yêu cầu.<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>Mã sự kiện 4616:
-
-- **Thay đổi thời gian**: Thời gian hệ thống đã thay đổi. Nhiều sự kiện phản ánh việc dịch vụ thời gian hiệu chỉnh thông thường, vì vậy hãy đối chiếu tác nhân và nguồn thời gian trước khi xem đây là hành vi giả mạo.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>Mã sự kiện 12, 13, 1074, 6005, 6006, 6008 và 6009:
-
-- **Ngữ cảnh nguồn và dịch vụ**: Sự kiện 12 ghi nhận thời điểm hệ điều hành khởi động, 13 ghi nhận thời điểm hệ điều hành tắt, 1074 ghi nhận việc tắt hoặc khởi động lại theo kế hoạch, 6008 cho biết hệ thống tắt bất ngờ và 6009 ghi nhận phiên bản Windows khi khởi động. Sự kiện 6005 và 6006 lần lượt cho biết dịch vụ Nhật ký sự kiện đã khởi động và dừng; bản thân chúng không chứng minh hệ điều hành đã khởi động hay tắt.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>Mã sự kiện 1102:
-
-- **Xóa nhật ký**: Sự kiện 1102 ghi nhận nhật ký kiểm tra Bảo mật đã bị xóa; hãy điều tra tác nhân và các sự kiện xung quanh thay vì chỉ dựa vào sự kiện này để suy đoán ý định.<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>EventIDs cho việc theo dõi thiết bị USB:
-
-- **20001 / 20003**: Các sự kiện cài đặt thiết bị `UserPnp` có thể giúp xác định lần sử dụng đầu tiên hoặc hoạt động cài đặt.
-- **10000 / 10100**: Các sự kiện `DriverFrameworks-UserMode` có thể đi kèm hoạt động của thiết bị.
-- **Event ID 112**: Hoạt động `DeviceSetupManager/Admin` có thể cung cấp dấu thời gian liên quan đến việc cắm thiết bị.
-- Nhà cung cấp, kênh và ngữ nghĩa sự kiện khác nhau tùy phiên bản Windows; hãy kiểm tra tên nhà cung cấp và dữ liệu tải trọng của sự kiện trước khi diễn giải.<sup>[[59]](#references)</sup>
-
-Để xem các ví dụ thực tế về loại đăng nhập và thông tin xác thực liên quan, hãy xem [hướng dẫn chi tiết của Altered Security](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them).<sup>[[60]](#references)</sup>
-
-Thông tin chi tiết về sự kiện, bao gồm loại đăng nhập, trạng thái, trạng thái phụ, địa chỉ nguồn và các trường quy trình, cung cấp bối cảnh cho Event ID 4625; mã trạng thái hoặc mẫu lỗi lặp lại là đầu mối điều tra, không phải kết luận.<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Khôi phục sự kiện Windows
-
-Vì nhật ký sự kiện thường được ghi đè theo vòng lặp, các bản ghi bị trình ghi nhật ký ghi đè có thể không khôi phục được. Hãy bảo toàn ảnh pháp chứng hoặc bản sao phục vụ công việc trước khi tương tác với hệ thống đang hoạt động; chỉ sử dụng trình phân tích cú pháp hoặc công cụ khôi phục đã được kiểm định như **Bulk_extractor** sau khi xác nhận phiên bản công cụ hỗ trợ dữ liệu `.evtx` đích, và đừng rút nguồn hệ thống đang chạy chỉ nhằm thử khôi phục sự kiện.<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Nhận diện các cuộc tấn công phổ biến qua sự kiện Windows
-
-Để tham khảo thực tế về ID sự kiện, hãy xem liên kết [Red Team Recipe](https://redteamrecipe.com/event-codes/) hiện có và đối chiếu các ví dụ trong đó với tài liệu của nhà cung cấp ở trên.
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>Tấn công vét cạn
-
-Đối chiếu các lần đăng nhập thất bại Event ID 4625 lặp lại với một lần đăng nhập thành công 4624 sau đó, loại đăng nhập, trạng thái, nguồn và bối cảnh tài khoản; chuỗi sự kiện này là dấu hiệu cần điều tra, không phải bằng chứng về một cuộc tấn công.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>Thay đổi thời gian
-
-Event ID 4616 ghi nhận các thay đổi thời gian hệ thống, điều này có thể làm phức tạp việc phân tích dòng thời gian; hãy đối chiếu sự kiện này với bằng chứng từ dịch vụ thời gian và máy chủ.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>Theo dõi thiết bị USB
-
-ID sự kiện USB phụ thuộc vào từng nhà cung cấp; hãy đối chiếu `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100 và `DeviceSetupManager/Admin` 112 với các tạo tác SetupAPI và sổ đăng ký.<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>Sự kiện nguồn điện hệ thống
-
-Sử dụng 12/13/1074/6008/6009 để xác định bối cảnh khởi động, tắt máy, khởi động lại và mất điện bất ngờ của hệ điều hành; 6005/6006 đánh dấu thời điểm dịch vụ Event Log khởi động/dừng.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>Xóa nhật ký
-
-Security Event ID 1102 ghi nhận việc xóa nhật ký kiểm tra bảo mật và cần được đối chiếu với tài khoản cùng quy trình chịu trách nhiệm.<sup>[[62]](#references)</sup>
-
-
+Các đăng ký gói cũng có thể xuất hiện trong `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft ghi nhận khóa con `Deprovisioned` dành riêng cho từng phiên bản đối với các ứng dụng đã được cấp phép triển khai nhưng sau đó bị gỡ bỏ; đừng cho rằng khóa con `Deleted` tồn tại trên mọi bản dựng.<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
@@ -558,41 +463,24 @@ Security Event ID 1102 ghi nhận việc xóa nhật ký kiểm tra bảo mật 
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [Định dạng tệp nhật ký sự kiện](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Khóa Registry Eventlog](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [Thuộc tính sự kiện TimeCreated](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [Sự kiện 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [Sự kiện 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [Sự kiện 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [Sự kiện 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [Sự kiện 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: Các giá trị NTSTATUS](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [Sự kiện 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [Khắc phục sự cố khởi động lại bất ngờ bằng nhật ký sự kiện hệ thống](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [Khắc phục sự cố tắt máy đang diễn ra](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Điều tra thiết bị lưu trữ USB trên Windows 10](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Các kiểu đăng nhập Windows tuyệt vời](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [Trình khám phá nhật ký sự kiện](https://eventlogxp.com)
-- [62] [Sự kiện 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [Bộ điều tiết hoạt động nền](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [Sổ đăng ký - Ứng dụng gần đây](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Quick Print ngừng in tệp đính kèm PDF trong Outlook Desktop](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Các tệp Registry của Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Trình xem PST Kernel](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Trình xem OST Kernel](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [Ngăn ứng dụng đã gỡ quay trở lại khi cập nhật](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT: Kết quả kiểm tra FTK và Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [Cơ sở dữ liệu các dịch vụ đã cài đặt](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [Tác vụ](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [Tác vụ đã lên lịch không chạy do lỗi Dịch vụ Bộ lập lịch Tác vụ không khả dụng](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Khám phá cơ sở dữ liệu Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322: Định dạng thư Internet](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Quản lý Recall cho các máy khách Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
-- [79] [Cửa sổ Notepad của Windows đó thực sự trống sao?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [Thư viện trạng thái Notepad và WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Khám phá dấu vết Windows: Tệp Notepad](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Hỗ trợ Markdown trong Windows Notepad](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [Bộ điều chỉnh hoạt động nền](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [Registry - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Quick Print ngừng in tệp đính kèm PDF trong Outlook Desktop](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Tệp Registry của Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Trình xem PST Kernel](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Trình xem Kernel OST](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [Ngăn các ứng dụng đã gỡ cài đặt quay trở lại trong quá trình cập nhật](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: Kết quả kiểm tra FTK và Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [Cơ sở dữ liệu về các dịch vụ đã cài đặt](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [Tác vụ](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Tác vụ đã lên lịch không chạy được với lỗi Dịch vụ Bộ lập lịch Tác vụ không khả dụng](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Khám phá cơ sở dữ liệu Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: Định dạng thư Internet](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Quản lý Recall cho máy khách Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [Cửa sổ Notepad của Windows đó có thực sự trống không?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Thư viện trạng thái Notepad và WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Khám phá dấu vết Windows: Tệp Notepad](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Hỗ trợ Markdown trong Windows Notepad](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
