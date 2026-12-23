@@ -13,7 +13,7 @@
 | **PyTorch** (Python)        | *Небезпечна десеріалізація в* `torch.load` **(CVE-2025-32434)**                                                              | Шкідливий pickle-файл у контрольній точці моделі призводить до виконання коду (в обхід захисту `weights_only`)                                        | |
 | PyTorch **TorchServe**      | *ShellTorch* — **CVE-2023-43654**, **CVE-2022-1471**                                                                         | SSRF + завантаження шкідливої моделі призводять до виконання коду; RCE через десеріалізацію Java в API керування                                        | |
 | **NVIDIA Merlin Трансформери4Rec** | Небезпечна десеріалізація контрольної точки через `torch.load` **(CVE-2025-23298)**                                           | Недовірена контрольна точка запускає редуктор pickle під час виклику `load_model_trainer_states_from_checkpoint` → виконання коду в ML-воркері            | [ZDI-25-833](https://www.zerodayinitiative.com/advisories/ZDI-25-833/)<sup>[[6]](#references)</sup> |
-| **LangGraph** (засоби збереження контрольних точок SQLite/Redis) | SQLi + небезпечний обробник розширень MessagePack **(CVE-2025-67644, CVE-2026-28277, CVE-2026-27022)** | Керований користувачем ключ `filter` додає синтаксис SQL/JSON-path, `UNION SELECT` підробляє рядок контрольної точки, після чого десеріалізація `msgpack` імпортує та викликає обраний зловмисником код Python | [Check Point 2026](https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/) |
+| **LangGraph** (засоби збереження контрольних точок SQLite/Redis) | SQLi + небезпечний обробник розширень MessagePack **(CVE-2025-67644, CVE-2026-28277, CVE-2026-27022)** | Керований користувачем ключ `filter` додає синтаксис SQL/JSON-path, `UNION SELECT` підробляє рядок контрольної точки, після чого десеріалізація `msgpack` імпортує та викликає обраний зловмисником код Python | [Перевірка Point 2026](https://research.checkpoint.com/2026/from-sqli-to-rce-exploiting-langgraphs-checkpointer/) |
 | **TensorFlow/Keras**        | **CVE-2021-37678** (небезпечний YAML) <br> **CVE-2024-3660** (Lambda у Keras)                                                      | Завантаження моделі з YAML використовує `yaml.unsafe_load` (виконання коду) <br> Завантаження моделі з шаром **Lambda** виконує довільний код Python          | |
 | TensorFlow (TFLite)         | **CVE-2022-23559** (обробка TFLite)                                                                                          | Спеціально сформована модель `.tflite` спричиняє переповнення цілого числа → пошкодження купи (можливе віддалене виконання коду)                                                      | |
 | **Scikit-learn** (для Python)   | **CVE-2020-13092** (бібліотека joblib/формат pickle)                                                                                           | Завантаження моделі через `joblib.load` виконує pickle з корисним навантаженням `__reduce__` зловмисника                                                   | |
@@ -158,19 +158,19 @@ requests.post(
 #### <span class="translation-source-anchor" id="mitigations"></span>Заходи протидії
 
 * Оновіть до **InvokeAI ≥ 5.4.3** — виправлення встановлює `scan=True` за замовчуванням і сканує на наявність шкідливого ПЗ перед десеріалізацією.<sup>[[2]](#references)</sup>
-* Під час програмного завантаження контрольних точок використовуйте `torch.load(file, weights_only=True)` або нову допоміжну функцію [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security).
+* Для словників стану тензорів використовуйте задокументований API `torch.load(file, weights_only=True)`.<sup>[[26]](#references)</sup> Це обмежує розпакування pickle, але не запобігає відмові в обслуговуванні.<sup>[[4]](#references)</sup>
 * Застосовуйте списки дозволених джерел моделей і перевірку підписів, а також запускайте службу з мінімально необхідними привілеями.
 
 > ⚠️ Пам’ятайте, що **будь-який** формат на основі Python pickle (зокрема багато файлів `.pt`, `.pkl`, `.ckpt`, `.pth`) за своєю суттю небезпечно десеріалізувати з ненадійних джерел.
 
 ---
 
-Приклад тимчасового заходу захисту, якщо потрібно й надалі використовувати старіші версії InvokeAI за зворотним проксі:
+Для старіших версій InvokeAI за зворотним проксі додайте ці правила до наявного розташування проксі для встановлення моделей. Nginx зупиняється на першому відповідному правилі, тому список дозволених адрес CI має стояти перед `deny all`; якщо поміняти їх місцями, клієнти CI також будуть заблоковані.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [Реалізація PyTorch storage `_load_from_bytes`](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [Мапінг сумісності CPython pickle `find_class`](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [Мапінг імпорту CPython `_compat_pickle`](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [API torch.load у PyTorch](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Модуль HTTP-доступу Nginx: правила allow/deny за першим збігом](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
