@@ -14,6 +14,8 @@ Verwenden Sie den Abschnitt **Digitale Forensik** in der Buchnavigation oder wä
 | Kleines Speicherabbild eines Absturzes | [Untersuchung von Minidump-Absturzberichten](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Netzwerkaufzeichnung | [PCAP untersuchen und Informationen extrahieren](pcap-inspection/README.md#extract-information) |
 | Zeek-Protokolle | [Analyse von Zeek-Verbindungs- und DNS-Protokollen](pcap-inspection/README.md#zeek) |
+| Belege aus dem Windows-Dateisystem, aus Anwendungen oder der Registrierung | [Katalog der Windows-Artefakte](windows-forensics/README.md#choose-by-evidence-type) |
+| Windows-Ereignisprotokolle (EVTX) | [Protokollspeicherorte, Viewer und Ereignisanalyse](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Wiederhergestelltes Artefakt einer Anwendung oder eines Dateiformats | [Anwendungsspezifische und dateitypspezifische Untersuchung](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Erstellen und Einbinden eines Images
