@@ -14,6 +14,8 @@ Utilisez la section **Informatique légale** dans la navigation du livre, ou cho
 | Petit vidage sur incident | [Examen des rapports d’incident Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Capture réseau | [Examen de fichiers PCAP et extraction d’informations](pcap-inspection/README.md#extract-information) |
 | Journaux Zeek | [Analyse des journaux de connexion et DNS de Zeek](pcap-inspection/README.md#zeek) |
+| Système de fichiers, application ou éléments de preuve du Registre Windows | [Catalogue des artefacts Windows](windows-forensics/README.md#choose-by-evidence-type) |
+| Journaux des événements Windows (EVTX) | [Emplacements des journaux, visionneuses et analyse des événements](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Artefact d’application récupéré ou de format de fichier | [Examen spécifique aux logiciels et aux types de fichiers](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Créer et monter une image

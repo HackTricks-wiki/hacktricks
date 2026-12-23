@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Choisir selon le type de preuve
+
+Pour les fichiers EVTX et l’interprétation des ID d’événement, consultez [l’analyse des journaux d’événements Windows](windows-event-logs.md#log-locations-and-viewers). Pour les autres éléments de preuve Windows, choisissez une famille d’artefacts ci-dessous.
+
+| Preuve ou tâche | Commencer ici |
+| --- | --- |
+| Notifications, chronologie, Recall ou état du Bloc-notes | [Artefacts d’activité des applications](#generic-windows-artifacts) |
+| Fichiers supprimés, clichés instantanés ou récupération Office | [Sauvegardes de fichiers](#file-backups) |
+| Documents récents et listes de raccourcis | [Éléments Shell](#shell-items) |
+| Historique des périphériques amovibles | [Artefacts USB et SetupAPI](#use-of-windows-usbs) |
+| Magasins de courrier et pièces jointes | [Artefacts de messagerie](#emails) |
+| Bases de données de vignettes | [Vignettes d’images](#image-thumbnails) |
+| Analyse des ruches du Registre | [Emplacements des ruches, outils et horodatages](#windows-registry-information) |
+| Inventaire des exécutions et des applications | [Programmes exécutés](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Artefacts Windows génériques
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Notifications de Windows 10
@@ -16,28 +31,28 @@ La base de données se trouve à l’emplacement `\Users\<username>\AppData\Loca
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Captures de Windows Recall (PC Copilot+)
 
-Recall est une fonctionnalité à activation facultative sur les PC Copilot+ compatibles sous Windows 11. Les versions actuelles chiffrent les captures et leur index à l’aide de clés liées à Windows Hello et à un enclave VBS. Ne considérez pas une copie hors ligne du magasin comme une base de données SQLite en clair ; la version préliminaire de 2024 et la conception publiée présentent des propriétés d’accès différentes.<sup>[[77]](#references)</sup>
+Recall est une fonctionnalité à activation facultative sur les PC Copilot+ compatibles sous Windows 11. Les versions actuelles chiffrent les captures et leur index à l’aide de clés liées à Windows Hello et à un enclave VBS. Ne considérez pas une copie hors ligne du magasin comme une base de données SQLite en texte brut ; l’aperçu de 2024 et la version publiée ont des propriétés d’accès différentes.<sup>[[60]](#references)</sup>
 
-Pour une **session Recall active et activée**, le processus de rendu `AIXHost.exe` du même utilisateur constitue une autre surface d’accès. La preuve de concept TotalRecall Reloaded injecte une DLL dans ce processus et appelle ses interfaces COM Recall. L’extraction de l’historique complet nécessite toujours que l’utilisateur s’authentifie avec Windows Hello ; il ne s’agit ni d’un déchiffrement hors ligne ni d’un contournement de Hello. Le chercheur a documenté l’outil sous Windows 11 ARM64 ; vérifiez donc sa compatibilité avec la version cible avant de vous y fier.<sup>[[78]](#references)[[77]](#references)</sup>
+Pour une **session Recall active et activée**, le processus de rendu `AIXHost.exe` du même utilisateur constitue une autre surface d’accès. La preuve de concept TotalRecall Reloaded injecte une DLL dans ce processus et appelle ses interfaces COM Recall. L’extraction de l’historique complet nécessite toujours que l’utilisateur s’authentifie avec Windows Hello ; il ne s’agit ni d’un déchiffrement hors ligne ni d’un contournement de Hello. Le chercheur a documenté l’outil sous Windows 11 ARM64 ; vérifiez donc sa compatibilité avec la version cible avant de vous y fier.<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth` utilise `GetRecentCaptureThumbnail` pour demander une grande version du dernier élément capturé sans utiliser Hello. Après autorisation, `--wait` peut extraire les captures d’écran, le texte OCR et les métadonnées de chaque capture, notamment le contexte de l’application et de la fenêtre. Les résultats sont enregistrés dans un répertoire `extraction_*` portant un horodatage. Ces constats dépendent de la version et proviennent de la preuve de concept ; ils ne garantissent ni que Recall est activé ni que chaque écran a été capturé.<sup>[[78]](#references)</sup>
+`--preauth` utilise `GetRecentCaptureThumbnail` pour demander une grande version du dernier élément capturé sans utiliser Hello. Après autorisation, `--wait` peut extraire les captures d’écran, le texte OCR et les métadonnées de chaque capture, notamment le contexte de l’application et de la fenêtre. Les résultats sont enregistrés dans un répertoire `extraction_*` portant un horodatage. Il s’agit de résultats dépendant de la version, issus de la preuve de concept, et non d’une garantie que Recall est activé ou que chaque écran a été capturé.<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>État de session du Bloc-notes Windows 11 (texte non enregistré)
 
-Dans les versions de Windows 11 où la restauration des onglets et des sessions est activée, le Bloc-notes empaqueté conserve l’état de chaque utilisateur dans `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` peut contenir le texte d’un onglet non enregistré ou des modifications non enregistrées d’un onglet associé à un fichier, même si ce texte ne figure pas dans le fichier enregistré. `WindowState` indique l’ordre des onglets ouverts et l’onglet actif. Cela fait des fichiers d’état une source utile après l’accès pour récupérer des notes de brouillon, des scripts et des secrets collés par inadvertance ; ce n’est pas la même chose que l’ancienne [extraction de vidage mémoire de Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[79]](#references)</sup>
+Dans les versions de Windows 11 où la restauration des onglets et des sessions est activée, le Bloc-notes empaqueté conserve l’état de chaque utilisateur dans `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` peut contenir le texte d’un onglet non enregistré ou des modifications non enregistrées d’un onglet associé à un fichier, même si ce texte ne figure pas dans le fichier enregistré. `WindowState` indique l’ordre des onglets ouverts et l’onglet actif. Les fichiers d’état constituent ainsi une source utile après l’accès pour récupérer des notes de brouillon, des scripts et des secrets collés par inadvertance ; cela ne revient pas à l’ancienne [extraction de texte de Notepad à partir d’un vidage mémoire](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[62]](#references)</sup>
 
-Copiez les répertoires **entiers** `TabState` et `WindowState` avant d’ouvrir, de fermer ou de modifier Notepad : ces actions peuvent vider ou supprimer des fragments de modification non enregistrés.<sup>[[79]](#references)</sup> Analysez ensuite les copies hors ligne avec [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), qui génère des fichiers CSV pour les onglets et l’état des fenêtres et, dans sa version non minimale, des visualisations des fragments de modification.<sup>[[80]](#references)</sup> Examinez à la fois le contenu des onglets récupérés et les fragments de modification : le texte supprimé peut subsister dans ces derniers même si l’onglet actuel semble inoffensif.<sup>[[79]](#references)</sup>
+Copiez les répertoires **entiers** `TabState` et `WindowState` avant d’ouvrir, de fermer ou de modifier Notepad : ces opérations peuvent vider ou supprimer des fragments de modification non enregistrés.<sup>[[62]](#references)</sup> Analysez ensuite les copies hors ligne avec [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), qui génère des fichiers CSV pour l’état des onglets et des fenêtres et, dans sa version non minimale, des visualisations des fragments de modification.<sup>[[63]](#references)</sup> Examinez à la fois le contenu des onglets récupérés et les fragments de modification : du texte supprimé peut subsister dans ces derniers alors que l’onglet actuel semble inoffensif.<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-Vérifiez la **version de l’application et les paramètres** de Notepad avant de conclure à une absence : le stockage de l’état de session peut être désactivé.<sup>[[79]](#references)</sup> Dans les onglets au format Markdown, le contenu actuel est stocké sans les anciens fragments non enregistrés correspondant à chaque frappe, ce qui rend impossible la relecture des modifications.<sup>[[82]](#references)</sup> Des recherches sur Notepad 11.2508.38.0 ont également révélé que les onglets de fichiers enregistrés n’exposent plus les anciens champs `file_content`, de hachage et de date de dernière écriture ; ne supposez pas que toutes les versions conservent le fichier enregistré complet.<sup>[[81]](#references)</sup>
+Vérifiez la **version et les paramètres de l’application Bloc-notes** avant d’interpréter cette absence : le stockage de l’état de session peut être désactivé.<sup>[[62]](#references)</sup> Dans les onglets au format Markdown, le contenu actuel est stocké sans les anciens fragments non enregistrés à chaque frappe, la relecture des modifications n’est donc pas disponible.<sup>[[65]](#references)</sup> Des recherches sur le Bloc-notes 11.2508.38.0 ont également révélé que les onglets de fichiers enregistrés n’exposent plus les champs précédents `file_content`, de hachage et de dernière écriture ; ne partez pas du principe que toutes les versions conservent le fichier enregistré dans son intégralité.<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (flux de données alternatifs)
 
@@ -171,7 +186,7 @@ Sous Vista et les versions ultérieures, examinez `C:\Windows\inf\setupapi.dev.l
 
 ![Informations du registre - setupapi : consultez le fichier C: Windows inf setupapi.dev.log pour connaître les horodatages des connexions USB (recherchez Section start)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
-### USB Detective
+### <span class="translation-source-anchor" id="usb-detective"></span>Détective USB
 
 [**USBDetective**](https://usbdetective.com) permet d’obtenir des informations sur les périphériques USB qui ont été connectés à une image.<sup>[[18]](#references)</sup>
 
@@ -204,17 +219,17 @@ Les e-mails comportent **2 parties intéressantes : les en-têtes et le contenu*
 - **Qui** a envoyé les e-mails (adresse e-mail, adresse IP, serveurs de messagerie ayant relayé l’e-mail)
 - **Quand** l’e-mail a-t-il été envoyé
 
-De plus, les en-têtes `References` et `In-Reply-To` peuvent contenir des identifiants de message utilisés pour associer les réponses à une conversation.<sup>[[76]](#references)</sup>
+De plus, les en-têtes `References` et `In-Reply-To` peuvent contenir des identifiants de message utilisés pour associer les réponses à une conversation.<sup>[[59]](#references)</sup>
 
 ![Nettoyage Plug and Play - E-mails : quand l’e-mail a-t-il été envoyé](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Application Courrier de Windows
 
-Cette application enregistre le contenu des e-mails dans des fichiers texte ou HTML auxiliaires, sous des chemins tels que `\Users\<username>\AppData\Local\Comms\Unistore\data\3\` ; la structure exacte des dossiers et fichiers numérotés peut varier selon l’artefact.<sup>[[75]](#references)</sup>
+Cette application enregistre le contenu des e-mails dans des fichiers texte ou HTML auxiliaires, dans des chemins tels que `\Users\<username>\AppData\Local\Comms\Unistore\data\3\` ; la structure exacte des dossiers et des fichiers numérotés peut varier selon l’artefact.<sup>[[58]](#references)</sup>
 
-Les **métadonnées** des e-mails et des **contacts** se trouvent dans la **base de données ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[75]](#references)</sup>
+Les **métadonnées** des e-mails et les **contacts** se trouvent dans la **base de données ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[58]](#references)</sup>
 
-`store.vol` utilise le format Extensible Storage Engine (ESE). Travaillez sur une copie et utilisez un analyseur ESE tel que [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) ; si un outil exige le suffixe `.edb`, renommez uniquement la copie, et vérifiez le schéma des tables avant de vous fier à une table `Message`.<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol` utilise le format Extensible Storage Engine (ESE). Travaillez sur une copie et utilisez un analyseur ESE tel que [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) ; si un outil exige le suffixe `.edb`, renommez uniquement la copie, et vérifiez le schéma des tables avant de vous fier à une table `Message`.<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ L’emplacement des fichiers de données Outlook varie selon la version et le ty
 
 Le chemin d’accès au registre `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` peut indiquer le profil Outlook et la configuration des fichiers de données associés.
 
-Les fichiers PST peuvent contenir des messages, des contacts, des données de calendrier et d’autres éléments Outlook. Vous pouvez examiner une copie avec [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[67]](#references)</sup>
+Les fichiers PST peuvent contenir des messages, des contacts, des données de calendrier et d’autres éléments Outlook. Vous pouvez examiner une copie avec [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Application Courrier de Windows - Microsoft Outlook : vous pouvez ouvrir le fichier PST à l’aide de l’outil Kernel PST Viewer](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Fichiers OST de Microsoft Outlook
 
-Un **fichier OST** est un cache local pour les comptes Exchange ou Microsoft 365 ; le mode Exchange en cache ne s’applique pas aux comptes POP ou IMAP. La période hors connexion est configurable et est souvent de 12 mois par défaut, tandis que les limites de taille des fichiers PST/OST sont des paramètres configurables distincts. Pour afficher un fichier OST, vous pouvez utiliser [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+Un **fichier OST** est un cache local pour les comptes Exchange ou Microsoft 365 ; le mode Exchange en cache ne s’applique pas aux comptes POP ou IMAP. La période hors connexion est configurable et est souvent de 12 mois par défaut, tandis que les limites de taille des fichiers PST/OST sont des paramètres configurables distincts. Pour afficher un fichier OST, vous pouvez utiliser [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>Récupération des pièces jointes
 
 Les pièces jointes perdues peuvent parfois être récupérées à partir des emplacements suivants :
 
 - Pour les anciennes configurations Outlook/IE : `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- Pour les configurations plus récentes d’Outlook/IE11 : `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[65]](#references)</sup>
+- Pour les configurations plus récentes d’Outlook/IE11 : `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Fichiers MBOX de Thunderbird
 
 **Thunderbird** stocke les données de profil dans `%APPDATA%\Thunderbird\Profiles` ; les dossiers de courrier utilisent généralement des fichiers mbox sans extension, dans les répertoires `Mail` ou `ImapMail` propres à chaque compte.<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>Vignettes d’images
+## <span class="translation-source-anchor" id="image-thumbnails"></span>Vignettes d’images
 
 - **Windows XP** : les aperçus miniatures étaient généralement stockés dans des fichiers `thumbs.db` propres à chaque dossier.
 - **Dossiers réseau** : un fichier `thumbs.db` peut encore être créé pour un dossier UNC lorsque le comportement correspondant des vignettes est activé ; ne partez pas du principe que toutes les versions de Windows ou toutes les stratégies en créent un.
 - **Windows Vista et versions ultérieures** : le cache système des vignettes est centralisé dans `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer` et contient notamment des fichiers tels que **thumbcache_xxx.db**. [**Thumbsviewer**](https://thumbsviewer.github.io) peut analyser les anciens fichiers `Thumbs.db`, tandis que [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) peut analyser les bases de données modernes du cache des vignettes.<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Informations sur le Registre Windows
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Informations sur le Registre Windows
 
 Le Registre Windows, qui stocke les données de configuration du système et de l’utilisateur, se trouve dans des fichiers de ruche aux emplacements suivants :
 
 - `%WINDIR%\System32\Config` pour les ruches de l’ordinateur correspondant à différentes sous-clés de `HKEY_LOCAL_MACHINE`.
 - `%USERPROFILE%\NTUSER.DAT` pour la ruche `HKEY_CURRENT_USER` d’un utilisateur.
 - Certaines anciennes installations de Windows contiennent des copies dans `%WINDIR%\System32\Config\RegBack\` ; à partir de Windows 10 version 1803, ce répertoire n’est plus alimenté automatiquement, sauf si la sauvegarde périodique est activée.<sup>[[34]](#references)[[35]](#references)</sup>
-- Sous les versions modernes de Windows, les données de l’interpréteur de commandes et d’inscription des classes propres à chaque utilisateur sont également couramment stockées dans `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat`.<sup>[[34]](#references)[[66]](#references)</sup>
+- Les données du shell et d’enregistrement des classes propres à chaque utilisateur sont également généralement stockées dans `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` sur les versions modernes de Windows.<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>Outils
 
@@ -282,7 +297,7 @@ Les cellules de ruche supprimées peuvent subsister jusqu’à ce que leur espac
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>Heure de dernière écriture
 
-Les clés du Registre portent un horodatage de dernière écriture ; Windows l’expose pour la clé ou pour chacune de ses entrées de valeur, de sorte qu’une valeur ne dispose pas nécessairement de son propre horodatage de modification indépendant.<sup>[[69]](#references)</sup>
+Les clés de Registre possèdent un horodatage de dernière écriture ; Windows l’expose pour la clé ou pour chacune de ses entrées de valeur. Une valeur n’a donc pas nécessairement son propre horodatage de modification indépendant.<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ Un [article sur les processus Windows courants](https://jonahacks.medium.com/inv
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Applications récentes de Windows
 
-Dans les versions de Windows 10 où il est disponible, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` contient des sous-clés par application avec des champs tels que l’heure de dernière utilisation et le nombre de lancements ; cet artefact a été supprimé dans les versions ultérieures, vérifiez donc la version cible.<sup>[[64]](#references)</sup>
+Dans les versions de Windows 10 où il est disponible, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` contient des sous-clés par application avec des champs tels que l’heure de dernière utilisation et le nombre de lancements ; cet artefact a été supprimé des versions ultérieures, il faut donc vérifier la build cible.<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (Gestionnaire d’activité en arrière-plan)
 
-Sur les systèmes où le Gestionnaire d’activité en arrière-plan est disponible, examinez `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` ou le chemin plus récent `...\bam\State\UserSettings\{SID}`. Les valeurs sont indexées par SID utilisateur et peuvent contenir des chemins d’exécutables suivis ainsi que des données d’exécution de type FILETIME ; cet artefact dépend de la version et doit être corroboré par d’autres éléments de preuve.<sup>[[63]](#references)</sup>
+Sur les systèmes où le Gestionnaire d’activité en arrière-plan est disponible, examinez `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` ou le chemin plus récent `...\bam\State\UserSettings\{SID}`. Les valeurs sont indexées par SID d’utilisateur et peuvent contenir les chemins des exécutables suivis ainsi que des données d’exécution de type FILETIME ; cet artefact dépend de la version et doit être corroboré par d’autres éléments de preuve.<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Prefetch de Windows
 
@@ -387,129 +402,19 @@ Vous pouvez utiliser [**RecentFileCacheParser**](https://github.com/EricZimmerma
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Tâches planifiées
 
-Les éléments relatifs aux tâches planifiées peuvent se trouver dans `C:\Windows\System32\Tasks` pour les tâches récentes et dans `C:\Windows\Tasks` avec des fichiers `.job` pour les tâches héritées ; examinez le format de définition de tâche adapté au système d’exploitation.<sup>[[73]](#references)[[74]](#references)</sup>
+Les éléments de preuve liés aux tâches planifiées peuvent se trouver dans `C:\Windows\System32\Tasks` pour les tâches modernes et dans `C:\Windows\Tasks` avec des fichiers `.job` pour les tâches héritées ; examinez le format de définition des tâches adapté au système d’exploitation.<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### Services
 
-La base de données du gestionnaire de contrôle des services se trouve sous `SYSTEM\CurrentControlSet\Services` (pour une ruche SYSTEM hors ligne, examinez la clé de l’ensemble de contrôle correspondant) ; elle contient la configuration des services et des pilotes, notamment les chemins des exécutables et les types de démarrage.<sup>[[72]](#references)</sup>
+La base de données du Gestionnaire de contrôle des services se trouve sous `SYSTEM\CurrentControlSet\Services` (pour une ruche SYSTEM hors ligne, examinez la clé de l’ensemble de contrôle correspondante) ; elle contient la configuration des services et des pilotes, notamment les chemins d’accès aux exécutables et les types de démarrage.<sup>[[55]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-store"></span>**Microsoft Store**
 
-Les applications Microsoft Store installées peuvent être représentées sous `\ProgramData\Microsoft\Windows\AppRepository\`, notamment dans la base de données **`StateRepository-Machine.srd`**. Le schéma et les chemins varient selon la version de Windows.<sup>[[71]](#references)</sup>
+Les applications du Microsoft Store installées peuvent être représentées sous `\ProgramData\Microsoft\Windows\AppRepository\`, notamment dans la base de données **`StateRepository-Machine.srd`**. Le schéma et les chemins varient selon la version de Windows.<sup>[[54]](#references)</sup>
 
 La base de données peut contenir des identifiants d’applications, des numéros de package et des noms d’affichage. Des lacunes dans les identifiants ne prouvent pas, à elles seules, qu’une application a été désinstallée ; recoupez ces informations avec l’état des packages et du registre.
 
-Les enregistrements de packages peuvent également apparaître sous `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft documente une sous-clé `Deprovisioned` propre à certaines versions pour les applications provisionnées supprimées ; ne supposez pas qu’une sous-clé `Deleted` existe sur toutes les versions.<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Événements Windows
-
-Selon le fournisseur, les événements Windows peuvent contenir :
-
-- Ce qui s’est passé
-- Un horodatage `TimeCreated`, à interpréter en fonction du schéma de l’événement et du contexte temporel de l’hôte
-- Utilisateurs concernés
-- Hôtes concernés (nom d’hôte, adresse IP)
-- Ressources consultées (fichiers, dossiers, imprimantes ou services).<sup>[[49]](#references)</sup>
-
-Avant Windows Vista, les journaux d’événements utilisaient généralement l’ancien format binaire, sous `C:\Windows\System32\config` ; à partir de Vista, ils utilisent le format Windows Event Log, généralement sous `C:\Windows\System32\winevt\Logs`, avec des fichiers `.evtx` contenant les données d’événement rendues en XML.<sup>[[46]](#references)[[47]](#references)</sup>
-
-Le registre SYSTEM stocke la configuration des canaux sous **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`**, notamment le chemin du fichier configuré et les paramètres de conservation.<sup>[[47]](#references)</sup>
-
-Ils peuvent être consultés avec l’Observateur d’événements Windows (**`eventvwr.msc`**) ou avec des outils tels que [**Event Log Explorer**](https://eventlogxp.com) et [**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md).<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Comprendre la journalisation des événements de sécurité Windows
-
-Sous Vista et les versions ultérieures, le canal Security est généralement stocké dans `C:\Windows\System32\winevt\Logs\Security.evtx`. Sa taille maximale et sa stratégie de rétention sont configurables ; avec la journalisation circulaire, les anciens enregistrements peuvent être écrasés lorsque le fichier atteint sa limite. Le canal peut enregistrer des événements d’authentification, de fermeture de session, de privilèges, de stratégie d’audit et d’accès aux objets lorsque l’audit correspondant est activé.<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>Principaux ID d’événement pour l’authentification des utilisateurs :
-
-- **ID d’événement 4624** : ouverture de session réussie.<sup>[[50]](#references)</sup>
-- **ID d’événement 4625** : échec de l’ouverture de session.<sup>[[51]](#references)</sup>
-- **ID d’événement 4634** : une session d’ouverture de session a été terminée.<sup>[[52]](#references)</sup>
-- **ID d’événement 4647** : un utilisateur a lancé une fermeture de session.<sup>[[53]](#references)</sup>
-- **ID d’événement 4672** : des privilèges spéciaux ont été attribués à une nouvelle ouverture de session ; cela est courant pour les comptes système et administrateur et ne constitue donc pas, à lui seul, une preuve d’activité malveillante.<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>Types d’ouverture de session couramment consignés dans les événements 4624, 4625, 4634 et 4647 :
-
-- **Interactive (2)** : ouverture de session locale interactive.
-- **Network (3)** : accès à une ressource partagée.
-- **Batch (4)** : ouverture de session d’un processus par lots.
-- **Service (5)** : ouverture de session d’un service.
-- **Unlock (7)** : déverrouillage d’un poste de travail.
-- **NetworkCleartext (8)** : ouverture de session réseau qui transmet les identifiants en clair au package d’authentification.
-- **NewCredentials (9)** : ouverture de session utilisant d’autres identifiants fournis pour les connexions sortantes.
-- **RemoteInteractive (10)** : ouverture de session via le Bureau à distance ou les Services Terminal Server.
-- **CachedInteractive (11)** : ouverture de session interactive utilisant des identifiants de domaine mis en cache.
-- **CachedRemoteInteractive (12)** : ouverture de session interactive à distance mise en cache.
-- **CachedUnlock (13)** : déverrouillage utilisant des identifiants mis en cache.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>Codes d’état et de sous-état pour l’événement 4625 :
-
-- **0xC0000064** : utilisateur inexistant.
-- **0xC000006A** : Nom d’utilisateur correct, mais mot de passe incorrect.
-- **0xC0000234** : Compte verrouillé.
-- **0xC0000072** : Compte désactivé.
-- **0xC000006F** : Connexion en dehors des heures autorisées.
-- **0xC0000070** : Violation d’une restriction de poste de travail.
-- **0xC0000193** : Compte expiré.
-- **0xC0000071** : Mot de passe expiré.
-- **0xC0000133** : L’écart entre l’heure du client et celle du serveur est trop important.
-- **0xC0000224** : Le compte doit changer son mot de passe.
-- **0xC0000225** : `STATUS_NOT_FOUND` ; le code seul ne permet pas d’identifier un bogue système ou une attaque.
-- **0xC000015B** : Le type de connexion demandé n’est pas autorisé pour ce compte.<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>ID d’événement 4616 :
-
-- **Changement d’heure** : L’heure système a été modifiée. De nombreux événements correspondent à une correction habituelle par le service de temps ; corrélez donc l’auteur et la source de temps avant de conclure à une falsification.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>ID d’événement 12, 13, 1074, 6005, 6006, 6008 et 6009 :
-
-- **Contexte d’alimentation et de service** : L’événement 12 enregistre le démarrage du système d’exploitation, le 13 son arrêt, le 1074 un arrêt ou redémarrage planifié, le 6008 signale un arrêt inattendu et le 6009 enregistre la version de Windows au démarrage. Les événements 6005 et 6006 indiquent respectivement le démarrage et l’arrêt du service Journaux des événements ; ils ne prouvent pas à eux seuls le démarrage et l’arrêt du système d’exploitation.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>ID d’événement 1102 :
-
-- **Suppression du journal** : L’événement 1102 indique que le journal d’audit Sécurité a été effacé ; examinez l’auteur et les événements environnants au lieu de présumer de l’intention sur la seule base de cet événement.<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>ID d’événement pour le suivi des périphériques USB :
-
-- **20001 / 20003** : événements d’installation de périphérique `UserPnp` qui peuvent aider à établir une première utilisation ou une activité d’installation.
-- **10000 / 10100** : événements `DriverFrameworks-UserMode` pouvant accompagner l’activité d’un périphérique.
-- **ID d’événement 112** : activité `DeviceSetupManager/Admin` pouvant fournir des horodatages liés à l’insertion.
-- Le fournisseur, le canal et la signification des événements varient selon la version de Windows ; vérifiez le nom du fournisseur et la charge utile de l’événement avant de lui attribuer une signification.<sup>[[59]](#references)</sup>
-
-Pour des exemples pratiques sur les types de connexion et les éléments d’identification associés, consultez [le guide détaillé d’Altered Security](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them).<sup>[[60]](#references)</sup>
-
-Les détails de l’événement, notamment le type d’ouverture de session, l’état, le sous-état, l’adresse source et les champs de processus, fournissent le contexte de l’ID d’événement 4625 ; un code d’état ou une série d’échecs répétés constitue une piste d’enquête, et non une conclusion.<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Récupération des événements Windows
-
-Les journaux d’événements étant généralement circulaires, les enregistrements écrasés par le journaliseur peuvent être irrécupérables. Préservez une image forensique ou une copie de travail avant d’interagir avec un système en fonctionnement ; utilisez un analyseur ou un outil de récupération validé, tel que **Bulk_extractor** , uniquement après avoir confirmé que la version de l’outil prend en charge les données `.evtx` visées, et ne débranchez pas un système en fonctionnement dans le seul but de tenter de récupérer des événements.<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Repérer les attaques courantes à l’aide des événements Windows
-
-Pour consulter une référence pratique des ID d’événement, reportez-vous au lien existant [Red Team Recipe](https://redteamrecipe.com/event-codes/) et vérifiez ses exemples à l’aide de la documentation du fournisseur ci-dessus.
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>Attaques par force brute
-
-Mettez en corrélation les échecs répétés associés à l’ID d’événement 4625 avec une éventuelle réussite ultérieure associée à l’ID 4624, le type d’ouverture de session, l’état, la source et le contexte du compte ; cette séquence est un indice à examiner, et non la preuve d’une attaque.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>Modification de l’heure
-
-L’ID d’événement 4616 consigne les modifications de l’heure système, qui peuvent compliquer l’analyse chronologique ; comparez-le aux données du service de temps et de l’hôte.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>Suivi des périphériques USB
-
-Les ID d’événement USB dépendent du fournisseur ; mettez en corrélation `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100 et `DeviceSetupManager/Admin` 112 avec les artefacts SetupAPI et du registre.<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>Événements d’alimentation du système
-
-Utilisez les événements 12/13/1074/6008/6009 pour contextualiser le démarrage, l’arrêt et le redémarrage du système d’exploitation, ainsi que les coupures de courant inattendues ; les événements 6005/6006 marquent le démarrage et l’arrêt du service Journal des événements.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>Suppression du journal
-
-L’ID d’événement de sécurité 1102 indique que le journal d’audit de sécurité a été effacé ; il convient de le mettre en corrélation avec le compte et le processus responsables.<sup>[[62]](#references)</sup>
-
-
+Les inscriptions de packages peuvent également apparaître sous `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft documente une sous-clé `Deprovisioned` spécifique à certaines versions pour les applications provisionnées supprimées ; ne présumez pas qu’une sous-clé `Deleted` existe dans chaque version.<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Références
 
@@ -558,41 +463,24 @@ L’ID d’événement de sécurité 1102 indique que le journal d’audit de s�
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [Format des fichiers journaux d’événements](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Clé de Registre Eventlog](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [Propriété d’événement TimeCreated](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [Événement 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [Événement 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [Événement 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [Événement 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [Événement 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF : valeurs NTSTATUS](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [Événement 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [Résoudre les redémarrages inattendus à l’aide des journaux d’événements système](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [Résoudre le problème d’arrêt en cours](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Analyse forensique des périphériques de stockage USB sous Windows 10](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Les types de connexion à Windows, c’est fantastique](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [Explorateur du journal des événements](https://eventlogxp.com)
-- [62] [Événement 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [Modérateur de l’activité en arrière-plan](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [Registre - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [L’impression rapide cesse d’imprimer les pièces jointes PDF dans Outlook pour ordinateur](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Fichiers du Registre Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Visionneuse Kernel PST](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Visionneuse Kernel OST](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [Empêcher le retour des applications supprimées lors d’une mise à jour](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT : résultats des tests de FTK et Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [Base de données des services installés](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [Tâches](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [Échec des tâches planifiées avec l’erreur « Le service du Planificateur de tâches n’est pas disponible »](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Parcourir la base de données de Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322 : format des messages Internet](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Gérer Recall pour les clients Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
-- [79] [Cette fenêtre du Bloc-notes Windows est-elle vraiment vide ?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [État du Bloc-notes et WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Exploration des artefacts Windows : fichiers du Bloc-notes](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Prise en charge de Markdown dans le Bloc-notes Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [Modérateur de l’activité en arrière-plan](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [Registre - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [L’impression rapide ne permet plus d’imprimer les pièces jointes PDF dans Outlook pour ordinateur](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Fichiers du Registre Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Visionneuse PST Kernel](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Visionneuse OST Kernel](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [Empêcher les applications supprimées de réapparaître lors d’une mise à jour](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT : résultats des tests de FTK et Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [Base de données des services installés](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [Tâches](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Échec des tâches planifiées avec l’erreur « Le service du Planificateur de tâches n’est pas disponible »](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Parcourir la base de données de Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322 : format des messages Internet](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Gérer Recall pour les clients Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [La fenêtre du Bloc-notes Windows est-elle vraiment vide ?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Bibliothèque d’état du Bloc-notes et WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Exploration des artefacts Windows : fichiers Notepad](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Prise en charge de Markdown dans le Bloc-notes Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
