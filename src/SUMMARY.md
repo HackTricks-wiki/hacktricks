@@ -128,6 +128,7 @@
     - [ZIP의 트릭](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Windows 아티팩트](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [흥미로운 Windows 레지스트리 키](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Windows 이벤트 로그 분석 (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ 프라이버시
 
 - [공격적 프라이버시, 출처 추적 회피 및 OPSEC](privacy/README.md)
