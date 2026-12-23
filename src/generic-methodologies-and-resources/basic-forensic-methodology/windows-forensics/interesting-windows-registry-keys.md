@@ -84,6 +84,8 @@ Windows Registry hives are one of the fastest ways to pivot from _what happened?
 - Modern phones and tablets connected via MTP/PTP may **not** appear under `USBSTOR`. Check `HKLM\SYSTEM\CurrentControlSet\Enum\SWD\WPDBUSENUM` and `HKLM\SOFTWARE\Microsoft\Windows Portable Devices\Devices` as well.<sup>[[2]](#references)</sup>
 - To tie a device to a user, pivot from device or volume identifiers into per-user artifacts such as shellbags, LNKs, Jump Lists, `RecentDocs`, and `MountPoints2`.<sup>[[2]](#references)</sup>
 
+For correlation with provider-specific log records, see [USB device-tracking events](windows-event-logs.md#eventids-for-usb-device-tracking).
+
 
 
 ## References

@@ -2,13 +2,14 @@
 
 ## Principles
 
-- One home per mechanism; link entry points; split by task. Main owns general, Cloud provider/IAM. Preserve content; redirect deleted routes.
+- One home per mechanism; link entry points; split by task. Main: general; Cloud: provider/IAM. Preserve content; redirect deleted routes.
 
 Paths omit `src/`; short paths use the topic subtree.
 
 ## Boundaries
 
-- Digital Forensics is a top-level SUMMARY section; its family keeps `generic-methodologies-and-resources/basic-forensic-methodology/` paths for URL stability. Its overview routes by evidence type; acquisition, artifact inspection and Stego remain distinct.
+- Digital Forensics is top-level in SUMMARY; keep Forensics family `generic-methodologies-and-resources/basic-forensic-methodology/` paths stable. Route by evidence; acquisition, artifacts and Stego stay distinct.
+- Forensics EVTX/event IDs → `windows-forensics/windows-event-logs.md`; disk/app/hive catalog → `windows-forensics/README.md`. Split by evidence task, not size. Thumbnails/registry are peers of Emails.
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
 - ADB TCP/5555 → `network-services-pentesting/5555-android-debug-bridge.md`; Android `adb-commands.md` is tool reference; mDNS links to service testing.
@@ -23,7 +24,7 @@ Paths omit `src/`; short paths use the topic subtree.
 - AI serving → `AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → Web; MCP testing → AI.
 - WebRTC DTLS/ICE race DoS → `network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
 - OT safety/protocol entry → `industrial-control-systems/README.md`; refrigeration case → `industrial-control-systems/supervisory-refrigeration-controller-abuse.md`; protocol tests → Network; DDS/RTPS → `network-services-pentesting/dds-rtps-security.md`.
-- Android imaging/LiME → `generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md`; Mobile owns app tests; malware separate.
+- Android imaging/LiME → Forensics `android-forensics.md`; Mobile owns app tests; malware separate.
 - Firmware acquisition/decryption/updates/boot → `hardware-physical-access/firmware-analysis/README.md`; XFlash Carbonara and Synology PAT/SPK stay.
 - Referer leakage/Referrer-Policy → `pentesting-web/referer-header-and-referrer-policy.md`; OAuth links there.
 - UTF-16 script/ICO sniffing → `pentesting-web/xs-search/README.md#content-sniffing-leaks-utf-16-scripts-and-ico-image-widths`; XSSI/headers/exfiltration link there.
@@ -39,7 +40,7 @@ Paths omit `src/`; short paths use the topic subtree.
 - PHP temp-upload LFI crash → `pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; LFI variants distinct.
 - Chosen-input MD5/`0e` → `crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type juggling → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct.
 - AI fuzzing/PoV/patching → AI-assisted fuzzing; review → AI-assisted source review.
-- Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE is the overview. Python/Linux sudo link to the deep dive.
+- Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `AI/keras-model-deserialization-rce-and-gadget-hunting.md`; overview: AI Models RCE; Python/Linux sudo link here.
 - WSGI/uWSGI, Zabbix, CCTV → Network 80/443.
 - Python expression probe → `generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web links there.
 - Remote MCP → `AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local → Phishing.
@@ -56,12 +57,12 @@ Paths omit `src/`; short paths use the topic subtree.
 - PHP `pcntl_exec` → `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/README.md#pcntl_exec-command-execution-with-disabled-functions`.
 - CSS `@import` → CSS injection; LESS distinct.
 - PHAR metadata injection → `pentesting-web/deserialization/phar-deserialization.md`; File Inclusion retains distinct code-include example and links there.
-- Format-string arbitrary-write `FmtStr` template → `binary-exploitation/format-strings/README.md#pwntools-template`; arbitrary-read examples stay separate.
+- Format-string `FmtStr` arbitrary-write template → `binary-exploitation/format-strings/README.md#pwntools-template`; reads stay separate.
 - Rails `_json` collision → `pentesting-web/parameter-pollution.md#ruby-on-rails-_json-parameter-pollution`, not deserialization; retain version/JSON example.
 - Adobe Reader PDF-upload XXE/SOP → `pentesting-web/file-upload/README.md#pdf-upload-adobe-reader-xxe-and-same-origin-policy-bypass`.
 - FTP bounce scan → `network-services-pentesting/pentesting-ftp/ftp-bounce-attack.md`; relay → `ftp-bounce-protocol-relay.md`.
-- Office VBA/UserForms → `generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms`; Revit → Binary.
-- AD CS overview/enrollment/PKINIT/Schannel/hardening → `windows-hardening/active-directory-methodology/ad-certificates.md`; ESC exploits in siblings.
+- Office VBA/UserForms → Forensics `specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms`; Revit → Binary.
+- AD CS overview/enrollment/PKINIT/Schannel/hardening → `windows-hardening/active-directory-methodology/ad-certificates.md`; ESC: siblings.
 - Cross-surface tools → `generic-methodologies-and-resources/third-party-tools-and-resources.md`.
 - SQLMap flags/`--eval`/tamper → `pentesting-web/sql-injection/sqlmap.md`; stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
 - Disk/media analysis → Forensics; hidden-data triage → `stego/workflow/README.md`; audio extraction → `stego/audio/README.md`.
@@ -69,7 +70,7 @@ Paths omit `src/`; short paths use the topic subtree.
 - UDP RPC/Anno 1404 file transfer → `network-services-pentesting/custom-udp-rpc-file-transfer.md`; not HTTP. Asset relocation stays Binary.
 - Cross-language SAST/C++ review → Generic code-review tools; web/AI link there.
 - Forward shell over existing RCE (outbound blocked) → `generic-hacking/forward-shells-over-rce.md`; reverse-shell pages link there. Not connect-back or TTY upgrade.
-- Deserialization → `pentesting-web/deserialization/README.md`: surface-first links; SUMMARY groups by language. JSF ViewState and ASP.NET `__VIEWSTATE` remain distinct.
+- Deserialization → `pentesting-web/deserialization/README.md`: surface-first links; SUMMARY by language. JSF ViewState and ASP.NET `__VIEWSTATE` stay distinct.
 
 ## Lookup terms
 
