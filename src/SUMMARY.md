@@ -128,6 +128,7 @@
     - [ZIP-truuks](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Windows-artefakte](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [Interessante Windows-registersleutels](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Windows-gebeurtenislogboekontleding (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ Privaatheid
 
 - [Offensiewe privaatheid, ontduiking van toeskrywing en OPSEC](privacy/README.md)

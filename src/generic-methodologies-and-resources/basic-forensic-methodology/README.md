@@ -14,6 +14,8 @@ Gebruik die **Digitale Forensika** -afdeling in die boeknavigasie, of kies ’n 
 | Klein omvalstorting | [Inspeksie van minidump-omvalverslae](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Netwerkvaslegging | [PCAP-inspeksie en inligtingonttrekking](pcap-inspection/README.md#extract-information) |
 | Zeek-logboeke | [Ontleding van Zeek-verbindings- en DNS-logboeke](pcap-inspection/README.md#zeek) |
+| Windows-lêerstelsel-, toepassings- of registerbewyse | [Windows-artefakkatalogus](windows-forensics/README.md#choose-by-evidence-type) |
+| Windows-gebeurtenislogboeke (EVTX) | [Logboekliggings, kykers en gebeurtenisontleding](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Herwonne toepassing- of lêerformaatartefak | [Inspeksie volgens sagteware- en lêertipe](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Skep en monteer ’n beeld

@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Kies volgens bewystipe
+
+Vir EVTX-lêers en interpretasie van gebeurtenis-ID's, gebruik [Windows-gebeurtenislogboekontleding](windows-event-logs.md#log-locations-and-viewers). Kies vir ander Windows-bewyse ’n artefakfamilie hieronder.
+
+| Bewyse of taak | Begin hier |
+| --- | --- |
+| Kennisgewings, Tydlyn, Recall of Notepad-toestand | [Artefakte van toepassingaktiwiteit](#generic-windows-artifacts) |
+| Verwyderde lêers, skadukopieë of Office-herstel | [Lêerrugsteune](#file-backups) |
+| Onlangse dokumente en Springlyste | [Shell-items](#shell-items) |
+| Geskiedenis van verwyderbare toestelle | [USB-artefakte en SetupAPI](#use-of-windows-usbs) |
+| E-posbewaarplekke en aanhegsels | [E-posartefakte](#emails) |
+| Kleinkiekiedatabasisse | [Beeldkleinkiekies](#image-thumbnails) |
+| Ontleding van registerkorwe | [Korfliggings, nutsmiddels en tydstempels](#windows-registry-information) |
+| Uitvoering en toepassinginventaris | [Uitgevoerde programme](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Algemene Windows-artefakte
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Windows 10-kennisgewings
@@ -16,28 +31,28 @@ Die databasis is by `\Users\<username>\AppData\Local\ConnectedDevicesPlatform\<i
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Windows Recall-kiekies (Copilot+-rekenaars)
 
-Recall is ’n opsionele funksie op ondersteunde Windows 11 Copilot+-rekenaars. Huidige bouwe enkripteer kiekies en hul indeks met sleutels wat aan Windows Hello en ’n VBS-enklave gekoppel is. Moenie ’n vanlyn kopie van die stoorplek as ’n SQLite-databasis in gewone teks beskou nie; die voorskouweergawe van 2024 en die vrygestelde ontwerp het verskillende toegangseienskappe.<sup>[[77]](#references)</sup>
+Recall is ’n opsionele funksie op ondersteunde Windows 11 Copilot+-rekenaars. Huidige bouwe enkripteer kiekies en hul indeks met sleutels wat aan Windows Hello en ’n VBS-enklave gekoppel is. Moenie ’n vanlyn kopie van die winkel as ’n gewone SQLite-databasis behandel nie; die voorskouweergawe van 2024 en die vrygestelde ontwerp het verskillende toegangseienskappe.<sup>[[60]](#references)</sup>
 
-Vir ’n **aktiewe Recall-sessie wat aangeskakel is**, is die `AIXHost.exe`-weergaweproses van dieselfde gebruiker ’n ander toegangsvlak. Die TotalRecall Reloaded-bewys van konsep spuit ’n DLL in daardie proses in en roep die Recall COM-koppelvlakke aan. Om die volledige geskiedenis te onttrek, moet die gebruiker steeds met Windows Hello verifieer; dit is nie vanlyn dekripsie of ’n omseiling van Hello nie. Die navorser het die instrument op Windows 11 ARM64 gedokumenteer, dus moet versoenbaarheid met die teikenbou geverifieer word voordat jy daarop staatmaak.<sup>[[78]](#references)[[77]](#references)</sup>
+Vir ’n **aktiewe Recall-sessie wat aangeskakel is**, is die `AIXHost.exe`-weergaweproses van dieselfde gebruiker ’n ander toegangsvlak. Die TotalRecall Reloaded-bewys van konsep spuit ’n DLL in daardie proses in en roep die Recall COM-koppelvlakke aan. Om die volledige geskiedenis te onttrek, moet die gebruiker steeds met Windows Hello verifieer; dit is nie vanlyn dekripsie of ’n omseiling van Hello nie. Die navorser het die nutsmiddel op Windows 11 ARM64 gedokumenteer, so verifieer die versoenbaarheid met die teikenbou voordat jy daarop staatmaak.<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth` gebruik `GetRecentCaptureThumbnail` om ’n groot weergawe van die jongste vaslegging sonder Hello aan te vra. Na magtiging kan `--wait` skermkiekies, OCR-teks en metadata per vaslegging onttrek, insluitend toepassings- en vensterkonteks. Die uitvoer word in ’n gids met die tydstempel `extraction_*` geskryf. Dit is bouafhanklike bevindings uit die bewys van konsep, nie ’n waarborg dat Recall aangeskakel is of dat elke skerm vasgelê is nie.<sup>[[78]](#references)</sup>
+`--preauth` gebruik `GetRecentCaptureThumbnail` om ’n groot weergawe van die jongste vaslegging sonder Hello aan te vra. Na magtiging kan `--wait` skermkiekies, OCR-teks en metadata per vaslegging onttrek, insluitend toepassings- en vensterkonteks. Die uitvoer word in ’n gids met die tydstempel `extraction_*` geskryf. Dit is bouweergawe-afhanklike bevindings uit die bewys-van-konsep, nie ’n waarborg dat Recall geaktiveer is of dat elke skerm vasgelê is nie.<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Windows 11 Notepad-sessietoestand (ongestoorde teks)
 
-Op Windows 11-bouwe met oortjie-/sessieherstel aangeskakel, behou die verpakte Notepad toestand per gebruiker onder `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` kan teks van ’n ongestoorde oortjie of ongestoorde wysigings aan ’n lêergebaseerde oortjie bevat, selfs wanneer daardie teks nie in die gestoorde lêer voorkom nie. `WindowState` bepaal die volgorde van oop oortjies en die aktiewe oortjie. Dit maak die toestandslêers ’n nuttige bron ná toegang vir krapnota’s, skrifte en geheime wat per ongeluk geplak is; dit is nie dieselfde as die ouer [Notepad-geheuestorting-onttrekking](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) nie.<sup>[[79]](#references)</sup>
+Op Windows 11-bouwe met oortjie-/sessieherstel aangeskakel, behou die verpakte Notepad toestand per gebruiker onder `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` kan teks van ’n ongestoorde oortjie of ongestoorde wysigings aan ’n lêergebaseerde oortjie bevat, selfs wanneer daardie teks nie in die gestoorde lêer voorkom nie. `WindowState` bepaal die volgorde van oop oortjies en die aktiewe oortjie. Dit maak die toestandlêers ’n nuttige bron ná toegang vir krabbelnotas, skrifte en geheime wat per ongeluk geplak is; dit is nie dieselfde as die ouer [Notepad-geheuestortingsonttrekking](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) nie.<sup>[[62]](#references)</sup>
 
-Kopieer die **hele** `TabState`- en `WindowState`-gidse voordat jy Notepad oopmaak, toemaak of wysig: daardie handelinge kan ongestoorde wysigingsdele wegskryf of verwyder.<sup>[[79]](#references)</sup> Ontleed dan die kopieë vanlyn met [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), wat CSV-lêers vir oortjies-/venstertoestand skryf en, in sy nie-minimale bou, visualisasies van wysigingsdele.<sup>[[80]](#references)</sup> Ondersoek sowel die herstelde oortjie-inhoud as die wysigingsdele: geskrapte teks kan in laasgenoemde bly terwyl die huidige oortjie onskadelik lyk.<sup>[[79]](#references)</sup>
+Kopieer die **hele** `TabState`- en `WindowState`-vouers voordat jy Notepad oopmaak, toemaak of wysig: daardie handelinge kan ongestoorde wysigingsdele wegskryf of verwyder.<sup>[[62]](#references)</sup> Ontleed dan die kopieë vanlyn met [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), wat CSV-lêers vir oortjies-/venstertoestand skryf en, in die nie-minimale bouweergawe, visualiserings van wysigingsdele.<sup>[[63]](#references)</sup> Gaan sowel die herwonne oortjie-inhoud as die wysigingsdele na: geskrapte teks kan in laasgenoemde bly terwyl die huidige oortjie onskuldig lyk.<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-Gaan die Notepad-**programweergawe en instellings** na voordat jy die afwesigheid interpreteer: berging van sessietoestande kan gedeaktiveer wees.<sup>[[79]](#references)</sup> In oortjies wat as Markdown geformateer is, word huidige inhoud gestoor sonder die vroeëre ongestoorde dele per toetsaanslag, dus is die herspeel van wysigings nie beskikbaar nie.<sup>[[82]](#references)</sup> Navorsing oor Notepad 11.2508.38.0 het ook bevind dat oortjies met gestoorde lêers nie meer die vorige `file_content`-, hash- en laaste-skryf-velde blootlê nie; moenie aanvaar dat elke bou die volledige gestoorde lêer behou nie.<sup>[[81]](#references)</sup>
+Kontroleer die Notepad-**programweergawe en -instellings** voordat jy die afwesigheid interpreteer: berging van sessietoestand kan gedeaktiveer wees.<sup>[[62]](#references)</sup> In Markdown-geformateerde oortjies word die huidige inhoud gestoor sonder die vroeëre ongestoorde stukkies per toetsaanslag, dus is die herspeel van wysigings nie beskikbaar nie.<sup>[[65]](#references)</sup> Navorsing oor Notepad 11.2508.38.0 het ook bevind dat oortjies met gestoorde lêers nie meer die vorige `file_content`-, hash- en laaste-skryf-velde blootstel nie; moenie aanvaar dat elke weergawe die volledige gestoorde lêer behou nie.<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (Alternatiewe datastrome)
 
@@ -94,7 +109,7 @@ AutoRecover-liggings verskil na gelang van die Office-toepassing, weergawe en ko
 Windows skep gewoonlik kortpaaie na onlangse items wanneer ’n gebruiker ’n item oopmaak of andersins toegang daartoe verkry:
 
 - Win7–Win10: `%APPDATA%\Microsoft\Windows\Recent\`
-- Office: `%APPDATA%\Microsoft\Office\Recent\`
+- Kantoor: `%APPDATA%\Microsoft\Office\Recent\`
 
 Toegang tot ’n vouer kan ook skakels vir die vouer en verwante ouervouers skep.
 
@@ -204,17 +219,17 @@ E-posse bevat **2 interessante dele: die opskrifte en die inhoud** van die e-pos
 - **Wie** die e-posse gestuur het (e-posadres, IP, e-posbedieners wat die e-pos herlei het)
 - **Wanneer** is die e-pos gestuur
 
-Die `References`- en `In-Reply-To`-opskrifte kan ook boodskap-ID’s bevat wat gebruik word om antwoorde met ’n gesprek te assosieer.<sup>[[76]](#references)</sup>
+Ook kan die `References`- en `In-Reply-To`-opskrifte boodskap-ID’s bevat wat gebruik word om antwoorde met ’n gesprek te verbind.<sup>[[59]](#references)</sup>
 
 ![Plug and Play-opruiming - E-posse: Wanneer is die e-pos gestuur](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Windows Mail-toepassing
 
-Hierdie toepassing stoor e-posinhoud in aanvullende teks- of HTML-lêers op paaie soos `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; die presiese genommerde vouer- en lêeruitleg kan per artefak verskil.<sup>[[75]](#references)</sup>
+Hierdie toepassing stoor e-posinhoud in aanvullende teks- of HTML-lêers onder paaie soos `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; die presiese genommerde vouer- en lêeruitleg kan per artefak verskil.<sup>[[58]](#references)</sup>
 
-Die **metadata** van die e-posse en die **kontakte** kan in die **ESE-databasis** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol` gevind word.<sup>[[75]](#references)</sup>
+Die **metadata** van die e-posse en die **kontakte** kan in die **ESE-databasis** gevind word `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[58]](#references)</sup>
 
-`store.vol` gebruik die Extensible Storage Engine-formaat (ESE). Werk met ’n kopie en gebruik ’n ESE-ontleder soos [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); as ’n hulpmiddel ’n `.edb`-agtervoegsel vereis, hernoem slegs die kopie, en verifieer die tabelskema voordat jy op ’n `Message`-tabel staatmaak.<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol` gebruik die Extensible Storage Engine-formaat (ESE). Werk met ’n kopie en gebruik ’n ESE-ontleder soos [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); as ’n nutsprogram ’n `.edb`-agtervoegsel vereis, hernoem slegs die kopie, en verifieer die tabelskema voordat jy op ’n `Message`-tabel staatmaak.<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ Outlook-datalêerliggings verskil volgens weergawe en rekeningtipe. Microsoft do
 
 Die registerpad `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` kan die Outlook-profiel en die gepaardgaande datalêerkonfigurasie aandui.
 
-PST-lêers kan boodskappe, kontakte, kalenderdata en ander Outlook-items bevat. Jy kan ’n kopie met [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html) ondersoek.<sup>[[25]](#references)[[67]](#references)</sup>
+PST-lêers kan boodskappe, kontakte, kalenderdata en ander Outlook-items bevat. Jy kan ’n kopie met [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html) ondersoek.<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Windows Mail-toepassing - Microsoft Outlook: Jy kan die PST-lêer met die hulpmiddel Kernel PST Viewer oopmaak](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Microsoft Outlook OST-lêers
 
-’n **OST-lêer** is ’n plaaslike kas vir Exchange- of Microsoft 365-rekeninge; Gekaste Exchange-modus is nie van toepassing op POP- of IMAP-rekeninge nie. Die vanlyn tydperk kan ingestel word en is dikwels by verstek 12 maande, terwyl PST-/OST-groottebeperkings afsonderlike instelbare instellings is. Om ’n OST-lêer te bekyk, kan die [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html) gebruik word.<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+’n **OST-lêer** is ’n plaaslike kas vir Exchange- of Microsoft 365-rekeninge; Gekaste Exchange-modus is nie van toepassing op POP- of IMAP-rekeninge nie. Die vanlyn tydperk kan ingestel word en is dikwels by verstek 12 maande, terwyl PST-/OST-groottebeperkings afsonderlike instelbare instellings is. Om ’n OST-lêer te bekyk, kan die [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html) gebruik word.<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>Haal aanhegsels op
 
 Verlore aanhegsels kan dalk herwin word vanaf:
 
 - Vir ouer Outlook/IE-konfigurasies: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- Vir nuwer Outlook/IE11-konfigurasies: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[65]](#references)</sup>
+- Vir nuwer Outlook/IE11-konfigurasies: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Thunderbird MBOX-lêers
 
 **Thunderbird** stoor profieldata in `%APPDATA%\Thunderbird\Profiles`; posvouers gebruik gewoonlik lêers sonder ’n lêeruitbreiding in mbox-formaat onder rekening-spesifieke `Mail`- of `ImapMail`-gidse.<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>Beeldduimnaels
+## <span class="translation-source-anchor" id="image-thumbnails"></span>Beeldduimnaels
 
 - **Windows XP**: Voorskoue van duimnaels is gewoonlik in `thumbs.db`-lêers per vouer gestoor.
 - **Netwerkvouers**: ’n `thumbs.db`-lêer kan steeds vir ’n UNC-vouer geskep word wanneer die betrokke duimnaelgedrag geaktiveer is; moenie aanvaar dat elke Windows-weergawe of -beleid een skep nie.
 - **Windows Vista en nuwer**: Die stelsel se duimnaelkas is gesentraliseer onder `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer` met lêers soos **thumbcache_xxx.db**. [**Thumbsviewer**](https://thumbsviewer.github.io) kan ouer `Thumbs.db` ontleed, terwyl [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) moderne duimnaelkasdatabasisse kan ontleed.<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Windows-registerinligting
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Windows-registerinligting
 
 Die Windows-register, wat stelsel- en gebruikerskonfigurasiedata stoor, word in korrellêers op die volgende plekke gehou:
 
 - `%WINDIR%\System32\Config` vir die masjienkorrels wat verskeie `HKEY_LOCAL_MACHINE`-subsleutels ondersteun.
 - `%USERPROFILE%\NTUSER.DAT` vir ’n gebruiker se `HKEY_CURRENT_USER`-korr.
 - Sommige ouer Windows-installasies bevat kopieë in `%WINDIR%\System32\Config\RegBack\`; Windows 10 weergawe 1803 en later vul hierdie gids nie outomaties nie, tensy periodieke rugsteun geaktiveer is.<sup>[[34]](#references)[[35]](#references)</sup>
-- Data vir dop- en klasregistrasie per gebruiker word ook gewoonlik in moderne Windows by `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` gestoor.<sup>[[34]](#references)[[66]](#references)</sup>
+- Per-gebruiker-dop- en klasregistrasiedata word ook algemeen in `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` op moderne Windows gestoor.<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>Gereedskap
 
@@ -282,7 +297,7 @@ Verwyderde hive-selle kan bly bestaan totdat hul ruimte hergebruik word, maar he
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>Laaste skryftyd
 
-Registersleutels het ’n laaste-skryftydstempel; Windows stel dit bloot vir die sleutel of enige van sy waarde-inskrywings, dus het ’n waarde nie noodwendig ’n eie, onafhanklike wysigingstydstempel nie.<sup>[[69]](#references)</sup>
+Registersleutels het ’n laaste-skryf-tydstempel; Windows stel dit beskikbaar vir die sleutel of enige van sy waardeinskrywings, dus het ’n waarde nie noodwendig ’n onafhanklike wysigingstydstempel nie.<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ interesting-windows-registry-keys.md
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Onlangse Windows-toepassings
 
-Op Windows 10-weergawes waar dit beskikbaar is, bevat `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` subsleutels per toepassing met velde soos ’n laaste-gebruikt-tyd en ’n begintelling; die artefak is in latere vrystellings verwyder, dus moet jy die teikenbouweergawe bekragtig.<sup>[[64]](#references)</sup>
+In Windows 10-weergawes waar dit beskikbaar is, bevat `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` sub-sleutels per toepassing met velde soos die tyd waarop dit laas gebruik is en die aantal kere wat dit geloods is; die artefak is uit latere vrystellings verwyder, dus moet jy die teikenbouweergawe nagaan.<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (Agtergrondaktiwiteitsmoderator)
 
-Op stelsels waar die Agtergrondaktiwiteitsmoderator beskikbaar is, ondersoek `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` of die nuwer pad `...\bam\State\UserSettings\{SID}`. Waardes word volgens gebruikers-SID gerangskik en kan opgespoorde uitvoerbare lêerpaaie en uitvoeringsdata soortgelyk aan FILETIME bevat; die artefak hang af van die weergawe en behoort met ander bewyse gestaaf te word.<sup>[[63]](#references)</sup>
+Op stelsels waar die Agtergrondaktiwiteitsmoderator beskikbaar is, ondersoek `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` of die nuwer pad `...\bam\State\UserSettings\{SID}`. Waardes word volgens gebruikers-SID gerangskik en kan nagespoorde uitvoerbare lêerpaaie en uitvoeringsdata soortgelyk aan FILETIME bevat; die artefak is weergawe-afhanklik en behoort met ander bewyse bevestig te word.<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Windows-voorafhaal
 
@@ -387,129 +402,19 @@ Jy kan [**RecentFileCacheParser**](https://github.com/EricZimmerman/RecentFileCa
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Geskeduleerde take
 
-Bewyse van geskeduleerde take kan gevind word in `C:\Windows\System32\Tasks` vir moderne take en `C:\Windows\Tasks` met `.job`-lêers vir ouer take; ondersoek die taakdefinisieformaat wat by die bedryfstelsel pas.<sup>[[73]](#references)[[74]](#references)</sup>
+Bewyse van geskeduleerde take kan gevind word in `C:\Windows\System32\Tasks` vir moderne take en `C:\Windows\Tasks` met `.job`-lêers vir verouderde take; ondersoek die taakdefinisieformaat wat by die bedryfstelsel pas.<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>Dienste
 
-Die Service Control Manager-databasis is onder `SYSTEM\CurrentControlSet\Services` (ondersoek vir ’n vanlyn SYSTEM-hive die ooreenstemmende control-set-sleutel); dit bevat diens- en drywerkonfigurasie, soos uitvoerbare lêerpaaie en begintipes.<sup>[[72]](#references)</sup>
+Die Service Control Manager-databasis is onder `SYSTEM\CurrentControlSet\Services` (vir ’n vanlyn SYSTEM-korf, ondersoek die ooreenstemmende control-set-sleutel); dit bevat diens- en drywerkonfigurasie, soos uitvoerbare lêerpaaie en begintipes.<sup>[[55]](#references)</sup>
 
 ### **Windows Store**
 
-Geïnstalleerde Windows Store-toepassings kan onder `\ProgramData\Microsoft\Windows\AppRepository\` voorgestel word, insluitend die databasis **`StateRepository-Machine.srd`**. Die skema en paaie verskil volgens Windows-weergawe.<sup>[[71]](#references)</sup>
+Geïnstalleerde Windows Store-toepassings kan onder `\ProgramData\Microsoft\Windows\AppRepository\` verteenwoordig word, insluitend die databasis **`StateRepository-Machine.srd`**. Die skema en paaie verskil na gelang van die Windows-weergawe.<sup>[[54]](#references)</sup>
 
 Die databasis kan toepassingidentifiseerders, pakketnommers en vertoonname bevat. Leemtes in identifiseerders bewys nie op sigself dat ’n toepassing verwyder is nie; bevestig dit aan die hand van die pakket- en registertoestand.
 
-Pakketregistrasies kan ook onder `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` verskyn. Microsoft dokumenteer ’n weergawe-spesifieke `Deprovisioned`-subsleutel vir verwyderde voorafbepaalde toepassings; moenie aanvaar dat ’n `Deleted`-subsleutel in elke bouweergawe bestaan nie.<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Windows-gebeurtenisse
-
-Afhangend van die verskaffer kan Windows-gebeurtenisse die volgende bevat:
-
-- Wat gebeur het
-- ’n `TimeCreated`-tydstempel wat met inagneming van die gebeurtenisskema en die gasheer se tydkonteks geïnterpreteer moet word
-- Betrokke gebruikers
-- Betrokke gashere (gasheernaam, IP)
-- Bates waartoe toegang verkry is (lêers, vouers, drukkers of dienste).<sup>[[49]](#references)</sup>
-
-Voor Windows Vista het gebeurtenislogboeke gewoonlik die ouer binêre formaat onder `C:\Windows\System32\config` gebruik; Vista en latere weergawes gebruik die Windows Event Log-formaat, gewoonlik onder `C:\Windows\System32\winevt\Logs`, met `.evtx`-lêers wat XML-gerenderde gebeurtenisdata bevat.<sup>[[46]](#references)[[47]](#references)</sup>
-
-Die SYSTEM-register stoor kanaalkonfigurasie onder **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`**, insluitend die opgestelde lêerpad en behoudinstellings.<sup>[[47]](#references)</sup>
-
-Dit kan met Windows Event Viewer (**`eventvwr.msc`**) of nutsmiddels soos [**Event Log Explorer**](https://eventlogxp.com) en [**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md) besigtig word.<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Verstaan van Windows-sekuriteitsgebeurtenisregistrasie
-
-Op Vista en later word die Security-kanaal gewoonlik gestoor by `C:\Windows\System32\winevt\Logs\Security.evtx`. Die maksimum grootte en behoudbeleid daarvan kan opgestel word; met sirkelvormige registrasie kan ouer rekords oorskryf word wanneer die lêer sy limiet bereik. Die kanaal kan gebeurtenisse oor verifikasie, afmelding, voorregte, ouditbeleid en objektoegang registreer wanneer die relevante ouditering geaktiveer is.<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>Belangrike gebeurtenis-ID's vir gebruikersverifikasie:
-
-- **Gebeurtenis-ID 4624**: 'n Rekeningaanmelding het geslaag.<sup>[[50]](#references)</sup>
-- **Gebeurtenis-ID 4625**: 'n Rekeningaanmelding het misluk.<sup>[[51]](#references)</sup>
-- **Gebeurtenis-ID 4634**: 'n Aanmeldingsessie is beëindig.<sup>[[52]](#references)</sup>
-- **Gebeurtenis-ID 4647**: 'n Gebruiker het 'n afmelding geïnisieer.<sup>[[53]](#references)</sup>
-- **Gebeurtenis-ID 4672**: Spesiale voorregte is aan 'n nuwe aanmelding toegeken; dit is algemeen vir stelsel- en administrateurrekeninge, en is dus op sigself nie bewys van kwaadwillige aktiwiteit nie.<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>Aanmeldingstipes wat algemeen in 4624, 4625, 4634 en 4647 aangeteken word:
-
-- **Interaktief (2)**: 'n Interaktiewe plaaslike aanmelding.
-- **Netwerk (3)**: Toegang tot 'n gedeelde hulpbron.
-- **Bondel (4)**: 'n Bondelprosesaanmelding.
-- **Diens (5)**: 'n Diensaanmelding.
-- **Ontsluit (7)**: Die ontsluiting van 'n werkstasie.
-- **NetworkCleartext (8)**: 'n Netwerkaanmelding wat geloofsbriewe in gewone teks aan die verifikasiepakket verskaf.
-- **NewCredentials (9)**: 'n Aanmelding wat verskafte alternatiewe geloofsbriewe vir uitgaande verbindings gebruik.
-- **Afgeleë interaktief (10)**: 'n Aanmelding via Remote Desktop of Terminal Services.
-- **Gekasde interaktief (11)**: 'n Interaktiewe aanmelding wat gekasde domeingeloofsbriewe gebruik.
-- **Gekasde afgeleë interaktief (12)**: 'n Gekasde afgeleë-interaktiewe aanmelding.
-- **Gekasde ontsluiting (13)**: Ontsluiting met gekasde geloofsbriewe.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>Status- en substatuskodes vir EventID 4625:
-
-- **0xC0000064**: Geen sodanige gebruiker nie.
-- **0xC000006A**: Gebruikersnaam korrek, maar wagwoord verkeerd.
-- **0xC0000234**: Rekening gesluit.
-- **0xC0000072**: Rekening gedeaktiveer.
-- **0xC000006F**: Aanmelding buite toegelate ure.
-- **0xC0000070**: Oortreding van werkstasiebeperking.
-- **0xC0000193**: Rekening het verval.
-- **0xC0000071**: Wagwoord het verval.
-- **0xC0000133**: Die tydsverskil tussen die kliënt en bediener is te groot.
-- **0xC0000224**: Die rekening moet sy wagwoord verander.
-- **0xC0000225**: `STATUS_NOT_FOUND`; die kode alleen dui nie op ’n stelselfout of ’n aanval nie.
-- **0xC000015B**: Die aangevraagde aanmeldtipe is nie aan die rekening toegestaan nie.<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>Gebeurtenis-ID 4616:
-
-- **Tydverandering**: Die stelseltyd is verander. Baie gebeurtenisse dui op roetinekorreksies deur die tydsdiens, dus moet jy die rolspeler en tydbron nagaan voordat jy dit as peutery beskou.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>Gebeurtenis-ID’s 12, 13, 1074, 6005, 6006, 6008 en 6009:
-
-- **Krag- en diensverband**: Gebeurtenis 12 teken die begin van die bedryfstelsel aan, 13 teken die afskakeling van die bedryfstelsel aan, 1074 teken ’n beplande afskakeling of herbegin aan, 6008 dui op ’n onverwagte afskakeling, en 6009 teken die Windows-weergawe tydens selflaai aan. Gebeurtenisse 6005 en 6006 dui onderskeidelik aan dat die Gebeurtenislog-diens begin en gestop het; op sigself bewys dit nie dat die bedryfstelsel begin of afgeskakel het nie.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>Gebeurtenis-ID 1102:
-
-- **Logboekuitwissing**: Gebeurtenis 1102 teken aan dat die sekuriteitsouditlogboek skoongemaak is; ondersoek die rolspeler en omliggende gebeurtenisse eerder as om uit hierdie gebeurtenis alleen ’n bedoeling af te lei.<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>Gebeurtenis-ID’s vir USB-toestelnasporing:
-
-- **20001 / 20003**: `UserPnp`-gebeurtenisse vir toestelinstallasie wat kan help om eerste gebruik of installasie-aktiwiteit vas te stel.
-- **10000 / 10100**: `DriverFrameworks-UserMode`-gebeurtenisse wat met toestelaktiwiteit kan saamval.
-- **Gebeurtenis-ID 112**: `DeviceSetupManager/Admin`-aktiwiteit wat tydstempels kan verskaf wat met invoeging verband hou.
-- Verskaffer, kanaal en gebeurtenisbetekenis verskil na gelang van die Windows-weergawe; ondersoek die verskaffernaam en gebeurtenisdata voordat jy betekenis daaraan toeken.<sup>[[59]](#references)</sup>
-
-Vir praktiese voorbeelde van aanmeldtipes en die gepaardgaande geloofsbriewemateriaal, sien [Altered Security se gedetailleerde gids](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them).<sup>[[60]](#references)</sup>
-
-Gebeurtenisbesonderhede, insluitend die aanmeldtipe, status, substatus, bronadres en prosesvelde, verskaf konteks vir Gebeurtenis-ID 4625; ’n statuskode of herhaalde mislukkingspatroon is ’n ondersoekspoor, nie ’n gevolgtrekking nie.<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Herstel van Windows-gebeurtenisse
-
-Omdat gebeurtenislogboeke dikwels sirkelvormig is, kan rekords wat deur die logboekdiens oorskryf is, onherstelbaar wees. Bewaar ’n forensiese beeld of werkkopie voordat jy met ’n aktiewe stelsel werk; gebruik ’n gevalideerde ontleder of dataherwinner soos **Bulk_extractor** eers nadat jy bevestig het dat die nutsmiddelweergawe die teiken-`.evtx`-data ondersteun, en moenie ’n lopende stelsel ontkoppel slegs om gebeurtenisse te probeer herstel nie.<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Identifisering van algemene aanvalle met Windows-gebeurtenisse
-
-Vir ’n praktiese verwysing na gebeurtenis-ID’s, sien die bestaande [Red Team Recipe](https://redteamrecipe.com/event-codes/)-skakel en bevestig die voorbeelde aan die hand van die verskafferdokumentasie hierbo.
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>Brute-mag-aanvalle
-
-Korreleer herhaalde Gebeurtenis-ID 4625-mislukkings met ’n latere 4624-sukses, aanmeldtipe, status, bron en rekeningkonteks; die volgorde is ’n aanduiding wat ondersoek moet word, nie bewys van ’n aanval nie.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>Tydsverandering
-
-Gebeurtenis-ID 4616 teken veranderinge aan die stelseltyd aan, wat tydlynontleding kan bemoeilik; vergelyk dit met tydindiens- en gasheerstelselbewyse.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>USB-toestelnasporing
-
-USB-gebeurtenis-ID’s is verskafferspesifiek; korreleer `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100 en `DeviceSetupManager/Admin` 112 met SetupAPI- en registerartefakte.<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>Stelselkraggebeurtenisse
-
-Gebruik 12/13/1074/6008/6009 vir konteks oor OS-aanvang, afskakeling, herbegin en onverwagte kragverlies; 6005/6006 dui die aanvang/stop van die Gebeurtenislogboekdiens aan.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>Verwydering van logboeke
-
-Sekuriteitsgebeurtenis-ID 1102 teken aan dat die sekuriteitsouditlogboek skoongemaak is en moet met die verantwoordelike rekening en proses gekorreleer word.<sup>[[62]](#references)</sup>
-
-
+Pakketregistrasies kan ook onder `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` verskyn. Microsoft dokumenteer ’n weergawe-spesifieke `Deprovisioned`-subsleutel vir verwyderde voorafvoorsiene toepassings; moenie aanvaar dat ’n `Deleted`-subsleutel in elke bouweergawe bestaan nie.<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
@@ -558,41 +463,24 @@ Sekuriteitsgebeurtenis-ID 1102 teken aan dat die sekuriteitsouditlogboek skoonge
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [Gebeurtenisloglêerformaat](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Gebeurtenislog-registersleutel](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [TimeCreated-gebeurteniseienskap](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [Gebeurtenis 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [Gebeurtenis 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [Gebeurtenis 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [Gebeurtenis 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [Gebeurtenis 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: NTSTATUS-waardes](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [Gebeurtenis 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [Probleemoplossing van onverwagte herbeginnings met stelselgebeurtenislogboeke](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [Probleemoplossing van afskakeling in proses](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Forensiese ondersoek van USB-bergingstoestelle vir Windows 10](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Fantastiese Windows-aanmeldingtipes](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [Gebeurtenislogboekverkenner](https://eventlogxp.com)
-- [62] [Gebeurtenis 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [Agtergrondaktiwiteitsbeheerder](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [Register - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Vinnige drukwerk hou op om PDF-aanhegsels in Outlook Desktop te druk](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Windows-registerlêers](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Kernel PST-kyker](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Kernel OST-kyker](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [Verhoed dat verwyderde programme tydens ’n opdatering terugkeer](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT: FTK- en Register Viewer-toetsresultate](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [Databasis van geïnstalleerde dienste](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [Take](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [Geskeduleerde take misluk met die fout: Taakskeduleerderdiens is nie beskikbaar nie](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Verkenning van die Windows Mail-databasis](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322: Internetboodskapformaat](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Bestuur Recall vir Windows-kliënte](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
-- [79] [Is daardie Windows Notepad-venster werklik leeg?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [Notepad-toestandbiblioteek en WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Verkenning van Windows-artefakte: Notepad-lêers](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Windows Notepad Markdown-ondersteuning](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [Agtergrondaktiwiteitsmoderator](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [Register - Onlangse toepassings](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Vinnige druk hou op om PDF-aanhegsels in Outlook Desktop te druk](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Windows-registerlêers](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Kernel PST-kyker](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Kernel OST-kyker](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [Verhoed dat verwyderde toepassings tydens ’n opdatering terugkeer](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: FTK- en Registerkyker-toetsresultate](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [Databasis van geïnstalleerde dienste](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [Take](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Geskeduleerde take misluk met die foutboodskap: Taakskeduleerderdiens is nie beskikbaar nie](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Navigeer deur die Windows Mail-databasis](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: Internetboodskapformaat](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Bestuur Recall vir Windows-kliënte](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [Is daardie Windows Notepad-venster werklik leeg?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Notepad State Library en WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Verkenning van Windows-artefakte: Notepad-lêers](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Windows Notepad-ondersteuning vir Markdown](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
