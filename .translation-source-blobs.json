@@ -4,6 +4,7 @@
   "segment_outputs": {
     "src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md": "cad125b06ee6183fdab6c7c3aa50d20f3d4010c2",
     "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "f7e7fdb99978d02da017fa24482e555f4257cbc2",
+    "src/AI/AI-Models-RCE.md": "dc8cfbf128caaa346071431d259fcb88611e217d",
     "src/AI/AI-Prompts.md": "12ace83f0d8ea5a694446f462a9136b0dd4b4cda",
     "src/AI/AI-Reinforcement-Learning-Algorithms.md": "027ccfe13a5722ad96378512bfbbddcdb580808f",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "45cce49257cb8002bf618fd18d1f0b1fb0562fca",
@@ -218,7 +219,7 @@
     "src/AI/AI-LLM-Gateway-Security.md": "36b284836787c69112411dd50bb7174f70780411",
     "src/AI/AI-MCP-Servers.md": "ef4b0305aae05685996d5bf75fd523d1e8b6e372",
     "src/AI/AI-Mechanistic-Interpretability-Adversarial-Attacks.md": "7752fd908e36b3130d02ea1d35dfa06519ebcdea",
-    "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
+    "src/AI/AI-Models-RCE.md": "6aaace6a1c447dfc7c767ef963ec513b1ad2795e",
     "src/AI/AI-Prompts.md": "dbfbf7161315fff584e7c908b867212a137369e9",
     "src/AI/AI-Reinforcement-Learning-Algorithms.md": "efad8d208faaa047170ae1d9a1387246445a26db",
     "src/AI/AI-Risk-Frameworks.md": "952c2b5550e61743a1f46dee27757fe9add78b82",

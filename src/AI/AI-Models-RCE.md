@@ -158,19 +158,19 @@ requests.post(
 #### <span class="translation-source-anchor" id="mitigations"></span>缓解措施
 
 * 升级到 **InvokeAI ≥ 5.4.3** – 此补丁默认设置 `scan=True`，并在反序列化前执行恶意软件扫描。<sup>[[2]](#references)</sup>
-* 以编程方式加载检查点时，请使用 `torch.load(file, weights_only=True)` 或新的 [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security) 辅助函数。
+* 对于张量状态字典，请使用文档所述的 `torch.load(file, weights_only=True)` API。<sup>[[26]](#references)</sup> 这会限制反序列化，但无法防止拒绝服务攻击。<sup>[[4]](#references)</sup>
 * 对模型来源实施允许列表或签名验证，并以最小权限运行服务。
 
 > ⚠️ 请记住，**任何**基于 Python pickle 的格式（包括许多 `.pt`、`.pkl`、`.ckpt`、`.pth` 文件）从不可信来源反序列化时，本质上都不安全。
 
 ---
 
-如果必须继续通过反向代理运行较旧版本的 InvokeAI，以下是一个临时缓解措施示例：
+对于通过反向代理访问的旧版 InvokeAI，请将这些规则添加到现有的模型安装代理位置。Nginx 会在遇到第一个匹配规则时停止，因此 CI 允许列表必须放在 `deny all` 之前；如果顺序相反，也会阻止 CI 客户端。<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [PyTorch 存储 `_load_from_bytes` 实现](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [CPython pickle `find_class` 兼容性映射](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [CPython `_compat_pickle` 导入映射](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [PyTorch torch.load API](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Nginx HTTP 访问模块：首个匹配的允许/拒绝规则](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
