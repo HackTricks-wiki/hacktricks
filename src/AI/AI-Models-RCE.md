@@ -158,19 +158,19 @@ Hazır istismar: **Metasploit** modülü `exploit/linux/http/invokeai_rce_cve_20
 #### <span class="translation-source-anchor" id="mitigations"></span>Azaltıcı önlemler
 
 * **InvokeAI ≥ 5.4.3** sürümüne yükseltin – yama, varsayılan olarak `scan=True` ayarını yapar ve serileştirme çözülmeden önce kötü amaçlı yazılım taraması gerçekleştirir.<sup>[[2]](#references)</sup>
-* Denetim noktalarını programlı olarak yüklerken `torch.load(file, weights_only=True)` veya yeni [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security) yardımcı işlevini kullanın.
+* Tensör durum sözlükleri için belgelenmiş `torch.load(file, weights_only=True)` API’sini kullanın.<sup>[[26]](#references)</sup> Bu, unpickling işlemini kısıtlar ancak hizmet reddi saldırılarını önlemez.<sup>[[4]](#references)</sup>
 * Model kaynakları için izin listeleri / imzalar uygulayın ve hizmeti en az ayrıcalık ilkesiyle çalıştırın.
 
 > ⚠️ **Herhangi** bir Python pickle tabanlı biçimin (birçok `.pt`, `.pkl`, `.ckpt`, `.pth` dosyası dahil) güvenilmeyen kaynaklardan serileştirme çözümlemesinin doğası gereği güvenli olmadığını unutmayın.
 
 ---
 
-Eski InvokeAI sürümlerini ters vekil sunucunun arkasında çalışır durumda tutmanız gerekiyorsa geçici bir azaltım örneği:
+Ters proxy arkasındaki eski InvokeAI sürümlerinde bu kuralları mevcut model yükleme proxy konumuna ekleyin. Nginx ilk eşleşen kuralda durur; bu nedenle CI izin listesi `deny all` kuralından önce gelmelidir; sıralamayı tersine çevirmek CI istemcilerini de engeller.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [PyTorch depolama `_load_from_bytes` uygulaması](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [CPython pickle `find_class` uyumluluk eşlemesi](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [CPython `_compat_pickle` içe aktarma eşlemesi](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [PyTorch torch.load API](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Nginx HTTP erişim modülü: ilk eşleşen izin/ver ret kuralları](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
