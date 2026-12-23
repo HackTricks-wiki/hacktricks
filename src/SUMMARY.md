@@ -128,6 +128,7 @@
     - [Хитрощі з ZIP-архівами](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Артефакти Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [Цікаві ключі реєстру Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Аналіз журналу подій Windows (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ Конфіденційність
 
 - [Наступальна конфіденційність, ухилення від атрибуції та OPSEC](privacy/README.md)

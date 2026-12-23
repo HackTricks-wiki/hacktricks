@@ -14,6 +14,8 @@
 | Невеликий дамп аварійного завершення | [Перегляд звітів про збої в minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Мережеве захоплення трафіку | [Перегляд PCAP і вилучення даних](pcap-inspection/README.md#extract-information) |
 | Журнали Zeek | [Аналіз журналів з’єднань і DNS у Zeek](pcap-inspection/README.md#zeek) |
+| Дані файлової системи Windows, застосунків або реєстру | [Каталог артефактів Windows](windows-forensics/README.md#choose-by-evidence-type) |
+| Журнали подій Windows (EVTX) | [Розташування журналів, засоби перегляду та аналіз подій](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Відновлений артефакт програми або формату файлу | [Дослідження з урахуванням програмного забезпечення та типу файлу](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Створення та монтування образу

@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Вибір за типом доказів
+
+Для файлів EVTX та інтерпретації ID подій скористайтеся розділом [аналіз журналів подій Windows](windows-event-logs.md#log-locations-and-viewers). Для інших артефактів Windows виберіть нижче відповідну категорію.
+
+| Доказ або завдання | Почніть звідси |
+| --- | --- |
+| Сповіщення, хронологія, Recall або стан Блокнота | [Артефакти активності програм](#generic-windows-artifacts) |
+| Видалені файли, тіньові копії або відновлення Office | [Резервні копії файлів](#file-backups) |
+| Нещодавні документи та списки переходів | [Елементи оболонки](#shell-items) |
+| Історія знімних пристроїв | [Артефакти USB та SetupAPI](#use-of-windows-usbs) |
+| Сховища пошти та вкладення | [Артефакти електронної пошти](#emails) |
+| Бази даних ескізів | [Ескізи зображень](#image-thumbnails) |
+| Аналіз вуликів реєстру | [Розташування вуликів, інструменти та часові мітки](#windows-registry-information) |
+| Інвентаризація виконаних програм і програм | [Виконані програми](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Загальні артефакти Windows
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Сповіщення Windows 10
@@ -16,28 +31,28 @@
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Знімки Windows Recall (ПК Copilot+)
 
-На підтримуваних ПК Copilot+ із Windows 11 функцію Recall потрібно ввімкнути вручну. У поточних збірках знімки та їхній індекс шифруються ключами, пов’язаними з Windows Hello та анклавом VBS. Не вважайте автономну копію сховища незашифрованою базою даних SQLite: попередня версія 2024 року та випущений варіант мають різні властивості доступу.<sup>[[77]](#references)</sup>
+На підтримуваних ПК Copilot+ із Windows 11 функцію Recall потрібно ввімкнути вручну. У поточних збірках знімки та їхній індекс шифруються ключами, пов’язаними з Windows Hello та анклавом VBS. Не вважайте офлайн-копію сховища звичайною базою даних SQLite; попередня версія 2024 року та випущений дизайн мають різні властивості доступу.<sup>[[60]](#references)</sup>
 
-Для **активного сеансу Recall з увімкненою функцією** окремим способом доступу є процес візуалізації `AIXHost.exe`, що працює від імені того самого користувача. У доказі концепції TotalRecall Reloaded DLL впроваджується в цей процес і викликає його COM-інтерфейси Recall. Для видобування всієї історії користувачеві все одно потрібно пройти автентифікацію за допомогою Windows Hello; це не автономне розшифрування і не обхід Hello. Дослідник задокументував роботу інструмента у Windows 11 ARM64, тож перш ніж покладатися на нього, перевірте сумісність із цільовою збіркою.<sup>[[78]](#references)[[77]](#references)</sup>
+Для **активного сеансу Recall з увімкненою функцією** окремим способом доступу є процес візуалізації `AIXHost.exe`, що працює від імені того самого користувача. У доказі концепції TotalRecall Reloaded DLL впроваджується в цей процес і викликає його COM-інтерфейси Recall. Для видобування всієї історії користувачеві все одно потрібно пройти автентифікацію за допомогою Windows Hello; це не автономне розшифрування і не обхід Hello. Дослідник задокументував роботу інструмента у Windows 11 ARM64, тож перш ніж покладатися на нього, перевірте сумісність із цільовою збіркою.<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-Параметр `--preauth` використовує `GetRecentCaptureThumbnail`, щоб запитати зменшену копію останнього знімка у високій роздільній здатності без Hello. Після авторизації параметр `--wait` може видобувати знімки екрана, текст OCR і метадані кожного знімка, зокрема контекст програми та вікна. Результати записуються в каталог `extraction_*` із позначкою часу. Ці результати залежать від збірки та отримані під час перевірки доказу концепції; вони не гарантують, що Recall увімкнено або що було захоплено кожен екран.<sup>[[78]](#references)</sup>
+Параметр `--preauth` використовує `GetRecentCaptureThumbnail`, щоб запитати зменшену копію останнього знімка у високій роздільній здатності без Hello. Після авторизації параметр `--wait` може видобувати знімки екрана, текст OCR і метадані кожного знімка, зокрема контекст програми та вікна. Результати записуються в каталог `extraction_*` із позначкою часу. Це результати, залежні від збірки, отримані під час перевірки концепції, а не гарантія того, що Recall увімкнено або що було зафіксовано кожен екран.<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Стан сеансу Блокнота у Windows 11 (незбережений текст)
 
-У збірках Windows 11 з увімкненим відновленням вкладок і сеансів Блокнот із пакета зберігає стан користувача в `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` може містити текст із незбереженої вкладки або незбережені зміни у вкладці з файлом, навіть якщо цього тексту немає у збереженому файлі. `WindowState` визначає порядок відкритих вкладок і активну вкладку. Це робить файли стану корисним джерелом після отримання доступу для пошуку нотаток, сценаріїв і випадково вставлених секретів; це не те саме, що давніше [вилучення дампа пам’яті Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[79]](#references)</sup>
+У збірках Windows 11 з увімкненим відновленням вкладок і сеансів Блокнот із пакета зберігає стан користувача в `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` може містити текст із незбереженої вкладки або незбережені зміни у вкладці з файлом, навіть якщо цього тексту немає у збереженому файлі. `WindowState` визначає порядок відкритих вкладок і активну вкладку. Це робить файли стану корисним джерелом після отримання доступу до нотаток, скриптів і випадково вставлених секретів; це не те саме, що давніше [видобування дампа пам’яті Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[62]](#references)</sup>
 
-Скопіюйте **весь вміст** каталогів `TabState` і `WindowState`, перш ніж відкривати, закривати чи редагувати Notepad: ці дії можуть зберегти на диск або видалити незбережені фрагменти редагування.<sup>[[79]](#references)</sup> Потім розберіть копії офлайн за допомогою [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), який створює CSV-файли зі станом вкладок/вікон і, у збірці без мінімального набору функцій, візуалізації фрагментів редагування, у збірці без мінімального набору функцій — візуалізації фрагментів редагування.<sup>[[80]](#references)</sup> Перевірте і відновлений вміст вкладок, і фрагменти редагування: видалений текст може зберігатися в останніх, навіть якщо поточна вкладка здається нешкідливою.<sup>[[79]](#references)</sup>
+Скопіюйте **весь** каталоги `TabState` і `WindowState`, перш ніж відкривати, закривати або редагувати Notepad: ці дії можуть записати на диск або видалити незбережені фрагменти редагування.<sup>[[62]](#references)</sup> Потім розберіть копії офлайн за допомогою [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), який створює CSV-файли для вкладок і стану вікон, а у немінімальній збірці — візуалізації фрагментів редагування.<sup>[[63]](#references)</sup> Перевірте і відновлений вміст вкладок, і фрагменти редагування: видалений текст може зберігатися в останніх, навіть якщо поточна вкладка виглядає безпечною.<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-Перш ніж робити висновки через відсутність даних, перевірте **версію програми Notepad і її налаштування** : збереження стану сеансу можна вимкнути.<sup>[[79]](#references)</sup> У вкладках із форматуванням Markdown поточний вміст зберігається без попередніх незбережених фрагментів після кожного натискання клавіші, тому відтворити редагування неможливо.<sup>[[82]](#references)</sup> Дослідження Notepad 11.2508.38.0 також показало, що вкладки зі збереженими файлами більше не містять попередніх полів `file_content`, хешу та часу останнього запису; не припускайте, що кожна збірка зберігає повний вміст файлу.<sup>[[81]](#references)</sup>
+Перш ніж тлумачити відсутність даних, перевірте **версію та налаштування програми «Блокнот»** : зберігання стану сеансу можна вимкнути.<sup>[[62]](#references)</sup> На вкладках із форматуванням Markdown поточний вміст зберігається без попередніх незбережених фрагментів після кожного натискання клавіші, тому відтворення редагувань недоступне.<sup>[[65]](#references)</sup> Дослідження Notepad 11.2508.38.0 також виявило, що вкладки зі збереженими файлами більше не надають попередні поля `file_content`, хеш і час останнього запису; не припускайте, що кожна збірка зберігає повний вміст збереженого файла.<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (альтернативні потоки даних)
 
@@ -94,7 +109,7 @@ WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D
 Windows зазвичай створює ярлики останніх елементів, коли користувач відкриває елемент або іншим чином отримує до нього доступ:
 
 - Win7–Win10: `%APPDATA%\Microsoft\Windows\Recent\`
-- Office: `%APPDATA%\Microsoft\Office\Recent\`
+- Офіс: `%APPDATA%\Microsoft\Office\Recent\`
 
 Доступ до папки також може створювати посилання на цю папку та пов’язані батьківські папки.
 
@@ -204,17 +219,17 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 - **Хто** надіслав листи (адреса електронної пошти, IP-адреса, поштові сервери, які переспрямували лист)
 - **Коли** було надіслано лист
 
-Крім того, заголовки `References` та `In-Reply-To` можуть містити ідентифікатори повідомлень, що використовуються для об’єднання відповідей в одну розмову.<sup>[[76]](#references)</sup>
+Крім того, заголовки `References` і `In-Reply-To` можуть містити ідентифікатори повідомлень, які використовуються для пов’язування відповідей із розмовою.<sup>[[59]](#references)</sup>
 
 ![Очищення Plug and Play — електронні листи: коли було надіслано лист](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Поштова програма Windows
 
-Ця програма зберігає вміст листів у допоміжних текстових файлах або файлах HTML у таких шляхах, як `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; точна структура пронумерованих папок і файлів може відрізнятися залежно від артефакту.<sup>[[75]](#references)</sup>
+Ця програма зберігає вміст електронної пошти в допоміжних текстових файлах або HTML-файлах за такими шляхами, як `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; точна структура пронумерованих папок і файлів може відрізнятися залежно від артефакту.<sup>[[58]](#references)</sup>
 
-**Метадані** електронних листів і **контакти** зберігаються в **базі даних ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[75]](#references)</sup>
+**Метадані** електронних листів і **контакти** можна знайти в **базі даних ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[58]](#references)</sup>
 
-`store.vol` використовує формат Extensible Storage Engine (ESE). Працюйте з копією та використовуйте аналізатор ESE, наприклад [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); якщо для інструмента потрібне розширення `.edb`, перейменуйте лише копію, і перевірте схему таблиці, перш ніж покладатися на таблицю `Message`.<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol` використовує формат Extensible Storage Engine (ESE). Працюйте з копією та використовуйте парсер ESE, наприклад [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); якщо для роботи інструмента потрібен суфікс `.edb`, перейменуйте лише копію, і перевірте схему таблиці, перш ніж покладатися на таблицю `Message`.<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -228,44 +243,44 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 
 Розташування файлів даних Outlook залежить від версії та типу облікового запису. Microsoft документує такі поширені розташування файлів PST/OST:
 
-- `%USERPROFILE%\Local Settings\Application Data\Microsoft\Outlook` (WinXP)
+- `%USERPROFILE%\Local Settings\Application Data\Microsoft\Outlook` (Windows XP)
 - `%USERPROFILE%\AppData\Local\Microsoft\Outlook`
 
 Шлях реєстру `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` може вказувати на профіль Outlook і пов’язану конфігурацію файлів даних.
 
-Файли PST можуть містити повідомлення, контакти, дані календаря та інші елементи Outlook. Ви можете переглянути копію за допомогою [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[67]](#references)</sup>
+Файли PST можуть містити повідомлення, контакти, дані календаря та інші елементи Outlook. Ви можете перевірити копію за допомогою [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Поштова програма Windows — Microsoft Outlook: файл PST можна відкрити за допомогою інструмента Kernel PST Viewer](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Файли OST Microsoft Outlook
 
-**Файл OST** — це локальний кеш для облікових записів Exchange або Microsoft 365; режим кешованого обміну Exchange не застосовується до облікових записів POP чи IMAP. Період автономної роботи можна налаштувати; зазвичай його значення за замовчуванням становить 12 місяців, тоді як обмеження розміру PST/OST є окремими параметрами, які також можна налаштувати. Щоб переглянути файл OST, можна скористатися [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+**Файл OST** — це локальний кеш для облікових записів Exchange або Microsoft 365; режим кешованого обміну Exchange не застосовується до облікових записів POP чи IMAP. Період автономної роботи можна налаштувати; зазвичай його значення за замовчуванням становить 12 місяців, тоді як обмеження розміру PST/OST є окремими параметрами, які також можна налаштувати. Щоб переглянути файл OST, можна скористатися [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>Отримання вкладень
 
 Втрачені вкладення можна спробувати відновити з таких місць:
 
 - Для застарілих конфігурацій Outlook/IE: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- Для новіших конфігурацій Outlook/IE11: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[65]](#references)</sup>
+- Для новіших конфігурацій Outlook/IE11: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Файли MBOX Thunderbird
 
 **Thunderbird** зберігає дані профілю в `%APPDATA%\Thunderbird\Profiles`; поштові папки зазвичай зберігаються у файлах mbox без розширення в каталогах `Mail` або `ImapMail`, окремих для кожного облікового запису.<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>Ескізи зображень
+## <span class="translation-source-anchor" id="image-thumbnails"></span>Ескізи зображень
 
 - **Windows XP**: ескізи зазвичай зберігалися у файлах `thumbs.db` для кожної папки.
 - **Мережеві папки**: файл `thumbs.db` може й досі створюватися для папки UNC, якщо ввімкнено відповідний режим роботи з ескізами; не слід припускати, що він створюється в кожній версії Windows або за будь-якої політики.
 - **Windows Vista і новіші версії**: системний кеш ескізів централізовано зберігається в `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer` у файлах на кшталт **thumbcache_xxx.db**. [**Thumbsviewer**](https://thumbsviewer.github.io) може обробляти застарілі файли `Thumbs.db`, а [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) може обробляти сучасні бази даних кешу ескізів.<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Відомості про реєстр Windows
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Відомості про реєстр Windows
 
 Реєстр Windows, у якому зберігаються дані конфігурації системи й користувачів, міститься у файлах кущів у таких розташуваннях:
 
 - `%WINDIR%\System32\Config` — для системних кущів, що відповідають різним підрозділам `HKEY_LOCAL_MACHINE`.
 - `%USERPROFILE%\NTUSER.DAT` — для куща `HKEY_CURRENT_USER` користувача.
 - У деяких старіших інсталяціях Windows містяться копії в `%WINDIR%\System32\Config\RegBack\`; у Windows 10 версії 1803 і новіших ця папка не заповнюється автоматично, якщо не ввімкнено періодичне резервне копіювання.<sup>[[34]](#references)[[35]](#references)</sup>
-- У сучасних версіях Windows дані оболонки та реєстрації класів для окремих користувачів також зазвичай зберігаються в `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat`.<sup>[[34]](#references)[[66]](#references)</sup>
+- Дані оболонки та реєстрації класів для кожного користувача також зазвичай зберігаються в `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` у сучасних версіях Windows.<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>Інструменти
 
@@ -282,7 +297,7 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>Час останнього запису
 
-Ключі реєстру мають часову позначку останнього запису; Windows надає її для ключа або будь-якого з його значень, тож значення не обов’язково має власну незалежну часову позначку зміни.<sup>[[69]](#references)</sup>
+Ключі реєстру мають позначку часу останнього запису; Windows надає її для ключа або будь-якого з його записів значень, тож значення не обов’язково має власну незалежну позначку часу зміни.<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ interesting-windows-registry-keys.md
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Нещодавно використані програми Windows
 
-У версіях Windows 10, у яких цей артефакт доступний, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` містить підрозділи для кожної програми з такими полями, як час останнього використання та кількість запусків; в новіших випусках цей артефакт видалено, тому перевірте цільову збірку.<sup>[[64]](#references)</sup>
+У версіях Windows 10, де цей артефакт доступний, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` містить підрозділи для кожної програми з такими полями, як час останнього використання та кількість запусків; у пізніших випусках артефакт видалили, тому перевірте цільову збірку.<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (модератор фонової активності)
 
-У системах, де доступний модератор фонової активності, перевірте `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` або новіший шлях `...\bam\State\UserSettings\{SID}`. Значення індексуються за SID користувача й можуть містити відстежувані шляхи до виконуваних файлів і дані про час запуску у форматі, подібному до FILETIME; наявність цього артефакту залежить від версії, а його слід підтверджувати іншими доказами.<sup>[[63]](#references)</sup>
+У системах, де доступний модератор фонової активності, перевірте `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` або новіший шлях `...\bam\State\UserSettings\{SID}`. Значення індексуються за SID користувача й можуть містити відстежувані шляхи до виконуваних файлів і дані про виконання у форматі, подібному до FILETIME; артефакт залежить від версії, тому його слід підтвердити іншими доказами.<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Prefetch у Windows
 
@@ -387,129 +402,19 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Заплановані завдання
 
-Дані про заплановані завдання можуть міститися в `C:\Windows\System32\Tasks` для сучасних завдань, а для застарілих завдань — у `C:\Windows\Tasks` у файлах `.job`; перевірте формат визначення завдання, відповідний до ОС.<sup>[[73]](#references)[[74]](#references)</sup>
+Свідчення про заплановані завдання можна знайти в `C:\Windows\System32\Tasks` для сучасних завдань і в `C:\Windows\Tasks` у файлах `.job` для застарілих завдань; перевірте формат визначення завдань, відповідний до ОС.<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>Служби
 
-База даних диспетчера керування службами розташована в `SYSTEM\CurrentControlSet\Services` (для автономного куща реєстру SYSTEM перевірте відповідний ключ набору керування); вона містить конфігурацію служб і драйверів, зокрема шляхи до виконуваних файлів і типи запуску.<sup>[[72]](#references)</sup>
+База даних диспетчера керування службами міститься в `SYSTEM\CurrentControlSet\Services` (якщо SYSTEM-вулик автономний, перевірте відповідний розділ control-set); вона містить конфігурацію служб і драйверів, зокрема шляхи до виконуваних файлів і типи запуску.<sup>[[55]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-store"></span>**Microsoft Store**
 
-Відомості про встановлені програми Microsoft Store можуть зберігатися в `\ProgramData\Microsoft\Windows\AppRepository\`, зокрема в базі даних **`StateRepository-Machine.srd`**. Схема й шляхи відрізняються залежно від версії Windows.<sup>[[71]](#references)</sup>
+Установлені програми Windows Store можуть бути представлені в `\ProgramData\Microsoft\Windows\AppRepository\`, зокрема в базі даних **`StateRepository-Machine.srd`**. Схема та шляхи відрізняються залежно від випуску Windows.<sup>[[54]](#references)</sup>
 
 База даних може містити ідентифікатори програм, номери пакетів і відображувані назви. Пропуски в ідентифікаторах самі по собі не є доказом видалення програми; перевірте стан пакетів і реєстру.
 
-Реєстрації пакетів також можуть відображатися в розділі `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft документує версійний підрозділ `Deprovisioned` для видалених попередньо встановлених програм; не припускайте, що підрозділ `Deleted` існує в кожній збірці.<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Події Windows
-
-Залежно від постачальника, події Windows можуть містити:
-
-- Що сталося
-- Позначку часу `TimeCreated`, яку потрібно тлумачити з урахуванням схеми події та часового контексту хоста
-- Залучених користувачів
-- Залучені хости (ім’я хоста, IP-адреса)
-- Активи, до яких здійснювався доступ (файли, папки, принтери або служби).<sup>[[49]](#references)</sup>
-
-До Windows Vista журнали подій зазвичай використовували застарілий двійковий формат у `C:\Windows\System32\config`; у Vista та пізніших версіях використовується формат журналу подій Windows, зазвичай у `C:\Windows\System32\winevt\Logs`, а файли `.evtx` містять дані подій, представлені у форматі XML.<sup>[[46]](#references)[[47]](#references)</sup>
-
-У реєстрі SYSTEM зберігається конфігурація каналів у розділі **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`**, зокрема заданий шлях до файлу та параметри зберігання.<sup>[[47]](#references)</sup>
-
-Їх можна переглядати за допомогою засобу перегляду подій Windows (**`eventvwr.msc`**) або таких інструментів, як [**Event Log Explorer**](https://eventlogxp.com) і [**Провідник Evtx/EvtxECmd**](https://ericzimmerman.github.io/#!index.md).<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Розуміння журналювання подій безпеки Windows
-
-У Vista та пізніших версіях канал Security зазвичай зберігається в `C:\Windows\System32\winevt\Logs\Security.evtx`. Максимальний розмір і політику зберігання можна налаштувати; за циклічного журналювання старіші записи можуть бути перезаписані, коли файл досягне встановленого обмеження. Канал може реєструвати події автентифікації, виходу із системи, привілеїв, політики аудиту та доступу до об’єктів, якщо відповідний аудит увімкнено.<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>Основні ідентифікатори подій автентифікації користувачів:
-
-- **Ідентифікатор події 4624**: успішний вхід облікового запису.<sup>[[50]](#references)</sup>
-- **Ідентифікатор події 4625**: невдалий вхід облікового запису.<sup>[[51]](#references)</sup>
-- **Ідентифікатор події 4634**: сеанс входу завершено.<sup>[[52]](#references)</sup>
-- **Ідентифікатор події 4647**: користувач ініціював вихід із системи.<sup>[[53]](#references)</sup>
-- **Ідентифікатор події 4672**: новому входу призначено спеціальні привілеї; це типово для системних облікових записів і облікових записів адміністраторів, тому саме по собі не є доказом зловмисної діяльності.<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>Типи входу, які зазвичай реєструються в подіях 4624, 4625, 4634 і 4647:
-
-- **Інтерактивний (2)**: інтерактивний вхід до системи на локальному комп’ютері.
-- **Мережевий (3)**: доступ до спільного ресурсу.
-- **Пакетний (4)**: вхід до системи для пакетного процесу.
-- **Служба (5)**: вхід до системи для служби.
-- **Розблокування (7)**: розблокування робочої станції.
-- **NetworkCleartext (8)**: мережевий вхід до системи, під час якого облікові дані передаються пакету автентифікації у відкритому вигляді.
-- **NewCredentials (9)**: вхід до системи з наданими альтернативними обліковими даними для вихідних підключень.
-- **RemoteInteractive (10)**: вхід до системи через віддалений робочий стіл або служби терміналів.
-- **CachedInteractive (11)**: інтерактивний вхід до системи з використанням кешованих облікових даних домену.
-- **CachedRemoteInteractive (12)**: кешований віддалений інтерактивний вхід до системи.
-- **CachedUnlock (13)**: розблокування з використанням кешованих облікових даних.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>Коди стану та підстану для EventID 4625:
-
-- **0xC0000064**: такого користувача не існує.
-- **0xC000006A**: правильне ім’я користувача, але неправильний пароль.
-- **0xC0000234**: обліковий запис заблоковано.
-- **0xC0000072**: обліковий запис вимкнено.
-- **0xC000006F**: вхід до системи поза дозволеним часом.
-- **0xC0000070**: порушення обмеження на робочу станцію.
-- **0xC0000193**: строк дії облікового запису минув.
-- **0xC0000071**: строк дії пароля минув.
-- **0xC0000133**: різниця в часі між клієнтом і сервером надто велика.
-- **0xC0000224**: обліковий запис має змінити пароль.
-- **0xC0000225**: `STATUS_NOT_FOUND`; сам по собі цей код не вказує на системну помилку чи атаку.
-- **0xC000015B**: обліковому запису не надано право на запитаний тип входу до системи.<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>Ідентифікатор події 4616:
-
-- **Зміна часу**: системний час було змінено. Багато подій відображають звичайне коригування часу службою часу, тому перш ніж вважати це втручанням, зіставте дані про того, хто виконав зміну, та джерело часу.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>Ідентифікатори подій 12, 13, 1074, 6005, 6006, 6008 і 6009:
-
-- **Контекст живлення та служб**: подія 12 фіксує запуск ОС, 13 — завершення роботи ОС, 1074 — заплановане завершення роботи або перезапуск, 6008 свідчить про неочікуване завершення роботи, а 6009 фіксує версію Windows під час завантаження. Події 6005 і 6006 відповідно вказують на запуск і зупинку служби журналу подій; самі по собі вони не є доказом запуску та завершення роботи ОС.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>Ідентифікатор події 1102:
-
-- **Видалення журналу**: подія 1102 фіксує очищення журналу аудиту безпеки; дослідіть, хто виконав дію, та пов’язані події, а не робіть висновок про намір лише на підставі цієї події.<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>Ідентифікатори подій для відстеження USB-пристроїв:
-
-- **20001 / 20003**: події встановлення пристрою `UserPnp`, які можуть допомогти встановити факт першого використання або встановлення.
-- **10000 / 10100**: події `DriverFrameworks-UserMode`, що можуть супроводжувати активність пристрою.
-- **Ідентифікатор події 112**: активність `DeviceSetupManager/Admin`, що може містити часові мітки, пов’язані з підключенням пристрою.
-- Постачальник, канал і семантика подій відрізняються залежно від версії Windows; перш ніж інтерпретувати подію, перевірте назву постачальника та дані події.<sup>[[59]](#references)</sup>
-
-Практичні приклади типів входу та пов’язаних із ними облікових даних див. у [детальному посібнику Altered Security](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them).<sup>[[60]](#references)</sup>
-
-Деталі події, зокрема тип входу, стан, підстан, вихідна адреса та поля процесу, надають контекст для події з ідентифікатором 4625; код стану або повторюваний шаблон невдалих спроб — це напрям для розслідування, а не остаточний висновок.<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Відновлення подій Windows
-
-Оскільки журнали подій зазвичай циклічні, записи, перезаписані засобом ведення журналу, можуть бути невідновними. Перш ніж взаємодіяти з активною системою, збережіть криміналістичний образ або робочу копію; використовуйте перевірений аналізатор чи інструмент відновлення даних, як-от **Bulk_extractor** , лише переконавшись, що версія інструмента підтримує цільові дані `.evtx`, і не від’єднуйте систему, що працює, лише заради спроби відновити події.<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Виявлення поширених атак за подіями Windows
-
-Практичний довідник з ідентифікаторів подій див. за наявним посиланням [Red Team Recipe](https://redteamrecipe.com/event-codes/); приклади в ньому слід перевірити за наведеною вище документацією постачальника.
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>Атаки методом перебору
-
-Зіставте повторні невдалі спроби входу з ідентифікатором події 4625 із подальшим успішним входом 4624, типом входу, станом, джерелом і контекстом облікового запису; така послідовність є приводом для розслідування, а не доказом атаки.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>Зміна часу
-
-Подія з ідентифікатором 4616 фіксує зміни системного часу, що може ускладнити аналіз часової шкали; зіставте її з даними служби часу та відомостями про хост.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>Відстеження USB-пристроїв
-
-Ідентифікатори подій USB залежать від постачальника; зіставляйте `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100 і `DeviceSetupManager/Admin` 112 з артефактами SetupAPI та реєстру.<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>Події живлення системи
-
-Використовуйте 12/13/1074/6008/6009 для контексту запуску ОС, завершення роботи, перезапуску й неочікуваного вимкнення живлення; 6005/6006 позначають запуск/зупинку служби журналу подій.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>Видалення журналу
-
-Ідентифікатор події безпеки 1102 фіксує очищення журналу аудиту безпеки; його слід зіставити з обліковим записом і процесом, які відповідальні за це.<sup>[[62]](#references)</sup>
-
-
+Реєстрації пакетів також можуть з’являтися в `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft документує залежний від версії підрозділ `Deprovisioned` для видалених попередньо встановлених програм; не припускайте, що підрозділ `Deleted` існує в кожній збірці.<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
@@ -558,41 +463,24 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [Формат файлу журналу подій](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Розділ реєстру Eventlog](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [Властивість події TimeCreated](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [Подія 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [Подія 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [Подія 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [Подія 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [Подія 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: значення NTSTATUS](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [Подія 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [Усунення несправностей із неочікуваними перезавантаженнями за допомогою системних журналів подій](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [Усунення несправностей із завершенням роботи в процесі](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Комп’ютерна криміналістика USB-накопичувачів у Windows 10](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Чудові типи входу в Windows](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [Огляд журналу подій](https://eventlogxp.com)
-- [62] [Подія 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [Модератор фонової активності](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [Реєстр — RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Швидкий друк припиняє друк вкладень PDF у класичній програмі Outlook](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Файли реєстру Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Переглядач PST Kernel](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Переглядач Kernel OST](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [Не дозволяйте видаленим програмам повертатися під час оновлення](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT: результати тестування FTK і Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [База даних установлених служб](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [Завдання](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [Заплановані завдання завершуються з помилкою «Служба планувальника завдань недоступна»](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Перегляд бази даних Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322: формат повідомлень Інтернету](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Керування функцією Recall для клієнтів Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
-- [79] [Чи справді вікно Блокнота Windows порожнє?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [Стан Блокнота та WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Дослідження артефактів Windows: файли Блокнота](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Підтримка Markdown у Блокноті Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [Модератор фонової активності](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [Реєстр — RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Швидкий друк припиняє друкувати вкладення PDF у класичному Outlook](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Файли реєстру Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Переглядач PST від Kernel](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Переглядач OST від Kernel](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [Не дозволяйте видаленим програмам повертатися під час оновлення](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: результати тестування FTK і Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [База даних установлених служб](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [Завдання](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Заплановані завдання завершуються помилкою «Служба планувальника завдань недоступна»](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Навігація базою даних Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: формат повідомлень в Інтернеті](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Керуйте Recall для клієнтів Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [Чи справді вікно Блокнота Windows порожнє?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Бібліотека стану Блокнота та WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Дослідження артефактів Windows: файли Блокнота](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Підтримка Markdown у Блокноті Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
