@@ -158,19 +158,19 @@ Fertiger Exploit: Das **Metasploit** -Modul `exploit/linux/http/invokeai_rce_cve
 #### <span class="translation-source-anchor" id="mitigations"></span>Schutzmaßnahmen
 
 * Aktualisieren Sie auf **InvokeAI ≥ 5.4.3** – der Patch setzt standardmäßig `scan=True` und führt vor der Deserialisierung einen Malware-Scan durch.<sup>[[2]](#references)</sup>
-* Verwenden Sie beim programmgesteuerten Laden von Checkpoints `torch.load(file, weights_only=True)` oder den neuen Hilfsaufruf [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security).
+* Verwenden Sie für Tensor-State-Dictionaries die dokumentierte API `torch.load(file, weights_only=True)`.<sup>[[26]](#references)</sup> Dies schränkt das Unpickling ein, verhindert jedoch keine Denial-of-Service-Angriffe.<sup>[[4]](#references)</sup>
 * Setzen Sie Zulassungslisten und Signaturen für Modellquellen durch und betreiben Sie den Dienst nach dem Prinzip der geringsten Berechtigungen.
 
 > ⚠️ Denken Sie daran, dass **jedes** Python-Pickle-basierte Format (einschließlich vieler `.pt`-, `.pkl`-, `.ckpt`- und `.pth`-Dateien) grundsätzlich unsicher ist, wenn es aus nicht vertrauenswürdigen Quellen deserialisiert wird.
 
 ---
 
-Beispiel für eine Ad-hoc-Abwehrmaßnahme, falls Sie ältere InvokeAI-Versionen hinter einem Reverse-Proxy weiter betreiben müssen:
+Fügen Sie bei älteren InvokeAI-Versionen hinter einem Reverse-Proxy diese Regeln zum vorhandenen Proxy-Abschnitt für die Modellinstallation hinzu. Nginx verwendet die erste passende Regel. Daher muss die CI-Zulassungsliste vor `deny all` stehen; in umgekehrter Reihenfolge werden auch CI-Clients blockiert.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [PyTorch-Implementierung von Storage `_load_from_bytes`](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [CPython-Pickle-Kompatibilitätszuordnung `find_class`](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [CPython-Importzuordnung `_compat_pickle`](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [PyTorch-API torch.load](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Nginx-HTTP-Zugriffsmodul: Allow-/Deny-Regeln nach dem Prinzip „erste Übereinstimmung“](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
