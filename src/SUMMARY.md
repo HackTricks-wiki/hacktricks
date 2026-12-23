@@ -725,6 +725,7 @@
 - [5985,5986 - Penetrasietoetsing van OMI](network-services-pentesting/5985-5986-pentesting-omi.md)
 - [6000 - Penetrasietoetsing van X11](network-services-pentesting/6000-pentesting-x11.md)
 - [6379 - Penetrasietoetsing van Redis](network-services-pentesting/6379-pentesting-redis.md)
+- [7075,7076,7078 - Penetrasietoetsing Nano Node](network-services-pentesting/7075-7076-7078-pentesting-nano-node.md)
 - [8009 - Penetrasietoetsing van Apache JServ-protokol (AJP)](network-services-pentesting/8009-pentesting-apache-jserv-protocol-ajp.md)
 - [8086 - Penetrasietoetsing van InfluxDB](network-services-pentesting/8086-pentesting-influxdb.md)
 - [8000, 8089 - Penetrasietoetsing van Splunk (8089 - Penetrasietoetsing van Splunkd) / 8000, 8089 - Penetrasietoetsing van Splunk (voorheen “8089 - Penetrasietoetsing van Splunkd”)](network-services-pentesting/8089-splunkd.md) <!-- Original navigation label: [8089 - Pentesting Splunkd]() --> <!-- PR-side label provenance: 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) / 8089 - Pentesting Splunkd / 8000, 8089 - Pentesting Splunk <!-- Preserved base navigation text: 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) <!-- Original navigation label: [8089 - Pentesting Splunkd]() -->
