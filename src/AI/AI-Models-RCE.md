@@ -158,19 +158,19 @@ requests.post(
 #### <span class="translation-source-anchor" id="mitigations"></span>완화 방법
 
 * **InvokeAI ≥ 5.4.3**으로 업그레이드하세요. 패치에서는 기본값을 `scan=True`로 설정하고 역직렬화 전에 악성코드 검사를 수행합니다.<sup>[[2]](#references)</sup>
-* 체크포인트를 프로그래밍 방식으로 로드할 때는 `torch.load(file, weights_only=True)` 또는 새로운 [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security) 헬퍼를 사용하세요.
+* 텐서 상태 딕셔너리의 경우, 문서에 안내된 `torch.load(file, weights_only=True)` API를 사용하세요.<sup>[[26]](#references)</sup> 이렇게 하면 언피클링이 제한되지만 서비스 거부 공격까지 방지되지는 않습니다.<sup>[[4]](#references)</sup>
 * 모델 소스에 대한 허용 목록/서명을 적용하고 최소 권한으로 서비스를 실행하세요.
 
 > ⚠️ **모든** Python pickle 기반 형식(다수의 `.pt`, `.pkl`, `.ckpt`, `.pth` 파일 포함)은 신뢰할 수 없는 소스에서 가져온 경우 역직렬화하기에 본질적으로 안전하지 않다는 점을 기억하세요.
 
 ---
 
-이전 버전의 InvokeAI를 리버스 프록시 뒤에서 계속 실행해야 하는 경우 적용할 수 있는 임시 완화책의 예:
+리버스 프록시를 사용하는 구형 InvokeAI 버전에서는 기존 모델 설치 프록시 위치에 다음 규칙을 추가하세요. Nginx는 처음 일치하는 규칙에서 처리를 멈추므로 CI 허용 목록은 `deny all`보다 앞에 와야 합니다. 순서를 바꾸면 CI 클라이언트도 차단됩니다.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [PyTorch 스토리지 `_load_from_bytes` 구현](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [CPython pickle `find_class` 호환성 매핑](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [CPython `_compat_pickle` 가져오기 매핑](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [PyTorch torch.load API](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Nginx HTTP 액세스 모듈: 첫 번째 일치 허용/거부 규칙](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
