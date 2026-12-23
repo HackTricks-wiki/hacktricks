@@ -128,6 +128,7 @@
     - [ZIP hileleri](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Windows İzleri](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [İlginç Windows Registry Anahtarları](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Windows Olay Günlüğü Analizi (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ Gizlilik
 
 - [Saldırı Amaçlı Gizlilik, Atıf İzini Gizleme ve OPSEC](privacy/README.md)

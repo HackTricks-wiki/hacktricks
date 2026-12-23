@@ -14,6 +14,8 @@ Kitap gezinmesindeki **Dijital Adli Bilişim** bölümünü kullanın veya elini
 | Küçük çökme dökümü | [Minidump çökme raporunu inceleme](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Ağ yakalaması | [PCAP inceleme ve bilgi çıkarma](pcap-inspection/README.md#extract-information) |
 | Zeek günlükleri | [Zeek bağlantı ve DNS günlük analizi](pcap-inspection/README.md#zeek) |
+| Windows dosya sistemi, uygulama veya kayıt defteri kanıtları | [Windows bulgu kataloğu](windows-forensics/README.md#choose-by-evidence-type) |
+| Windows olay günlükleri (EVTX) | [Günlük konumları, görüntüleyiciler ve olay analizi](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Kurtarılmış uygulama veya dosya biçimi artefaktı | [Yazılıma ve dosya türüne özgü inceleme](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>İmaj Oluşturma ve Bağlama

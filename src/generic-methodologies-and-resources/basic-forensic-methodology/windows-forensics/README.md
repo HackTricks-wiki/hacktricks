@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Kanıt türüne göre seçin
+
+EVTX dosyaları ve olay kimliği yorumlaması için [Windows olay günlüklerinin analizine](windows-event-logs.md#log-locations-and-viewers) bakın. Diğer Windows kanıtları için aşağıdan bir yapıt ailesi seçin.
+
+| Kanıt veya görev | Buradan başlayın |
+| --- | --- |
+| Bildirimler, Zaman Çizelgesi, Recall veya Not Defteri durumu | [Uygulama etkinliği yapıtları](#generic-windows-artifacts) |
+| Silinen dosyalar, gölge kopyalar veya Office kurtarma | [Dosya yedekleri](#file-backups) |
+| Son kullanılan belgeler ve Jump List'ler | [Shell öğeleri](#shell-items) |
+| Çıkarılabilir aygıt geçmişi | [USB yapıtları ve SetupAPI](#use-of-windows-usbs) |
+| E-posta depoları ve ekleri | [E-posta yapıtları](#emails) |
+| Küçük resim veritabanları | [Görüntü küçük resimleri](#image-thumbnails) |
+| Kayıt defteri kovanı analizi | [Kovan konumları, araçlar ve zaman damgaları](#windows-registry-information) |
+| Yürütme ve uygulama envanteri | [Yürütülen programlar](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Genel Windows Kalıntıları
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Windows 10 Bildirimleri
@@ -16,28 +31,28 @@ Veritabanı `\Users\<username>\AppData\Local\ConnectedDevicesPlatform\<id>\Activ
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Windows Recall anlık görüntüleri (Copilot+ bilgisayarları)
 
-Recall, desteklenen Windows 11 Copilot+ bilgisayarlarında isteğe bağlıdır. Güncel derlemelerde anlık görüntüler ve dizinleri, Windows Hello'ya ve bir VBS güvenli bölgesine bağlı anahtarlarla şifrelenir. Çevrimdışı bir mağaza kopyasını düz metin SQLite veritabanı olarak değerlendirmeyin; 2024 önizlemesiyle yayımlanan tasarımın erişim özellikleri farklıdır.<sup>[[77]](#references)</sup>
+Recall, desteklenen Windows 11 Copilot+ bilgisayarlarında isteğe bağlıdır. Güncel derlemelerde anlık görüntüler ve dizinleri, Windows Hello'ya ve bir VBS güvenli bölgesine bağlı anahtarlarla şifrelenir. Mağazanın çevrimdışı bir kopyasını düz metin SQLite veritabanı olarak değerlendirmeyin; 2024 önizlemesiyle yayımlanan tasarımın erişim özellikleri farklıdır.<sup>[[60]](#references)</sup>
 
-**Etkin ve açık bir Recall oturumunda**, aynı kullanıcıya ait `AIXHost.exe` işleme süreci farklı bir erişim yüzeyidir. TotalRecall Reloaded kavram kanıtlama aracı, bu sürece bir DLL enjekte eder ve Recall COM arayüzlerini çağırır. Tüm geçmişin çıkarılması için kullanıcının yine de Windows Hello ile kimlik doğrulaması yapması gerekir; bu, çevrimdışı şifre çözme veya Hello'yu atlatma yöntemi değildir. Araştırmacı aracı Windows 11 ARM64 üzerinde belgelediğinden, araca güvenmeden önce hedef derlemeyle uyumluluğunu doğrulayın.<sup>[[78]](#references)[[77]](#references)</sup>
+**Etkin ve açık bir Recall oturumunda**, aynı kullanıcıya ait `AIXHost.exe` işleme süreci farklı bir erişim yüzeyidir. TotalRecall Reloaded kavram kanıtlama aracı, bu sürece bir DLL enjekte eder ve Recall COM arayüzlerini çağırır. Tüm geçmişin çıkarılması için kullanıcının yine de Windows Hello ile kimlik doğrulaması yapması gerekir; bu, çevrimdışı şifre çözme veya Hello'yu atlatma yöntemi değildir. Araştırmacı aracı Windows 11 ARM64 üzerinde belgeledi; bu nedenle araca güvenmeden önce hedef derlemeyle uyumluluğunu doğrulayın.<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth`, Hello olmadan en son yakalamanın büyük boyutlu bir görüntüsünü istemek için `GetRecentCaptureThumbnail` kullanır. Yetkilendirmeden sonra `--wait`; ekran görüntülerini, OCR metnini ve uygulama ile pencere bağlamı dâhil her yakalamaya ait meta verileri çıkarabilir. Çıktı, zaman damgalı bir `extraction_*` dizinine yazılır. Bunlar kavram kanıtlama aracına dayanan ve derlemeye göre değişebilen bulgulardır; Recall'ın etkin olduğunu veya her ekranın yakalandığını garanti etmez.<sup>[[78]](#references)</sup>
+`--preauth`, Hello olmadan en son yakalamanın büyük boyutlu bir görüntüsünü istemek için `GetRecentCaptureThumbnail` kullanır. Yetkilendirmeden sonra `--wait`; ekran görüntülerini, OCR metnini ve uygulama ile pencere bağlamı dâhil her yakalamaya ait meta verileri çıkarabilir. Çıktı, zaman damgalı bir `extraction_*` dizinine yazılır. Bunlar kavram kanıtına dayalı, derlemeye bağlı bulgulardır; Recall özelliğinin etkin olduğunu veya her ekranın yakalandığını garanti etmez.<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Windows 11 Not Defteri oturum durumu (kaydedilmemiş metin)
 
-Sekme/oturum geri yüklemesi etkin olan Windows 11 derlemelerinde, paketlenmiş Not Defteri kullanıcı başına durumu `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\` konumunda tutar. `TabState\{GUID}.bin`, kaydedilmemiş bir sekmedeki metni veya dosyaya bağlı bir sekmede kaydedilmemiş düzenlemeleri içerebilir; bu metin kaydedilen dosyada bulunmasa bile. `WindowState`, açık sekmelerin sırasını ve etkin sekmeyi belirler. Bu, durum dosyalarını not defteri notları, betikler ve yanlışlıkla yapıştırılmış sırlar için erişim sonrası kullanışlı bir kaynak hâline getirir; önceki [Not Defteri bellek dökümünden veri çıkarma](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) yöntemiyle aynı değildir.<sup>[[79]](#references)</sup>
+Sekme/oturum geri yüklemesi etkin olan Windows 11 derlemelerinde, paketlenmiş Not Defteri kullanıcı başına durumu `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\` konumunda tutar. `TabState\{GUID}.bin`, kaydedilmemiş bir sekmedeki metni veya dosyaya bağlı bir sekmede kaydedilmemiş düzenlemeleri içerebilir; bu metin kaydedilen dosyada bulunmasa bile. `WindowState`, açık sekmelerin sırasını ve etkin sekmeyi belirler. Bu nedenle durum dosyaları, erişim sağlandıktan sonra taslak notları, betikleri ve yanlışlıkla yapıştırılmış gizli bilgileri bulmak için yararlı bir kaynaktır; eski [Not Defteri bellek dökümünden veri çıkarma](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) yöntemiyle aynı şey değildir.<sup>[[62]](#references)</sup>
 
-Not Defteri'ni açmadan, kapatmadan veya düzenlemeden önce `TabState` ve `WindowState` dizinlerinin **tamamını** kopyalayın: bu işlemler kaydedilmemiş düzenleme parçalarını diske yazabilir veya kaldırabilir.<sup>[[79]](#references)</sup> Ardından kopyaları çevrimdışı olarak [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library) ile ayrıştırın. Bu araç sekme/pencere durumu için CSV, minimal olmayan derlemesinde ise düzenleme parçalarının görselleştirmelerini oluşturur ve düzenleme parçalarının görselleştirmelerini oluşturur.<sup>[[80]](#references)</sup> Hem kurtarılan sekme içeriğini hem de düzenleme parçalarını inceleyin: geçerli sekme zararsız görünürken silinmiş metin bu parçalarda kalabilir.<sup>[[79]](#references)</sup>
+Notepad'i açmadan, kapatmadan veya düzenlemeden önce `TabState` ve `WindowState` dizinlerinin **tamamını** kopyalayın: bu işlemler kaydedilmemiş düzenleme parçalarını diske yazabilir veya silebilir.<sup>[[62]](#references)</sup> Ardından kopyaları [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library) ile çevrimdışı olarak ayrıştırın; araç sekmeler ve pencere durumu için CSV dosyaları, ayrıca, minimal olmayan derlemesinde düzenleme parçalarının görselleştirmelerini oluşturur.<sup>[[63]](#references)</sup> Kurtarılan sekme içeriğini ve düzenleme parçalarını birlikte inceleyin: geçerli sekme zararsız görünürken silinmiş metin düzenleme parçalarında kalabilir.<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-Yokluğu yorumlamadan önce Not Defteri'nin **uygulama sürümünü ve ayarlarını** kontrol edin: oturum durumu depolaması devre dışı bırakılmış olabilir.<sup>[[79]](#references)</sup> Markdown biçimindeki sekmelerde geçerli içerik, önceki tuş vuruşlarıyla kaydedilmemiş parçalar olmadan saklanır; bu nedenle düzenleme geçmişini yeniden oynatmak mümkün değildir.<sup>[[82]](#references)</sup> Not Defteri 11.2508.38.0 sürümü üzerine yapılan araştırmada, kaydedilmiş dosya sekmelerinin artık önceki `file_content`, karma ve son yazma alanlarını sunmadığı da bulundu; her derlemenin kaydedilmiş dosyanın tamamını koruduğunu varsaymayın.<sup>[[81]](#references)</sup>
+Yokluğu yorumlamadan önce Not Defteri **uygulama sürümünü ve ayarlarını** kontrol edin: oturum durumu depolaması devre dışı bırakılmış olabilir.<sup>[[62]](#references)</sup> Markdown biçimli sekmelerde mevcut içerik, önceki her tuş vuruşunda kaydedilmeyen parçalar olmadan saklanır; bu nedenle düzenleme tekrar oynatımı kullanılamaz.<sup>[[65]](#references)</sup> Not Defteri 11.2508.38.0 üzerinde yapılan araştırmalar, kaydedilmiş dosya sekmelerinin artık önceki `file_content`, karma ve son yazma alanlarını göstermediğini de ortaya koydu; her yapının kaydedilmiş dosyanın tamamını sakladığını varsaymayın.<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (Alternatif Veri Akışları)
 
@@ -171,7 +186,7 @@ Vista ve sonraki sürümlerde, cihaz yükleme etkinlikleri için `C:\Windows\inf
 
 ![Kayıt Defteri Bilgileri - setupapi: USB bağlantısının ne zaman gerçekleştiğine ilişkin zaman damgalarını almak için C: Windows inf setupapi.dev.log dosyasını kontrol edin (Section start ifadesini arayın)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
-### USB Detective
+### <span class="translation-source-anchor" id="usb-detective"></span>USB Dedektifi
 
 [**USBDetective**](https://usbdetective.com), bir imaja bağlanmış USB cihazları hakkında bilgi edinmek için kullanılabilir.<sup>[[18]](#references)</sup>
 
@@ -204,17 +219,17 @@ E-postalar **2 ilgi çekici bölüm içerir: başlıklar ve e-posta içeriği** 
 - E-postaları **kimin** gönderdiği (e-posta adresi, IP, e-postayı yönlendiren posta sunucuları)
 - **E-postanın gönderildiği** zaman
 
-Ayrıca `References` ve `In-Reply-To` başlıkları, yanıtları bir konuşmayla ilişkilendirmek için kullanılan ileti kimliklerini içerebilir.<sup>[[76]](#references)</sup>
+Ayrıca, `References` ve `In-Reply-To` başlıkları, yanıtları bir konuşmayla ilişkilendirmek için kullanılan ileti kimliklerini içerebilir.<sup>[[59]](#references)</sup>
 
 ![Tak ve Çalıştır Temizliği - E-postalar: E-posta ne zaman gönderildi](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Windows Posta Uygulaması
 
-Bu uygulama, e-posta içeriğini `\Users\<username>\AppData\Local\Comms\Unistore\data\3\` gibi yollardaki yardımcı metin veya HTML dosyalarına kaydeder; numaralandırılmış klasör ve dosya düzeni, bulguya göre değişebilir.<sup>[[75]](#references)</sup>
+Bu uygulama, e-posta içeriğini `\Users\<username>\AppData\Local\Comms\Unistore\data\3\` gibi yollardaki yardımcı metin veya HTML dosyalarına kaydeder; numaralandırılmış klasör ve dosya düzeni, esere göre değişiklik gösterebilir.<sup>[[58]](#references)</sup>
 
-E-postaların **meta verileri** ve **kişiler** , **ESE veritabanında** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol` bulunabilir.<sup>[[75]](#references)</sup>
+E-postaların **meta verileri** ve **kişiler** , **ESE veritabanında** bulunabilir`\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[58]](#references)</sup>
 
-`store.vol`, Extensible Storage Engine (ESE) biçimini kullanır. Bir kopya üzerinde çalışın ve [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) gibi bir ESE ayrıştırıcısı kullanın; bir araç `.edb` uzantısı gerektiriyorsa yalnızca kopyanın adını değiştirin, ve `Message` tablosuna güvenmeden önce tablo şemasını doğrulayın.<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol`, Extensible Storage Engine (ESE) biçimini kullanır. Bir kopya üzerinde çalışın ve [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) gibi bir ESE ayrıştırıcısı kullanın; bir araç `.edb` uzantısı gerektiriyorsa yalnızca kopyanın adını değiştirin, ve `Message` tablosuna güvenmeden önce tablo şemasını doğrulayın.<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ Outlook veri dosyalarının konumları sürüme ve hesap türüne göre değişi
 
 `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` kayıt defteri yolu, Outlook profilini ve ilişkili veri dosyası yapılandırmasını gösterebilir.
 
-PST dosyaları iletiler, kişiler, takvim verileri ve diğer Outlook öğelerini içerebilir. Bir kopyayı [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html) ile inceleyebilirsiniz.<sup>[[25]](#references)[[67]](#references)</sup>
+PST dosyaları iletiler, kişiler, takvim verileri ve diğer Outlook öğelerini içerebilir. Bir kopyayı [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html) ile inceleyebilirsiniz.<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Windows Posta Uygulaması - Microsoft Outlook: PST dosyasını Kernel PST Viewer aracıyla açabilirsiniz](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Microsoft Outlook OST Dosyaları
 
-Bir **OST dosyası** , Exchange veya Microsoft 365 hesapları için yerel bir önbellektir; Önbelleğe Alınmış Exchange Modu POP veya IMAP hesapları için geçerli değildir. Çevrimdışı dönem yapılandırılabilir ve varsayılan olarak genellikle 12 aydır; PST/OST boyut sınırları ise ayrı yapılandırılabilir ayarlardır. Bir OST dosyasını görüntülemek için [**Kernel OST görüntüleyici**](https://www.nucleustechnologies.com/ost-viewer.html) kullanılabilir.<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+Bir **OST dosyası** , Exchange veya Microsoft 365 hesapları için yerel bir önbellektir; Önbelleğe Alınmış Exchange Modu POP veya IMAP hesapları için geçerli değildir. Çevrimdışı dönem yapılandırılabilir ve varsayılan olarak genellikle 12 aydır; PST/OST boyut sınırları ise ayrı yapılandırılabilir ayarlardır. Bir OST dosyasını görüntülemek için [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html) kullanılabilir.<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>Ekleri Alma
 
 Kaybolan ekler şu konumlardan kurtarılabilir:
 
 - Eski Outlook/IE yapılandırmaları için: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- Daha yeni Outlook/IE11 yapılandırmaları için: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[65]](#references)</sup>
+- Daha yeni Outlook/IE11 yapılandırmaları için: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Thunderbird MBOX Dosyaları
 
 **Thunderbird** , profil verilerini `%APPDATA%\Thunderbird\Profiles` konumunda saklar; posta klasörleri genellikle hesaba özgü `Mail` veya `ImapMail` dizinlerinde uzantısız mbox dosyaları kullanır.<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>Görüntü Küçük Resimleri
+## <span class="translation-source-anchor" id="image-thumbnails"></span>Görüntü Küçük Resimleri
 
 - **Windows XP**: Küçük resim önizlemeleri genellikle her klasöre ait `thumbs.db` dosyalarında saklanırdı.
 - **Ağ klasörleri**: İlgili küçük resim davranışı etkinleştirildiğinde, bir UNC klasörü için yine de `thumbs.db` dosyası oluşturulabilir; her Windows sürümünün veya ilkenin böyle bir dosya oluşturduğunu varsaymayın.
 - **Windows Vista ve sonrası**: Sistemin küçük resim önbelleği, **thumbcache_xxx.db** gibi dosyalarla birlikte `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer` konumunda merkezi olarak tutulur. [**Thumbsviewer**](https://thumbsviewer.github.io), eski `Thumbs.db` dosyalarını ayrıştırabilir; [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) ise modern küçük resim önbelleği veritabanlarını ayrıştırabilir.<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Windows Kayıt Defteri Bilgileri
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Windows Kayıt Defteri Bilgileri
 
 Sistem ve kullanıcı yapılandırma verilerini saklayan Windows Kayıt Defteri, şu konumlardaki kovan dosyalarında bulunur:
 
 - Makine kovanları için `%WINDIR%\System32\Config`; bu kovanlar çeşitli `HKEY_LOCAL_MACHINE` alt anahtarlarını destekler.
 - Kullanıcının `HKEY_CURRENT_USER` kovanı için `%USERPROFILE%\NTUSER.DAT`.
 - Bazı eski Windows kurulumlarında `%WINDIR%\System32\Config\RegBack\` konumunda kopyalar bulunur; Windows 10 sürüm 1803 ve sonrasında, düzenli yedekleme etkinleştirilmediği sürece bu dizin otomatik olarak doldurulmaz.<sup>[[34]](#references)[[35]](#references)</sup>
-- Kullanıcıya özgü kabuk ve sınıf kaydı verileri, modern Windows'ta genellikle `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` konumunda da saklanır.<sup>[[34]](#references)[[66]](#references)</sup>
+- Kullanıcı başına kabuk ve sınıf kaydı verileri, modern Windows'ta genellikle `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` konumunda da depolanır.<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>Araçlar
 
@@ -282,7 +297,7 @@ Silinmiş kovan hücreleri, alanları yeniden kullanılana kadar kalabilir; anca
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>Son Yazma Zamanı
 
-Kayıt defteri anahtarlarında son yazma zaman damgası bulunur; Windows bunu anahtar veya anahtarın değer girdilerinden herhangi biri için gösterir. Dolayısıyla bir değerin kendine ait bağımsız bir değiştirilme zaman damgası olması gerekmez.<sup>[[69]](#references)</sup>
+Kayıt defteri anahtarlarında son yazılma zaman damgası bulunur; Windows bunu anahtar veya değer girdilerinden herhangi biri için sunar. Bu nedenle bir değerin kendine ait, bağımsız bir değiştirilme zaman damgası olması şart değildir.<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,13 +320,13 @@ Yaygın Windows işlemleriyle ilgili mevcut [gönderi](https://jonahacks.medium.
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Windows Son Kullanılan Uygulamalar
 
-Bu özellik, kullanılabildiği Windows 10 sürümlerinde `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` uygulama başına alt anahtarlar içerir. Bu anahtarlarda son kullanım zamanı ve başlatma sayısı gibi alanlar bulunabilir. Bu veri öğesi sonraki sürümlerde kaldırılmıştır; bu nedenle hedef yapıyı doğrulayın.<sup>[[64]](#references)</sup>
+Bunu sunan Windows 10 sürümlerinde `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps`, son kullanım zamanı ve başlatma sayısı gibi alanlar içeren uygulama başına alt anahtarlar barındırır; bu artefakt sonraki sürümlerden kaldırılmıştır, bu nedenle hedef derlemeyi doğrulayın.<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (Arka Plan Etkinliği Yöneticisi)
 
-Arka Plan Etkinliği Yöneticisinin bulunduğu sistemlerde `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` veya daha yeni olan `...\bam\State\UserSettings\{SID}` yolunu inceleyin. Değerler kullanıcı SID'sine göre anahtarlanır ve izlenen çalıştırılabilir dosya yollarını ve FILETIME benzeri yürütme verilerini içerebilir. Bu veri öğesi sürüme bağlıdır ve diğer kanıtlarla doğrulanmalıdır.<sup>[[63]](#references)</sup>
+Arka Plan Etkinliği Yöneticisinin bulunduğu sistemlerde `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` veya daha yeni olan `...\bam\State\UserSettings\{SID}` yolunu inceleyin. Değerler kullanıcı SID'sine göre anahtarlanır ve izlenen yürütülebilir dosya yolları ile FILETIME benzeri yürütme verileri içerebilir; artefakt sürüme bağlıdır ve diğer kanıtlarla doğrulanmalıdır.<sup>[[46]](#references)</sup>
 
-### Windows Prefetch
+### <span class="translation-source-anchor" id="windows-prefetch"></span>Windows Ön Getirme
 
 Prefetch, programların daha hızlı başlatılabilmesi için kaynakları ve başlatma meta verilerini önbelleğe alır.
 
@@ -327,7 +342,7 @@ Bu dosyaları incelemek için dizin ayrıştırmayı, CSV/HTML çıktısını ve
 
 ![BAM (Arka Plan Etkinliği Yöneticisi) - Windows Prefetch: PECmd.exe -d C: Users student Desktop Prefetch --html "C: Users student Desktop out folder"](<../../../images/image (315).png>)
 
-### Superprefetch
+### <span class="translation-source-anchor" id="superprefetch"></span>Süper Ön Getirme
 
 **Superfetch/SysMain** , yüklemeyi iyileştirmek için geçmiş kullanım kalıplarından yararlanarak Prefetch'i tamamlar. Bu dosyaları oluşturan sistemlerde veritabanı dosyaları genellikle `C:\Windows\Prefetch\Ag*.db` konumunda bulunur; biçim ve dosyaların varlığı Windows sürümüne bağlıdır.<sup>[[41]](#references)</sup>
 
@@ -387,129 +402,19 @@ Dosyayı ayrıştırmak için [**RecentFileCacheParser**](https://github.com/Eri
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Zamanlanmış görevler
 
-Zamanlanmış görevlere ilişkin kanıtlar, modern görevler için `C:\Windows\System32\Tasks` konumunda; eski görevler içinse `C:\Windows\Tasks` konumundaki `.job` dosyalarında bulunabilir. İşletim sistemine uygun görev tanımı biçimini inceleyin.<sup>[[73]](#references)[[74]](#references)</sup>
+Zamanlanmış görevlerin kanıtları, modern görevler için `C:\Windows\System32\Tasks` konumunda; eski görevler içinse `C:\Windows\Tasks` konumunda `.job` dosyaları olarak bulunabilir. İşletim sistemine uygun görev tanımı biçimini inceleyin.<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>Hizmetler
 
-Hizmet Denetim Yöneticisi veritabanı `SYSTEM\CurrentControlSet\Services` altında bulunur (çevrimdışı bir SYSTEM hive dosyası için ilgili denetim kümesi anahtarını inceleyin); çalıştırılabilir dosya yolları ve başlatma türleri gibi hizmet ve sürücü yapılandırmalarını içerir.<sup>[[72]](#references)</sup>
+Hizmet Denetim Yöneticisi veritabanı `SYSTEM\CurrentControlSet\Services` konumundadır (çevrimdışı bir SYSTEM hive için ilgili control-set anahtarını inceleyin); veritabanı, yürütülebilir dosya yolları ve başlatma türleri gibi hizmet ve sürücü yapılandırmalarını içerir.<sup>[[55]](#references)</sup>
 
 ### **Windows Store**
 
-Yüklü Windows Store uygulamalarının kayıtları `\ProgramData\Microsoft\Windows\AppRepository\` altında bulunabilir; bunlara **`StateRepository-Machine.srd`** veritabanı da dahildir. Şema ve yollar Windows sürümüne göre değişir.<sup>[[71]](#references)</sup>
+Yüklü Windows Store uygulamaları, `\ProgramData\Microsoft\Windows\AppRepository\` konumunda, **`StateRepository-Machine.srd`** veritabanı da dahil olmak üzere bulunabilir. Şema ve yollar, Windows sürümüne göre değişir.<sup>[[54]](#references)</sup>
 
 Veritabanında uygulama tanımlayıcıları, paket numaraları ve görünen adlar bulunabilir. Tanımlayıcılardaki boşluklar tek başına bir uygulamanın kaldırıldığını kanıtlamaz; paket ve kayıt defteri durumunu doğrulayıcı olarak inceleyin.
 
-Paket kayıtları `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` altında da görünebilir. Microsoft, kaldırılan önceden sağlanan uygulamalar için sürüme özgü bir `Deprovisioned` alt anahtarını belgeliyor; her derlemede bir `Deleted` alt anahtarının bulunduğunu varsaymayın.<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Windows olayları
-
-Sağlayıcıya bağlı olarak Windows olayları şunları içerebilir:
-
-- Ne oldu
-- Olay şeması ve ana bilgisayarın saat bağlamıyla birlikte yorumlanması gereken bir `TimeCreated` zaman damgası
-- Dahil olan kullanıcılar
-- Dahil olan ana bilgisayarlar (ana bilgisayar adı, IP)
-- Erişilen varlıklar (dosyalar, klasörler, yazıcılar veya hizmetler).<sup>[[49]](#references)</sup>
-
-Windows Vista'dan önce olay günlükleri genellikle `C:\Windows\System32\config` altındaki eski ikili biçimi kullanıyordu; Vista ve sonraki sürümlerde normalde `C:\Windows\System32\winevt\Logs` altında bulunan Windows Olay Günlüğü biçimi kullanılır ve `.evtx` dosyaları XML olarak sunulan olay verilerini içerir.<sup>[[46]](#references)[[47]](#references)</sup>
-
-SYSTEM kayıt defteri, yapılandırılmış dosya yolu ve saklama ayarları da dahil olmak üzere kanal yapılandırmasını **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`** altında saklar.<sup>[[47]](#references)</sup>
-
-Bu günlükler Windows Olay Görüntüleyicisi (**`eventvwr.msc`**) veya [**Event Log Explorer**](https://eventlogxp.com) gibi araçlarla ve [**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md) ile görüntülenebilir.<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Windows Güvenlik Olay Günlüğünü Anlama
-
-Vista ve sonraki sürümlerde Güvenlik kanalı genellikle `C:\Windows\System32\winevt\Logs\Security.evtx` konumunda saklanır. Maksimum boyutu ve saklama ilkesi yapılandırılabilir; dairesel günlük kaydı etkin olduğunda dosya sınırına ulaştığında eski kayıtların üzerine yazılabilir. İlgili denetim etkinleştirildiğinde kanal; kimlik doğrulama, oturum kapatma, ayrıcalık, denetim ilkesi ve nesne erişimi olaylarını kaydedebilir.<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>Kullanıcı Kimlik Doğrulaması için Önemli Olay Kimlikleri:
-
-- **Olay Kimliği 4624**: Hesapta başarılı oturum açma.<sup>[[50]](#references)</sup>
-- **Olay Kimliği 4625**: Hesapta başarısız oturum açma.<sup>[[51]](#references)</sup>
-- **Olay Kimliği 4634**: Oturum açma oturumu sonlandırıldı.<sup>[[52]](#references)</sup>
-- **Olay Kimliği 4647**: Kullanıcı oturumu kapatma işlemini başlattı.<sup>[[53]](#references)</sup>
-- **Olay Kimliği 4672**: Yeni bir oturum açmaya özel ayrıcalıklar atandı; bu, sistem ve yönetici hesaplarında yaygındır, dolayısıyla tek başına kötü amaçlı etkinliğin kanıtı değildir.<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>4624, 4625, 4634 ve 4647 olaylarında yaygın olarak kaydedilen oturum açma türleri:
-
-- **Etkileşimli (2)**: Yerel bilgisayarda etkileşimli oturum açma.
-- **Ağ (3)**: Paylaşılan bir kaynağa erişim.
-- **Toplu İş (4)**: Toplu iş işlemi için oturum açma.
-- **Hizmet (5)**: Hizmet oturumu açma.
-- **Kilit Açma (7)**: İş istasyonunun kilidini açma.
-- **NetworkCleartext (8)**: Kimlik bilgilerini kimlik doğrulama paketine açık metin olarak sağlayan ağ oturumu açma.
-- **NewCredentials (9)**: Giden bağlantılar için sağlanan alternatif kimlik bilgilerini kullanan oturum açma.
-- **RemoteInteractive (10)**: Uzak Masaüstü veya Terminal Hizmetleri oturumu açma.
-- **CachedInteractive (11)**: Önbelleğe alınmış etki alanı kimlik bilgileriyle etkileşimli oturum açma.
-- **CachedRemoteInteractive (12)**: Önbelleğe alınmış uzak etkileşimli oturum açma.
-- **CachedUnlock (13)**: Önbelleğe alınmış kimlik bilgileriyle kilit açma.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>4625 Olayı için Durum ve Alt Durum Kodları:
-
-- **0xC0000064**: Böyle bir kullanıcı yok.
-- **0xC000006A**: Kullanıcı adı doğru, parola yanlış.
-- **0xC0000234**: Hesap kilitlendi.
-- **0xC0000072**: Hesap devre dışı bırakıldı.
-- **0xC000006F**: İzin verilen saatlerin dışında oturum açma.
-- **0xC0000070**: İş istasyonu kısıtlaması ihlali.
-- **0xC0000193**: Hesabın süresi doldu.
-- **0xC0000071**: Parolanın süresi doldu.
-- **0xC0000133**: İstemci ile sunucu arasındaki saat farkı çok büyük.
-- **0xC0000224**: Hesabın parolasını değiştirmesi gerekiyor.
-- **0xC0000225**: `STATUS_NOT_FOUND`; yalnızca bu kod, bir sistem hatasını veya saldırıyı tanımlamaz.
-- **0xC000015B**: İstenen oturum açma türü için hesaba izin verilmemiş.<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>Olay Kimliği 4616:
-
-- **Saat Değişikliği**: Sistem saati değiştirildi. Birçok olay rutin saat hizmeti düzeltmelerini yansıtır; bu nedenle değişikliği kurcalama olarak değerlendirmeden önce işlemi gerçekleştiren kullanıcıyı ve saat kaynağını ilişkilendirin.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>Olay Kimlikleri 12, 13, 1074, 6005, 6006, 6008 ve 6009:
-
-- **Güç ve hizmet bağlamı**: 12 numaralı olay işletim sisteminin başlatıldığını, 13 işletim sisteminin kapatıldığını, 1074 planlı bir kapatma veya yeniden başlatmayı, 6008 beklenmeyen bir kapatmayı kaydeder; 6009 ise önyükleme sırasında Windows sürümünü kaydeder. 6005 ve 6006 numaralı olaylar, Olay Günlüğü hizmetinin sırasıyla başlatıldığını ve durdurulduğunu gösterir; bunlar tek başlarına işletim sisteminin başlatıldığının ve kapatıldığının kanıtı değildir.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>Olay Kimliği 1102:
-
-- **Günlük Silme**: 1102 numaralı olay, Güvenlik denetim günlüğünün temizlendiğini kaydeder; yalnızca bu olaya bakarak niyet varsaymak yerine işlemi gerçekleştiren kullanıcıyı ve çevresindeki olayları araştırın.<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>USB Aygıtı İzleme için Olay Kimlikleri:
-
-- **20001 / 20003**: İlk kullanım veya yükleme etkinliğinin belirlenmesine yardımcı olabilecek `UserPnp` aygıt yükleme olayları.
-- **10000 / 10100**: Aygıt etkinliğine eşlik edebilecek `DriverFrameworks-UserMode` olayları.
-- **Olay Kimliği 112**: Aygıtın takılmasıyla ilgili zaman damgaları sağlayabilen `DeviceSetupManager/Admin` etkinliği.
-- Sağlayıcı, kanal ve olay anlamları Windows sürümüne göre değişir; anlam yüklemeden önce sağlayıcı adını ve olay yükünü inceleyin.<sup>[[59]](#references)</sup>
-
-Oturum açma türleri ve bunlarla ilişkili kimlik bilgisi verilerine ilişkin uygulamalı örnekler için [Altered Security'nin ayrıntılı kılavuzuna](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them) bakın.<sup>[[60]](#references)</sup>
-
-Oturum açma türü, durum, alt durum, kaynak adresi ve işlem alanları dâhil etkinlik ayrıntıları, 4625 Etkinlik Kimliği için bağlam sağlar; bir durum kodu veya tekrarlanan başarısızlık örüntüsü, bir araştırma ipucudur, sonuç değildir.<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Windows Etkinliklerini Kurtarma
-
-Etkinlik günlükleri genellikle döngüsel olduğundan, günlükleyici tarafından üzerine yazılan kayıtlar kurtarılamayabilir. Canlı bir sistemle etkileşime geçmeden önce adli imajı veya çalışma kopyasını koruyun; araç sürümünün hedef `.evtx` verilerini desteklediğini doğruladıktan sonra, yalnızca **Bulk_extractor** gibi doğrulanmış bir ayrıştırıcı veya veri kurtarma aracı kullanın, ve yalnızca etkinlikleri kurtarmaya çalışmak için çalışan bir sistemin fişini çekmeyin.<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Windows Etkinlikleriyle Yaygın Saldırıları Belirleme
-
-Pratik bir etkinlik kimliği başvuru kaynağı için mevcut [Red Team Recipe](https://redteamrecipe.com/event-codes/) bağlantısına bakın ve örneklerini yukarıdaki sağlayıcı belgelerine göre doğrulayın.
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>Kaba Kuvvet Saldırıları
-
-Tekrarlanan 4625 Etkinlik Kimliği başarısızlıklarını, daha sonra gerçekleşen 4624 başarılı oturum açma, oturum açma türü, durum, kaynak ve hesap bağlamıyla ilişkilendirin; bu sıralama, bir saldırının kanıtı değil, araştırma için bir göstergedir.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>Saat Değişikliği
-
-4616 Etkinlik Kimliği sistem saati değişikliklerini kaydeder; bu değişiklikler zaman çizelgesi analizini zorlaştırabilir. Zaman hizmeti ve ana bilgisayar kanıtlarıyla karşılaştırın.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>USB Aygıtı İzleme
-
-USB etkinlik kimlikleri sağlayıcıya özgüdür; `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100 ve `DeviceSetupManager/Admin` 112 kayıtlarını SetupAPI ve kayıt defteri bulgularıyla ilişkilendirin.<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>Sistem Güç Etkinlikleri
-
-İşletim sisteminin başlatılması, kapatılması, yeniden başlatılması ve beklenmeyen güç kesintisi bağlamı için 12/13/1074/6008/6009 kimliklerini kullanın; 6005/6006, Etkinlik Günlüğü hizmetinin başlamasını/durmasını gösterir.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>Günlük Silme
-
-1102 Güvenlik Etkinliği Kimliği, Güvenlik denetim günlüğünün temizlendiğini kaydeder; sorumlu hesap ve işlemle ilişkilendirilmelidir.<sup>[[62]](#references)</sup>
-
-
+Paket kayıtları `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` altında da görünebilir. Microsoft, kaldırılan önceden sağlanmış uygulamalar için sürüme özgü bir `Deprovisioned` alt anahtarını belgeler; her derlemede `Deleted` adlı bir alt anahtarın bulunduğunu varsaymayın.<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
@@ -558,41 +463,24 @@ USB etkinlik kimlikleri sağlayıcıya özgüdür; `UserPnp` 20001/20003, `Drive
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [Olay Günlüğü Dosya Biçimi](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Eventlog kayıt defteri anahtarı](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [TimeCreated olay özelliği](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [Olay 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [Olay 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [Olay 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [Olay 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [Olay 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: NTSTATUS değerleri](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [Olay 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [Sistem olay günlüklerini kullanarak beklenmedik yeniden başlatmaları giderme](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [İşlem hâlindeki kapatmayı giderme](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Windows 10 için USB depolama aygıtı adli incelemesi](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Harika Windows oturum açma türleri](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [Olay Günlüğü Gezgini](https://eventlogxp.com)
-- [62] [Olay 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [Arka plan etkinliği düzenleyicisi](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [Kayıt Defteri - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Hızlı Yazdır, Outlook Masaüstü'nde PDF eklerini yazdırmayı durduruyor](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Windows Kayıt Defteri dosyaları](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Kernel PST Görüntüleyicisi](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Kernel OST Görüntüleyicisi](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [Güncelleme sırasında kaldırılan uygulamaların geri gelmesini önleyin](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT: FTK ve Kayıt Defteri Görüntüleyicisi test sonuçları](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [Yüklü Hizmetler Veritabanı](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [Görevler](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [Görev Zamanlayıcı Hizmeti Kullanılamıyor Hatası Nedeniyle Zamanlanmış Görevler Başarısız Oluyor](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Windows Mail veritabanında gezinme](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322: İnternet İleti Biçimi](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Windows istemcileri için Recall'ı yönetme](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Yeniden Yüklendi](https://github.com/xaitax/TotalRecall)
-- [79] [Windows Not Defteri penceresi gerçekten boş mu?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [Durum Kitaplığı Not Defteri ve WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Windows Yapıtlarını Keşfetme: Not Defteri Dosyaları](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Windows Not Defteri Markdown Desteği](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [Arka plan etkinliği moderatörü](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [Kayıt Defteri - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Quick Print, Outlook Masaüstü'nde PDF eklerini yazdırmayı durduruyor](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Windows Kayıt Defteri dosyaları](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Kernel PST Görüntüleyicisi](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Kernel OST Görüntüleyicisi](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [Kaldırılan uygulamaların güncelleme sırasında geri gelmesini önleyin](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: FTK ve Registry Viewer test sonuçları](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [Yüklü Hizmetler Veritabanı](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [Görevler](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Zamanlanmış görevler, Görev Zamanlayıcı Hizmeti Kullanılamıyor hatasıyla başarısız oluyor](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Windows Mail veritabanında gezinme](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: İnternet İleti Biçimi](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Windows istemcileri için Recall'ı yönetme](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [Windows Not Defteri penceresi gerçekten boş mu?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Notepad State Library ve WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Windows Kalıntılarını Keşfetme: Not Defteri Dosyaları](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Windows Not Defteri Markdown Desteği](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
