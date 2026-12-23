@@ -158,19 +158,19 @@ requests.post(
 #### <span class="translation-source-anchor" id="mitigations"></span>Μέτρα μετριασμού
 
 * Αναβαθμίστε σε **InvokeAI ≥ 5.4.3** – η ενημέρωση κώδικα ορίζει την τιμή `scan=True` ως προεπιλογή και πραγματοποιεί σάρωση για κακόβουλο λογισμικό πριν από την αποσειριοποίηση.<sup>[[2]](#references)</sup>
-* Κατά την προγραμματιστική φόρτωση checkpoint, χρησιμοποιήστε `torch.load(file, weights_only=True)` ή τη νέα βοηθητική συνάρτηση [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security).
+* Για λεξικά καταστάσεων τενσόρων, χρησιμοποιήστε το τεκμηριωμένο API `torch.load(file, weights_only=True)`.<sup>[[26]](#references)</sup> Αυτό περιορίζει την αποσειριοποίηση με pickle, αλλά δεν αποτρέπει την άρνηση υπηρεσίας.<sup>[[4]](#references)</sup>
 * Εφαρμόστε λίστες επιτρεπόμενων πηγών / υπογραφές για τις πηγές μοντέλων και εκτελέστε την υπηρεσία με τα ελάχιστα απαραίτητα δικαιώματα.
 
 > ⚠️ Να θυμάστε ότι **κάθε** μορφότυπος που βασίζεται στο Python pickle (συμπεριλαμβανομένων πολλών αρχείων `.pt`, `.pkl`, `.ckpt`, `.pth`) είναι εγγενώς μη ασφαλής για αποσειριοποίηση από μη έμπιστες πηγές.
 
 ---
 
-Παράδειγμα πρόχειρου μέτρου μετριασμού, αν πρέπει να συνεχίσετε να εκτελείτε παλαιότερες εκδόσεις του InvokeAI πίσω από αντίστροφο διακομιστή μεσολάβησης:
+Για παλαιότερες εκδόσεις του InvokeAI πίσω από αντίστροφο διακομιστή μεσολάβησης, προσθέστε αυτούς τους κανόνες στην υπάρχουσα θέση του διακομιστή μεσολάβησης για την εγκατάσταση μοντέλων. Το Nginx σταματά στον πρώτο κανόνα που ταιριάζει, επομένως η λίστα επιτρεπόμενων της CI πρέπει να προηγείται του `deny all`· αν αντιστρέψετε τη σειρά τους, θα αποκλειστούν και οι πελάτες CI.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [Υλοποίηση του PyTorch storage `_load_from_bytes`](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [Αντιστοίχιση συμβατότητας `find_class` του pickle στο CPython](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [Αντιστοίχιση εισαγωγών `_compat_pickle` του CPython](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [API torch.load του PyTorch](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Μονάδα HTTP access του Nginx: κανόνες allow/deny πρώτης αντιστοίχισης](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
