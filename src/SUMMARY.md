@@ -128,6 +128,7 @@
     - [ZIP 技巧](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Windows 痕迹](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [有趣的 Windows 注册表项](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Windows 事件日志分析 (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ 隐私
 
 - [攻击性隐私、归因规避与 OPSEC](privacy/README.md)

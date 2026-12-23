@@ -14,6 +14,8 @@
 | 小型崩溃转储 | [Minidump 崩溃报告检查](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | 网络捕获文件 | [PCAP 检查与信息提取](pcap-inspection/README.md#extract-information) |
 | Zeek 日志 | [Zeek 连接与 DNS 日志分析](pcap-inspection/README.md#zeek) |
+| Windows 文件系统、应用程序或注册表证据 | [Windows 工件目录](windows-forensics/README.md#choose-by-evidence-type) |
+| Windows 事件日志 (EVTX) | [日志位置、查看器和事件分析](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | 恢复的应用程序或文件格式工件 | [针对特定软件和文件类型的检查](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>创建和挂载镜像

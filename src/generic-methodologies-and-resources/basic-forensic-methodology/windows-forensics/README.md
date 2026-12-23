@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>按证据类型选择
+
+对于 EVTX 文件和事件 ID 的解读，请参阅[Windows 事件日志分析](windows-event-logs.md#log-locations-and-viewers)。对于其他 Windows 证据，请从下方选择一个工件类别。
+
+| 证据或任务 | 从这里开始 |
+| --- | --- |
+| 通知、时间线、Recall 或记事本状态 | [应用程序活动工件](#generic-windows-artifacts) |
+| 已删除文件、卷影副本或 Office 恢复 | [文件备份](#file-backups) |
+| 最近使用的文档和跳转列表 | [Shell 项目](#shell-items) |
+| 可移动设备历史记录 | [USB 工件和 SetupAPI](#use-of-windows-usbs) |
+| 邮件存储和附件 | [电子邮件工件](#emails) |
+| 缩略图数据库 | [图像缩略图](#image-thumbnails) |
+| 注册表配置单元分析 | [配置单元位置、工具和时间戳](#windows-registry-information) |
+| 执行记录和应用程序清单 | [已执行的程序](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>通用 Windows 痕迹
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Windows 10 通知
@@ -16,28 +31,28 @@ Windows 时间线是一项活动历史记录功能，可包含受支持的应用
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Windows Recall 快照（Copilot+ PC）
 
-在受支持的 Windows 11 Copilot+ PC 上，Recall 默认选择启用。当前版本会使用与 Windows Hello 和 VBS 安全区关联的密钥加密快照及其索引。不要将存储的离线副本当作明文 SQLite 数据库；2024 年预览版与正式发布版本的设计具有不同的访问属性。<sup>[[77]](#references)</sup>
+在受支持的 Windows 11 Copilot+ PC 上，Recall 默认选择启用。当前版本会使用与 Windows Hello 和 VBS 安全区关联的密钥加密快照及其索引。不要将商店的离线副本视为明文 SQLite 数据库；2024 年预览版与正式发布的设计在访问属性上有所不同。<sup>[[60]](#references)</sup>
 
-对于**正在运行且已启用 Recall 的会话**，同一用户的 `AIXHost.exe` 渲染进程是另一种访问途径。TotalRecall Reloaded 概念验证会向该进程注入 DLL，并调用其 Recall COM 接口。要提取完整历史记录，用户仍需通过 Windows Hello 身份验证；这并非离线解密，也不是绕过 Hello。研究人员记录了该工具在 Windows 11 ARM64 上的情况，因此使用前请确认其与目标版本兼容。<sup>[[78]](#references)[[77]](#references)</sup>
+对于**正在运行且已启用 Recall 的会话**，同一用户的 `AIXHost.exe` 渲染进程是另一种访问途径。TotalRecall Reloaded 概念验证会向该进程注入 DLL，并调用其 Recall COM 接口。要提取完整历史记录，用户仍需通过 Windows Hello 身份验证；这并非离线解密，也不是绕过 Hello。研究人员在 Windows 11 ARM64 上记录了该工具，因此在依赖它之前，请先确认它与目标版本兼容。<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth` 使用 `GetRecentCaptureThumbnail` 请求最新捕获内容的大尺寸呈现版本，无需 Hello。完成授权后，`--wait` 可提取屏幕截图、OCR 文本以及每次捕获的元数据，包括应用程序和窗口上下文。输出会写入带时间戳的 `extraction_*` 目录。这些是基于概念验证得出的、依赖具体版本的发现，并不保证 Recall 已启用，也不保证捕获了每个屏幕。<sup>[[78]](#references)</sup>
+`--preauth` 使用 `GetRecentCaptureThumbnail` 请求最新捕获内容的大尺寸呈现版本，无需 Hello。完成授权后，`--wait` 可提取屏幕截图、OCR 文本以及每次捕获的元数据，包括应用程序和窗口上下文。输出会写入带时间戳的 `extraction_*` 目录。这些是基于概念验证的、取决于具体构建版本的发现，并不保证 Recall 已启用，也不保证捕获了所有屏幕。<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Windows 11 记事本会话状态（未保存文本）
 
-在启用了标签页/会话恢复功能的 Windows 11 版本中，打包版记事本会将每用户状态保存在 `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\` 下。`TabState\{GUID}.bin` 可能包含未保存标签页中的文本，或基于文件的标签页中尚未保存的编辑内容，即使这些文本并未出现在已保存的文件中。`WindowState` 用于标识打开的标签页顺序和当前活动标签页。这使状态文件成为访问后获取便笺、脚本以及意外粘贴的机密信息的有用来源；它与较早的[记事本内存转储提取](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text)并不相同。<sup>[[79]](#references)</sup>
+在启用了标签页/会话恢复功能的 Windows 11 版本中，打包版记事本会将每用户状态保存在 `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\` 下。`TabState\{GUID}.bin` 可能包含未保存标签页中的文本，或基于文件的标签页中尚未保存的编辑内容，即使这些文本并未出现在已保存的文件中。`WindowState` 用于标识打开的标签页顺序和当前活动标签页。因此，状态文件是获取访问权限后查看便笺、脚本和意外粘贴的机密信息的实用来源；它与较早的 [Notepad 内存转储提取](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) 不同。<sup>[[62]](#references)</sup>
 
-在打开、关闭或编辑记事本之前，先复制整个 **整个** `TabState` 和 `WindowState` 目录：这些操作可能会刷新或删除未保存的编辑片段。<sup>[[79]](#references)</sup>随后在离线环境中解析副本，可使用 [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)；它会为标签页/窗口状态生成 CSV，并且在非精简构建版本中生成编辑片段的可视化结果，。<sup>[[80]](#references)</sup>同时检查恢复出的标签页内容和编辑片段：已删除的文本可能仍保留在后者中，即使当前标签页看起来无害。<sup>[[79]](#references)</sup>
+复制**整个** `TabState` 和 `WindowState`目录，然后再打开、关闭或编辑 Notepad：这些操作可能会刷新或删除尚未保存的编辑块。<sup>[[62]](#references)</sup>然后使用 [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library) 离线解析副本；该工具会为标签页和窗口状态写入 CSV，并且， 在非精简构建版本中，还会生成编辑块的可视化结果。<sup>[[63]](#references)</sup>检查恢复的标签页内容和编辑块：即使当前标签页看起来无害，后者仍可能保留已删除的文本。<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-在判断内容缺失之前，请检查记事本的**应用版本和设置**：会话状态存储可能已被禁用。<sup>[[79]](#references)</sup>对于采用 Markdown 格式的标签页，当前内容不会与之前逐次按键保存的未保存片段一同存储， 因此无法重放编辑过程。<sup>[[82]](#references)</sup>对记事本 11.2508.38.0 的研究还发现，已保存文件的标签页不再显示之前的 `file_content`、哈希值和最后写入时间字段；不要假设每个版本都会保留完整的已保存文件。<sup>[[81]](#references)</sup>
+在解读数据缺失前，请检查记事本的**应用版本和设置**：会话状态存储可能已停用。<sup>[[62]](#references)</sup>在 Markdown 格式的标签页中，当前内容会被存储，但不再像以前那样逐键保存未保存的片段， 因此无法重放编辑操作。<sup>[[65]](#references)</sup>对记事本 11.2508.38.0 的研究还发现，已保存文件的标签页不再显示以前的`file_content`、哈希值和最后写入时间字段；不要假设每个版本都会保留完整的已保存文件。<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS（备用数据流）
 
@@ -204,17 +219,17 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 - 发送邮件的**发件人**（电子邮件地址、IP 地址、转发邮件的邮件服务器）
 - **何时**发送了这封电子邮件
 
-此外，`References` 和 `In-Reply-To` 标头可以包含用于将回复与某个会话关联起来的邮件 ID。<sup>[[76]](#references)</sup>
+此外，`References` 和 `In-Reply-To` 标头可以包含用于将回复与对话关联起来的邮件 ID。<sup>[[59]](#references)</sup>
 
 ![即插即用清理 - 电子邮件：何时发送了这封电子邮件](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Windows 邮件应用
 
-此应用会将电子邮件内容保存为辅助文本或 HTML 文件，存放路径例如 `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`；具体的编号文件夹和文件布局可能因取证对象而异。<sup>[[75]](#references)</sup>
+此应用会将电子邮件内容保存为辅助文本或 HTML 文件，存放在类似 `\Users\<username>\AppData\Local\Comms\Unistore\data\3\` 的路径下；具体的编号文件夹和文件布局可能因工件而异。<sup>[[58]](#references)</sup>
 
-电子邮件的**元数据**和**联系人**可以在**ESE 数据库** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`中找到。<sup>[[75]](#references)</sup>
+电子邮件的**元数据**和**联系人**可以在**ESE 数据库**中找到`\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`。<sup>[[58]](#references)</sup>
 
-`store.vol` 使用可扩展存储引擎（ESE）格式。请使用副本，并使用 [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) 等 ESE 解析器；如果工具要求文件扩展名为 `.edb`，只重命名副本， 并在依赖 `Message` 表之前，先核实表结构。<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol` 使用可扩展存储引擎（ESE）格式。请使用副本，并使用 ESE 解析器（例如[ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html)）；如果某个工具要求文件后缀为`.edb`，只需重命名副本， 并在依赖`Message`表之前验证表结构。<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ Outlook 数据文件的位置因版本和帐户类型而异。Microsoft 列出�
 
 注册表路径 `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` 可能会标明 Outlook 配置文件及相关的数据文件配置。
 
-PST 文件可以包含邮件、联系人、日历数据以及其他 Outlook 项目。您可以使用 [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html) 检查副本。<sup>[[25]](#references)[[67]](#references)</sup>
+PST 文件可能包含邮件、联系人、日历数据以及其他 Outlook 项目。你可以使用[**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html)检查副本。<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Windows 邮件应用 - Microsoft Outlook：您可以使用 Kernel PST Viewer 工具打开 PST 文件](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Microsoft Outlook OST 文件
 
-**OST 文件**是 Exchange 或 Microsoft 365 帐户的本地缓存；缓存 Exchange 模式不适用于 POP 或 IMAP 帐户。离线期限可配置，默认通常为 12 个月；PST/OST 大小限制则是单独的可配置设置。要查看 OST 文件，可以使用 [**Kernel OST 查看器**](https://www.nucleustechnologies.com/ost-viewer.html)。<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+**OST 文件**是 Exchange 或 Microsoft 365 帐户的本地缓存；缓存 Exchange 模式不适用于 POP 或 IMAP 帐户。离线期限可配置，默认通常为 12 个月；PST/OST 大小限制则是单独的可配置设置。要查看 OST 文件，可以使用[**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html)。<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>检索附件
 
 丢失的附件可能可以从以下位置恢复：
 
 - 旧版 Outlook/IE 配置：`%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- 较新版 Outlook/IE11 配置：`%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`。<sup>[[65]](#references)</sup>
+- 对于较新的 Outlook/IE11 配置：`%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`。<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Thunderbird MBOX 文件
 
 **Thunderbird** 将配置文件数据存储在 `%APPDATA%\Thunderbird\Profiles` 下；邮件文件夹通常使用无扩展名的 mbox 文件，存放于各账户对应的 `Mail` 或 `ImapMail` 目录中。<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>图像缩略图
+## <span class="translation-source-anchor" id="image-thumbnails"></span>图像缩略图
 
 - **Windows XP**：缩略图预览通常存储在每个文件夹中的 `thumbs.db` 文件里。
 - **网络文件夹**：启用相关缩略图行为时，UNC 文件夹仍可能创建 `thumbs.db` 文件；不要假设所有 Windows 版本或策略都会创建该文件。
 - **Windows Vista 及更新版本**：系统缩略图缓存集中存储在 `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer` 下，文件名类似 **thumbcache_xxx.db**。[**Thumbsviewer**](https://thumbsviewer.github.io) 可以解析旧版 `Thumbs.db`， 而 [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) 可以解析现代缩略图缓存数据库。<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Windows 注册表信息
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Windows 注册表信息
 
 存储系统和用户配置数据的 Windows 注册表包含在配置单元文件中，位置如下：
 
 - `%WINDIR%\System32\Config`，用于存放支撑各个 `HKEY_LOCAL_MACHINE` 子项的计算机配置单元。
 - `%USERPROFILE%\NTUSER.DAT`，用于存放用户的 `HKEY_CURRENT_USER` 配置单元。
 - 某些较旧的 Windows 安装会在 `%WINDIR%\System32\Config\RegBack\` 中保存副本；除非启用了定期备份，否则 Windows 10 版本 1803 及更高版本不会自动填充此目录。<sup>[[34]](#references)[[35]](#references)</sup>
-- 在现代 Windows 系统中，每个用户的 shell 和类注册数据通常也存储在 `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` 中。<sup>[[34]](#references)[[66]](#references)</sup>
+- 在现代 Windows 中，每个用户的 shell 和类注册数据通常也存储在 `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` 中。<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>工具
 
@@ -282,7 +297,7 @@ PST 文件可以包含邮件、联系人、日历数据以及其他 Outlook 项�
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>最后写入时间
 
-注册表项带有最后写入时间戳；Windows 会为该项或其任意值项提供此时间戳，因此某个值不一定有自己的独立修改时间戳。<sup>[[69]](#references)</sup>
+注册表项带有最后写入时间戳；Windows 会为该项或其任意值条目提供此时间戳，因此某个值不一定有自己的独立修改时间戳。<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ interesting-windows-registry-keys.md
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Windows 最近使用的应用
 
-在提供此功能的 Windows 10 版本中，`NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps`包含按应用划分的子项，其中含有最近使用时间和启动次数等字段；此取证工件已从后续版本中移除，因此请核实目标系统的版本。<sup>[[64]](#references)</sup>
+在提供此项功能的 Windows 10 版本中，`NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps`包含按应用程序划分的子项，其中有上次使用时间和启动次数等字段；此取证痕迹已从后续版本中移除，因此请核实目标版本。<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM（后台活动调节器）
 
-在提供后台活动调节器的系统上，请检查 `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` 或较新的 `...\bam\State\UserSettings\{SID}` 路径。值以用户 SID 为键，可能包含被跟踪的可执行文件路径和类似 FILETIME 的执行数据；此取证工件因版本而异，应通过其他证据加以佐证。<sup>[[63]](#references)</sup>
+在提供后台活动调节器的系统上，请检查 `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` 或较新的 `...\bam\State\UserSettings\{SID}` 路径。这些值以用户 SID 为键，可能包含被跟踪的可执行文件路径和类似 FILETIME 的执行数据；此取证痕迹因版本而异，应结合其他证据进行佐证。<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Windows 预取
 
@@ -387,129 +402,19 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>计划任务
 
-现代任务的相关证据可能位于 `C:\Windows\System32\Tasks`，旧版任务的相关证据则可能位于 `C:\Windows\Tasks`（其中包含 `.job` 文件）；请根据操作系统检查相应格式的任务定义。<sup>[[73]](#references)[[74]](#references)</sup>
+现代任务的计划任务证据可能位于 `C:\Windows\System32\Tasks`，旧版任务的证据可能位于 `C:\Windows\Tasks`，并以 `.job` 文件形式存储；请检查适用于该操作系统的任务定义格式。<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>服务
 
-服务控制管理器数据库位于 `SYSTEM\CurrentControlSet\Services`（对于离线 SYSTEM 配置单元，请检查相应的 control-set 键）；其中包含服务和驱动程序配置，例如可执行文件路径和启动类型。<sup>[[72]](#references)</sup>
+服务控制管理器数据库位于 `SYSTEM\CurrentControlSet\Services`（对于脱机 SYSTEM hive，请检查相应的 control-set 键）；其中包含服务和驱动程序配置，例如可执行文件路径和启动类型。<sup>[[55]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-store"></span>**Windows 应用商店**
 
-已安装的 Windows 应用商店应用可能记录在 `\ProgramData\Microsoft\Windows\AppRepository\` 下，其中包括数据库 **`StateRepository-Machine.srd`**。架构和路径因 Windows 版本而异。<sup>[[71]](#references)</sup>
+已安装的 Windows Store 应用可能记录在 `\ProgramData\Microsoft\Windows\AppRepository\` 下，其中包括数据库 **`StateRepository-Machine.srd`**。架构和路径因 Windows 版本而异。<sup>[[54]](#references)</sup>
 
 数据库可能包含应用标识符、程序包编号和显示名称。标识符存在间隔本身并不能证明应用已卸载；应结合程序包和注册表状态进行佐证。
 
-程序包注册信息也可能出现在 `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` 下。Microsoft 记录了一个特定版本中用于已移除预配应用的 `Deprovisioned` 子项；不要假定每个版本都存在 `Deleted` 子项。<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Windows 事件
-
-根据事件提供程序的不同，Windows 事件可能包含：
-
-- 发生了什么
-- `TimeCreated` 时间戳；必须结合事件架构和主机时间背景进行解读
-- 涉及的用户
-- 涉及的主机（主机名、IP 地址）
-- 访问的资产（文件、文件夹、打印机或服务）。<sup>[[49]](#references)</sup>
-
-在 Windows Vista 之前，事件日志通常采用旧版二进制格式，存储在 `C:\Windows\System32\config` 下；Vista 及更高版本使用 Windows 事件日志格式，通常存储在 `C:\Windows\System32\winevt\Logs` 下，其中的 `.evtx` 文件包含以 XML 呈现的事件数据。<sup>[[46]](#references)[[47]](#references)</sup>
-
-SYSTEM 注册表在 **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`** 下存储通道配置，包括已配置的文件路径和保留设置。<sup>[[47]](#references)</sup>
-
-可以使用 Windows 事件查看器（**`eventvwr.msc`**）或 [**Event Log Explorer**](https://eventlogxp.com) 等工具查看，也可以使用 [**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md)。<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>了解 Windows 安全性事件记录
-
-在 Vista 及更高版本中，Security 通道通常存储于 `C:\Windows\System32\winevt\Logs\Security.evtx`。其最大大小和保留策略均可配置；使用循环记录时，文件达到上限后，较早的记录可能会被覆盖。启用相关审核后，该通道可以记录身份验证、注销、特权、审核策略和对象访问事件。<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>用户身份验证的关键事件 ID：
-
-- **事件 ID 4624**：帐户成功登录。<sup>[[50]](#references)</sup>
-- **事件 ID 4625**：帐户登录失败。<sup>[[51]](#references)</sup>
-- **事件 ID 4634**：登录会话已终止。<sup>[[52]](#references)</sup>
-- **事件 ID 4647**：用户发起了注销。<sup>[[53]](#references)</sup>
-- **事件 ID 4672**：新登录被分配了特殊特权；系统和管理员帐户通常会出现此情况，因此仅凭这一点并不能证明存在恶意活动。<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>4624、4625、4634 和 4647 中常见的登录类型：
-
-- **交互式 (2)**：本地交互式登录。
-- **网络 (3)**：访问共享资源。
-- **批处理 (4)**：批处理进程登录。
-- **服务 (5)**：服务登录。
-- **解锁 (7)**：解锁工作站。
-- **网络明文 (8)**：网络登录时，向身份验证包提供明文凭据。
-- **新凭据 (9)**：使用提供的备用凭据建立登录，以用于出站连接。
-- **远程交互式 (10)**：远程桌面或终端服务登录。
-- **缓存交互式 (11)**：使用缓存的域凭据进行交互式登录。
-- **缓存远程交互式 (12)**：缓存的远程交互式登录。
-- **缓存解锁 (13)**：使用缓存凭据解锁。<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>事件 ID 4625 的状态代码和子状态代码：
-
-- **0xC0000064**：不存在此用户。
-- **0xC000006A**：用户名正确，但密码错误。
-- **0xC0000234**：账户已锁定。
-- **0xC0000072**：账户已禁用。
-- **0xC000006F**：在允许的时间之外登录。
-- **0xC0000070**：违反工作站限制。
-- **0xC0000193**：账户已过期。
-- **0xC0000071**：密码已过期。
-- **0xC0000133**：客户端与服务器的时间差过大。
-- **0xC0000224**：账户必须更改密码。
-- **0xC0000225**：`STATUS_NOT_FOUND`；仅凭此代码无法判定系统故障或攻击。
-- **0xC000015B**：未向此账户授予所请求的登录类型权限。<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>事件 ID 4616：
-
-- **时间更改**：系统时间已更改。许多事件反映的是常规时间服务校正，因此在将其视为篡改之前，应结合行为主体和时间源进行分析。<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>事件 ID 12、13、1074、6005、6006、6008 和 6009：
-
-- **电源与服务上下文**：事件 12 记录操作系统启动，事件 13 记录操作系统关机，事件 1074 记录计划内关机或重启，事件 6008 表示意外关机，事件 6009 则记录启动时的 Windows 版本。事件 6005 和 6006 分别表示事件日志服务已启动和已停止；它们本身并不能证明操作系统已启动或关闭。<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>事件 ID 1102：
-
-- **日志删除**：事件 1102 记录安全审核日志已清除；应调查行为主体及前后相关事件，而不要仅凭此事件就断定其意图。<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>USB 设备跟踪事件 ID：
-
-- **20001 / 20003**：`UserPnp` 设备安装事件，可帮助确认首次使用或安装活动。
-- **10000 / 10100**：`DriverFrameworks-UserMode` 事件，可能伴随设备活动出现。
-- **事件 ID 112**：`DeviceSetupManager/Admin` 活动，可提供与设备插入相关的时间戳。
-- 提供程序、通道和事件语义因 Windows 版本而异；在判定含义之前，请检查提供程序名称和事件负载。<sup>[[59]](#references)</sup>
-
-有关登录类型及其关联凭据材料的实际示例，请参阅[Altered Security 的详细指南](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)。<sup>[[60]](#references)</sup>
-
-事件详细信息（包括登录类型、状态、子状态、源地址和进程字段）可为事件 ID 4625 提供上下文；状态代码或重复的失败模式是调查线索，而非结论。<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>恢复 Windows 事件
-
-由于事件日志通常采用循环记录方式，被日志记录器覆盖的记录可能无法恢复。与实时系统交互前，请保留取证映像或工作副本；只有确认工具版本支持目标`.evtx`数据后，才使用经过验证的解析器或数据雕刻工具，例如**Bulk_extractor**， 并且不要仅为尝试恢复事件而拔掉正在运行的系统。<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>通过 Windows 事件识别常见攻击
-
-如需实用的事件 ID 参考，请参阅现有的[红队实战指南](https://redteamrecipe.com/event-codes/)链接，并根据上文的提供程序文档验证其中的示例。
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>暴力破解攻击
-
-将重复出现的事件 ID 4625 登录失败与之后的 4624 登录成功、登录类型、状态、来源及账户上下文进行关联；此序列是需要调查的指标，并非攻击的证明。<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>时间更改
-
-事件 ID 4616 记录系统时间更改，这可能会使时间线分析复杂化；请将其与时间服务及主机证据进行比较。<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>USB 设备跟踪
-
-USB 事件 ID 因提供程序而异；请将 `UserPnp` 20001/20003、`DriverFrameworks-UserMode` 10000/10100 和 `DeviceSetupManager/Admin` 112 与 SetupAPI 及注册表痕迹关联起来。<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>系统电源事件
-
-使用 12/13/1074/6008/6009 了解操作系统启动、关机、重启及意外断电情况；6005/6006 表示事件日志服务启动/停止。<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>日志删除
-
-安全事件 ID 1102 记录安全审核日志已被清除，应与责任账户及进程进行关联。<sup>[[62]](#references)</sup>
-
-
+程序包注册信息也可能出现在 `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` 下。Microsoft 文档提到，特定版本中已移除预配应用的 `Deprovisioned` 子项；不要假定每个版本都存在 `Deleted` 子项。<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
@@ -558,41 +463,24 @@ USB 事件 ID 因提供程序而异；请将 `UserPnp` 20001/20003、`DriverFram
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [事件日志文件格式](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Eventlog 注册表项](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [TimeCreated 事件属性](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [事件 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [事件 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [事件 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [事件 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [事件 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF：NTSTATUS 值](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [事件 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [使用系统事件日志排查意外重启](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [排查正在进行的关机](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Windows 10 USB 存储设备取证](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [精彩的 Windows 登录类型](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [事件日志浏览器](https://eventlogxp.com)
-- [62] [事件 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [后台活动调节器](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [注册表 - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Outlook 桌面版中的快速打印无法再打印 PDF 附件](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Windows 注册表文件](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Kernel PST 查看器](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Kernel OST 查看器](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [防止已删除的应用在更新期间重新出现](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT：FTK 和注册表查看器测试结果](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [已安装服务数据库](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [任务](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [计划任务失败，错误提示“任务计划程序服务不可用”](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [浏览 Windows 邮件数据库](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322：Internet 消息格式](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [管理 Windows 客户端的 Recall](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall 重装版](https://github.com/xaitax/TotalRecall)
-- [79] [那个 Windows 记事本窗口真的空空如也吗？](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [Notepad 状态库和 WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [探索 Windows 取证痕迹：Notepad 文件](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Windows Notepad Markdown 支持](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [后台活动调节器](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [注册表 - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Outlook 桌面版中的快速打印无法打印 PDF 附件](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Windows 注册表文件](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Kernel PST 查看器](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Kernel OST 查看器](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [更新期间阻止已移除的应用重新出现](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT：FTK 和注册表查看器测试结果](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [已安装服务数据库](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [任务](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [计划任务失败，错误提示“任务计划程序服务不可用”](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [浏览 Windows 邮件数据库](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322：互联网消息格式](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [管理 Windows 客户端的 Recall](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [那个 Windows 记事本窗口真的空着吗？](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [记事本状态库和 WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [探索 Windows 伪影：记事本文件](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Windows 记事本 Markdown 支持](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
