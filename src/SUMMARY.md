@@ -725,6 +725,7 @@
 - [5985,5986 - Upimaji wa Usalama wa Kupenya kwa OMI](network-services-pentesting/5985-5986-pentesting-omi.md)
 - [6000 - Upimaji wa Usalama wa Kupenya kwa X11](network-services-pentesting/6000-pentesting-x11.md)
 - [6379 - Upimaji wa Usalama wa Kupenya kwa Redis](network-services-pentesting/6379-pentesting-redis.md)
+- [7075,7076,7078 - Upimaji wa kupenya Nano Node](network-services-pentesting/7075-7076-7078-pentesting-nano-node.md)
 - [8009 - Itifaki ya Apache JServ (AJP)](network-services-pentesting/8009-pentesting-apache-jserv-protocol-ajp.md)
 - [8086 - Upimaji wa Usalama wa Kupenya kwa InfluxDB](network-services-pentesting/8086-pentesting-influxdb.md)
 - [8000, 8089 - Upimaji wa Usalama wa Kupenya kwa Splunk (8089 - Upimaji wa Usalama wa Kupenya kwa Splunkd) / 8000, 8089 - Upimaji wa Usalama wa Kupenya kwa Splunk (zamani “8089 - Upimaji wa Usalama wa Kupenya kwa Splunkd”)](network-services-pentesting/8089-splunkd.md) <!-- Original navigation label: [8089 - Pentesting Splunkd]() --> <!-- PR-side label provenance: 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) / 8089 - Pentesting Splunkd / 8000, 8089 - Pentesting Splunk <!-- Preserved base navigation text: 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) <!-- Original navigation label: [8089 - Pentesting Splunkd]() -->
