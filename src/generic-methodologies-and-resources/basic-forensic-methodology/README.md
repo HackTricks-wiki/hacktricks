@@ -14,6 +14,8 @@ Usa la sezione **Digital Forensics** nella navigazione del libro oppure scegli u
 | Piccolo dump di arresto anomalo | [Esame dei report di arresto anomalo in formato minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Acquisizione di rete | [Esame dei file PCAP ed estrazione di informazioni](pcap-inspection/README.md#extract-information) |
 | Log Zeek | [Analisi dei log di connessione e DNS di Zeek](pcap-inspection/README.md#zeek) |
+| Elementi probatori del file system, delle applicazioni o del registro di Windows | [Catalogo degli artefatti di Windows](windows-forensics/README.md#choose-by-evidence-type) |
+| Registri eventi di Windows (EVTX) | [Percorsi dei registri, visualizzatori e analisi degli eventi](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Artefatto recuperato di un’applicazione o di un formato di file | [Esame specifico per software e tipo di file](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Creazione e montaggio di un'immagine
