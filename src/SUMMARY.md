@@ -128,6 +128,7 @@
     - [ZIP की तरकीबें](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Windows आर्टिफ़ैक्ट](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [रोचक Windows रजिस्ट्री कुंजियाँ](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Windows इवेंट लॉग विश्लेषण (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ गोपनीयता
 
 - [आक्रामक गोपनीयता, पहचान-निर्धारण से बचाव और OPSEC](privacy/README.md)

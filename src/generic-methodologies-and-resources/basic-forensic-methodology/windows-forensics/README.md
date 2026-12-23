@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>साक्ष्य के प्रकार के अनुसार चुनें
+
+EVTX फ़ाइलों और इवेंट-ID की व्याख्या के लिए, [Windows इवेंट लॉग विश्लेषण](windows-event-logs.md#log-locations-and-viewers) का उपयोग करें। अन्य Windows साक्ष्यों के लिए, नीचे दिए गए आर्टिफ़ैक्ट परिवारों में से चुनें।
+
+| साक्ष्य या कार्य | यहाँ से शुरू करें |
+| --- | --- |
+| सूचनाएँ, टाइमलाइन, Recall या Notepad की स्थिति | [एप्लिकेशन गतिविधि आर्टिफ़ैक्ट](#generic-windows-artifacts) |
+| हटाई गई फ़ाइलें, शैडो कॉपी या Office रिकवरी | [फ़ाइल बैकअप](#file-backups) |
+| हाल के दस्तावेज़ और Jump Lists | [Shell आइटम](#shell-items) |
+| हटाए जा सकने वाले डिवाइसों का इतिहास | [USB आर्टिफ़ैक्ट और SetupAPI](#use-of-windows-usbs) |
+| मेल स्टोर और अटैचमेंट | [ईमेल आर्टिफ़ैक्ट](#emails) |
+| थंबनेल डेटाबेस | [छवि थंबनेल](#image-thumbnails) |
+| Registry हाइव विश्लेषण | [हाइव के स्थान, टूल और टाइमस्टैम्प](#windows-registry-information) |
+| निष्पादन और एप्लिकेशन इन्वेंटरी | [निष्पादित प्रोग्राम](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>सामान्य Windows आर्टिफ़ैक्ट्स
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Windows 10 सूचनाएँ
@@ -16,28 +31,28 @@ Windows Timeline गतिविधि-इतिहास की एक सु�
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Windows Recall स्नैपशॉट (Copilot+ PC)
 
-समर्थित Windows 11 Copilot+ PC पर Recall वैकल्पिक है। मौजूदा बिल्ड में स्नैपशॉट और उनका इंडेक्स, Windows Hello और VBS एन्क्लेव से जुड़ी कुंजियों द्वारा एन्क्रिप्ट किए जाते हैं। स्टोर की ऑफ़लाइन कॉपी को सादा-पाठ SQLite डेटाबेस न समझें; 2024 के प्रीव्यू और जारी डिज़ाइन में पहुँच की विशेषताएँ अलग-अलग हैं।<sup>[[77]](#references)</sup>
+समर्थित Windows 11 Copilot+ PC पर Recall वैकल्पिक है। मौजूदा बिल्ड में स्नैपशॉट और उनका इंडेक्स, Windows Hello और VBS एन्क्लेव से जुड़ी कुंजियों द्वारा एन्क्रिप्ट किए जाते हैं। स्टोर की ऑफ़लाइन कॉपी को सादा-पाठ SQLite डेटाबेस न समझें; 2024 के प्रीव्यू और जारी डिज़ाइन में डेटा तक पहुँचने की अलग-अलग विशेषताएँ हैं।<sup>[[60]](#references)</sup>
 
-**चालू, सक्षम Recall सत्र** के लिए, उसी उपयोगकर्ता की `AIXHost.exe` रेंडरिंग प्रक्रिया पहुँच का एक अलग माध्यम है। TotalRecall Reloaded का प्रूफ़ ऑफ़ कॉन्सेप्ट उस प्रक्रिया में DLL इंजेक्ट करता है और उसके Recall COM इंटरफ़ेस को कॉल करता है। पूरा इतिहास निकालने के लिए अब भी उपयोगकर्ता को Windows Hello से प्रमाणित होना आवश्यक है; यह ऑफ़लाइन डिक्रिप्शन या Hello को बायपास करना नहीं है। शोधकर्ता ने Windows 11 ARM64 पर इस टूल का दस्तावेज़ीकरण किया है, इसलिए इस पर निर्भर होने से पहले लक्षित बिल्ड के साथ इसकी संगतता जाँच लें।<sup>[[78]](#references)[[77]](#references)</sup>
+**चालू, सक्षम Recall सत्र** के लिए, उसी उपयोगकर्ता की `AIXHost.exe` रेंडरिंग प्रक्रिया पहुँच का एक अलग माध्यम है। TotalRecall Reloaded का प्रूफ़ ऑफ़ कॉन्सेप्ट उस प्रक्रिया में DLL इंजेक्ट करता है और उसके Recall COM इंटरफ़ेस को कॉल करता है। पूरा इतिहास निकालने के लिए अब भी उपयोगकर्ता को Windows Hello से प्रमाणित होना आवश्यक है; यह ऑफ़लाइन डिक्रिप्शन या Hello को बायपास करना नहीं है। शोधकर्ता ने Windows 11 ARM64 पर इस टूल का दस्तावेज़ीकरण किया था, इसलिए इस पर निर्भर रहने से पहले लक्षित बिल्ड के साथ इसकी संगतता जाँच लें।<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth` Hello के बिना नवीनतम कैप्चर का बड़ा रेंडर माँगने के लिए `GetRecentCaptureThumbnail` का उपयोग करता है। प्राधिकरण के बाद, `--wait` स्क्रीनशॉट, OCR टेक्स्ट और प्रति-कैप्चर मेटाडेटा निकाल सकता है, जिसमें ऐप्लिकेशन और विंडो का संदर्भ शामिल है। आउटपुट टाइमस्टैम्प वाले `extraction_*` डायरेक्टरी में लिखा जाता है। ये प्रूफ़ ऑफ़ कॉन्सेप्ट से प्राप्त बिल्ड-निर्भर निष्कर्ष हैं; इनसे यह गारंटी नहीं मिलती कि Recall सक्षम है या हर स्क्रीन कैप्चर की गई थी।<sup>[[78]](#references)</sup>
+`--preauth` Hello के बिना नवीनतम कैप्चर का बड़ा रेंडर माँगने के लिए `GetRecentCaptureThumbnail` का उपयोग करता है। प्राधिकरण के बाद, `--wait` स्क्रीनशॉट, OCR टेक्स्ट और प्रति-कैप्चर मेटाडेटा निकाल सकता है, जिसमें ऐप्लिकेशन और विंडो का संदर्भ शामिल है। आउटपुट टाइमस्टैम्प वाले `extraction_*` डायरेक्टरी में लिखा जाता है। ये प्रूफ़ ऑफ़ कॉन्सेप्ट से मिले बिल्ड-निर्भर निष्कर्ष हैं, इस बात की गारंटी नहीं कि Recall सक्षम है या हर स्क्रीन कैप्चर की गई थी।<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Windows 11 Notepad सत्र स्थिति (सहेजा नहीं गया टेक्स्ट)
 
-टैब/सत्र पुनर्स्थापन सक्षम वाले Windows 11 बिल्ड में, पैकेज्ड Notepad प्रति-उपयोगकर्ता स्थिति `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\` में रखता है। `TabState\{GUID}.bin` में किसी ऐसे टैब का टेक्स्ट हो सकता है जिसे सहेजा नहीं गया है, या फ़ाइल-आधारित टैब में किए गए ऐसे संपादन हो सकते हैं जिन्हें सहेजा नहीं गया है—भले ही वह टेक्स्ट सहेजी गई फ़ाइल में मौजूद न हो। `WindowState` खुले टैब का क्रम और सक्रिय टैब बताता है। इससे स्टेट फ़ाइलें, सिस्टम तक पहुँच के बाद, नोटपैड के अस्थायी नोट्स, स्क्रिप्ट और गलती से चिपकाए गए रहस्यों के लिए एक उपयोगी स्रोत बन जाती हैं; यह पुराने [Notepad मेमोरी-डंप निष्कर्षण](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) जैसा नहीं है।<sup>[[79]](#references)</sup>
+टैब/सत्र पुनर्स्थापन सक्षम वाले Windows 11 बिल्ड में, पैकेज्ड Notepad प्रति-उपयोगकर्ता स्थिति `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\` में रखता है। `TabState\{GUID}.bin` में किसी ऐसे टैब का टेक्स्ट हो सकता है जिसे सहेजा नहीं गया है, या फ़ाइल-आधारित टैब में किए गए ऐसे संपादन हो सकते हैं जिन्हें सहेजा नहीं गया है—भले ही वह टेक्स्ट सहेजी गई फ़ाइल में मौजूद न हो। `WindowState` खुले टैब का क्रम और सक्रिय टैब बताता है। इससे स्टेट फ़ाइलें एक्सेस मिलने के बाद स्क्रैचपैड नोट्स, स्क्रिप्ट और गलती से पेस्ट हुए रहस्यों का एक उपयोगी स्रोत बन जाती हैं; यह पुराने [Notepad मेमोरी-डंप निष्कर्षण](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text) जैसा नहीं है।<sup>[[62]](#references)</sup>
 
-Notepad खोलने, बंद करने या संपादित करने से पहले **पूरी** `TabState` और `WindowState` डायरेक्टरी कॉपी करें: इन कार्रवाइयों से सहेजे न गए संपादन-खंड डिस्क पर लिखे जा सकते हैं या हटाए जा सकते हैं।<sup>[[79]](#references)</sup> फिर कॉपी की गई फ़ाइलों को ऑफ़लाइन [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library) से पार्स करें, जो टैब/विंडो स्टेट के लिए CSV और, इसके गैर-न्यूनतम बिल्ड में, संपादन-खंडों के विज़ुअलाइज़ेशन भी बनाता है।<sup>[[80]](#references)</sup> पुनर्प्राप्त टैब की सामग्री और संपादन-खंडों, दोनों की जाँच करें: वर्तमान टैब भले ही हानिरहित दिखे, हटाया गया टेक्स्ट बाद वाले में मौजूद रह सकता है।<sup>[[79]](#references)</sup>
+Notepad खोलने, बंद करने या संपादित करने से पहले **पूरी** `TabState` और `WindowState` डायरेक्टरी कॉपी करें: उन कार्रवाइयों से सहेजे न गए संपादन खंड डिस्क पर लिखे जा सकते हैं या हटाए जा सकते हैं।<sup>[[62]](#references)</sup> फिर कॉपी को ऑफ़लाइन [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library) से पार्स करें, जो टैब/विंडो स्टेट के लिए CSV लिखता है और, इसके गैर-मिनिमल बिल्ड में, संपादन खंडों के विज़ुअलाइज़ेशन भी बनाता है।<sup>[[63]](#references)</sup> रिकवर की गई टैब सामग्री और संपादन खंडों—दोनों की जाँच करें: मौजूदा टैब भले ही हानिरहित दिखे, लेकिन हटाया गया टेक्स्ट बाद वाले में बना रह सकता है।<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-अनुपस्थिति का अर्थ निकालने से पहले Notepad के **ऐप संस्करण और सेटिंग्स** जाँचें: सेशन-स्टेट स्टोरेज अक्षम हो सकता है।<sup>[[79]](#references)</sup> Markdown-फ़ॉर्मैट वाले टैब में, मौजूदा सामग्री पहले के प्रति-कीस्ट्रोक सहेजे न गए खंडों के बिना संग्रहीत होती है, इसलिए संपादनों को फिर से चलाना संभव नहीं होता।<sup>[[82]](#references)</sup> Notepad 11.2508.38.0 पर किए गए शोध में यह भी पाया गया कि सहेजी गई फ़ाइलों वाले टैब अब पहले के `file_content`, हैश और अंतिम-लेखन फ़ील्ड नहीं दिखाते; यह न मानें कि हर बिल्ड में पूरी सहेजी गई फ़ाइल मौजूद रहती है।<sup>[[81]](#references)</sup>
+अनुपस्थिति की व्याख्या करने से पहले Notepad **ऐप संस्करण और सेटिंग्स** जाँचें: सत्र-स्थिति संग्रहण अक्षम हो सकता है।<sup>[[62]](#references)</sup> Markdown-स्वरूपित टैब में, वर्तमान सामग्री पहले के प्रत्येक कीस्ट्रोक पर बने असहेजे अंशों के बिना संग्रहीत होती है, इसलिए संपादन फिर से चलाना उपलब्ध नहीं है।<sup>[[65]](#references)</sup> Notepad 11.2508.38.0 पर किए गए शोध में यह भी पाया गया कि सहेजी गई फ़ाइल वाले टैब अब पहले के `file_content`, हैश और अंतिम-लेखन फ़ील्ड उजागर नहीं करते; यह न मानें कि हर बिल्ड पूरी सहेजी गई फ़ाइल को बरकरार रखता है।<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (वैकल्पिक डेटा स्ट्रीम)
 
@@ -94,7 +109,7 @@ AutoRecover के स्थान Office एप्लिकेशन, संस
 Windows आम तौर पर तब हाल के आइटम के शॉर्टकट बनाता है, जब कोई उपयोगकर्ता किसी आइटम को खोलता है या अन्यथा उस तक पहुँचता है:
 
 - Win7-Win10: `%APPDATA%\Microsoft\Windows\Recent\`
-- Office: `%APPDATA%\Microsoft\Office\Recent\`
+- ऑफिस: `%APPDATA%\Microsoft\Office\Recent\`
 
 फ़ोल्डर तक पहुँचने पर उस फ़ोल्डर और उससे संबंधित पैरेंट फ़ोल्डरों के लिए भी लिंक बन सकते हैं।
 
@@ -171,7 +186,7 @@ Vista और इसके बाद के संस्करणों में
 
 ![रजिस्ट्री जानकारी - setupapi: USB कनेक्शन कब हुआ, इससे जुड़े टाइमस्टैम्प पाने के लिए C: Windows inf setupapi.dev.log फ़ाइल देखें (Section start खोजें)](<../../../images/image (477) (2) (2) (2) (2) (2) (2) (2) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (14) (2).png>)
 
-### USB Detective
+### <span class="translation-source-anchor" id="usb-detective"></span>USB डिटेक्टिव
 
 [**USBDetective**](https://usbdetective.com) का उपयोग किसी इमेज से जुड़े USB डिवाइसों के बारे में जानकारी पाने के लिए किया जा सकता है।<sup>[[18]](#references)</sup>
 
@@ -189,7 +204,7 @@ Vista और इसके बाद के संस्करणों में
 
 - **pnpclean.dll**: यह DLL वास्तविक सफ़ाई प्रक्रिया के लिए ज़िम्मेदार है।
 - **UseUnifiedSchedulingEngine**: इसे `TRUE` पर सेट किया गया है, जो सामान्य टास्क शेड्यूलिंग इंजन के उपयोग को दर्शाता है।
-- **MaintenanceSettings**:
+- **रखरखाव सेटिंग्स**:
   - **Period ('P1M')**: टास्क शेड्यूलर को नियमित Automatic maintenance के दौरान हर महीने सफ़ाई टास्क शुरू करने का निर्देश देता है।
   - **Deadline ('P2M')**: टास्क शेड्यूलर को निर्देश देता है कि यदि टास्क लगातार दो महीने विफल हो, तो उसे आपातकालीन Automatic maintenance के दौरान चलाया जाए।
 
@@ -204,17 +219,17 @@ Vista और इसके बाद के संस्करणों में
 - ईमेल किसने **भेजे** (ईमेल पता, IP, वे मेल सर्वर जिन्होंने ईमेल को आगे भेजा)
 - **कब** ईमेल भेजा गया था
 
-इसके अलावा, `References` और `In-Reply-To` हेडर में ऐसे संदेश ID हो सकते हैं जिनका उपयोग जवाबों को बातचीत से जोड़ने के लिए किया जाता है।<sup>[[76]](#references)</sup>
+इसके अलावा, `References` और `In-Reply-To` हेडर में संदेश आईडी हो सकती हैं, जिनका उपयोग जवाबों को किसी वार्तालाप से जोड़ने के लिए किया जाता है।<sup>[[59]](#references)</sup>
 
 ![प्लग एंड प्ले क्लीनअप - ईमेल: ईमेल कब भेजा गया था](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Windows Mail ऐप
 
-यह एप्लिकेशन ईमेल की सामग्री को सहायक टेक्स्ट या HTML फ़ाइलों में `\Users\<username>\AppData\Local\Comms\Unistore\data\3\` जैसे पथों के अंतर्गत सहेजता है; सटीक क्रमांकित फ़ोल्डर और फ़ाइल लेआउट आर्टिफ़ैक्ट के अनुसार अलग हो सकता है।<sup>[[75]](#references)</sup>
+यह एप्लिकेशन ईमेल सामग्री को सहायक टेक्स्ट या HTML फ़ाइलों में, `\Users\<username>\AppData\Local\Comms\Unistore\data\3\` जैसे पथों के अंतर्गत सहेजता है; सटीक क्रमांकित फ़ोल्डर और फ़ाइल लेआउट आर्टिफ़ैक्ट के अनुसार अलग-अलग हो सकता है।<sup>[[58]](#references)</sup>
 
-ईमेल और **संपर्कों** का **मेटाडेटा** **ESE डेटाबेस** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol` के अंदर मिल सकता है।<sup>[[75]](#references)</sup>
+ईमेल का **मेटाडेटा** और **संपर्क** **ESE डेटाबेस** में मिल सकते हैं`\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`।<sup>[[58]](#references)</sup>
 
-`store.vol` Extensible Storage Engine (ESE) फ़ॉर्मैट का उपयोग करता है। एक प्रति पर काम करें और ESE पार्सर, जैसे [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html), का उपयोग करें; यदि किसी टूल को `.edb` प्रत्यय की आवश्यकता हो, तो केवल प्रति का नाम बदलें, और `Message` तालिका पर भरोसा करने से पहले तालिका स्कीमा की पुष्टि करें।<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol` Extensible Storage Engine (ESE) फ़ॉर्मैट का उपयोग करता है। कॉपी पर काम करें और [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) जैसे ESE पार्सर का उपयोग करें; यदि किसी टूल को `.edb` प्रत्यय की आवश्यकता हो, तो केवल कॉपी का नाम बदलें, और `Message` तालिका पर भरोसा करने से पहले तालिका स्कीमा की पुष्टि करें।<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ Outlook डेटा-फ़ाइलों के स्थान संस्�
 
 रजिस्ट्री पथ `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` Outlook प्रोफ़ाइल और उससे संबंधित डेटा-फ़ाइल कॉन्फ़िगरेशन की पहचान कर सकता है।
 
-PST फ़ाइलों में संदेश, संपर्क, कैलेंडर डेटा और Outlook के अन्य आइटम हो सकते हैं। आप [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html) से किसी प्रति की जाँच कर सकते हैं।<sup>[[25]](#references)[[67]](#references)</sup>
+PST फ़ाइलों में संदेश, संपर्क, कैलेंडर डेटा और Outlook की अन्य चीज़ें हो सकती हैं। आप [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html) से किसी कॉपी का निरीक्षण कर सकते हैं।<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Windows Mail ऐप - Microsoft Outlook: आप Kernel PST Viewer टूल का उपयोग करके PST फ़ाइल खोल सकते हैं](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Microsoft Outlook OST फ़ाइलें
 
-**OST फ़ाइल** , Exchange या Microsoft 365 खातों का स्थानीय कैश होती है; Cached Exchange Mode POP या IMAP खातों पर लागू नहीं होता। ऑफ़लाइन अवधि कॉन्फ़िगर की जा सकती है और अक्सर डिफ़ॉल्ट रूप से 12 महीने होती है, जबकि PST/OST आकार सीमाएँ अलग से कॉन्फ़िगर की जाती हैं। OST फ़ाइल देखने के लिए, [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html) का उपयोग किया जा सकता है।<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+**OST फ़ाइल** , Exchange या Microsoft 365 खातों का स्थानीय कैश होती है; Cached Exchange Mode POP या IMAP खातों पर लागू नहीं होता। ऑफ़लाइन अवधि कॉन्फ़िगर की जा सकती है और अक्सर डिफ़ॉल्ट रूप से 12 महीने होती है, जबकि PST/OST आकार सीमाएँ अलग से कॉन्फ़िगर की जाती हैं। OST फ़ाइल देखने के लिए, [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html) का उपयोग किया जा सकता है।<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>अटैचमेंट पुनर्प्राप्त करना
 
 खोए हुए अटैचमेंट शायद यहाँ से पुनर्प्राप्त किए जा सकते हैं:
 
 - पुराने Outlook/IE कॉन्फ़िगरेशन के लिए: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- नए Outlook/IE11 कॉन्फ़िगरेशन के लिए: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`।<sup>[[65]](#references)</sup>
+- नए Outlook/IE11 कॉन्फ़िगरेशन के लिए: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`।<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Thunderbird MBOX फ़ाइलें
 
 **Thunderbird** प्रोफ़ाइल डेटा को `%APPDATA%\Thunderbird\Profiles` में संग्रहीत करता है; मेल फ़ोल्डर आमतौर पर खाते के अनुसार `Mail` या `ImapMail` डायरेक्टरी के भीतर बिना एक्सटेंशन वाली mbox फ़ाइलों का उपयोग करते हैं।<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>छवियों के थंबनेल
+## <span class="translation-source-anchor" id="image-thumbnails"></span>छवियों के थंबनेल
 
 - **Windows XP**: थंबनेल पूर्वावलोकन आमतौर पर हर फ़ोल्डर की `thumbs.db` फ़ाइलों में संग्रहीत होते थे।
 - **नेटवर्क फ़ोल्डर**: संबंधित थंबनेल व्यवहार सक्षम होने पर UNC फ़ोल्डर के लिए `thumbs.db` फ़ाइल अब भी बनाई जा सकती है; यह न मानें कि Windows का हर संस्करण या नीति ऐसी फ़ाइल बनाती है।
 - **Windows Vista और नए संस्करण**: सिस्टम थंबनेल कैश `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer` में केंद्रीकृत होता है, जहाँ **thumbcache_xxx.db** जैसी फ़ाइलें होती हैं। [**Thumbsviewer**](https://thumbsviewer.github.io), पुराने `Thumbs.db` को पढ़ सकता है, जबकि [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) आधुनिक थंबनेल-कैश डेटाबेस को पढ़ सकता है।<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Windows रजिस्ट्री की जानकारी
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Windows रजिस्ट्री की जानकारी
 
 सिस्टम और उपयोगकर्ता कॉन्फ़िगरेशन डेटा संग्रहीत करने वाली Windows रजिस्ट्री, इन स्थानों की हाइव फ़ाइलों में होती है:
 
 - विभिन्न `HKEY_LOCAL_MACHINE` सबकीज़ को आधार देने वाली मशीन हाइव के लिए `%WINDIR%\System32\Config`।
 - उपयोगकर्ता की `HKEY_CURRENT_USER` हाइव के लिए `%USERPROFILE%\NTUSER.DAT`।
 - कुछ पुराने Windows इंस्टॉलेशन में `%WINDIR%\System32\Config\RegBack\` में प्रतियाँ होती हैं; Windows 10 संस्करण 1803 और उसके बाद के संस्करण इस डायरेक्टरी को अपने आप नहीं भरते, जब तक कि आवधिक बैकअप सक्षम न हो।<sup>[[34]](#references)[[35]](#references)</sup>
-- आधुनिक Windows में प्रति-उपयोगकर्ता शेल और क्लास-पंजीकरण डेटा भी आमतौर पर `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` में संग्रहीत होता है।<sup>[[34]](#references)[[66]](#references)</sup>
+- आधुनिक Windows में प्रति-उपयोगकर्ता शेल और क्लास-पंजीकरण डेटा भी आम तौर पर `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` में संग्रहीत होता है।<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>टूल
 
@@ -282,7 +297,7 @@ PST फ़ाइलों में संदेश, संपर्क, कै�
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>अंतिम लेखन समय
 
-रजिस्ट्री कुंजियों में अंतिम लेखन का टाइमस्टैम्प होता है; Windows इसे कुंजी के लिए या उसकी किसी भी मान प्रविष्टि के लिए दिखाता है, इसलिए किसी मान का अपना स्वतंत्र संशोधन टाइमस्टैम्प होना आवश्यक नहीं है।<sup>[[69]](#references)</sup>
+रजिस्ट्री कुंजियों में अंतिम-लेखन का टाइमस्टैम्प होता है; Windows इसे कुंजी या उसकी किसी भी मान-प्रविष्टि के लिए उपलब्ध कराता है, इसलिए किसी मान का अपना स्वतंत्र संशोधन टाइमस्टैम्प होना आवश्यक नहीं है।<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ interesting-windows-registry-keys.md
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Windows के हालिया ऐप्स
 
-Windows 10 के उन संस्करणों में जहाँ यह उपलब्ध है, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` में प्रति-ऐप उपकुंजियाँ होती हैं, जिनमें अंतिम उपयोग का समय और लॉन्च की संख्या जैसे फ़ील्ड शामिल हो सकते हैं; बाद के रिलीज़ में यह आर्टिफ़ैक्ट हटा दिया गया था, इसलिए लक्ष्य बिल्ड की पुष्टि करें।<sup>[[64]](#references)</sup>
+Windows 10 के उन संस्करणों में जहाँ यह उपलब्ध है, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` में प्रति-ऐप्लिकेशन सबकीज़ होती हैं, जिनमें अंतिम बार उपयोग किए जाने का समय और लॉन्च की संख्या जैसे फ़ील्ड शामिल होते हैं; बाद के रिलीज़ में यह आर्टिफ़ैक्ट हटा दिया गया था, इसलिए लक्षित बिल्ड की पुष्टि करें।<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (पृष्ठभूमि गतिविधि मॉडरेटर)
 
-जिन सिस्टमों में पृष्ठभूमि गतिविधि मॉडरेटर उपलब्ध है, उनमें `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` या नया `...\bam\State\UserSettings\{SID}` पथ देखें। मान उपयोगकर्ता SID के अनुसार व्यवस्थित होते हैं और उनमें ट्रैक किए गए निष्पादन योग्य फ़ाइलों के पथ तथा FILETIME-जैसा निष्पादन डेटा हो सकता है; यह आर्टिफ़ैक्ट संस्करण पर निर्भर करता है और इसकी पुष्टि अन्य साक्ष्यों से की जानी चाहिए।<sup>[[63]](#references)</sup>
+जिन सिस्टमों में पृष्ठभूमि गतिविधि मॉडरेटर उपलब्ध है, उनमें `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` या नया `...\bam\State\UserSettings\{SID}` पथ देखें। मान उपयोगकर्ता SID के अनुसार व्यवस्थित होते हैं और इनमें ट्रैक किए गए एक्ज़ीक्यूटेबल पथ तथा FILETIME-जैसा निष्पादन डेटा हो सकता है; यह आर्टिफ़ैक्ट संस्करण पर निर्भर करता है और इसकी पुष्टि अन्य साक्ष्यों से की जानी चाहिए।<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Windows प्रीफ़ेच
 
@@ -387,129 +402,19 @@ Windows 7 सिस्टम पर, `C:\Windows\AppCompat\Programs\RecentFileCa
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>शेड्यूल किए गए कार्य
 
-शेड्यूल किए गए कार्यों के साक्ष्य आधुनिक कार्यों के लिए `C:\Windows\System32\Tasks` में और पुराने कार्यों के लिए `C:\Windows\Tasks` में मौजूद `.job` फ़ाइलों में मिल सकते हैं; OS के अनुसार उपयुक्त कार्य-परिभाषा फ़ॉर्मैट की जाँच करें।<sup>[[73]](#references)[[74]](#references)</sup>
+आधुनिक कार्यों के लिए शेड्यूल किए गए कार्यों के साक्ष्य `C:\Windows\System32\Tasks` में और पुराने कार्यों के लिए `C:\Windows\Tasks` में `.job` फ़ाइलों के रूप में मिल सकते हैं; OS के अनुसार उपयुक्त कार्य-परिभाषा फ़ॉर्मैट की जाँच करें।<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>सेवाएँ
 
-Service Control Manager का डेटाबेस `SYSTEM\CurrentControlSet\Services` के अंतर्गत होता है (ऑफ़लाइन SYSTEM हाइव के लिए, संबंधित कंट्रोल-सेट कुंजी की जाँच करें); इसमें निष्पादन योग्य फ़ाइलों के पथ और स्टार्ट प्रकार जैसे सेवा और ड्राइवर कॉन्फ़िगरेशन शामिल होते हैं।<sup>[[72]](#references)</sup>
+Service Control Manager का डेटाबेस `SYSTEM\CurrentControlSet\Services` के अंतर्गत होता है (ऑफ़लाइन SYSTEM हाइव के लिए, संबंधित control-set कुंजी की जाँच करें); इसमें निष्पादन योग्य फ़ाइलों के पथ और स्टार्ट प्रकार जैसी सेवा और ड्राइवर कॉन्फ़िगरेशन शामिल होती हैं।<sup>[[55]](#references)</sup>
 
 ### **Windows Store**
 
-इंस्टॉल किए गए Windows Store ऐप्लिकेशन `\ProgramData\Microsoft\Windows\AppRepository\` के अंतर्गत मौजूद हो सकते हैं, जिसमें **`StateRepository-Machine.srd`** डेटाबेस भी शामिल है। स्कीमा और पथ Windows के रिलीज़ के अनुसार बदलते हैं।<sup>[[71]](#references)</sup>
+इंस्टॉल किए गए Windows Store ऐप्लिकेशन `\ProgramData\Microsoft\Windows\AppRepository\` के अंतर्गत दर्ज हो सकते हैं, जिसमें **`StateRepository-Machine.srd`** डेटाबेस भी शामिल है। स्कीमा और पथ Windows के रिलीज़ के अनुसार अलग-अलग होते हैं।<sup>[[54]](#references)</sup>
 
 डेटाबेस में ऐप्लिकेशन पहचानकर्ता, पैकेज नंबर और प्रदर्शन नाम हो सकते हैं। केवल पहचानकर्ताओं में अंतराल होना इस बात का प्रमाण नहीं है कि कोई ऐप्लिकेशन अनइंस्टॉल किया गया था; पैकेज और रजिस्ट्री की स्थिति से इसकी पुष्टि करें।
 
-पैकेज पंजीकरण `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` के अंतर्गत भी दिखाई दे सकते हैं। Microsoft हटाए गए प्रावधानित ऐप्स के लिए संस्करण-विशिष्ट `Deprovisioned` सबकी का दस्तावेज़ देता है; यह न मानें कि हर बिल्ड में `Deleted` सबकी मौजूद होती है।<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Windows इवेंट
-
-प्रोवाइडर के आधार पर, Windows इवेंट में यह जानकारी हो सकती है:
-
-- क्या हुआ
-- `TimeCreated` टाइमस्टैम्प, जिसकी व्याख्या इवेंट स्कीमा और होस्ट के समय-संदर्भ के अनुसार की जानी चाहिए
-- शामिल उपयोगकर्ता
-- शामिल होस्ट (होस्टनाम, IP)
-- एक्सेस की गई परिसंपत्तियाँ (फ़ाइलें, फ़ोल्डर, प्रिंटर या सेवाएँ)।<sup>[[49]](#references)</sup>
-
-Windows Vista से पहले, इवेंट लॉग आम तौर पर `C:\Windows\System32\config` के अंतर्गत पुराने बाइनरी फ़ॉर्मैट का उपयोग करते थे; Vista और उसके बाद के संस्करण Windows Event Log फ़ॉर्मैट का उपयोग करते हैं, जो आम तौर पर `C:\Windows\System32\winevt\Logs` के अंतर्गत होता है, जहाँ `.evtx` फ़ाइलों में XML के रूप में प्रस्तुत इवेंट डेटा होता है।<sup>[[46]](#references)[[47]](#references)</sup>
-
-SYSTEM रजिस्ट्री चैनल कॉन्फ़िगरेशन को **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`** के अंतर्गत संग्रहीत करती है, जिसमें कॉन्फ़िगर किया गया फ़ाइल पथ और रिटेंशन सेटिंग शामिल हैं।<sup>[[47]](#references)</sup>
-
-इन्हें Windows Event Viewer (**`eventvwr.msc`**) या [**Event Log Explorer**](https://eventlogxp.com) जैसे टूल और [**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md) से देखा जा सकता है।<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Windows सुरक्षा इवेंट लॉगिंग को समझना
-
-Vista और इसके बाद के संस्करणों में, Security चैनल आम तौर पर `C:\Windows\System32\winevt\Logs\Security.evtx` पर संग्रहीत होता है। इसका अधिकतम आकार और प्रतिधारण नीति कॉन्फ़िगर की जा सकती है; चक्रीय लॉगिंग में, फ़ाइल अपनी सीमा तक पहुँचने पर पुराने रिकॉर्ड अधिलेखित किए जा सकते हैं। संबंधित ऑडिटिंग सक्षम होने पर, चैनल प्रमाणीकरण, लॉगऑफ़, विशेषाधिकार, ऑडिट-नीति और ऑब्जेक्ट-एक्सेस इवेंट रिकॉर्ड कर सकता है।<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>उपयोगकर्ता प्रमाणीकरण के लिए मुख्य इवेंट ID:
-
-- **इवेंट ID 4624**: खाता लॉगऑन सफल हुआ।<sup>[[50]](#references)</sup>
-- **इवेंट ID 4625**: खाता लॉगऑन विफल हुआ।<sup>[[51]](#references)</sup>
-- **इवेंट ID 4634**: लॉगऑन सत्र समाप्त कर दिया गया।<sup>[[52]](#references)</sup>
-- **इवेंट ID 4647**: उपयोगकर्ता ने लॉगऑफ़ शुरू किया।<sup>[[53]](#references)</sup>
-- **इवेंट ID 4672**: नए लॉगऑन को विशेष विशेषाधिकार दिए गए; यह सिस्टम और व्यवस्थापक खातों के लिए आम है, इसलिए अपने आप में यह दुर्भावनापूर्ण गतिविधि का प्रमाण नहीं है।<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>4624, 4625, 4634 और 4647 में आम तौर पर रिकॉर्ड किए जाने वाले लॉगऑन प्रकार:
-
-- **इंटरैक्टिव (2)**: स्थानीय इंटरैक्टिव लॉगऑन।
-- **नेटवर्क (3)**: साझा संसाधन तक पहुँच।
-- **बैच (4)**: बैच-प्रक्रिया लॉगऑन।
-- **सेवा (5)**: सेवा लॉगऑन।
-- **अनलॉक (7)**: वर्कस्टेशन अनलॉक करना।
-- **NetworkCleartext (8)**: नेटवर्क लॉगऑन, जो प्रमाणीकरण पैकेज को क्रेडेंशियल स्पष्ट-पाठ रूप में देता है।
-- **NewCredentials (9)**: आउटबाउंड कनेक्शनों के लिए दिए गए वैकल्पिक क्रेडेंशियल का उपयोग करके लॉगऑन।
-- **RemoteInteractive (10)**: रिमोट डेस्कटॉप या टर्मिनल सर्विसेज़ लॉगऑन।
-- **CachedInteractive (11)**: कैश किए गए डोमेन क्रेडेंशियल का उपयोग करके इंटरैक्टिव लॉगऑन।
-- **CachedRemoteInteractive (12)**: कैश किया गया रिमोट-इंटरैक्टिव लॉगऑन।
-- **CachedUnlock (13)**: कैश किए गए क्रेडेंशियल का उपयोग करके अनलॉक करना।<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>EventID 4625 के लिए स्थिति और उप-स्थिति कोड:
-
-- **0xC0000064**: ऐसा कोई उपयोगकर्ता नहीं।
-- **0xC000006A**: सही उपयोगकर्ता नाम, लेकिन गलत पासवर्ड।
-- **0xC0000234**: खाता लॉक हो गया है।
-- **0xC0000072**: खाता अक्षम है।
-- **0xC000006F**: अनुमत समय के बाहर लॉगऑन।
-- **0xC0000070**: वर्कस्टेशन प्रतिबंध का उल्लंघन।
-- **0xC0000193**: खाते की समय-सीमा समाप्त हो गई है।
-- **0xC0000071**: पासवर्ड की समय-सीमा समाप्त हो गई है।
-- **0xC0000133**: क्लाइंट और सर्वर के समय का अंतर बहुत अधिक है।
-- **0xC0000224**: खाते को अपना पासवर्ड बदलना होगा।
-- **0xC0000225**: `STATUS_NOT_FOUND`; केवल इस कोड से सिस्टम की खराबी या हमले की पहचान नहीं होती।
-- **0xC000015B**: अनुरोधित लॉगऑन प्रकार की अनुमति खाते को नहीं दी गई है।<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>इवेंट ID 4616:
-
-- **समय परिवर्तन**: सिस्टम का समय बदला गया। कई घटनाएँ समय-सेवा के नियमित सुधार को दर्शाती हैं, इसलिए इसे छेड़छाड़ मानने से पहले कार्रवाई करने वाले व्यक्ति और समय-स्रोत का मिलान करें।<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>Event IDs 12, 13, 1074, 6005, 6006, 6008, और 6009:
-
-- **पावर और सेवा का संदर्भ**: इवेंट 12 OS के शुरू होने को दर्ज करता है, 13 OS के बंद होने को, 1074 नियोजित शटडाउन या रीस्टार्ट को, 6008 अप्रत्याशित शटडाउन को दर्शाता है, और 6009 बूट के समय Windows संस्करण दर्ज करता है। इवेंट 6005 और 6006 क्रमशः Event Log सेवा के शुरू और बंद होने का संकेत देते हैं; ये अपने आप में OS के शुरू और बंद होने का प्रमाण नहीं हैं।<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>इवेंट ID 1102:
-
-- **लॉग हटाना**: इवेंट 1102 दर्ज करता है कि Security ऑडिट लॉग साफ़ किया गया था; केवल इस इवेंट के आधार पर मंशा मान लेने के बजाय कार्रवाई करने वाले व्यक्ति और आसपास की घटनाओं की जाँच करें।<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>USB डिवाइस ट्रैकिंग के लिए EventIDs:
-
-- **20001 / 20003**: `UserPnp` डिवाइस-इंस्टॉलेशन इवेंट, जो पहली बार उपयोग या इंस्टॉलेशन गतिविधि की पुष्टि करने में मदद कर सकते हैं।
-- **10000 / 10100**: `DriverFrameworks-UserMode` इवेंट, जो डिवाइस गतिविधि के साथ हो सकते हैं।
-- **इवेंट ID 112**: `DeviceSetupManager/Admin` गतिविधि, जो डिवाइस जोड़ने से जुड़े टाइमस्टैम्प दे सकती है।
-- प्रोवाइडर, चैनल और इवेंट का अर्थ Windows संस्करण के अनुसार अलग-अलग हो सकता है; अर्थ तय करने से पहले प्रोवाइडर का नाम और इवेंट पेलोड देखें।<sup>[[59]](#references)</sup>
-
-लॉगऑन प्रकारों और उनसे जुड़ी क्रेडेंशियल सामग्री के व्यावहारिक उदाहरणों के लिए, [Altered Security की विस्तृत मार्गदर्शिका](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them) देखें।<sup>[[60]](#references)</sup>
-
-लॉगऑन प्रकार, स्थिति, उपस्थिति स्थिति, स्रोत पता और प्रक्रिया फ़ील्ड सहित, इवेंट का विवरण Event ID 4625 का संदर्भ प्रदान करता है; स्थिति कोड या बार-बार विफलता का पैटर्न जाँच के लिए एक सुराग है, निष्कर्ष नहीं।<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Windows इवेंट पुनर्प्राप्त करना
-
-चूँकि इवेंट लॉग आम तौर पर चक्रीय होते हैं, इसलिए लॉगर द्वारा अधिलेखित किए गए रिकॉर्ड शायद पुनर्प्राप्त नहीं किए जा सकते। लाइव सिस्टम के साथ काम करने से पहले फॉरेंसिक इमेज या कार्यशील कॉपी सुरक्षित रखें; **Bulk_extractor** जैसे सत्यापित पार्सर या कार्वर का उपयोग केवल यह पुष्टि करने के बाद करें कि टूल का संस्करण लक्षित `.evtx` डेटा का समर्थन करता है, और केवल इवेंट पुनर्प्राप्त करने की कोशिश के लिए चालू सिस्टम का प्लग न निकालें।<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Windows इवेंट के ज़रिए आम हमलों की पहचान करना
-
-इवेंट ID के व्यावहारिक संदर्भ के लिए, मौजूदा [Red Team Recipe](https://redteamrecipe.com/event-codes/) लिंक देखें और उसके उदाहरणों को ऊपर दिए गए प्रदाता के दस्तावेज़ों से सत्यापित करें।
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>ब्रूट फ़ोर्स हमले
-
-बार-बार होने वाली Event ID 4625 विफलताओं का बाद की 4624 सफलता, लॉगऑन प्रकार, स्थिति, स्रोत और खाते के संदर्भ से मिलान करें; यह क्रम जाँच का संकेत है, हमले का प्रमाण नहीं।<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>समय में बदलाव
-
-Event ID 4616 सिस्टम समय में हुए बदलाव दर्ज करता है, जो समयरेखा विश्लेषण को जटिल बना सकता है; इसकी तुलना समय-सेवा और होस्ट के साक्ष्यों से करें।<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>USB डिवाइस ट्रैकिंग
-
-USB इवेंट ID प्रदाता के अनुसार विशिष्ट होते हैं; `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100 और `DeviceSetupManager/Admin` 112 का SetupAPI और रजिस्ट्री आर्टिफ़ैक्ट से मिलान करें।<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>सिस्टम पावर इवेंट
-
-OS के शुरू होने, बंद होने, पुनः चालू होने और अप्रत्याशित पावर की स्थिति के लिए 12/13/1074/6008/6009 का उपयोग करें; 6005/6006 Event Log सेवा के शुरू/बंद होने को चिह्नित करते हैं।<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>लॉग हटाना
-
-Security Event ID 1102 दर्ज करता है कि Security ऑडिट लॉग साफ़ किया गया था; इसका मिलान ज़िम्मेदार खाते और प्रक्रिया से किया जाना चाहिए।<sup>[[62]](#references)</sup>
-
-
+पैकेज पंजीकरण `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` के अंतर्गत भी दिखाई दे सकते हैं। Microsoft हटाए गए प्रावधानित ऐप्स के लिए संस्करण-विशिष्ट `Deprovisioned` सबकी का दस्तावेज़ देता है; यह न मानें कि हर बिल्ड में `Deleted` सबकी मौजूद होती है।<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
@@ -558,41 +463,24 @@ Security Event ID 1102 दर्ज करता है कि Security ऑड�
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [इवेंट लॉग फ़ाइल फ़ॉर्मैट](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Eventlog रजिस्ट्री कुंजी](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [TimeCreated इवेंट गुण](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [इवेंट 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [इवेंट 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [इवेंट 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [इवेंट 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [इवेंट 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: NTSTATUS मान](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [इवेंट 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [सिस्टम इवेंट लॉग का उपयोग करके अनपेक्षित रीबूट की समस्या का निवारण करें](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [प्रक्रिया में शटडाउन की समस्या का निवारण करें](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Windows 10 के लिए USB स्टोरेज डिवाइस फॉरेंसिक्स](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [शानदार Windows लॉगऑन प्रकार](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [इवेंट लॉग एक्सप्लोरर](https://eventlogxp.com)
-- [62] [इवेंट 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [पृष्ठभूमि गतिविधि मॉडरेटर](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [रजिस्ट्री - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Outlook Desktop में Quick Print से PDF अटैचमेंट प्रिंट होना बंद हो जाता है](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Windows रजिस्ट्री फ़ाइलें](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [कर्नेल PST दर्शक](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [कर्नेल OST व्यूअर](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [अपडेट के दौरान हटाए गए ऐप्स को वापस आने से रोकें](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT: FTK और Registry Viewer परीक्षण परिणाम](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [इंस्टॉल की गई सेवाओं का डेटाबेस](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [कार्य](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [कार्य शेड्यूलर सेवा उपलब्ध नहीं है त्रुटि के कारण शेड्यूल किए गए कार्य विफल होते हैं](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Windows Mail डेटाबेस में नेविगेट करना](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322: इंटरनेट संदेश प्रारूप](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Windows क्लाइंट के लिए Recall प्रबंधित करें](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
-- [79] [क्या Windows Notepad की वह विंडो वास्तव में खाली है?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [नोटपैड स्टेट लाइब्रेरी और WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Windows आर्टिफ़ैक्ट्स की पड़ताल: नोटपैड फ़ाइलें](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Windows नोटपैड में Markdown का समर्थन](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [पृष्ठभूमि गतिविधि मॉडरेटर](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [रजिस्ट्री - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Outlook Desktop में Quick Print द्वारा PDF अटैचमेंट प्रिंट करना बंद हो जाता है](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Windows रजिस्ट्री फ़ाइलें](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Kernel PST व्यूअर](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Kernel OST व्यूअर](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [अपडेट के दौरान हटाए गए ऐप्स को वापस आने से रोकें](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: FTK और Registry Viewer के परीक्षण के नतीजे](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [इंस्टॉल की गई सेवाओं का डेटाबेस](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [कार्य](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Task Scheduler सेवा उपलब्ध नहीं है त्रुटि के कारण शेड्यूल किए गए कार्य विफल होते हैं](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Windows Mail डेटाबेस में नेविगेट करना](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: इंटरनेट संदेश प्रारूप](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Windows क्लाइंट के लिए Recall प्रबंधित करें](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [क्या Windows Notepad की वह विंडो सचमुच खाली है?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Notepad State Library और WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Windows के आर्टिफ़ैक्ट्स की पड़ताल: Notepad फ़ाइलें](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Windows Notepad में Markdown समर्थन](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}

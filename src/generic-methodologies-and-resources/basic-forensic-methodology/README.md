@@ -14,6 +14,8 @@
 | छोटा क्रैश डंप | [मिनी-डंप क्रैश रिपोर्ट का निरीक्षण](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | नेटवर्क कैप्चर | [PCAP का निरीक्षण और जानकारी निकालना](pcap-inspection/README.md#extract-information) |
 | Zeek लॉग | [Zeek कनेक्शन और DNS लॉग विश्लेषण](pcap-inspection/README.md#zeek) |
+| Windows फ़ाइल सिस्टम, एप्लिकेशन या रजिस्ट्री साक्ष्य | [Windows आर्टिफ़ैक्ट कैटलॉग](windows-forensics/README.md#choose-by-evidence-type) |
+| Windows इवेंट लॉग (EVTX) | [लॉग के स्थान, व्यूअर और इवेंट विश्लेषण](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | पुनर्प्राप्त एप्लिकेशन या फ़ाइल-फ़ॉर्मैट आर्टिफ़ैक्ट | [सॉफ़्टवेयर और फ़ाइल प्रकार के अनुसार विशिष्ट निरीक्षण](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>इमेज बनाना और माउंट करना
