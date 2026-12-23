@@ -14,6 +14,8 @@ Use the **Digital Forensics** section in the book navigation, or choose an entry
 | Small crash dump | [Minidump crash-report inspection](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Network capture | [PCAP inspection and information extraction](pcap-inspection/README.md#extract-information) |
 | Zeek logs | [Zeek connection and DNS log analysis](pcap-inspection/README.md#zeek) |
+| Windows filesystem, application, or registry evidence | [Windows artifact catalog](windows-forensics/README.md#choose-by-evidence-type) |
+| Windows event logs (EVTX) | [Log locations, viewers, and event analysis](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Recovered application or file-format artifact | [Software- and file-type-specific inspection](specific-software-file-type-tricks/README.md) |
 
 ## Creating and Mounting an Image
