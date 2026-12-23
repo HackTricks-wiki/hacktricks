@@ -158,19 +158,19 @@ Unyonyaji ulioandaliwa tayari: moduli ya **Metasploit** `exploit/linux/http/invo
 #### <span class="translation-source-anchor" id="mitigations"></span>Hatua za Kupunguza Hatari
 
 * Sasisha hadi **InvokeAI ≥ 5.4.3** – kiraka huweka `scan=True` kama chaguomsingi na huchanganua programu hasidi kabla ya kuondoa mfululizo wa data.<sup>[[2]](#references)</sup>
-* Unapopakia vituo vya ukaguzi kwa kutumia programu, tumia `torch.load(file, weights_only=True)` au kisaidizi kipya cha [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security).
+* Kwa kamusi za hali ya tenzori, tumia API iliyoandikwa kwenye nyaraka `torch.load(file, weights_only=True)`.<sup>[[26]](#references)</sup> Hii huzuia aina fulani za uondoaji wa pickle lakini haizuii kunyimwa huduma.<sup>[[4]](#references)</sup>
 * Tekeleza orodha zinazoruhusiwa / sahihi za vyanzo vya modeli na endesha huduma kwa kutumia kiwango cha chini kabisa cha ruhusa.
 
 > ⚠️ Kumbuka kwamba **umbizo lolote** linalotegemea pickle ya Python (ikiwemo faili nyingi za `.pt`, `.pkl`, `.ckpt`, `.pth`) si salama kabisa kuondoa mfululizo wa data kutoka vyanzo visivyoaminika.
 
 ---
 
-Mfano wa hatua ya muda ya kupunguza hatari ikiwa ni lazima uendelee kuendesha matoleo ya zamani ya InvokeAI nyuma ya proksi ya nyuma:
+Kwa matoleo ya zamani ya InvokeAI yaliyo nyuma ya proksi ya kinyume, ongeza sheria hizi kwenye eneo la proksi la usakinishaji wa modeli lililopo. Nginx husimama kwenye sheria ya kwanza inayolingana, kwa hivyo orodha ya kuruhusu ya CI lazima iwe kabla ya `deny all`; kuzipanga kinyume pia huzuia wateja wa CI.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [Utekelezaji wa hifadhi ya PyTorch `_load_from_bytes`](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [Ramani ya uoanifu ya CPython pickle `find_class`](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [Ramani ya uingizaji ya CPython `_compat_pickle`](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [API ya torch.load ya PyTorch](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Moduli ya ufikiaji wa HTTP wa Nginx: kanuni za ruhusu/kataa zinazotumika kwa mara ya kwanza](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
