@@ -14,6 +14,8 @@
 | 小容量のクラッシュダンプ | [ミニダンプのクラッシュレポート調査](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | ネットワークキャプチャ | [PCAPの調査と情報抽出](pcap-inspection/README.md#extract-information) |
 | Zeekログ | [Zeekの接続ログとDNSログの解析](pcap-inspection/README.md#zeek) |
+| Windowsのファイルシステム、アプリケーション、またはレジストリの証拠 | [Windowsアーティファクトカタログ](windows-forensics/README.md#choose-by-evidence-type) |
+| Windowsイベントログ（EVTX） | [ログの保存場所、ビューアー、イベント分析](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | 復元したアプリケーションまたはファイル形式のアーティファクト | [ソフトウェアやファイル形式に特化した調査](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>イメージの作成とマウント

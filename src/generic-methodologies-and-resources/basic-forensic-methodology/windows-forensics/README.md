@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>証拠の種類から選ぶ
+
+EVTXファイルとイベントIDの解釈については、[Windowsイベントログの分析](windows-event-logs.md#log-locations-and-viewers)を参照してください。その他のWindows証拠については、以下からアーティファクトの種類を選択してください。
+
+| 証拠または作業 | 最初に見る項目 |
+| --- | --- |
+| 通知、タイムライン、Recall、またはメモ帳の状態 | [アプリケーションアクティビティのアーティファクト](#generic-windows-artifacts) |
+| 削除されたファイル、シャドウコピー、またはOfficeの回復 | [ファイルのバックアップ](#file-backups) |
+| 最近使ったドキュメントとジャンプリスト | [シェル項目](#shell-items) |
+| リムーバブルデバイスの履歴 | [USBアーティファクトとSetupAPI](#use-of-windows-usbs) |
+| メールストアと添付ファイル | [メールのアーティファクト](#emails) |
+| サムネイルデータベース | [画像サムネイル](#image-thumbnails) |
+| レジストリハイブの分析 | [ハイブの場所、ツール、タイムスタンプ](#windows-registry-information) |
+| 実行履歴とアプリケーションのインベントリ | [実行されたプログラム](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Windowsの一般的なアーティファクト
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Windows 10の通知
@@ -16,28 +31,28 @@ Windows タイムラインは、対応アプリケーションやドキュメン
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Windows Recallのスナップショット（Copilot+ PC）
 
-対応するWindows 11 Copilot+ PCでは、Recallはオプトイン方式です。現行ビルドでは、スナップショットとそのインデックスは、Windows HelloとVBSエンクレーブに紐づくキーで暗号化されています。ストアのオフラインコピーを平文のSQLiteデータベースとして扱わないでください。2024年のプレビュー版とリリース版の設計では、アクセス特性が異なります。<sup>[[77]](#references)</sup>
+対応するWindows 11 Copilot+ PCでは、Recallはオプトイン方式です。現行ビルドでは、スナップショットとそのインデックスは、Windows HelloとVBSエンクレーブに紐づくキーで暗号化されています。ストアのオフラインコピーをプレーンテキストのSQLiteデータベースとして扱わないでください。2024年のプレビュー版とリリース版では、アクセス特性が異なります。<sup>[[60]](#references)</sup>
 
-**Recallが有効な実行中のセッション**では、同じユーザーの`AIXHost.exe`レンダリングプロセスが、別のアクセス経路になります。TotalRecall Reloadedの概念実証では、このプロセスにDLLを挿入し、RecallのCOMインターフェイスを呼び出します。全履歴を抽出するには、引き続きユーザーがWindows Helloで認証する必要があります。これはオフライン復号でも、Hello認証の回避でもありません。研究者がこのツールについて記録したのはWindows 11 ARM64上での動作です。利用する前に、対象ビルドとの互換性を確認してください。<sup>[[78]](#references)[[77]](#references)</sup>
+**Recallが有効な実行中のセッション**では、同じユーザーの`AIXHost.exe`レンダリングプロセスが、別のアクセス経路になります。TotalRecall Reloadedの概念実証では、このプロセスにDLLを挿入し、RecallのCOMインターフェイスを呼び出します。全履歴を抽出するには、引き続きユーザーがWindows Helloで認証する必要があります。これはオフライン復号でも、Hello認証の回避でもありません。研究者がこのツールをWindows 11 ARM64で記録しているため、利用する前に対象ビルドとの互換性を確認してください。<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth`は`GetRecentCaptureThumbnail`を使い、Hello認証なしで最新のキャプチャの高解像度版を要求します。認証後、`--wait`を使うと、スクリーンショット、OCRテキスト、アプリケーションやウィンドウのコンテキストを含むキャプチャごとのメタデータを抽出できます。出力は、タイムスタンプ付きの`extraction_*`ディレクトリに書き込まれます。これらは概念実証で確認された、ビルドに依存する所見です。Recallが有効であることや、すべての画面がキャプチャされたことを保証するものではありません。<sup>[[78]](#references)</sup>
+`--preauth`は`GetRecentCaptureThumbnail`を使い、Hello認証なしで最新のキャプチャの高解像度版を要求します。認証後、`--wait`を使うと、スクリーンショット、OCRテキスト、アプリケーションやウィンドウのコンテキストを含むキャプチャごとのメタデータを抽出できます。出力は、タイムスタンプ付きの`extraction_*`ディレクトリに書き込まれます。これは概念実証で確認された、ビルドに依存する結果であり、Recallが有効であることや、すべての画面がキャプチャされたことを保証するものではありません。<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Windows 11のメモ帳のセッション状態（未保存のテキスト）
 
-タブ／セッション復元が有効なWindows 11ビルドでは、パッケージ版のメモ帳は、ユーザーごとの状態を`%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`に保持します。`TabState\{GUID}.bin`には、未保存のタブのテキストや、ファイルに紐づくタブで未保存の編集内容が含まれている場合があります。これらのテキストは、保存済みファイルに存在しないこともあります。`WindowState`は、開いているタブの順序とアクティブなタブを示します。これにより、状態ファイルは、アクセス後にスクラッチパッドのメモ、スクリプト、誤って貼り付けられたシークレットを探すのに役立つ情報源となります。これは、以前からある[メモ帳のメモリダンプ抽出](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text)とは異なります。<sup>[[79]](#references)</sup>
+タブ／セッション復元が有効なWindows 11ビルドでは、パッケージ版のメモ帳は、ユーザーごとの状態を`%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`に保持します。`TabState\{GUID}.bin`には、未保存のタブのテキストや、ファイルに紐づくタブで未保存の編集内容が含まれている場合があります。これらのテキストは、保存済みファイルに存在しないこともあります。`WindowState`は、開いているタブの順序とアクティブなタブを示します。このため、状態ファイルはアクセス後にスクラッチパッドのメモ、スクリプト、誤って貼り付けた秘密情報を調べるのに役立ちます。以前の[Notepadのメモリダンプ抽出](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text)とは異なります。<sup>[[62]](#references)</sup>
 
-メモ帳を開いたり、閉じたり、編集したりする前に、**全体**の`TabState`ディレクトリと`WindowState`ディレクトリをコピーします。これらの操作によって、未保存の編集チャンクがフラッシュされたり削除されたりすることがあります。<sup>[[79]](#references)</sup> 次に、コピーをオフラインで[WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)を使って解析します。このツールは、タブ／ウィンドウ状態のCSVと、最小構成ではないビルドでは編集チャンクの視覚化も出力します。<sup>[[80]](#references)</sup>復元されたタブの内容と編集チャンクの両方を確認してください。現在のタブに問題がなさそうに見えても、削除されたテキストが編集チャンクに残っていることがあります。<sup>[[79]](#references)</sup>
+Notepadを開いたり、閉じたり、編集したりする前に、**全体**の`TabState`および`WindowState`ディレクトリをコピーしてください。これらの操作によって、未保存の編集チャンクがフラッシュされたり、削除されたりする可能性があります。<sup>[[62]](#references)</sup>次に、コピーをオフラインで[WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)を使って解析します。このツールは、タブとウィンドウ状態のCSVを書き出し、最小構成ではないビルドでは、編集チャンクの可視化も行います。<sup>[[63]](#references)</sup>復元されたタブの内容と編集チャンクの両方を調べてください。現在のタブが無害に見えても、削除したテキストが編集チャンクに残っていることがあります。<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-存在しないと判断する前に、メモ帳の**アプリのバージョンと設定**を確認してください。セッション状態の保存は無効にできるためです。<sup>[[79]](#references)</sup>Markdown形式のタブでは、現在の内容は以前のキー入力ごとの未保存チャンクなしで保存されるため、編集の再生はできません。<sup>[[82]](#references)</sup>また、Notepad 11.2508.38.0に関する調査では、保存済みファイルのタブから以前の`file_content`、ハッシュ、最終書き込み時刻の各フィールドが取得できなくなったことも判明しています。すべてのビルドで保存済みファイル全体が保持されるとは限らないため、そうと決めつけないでください。<sup>[[81]](#references)</sup>
+不在を解釈する前に、メモ帳の**アプリのバージョンと設定**を確認してください。セッション状態の保存は無効にできます。<sup>[[62]](#references)</sup>Markdown形式のタブでは、以前のようにキー入力ごとの未保存チャンクは保存されず、現在の内容のみが保存されるため、編集の再生は利用できません。編集の再生は利用できません。<sup>[[65]](#references)</sup>メモ帳 11.2508.38.0に関する調査では、保存済みファイルのタブで以前の`file_content`、ハッシュ、最終書き込み時刻の各フィールドが表示されなくなったことも判明しています。すべてのビルドで保存済みファイル全体が保持されると想定しないでください。<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS（代替データストリーム）
 
@@ -204,17 +219,17 @@ Vista以降では、`C:\Windows\inf\setupapi.dev.log`を調べると、デバイ
 - メールを送信した**送信者**（メールアドレス、IPアドレス、メールを転送したメールサーバー）
 - **送信日時**
 
-また、`References`ヘッダーと`In-Reply-To`ヘッダーには、返信を会話に関連付けるために使われるメッセージIDが含まれる場合があります。<sup>[[76]](#references)</sup>
+また、`References` ヘッダーと `In-Reply-To` ヘッダーには、返信を会話に関連付けるためのメッセージ ID が含まれることがあります。<sup>[[59]](#references)</sup>
 
 ![プラグアンドプレイのクリーンアップ - メール：メールの送信日時](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Windowsメールアプリ
 
-このアプリケーションは、`\Users\<username>\AppData\Local\Comms\Unistore\data\3\`などのパスにある補助的なテキストファイルまたはHTMLファイルにメールの内容を保存します。正確なフォルダー番号やファイル構成は、アーティファクトによって異なる場合があります。<sup>[[75]](#references)</sup>
+このアプリケーションは、メールの内容を `\Users\<username>\AppData\Local\Comms\Unistore\data\3\` などのパスにある補助的なテキストファイルまたは HTML ファイルに保存します。番号付きのフォルダーやファイルの正確な構成は、アーティファクトによって異なる場合があります。<sup>[[58]](#references)</sup>
 
-メールおよび**連絡先**の**メタデータ**は、**ESEデータベース** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`内にあります。<sup>[[75]](#references)</sup>
+メールの**メタデータ**と**連絡先**は、**ESEデータベース**内にあります`\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`。<sup>[[58]](#references)</sup>
 
-`store.vol`はExtensible Storage Engine（ESE）形式を使用します。コピーを使用し、[ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html)などのESEパーサーで調べます。ツールが`.edb`拡張子を必要とする場合は、コピーのみをリネームし、`Message`テーブルを信頼する前に、テーブルスキーマを確認してください。<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol`はExtensible Storage Engine（ESE）形式を使用します。コピーを使って作業し、[ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html)などのESEパーサーを使用してください。ツールが`.edb`拡張子を必要とする場合は、コピーのみをリネームし、`Message`テーブルを利用する前に、テーブルスキーマを確認してください。<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ Outlookのデータファイルの場所は、バージョンやアカウント�
 
 レジストリパス`HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook`から、Outlookプロファイルと関連するデータファイルの構成を特定できる場合があります。
 
-PSTファイルには、メッセージ、連絡先、予定表データ、その他のOutlookアイテムが含まれる場合があります。コピーを[**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html)で調べることができます。<sup>[[25]](#references)[[67]](#references)</sup>
+PSTファイルには、メッセージ、連絡先、カレンダーデータ、その他のOutlookアイテムが含まれることがあります。コピーを[**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html)で確認できます。<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Windowsメールアプリ - Microsoft Outlook：Kernel PST Viewerツールを使ってPSTファイルを開くことができます](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Microsoft Outlook OSTファイル
 
-**OSTファイル**は、ExchangeまたはMicrosoft 365アカウント用のローカルキャッシュです。キャッシュモードはPOPまたはIMAPアカウントには適用されません。オフライン期間は設定可能で、既定では12か月であることが多い一方、PST/OSTのサイズ上限は別途設定できます。OSTファイルを表示するには、[**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html)を利用できます。<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+**OSTファイル**は、ExchangeまたはMicrosoft 365アカウント用のローカルキャッシュです。キャッシュモードはPOPまたはIMAPアカウントには適用されません。オフライン期間は設定可能で、既定では12か月であることが多い一方、PST/OSTのサイズ上限は別途設定できます。OSTファイルを表示するには、[**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html)を使用できます。<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>添付ファイルの復元
 
 失われた添付ファイルは、次の場所から復元できる場合があります。
 
 - 従来のOutlook/IE構成の場合: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- 新しいOutlook/IE11構成の場合: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`。<sup>[[65]](#references)</sup>
+- 新しいOutlook/IE11構成の場合：`%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`。<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>ThunderbirdのMBOXファイル
 
 **Thunderbird**のプロファイルデータは`%APPDATA%\Thunderbird\Profiles`に保存されます。メールフォルダーには通常、アカウントごとの`Mail`または`ImapMail`ディレクトリ内に、拡張子のないmboxファイルが使われます。<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>画像のサムネイル
+## <span class="translation-source-anchor" id="image-thumbnails"></span>画像のサムネイル
 
 - **Windows XP**: サムネイルプレビューは通常、フォルダーごとの`thumbs.db`ファイルに保存されていました。
 - **ネットワークフォルダー**: 関連するサムネイル機能が有効な場合、UNCフォルダーに`thumbs.db`ファイルが作成されることがあります。すべてのWindowsバージョンやポリシーで作成されるとは限らないため、注意してください。
 - **Windows Vista以降**: システムのサムネイルキャッシュは`%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer`に一元管理され、**thumbcache_xxx.db**などのファイルが保存されます。[**Thumbsviewer**](https://thumbsviewer.github.io)は従来の`Thumbs.db`を解析できます。一方、[**ThumbCache Viewer**](https://thumbcacheviewer.github.io)は最新のサムネイルキャッシュデータベースを解析できます。<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Windowsレジストリ情報
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Windowsレジストリ情報
 
 システムおよびユーザーの構成データを保存するWindowsレジストリは、次の場所にあるハイブファイルに格納されています。
 
 - `%WINDIR%\System32\Config`には、さまざまな`HKEY_LOCAL_MACHINE`サブキーを構成するコンピューターのハイブがあります。
 - `%USERPROFILE%\NTUSER.DAT`には、ユーザーの`HKEY_CURRENT_USER`ハイブがあります。
 - 一部の古いWindowsインストールでは、`%WINDIR%\System32\Config\RegBack\`にもコピーが保存されています。Windows 10バージョン1803以降では、定期バックアップを有効にしない限り、このディレクトリにファイルが自動的に保存されません。<sup>[[34]](#references)[[35]](#references)</sup>
-- 最新のWindowsでは、ユーザーごとのシェルおよびクラス登録データも通常`%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat`に保存されています。<sup>[[34]](#references)[[66]](#references)</sup>
+- ユーザーごとのシェルおよびクラス登録データも、最新の Windows では通常 `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` に保存されています。<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>ツール
 
@@ -282,7 +297,7 @@ PSTファイルには、メッセージ、連絡先、予定表データ、そ�
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>最終書き込み時刻
 
-レジストリキーには最終書き込み時刻のタイムスタンプがあり、Windows はキーまたはその値エントリのいずれかについてこれを公開します。そのため、値が必ずしも独立した変更タイムスタンプを持つとは限りません。<sup>[[69]](#references)</sup>
+レジストリキーには最終書き込み時刻が記録されます。Windows では、キーまたはその値エントリのいずれかについてこの時刻を確認できます。そのため、値自体に独立した変更時刻があるとは限りません。<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ interesting-windows-registry-keys.md
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Windows の最近使ったアプリ
 
-該当する情報を公開する Windows 10 のバージョンでは、`NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps`にアプリケーションごとのサブキーがあり、最終使用時刻や起動回数などのフィールドが含まれています。このアーティファクトはそれ以降のリリースでは削除されているため、対象のビルドを確認してください。<sup>[[64]](#references)</sup>
+公開されている Windows 10 のバージョンでは、`NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps`にアプリケーションごとのサブキーが含まれ、最終使用時刻や起動回数などのフィールドが記録されています。このアーティファクトは後のリリースでは削除されているため、対象のビルドを確認してください。<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM（バックグラウンド アクティビティ モデレーター）
 
-バックグラウンド アクティビティ モデレーターが公開されているシステムでは、`SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}`または新しい`...\bam\State\UserSettings\{SID}`のパスを調べます。値はユーザー SID をキーとし、追跡された実行ファイルのパスや FILETIME に類似した実行データを含む場合があります。このアーティファクトはバージョンに依存するため、ほかの証拠と照合してください。<sup>[[63]](#references)</sup>
+バックグラウンド アクティビティ モデレーターが公開されているシステムでは、`SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}`または新しい`...\bam\State\UserSettings\{SID}`のパスを調べます。値はユーザー SID をキーとし、追跡された実行ファイルのパスや FILETIME 形式の実行データが含まれる場合があります。このアーティファクトはバージョンに依存するため、ほかの証拠と照合してください。<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Windows プリフェッチ
 
@@ -387,129 +402,19 @@ Windows 7システムでは、`C:\Windows\AppCompat\Programs\RecentFileCache.bcf
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>スケジュールされたタスク
 
-スケジュールされたタスクの証拠は、最新のタスクの場合は`C:\Windows\System32\Tasks`に、従来のタスクの場合は`C:\Windows\Tasks`の`.job`ファイルに見つかることがあります。OSに適したタスク定義形式を調べてください。<sup>[[73]](#references)[[74]](#references)</sup>
+最新のタスクの証拠は `C:\Windows\System32\Tasks` に、従来のタスクの証拠は `C:\Windows\Tasks` にある `.job` ファイルに見つかる場合があります。OSに適したタスク定義形式を調べてください。<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>サービス
 
-サービス制御マネージャーのデータベースは`SYSTEM\CurrentControlSet\Services`にあります（オフラインのSYSTEMハイブの場合は、対応するcontrol-setキーを調べてください）。実行ファイルのパスや開始の種類など、サービスとドライバーの構成情報が含まれています。<sup>[[72]](#references)</sup>
+サービス コントロール マネージャーのデータベースは `SYSTEM\CurrentControlSet\Services` にあります（オフラインの SYSTEM ハイブでは、対応するコントロール セットのキーを調べてください）。ここには、実行ファイルのパスや開始の種類など、サービスとドライバーの構成が含まれています。<sup>[[55]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-store"></span>**Windows ストア**
 
-インストールされているWindows Storeアプリケーションは、`\ProgramData\Microsoft\Windows\AppRepository\`以下に記録されていることがあり、データベース **`StateRepository-Machine.srd`** も含まれます。スキーマとパスはWindowsのリリースによって異なります。<sup>[[71]](#references)</sup>
+インストール済みの Windows ストア アプリは、データベース **`StateRepository-Machine.srd`** を含め、`\ProgramData\Microsoft\Windows\AppRepository\` の下に表される場合があります。スキーマとパスは Windows のリリースによって異なります。<sup>[[54]](#references)</sup>
 
 このデータベースには、アプリケーション識別子、パッケージ番号、表示名が含まれている場合があります。識別子に欠番があることだけでは、アプリケーションがアンインストールされた証拠にはなりません。パッケージとレジストリの状態と照合してください。
 
-パッケージ登録は`HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`にも存在する場合があります。Microsoftの資料では、プロビジョニング済みアプリを削除するためのバージョン固有の`Deprovisioned`サブキーが説明されています。すべてのビルドに`Deleted`サブキーが存在すると想定しないでください。<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Windowsイベント
-
-プロバイダーによっては、Windowsイベントに次の情報が含まれます。
-
-- 発生した事象
-- イベントスキーマおよびホストの時刻情報に照らして解釈する必要がある`TimeCreated`タイムスタンプ
-- 関与したユーザー
-- 関与したホスト（ホスト名、IPアドレス）
-- アクセスされたアセット（ファイル、フォルダー、プリンター、サービス）。<sup>[[49]](#references)</sup>
-
-Windows Vistaより前では、イベントログは通常、`C:\Windows\System32\config`以下の従来のバイナリ形式を使用していました。Vista以降ではWindowsイベントログ形式が使用され、通常は`C:\Windows\System32\winevt\Logs`以下に保存されます。`.evtx`ファイルには、XML形式でレンダリングされたイベントデータが含まれます。<sup>[[46]](#references)[[47]](#references)</sup>
-
-SYSTEMレジストリには、構成されたファイルパスや保持設定など、チャネル構成が **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`** に保存されています。<sup>[[47]](#references)</sup>
-
-Windowsイベントビューアー（**`eventvwr.msc`**）や、[**Event Log Explorer**](https://eventlogxp.com)などのツール、[**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md)を使って表示できます。<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Windows セキュリティイベントログについて
-
-Vista 以降では、Security チャネルは通常 `C:\Windows\System32\winevt\Logs\Security.evtx` に保存されます。最大サイズと保持ポリシーは設定可能です。循環ログ記録では、ファイルが上限に達すると古い記録が上書きされる場合があります。関連する監査が有効になっている場合、このチャネルには認証、ログオフ、特権、監査ポリシー、オブジェクトアクセスの各イベントが記録されます。<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>ユーザー認証に関する主なイベント ID:
-
-- **イベント ID 4624**: アカウントへのログオンに成功しました。<sup>[[50]](#references)</sup>
-- **イベント ID 4625**: アカウントへのログオンに失敗しました。<sup>[[51]](#references)</sup>
-- **イベント ID 4634**: ログオンセッションが終了しました。<sup>[[52]](#references)</sup>
-- **イベント ID 4647**: ユーザーがログオフを開始しました。<sup>[[53]](#references)</sup>
-- **イベント ID 4672**: 新しいログオンに特別な特権が割り当てられました。システムアカウントや管理者アカウントでは一般的なため、これだけで悪意のある活動の証拠とはなりません。<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>4624、4625、4634、4647 に記録されることが多いログオンの種類:
-
-- **対話型 (2)**: ローカルでの対話型ログオン。
-- **ネットワーク (3)**: 共有リソースへのアクセス。
-- **バッチ (4)**: バッチプロセスによるログオン。
-- **サービス (5)**: サービスによるログオン。
-- **ロック解除 (7)**: ワークステーションのロック解除。
-- **NetworkCleartext (8)**: 認証パッケージに平文の資格情報を渡すネットワークログオン。
-- **NewCredentials (9)**: 外部接続に使用する、指定された別の資格情報でのログオン。
-- **リモート対話型 (10)**: リモート デスクトップまたはターミナル サービスによるログオン。
-- **キャッシュされた対話型 (11)**: キャッシュされたドメイン資格情報を使用する対話型ログオン。
-- **キャッシュされたリモート対話型 (12)**: キャッシュされたリモート対話型ログオン。
-- **キャッシュされたロック解除 (13)**: キャッシュされた資格情報を使用したロック解除。<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>イベント ID 4625 のステータスコードとサブステータスコード:
-
-- **0xC0000064**: 該当するユーザーがいません。
-- **0xC000006A**：ユーザー名は正しいが、パスワードが間違っている。
-- **0xC0000234**：アカウントがロックアウトされている。
-- **0xC0000072**：アカウントが無効になっている。
-- **0xC000006F**：許可された時間外のログオン。
-- **0xC0000070**：ワークステーションの制限に違反している。
-- **0xC0000193**：アカウントの有効期限が切れている。
-- **0xC0000071**：パスワードの有効期限が切れている。
-- **0xC0000133**：クライアントとサーバーの時刻差が大きすぎる。
-- **0xC0000224**：アカウントのパスワードを変更する必要がある。
-- **0xC0000225**：`STATUS_NOT_FOUND`。このコードだけでは、システムの不具合か攻撃かを特定できない。
-- **0xC000015B**：要求されたログオンの種類は、このアカウントに許可されていない。<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>イベントID 4616：
-
-- **時刻の変更**：システム時刻が変更された。多くのイベントは通常の時刻サービスによる補正を反映しているため、改ざんと判断する前に、実行者と時刻ソースを照合する。<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>イベントID 12、13、1074、6005、6006、6008、6009：
-
-- **電源とサービスの状況**：イベント12はOSの起動、13はOSのシャットダウン、1074は計画されたシャットダウンまたは再起動、6008は予期しないシャットダウンを記録し、6009は起動時のWindowsバージョンを記録する。イベント6005と6006は、それぞれイベントログサービスの開始と停止を示す。これら自体はOSの起動やシャットダウンの証拠ではない。<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>イベントID 1102：
-
-- **ログの削除**：イベント1102はセキュリティ監査ログが消去されたことを記録する。このイベントだけで意図を決めつけず、実行者と前後のイベントを調査する。<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>USBデバイス追跡のイベントID：
-
-- **20001 / 20003**：初回使用やインストールのアクティビティを特定するのに役立つ`UserPnp`のデバイスインストールイベント。
-- **10000 / 10100**：デバイスのアクティビティに伴って発生する場合がある`DriverFrameworks-UserMode`のイベント。
-- **イベントID 112**：挿入に関連するタイムスタンプの把握に役立つ`DeviceSetupManager/Admin`のアクティビティ。
-- プロバイダー、チャネル、イベントの意味はWindowsのバージョンによって異なる。意味を判断する前に、プロバイダー名とイベントのペイロードを確認する。<sup>[[59]](#references)</sup>
-
-ログオンの種類と、それに関連する認証情報の例については、[Altered Securityの詳細ガイド](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)を参照してください。<sup>[[60]](#references)</sup>
-
-ログオンの種類、状態、サブステータス、送信元アドレス、プロセスの各フィールドなどのイベント詳細は、イベント ID 4625 の状況把握に役立ちます。状態コードや繰り返される失敗パターンは調査の手掛かりであり、結論ではありません。<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Windows イベントの復元
-
-イベントログは通常、循環方式で記録されるため、ロガーによって上書きされたレコードは復元できない場合があります。稼働中のシステムを操作する前に、フォレンジックイメージまたは作業用コピーを保存してください。対象の`.evtx`データにツールのバージョンが対応していることを確認したうえで、**Bulk_extractor**などの検証済みパーサーまたはカーバーを使用し、イベントを復元しようというだけの理由で、稼働中のシステムのプラグを抜かないでください。<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Windows イベントを使った一般的な攻撃の特定
-
-実用的なイベント ID のリファレンスについては、既存の[Red Team Recipe](https://redteamrecipe.com/event-codes/)へのリンクを参照し、その例を上記のプロバイダーのドキュメントと照らし合わせて検証してください。
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>ブルートフォース攻撃
-
-繰り返されるイベント ID 4625 の失敗を、その後の 4624 の成功、ログオンの種類、状態、送信元、アカウントの状況と関連付けてください。この一連の動きは調査の指標であり、攻撃の証拠ではありません。<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>時刻の変更
-
-イベント ID 4616 はシステム時刻の変更を記録するため、タイムライン分析を複雑にすることがあります。時刻サービスの記録やホストの証拠と照合してください。<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>USB デバイスの追跡
-
-USB のイベント ID はプロバイダー固有です。`UserPnp` 20001/20003、`DriverFrameworks-UserMode` 10000/10100、`DeviceSetupManager/Admin` 112 を SetupAPI およびレジストリの痕跡と関連付けてください。<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>システム電源イベント
-
-OS の起動、シャットダウン、再起動、予期しない電源断の状況把握には 12/13/1074/6008/6009 を使用してください。6005/6006 はイベントログサービスの開始／停止を示します。<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>ログの削除
-
-セキュリティイベント ID 1102 はセキュリティ監査ログが消去されたことを記録します。実行したアカウントおよびプロセスと関連付けて調査してください。<sup>[[62]](#references)</sup>
-
-
+パッケージ登録は `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\` の下にも表示される場合があります。Microsoft のドキュメントでは、削除されたプロビジョニング済みアプリ用のバージョン固有の `Deprovisioned` サブキーが説明されています。すべてのビルドに `Deleted` サブキーが存在すると想定しないでください。<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
@@ -558,41 +463,24 @@ OS の起動、シャットダウン、再起動、予期しない電源断の�
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [イベントログファイル形式](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Eventlogレジストリキー](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [TimeCreatedイベントプロパティ](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [イベント4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [イベント4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [イベント4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [イベント4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [イベント4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: NTSTATUS値](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [イベント 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [システムイベントログを使用して予期しない再起動をトラブルシューティングする](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [処理中のシャットダウンをトラブルシューティングする](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Windows 10のUSBストレージデバイスのフォレンジック](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Windowsログオンの種類を徹底解説](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [イベントログエクスプローラー](https://eventlogxp.com)
-- [62] [イベント 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [バックグラウンドアクティビティモデレーター](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [レジストリ - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Outlookデスクトップでクイック印刷を使用するとPDF添付ファイルが印刷されなくなる](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Windowsレジストリファイル](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Kernel PST ビューアー](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Kernel OSTビューアー](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [更新中に削除したアプリが復元されないようにする](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT：FTKおよびRegistry Viewerのテスト結果](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [インストール済みサービスのデータベース](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [タスク](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [タスクスケジューラサービスを利用できないというエラーでスケジュールされたタスクが失敗する](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Windows Mailデータベースの操作](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322：インターネットメッセージ形式](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Windowsクライアント向けRecallを管理する](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
-- [79] [そのWindowsメモ帳のウィンドウ、本当に空ですか？](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [メモ帳の状態ライブラリとWindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Windowsの痕跡を探る：メモ帳ファイル](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Windowsメモ帳のMarkdownサポート](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [バックグラウンド アクティビティ モデレーター](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [レジストリ - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Outlook デスクトップでクイック印刷を使っても PDF 添付ファイルが印刷されない](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Windows レジストリ ファイル](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Kernel PST ビューアー](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Kernel OSTビューアー](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [更新中に削除したアプリが再び表示されないようにする](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: FTK と Registry Viewer のテスト結果](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [インストール済みサービスのデータベース](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [タスク](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [タスク スケジューラ サービスを利用できませんというエラーでスケジュールされたタスクが失敗する](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Windows Mail データベースの操作](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: インターネットメッセージ形式](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Windows クライアント向け Recall の管理](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [Windows メモ帳のウィンドウは本当に空ですか？](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [メモ帳状態ライブラリと WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Windowsのアーティファクトを探る：メモ帳ファイル](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Windowsメモ帳のMarkdownサポート](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
