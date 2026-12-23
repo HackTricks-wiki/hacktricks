@@ -158,19 +158,19 @@ requests.post(
 #### <span class="translation-source-anchor" id="mitigations"></span>Мере ублажавања
 
 * Nadogradite na **InvokeAI ≥ 5.4.3** – zakrpa podrazumevano postavlja `scan=True` i obavlja skeniranje na malver pre deserijalizacije.<sup>[[2]](#references)</sup>
-* Prilikom programskog učitavanja kontrolnih tačaka koristite `torch.load(file, weights_only=True)` ili novi pomoćni program [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security).
+* Za rečnike stanja tenzora koristite dokumentovani API `torch.load(file, weights_only=True)`.<sup>[[26]](#references)</sup> Ovo ograničava raspakivanje objekata, ali ne sprečava uskraćivanje usluge.<sup>[[4]](#references)</sup>
 * Sprovodite liste dozvoljenih izvora modela / potpise i pokrećite uslugu uz najmanje potrebne privilegije.
 
 > ⚠️ Imajte na umu da je **svaki** format zasnovan na Python pickle-u (uključujući mnoge datoteke `.pt`, `.pkl`, `.ckpt`, `.pth`) inherentno nebezbedan za deserijalizaciju iz nepouzdanih izvora.
 
 ---
 
-Primer privremene mere ublažavanja rizika ako morate da nastavite da koristite starije verzije InvokeAI iza obrnutog proksija:
+Za starije verzije InvokeAI-ja iza obrnutog proksija, dodajte ova pravila u postojeću lokaciju proksija za instalaciju modela. Nginx se zaustavlja na prvom pravilu koje se podudara, zato lista dozvoljenih za CI mora da prethodi pravilu `deny all`; ako ih obrnete, blokiraćete i CI klijente.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [PyTorch implementacija skladišta `_load_from_bytes`](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [CPython pickle mapiranje kompatibilnosti za `find_class`](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [CPython `_compat_pickle` mapiranje uvoza](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [PyTorch torch.load API](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Nginx HTTP модул за приступ: правила дозвољавања/одбијања по принципу првог поклапања](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
