@@ -128,6 +128,7 @@
     - [Κόλπα με ZIP](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Ψηφιακά ίχνη των Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [Ενδιαφέροντα κλειδιά μητρώου των Windows](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Ανάλυση αρχείου καταγραφής συμβάντων των Windows (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ Ιδιωτικότητα
 
 - [Επιθετική Ιδιωτικότητα, Αποφυγή Απόδοσης Ευθύνης και OPSEC](privacy/README.md)

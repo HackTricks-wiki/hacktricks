@@ -14,6 +14,8 @@
 | Μικρό αποτύπωμα σφάλματος | [Εξέταση αναφοράς σφάλματος Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Καταγραφή δικτυακής κίνησης | [Εξέταση PCAP και εξαγωγή πληροφοριών](pcap-inspection/README.md#extract-information) |
 | Αρχεία καταγραφής Zeek | [Ανάλυση αρχείων καταγραφής συνδέσεων και DNS του Zeek](pcap-inspection/README.md#zeek) |
+| Στοιχεία από το σύστημα αρχείων, τις εφαρμογές ή το μητρώο των Windows | [Κατάλογος τεκμηρίων των Windows](windows-forensics/README.md#choose-by-evidence-type) |
+| Αρχεία καταγραφής συμβάντων των Windows (EVTX) | [Θέσεις αρχείων καταγραφής, προγράμματα προβολής και ανάλυση συμβάντων](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Ανακτημένο τεχνούργημα εφαρμογής ή μορφότυπου αρχείου | [Εξέταση ειδική για λογισμικό και τύπο αρχείου](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Δημιουργία και Προσάρτηση Εικόνας

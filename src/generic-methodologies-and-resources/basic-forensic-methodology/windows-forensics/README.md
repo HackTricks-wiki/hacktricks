@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Επιλογή με βάση τον τύπο των αποδεικτικών στοιχείων
+
+Για αρχεία EVTX και την ερμηνεία αναγνωριστικών συμβάντων, χρησιμοποιήστε την [ανάλυση αρχείων καταγραφής συμβάντων των Windows](windows-event-logs.md#log-locations-and-viewers). Για άλλα τεκμήρια των Windows, επιλέξτε παρακάτω μια οικογένεια τεκμηρίων.
+
+| Αποδεικτικό στοιχείο ή εργασία | Ξεκινήστε εδώ |
+| --- | --- |
+| Ειδοποιήσεις, Χρονολόγιο, Recall ή κατάσταση του Σημειωματάριου | [Τεκμήρια δραστηριότητας εφαρμογών](#generic-windows-artifacts) |
+| Διαγραμμένα αρχεία, σκιώδη αντίγραφα ή ανάκτηση του Office | [Αντίγραφα ασφαλείας αρχείων](#file-backups) |
+| Πρόσφατα έγγραφα και λίστες μετάβασης | [Στοιχεία Shell](#shell-items) |
+| Ιστορικό αφαιρούμενων συσκευών | [Τεκμήρια USB και SetupAPI](#use-of-windows-usbs) |
+| Αποθήκες αλληλογραφίας και συνημμένα | [Τεκμήρια email](#emails) |
+| Βάσεις δεδομένων μικρογραφιών | [Μικρογραφίες εικόνων](#image-thumbnails) |
+| Ανάλυση κυψελών μητρώου | [Θέσεις κυψελών, εργαλεία και χρονικές σημάνσεις](#windows-registry-information) |
+| Εκτέλεση και απογραφή εφαρμογών | [Εκτελεσμένα προγράμματα](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Γενικά τεχνουργήματα Windows
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Ειδοποιήσεις Windows 10
@@ -16,28 +31,28 @@
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Στιγμιότυπα Windows Recall (υπολογιστές Copilot+)
 
-Το Recall είναι προαιρετικό σε υποστηριζόμενους υπολογιστές Windows 11 Copilot+. Οι τρέχουσες εκδόσεις κρυπτογραφούν τα στιγμιότυπα και το ευρετήριό τους με κλειδιά που συνδέονται με το Windows Hello και έναν θύλακα VBS. Μην αντιμετωπίζετε ένα αντίγραφο του αποθηκευτικού χώρου εκτός σύνδεσης ως βάση δεδομένων SQLite απλού κειμένου· η προεπισκόπηση του 2024 και η έκδοση που κυκλοφόρησε έχουν διαφορετικά χαρακτηριστικά πρόσβασης.<sup>[[77]](#references)</sup>
+Το Recall είναι προαιρετικό σε υποστηριζόμενους υπολογιστές Windows 11 Copilot+. Οι τρέχουσες εκδόσεις κρυπτογραφούν τα στιγμιότυπα και το ευρετήριό τους με κλειδιά που συνδέονται με το Windows Hello και έναν θύλακα VBS. Μην αντιμετωπίζετε ένα αντίγραφο του αποθηκευτικού χώρου εκτός σύνδεσης ως βάση δεδομένων SQLite απλού κειμένου· η προεπισκόπηση του 2024 και η έκδοση που κυκλοφόρησε έχουν διαφορετικά χαρακτηριστικά πρόσβασης.<sup>[[60]](#references)</sup>
 
-Για μια **ενεργή συνεδρία Recall με ενεργοποιημένη τη λειτουργία**, η διεργασία απόδοσης `AIXHost.exe` του ίδιου χρήστη αποτελεί διαφορετική επιφάνεια πρόσβασης. Η απόδειξη ιδέας TotalRecall Reloaded εισάγει ένα DLL σε αυτήν τη διεργασία και καλεί τις διεπαφές COM του Recall. Για την εξαγωγή ολόκληρου του ιστορικού εξακολουθεί να απαιτείται έλεγχος ταυτότητας του χρήστη μέσω του Windows Hello· αυτό δεν είναι αποκρυπτογράφηση εκτός σύνδεσης ούτε παράκαμψη του Hello. Ο ερευνητής τεκμηρίωσε το εργαλείο σε Windows 11 ARM64, επομένως επαληθεύστε τη συμβατότητα με την έκδοση-στόχο πριν βασιστείτε σε αυτό.<sup>[[78]](#references)[[77]](#references)</sup>
+Για μια **ενεργή συνεδρία Recall με ενεργοποιημένη τη λειτουργία**, η διεργασία απόδοσης `AIXHost.exe` του ίδιου χρήστη αποτελεί διαφορετική επιφάνεια πρόσβασης. Η απόδειξη ιδέας TotalRecall Reloaded εισάγει ένα DLL σε αυτήν τη διεργασία και καλεί τις διεπαφές COM του Recall. Για την εξαγωγή ολόκληρου του ιστορικού εξακολουθεί να απαιτείται έλεγχος ταυτότητας του χρήστη μέσω του Windows Hello· αυτό δεν είναι αποκρυπτογράφηση εκτός σύνδεσης ούτε παράκαμψη του Hello. Ο ερευνητής τεκμηρίωσε το εργαλείο σε Windows 11 ARM64, επομένως επαληθεύστε τη συμβατότητά του με την έκδοση-στόχο πριν βασιστείτε σε αυτό.<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-Η επιλογή `--preauth` χρησιμοποιεί το `GetRecentCaptureThumbnail` για να ζητήσει μια μεγάλη απόδοση της πιο πρόσφατης λήψης χωρίς Hello. Μετά την εξουσιοδότηση, η επιλογή `--wait` μπορεί να εξαγάγει στιγμιότυπα οθόνης, κείμενο OCR και μεταδεδομένα ανά λήψη, συμπεριλαμβανομένων πληροφοριών για την εφαρμογή και το παράθυρο. Το αποτέλεσμα αποθηκεύεται σε έναν κατάλογο `extraction_*` με χρονική σήμανση. Πρόκειται για ευρήματα εξαρτώμενα από την έκδοση, που προκύπτουν από την απόδειξη ιδέας, και όχι για εγγύηση ότι το Recall είναι ενεργοποιημένο ή ότι καταγράφηκε κάθε οθόνη.<sup>[[78]](#references)</sup>
+Η επιλογή `--preauth` χρησιμοποιεί το `GetRecentCaptureThumbnail` για να ζητήσει μια μεγάλη απόδοση της πιο πρόσφατης λήψης χωρίς Hello. Μετά την εξουσιοδότηση, η επιλογή `--wait` μπορεί να εξαγάγει στιγμιότυπα οθόνης, κείμενο OCR και μεταδεδομένα ανά λήψη, συμπεριλαμβανομένων πληροφοριών για την εφαρμογή και το παράθυρο. Το αποτέλεσμα αποθηκεύεται σε έναν κατάλογο `extraction_*` με χρονική σήμανση. Αυτά είναι ευρήματα που εξαρτώνται από την έκδοση, από την απόδειξη της ιδέας, και όχι εγγύηση ότι είναι ενεργοποιημένο το Recall ή ότι καταγράφηκε κάθε οθόνη.<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Κατάσταση συνεδρίας του Σημειωματάριου στα Windows 11 (μη αποθηκευμένο κείμενο)
 
-Σε εκδόσεις των Windows 11 με ενεργοποιημένη την επαναφορά καρτελών/συνεδρίας, το πακέτο του Σημειωματάριου διατηρεί την κατάσταση ανά χρήστη στο `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. Το `TabState\{GUID}.bin` μπορεί να περιέχει κείμενο από μη αποθηκευμένη καρτέλα ή μη αποθηκευμένες αλλαγές σε καρτέλα που αντιστοιχεί σε αρχείο, ακόμη κι όταν αυτό το κείμενο απουσιάζει από το αποθηκευμένο αρχείο. Το `WindowState` προσδιορίζει τη σειρά των ανοιχτών καρτελών και την ενεργή καρτέλα. Αυτό καθιστά τα αρχεία κατάστασης χρήσιμη πηγή μετά την απόκτηση πρόσβασης για πρόχειρες σημειώσεις, σενάρια και μυστικά που επικολλήθηκαν κατά λάθος· δεν είναι το ίδιο με την παλαιότερη [εξαγωγή απόρριψης μνήμης του Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[79]](#references)</sup>
+Σε εκδόσεις των Windows 11 με ενεργοποιημένη την επαναφορά καρτελών/συνεδρίας, το πακέτο του Σημειωματάριου διατηρεί την κατάσταση ανά χρήστη στο `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. Το `TabState\{GUID}.bin` μπορεί να περιέχει κείμενο από μη αποθηκευμένη καρτέλα ή μη αποθηκευμένες αλλαγές σε καρτέλα που αντιστοιχεί σε αρχείο, ακόμη κι όταν αυτό το κείμενο απουσιάζει από το αποθηκευμένο αρχείο. Το `WindowState` προσδιορίζει τη σειρά των ανοιχτών καρτελών και την ενεργή καρτέλα. Έτσι, τα αρχεία κατάστασης αποτελούν χρήσιμη πηγή μετά την απόκτηση πρόσβασης για σημειώσεις πρόχειρου, σκριπτ και μυστικά που επικολλήθηκαν κατά λάθος· δεν είναι το ίδιο με την παλαιότερη [εξαγωγή μνήμης του Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[62]](#references)</sup>
 
-Αντιγράψτε τους **ολόκληρους** καταλόγους `TabState` και `WindowState` πριν ανοίξετε, κλείσετε ή επεξεργαστείτε το Notepad: αυτές οι ενέργειες μπορούν να εγγράψουν ή να αφαιρέσουν μη αποθηκευμένα τμήματα επεξεργασίας.<sup>[[79]](#references)</sup> Στη συνέχεια, αναλύστε τα αντίγραφα εκτός σύνδεσης με το [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), το οποίο δημιουργεί αρχεία CSV για τις καρτέλες/την κατάσταση παραθύρου και, στη μη ελάχιστη έκδοσή του, απεικονίσεις των τμημάτων επεξεργασίας.<sup>[[80]](#references)</sup> Εξετάστε τόσο το ανακτημένο περιεχόμενο των καρτελών όσο και τα τμήματα επεξεργασίας: το διαγραμμένο κείμενο μπορεί να παραμένει στα δεύτερα, ενώ η τρέχουσα καρτέλα φαίνεται ακίνδυνη.<sup>[[79]](#references)</sup>
+Αντιγράψτε ολόκληρους τους καταλόγους **πλήρεις** `TabState` και `WindowState` πριν ανοίξετε, κλείσετε ή επεξεργαστείτε το Notepad: αυτές οι ενέργειες μπορούν να εγγράψουν ή να αφαιρέσουν μη αποθηκευμένα τμήματα επεξεργασίας.<sup>[[62]](#references)</sup> Στη συνέχεια, αναλύστε τα αντίγραφα εκτός σύνδεσης με το [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), το οποίο δημιουργεί αρχεία CSV για τις καρτέλες/την κατάσταση παραθύρου και, στη μη ελάχιστη έκδοσή του, απεικονίσεις των τμημάτων επεξεργασίας.<sup>[[63]](#references)</sup> Εξετάστε τόσο το ανακτημένο περιεχόμενο της καρτέλας όσο και τα τμήματα επεξεργασίας: το διαγραμμένο κείμενο μπορεί να παραμένει στα τελευταία, ενώ η τρέχουσα καρτέλα φαίνεται αβλαβής.<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-Ελέγξτε την **έκδοση και τις ρυθμίσεις της εφαρμογής** Notepad προτού ερμηνεύσετε την απουσία: η αποθήκευση κατάστασης συνεδρίας μπορεί να είναι απενεργοποιημένη.<sup>[[79]](#references)</sup> Στις καρτέλες μορφοποιημένες ως Markdown, το τρέχον περιεχόμενο αποθηκεύεται χωρίς τα παλαιότερα μη αποθηκευμένα τμήματα ανά πάτημα πλήκτρου, οπότε δεν είναι δυνατή η αναπαραγωγή των αλλαγών.<sup>[[82]](#references)</sup> Έρευνα για το Notepad 11.2508.38.0 διαπίστωσε επίσης ότι οι καρτέλες αποθηκευμένων αρχείων δεν εμφανίζουν πλέον τα προηγούμενα πεδία `file_content`, κατακερματισμού και χρόνου τελευταίας εγγραφής· μην υποθέτετε ότι κάθε έκδοση διατηρεί ολόκληρο το αποθηκευμένο αρχείο.<sup>[[81]](#references)</sup>
+Ελέγξτε την **έκδοση και τις ρυθμίσεις της εφαρμογής** Σημειωματάριο πριν ερμηνεύσετε την απουσία: η αποθήκευση της κατάστασης περιόδου λειτουργίας μπορεί να είναι απενεργοποιημένη.<sup>[[62]](#references)</sup> Στις καρτέλες με μορφοποίηση Markdown, το τρέχον περιεχόμενο αποθηκεύεται χωρίς τα παλαιότερα μη αποθηκευμένα τμήματα ανά πάτημα πλήκτρου, οπότε δεν είναι διαθέσιμη η αναπαραγωγή των αλλαγών.<sup>[[65]](#references)</sup> Έρευνα για το Σημειωματάριο 11.2508.38.0 διαπίστωσε επίσης ότι οι καρτέλες αποθηκευμένων αρχείων δεν εμφανίζουν πλέον τα προηγούμενα πεδία `file_content`, κατακερματισμού και τελευταίας εγγραφής· μην υποθέτετε ότι κάθε έκδοση διατηρεί ολόκληρο το αποθηκευμένο αρχείο.<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (Εναλλακτικές ροές δεδομένων)
 
@@ -204,17 +219,17 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 - **Ποιος** έστειλε τα email (διεύθυνση email, IP, διακομιστές αλληλογραφίας που ανακατεύθυναν το email)
 - **Πότε** στάλθηκε το email
 
-Επίσης, οι κεφαλίδες `References` και `In-Reply-To` μπορούν να περιέχουν αναγνωριστικά μηνυμάτων που χρησιμοποιούνται για τη συσχέτιση των απαντήσεων με μια συνομιλία.<sup>[[76]](#references)</sup>
+Επίσης, οι κεφαλίδες `References` και `In-Reply-To` μπορούν να περιέχουν αναγνωριστικά μηνυμάτων που χρησιμοποιούνται για τη σύνδεση των απαντήσεων με μια συνομιλία.<sup>[[59]](#references)</sup>
 
 ![Εκκαθάριση Plug and Play - Email: Πότε στάλθηκε το email](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Εφαρμογή Windows Mail
 
-Αυτή η εφαρμογή αποθηκεύει το περιεχόμενο των email σε βοηθητικά αρχεία κειμένου ή HTML σε διαδρομές όπως η `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`· η ακριβής αρίθμηση των φακέλων και η διάταξη των αρχείων μπορεί να διαφέρει ανάλογα με το τεκμήριο.<sup>[[75]](#references)</sup>
+Αυτή η εφαρμογή αποθηκεύει το περιεχόμενο των email σε βοηθητικά αρχεία κειμένου ή HTML σε διαδρομές όπως η `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`· η ακριβής διάταξη αριθμημένων φακέλων και αρχείων μπορεί να διαφέρει ανά τεκμήριο.<sup>[[58]](#references)</sup>
 
-Τα **μεταδεδομένα** των email και οι **επαφές** βρίσκονται μέσα στη **βάση δεδομένων ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[75]](#references)</sup>
+Τα **μεταδεδομένα** των email και οι **επαφές** βρίσκονται μέσα στη **βάση δεδομένων ESE** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[58]](#references)</sup>
 
-Το `store.vol` χρησιμοποιεί τη μορφή Extensible Storage Engine (ESE). Εργαστείτε σε αντίγραφο και χρησιμοποιήστε έναν αναλυτή ESE, όπως το [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html)· αν ένα εργαλείο απαιτεί την κατάληξη `.edb`, μετονομάστε μόνο το αντίγραφο, και επαληθεύστε το σχήμα του πίνακα πριν βασιστείτε σε έναν πίνακα `Message`.<sup>[[19]](#references)[[75]](#references)</sup>
+Το `store.vol` χρησιμοποιεί τη μορφή Extensible Storage Engine (ESE). Εργαστείτε σε ένα αντίγραφο και χρησιμοποιήστε έναν αναλυτή ESE, όπως το [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html)· αν κάποιο εργαλείο απαιτεί την κατάληξη `.edb`, μετονομάστε μόνο το αντίγραφο, και επαληθεύστε το σχήμα του πίνακα προτού βασιστείτε σε έναν πίνακα `Message`.<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 
 Η διαδρομή μητρώου `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` μπορεί να προσδιορίζει το προφίλ του Outlook και τη σχετική διαμόρφωση αρχείων δεδομένων.
 
-Τα αρχεία PST μπορεί να περιέχουν μηνύματα, επαφές, δεδομένα ημερολογίου και άλλα στοιχεία του Outlook. Μπορείτε να εξετάσετε ένα αντίγραφο με το [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[67]](#references)</sup>
+Τα αρχεία PST μπορεί να περιέχουν μηνύματα, επαφές, δεδομένα ημερολογίου και άλλα στοιχεία του Outlook. Μπορείτε να εξετάσετε ένα αντίγραφο με το [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Εφαρμογή Windows Mail - Microsoft Outlook: Μπορείτε να ανοίξετε το αρχείο PST χρησιμοποιώντας το εργαλείο Kernel PST Viewer](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Αρχεία OST του Microsoft Outlook
 
-Ένα **αρχείο OST** είναι μια τοπική προσωρινή μνήμη για λογαριασμούς Exchange ή Microsoft 365· η λειτουργία Cached Exchange δεν ισχύει για λογαριασμούς POP ή IMAP. Η περίοδος διατήρησης χωρίς σύνδεση μπορεί να ρυθμιστεί και συχνά έχει προεπιλεγμένη τιμή 12 μηνών, ενώ τα όρια μεγέθους PST/OST αποτελούν ξεχωριστές ρυθμιζόμενες επιλογές. Για να προβάλετε ένα αρχείο OST, μπορείτε να χρησιμοποιήσετε το [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+Ένα **αρχείο OST** είναι μια τοπική προσωρινή μνήμη για λογαριασμούς Exchange ή Microsoft 365· η λειτουργία Cached Exchange δεν ισχύει για λογαριασμούς POP ή IMAP. Η περίοδος διατήρησης χωρίς σύνδεση μπορεί να ρυθμιστεί και συχνά έχει προεπιλεγμένη τιμή 12 μηνών, ενώ τα όρια μεγέθους PST/OST αποτελούν ξεχωριστές ρυθμιζόμενες επιλογές. Για να προβάλετε ένα αρχείο OST, μπορείτε να χρησιμοποιήσετε το [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>Ανάκτηση συνημμένων
 
 Τα χαμένα συνημμένα ενδέχεται να μπορούν να ανακτηθούν από:
 
 - Για παλαιότερες διαμορφώσεις Outlook/IE: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- Για νεότερες διαμορφώσεις Outlook/IE11: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[65]](#references)</sup>
+- Για νεότερες διαμορφώσεις Outlook/IE11: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Αρχεία MBOX του Thunderbird
 
 Το **Thunderbird** αποθηκεύει τα δεδομένα προφίλ στη θέση `%APPDATA%\Thunderbird\Profiles`· οι φάκελοι αλληλογραφίας χρησιμοποιούν συνήθως αρχεία mbox χωρίς επέκταση, στους καταλόγους `Mail` ή `ImapMail` που αντιστοιχούν στον λογαριασμό.<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>Μικρογραφίες εικόνων
+## <span class="translation-source-anchor" id="image-thumbnails"></span>Μικρογραφίες εικόνων
 
 - **Windows XP**: Οι προεπισκοπήσεις μικρογραφιών αποθηκεύονταν συνήθως σε αρχεία `thumbs.db` ανά φάκελο.
 - **Φάκελοι δικτύου**: Ενδέχεται να δημιουργείται ακόμη αρχείο `thumbs.db` για έναν φάκελο UNC, όταν είναι ενεργοποιημένη η σχετική συμπεριφορά μικρογραφιών· μην θεωρείτε δεδομένο ότι κάθε έκδοση ή πολιτική των Windows δημιουργεί τέτοιο αρχείο.
 - **Windows Vista και νεότερες εκδόσεις**: Η κεντρική μνήμη cache μικρογραφιών του συστήματος βρίσκεται στη θέση `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer`, με αρχεία όπως **thumbcache_xxx.db**. Το [**Thumbsviewer**](https://thumbsviewer.github.io) μπορεί να αναλύσει παλαιότερα αρχεία `Thumbs.db`, ενώ το [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) μπορεί να αναλύσει σύγχρονες βάσεις δεδομένων cache μικρογραφιών.<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Πληροφορίες μητρώου των Windows
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Πληροφορίες μητρώου των Windows
 
 Το μητρώο των Windows, όπου αποθηκεύονται δεδομένα ρυθμίσεων συστήματος και χρηστών, περιλαμβάνεται σε αρχεία hive στις εξής θέσεις:
 
 - `%WINDIR%\System32\Config` για τα hive του υπολογιστή, που υποστηρίζουν διάφορα δευτερεύοντα κλειδιά του `HKEY_LOCAL_MACHINE`.
 - `%USERPROFILE%\NTUSER.DAT` για το hive `HKEY_CURRENT_USER` ενός χρήστη.
 - Ορισμένες παλαιότερες εγκαταστάσεις των Windows περιέχουν αντίγραφα στη θέση `%WINDIR%\System32\Config\RegBack\`· στα Windows 10 έκδοση 1803 και νεότερες, αυτός ο κατάλογος δεν συμπληρώνεται αυτόματα, εκτός αν είναι ενεργοποιημένη η περιοδική δημιουργία αντιγράφων ασφαλείας.<sup>[[34]](#references)[[35]](#references)</sup>
-- Στα σύγχρονα Windows, δεδομένα κελύφους και καταχώρισης κλάσεων ανά χρήστη αποθηκεύονται επίσης συνήθως στη θέση `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat`.<sup>[[34]](#references)[[66]](#references)</sup>
+- Τα δεδομένα κελύφους και εγγραφής κλάσεων ανά χρήστη αποθηκεύονται επίσης συνήθως στο `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` στα σύγχρονα Windows.<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>Εργαλεία
 
@@ -282,7 +297,7 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>Χρόνος τελευταίας εγγραφής
 
-Τα κλειδιά μητρώου φέρουν χρονική σήμανση τελευταίας εγγραφής· τα Windows την παρέχουν για το κλειδί ή για οποιαδήποτε από τις καταχωρίσεις τιμών του, επομένως μια τιμή δεν έχει απαραίτητα τη δική της ανεξάρτητη χρονική σήμανση τροποποίησης.<sup>[[69]](#references)</sup>
+Τα κλειδιά μητρώου διαθέτουν χρονική σήμανση τελευταίας εγγραφής· τα Windows την εκθέτουν για το κλειδί ή για οποιαδήποτε από τις καταχωρίσεις τιμών του, επομένως μια τιμή δεν έχει κατ’ ανάγκη τη δική της ανεξάρτητη χρονική σήμανση τροποποίησης.<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ interesting-windows-registry-keys.md
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Πρόσφατες εφαρμογές των Windows
 
-Στις εκδόσεις των Windows 10 όπου είναι διαθέσιμο, το `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` περιέχει δευτερεύοντα κλειδιά ανά εφαρμογή με πεδία όπως την ώρα τελευταίας χρήσης και τον αριθμό εκκινήσεων· το τεκμήριο αφαιρέθηκε από μεταγενέστερες εκδόσεις, οπότε επαληθεύστε την έκδοση-στόχο.<sup>[[64]](#references)</sup>
+Στις εκδόσεις των Windows 10 όπου είναι διαθέσιμο, το `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` περιέχει δευτερεύοντα κλειδιά ανά εφαρμογή, με πεδία όπως την ώρα τελευταίας χρήσης και τον αριθμό εκκινήσεων· το τεκμήριο αφαιρέθηκε από μεταγενέστερες εκδόσεις, επομένως επαληθεύστε την έκδοση προορισμού.<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (Διαχειριστής δραστηριότητας στο παρασκήνιο)
 
-Σε συστήματα όπου είναι διαθέσιμο το Background Activity Moderator, εξετάστε τη διαδρομή `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` ή τη νεότερη διαδρομή `...\bam\State\UserSettings\{SID}`. Οι τιμές έχουν ως κλειδί το SID του χρήστη και μπορεί να περιέχουν διαδρομές εκτελέσιμων αρχείων που παρακολουθούνται και δεδομένα εκτέλεσης τύπου FILETIME· το τεκμήριο εξαρτάται από την έκδοση και θα πρέπει να επιβεβαιώνεται από άλλα στοιχεία.<sup>[[63]](#references)</sup>
+Σε συστήματα όπου είναι διαθέσιμο το Background Activity Moderator, εξετάστε τη διαδρομή `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` ή τη νεότερη διαδρομή `...\bam\State\UserSettings\{SID}`. Οι τιμές οργανώνονται με βάση το SID χρήστη και μπορεί να περιέχουν παρακολουθούμενες διαδρομές εκτελέσιμων αρχείων και δεδομένα εκτέλεσης τύπου FILETIME· το τεκμήριο εξαρτάται από την έκδοση και θα πρέπει να διασταυρώνεται με άλλα στοιχεία.<sup>[[46]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-prefetch"></span>Προφόρτωση των Windows
 
@@ -387,129 +402,19 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Προγραμματισμένες εργασίες
 
-Τεκμήρια προγραμματισμένων εργασιών μπορεί να βρίσκονται στο `C:\Windows\System32\Tasks` για σύγχρονες εργασίες και στο `C:\Windows\Tasks`, σε αρχεία `.job`, για παλαιότερες εργασίες· εξετάστε τη μορφή ορισμού εργασιών που αντιστοιχεί στο λειτουργικό σύστημα.<sup>[[73]](#references)[[74]](#references)</sup>
+Τα στοιχεία προγραμματισμένων εργασιών μπορεί να βρίσκονται στο `C:\Windows\System32\Tasks` για σύγχρονες εργασίες και στο `C:\Windows\Tasks`, με αρχεία `.job`, για παλαιότερες εργασίες· εξετάστε τη μορφή ορισμού εργασιών που αντιστοιχεί στο λειτουργικό σύστημα.<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>Υπηρεσίες
 
-Η βάση δεδομένων του Service Control Manager βρίσκεται στη διαδρομή `SYSTEM\CurrentControlSet\Services` (σε μια ομάδα μητρώου SYSTEM εκτός σύνδεσης, εξετάστε το αντίστοιχο κλειδί control set)· περιέχει ρυθμίσεις υπηρεσιών και προγραμμάτων οδήγησης, όπως διαδρομές εκτελέσιμων αρχείων και τύπους εκκίνησης.<sup>[[72]](#references)</sup>
+Η βάση δεδομένων του Service Control Manager βρίσκεται στο `SYSTEM\CurrentControlSet\Services` (για μια αποσυνδεδεμένη κυψέλη SYSTEM, εξετάστε το αντίστοιχο κλειδί του control set)· περιέχει ρυθμίσεις υπηρεσιών και προγραμμάτων οδήγησης, όπως διαδρομές εκτελέσιμων αρχείων και τύπους εκκίνησης.<sup>[[55]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-store"></span>**Κατάστημα Windows**
 
-Οι εγκατεστημένες εφαρμογές του Windows Store ενδέχεται να αναπαρίστανται στη διαδρομή `\ProgramData\Microsoft\Windows\AppRepository\`, συμπεριλαμβανομένης της βάσης δεδομένων **`StateRepository-Machine.srd`**. Το σχήμα και οι διαδρομές διαφέρουν ανά έκδοση των Windows.<sup>[[71]](#references)</sup>
+Οι εγκατεστημένες εφαρμογές του Windows Store ενδέχεται να αναπαρίστανται στο `\ProgramData\Microsoft\Windows\AppRepository\`, συμπεριλαμβανομένης της βάσης δεδομένων **`StateRepository-Machine.srd`**. Το σχήμα και οι διαδρομές διαφέρουν ανάλογα με την έκδοση των Windows.<sup>[[54]](#references)</sup>
 
 Η βάση δεδομένων μπορεί να περιέχει αναγνωριστικά εφαρμογών, αριθμούς πακέτων και ονόματα εμφάνισης. Τα κενά στα αναγνωριστικά δεν αποτελούν από μόνα τους απόδειξη ότι μια εφαρμογή απεγκαταστάθηκε· επιβεβαιώστε το διασταυρώνοντας την κατάσταση των πακέτων και του μητρώου.
 
-Οι καταχωρίσεις πακέτων μπορεί επίσης να εμφανίζονται κάτω από το `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Η Microsoft τεκμηριώνει ένα υποκλειδί `Deprovisioned` για εφαρμογές που έχουν αφαιρεθεί από την προεγκατάσταση, το οποίο εξαρτάται από την έκδοση· μην θεωρείτε δεδομένο ότι υπάρχει υποκλειδί `Deleted` σε κάθε έκδοση.<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Συμβάντα των Windows
-
-Ανάλογα με την υπηρεσία παροχής, τα συμβάντα των Windows μπορεί να περιέχουν:
-
-- Τι συνέβη
-- Μια χρονική σήμανση `TimeCreated`, η οποία πρέπει να ερμηνεύεται με βάση το σχήμα του συμβάντος και το χρονικό πλαίσιο του κεντρικού υπολογιστή
-- Εμπλεκόμενοι χρήστες
-- Εμπλεκόμενοι κεντρικοί υπολογιστές (όνομα κεντρικού υπολογιστή, IP)
-- Περιουσιακά στοιχεία στα οποία έγινε πρόσβαση (αρχεία, φάκελοι, εκτυπωτές ή υπηρεσίες).<sup>[[49]](#references)</sup>
-
-Πριν από τα Windows Vista, τα αρχεία καταγραφής συμβάντων χρησιμοποιούσαν γενικά την παλαιού τύπου δυαδική μορφή, στη θέση `C:\Windows\System32\config`· τα Vista και οι νεότερες εκδόσεις χρησιμοποιούν τη μορφή Windows Event Log, συνήθως στη θέση `C:\Windows\System32\winevt\Logs`, με αρχεία `.evtx` που περιέχουν δεδομένα συμβάντων αποδοσμένα σε XML.<sup>[[46]](#references)[[47]](#references)</sup>
-
-Το μητρώο SYSTEM αποθηκεύει τις ρυθμίσεις παραμέτρων των καναλιών στη θέση **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`**, συμπεριλαμβανομένης της διαδρομής του αρχείου και των ρυθμίσεων διατήρησης.<sup>[[47]](#references)</sup>
-
-Μπορείτε να τα προβάλετε με το Windows Event Viewer (**`eventvwr.msc`**) ή με εργαλεία όπως το [**Event Log Explorer**](https://eventlogxp.com) και το [**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md).<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Κατανόηση της καταγραφής συμβάντων ασφαλείας των Windows
-
-Στα Vista και στις νεότερες εκδόσεις, το κανάλι Security αποθηκεύεται συνήθως στη θέση `C:\Windows\System32\winevt\Logs\Security.evtx`. Το μέγιστο μέγεθος και η πολιτική διατήρησής του είναι διαμορφώσιμα· με κυκλική καταγραφή, παλαιότερες εγγραφές μπορεί να αντικατασταθούν όταν το αρχείο φτάσει στο όριό του. Το κανάλι μπορεί να καταγράφει συμβάντα ελέγχου ταυτότητας, αποσύνδεσης, δικαιωμάτων, πολιτικής ελέγχου και πρόσβασης σε αντικείμενα, όταν είναι ενεργοποιημένος ο σχετικός έλεγχος.<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>Βασικά αναγνωριστικά συμβάντων για τον έλεγχο ταυτότητας χρηστών:
-
-- **Αναγνωριστικό συμβάντος 4624**: Επιτυχής σύνδεση λογαριασμού.<sup>[[50]](#references)</sup>
-- **Αναγνωριστικό συμβάντος 4625**: Αποτυχημένη σύνδεση λογαριασμού.<sup>[[51]](#references)</sup>
-- **Αναγνωριστικό συμβάντος 4634**: Τερματίστηκε μια περίοδος σύνδεσης.<sup>[[52]](#references)</sup>
-- **Αναγνωριστικό συμβάντος 4647**: Ένας χρήστης ξεκίνησε αποσύνδεση.<sup>[[53]](#references)</sup>
-- **Αναγνωριστικό συμβάντος 4672**: Εκχωρήθηκαν ειδικά δικαιώματα σε μια νέα σύνδεση· αυτό είναι συνηθισμένο για λογαριασμούς συστήματος και διαχειριστών, επομένως δεν αποτελεί από μόνο του απόδειξη κακόβουλης δραστηριότητας.<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>Τύποι σύνδεσης που καταγράφονται συνήθως στα συμβάντα 4624, 4625, 4634 και 4647:
-
-- **Interactive (2)**: Διαδραστική τοπική σύνδεση.
-- **Network (3)**: Πρόσβαση σε κοινόχρηστο πόρο.
-- **Batch (4)**: Σύνδεση διεργασίας δέσμης.
-- **Service (5)**: Σύνδεση υπηρεσίας.
-- **Unlock (7)**: Ξεκλείδωμα σταθμού εργασίας.
-- **NetworkCleartext (8)**: Σύνδεση δικτύου που παρέχει διαπιστευτήρια σε απλό κείμενο στο πακέτο ελέγχου ταυτότητας.
-- **NewCredentials (9)**: Σύνδεση με χρήση εναλλακτικών παρεχόμενων διαπιστευτηρίων για εξερχόμενες συνδέσεις.
-- **RemoteInteractive (10)**: Σύνδεση μέσω Απομακρυσμένης επιφάνειας εργασίας ή Terminal Services.
-- **CachedInteractive (11)**: Διαδραστική σύνδεση με χρήση αποθηκευμένων διαπιστευτηρίων τομέα.
-- **CachedRemoteInteractive (12)**: Αποθηκευμένη σύνδεση απομακρυσμένης αλληλεπίδρασης.
-- **CachedUnlock (13)**: Ξεκλείδωμα με χρήση αποθηκευμένων διαπιστευτηρίων.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>Κωδικοί κατάστασης και υποκατάστασης για το EventID 4625:
-
-- **0xC0000064**: Δεν υπάρχει τέτοιος χρήστης.
-- **0xC000006A**: Σωστό όνομα χρήστη, αλλά λάθος κωδικός πρόσβασης.
-- **0xC0000234**: Ο λογαριασμός είναι κλειδωμένος.
-- **0xC0000072**: Ο λογαριασμός είναι απενεργοποιημένος.
-- **0xC000006F**: Σύνδεση εκτός των επιτρεπόμενων ωρών.
-- **0xC0000070**: Παραβίαση περιορισμού σταθμού εργασίας.
-- **0xC0000193**: Ο λογαριασμός έχει λήξει.
-- **0xC0000071**: Ο κωδικός πρόσβασης έχει λήξει.
-- **0xC0000133**: Η διαφορά ώρας μεταξύ του προγράμματος-πελάτη και του διακομιστή είναι υπερβολικά μεγάλη.
-- **0xC0000224**: Ο λογαριασμός πρέπει να αλλάξει τον κωδικό πρόσβασής του.
-- **0xC0000225**: `STATUS_NOT_FOUND`· ο κωδικός από μόνος του δεν υποδεικνύει σφάλμα συστήματος ή επίθεση.
-- **0xC000015B**: Δεν έχει εκχωρηθεί στον λογαριασμό ο ζητούμενος τύπος σύνδεσης.<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>Αναγνωριστικό συμβάντος 4616:
-
-- **Αλλαγή ώρας**: Η ώρα του συστήματος άλλαξε. Πολλά συμβάντα οφείλονται σε συνήθεις διορθώσεις από την υπηρεσία ώρας, γι’ αυτό συσχετίστε τον δράστη και την πηγή ώρας προτού θεωρήσετε ότι πρόκειται για παραποίηση.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>Αναγνωριστικά συμβάντων 12, 13, 1074, 6005, 6006, 6008 και 6009:
-
-- **Πλαίσιο τροφοδοσίας και υπηρεσιών**: Το συμβάν 12 καταγράφει την εκκίνηση του λειτουργικού συστήματος, το 13 τον τερματισμό του, το 1074 έναν προγραμματισμένο τερματισμό ή επανεκκίνηση, το 6008 υποδεικνύει απρόσμενο τερματισμό και το 6009 καταγράφει την έκδοση των Windows κατά την εκκίνηση. Τα συμβάντα 6005 και 6006 υποδεικνύουν, αντίστοιχα, ότι η υπηρεσία αρχείου καταγραφής συμβάντων ξεκίνησε και σταμάτησε· δεν αποτελούν από μόνα τους απόδειξη εκκίνησης και τερματισμού του λειτουργικού συστήματος.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>Αναγνωριστικό συμβάντος 1102:
-
-- **Διαγραφή αρχείου καταγραφής**: Το συμβάν 1102 καταγράφει ότι εκκαθαρίστηκε το αρχείο καταγραφής ελέγχου ασφαλείας· διερευνήστε τον δράστη και τα συμβάντα γύρω από αυτό, αντί να υποθέσετε πρόθεση με βάση μόνο αυτό το συμβάν.<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>Αναγνωριστικά συμβάντων για την παρακολούθηση συσκευών USB:
-
-- **20001 / 20003**: Συμβάντα εγκατάστασης συσκευών του `UserPnp` που μπορούν να βοηθήσουν στον προσδιορισμό της πρώτης χρήσης ή της δραστηριότητας εγκατάστασης.
-- **10000 / 10100**: Συμβάντα του `DriverFrameworks-UserMode` που ενδέχεται να συνοδεύουν τη δραστηριότητα συσκευών.
-- **Αναγνωριστικό συμβάντος 112**: Δραστηριότητα του `DeviceSetupManager/Admin` που μπορεί να παρέχει χρονικές σημάνσεις σχετικές με τη σύνδεση συσκευών.
-- Ο πάροχος, το κανάλι και η σημασιολογία των συμβάντων διαφέρουν ανάλογα με την έκδοση των Windows· ελέγξτε το όνομα του παρόχου και τα δεδομένα του συμβάντος προτού του αποδώσετε σημασία.<sup>[[59]](#references)</sup>
-
-Για πρακτικά παραδείγματα σχετικά με τους τύπους σύνδεσης και τα αντίστοιχα διαπιστευτήρια, ανατρέξτε στον [αναλυτικό οδηγό της Altered Security](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them).<sup>[[60]](#references)</sup>
-
-Οι λεπτομέρειες του συμβάντος, όπως ο τύπος σύνδεσης, η κατάσταση, η υποκατάσταση κατάστασης, η διεύθυνση προέλευσης και τα πεδία διεργασίας, παρέχουν πλαίσιο για το Αναγνωριστικό συμβάντος 4625· ένας κωδικός κατάστασης ή ένα επαναλαμβανόμενο μοτίβο αποτυχιών αποτελεί στοιχείο προς διερεύνηση, όχι συμπέρασμα.<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Ανάκτηση συμβάντων των Windows
-
-Επειδή τα αρχεία καταγραφής συμβάντων είναι συνήθως κυκλικά, οι εγγραφές που έχουν αντικατασταθεί από το σύστημα καταγραφής ενδέχεται να μην μπορούν να ανακτηθούν. Δημιουργήστε και διατηρήστε μια εγκληματολογική εικόνα ή ένα αντίγραφο εργασίας πριν αλληλεπιδράσετε με ένα ενεργό σύστημα· χρησιμοποιήστε έναν επικυρωμένο αναλυτή ή εργαλείο ανάκτησης, όπως το **Bulk_extractor** , μόνο αφού επιβεβαιώσετε ότι η έκδοση του εργαλείου υποστηρίζει τα δεδομένα `.evtx` που εξετάζετε, και μην αποσυνδέετε ένα σύστημα που βρίσκεται σε λειτουργία αποκλειστικά και μόνο για να προσπαθήσετε να ανακτήσετε συμβάντα.<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Εντοπισμός συνηθισμένων επιθέσεων μέσω συμβάντων των Windows
-
-Για μια πρακτική αναφορά αναγνωριστικών συμβάντων, δείτε τον υπάρχοντα σύνδεσμο [Red Team Recipe](https://redteamrecipe.com/event-codes/) και επαληθεύστε τα παραδείγματά του με βάση την παραπάνω τεκμηρίωση του παρόχου.
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>Επιθέσεις ωμής βίας
-
-Συσχετίστε τις επαναλαμβανόμενες αποτυχίες του Αναγνωριστικού συμβάντος 4625 με μια μεταγενέστερη επιτυχημένη σύνδεση 4624, τον τύπο σύνδεσης, την κατάσταση, την προέλευση και το πλαίσιο του λογαριασμού· η ακολουθία αποτελεί ένδειξη προς διερεύνηση, όχι απόδειξη επίθεσης.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>Αλλαγή ώρας
-
-Το Αναγνωριστικό συμβάντος 4616 καταγράφει αλλαγές στην ώρα του συστήματος, οι οποίες μπορούν να δυσχεράνουν την ανάλυση χρονολογίου· συγκρίνετέ το με τα στοιχεία της υπηρεσίας ώρας και του κεντρικού υπολογιστή.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>Παρακολούθηση συσκευών USB
-
-Τα αναγνωριστικά συμβάντων USB είναι ειδικά για κάθε πάροχο· συσχετίστε τα `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100 και `DeviceSetupManager/Admin` 112 με τα τεχνουργήματα του SetupAPI και του μητρώου.<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>Συμβάντα τροφοδοσίας συστήματος
-
-Χρησιμοποιήστε τα 12/13/1074/6008/6009 για πληροφορίες σχετικά με την εκκίνηση, τον τερματισμό και την επανεκκίνηση του λειτουργικού συστήματος, καθώς και την απροσδόκητη απώλεια τροφοδοσίας· τα 6005/6006 υποδεικνύουν την έναρξη/διακοπή της υπηρεσίας Αρχείου καταγραφής συμβάντων.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>Διαγραφή αρχείου καταγραφής
-
-Το αναγνωριστικό συμβάντος 1102 της Ασφάλειας καταγράφει ότι έγινε εκκαθάριση του αρχείου καταγραφής ελέγχου ασφαλείας και θα πρέπει να συσχετιστεί με τον υπεύθυνο λογαριασμό και τη διεργασία.<sup>[[62]](#references)</sup>
-
-
+Οι καταχωρίσεις πακέτων μπορεί επίσης να εμφανίζονται στο `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Η Microsoft τεκμηριώνει ένα δευτερεύον κλειδί `Deprovisioned`, ειδικό για κάθε έκδοση, για εφαρμογές που έχουν αφαιρεθεί από την προεγκατάσταση· μην υποθέτετε ότι υπάρχει δευτερεύον κλειδί `Deleted` σε κάθε έκδοση.<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
@@ -558,41 +463,24 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [Μορφή αρχείου αρχείου καταγραφής συμβάντων](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Κλειδί μητρώου Eventlog](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [Ιδιότητα συμβάντος TimeCreated](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [Συμβάν 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [Συμβάν 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [Συμβάν 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [Συμβάν 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [Συμβάν 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: τιμές NTSTATUS](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [Συμβάν 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [Αντιμετώπιση προβλημάτων απροσδόκητων επανεκκινήσεων με χρήση αρχείων καταγραφής συμβάντων συστήματος](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [Αντιμετώπιση προβλημάτων τερματισμού λειτουργίας σε εξέλιξη](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Ψηφιακή εγκληματολογική ανάλυση συσκευών αποθήκευσης USB για τα Windows 10](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Εξαιρετικοί τύποι σύνδεσης στα Windows](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [Εξερεύνηση αρχείων καταγραφής συμβάντων](https://eventlogxp.com)
-- [62] [Συμβάν 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [Διαχειριστής δραστηριότητας παρασκηνίου](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [Μητρώο - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Η Γρήγορη εκτύπωση σταματά να εκτυπώνει συνημμένα PDF στο Outlook για υπολογιστές](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Αρχεία μητρώου των Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Προβολή PST Kernel](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Προβολή OST Kernel](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [Αποτρέψτε την επανεμφάνιση των καταργημένων εφαρμογών κατά την ενημέρωση](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT: Αποτελέσματα δοκιμών FTK και Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [Βάση δεδομένων εγκατεστημένων υπηρεσιών](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [Εργασίες](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [Οι προγραμματισμένες εργασίες αποτυγχάνουν με το σφάλμα «Η υπηρεσία Χρονοδιάγραμμα εργασιών δεν είναι διαθέσιμη»](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Περιήγηση στη βάση δεδομένων του Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322: Μορφή μηνυμάτων Internet](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Διαχείριση του Recall για προγράμματα-πελάτες Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [Ανάκληση μνήμης: Επανεκκίνηση](https://github.com/xaitax/TotalRecall)
-- [79] [Είναι πράγματι άδειο αυτό το παράθυρο του Σημειωματάριου των Windows;](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [Κατάσταση του Σημειωματάριου και WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Εξερεύνηση τεχνουργημάτων των Windows: Αρχεία Σημειωματάριου](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Υποστήριξη Markdown στο Σημειωματάριο των Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [Επόπτης δραστηριότητας παρασκηνίου](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [Μητρώο - RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Η Γρήγορη εκτύπωση σταματά να εκτυπώνει συνημμένα PDF στο Outlook για υπολογιστές](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Αρχεία Μητρώου των Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Πρόγραμμα προβολής PST του Kernel](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Πρόγραμμα προβολής OST του Kernel](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [Αποτρέψτε την επανεμφάνιση εφαρμογών που καταργήθηκαν κατά την ενημέρωση](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: Αποτελέσματα δοκιμών FTK και Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [Βάση δεδομένων εγκατεστημένων υπηρεσιών](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [Εργασίες](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Οι προγραμματισμένες εργασίες αποτυγχάνουν με το σφάλμα «Η υπηρεσία Προγραμματισμού εργασιών δεν είναι διαθέσιμη»](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Περιήγηση στη βάση δεδομένων του Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: Μορφή μηνυμάτων Internet](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Διαχείριση του Recall για προγράμματα-πελάτες των Windows](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [Είναι πράγματι κενό αυτό το παράθυρο του Σημειωματάριου των Windows;](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Βιβλιοθήκη κατάστασης του Σημειωματάριου και WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Εξερεύνηση τεχνουργημάτων των Windows: αρχεία του Notepad](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Υποστήριξη Markdown στο Σημειωματάριο των Windows](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
