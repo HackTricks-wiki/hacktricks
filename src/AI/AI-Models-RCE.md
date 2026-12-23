@@ -155,22 +155,22 @@ Exploit già pronto: il modulo **Metasploit** `exploit/linux/http/invokeai_rce_c
 •  `/api/v2/models/install` raggiungibile dall'aggressore
 •  Il processo dispone delle autorizzazioni per eseguire comandi shell
 
-#### <span class="translation-source-anchor" id="mitigations"></span>Misure di mitigazione
+#### <span class="translation-source-anchor" id="mitigations"></span>Mitigazioni
 
 * Aggiorna a **InvokeAI ≥ 5.4.3** : la patch imposta `scan=True` come valore predefinito ed esegue la scansione antimalware prima della deserializzazione.<sup>[[2]](#references)</sup>
-* Quando carichi checkpoint a livello di codice, usa `torch.load(file, weights_only=True)` oppure il nuovo helper [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security).
+* Per i dizionari di stato dei tensori, usa l’API documentata `torch.load(file, weights_only=True)`.<sup>[[26]](#references)</sup> Questo limita l’unpickling, ma non previene gli attacchi di tipo denial of service.<sup>[[4]](#references)</sup>
 * Applica elenchi di autorizzazione e firme alle fonti dei modelli ed esegui il servizio con privilegi minimi.
 
 > ⚠️ Ricorda che **qualsiasi** formato basato su pickle di Python (inclusi molti file `.pt`, `.pkl`, `.ckpt`, `.pth`) è intrinsecamente insicuro da deserializzare se proviene da fonti non attendibili.
 
 ---
 
-Esempio di misura di mitigazione improvvisata, nel caso in cui sia necessario continuare a eseguire versioni precedenti di InvokeAI dietro un reverse proxy:
+Per le versioni precedenti di InvokeAI dietro un proxy inverso, aggiungi queste regole alla posizione proxy di installazione dei modelli esistente. Nginx si ferma alla prima regola corrispondente, quindi la lista di autorizzazioni CI deve precedere `deny all`; invertire l’ordine blocca anche i client CI.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [Implementazione di PyTorch storage `_load_from_bytes`](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [Mappatura di compatibilità di `find_class` di pickle in CPython](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [Mappatura delle importazioni di CPython `_compat_pickle`](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [API torch.load di PyTorch](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Modulo di accesso HTTP di Nginx: regole allow/deny con corrispondenza al primo risultato](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
