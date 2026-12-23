@@ -725,6 +725,7 @@
 - [5985,5986 - Test di penetrazione di OMI](network-services-pentesting/5985-5986-pentesting-omi.md)
 - [6000 - Test di penetrazione di X11](network-services-pentesting/6000-pentesting-x11.md)
 - [6379 - Test di penetrazione di Redis](network-services-pentesting/6379-pentesting-redis.md)
+- [7075,7076,7078 - Test di penetrazione Nano Node](network-services-pentesting/7075-7076-7078-pentesting-nano-node.md)
 - [8009 - Test di penetrazione dell'Apache JServ Protocol (AJP)](network-services-pentesting/8009-pentesting-apache-jserv-protocol-ajp.md)
 - [8086 - Test di penetrazione di InfluxDB](network-services-pentesting/8086-pentesting-influxdb.md)
 - [8000, 8089 - Test di penetrazione di Splunk (8089 - Test di penetrazione di Splunkd) / 8000, 8089 - Test di penetrazione di Splunk (in precedenza «8089 - Test di penetrazione di Splunkd»)](network-services-pentesting/8089-splunkd.md) <!-- Original navigation label: [8089 - Pentesting Splunkd]() --> <!-- PR-side label provenance: 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) / 8089 - Pentesting Splunkd / 8000, 8089 - Pentesting Splunk <!-- Preserved base navigation text: 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) <!-- Original navigation label: [8089 - Pentesting Splunkd]() -->
