@@ -158,19 +158,19 @@ requests.post(
 #### <span class="translation-source-anchor" id="mitigations"></span>निवारण
 
 * **InvokeAI ≥ 5.4.3** पर अपग्रेड करें – पैच डिफ़ॉल्ट रूप से `scan=True` सेट करता है और डिसेरियलाइज़ेशन से पहले मैलवेयर स्कैन करता है।<sup>[[2]](#references)</sup>
-* प्रोग्राम के ज़रिए चेकपॉइंट लोड करते समय `torch.load(file, weights_only=True)` या नए [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security) हेल्पर का उपयोग करें।
+* टेंसर स्टेट डिक्शनरी के लिए, प्रलेखित `torch.load(file, weights_only=True)` API का उपयोग करें।<sup>[[26]](#references)</sup> इससे अनपिकलिंग सीमित होती है, लेकिन सेवा-अस्वीकृति हमले को रोका नहीं जा सकता।<sup>[[4]](#references)</sup>
 * मॉडल स्रोतों के लिए अनुमति-सूचियाँ / हस्ताक्षर लागू करें और सेवा को न्यूनतम विशेषाधिकारों के साथ चलाएँ।
 
 > ⚠️ याद रखें कि Python pickle-आधारित **कोई भी** फ़ॉर्मैट (जिसमें कई `.pt`, `.pkl`, `.ckpt`, `.pth` फ़ाइलें शामिल हैं) अविश्वसनीय स्रोतों से डिसेरियलाइज़ करने के लिए स्वाभाविक रूप से असुरक्षित है।
 
 ---
 
-यदि आपको पुराने InvokeAI संस्करणों को रिवर्स प्रॉक्सी के पीछे चलाते रहना हो, तो एक तदर्थ जोखिम-निवारण का उदाहरण:
+रिवर्स प्रॉक्सी के पीछे चल रहे InvokeAI के पुराने संस्करणों के लिए, मौजूदा मॉडल-इंस्टॉल प्रॉक्सी लोकेशन में ये नियम जोड़ें। Nginx पहले मेल खाने वाले नियम पर रुक जाता है, इसलिए CI की अनुमति-सूची `deny all` से पहले होनी चाहिए; इन्हें उलटे क्रम में रखने से CI क्लाइंट भी ब्लॉक हो जाते हैं।<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [PyTorch स्टोरेज `_load_from_bytes` कार्यान्वयन](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [CPython pickle `find_class` संगतता मैपिंग](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [CPython `_compat_pickle` इंपोर्ट मैपिंग](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [PyTorch torch.load API](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Nginx HTTP एक्सेस मॉड्यूल: पहले मेल खाने वाले अनुमति/अस्वीकृति नियम](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
