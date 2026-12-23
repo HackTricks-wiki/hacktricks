@@ -14,6 +14,8 @@ Skorzystaj z sekcji **Informatyka śledcza** w nawigacji książki albo wybierz 
 | Mały zrzut awaryjny | [Analiza raportu o awarii w formacie minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Przechwycony ruch sieciowy | [Analiza plików PCAP i ekstrakcja informacji](pcap-inspection/README.md#extract-information) |
 | Logi Zeek | [Analiza logów połączeń i DNS w Zeek](pcap-inspection/README.md#zeek) |
+| Ślady w systemie plików Windows, aplikacjach lub rejestrze | [Katalog artefaktów systemu Windows](windows-forensics/README.md#choose-by-evidence-type) |
+| Dzienniki zdarzeń systemu Windows (EVTX) | [Lokalizacje dzienników, przeglądarki i analiza zdarzeń](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Odzyskany artefakt aplikacji lub formatu pliku | [Analiza specyficzna dla oprogramowania i typu pliku](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Tworzenie i montowanie obrazu
