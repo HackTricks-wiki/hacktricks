@@ -14,6 +14,8 @@ Use a seção **Forense Digital** na navegação do livro ou escolha um ponto de
 | Pequeno despejo de falha | [Inspeção de relatórios de falha Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Captura de rede | [Inspeção de PCAP e extração de informações](pcap-inspection/README.md#extract-information) |
 | Logs do Zeek | [Análise de logs de conexão e DNS do Zeek](pcap-inspection/README.md#zeek) |
+| Evidências do sistema de arquivos, aplicativos ou registro do Windows | [Catálogo de artefatos do Windows](windows-forensics/README.md#choose-by-evidence-type) |
+| Logs de eventos do Windows (EVTX) | [Locais dos logs, visualizadores e análise de eventos](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Artefato recuperado de aplicativo ou formato de arquivo | [Inspeção específica de software e tipo de arquivo](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Criar e montar uma imagem
