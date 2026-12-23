@@ -158,19 +158,19 @@ Gereedgemaakte uitbuiting: die **Metasploit** -module `exploit/linux/http/invoke
 #### <span class="translation-source-anchor" id="mitigations"></span>Versagtingsmaatreëls
 
 * Gradeer op na **InvokeAI ≥ 5.4.3** – die pleister stel `scan=True` by verstek in en skandeer vir wanware voor deserialisering.<sup>[[2]](#references)</sup>
-* Wanneer kontrolepunte programmaties gelaai word, gebruik `torch.load(file, weights_only=True)` of die nuwe hulpfunksie [`torch.load_safe`](https://pytorch.org/docs/stable/serialization.html#security).
+* Vir tensorstatuswoordeboeke, gebruik die gedokumenteerde `torch.load(file, weights_only=True)`-API.<sup>[[26]](#references)</sup> Dit beperk ontpikseling, maar voorkom nie diensweiering nie.<sup>[[4]](#references)</sup>
 * Dwing toelaatlyste/handtekeninge vir modelbronne af en laat die diens met die minste nodige voorregte loop.
 
 > ⚠️ Onthou dat **enige** Python-pickle-gebaseerde formaat (insluitend baie `.pt`-, `.pkl`-, `.ckpt`- en `.pth`-lêers) inherent onveilig is om vanaf onbetroubare bronne te deserialiseer.
 
 ---
 
-Voorbeeld van ’n tydelike versagtingsmaatreël as jy ouer InvokeAI-weergawes agter ’n omgekeerde instaanbediener moet laat loop:
+Vir ouer InvokeAI-weergawes agter ’n omgekeerde instaanbediener, voeg hierdie reëls by die bestaande instaanbedienerligging vir modelinstallasie. Nginx stop by die eerste ooreenstemmende reël, dus moet die CI-toeganglys vóór `deny all` kom; as jy hulle omruil, word CI-kliënte ook geblokkeer.<sup>[[27]](#references)</sup>
 
 ```nginx
 location /api/v2/models/install {
-    deny all;                       # block direct Internet access
     allow 10.0.0.0/8;               # only internal CI network can call it
+    deny all;                       # block all other client addresses
 }
 ```
 
@@ -446,3 +446,6 @@ keras-model-deserialization-rce-and-gadget-hunting.md
 - [23] [PyTorch-berging `_load_from_bytes`-implementering](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/storage.py)
 - [24] [CPython pickle `find_class`-versoenbaarheidskartering](https://raw.githubusercontent.com/python/cpython/main/Lib/pickle.py)
 - [25] [CPython `_compat_pickle`-invoerkartering](https://raw.githubusercontent.com/python/cpython/main/Lib/_compat_pickle.py)
+- [26] [PyTorch torch.load API](https://docs.pytorch.org/docs/stable/generated/torch.load.html)
+- [27] [Nginx HTTP-toegangsmodule: eerste-passing-toelaat-/weierreëls](https://nginx.org/en/docs/http/ngx_http_access_module.html)
+{{#include ../banners/hacktricks-training.md}}
