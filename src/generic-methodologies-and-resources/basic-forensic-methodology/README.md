@@ -14,6 +14,8 @@ Koristite odeljak **Digitalna forenzika** u navigaciji knjige ili izaberite poč
 | Mali ispis pada sistema | [Pregled izveštaja o padu sistema u formatu minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Mrežni zapis | [Pregled PCAP zapisa i izdvajanje informacija](pcap-inspection/README.md#extract-information) |
 | Zeek dnevnici | [Analiza Zeek dnevnika veza i DNS-a](pcap-inspection/README.md#zeek) |
+| Dokazi iz Windows sistema datoteka, aplikacija ili registra | [Katalog Windows artefakata](windows-forensics/README.md#choose-by-evidence-type) |
+| Windows dnevnici događaja (EVTX) | [Lokacije dnevnika, pregledači i analiza događaja](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
 | Oporavljeni artefakt aplikacije ili formata datoteke | [Pregled specifičan za softver i tip datoteke](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Прављење и монтирање слике

@@ -128,6 +128,7 @@
     - [Trikovi za ZIP arhive](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md)
   - [Windows artefakti](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md)
     - [Zanimljivi Windows ključevi registratora](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md)
+    - [Analiza Windows dnevnika događaja (EVTX)](generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/windows-event-logs.md)
 # 🕵️ Privatnost
 
 - [Ofanzivna privatnost, izbegavanje atribucije i OPSEC](privacy/README.md)

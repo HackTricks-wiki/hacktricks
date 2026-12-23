@@ -2,6 +2,21 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-type"></span>Izaberite prema vrsti dokaza
+
+За EVTX датотеке и тумачење ID-ова догађаја користите [анализу Windows евиденције догађаја](windows-event-logs.md#log-locations-and-viewers). За остале Windows доказе изаберите породицу артефаката у наставку.
+
+| Dokaz ili zadatak | Počnite ovde |
+| --- | --- |
+| Обавештења, временска линија, Recall или стање апликације Notepad | [Артефакти активности апликација](#generic-windows-artifacts) |
+| Обрисане датотеке, копије у сенци или опоравак система Office | [Резервне копије датотека](#file-backups) |
+| Недавни документи и Jump листе | [Ставке љуске](#shell-items) |
+| Историја преносивих уређаја | [USB артефакти и SetupAPI](#use-of-windows-usbs) |
+| Поштанске базе и прилози | [Артефакти е-поште](#emails) |
+| Базе података са сличицама | [Сличице слика](#image-thumbnails) |
+| Анализа кошница регистра | [Локације кошница, алати и временске ознаке](#windows-registry-information) |
+| Инвентар извршавања и апликација | [Покренути програми](#programs-executed) |
+
 ## <span class="translation-source-anchor" id="generic-windows-artifacts"></span>Општи Windows артефакти
 
 ### <span class="translation-source-anchor" id="windows-10-notifications"></span>Обавештења у Windows-у 10
@@ -16,28 +31,28 @@ Windows Timeline је функција историје активности к�
 
 ### <span class="translation-source-anchor" id="windows-recall-snapshots-copilot-pcs"></span>Снимци Windows Recall-а (Copilot+ PC рачунари)
 
-Recall је доступан уз укључивање корисника на подржаним Windows 11 Copilot+ PC рачунарима. Тренутне верзије шифрују снимке и њихов индекс помоћу кључева повезаних са Windows Hello-ом и VBS енклавом. Не третирајте офлајн копију складишта као SQLite базу података у отвореном тексту; пробна верзија из 2024. и објављени дизајн имају различита својства приступа.<sup>[[77]](#references)</sup>
+Recall је доступан уз укључивање корисника на подржаним Windows 11 Copilot+ PC рачунарима. Тренутне верзије шифрују снимке и њихов индекс помоћу кључева повезаних са Windows Hello-ом и VBS енклавом. Nemojte tretirati oflajn kopiju skladišta kao SQLite bazu podataka u običnom tekstu; probna verzija iz 2024. i objavljeni dizajn imaju različita svojstva pristupa.<sup>[[60]](#references)</sup>
 
-Током **активне Recall сесије са укљученом функцијом**, процес за приказивање `AIXHost.exe` истог корисника представља другачију површину за приступ. Доказ концепта TotalRecall Reloaded убацује DLL у тај процес и позива његове Recall COM интерфејсе. За издвајање целокупне историје и даље је неопходно да се корисник потврди помоћу Windows Hello-а; ово није офлајн дешифровање нити заобилажење Hello-а. Истраживач је документовао алатку на Windows-у 11 ARM64, па проверите компатибилност са циљном верзијом пре него што се ослоните на њу.<sup>[[78]](#references)[[77]](#references)</sup>
+Током **активне Recall сесије са укљученом функцијом**, процес за приказивање `AIXHost.exe` истог корисника представља другачију површину за приступ. Доказ концепта TotalRecall Reloaded убацује DLL у тај процес и позива његове Recall COM интерфејсе. За издвајање целокупне историје и даље је неопходно да се корисник потврди помоћу Windows Hello-а; ово није офлајн дешифровање нити заобилажење Hello-а. Istraživač je dokumentovao alat na sistemu Windows 11 ARM64, zato proverite kompatibilnost sa ciljnom verzijom pre nego što se oslonite na njega.<sup>[[61]](#references)[[60]](#references)</sup>
 
 ```powershell
 totalrecall.exe --preauth  # Most recent capture and settings; no Hello prompt
 totalrecall.exe --wait     # Wait for the user to open Recall and authenticate
 ```
 
-`--preauth` користи `GetRecentCaptureThumbnail` да затражи велику верзију најновијег снимка без Hello-а. Након ауторизације, `--wait` може да издвоји снимке екрана, OCR текст и метаподатке за сваки снимак, укључујући контекст апликације и прозора. Излаз се записује у директоријум `extraction_*` са временском ознаком. Ово су налази зависни од верзије из доказа концепта, а не гаранција да је Recall укључен или да је снимљен сваки екран.<sup>[[78]](#references)</sup>
+`--preauth` користи `GetRecentCaptureThumbnail` да затражи велику верзију најновијег снимка без Hello-а. Након ауторизације, `--wait` може да издвоји снимке екрана, OCR текст и метаподатке за сваки снимак, укључујући контекст апликације и прозора. Излаз се записује у директоријум `extraction_*` са временском ознаком. Ovo su nalazi iz dokaza koncepta koji zavise od verzije; oni ne garantuju da je Recall omogućen niti da je snimljen svaki ekran.<sup>[[61]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="windows-11-notepad-session-state-unsaved-text"></span>Стање сесије у Notepad-у за Windows 11 (несачувани текст)
 
-У верзијама Windows-а 11 са укљученим враћањем картица/сесије, упаковани Notepad чува стање по кориснику у `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` може да садржи текст из несачуване картице или несачуваних измена картице повезане са датотеком, чак и када тог текста нема у сачуваној датотеци. `WindowState` одређује редослед отворених картица и активну картицу. Због тога су датотеке стања користан извор након приступа за белешке у привременим датотекама, скрипте и случајно налепљене тајне; није исто што и старија [екстракција меморијског дампа програма Notepad](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[79]](#references)</sup>
+У верзијама Windows-а 11 са укљученим враћањем картица/сесије, упаковани Notepad чува стање по кориснику у `%LOCALAPPDATA%\Packages\Microsoft.WindowsNotepad_8wekyb3d8bbwe\LocalState\`. `TabState\{GUID}.bin` може да садржи текст из несачуване картице или несачуваних измена картице повезане са датотеком, чак и када тог текста нема у сачуваној датотеци. `WindowState` одређује редослед отворених картица и активну картицу. Zbog toga su datoteke stanja koristan izvor nakon pristupa za beleške na brzinu, skripte i slučajno nalepљene tajne; to nije isto što i starije [izdvajanje teksta iz memorijskog dumpa Notepada](../memory-dump-analysis/volatility-cheatsheet.md#get-notepad-text).<sup>[[62]](#references)</sup>
 
-Копирајте **целе** директоријуме `TabState` и `WindowState` пре отварања, затварања или уређивања програма Notepad: те радње могу да испразне или уклоне несачуване делове измена.<sup>[[79]](#references)</sup> Затим анализирајте копије ван мреже помоћу алатке [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), која уписује CSV за стање картица/прозора и, у издању које није минимално, визуелне приказе делова измена.<sup>[[80]](#references)</sup> Прегледајте и опорављени садржај картица и делове измена: обрисани текст може остати у њима, иако тренутна картица делује безазлено.<sup>[[79]](#references)</sup>
+Kopirajte **cele** direktorijume `TabState` i `WindowState` pre otvaranja, zatvaranja ili uređivanja Notepada: te radnje mogu da sačuvaju na disk ili uklone nesačuvane delove izmena.<sup>[[62]](#references)</sup> Zatim raščlanite kopije oflajn pomoću alata [WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library), koji pravi CSV datoteke sa podacima o karticama i stanju prozora i, u njegovoj verziji koja nije minimalna, vizualizacije delova izmena.<sup>[[63]](#references)</sup> Pregledajte i oporavljeni sadržaj kartica i delove izmena: obrisani tekst može ostati u potonjima, iako trenutna kartica izgleda bezazleno.<sup>[[62]](#references)</sup>
 
 ```powershell
 WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D:\results
 ```
 
-Проверите **верзију апликације и подешавања** програма Notepad пре него што протумачите да нечега нема: чување стања сесије може бити онемогућено.<sup>[[79]](#references)</sup> У картицама форматираним у Markdown-у, тренутни садржај се чува без ранијих несачуваних делова забележених при сваком притиску тастера, па репродукција измена није доступна.<sup>[[82]](#references)</sup> Истраживање програма Notepad 11.2508.38.0 такође је показало да картице са сачуваним датотекама више не откривају претходна поља `file_content`, хеш и време последњег уписа; немојте претпоставити да свако издање чува целу сачувану датотеку.<sup>[[81]](#references)</sup>
+Проверите верзију и подешавања апликације **Notepad** пре него што протумачите одсуство података: складиштење стања сесије може бити онемогућено.<sup>[[62]](#references)</sup> На картицама форматираним у Markdown-у, тренутни садржај се чува без ранијих несачуваних делова насталих при сваком притиску тастера, па поновно приказивање измена није доступно.<sup>[[65]](#references)</sup> Истраживање апликације Notepad 11.2508.38.0 такође је показало да картице са сачуваним датотекама више не приказују претходна поља `file_content`, хеша и времена последњег уписа; не претпостављајте да свака верзија чува целу сачувану датотеку.<sup>[[64]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="ads-alternate-data-streams"></span>ADS (алтернативни токови података)
 
@@ -94,7 +109,7 @@ WindowsNotepadParser.exe -t D:\evidence\TabState -w D:\evidence\WindowState -o D
 Windows обично прави пречице до недавних ставки када корисник отвори ставку или јој на други начин приступи:
 
 - Win7–Win10: `%APPDATA%\Microsoft\Windows\Recent\`
-- Office: `%APPDATA%\Microsoft\Office\Recent\`
+- Kancelarija: `%APPDATA%\Microsoft\Office\Recent\`
 
 Приступ фасцикли може да створи и везе до те фасцикле и сродних надређених фасцикли.
 
@@ -189,7 +204,7 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 
 - **pnpclean.dll**: Ова DLL датотека је одговорна за сам процес чишћења.
 - **UseUnifiedSchedulingEngine**: Постављено на `TRUE`, што указује на коришћење генеричког механизма за планирање задатака.
-- **MaintenanceSettings**:
+- **Podešavanja održavanja**:
   - **Period ('P1M')**: Налаже Планеру задатака да покреће задатак чишћења једном месечно током редовног аутоматског одржавања.
   - **Deadline ('P2M')**: Налаже Планеру задатака да, ако задатак не успе два месеца заредом, изврши задатак током хитног аутоматског одржавања.
 
@@ -204,17 +219,17 @@ LECmd.exe -d C:\Users\student\Desktop\LNKs --csv C:\Users\student\Desktop\LNKs
 - **Ко** је послао е-поруке (адреса е-поште, IP адреса, сервери поште који су проследили е-поруку)
 - **Kada** je imejl poslat
 
-Takođe, zaglavlja `References` i `In-Reply-To` mogu da sadrže ID-jeve poruka koji se koriste za povezivanje odgovora u razgovor.<sup>[[76]](#references)</sup>
+Такође, заглавља `References` и `In-Reply-To` могу да садрже ИД-ове порука који се користе за повезивање одговора са разговором.<sup>[[59]](#references)</sup>
 
 ![Čišćenje uz Plug and Play – imejlovi: Kada je imejl poslat](<../../../images/image (593).png>)
 
 ### <span class="translation-source-anchor" id="windows-mail-app"></span>Aplikacija Windows Mail
 
-Ova aplikacija čuva sadržaj imejlova u pomoćnim tekstualnim ili HTML datotekama na putanjama kao što je `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; tačna struktura numerisanih fascikli i datoteka može da varira u zavisnosti od artefakta.<sup>[[75]](#references)</sup>
+Ова апликација чува садржај е-поште у помоћним текстуалним или HTML датотекама на путањама као што је `\Users\<username>\AppData\Local\Comms\Unistore\data\3\`; тачан распоред нумерисаних фасцикли и датотека може да се разликује у зависности од артефакта.<sup>[[58]](#references)</sup>
 
-**Metapodaci** imejlova i **kontakti** mogu se pronaći u **ESE bazi podataka** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[75]](#references)</sup>
+**Метаподаци** имејлова и **контакти** могу се пронаћи унутар **ESE базе података** `\Users\<username>\AppData\Local\Comms\UnistoreDB\store.vol`.<sup>[[58]](#references)</sup>
 
-`store.vol` koristi format Extensible Storage Engine (ESE). Radite sa kopijom i koristite ESE parser kao što je [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); ako alat zahteva nastavak `.edb`, promenite naziv samo kopiji, i proverite šemu tabele pre nego što se oslonite na tabelu `Message`.<sup>[[19]](#references)[[75]](#references)</sup>
+`store.vol` koristi format Extensible Storage Engine (ESE). Радите на копији и користите ESE парсер као што је [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html); ако алат захтева наставак `.edb`, преименујте само копију, и проверите шему табеле пре него што се ослоните на табелу `Message`.<sup>[[19]](#references)[[58]](#references)</sup>
 
 ### Microsoft Outlook
 
@@ -233,39 +248,39 @@ Lokacije Outlook datoteka sa podacima razlikuju se u zavisnosti od verzije i tip
 
 Putanja registratora `HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles\Outlook` može da ukaže na Outlook profil i povezanu konfiguraciju datoteka sa podacima.
 
-PST datoteke mogu da sadrže poruke, kontakte, podatke kalendara i druge Outlook stavke. Kopiju možete da pregledate pomoću alata [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[67]](#references)</sup>
+PST датотеке могу да садрже поруке, контакте, календарске податке и друге Outlook ставке. Копију можете да прегледате помоћу алата [**Kernel PST Viewer**](https://www.nucleustechnologies.com/es/visor-de-pst.html).<sup>[[25]](#references)[[50]](#references)</sup>
 
 ![Aplikacija Windows Mail - Microsoft Outlook: PST datoteku možete otvoriti pomoću alata Kernel PST Viewer](<../../../images/image (498).png>)
 
 ### <span class="translation-source-anchor" id="microsoft-outlook-ost-files"></span>Microsoft Outlook OST datoteke
 
-**OST datoteka** predstavlja lokalnu keširanu kopiju za Exchange ili Microsoft 365 naloge; režim keširanog Exchange-a ne važi za POP ili IMAP naloge. Period rada van mreže može da se podesi i često je podrazumevano 12 meseci, dok su ograničenja veličine PST/OST datoteka zasebna podesiva podešavanja. Za prikaz OST datoteke može se koristiti [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[68]](#references)</sup>
+**OST datoteka** predstavlja lokalnu keširanu kopiju za Exchange ili Microsoft 365 naloge; režim keširanog Exchange-a ne važi za POP ili IMAP naloge. Period rada van mreže može da se podesi i često je podrazumevano 12 meseci, dok su ograničenja veličine PST/OST datoteka zasebna podesiva podešavanja. Да бисте прегледали OST датотеку, можете користити [**Kernel OST viewer**](https://www.nucleustechnologies.com/ost-viewer.html).<sup>[[26]](#references)[[27]](#references)[[28]](#references)[[51]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="retrieving-attachments"></span>Preuzimanje priloga
 
 Izgubljeni prilozi se možda mogu oporaviti iz:
 
 - Za starije Outlook/IE konfiguracije: `%LOCALAPPDATA%\Temporary Internet Files\Content.Outlook`
-- Za novije Outlook/IE11 konfiguracije: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[65]](#references)</sup>
+- За новије конфигурације Outlook/IE11: `%LOCALAPPDATA%\Microsoft\Windows\INetCache\Content.Outlook`.<sup>[[48]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="thunderbird-mbox-files"></span>Thunderbird MBOX datoteke
 
 **Thunderbird** čuva podatke profila u direktorijumu `%APPDATA%\Thunderbird\Profiles`; fascikle pošte obično koriste mbox datoteke bez ekstenzije u direktorijumima `Mail` ili `ImapMail` koji su specifični za nalog.<sup>[[29]](#references)[[30]](#references)</sup>
 
-### <span class="translation-source-anchor" id="image-thumbnails"></span>Sličice slika
+## <span class="translation-source-anchor" id="image-thumbnails"></span>Sličice slika
 
 - **Windows XP**: Pregledi sličica obično su se čuvali u datotekama `thumbs.db` za svaku fasciklu.
 - **Mrežne fascikle**: Datoteka `thumbs.db` i dalje može biti kreirana za UNC fasciklu kada je omogućeno odgovarajuće ponašanje sličica; nemojte pretpostavljati da je kreira svaka verzija operativnog sistema Windows ili svaka smernica.
 - **Windows Vista i noviji**: Sistemska keš memorija sličica objedinjena je u direktorijumu `%USERPROFILE%\AppData\Local\Microsoft\Windows\Explorer`, u datotekama kao što je **thumbcache_xxx.db**. Alat [**Thumbsviewer**](https://thumbsviewer.github.io) može da analizira starije datoteke `Thumbs.db`, dok alat [**ThumbCache Viewer**](https://thumbcacheviewer.github.io) može da analizira savremene baze podataka keša sličica.<sup>[[31]](#references)[[32]](#references)[[33]](#references)</sup>
 
-### <span class="translation-source-anchor" id="windows-registry-information"></span>Informacije iz Windows registra
+## <span class="translation-source-anchor" id="windows-registry-information"></span>Informacije iz Windows registra
 
 Windows registar, u kom se čuvaju podaci o konfiguraciji sistema i korisnika, nalazi se u datotekama košnica u:
 
 - `%WINDIR%\System32\Config` za košnice računara koje podržavaju razne potključeve `HKEY_LOCAL_MACHINE`.
 - `%USERPROFILE%\NTUSER.DAT` za korisnikovu košnicu `HKEY_CURRENT_USER`.
 - Neke starije instalacije operativnog sistema Windows sadrže kopije u direktorijumu `%WINDIR%\System32\Config\RegBack\`; Windows 10 verzije 1803 i novije ne popunjavaju automatski ovaj direktorijum ako nije omogućeno periodično pravljenje rezervnih kopija.<sup>[[34]](#references)[[35]](#references)</sup>
-- Podaci ljuske i registracije klasa za svakog korisnika takođe se obično čuvaju u datoteci `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` u novijim verzijama operativnog sistema Windows.<sup>[[34]](#references)[[66]](#references)</sup>
+- Podaci o ljusci i registraciji klasa za pojedinačne korisnike takođe se obično čuvaju u `%LOCALAPPDATA%\Microsoft\Windows\UsrClass.dat` u novijim verzijama operativnog sistema Windows.<sup>[[34]](#references)[[49]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="tools"></span>Алати
 
@@ -282,7 +297,7 @@ Obrisane ćelije hive-a mogu ostati prisutne dok se njihov prostor ponovo ne isk
 
 ### <span class="translation-source-anchor" id="last-write-time"></span>Vreme poslednjeg upisa
 
-Ključevi Registry-ja imaju vremensku oznaku poslednjeg upisa; Windows je prikazuje za ključ ili bilo koji njegov unos vrednosti, pa vrednost ne mora nužno da ima sopstvenu nezavisnu vremensku oznaku izmene.<sup>[[69]](#references)</sup>
+Ključevi registratora imaju vremensku oznaku poslednjeg upisa; Windows je prikazuje za ključ ili bilo koju njegovu vrednost, tako da vrednost ne mora nužno imati sopstvenu nezavisnu vremensku oznaku izmene.<sup>[[52]](#references)</sup>
 
 ### SAM
 
@@ -305,11 +320,11 @@ Postojeći [tekst o uobičajenim Windows procesima](https://jonahacks.medium.com
 
 ### <span class="translation-source-anchor" id="windows-recent-apps"></span>Nedavne Windows aplikacije
 
-U verzijama Windowsa 10 u kojima je dostupan, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` sadrži potključeve za pojedinačne aplikacije sa poljima kao što su vreme poslednje upotrebe i broj pokretanja; ovaj artefakt uklonjen je u novijim izdanjima, pa proverite verziju ciljnog sistema.<sup>[[64]](#references)</sup>
+У верзијама оперативног система Windows 10 у којима је доступан, `NTUSER.DAT\Software\Microsoft\Windows\CurrentVersion\Search\RecentApps` садржи поткључеве за појединачне апликације са пољима као што су време последње употребе и број покретања; артефакт је уклоњен у каснијим издањима, па проверите циљну верзију.<sup>[[47]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="bam-background-activity-moderator"></span>BAM (nadgledanje aktivnosti u pozadini)
 
-Na sistemima koji podržavaju Background Activity Moderator, pregledajte putanju `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` ili noviju putanju `...\bam\State\UserSettings\{SID}`. Vrednosti su indeksirane SID-om korisnika i mogu da sadrže praćene putanje izvršnih datoteka i podatke o izvršavanju nalik na FILETIME; ovaj artefakt zavisi od verzije i treba ga potvrditi drugim dokazima.<sup>[[63]](#references)</sup>
+Na sistemima koji podržavaju Background Activity Moderator, pregledajte putanju `SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}` ili noviju putanju `...\bam\State\UserSettings\{SID}`. Вредности су организоване по SID-у корисника и могу да садрже праћене путање до извршних датотека и податке о извршавању налик вредностима FILETIME; артефакт зависи од верзије и требало би га потврдити другим доказима.<sup>[[46]](#references)</sup>
 
 ### Windows Prefetch
 
@@ -387,129 +402,19 @@ AmcacheParser.exe -f C:\Users\genericUser\Desktop\Amcache.hve --csv C:\Users\gen
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Планирани задаци
 
-Докази о планираним задацима могу се наћи у `C:\Windows\System32\Tasks` за модерне задатке, а у `C:\Windows\Tasks` и датотекама `.job` за застареле задатке; прегледајте формат дефиниције задатка који одговара оперативном систему.<sup>[[73]](#references)[[74]](#references)</sup>
+Докази о планираним задацима могу се пронаћи у `C:\Windows\System32\Tasks` за савремене задатке и у `C:\Windows\Tasks` са датотекама `.job` за застареле задатке; прегледајте формат дефиниције задатка који одговара оперативном систему.<sup>[[56]](#references)[[57]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="services"></span>Servisi
 
-База података Service Control Manager-а налази се у `SYSTEM\CurrentControlSet\Services` (ако је реч о ванмрежном SYSTEM hive-у, прегледајте одговарајући кључ control set-а); садржи конфигурацију услуга и управљачких програма, као што су путање до извршних датотека и типови покретања.<sup>[[72]](#references)</sup>
+База података Service Control Manager-а налази се у `SYSTEM\CurrentControlSet\Services` (за офлајн кошницу SYSTEM, прегледајте одговарајући кључ control-set-а); садржи конфигурацију услуга и управљачких програма, као што су путање до извршних датотека и типови покретања.<sup>[[55]](#references)</sup>
 
 ### **Windows Store**
 
-Инсталиране апликације Windows Store-а могу бити представљене у `\ProgramData\Microsoft\Windows\AppRepository\`, укључујући базу података **`StateRepository-Machine.srd`**. Шема и путање разликују се у зависности од издања Windows-а.<sup>[[71]](#references)</sup>
+Инсталиране апликације из Windows продавнице могу бити представљене у `\ProgramData\Microsoft\Windows\AppRepository\`, укључујући базу података **`StateRepository-Machine.srd`**. Шема и путање се разликују у зависности од издања Windows-а.<sup>[[54]](#references)</sup>
 
 База података може да садржи идентификаторе апликација, бројеве пакета и приказане називе. Саме празнине у идентификаторима нису доказ да је апликација деинсталирана; проверите и стање пакета и регистратора.
 
-Регистрације пакета могу се појавити и под `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft документује поткључ `Deprovisioned` за уклоњене унапред инсталиране апликације, који зависи од верзије; немојте претпостављати да поткључ `Deleted` постоји у свакој верзији.<sup>[[70]](#references)</sup>
-
-## <span class="translation-source-anchor" id="windows-events"></span>Windows догађаји
-
-У зависности од добављача, Windows догађаји могу садржати:
-
-- Шта се догодило
-- Временску ознаку `TimeCreated`, коју треба тумачити у складу са шемом догађаја и временским контекстом хоста
-- Укључене кориснике
-- Укључене хостове (назив хоста, IP адресу)
-- Приступљене ресурсе (датотеке, фасцикле, штампаче или услуге).<sup>[[49]](#references)</sup>
-
-Пре Windows Vista, евиденције догађаја су углавном користиле застарели бинарни формат у `C:\Windows\System32\config`; Vista и новије верзије користе формат Windows Event Log-а, обично у `C:\Windows\System32\winevt\Logs`, при чему датотеке `.evtx` садрже податке о догађајима приказане у XML-у.<sup>[[46]](#references)[[47]](#references)</sup>
-
-Регистар SYSTEM чува конфигурацију канала под **`HKLM\SYSTEM\CurrentControlSet\services\EventLog\{Application|System|Security}`**, укључујући конфигурисану путању до датотеке и поставке задржавања.<sup>[[47]](#references)</sup>
-
-Могу се прегледати у Windows Event Viewer-у (**`eventvwr.msc`**) или алаткама као што су [**Event Log Explorer**](https://eventlogxp.com) и [**Evtx Explorer/EvtxECmd**](https://ericzimmerman.github.io/#!index.md).<sup>[[5]](#references)[[48]](#references)[[61]](#references)</sup>
-
-## <span class="translation-source-anchor" id="understanding-windows-security-event-logging"></span>Razumevanje evidentiranja bezbednosnih događaja u operativnom sistemu Windows
-
-U sistemu Vista i novijim verzijama, kanal Security se obično čuva na lokaciji `C:\Windows\System32\winevt\Logs\Security.evtx`. Maksimalna veličina i smernice za zadržavanje mogu se podešavati; uz kružno evidentiranje, stariji zapisi mogu biti prepisani kada datoteka dostigne ograničenje. Kanal može da beleži događaje autentifikacije, odjave, privilegija, smernica nadzora i pristupa objektima kada je omogućeno odgovarajuće nadziranje.<sup>[[46]](#references)[[47]](#references)</sup>
-
-### <span class="translation-source-anchor" id="key-event-ids-for-user-authentication"></span>Važni ID-jevi događaja za autentifikaciju korisnika:
-
-- **ID događaja 4624**: Uspešna prijava naloga.<sup>[[50]](#references)</sup>
-- **ID događaja 4625**: Neuspešna prijava naloga.<sup>[[51]](#references)</sup>
-- **ID događaja 4634**: Sesija prijave je prekinuta.<sup>[[52]](#references)</sup>
-- **ID događaja 4647**: Korisnik je pokrenuo odjavu.<sup>[[53]](#references)</sup>
-- **ID događaja 4672**: Posebne privilegije su dodeljene novoj prijavi; ovo je uobičajeno za sistemske i administratorske naloge i samo po sebi ne dokazuje zlonamernu aktivnost.<sup>[[54]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="logon-types-commonly-recorded-in-4624-4625-4634-and-4647"></span>Tipovi prijave koji se obično beleže u događajima 4624, 4625, 4634 i 4647:
-
-- **Interaktivna (2)**: Lokalna interaktivna prijava.
-- **Mrežna (3)**: Pristup deljenom resursu.
-- **Paketna (4)**: Prijava paketnog procesa.
-- **Servisna (5)**: Prijava servisa.
-- **Otključavanje (7)**: Otključavanje radne stanice.
-- **NetworkCleartext (8)**: Mrežna prijava koja autentifikacionom paketu prosleđuje akreditive u čistom tekstu.
-- **NewCredentials (9)**: Prijava uz korišćenje dostavljenih alternativnih akreditiva za odlazne veze.
-- **RemoteInteractive (10)**: Prijava preko udaljene radne površine ili terminalskih servisa.
-- **CachedInteractive (11)**: Interaktivna prijava uz korišćenje keširanih akreditiva domena.
-- **CachedRemoteInteractive (12)**: Keširana udaljena interaktivna prijava.
-- **CachedUnlock (13)**: Otključavanje uz korišćenje keširanih akreditiva.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="status-and-sub-status-codes-for-eventid-4625"></span>Kodovi statusa i podstatusa za događaj 4625:
-
-- **0xC0000064**: Korisnik ne postoji.
-- **0xC000006A**: Tačno korisničko ime, ali pogrešna lozinka.
-- **0xC0000234**: Nalog je zaključan.
-- **0xC0000072**: Nalog je onemogućen.
-- **0xC000006F**: Prijavljivanje van dozvoljenog vremena.
-- **0xC0000070**: Kršenje ograničenja radne stanice.
-- **0xC0000193**: Nalog je istekao.
-- **0xC0000071**: Lozinka je istekla.
-- **0xC0000133**: Vremenska razlika između klijenta i servera je prevelika.
-- **0xC0000224**: Nalog mora da promeni lozinku.
-- **0xC0000225**: `STATUS_NOT_FOUND`; sam kod ne ukazuje na sistemsku grešku niti na napad.
-- **0xC000015B**: Nalog nema odobrenje za traženi tip prijavljivanja.<sup>[[51]](#references)[[55]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-4616"></span>ID događaja 4616:
-
-- **Promena vremena**: Vreme sistema je promenjeno. Mnogi događaji odražavaju rutinsku korekciju vremena, zato pre nego što to smatrate neovlašćenom izmenom, proverite ko je izvršio promenu i koji je izvor vremena.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="event-ids-12-13-1074-6005-6006-6008-and-6009"></span>ID-jevi događaja 12, 13, 1074, 6005, 6006, 6008 i 6009:
-
-- **Kontekst napajanja i servisa**: Događaj 12 beleži pokretanje operativnog sistema, 13 njegovo gašenje, 1074 planirano gašenje ili ponovno pokretanje, 6008 ukazuje na neočekivano gašenje, a 6009 beleži verziju sistema Windows pri pokretanju. Događaji 6005 i 6006 ukazuju na pokretanje i zaustavljanje usluge Event Log; sami po sebi ne dokazuju pokretanje i gašenje operativnog sistema.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventid-1102"></span>ID događaja 1102:
-
-- **Brisanje dnevnika**: Događaj 1102 beleži da je obrisan dnevnik bezbednosne revizije; istražite ko je izvršio radnju i okolne događaje, umesto da nameru zaključujete samo na osnovu ovog događaja.<sup>[[62]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="eventids-for-usb-device-tracking"></span>ID-jevi događaja za praćenje USB uređaja:
-
-- **20001 / 20003**: Događaji instalacije uređaja `UserPnp` koji mogu pomoći u utvrđivanju prve upotrebe ili aktivnosti instalacije.
-- **10000 / 10100**: Događaji `DriverFrameworks-UserMode` koji mogu pratiti aktivnost uređaja.
-- **ID događaja 112**: Aktivnost `DeviceSetupManager/Admin` koja može pružiti vremenske oznake povezane sa priključivanjem uređaja.
-- Pružalac, kanal i značenje događaja razlikuju se u zavisnosti od verzije sistema Windows; pre nego što odredite njihovo značenje, proverite ime pružaoca i sadržaj događaja.<sup>[[59]](#references)</sup>
-
-Praktične primere tipova prijavljivanja i povezanih podataka o akreditivima potražite u [detaljnom vodiču kompanije Altered Security](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them).<sup>[[60]](#references)</sup>
-
-Detalji događaja, uključujući tip prijave, status, podstatus, izvornu adresu i polja procesa, pružaju kontekst za ID događaja 4625; statusni kôd ili obrazac ponovljenih neuspeha predstavljaju trag za istragu, a ne zaključak.<sup>[[51]](#references)[[55]](#references)</sup>
-
-### <span class="translation-source-anchor" id="recovering-windows-events"></span>Oporavak Windows događaja
-
-Pošto su evidencije događaja obično kružne, zapisi koje je zapisivač prebrisao možda se ne mogu oporaviti. Sačuvajte forenzičku sliku ili radnu kopiju pre interakcije sa aktivnim sistemom; koristite provereni parser ili alat za izdvajanje podataka, kao što je **Bulk_extractor** , tek nakon što potvrdite da verzija alata podržava ciljane podatke `.evtx`, i nemojte isključivati sistem koji je u radu samo radi pokušaja oporavka događaja.<sup>[[46]](#references)</sup>
-
-### <span class="translation-source-anchor" id="identifying-common-attacks-via-windows-events"></span>Prepoznavanje čestih napada pomoću Windows događaja
-
-Za praktični referentni vodič za ID-jeve događaja pogledajte postojeću vezu [Red Team Recipe](https://redteamrecipe.com/event-codes/) i proverite primere u njoj u odnosu na gorenavedenu dokumentaciju dobavljača.
-
-#### <span class="translation-source-anchor" id="brute-force-attacks"></span>Napadi grubom silom
-
-Povežite ponovljene neuspehe, ID događaja 4625, sa kasnijom uspešnom prijavom 4624, tipom prijave, statusom, izvorom i kontekstom naloga; ovaj sled je pokazatelj koji treba istražiti, a ne dokaz napada.<sup>[[50]](#references)[[51]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="time-change"></span>Promena vremena
-
-ID događaja 4616 beleži promene sistemskog vremena, što može otežati analizu vremenske linije; uporedite ga sa dokazima o vremenskoj usluzi i računaru.<sup>[[56]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="usb-device-tracking"></span>Praćenje USB uređaja
-
-ID-jevi USB događaja zavise od dobavljača; povežite `UserPnp` 20001/20003, `DriverFrameworks-UserMode` 10000/10100 i `DeviceSetupManager/Admin` 112 sa artefaktima SetupAPI-ja i registra.<sup>[[17]](#references)[[59]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="system-power-events"></span>Događaji napajanja sistema
-
-Koristite 12/13/1074/6008/6009 za kontekst pokretanja operativnog sistema, isključivanja, ponovnog pokretanja i neočekivanog gubitka napajanja; 6005/6006 označavaju pokretanje/zaustavljanje usluge Evidencije događaja.<sup>[[57]](#references)[[58]](#references)</sup>
-
-#### <span class="translation-source-anchor" id="log-deletion"></span>Brisanje evidencije
-
-Bezbednosni ID događaja 1102 beleži da je bezbednosna evidencija nadzora obrisana i treba ga povezati sa odgovornim nalogom i procesom.<sup>[[62]](#references)</sup>
-
-
+Регистрације пакета могу се појавити и у `HKLM\Software\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Applications\`. Microsoft документује поткључ `Deprovisioned` специфичан за верзију за уклоњене унапред инсталиране апликације; немојте претпостављати да поткључ `Deleted` постоји у свакој верзији.<sup>[[53]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
@@ -558,41 +463,24 @@ Bezbednosni ID događaja 1102 beleži da je bezbednosna evidencija nadzora obris
 - [43] [AppCompatCacheParser](https://github.com/EricZimmerman/AppCompatCacheParser)
 - [44] [AmcacheParser](https://github.com/EricZimmerman/AmcacheParser)
 - [45] [RecentFileCacheParser](https://github.com/EricZimmerman/RecentFileCacheParser)
-- [46] [Format datoteke evidencije događaja](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-log-file-format)
-- [47] [Ključ registra Eventlog](https://learn.microsoft.com/en-us/windows/win32/eventlog/eventlog-key)
-- [48] [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-7.5)
-- [49] [Svojstvo događaja TimeCreated](https://learn.microsoft.com/en-us/windows/win32/wes/eventschema-timecreated-systempropertiestype-element)
-- [50] [Događaj 4624](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624)
-- [51] [Događaj 4625](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625)
-- [52] [Događaj 4634](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4634)
-- [53] [Događaj 4647](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4647)
-- [54] [Događaj 4672](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672)
-- [55] [MS-ERREF: NTSTATUS vrednosti](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55)
-- [56] [Догађај 4616](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4616)
-- [57] [Решавање проблема са неочекиваним поновним покретањем помоћу системских евиденција догађаја](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs)
-- [58] [Решавање проблема са гашењем у току](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/troubleshoot-error-shutdown-in-process)
-- [59] [Форензичка анализа УСБ уређаја за складиштење у систему Windows 10](https://www.researchgate.net/publication/318514858_USB_Storage_Device_Forensics_for_Windows_10)
-- [60] [Изванредни типови пријављивања у Windows](https://www.alteredsecurity.com/post/fantastic-windows-logon-types-and-where-to-find-credentials-in-them)
-- [61] [Истраживач евиденције догађаја](https://eventlogxp.com)
-- [62] [Догађај 1102](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102)
-- [63] [Модератор активности у позадини](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
-- [64] [Регистар – RecentApps](https://artefacts.help/windows_registry_recentapps.html)
-- [65] [Брзо штампање престаје да штампа PDF прилоге у Outlook-у за рачунаре](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
-- [66] [Датотеке регистра система Windows](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
-- [67] [Pregledač Kernel PST datoteka](https://www.nucleustechnologies.com/es/visor-de-pst.html)
-- [68] [Kernel OST preglednik](https://www.nucleustechnologies.com/ost-viewer.html)
-- [69] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
-- [70] [Спречите да се уклоњене апликације врате током ажурирања](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
-- [71] [NIST CFTT: резултати тестирања алата FTK и Registry Viewer](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
-- [72] [База података инсталираних услуга](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
-- [73] [Задаци](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
-- [74] [Планирани задаци не успевају уз грешку „Услуга планера задатака није доступна“](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
-- [75] [Прегледање базе података апликације Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
-- [76] [RFC 5322: формат интернет порука](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
-- [77] [Управљање функцијом Recall за Windows клијенте](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
-- [78] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
-- [79] [Да ли је тај прозор Windows Notepad-а заиста празан?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
-- [80] [Stanje Notepad biblioteke i WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
-- [81] [Istraživanje Windows artefakata: datoteke Notepada](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
-- [82] [Podrška za Markdown u Windows Notepadu](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
+- [46] [Модератор активности у позадини](https://winreg-kb.readthedocs.io/en/latest/sources/system-keys/Background-activity-moderator.html)
+- [47] [Регистар – RecentApps](https://artefacts.help/windows_registry_recentapps.html)
+- [48] [Брзо штампање престаје да штампа PDF прилоге у Outlook Desktop-у](https://support.microsoft.com/en-gb/office/quick-print-stops-printing-pdf-attachments-in-outlook-desktop-512fdeb0-6a88-4e6c-9285-cf957290aad2)
+- [49] [Датотеке Виндовс регистра](https://winreg-kb.readthedocs.io/en/latest/sources/windows-registry/Files.html)
+- [50] [Kernelov pregledač PST datoteka](https://www.nucleustechnologies.com/es/visor-de-pst.html)
+- [51] [Kernel OST pregledač](https://www.nucleustechnologies.com/ost-viewer.html)
+- [52] [RegQueryInfoKeyA](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regqueryinfokeya)
+- [53] [Спречите да се уклоњене апликације поново појаве током ажурирања](https://learn.microsoft.com/en-us/windows/application-management/remove-provisioned-apps-during-update)
+- [54] [NIST CFTT: резултати тестирања FTK-а и Registry Viewer-а](https://www.dhs.gov/sites/default/files/publications/test_results_nist_windows_registry_forensic_tool_ftk_7.0.0.163_registry_viewer_2.0.0.7_april_2019.pdf)
+- [55] [База података инсталираних услуга](https://learn.microsoft.com/en-us/windows/win32/services/database-of-installed-services)
+- [56] [Задаци](https://learn.microsoft.com/en-us/windows/win32/taskschd/tasks)
+- [57] [Планирани задаци не успевају уз грешку „Услуга планера задатака није доступна“](https://learn.microsoft.com/en-us/troubleshoot/windows-client/system-management-components/task-schedular-service-is-not-available)
+- [58] [Кретање кроз базу података програма Windows Mail](https://eprints.whiterose.ac.uk/133161/1/Navigating_the_Windows_Mail_database_accepted.pdf)
+- [59] [RFC 5322: формат интернетских порука](https://datatracker.ietf.org/doc/html/rfc5322#section-3.6.4)
+- [60] [Управљање функцијом Recall за Windows клијенте](https://learn.microsoft.com/en-us/windows/client-management/manage-recall)
+- [61] [TotalRecall Reloaded](https://github.com/xaitax/TotalRecall)
+- [62] [Да ли је прозор програма Windows Notepad заиста празан?](https://dfir.pubpub.org/pub/wmhy8t6v/release/4)
+- [63] [Библиотека стања програма Notepad и WindowsNotepadParser](https://github.com/ogmini/Notepad-State-Library)
+- [64] [Istraživanje Windows artefakata: Notepad datoteke](https://u0041.co/posts/articals/exploring-windows-artifacts-notepad-files/)
+- [65] [Podrška za Markdown u Windows Notepadu](https://ogmini.github.io/2025/06/28/Windows-Notepad-Markdown-Support.html)
 {{#include ../../../banners/hacktricks-training.md}}
