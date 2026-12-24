@@ -93,7 +93,7 @@
 
 - [基础取证方法论](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Adaptixc2 配置提取与 TTPs](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [基线监控](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [文件完整性监控（FIM）和基线](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [反取证技术](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Docker 取证](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [镜像获取与挂载](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [USB 击键记录](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Wi-Fi PCAP 分析](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark 技巧](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [网络日志分析（Zeek 和 RITA）](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [特定软件/文件类型技巧](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [反编译已编译的 Python 二进制文件（exe、elf）- 从 .pyc 中恢复](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [浏览器痕迹](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)

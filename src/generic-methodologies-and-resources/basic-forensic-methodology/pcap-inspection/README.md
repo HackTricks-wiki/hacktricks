@@ -3,12 +3,12 @@
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> **PCAP** 和 **PCAPNG** 是两种不同的捕获格式；**PCAPNG 是 PCAP 的灵活、可扩展的后继格式**，但各工具的支持情况不一。如果某个工具无法读取 PCAPNG，可以使用 Wireshark 或其他兼容工具将其转换为 PCAP。<sup>[[1]](#references)[[18]](#references)</sup>
+> **PCAP** 和 **PCAPNG** 是两种不同的捕获格式；**PCAPNG 是 PCAP 的灵活、可扩展的后继格式**，但各工具的支持情况不一。如果某个工具无法读取 PCAPNG，请使用 Wireshark 或其他兼容工具将其转换为 PCAP。<sup>[[1]](#references)[[15]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="online-tools-for-pcaps"></span>在线 pcap 工具
 
 - 如果 pcap 文件头**损坏**，你应该尝试使用以下工具**修复**：[http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php)。<sup>[[2]](#references)</sup>
-- 使用 [**PacketTotal**](https://packettotal.com) 提取 **信息**，并在 pcap 中搜索 **恶意软件**。<sup>[[19]](#references)</sup>
+- 在 [**PacketTotal**](https://packettotal.com) 中提取**信息**并搜索 pcap 中的**恶意软件**。<sup>[[16]](#references)</sup>
 - 使用 [**www.virustotal.com**](https://www.virustotal.com) 搜索**恶意活动**，以及 [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com)。<sup>[[3]](#references)[[4]](#references)</sup>
 - **在浏览器中进行完整的 pcap 分析：** [**https://apackets.com/**](https://apackets.com/)。<sup>[[5]](#references)</sup>
 
@@ -134,82 +134,7 @@ suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 
 ## Zeek
 
-> [Zeek](https://docs.zeek.org/en/master/about.html) 是一款被动式开源网络流量分析器，可用作网络安全监控器（NSM），也可用于更广泛的流量分析，包括性能测量和故障排除。<sup>[[15]](#references)</sup>
-
-Zeek 生成的是结构化日志，而不是 PCAP 文件，因此请使用 `zeek-cut` 等日志分析工具检查这些日志。<sup>[[15]](#references)[[16]](#references)</sup>
-
-### <span class="translation-source-anchor" id="connections-info"></span>连接信息
-
-以下示例使用 `zeek-cut` 从 TSV 日志中选取指定字段，然后使用标准 Unix 工具对连接进行排序和计数；RITA 也可以导入 Zeek 日志，用于分析长连接、信标通信和 DNS 隧道。<sup>[[16]](#references)[[17]](#references)</sup>
-
-```bash
-#Get info about longest connections (add "grep udp" to see only udp traffic)
-#The longest connection might be of malware (constant reverse shell?)
-cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto service duration | sort -nrk 7 | head -n 10
-
-10.55.100.100   49778   65.52.108.225   443     tcp     -       86222.365445
-10.55.100.107   56099   111.221.29.113  443     tcp     -       86220.126151
-10.55.100.110   60168   40.77.229.82    443     tcp     -       86160.119664
-
-
-#Improve the metrics by summing up the total duration time for connections that have the same destination IP and Port.
-cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p proto duration | awk 'BEGIN{ FS="\t" } { arr[$1 FS $2 FS $3 FS $4] += $5 } END{ for (key in arr) printf "%s%s%s\n", key, FS, arr[key] }' | sort -nrk 5 | head -n 10
-
-10.55.100.100   65.52.108.225   443     tcp     86222.4
-10.55.100.107   111.221.29.113  443     tcp     86220.1
-10.55.100.110   40.77.229.82    443     tcp     86160.1
-
-#Get the number of connections summed up per each line
-cat conn.log | zeek-cut id.orig_h id.resp_h duration | awk 'BEGIN{ FS="\t" } { arr[$1 FS $2] += $3; count[$1 FS $2] += 1 } END{ for (key in arr) printf "%s%s%s%s%s\n", key, FS, count[key], FS, arr[key] }' | sort -nrk 4 | head -n 10
-
-10.55.100.100   65.52.108.225   1       86222.4
-10.55.100.107   111.221.29.113  1       86220.1
-10.55.100.110   40.77.229.82    134       86160.1
-
-#Check if any IP is connecting to 1.1.1.1
-cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p proto service | grep '1.1.1.1' | sort | uniq -c
-
-#Get number of connections per source IP, dest IP and dest Port
-cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p proto | awk 'BEGIN{ FS="\t" } { arr[$1 FS $2 FS $3 FS $4] += 1 } END{ for (key in arr) printf "%s%s%s\n", key, FS, arr[key] }' | sort -nrk 5 | head -n 10
-
-
-# RITA
-#Something similar can be done with the tool rita
-rita show-long-connections -H --limit 10 zeek_logs
-
-+---------------+----------------+--------------------------+----------------+
-|   SOURCE IP   | DESTINATION IP | DSTPORT:PROTOCOL:SERVICE |    DURATION    |
-+---------------+----------------+--------------------------+----------------+
-| 10.55.100.100 | 65.52.108.225  | 443:tcp:-                | 23h57m2.3655s  |
-| 10.55.100.107 | 111.221.29.113 | 443:tcp:-                | 23h57m0.1262s  |
-| 10.55.100.110 | 40.77.229.82   | 443:tcp:-                | 23h56m0.1197s  |
-
-#Get connections info from rita
-rita show-beacons zeek_logs | head -n 10
-Score,Source IP,Destination IP,Connections,Avg Bytes,Intvl Range,Size Range,Top Intvl,Top Size,Top Intvl Count,Top Size Count,Intvl Skew,Size Skew,Intvl Dispersion,Size Dispersion
-1,192.168.88.2,165.227.88.15,108858,197,860,182,1,89,53341,108319,0,0,0,0
-1,10.55.100.111,165.227.216.194,20054,92,29,52,1,52,7774,20053,0,0,0,0
-0.838,10.55.200.10,205.251.194.64,210,69,29398,4,300,70,109,205,0,0,0,0
-```
-
-### <span class="translation-source-anchor" id="dns-info"></span>DNS 信息
-
-```bash
-#Get info about each DNS request performed
-cat dns.log | zeek-cut -c id.orig_h query qtype_name answers
-
-#Get the number of times each domain was requested and get the top 10
-cat dns.log | zeek-cut query | sort | uniq | rev | cut -d '.' -f 1-2 | rev | sort | uniq -c | sort -nr | head -n 10
-
-#Get all the IPs
-cat dns.log | zeek-cut id.orig_h query | grep 'example\.com' | cut -f 1 | sort | uniq -c
-
-#Sort the most common DNS record request (should be A)
-cat dns.log | zeek-cut qtype_name | sort | uniq -c | sort -nr
-
-#See top DNS domain requested with rita
-rita show-exploded-dns -H --limit 10 zeek_logs
-```
+对于结构化日志而非 PCAP，请使用 [Zeek 和 RITA 连接分析](../network-log-analysis.md#connection-durations-counts-and-beacons)以及[DNS 日志分析](../network-log-analysis.md#dns-queries-record-types-and-domains)。
 
 ## <span class="translation-source-anchor" id="other-pcap-analysis-tricks"></span>其他 pcap 分析技巧
 
@@ -229,7 +154,7 @@ usb-keystrokes.md
 - [1] [Wireshark 用户指南：打开抓包文件](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - 在线 pcap / pcapng 修复服务](https://f00l.de/hacking/pcapfix.php)
 - [3] [VirusTotal API v3 概览](https://docs.virustotal.com/reference/overview)
-- [4] [Hybrid Analysis](https://www.hybrid-analysis.com/)
+- [4] [混合分析](https://www.hybrid-analysis.com/)
 - [5] [A-Packets PCAP 分析器](https://apackets.com/)
 - [6] [Xplico - 关于](https://www.xplico.org/about)
 - [7] [NetworkMiner](https://www.netresec.com/?page=NetworkMiner)
@@ -240,10 +165,7 @@ usb-keystrokes.md
 - [12] [PCredz 代码仓库](https://github.com/lgandx/PCredz)
 - [13] [Suricata 命令行选项](https://docs.suricata.io/en/latest/command-line-options.html)
 - [14] [YaraPcap 代码仓库](https://github.com/kevthehermit/YaraPcap)
-- [15] [什么是 Zeek？](https://docs.zeek.org/en/master/about/what.html)
-- [16] [Zeek 日志教程](https://docs.zeek.org/en/master/tutorial/logs.html)
-- [17] [RITA 代码仓库](https://github.com/activecm/rita)
-- [18] [Wireshark `editcap` 文档](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
-- [19] [PacketTotal 上传 API 公告](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
+- [15] [Wireshark `editcap` 文档](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
+- [16] [PacketTotal 上传 API 公告](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
 
 {{#include ../../../banners/hacktricks-training.md}}

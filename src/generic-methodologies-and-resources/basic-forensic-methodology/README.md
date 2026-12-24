@@ -13,9 +13,10 @@
 | 内存映像 | [内存转储分析与 Volatility](memory-dump-analysis/README.md#volatility) |
 | 小型崩溃转储 | [Minidump 崩溃报告检查](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | 网络捕获文件 | [PCAP 检查与信息提取](pcap-inspection/README.md#extract-information) |
-| Zeek 日志 | [Zeek 连接与 DNS 日志分析](pcap-inspection/README.md#zeek) |
+| Zeek 日志 | [Zeek 连接与 DNS 日志分析](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows 文件系统、应用程序或注册表证据 | [Windows 工件目录](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows 事件日志 (EVTX) | [日志位置、查看器和事件分析](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| 文件更改或基线偏移 | [文件完整性监控 (FIM) 和基线比较](file-integrity-monitoring.md#baseline) |
 | 恢复的应用程序或文件格式工件 | [针对特定软件和文件类型的检查](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>创建和挂载镜像
@@ -109,7 +110,7 @@ pcap-inspection/
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>威胁狩猎
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>文件完整性监控与基线
 
 
 {{#ref}}

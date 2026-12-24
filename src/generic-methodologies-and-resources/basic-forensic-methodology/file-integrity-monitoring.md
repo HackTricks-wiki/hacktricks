@@ -107,6 +107,8 @@ fsutil usn readdata C:\Windows\Temp\sample.bin
 - 监控可写层对应的**主机路径**或相关的绑定挂载卷通常更有用。
 - 对镜像层进行 FIM 与对运行中的容器文件系统进行 FIM 并不相同。
 
+有关调查期间的快照比较，请参阅 [Docker 容器和镜像修改分析](docker-forensics.md#container-modification)。
+
 ## <span class="translation-source-anchor" id="attacker-oriented-hunting-notes"></span>面向攻击者的狩猎提示
 
 - 应像跟踪二进制文件一样仔细跟踪**服务定义**和**任务调度器**。攻击者往往通过修改单元文件、cron 条目或任务 XML 来实现持久化，而不是修补 `/bin/sshd`。
