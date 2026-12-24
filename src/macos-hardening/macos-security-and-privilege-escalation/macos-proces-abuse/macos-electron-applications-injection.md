@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
-如果你不知道 Electron 是什么，可以在[**这里找到大量信息**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation)。不过现在只要知道 Electron 运行的是 **node**。\
+如果你不知道 Electron 是什么，可以在[**这里找到大量信息**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation)。不过现在只要知道 Electron 运行的是 **node**。\
 而 node 有一些**参数**和**环境变量**，可用于**使其执行其他代码**，而不只是执行指定文件。
 
 关于跨平台本地写入前提条件以及 ASAR/V8 快照路径，请参阅[Electron 本地代码注入与快照篡改](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)。
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Electron 熔断开关
 
-接下来会讨论这些技术，但近年来 Electron 增加了几个**安全标志来阻止这些做法**。这些就是[**Electron 熔断开关**](https://www.electronjs.org/docs/latest/tutorial/fuses)，以下开关可用于**阻止** macOS 上的 Electron 应用**加载任意代码**：<sup>[[1]](#references)</sup>
+[**Electron 熔断器**](https://www.electronjs.org/docs/latest/tutorial/fuses) 是 Electron 二进制文件中的构建时设置。它们控制可选的运行时功能和应用程序代码加载。其保护效果取决于打包应用程序的配置。<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**：禁用后，可阻止使用环境变量 **`ELECTRON_RUN_AS_NODE`** 注入代码。
 - **`EnableNodeCliInspectArguments`**：禁用后，`--inspect`、`--inspect-brk` 等参数将不会生效，从而避免通过这种方式注入代码。
-- **`EnableEmbeddedAsarIntegrityValidation`**：启用后，macOS 会**验证**加载的 **`asar`** **文件**。这样可以**阻止**通过修改该文件内容来**注入代码**。
-- **`OnlyLoadAppFromAsar`**：启用后，不再按以下顺序查找并加载：**`app.asar`**、**`app`**，最后是 **`default_app.asar`**。它只会检查并使用 app.asar，因此与 **`embeddedAsarIntegrityValidation`** 熔断开关**结合**后，就**不可能** **加载未经验证的代码**。
+- **`EnableEmbeddedAsarIntegrityValidation`**：启用 **Electron 的运行时验证**，用于验证 `app.asar`，而非对归档文件进行 macOS 签名检查。Electron 会根据打包时提供的哈希值验证其标头；如果预期哈希缺失或不匹配，则会终止运行。<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**：将应用程序入口点的解析限制为 **`app.asar`**， 移除 **`app`** 和 **`default_app.asar`** 回退选项。与 ASAR 完整性验证结合使用时，此设置可保护应用程序代码的搜索路径。但这并不能保证覆盖所有运行时代码加载机制。<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**：启用后，浏览器进程会使用名为 `browser_v8_context_snapshot.bin` 的文件作为其 V8 快照。
 
 另一个不会阻止代码注入、但很有意思的熔断开关是：
@@ -66,7 +66,7 @@ Electron 应用可能会使用**外部 JS/HTML 文件**，因此攻击者可以�
 > 不过，目前存在 2 个限制：
 >
 > - 修改 App **需要** **`kTCCServiceSystemPolicyAppBundles`** 权限，因此默认情况下已不再可能。
-> - 编译后的 **`asap`** 文件通常会启用保险丝 **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** 和 **`OnlyLoadAppFromAsar`** 是 **Electron 二进制文件**中的设置，并非 ASAR 归档文件的属性。在 Electron 中，两者**默认处于禁用状态**。应用发布者必须在打包时启用它们；请检查实际构建，而不要假设它们已启用。<sup>[[1]](#references)</sup>
 >
 > 这会让这条攻击路径更加复杂（甚至无法实现）。
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > 如果禁用了保险丝 **`RunAsNode`**，环境变量 **`ELECTRON_RUN_AS_NODE`** 将被忽略，这种方法也就行不通。
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>从应用的 Plist 注入
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>从应用程序 Plist 注入
 
 如[**此处所述**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/)，你可以滥用 plist 中的此环境变量来维持持久性：<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki 专为植入 Electron 应用程序后门而设计，其方法是用 Loki �
 - [8] [HackerOne 报告 #1274695 - 滥用 Electron 调试功能下载任意文件](https://hackerone.com/reports/1274695)
 - [9] [Cookie 罐里的手：使用 Chromium 的远程调试端口转储 Cookie - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [使用 Chromium 远程调试器排查 Cookie 转储失败问题 - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [ASAR 完整性 - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
