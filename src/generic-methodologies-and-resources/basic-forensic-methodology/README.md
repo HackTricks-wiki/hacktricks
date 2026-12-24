@@ -13,9 +13,10 @@ Usa la sezione **Digital Forensics** nella navigazione del libro oppure scegli u
 | Immagine della memoria | [Analisi dei dump di memoria e Volatility](memory-dump-analysis/README.md#volatility) |
 | Piccolo dump di arresto anomalo | [Esame dei report di arresto anomalo in formato minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Acquisizione di rete | [Esame dei file PCAP ed estrazione di informazioni](pcap-inspection/README.md#extract-information) |
-| Log Zeek | [Analisi dei log di connessione e DNS di Zeek](pcap-inspection/README.md#zeek) |
+| Log Zeek | [Analisi dei log di connessione e DNS di Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Elementi probatori del file system, delle applicazioni o del registro di Windows | [Catalogo degli artefatti di Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Registri eventi di Windows (EVTX) | [Percorsi dei registri, visualizzatori e analisi degli eventi](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Modifiche ai file o deriva della baseline | [Monitoraggio dell’integrità dei file (FIM) e confronto con la baseline](file-integrity-monitoring.md#baseline) |
 | Artefatto recuperato di un’applicazione o di un formato di file | [Esame specifico per software e tipo di file](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Creazione e montaggio di un'immagine
@@ -109,7 +110,7 @@ Tieni presente il possibile uso di tecniche antiforensi:
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Ricerca proattiva delle minacce
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Monitoraggio dell’integrità dei file e baseline
 
 
 {{#ref}}
