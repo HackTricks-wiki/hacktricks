@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Basiese inligting
 
-As jy nie weet wat Electron is nie, kan jy [**hier baie inligting vind**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Maar vir nou hoef jy net te weet dat Electron **node** laat loop.\
+As jy nie weet wat Electron is nie, kan jy [**hier baie inligting vind**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Maar vir nou hoef jy net te weet dat Electron **node** laat loop.\
 En node het sekere **parameters** en **omgewingsveranderlikes** wat gebruik kan word om **ander kode te laat uitvoer** buiten die aangeduide lêer.
 
 Vir die voorvereiste van plaaslike skryftoegang wat platforms kruis, en ASAR/V8-kiekiepaadjies, sien [Electron se plaaslike kode-inspuiting en geknoei met kiekies](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Electron-smeltings
 
-Hierdie tegnieke word volgende bespreek, maar Electron het die afgelope tyd verskeie **sekuriteitsvlae bygevoeg om dit te voorkom**. Dit is die [**Electron-smeltings**](https://www.electronjs.org/docs/latest/tutorial/fuses), en dit is dié wat gebruik word om te **voorkom** dat Electron-toepassings op macOS **willekeurige kode laai**:<sup>[[1]](#references)</sup>
+[**Electron-fusies**](https://www.electronjs.org/docs/latest/tutorial/fuses) is bou-tyd-instellings in die Electron-binêre lêer. Hulle beheer opsionele looptydkenmerke en die laai van toepassingskode. Die beskerming daarvan hang af van die verpakte toepassing se opstelling.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: As dit gedeaktiveer is, voorkom dit dat die omgewingsveranderlike **`ELECTRON_RUN_AS_NODE`** gebruik word om kode in te spuit.
 - **`EnableNodeCliInspectArguments`**: As dit gedeaktiveer is, sal parameters soos `--inspect` en `--inspect-brk` nie toegepas word nie. Dit verhoed hierdie manier om kode in te spuit.
-- **`EnableEmbeddedAsarIntegrityValidation`**: As dit geaktiveer is, sal die gelaaide **`asar`** -**lêer** deur macOS **gevalideer** word. Dit **voorkom** dus **kode-inspuiting** deur die inhoud van hierdie lêer te wysig.
-- **`OnlyLoadAppFromAsar`**: As dit geaktiveer is, sal daar, in plaas daarvan om in die volgende volgorde te soek om te laai: **`app.asar`**, **`app`** en laastens **`default_app.asar`**. Dit sal slegs app.asar nagaan en gebruik, en verseker dus dat dit, wanneer dit met die **`embeddedAsarIntegrityValidation`** -smelting **gekombineer** word, **onmoontlik** is om **ongevalideerde kode te laai**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Aktiveer **Electron se looptydvalidering** van `app.asar`, nie ’n macOS-handtekeningkontrole van die argief nie. Electron verifieer die kopskrif teen die hash wat tydens verpakking verskaf is, en beëindig die proses as die verwagte hash ontbreek of nie ooreenstem nie.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Beperk die oplossing van die toepassing se toegangspunt tot **`app.asar`**, en verwyder die **`app`** - en **`default_app.asar`** -terugvalopsies. Saam met ASAR-integriteit beskerm dit die soekpad vir toepassingskode. Dit is nie ’n waarborg wat elke meganisme vir die laai van kode tydens looptyd dek nie.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: As dit geaktiveer is, gebruik die blaaierproses die lêer genaamd `browser_v8_context_snapshot.bin` vir sy V8-kiekie.
 
 Nog ’n interessante smelting wat nie kode-inspuiting sal voorkom nie, is:
@@ -66,7 +66,7 @@ Daar kan **eksterne JS/HTML-lêers** wees wat ’n Electron-toepassing gebruik, 
 > Daar is egter tans 2 beperkings:
 >
 > - Die **`kTCCServiceSystemPolicyAppBundles`** -toestemming is **nodig** om ’n toepassing te wysig, dus is dit by verstek nie meer moontlik nie.
-> - Die saamgestelde **`asap`** -lêer het gewoonlik die lonte **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** en **`OnlyLoadAppFromAsar`** is instellings in die **Electron-binêre lêer**, nie eienskappe van die ASAR-argief nie. Albei is **by verstek gedeaktiveer** in Electron. Die toepassingsuitgewer moet hulle tydens verpakking aktiveer; kontroleer die werklike bouwerk eerder as om te aanvaar dat hulle geaktiveer is.<sup>[[1]](#references)</sup>
 >
 > Dit maak hierdie aanvalspad ingewikkelder (of onmoontlik).
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > As die lont **`RunAsNode`** gedeaktiveer is, sal die omgewingsveranderlike **`ELECTRON_RUN_AS_NODE`** geïgnoreer word, en dit sal nie werk nie.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Inspuiting vanuit die toepassing se plist
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Inspuiting vanaf die toepassing se Plist
 
 Soos [**hier voorgestel**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), kan jy hierdie omgewingsveranderlike in ’n plist misbruik om volharding te handhaaf:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki is ontwerp om Electron-toepassings te plaasdeurkraak deur die toepassings s
 - [8] [HackerOne-verslag #1274695 - Misbruik van Electron-ontfouting om arbitrêre lêers af te laai](https://hackerone.com/reports/1274695)
 - [9] [Hande in die koekiepot: Stort van koekies met Chromium se afstandontfoutingspoort - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Ontfouting van mislukkings met koekiestorting met Chromium se afstandontfouter - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [ASAR-integriteit - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
