@@ -13,9 +13,10 @@
 | 메모리 이미지 | [메모리 덤프 분석 및 Volatility](memory-dump-analysis/README.md#volatility) |
 | 소형 크래시 덤프 | [미니덤프 크래시 보고서 검사](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | 네트워크 캡처 | [PCAP 검사 및 정보 추출](pcap-inspection/README.md#extract-information) |
-| Zeek 로그 | [Zeek 연결 및 DNS 로그 분석](pcap-inspection/README.md#zeek) |
+| Zeek 로그 | [Zeek 연결 및 DNS 로그 분석](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows 파일 시스템, 애플리케이션 또는 레지스트리 증거 | [Windows 아티팩트 카탈로그](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows 이벤트 로그(EVTX) | [로그 위치, 뷰어 및 이벤트 분석](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| 파일 변경 또는 기준선 편차 | [파일 무결성 모니터링(FIM) 및 기준선 비교](file-integrity-monitoring.md#baseline) |
 | 복구된 애플리케이션 또는 파일 형식 아티팩트 | [소프트웨어 및 파일 유형별 검사](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>이미지 생성 및 마운트
@@ -109,7 +110,7 @@ pcap-inspection/
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>위협 헌팅
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>파일 무결성 모니터링 및 기준선
 
 
 {{#ref}}

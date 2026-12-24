@@ -93,7 +93,7 @@
 
 - [기본 포렌식 방법론](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Adaptixc2 설정 추출 및 Ttps](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [기준선 모니터링](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [파일 무결성 모니터링(FIM) 및 기준선](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [안티 포렌식 기법](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Docker 포렌식](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [이미지 획득 및 마운트](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [USB 키 입력](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Wifi Pcap 분석](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark 트릭](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [네트워크 로그 분석(Zeek 및 RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [특정 소프트웨어/파일 형식 트릭](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [컴파일된 Python 바이너리(exe, elf) 디컴파일 - .pyc에서 복구](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [브라우저 아티팩트](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)
