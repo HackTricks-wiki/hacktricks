@@ -13,9 +13,10 @@ Kitap gezinmesindeki **Dijital Adli Bilişim** bölümünü kullanın veya elini
 | Bellek imajı | [Bellek dökümü analizi ve Volatility](memory-dump-analysis/README.md#volatility) |
 | Küçük çökme dökümü | [Minidump çökme raporunu inceleme](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Ağ yakalaması | [PCAP inceleme ve bilgi çıkarma](pcap-inspection/README.md#extract-information) |
-| Zeek günlükleri | [Zeek bağlantı ve DNS günlük analizi](pcap-inspection/README.md#zeek) |
+| Zeek günlükleri | [Zeek bağlantı ve DNS günlük analizi](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows dosya sistemi, uygulama veya kayıt defteri kanıtları | [Windows bulgu kataloğu](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows olay günlükleri (EVTX) | [Günlük konumları, görüntüleyiciler ve olay analizi](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Dosya değişiklikleri veya temel çizgiden sapma | [Dosya bütünlüğü izleme (FIM) ve temel çizgi karşılaştırması](file-integrity-monitoring.md#baseline) |
 | Kurtarılmış uygulama veya dosya biçimi artefaktı | [Yazılıma ve dosya türüne özgü inceleme](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>İmaj Oluşturma ve Bağlama
@@ -109,7 +110,7 @@ Adli bilişim karşıtı tekniklerin kullanılma ihtimalini göz önünde bulund
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Tehdit Avcılığı
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Dosya Bütünlüğü İzleme ve Temel Değerler
 
 
 {{#ref}}

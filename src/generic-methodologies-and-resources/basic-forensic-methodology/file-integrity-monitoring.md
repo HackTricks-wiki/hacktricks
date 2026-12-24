@@ -1,55 +1,58 @@
-# Dosya Bütünlüğü İzleme
+# <span class="translation-source-anchor" id="file-integrity-monitoring"></span>Dosya Bütünlüğü İzleme
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Baseline
+## <span class="translation-source-anchor" id="baseline"></span>Temel Çizgi
 
-Bir baseline, bir sistemin belirli bölümlerinin anlık görüntüsünü alarak **gelecekteki bir durumla karşılaştırıp değişiklikleri öne çıkarmayı** içerir.
+Temel çizgi, değişiklikleri vurgulamak için bir sistemin belirli bölümlerinin anlık görüntüsünü alıp gelecekteki bir durumla **karşılaştırmaktan** oluşur.
 
-Örneğin, hangi dosyaların değiştirildiğini tespit edebilmek için dosya sistemindeki her dosyanın hash değerini hesaplayıp depolayabilirsiniz.\
-Bu işlem, oluşturulan kullanıcı hesapları, çalışan process'ler, çalışan servisler ve fazla ya da hiç değişmemesi gereken diğer unsurlar için de yapılabilir.
+Örneğin, hangi dosyaların değiştirildiğini bulabilmek için dosya sistemindeki her dosyanın karmasını hesaplayıp saklayabilirsiniz.\
+Bu işlem, oluşturulan kullanıcı hesapları, çalışan süreçler, çalışan hizmetler ve fazla ya da hiç değişmemesi gereken diğer her şey için de yapılabilir.
 
-**Kullanışlı bir baseline** genellikle yalnızca bir digest depolamaz: izinler, sahip, grup, zaman damgaları, inode, symlink hedefi, ACL'ler ve seçilen extended attribute'lar da takip edilmeye değerdir.<sup>[[4]](#references)</sup> Saldırgan avlama perspektifinden bu yaklaşım, içerik hash'i ilk değişen unsur olmasa bile **yalnızca izinlerin değiştirilmesini**, **atomic file replacement** işlemlerini ve **değiştirilmiş service/unit dosyaları üzerinden persistence** kullanımını tespit etmeye yardımcı olur.
+**İşlevsel bir temel çizgi** genellikle yalnızca bir özeti saklamaktan fazlasını yapar: izinler, sahip, grup, zaman damgaları, inode, sembolik bağlantı hedefi, ACL'ler ve seçilmiş genişletilmiş öznitelikler de izlenmeye değerdir.<sup>[[4]](#references)</sup> Saldırgan avcılığı açısından, bu, içerik karması ilk değişen şey olmasa bile **yalnızca izinleri hedef alan müdahaleleri**, **atomik dosya değiştirmeyi** ve **değiştirilmiş hizmet/birim dosyaları yoluyla kalıcılığı** tespit etmeye yardımcı olur.
 
-### File Integrity Monitoring
+### <span class="translation-source-anchor" id="file-integrity-monitoring-1"></span>Dosya Bütünlüğü İzleme
 
-File Integrity Monitoring (FIM), dosyalardaki değişiklikleri takip ederek IT ortamlarını ve verileri koruyan kritik bir güvenlik tekniğidir. Genellikle şunları birleştirir:<sup>[[1]](#references)[[3]](#references)</sup>
+Dosya Bütünlüğü İzleme (FIM), dosyalardaki değişiklikleri izleyerek BT ortamlarını ve verileri koruyan kritik bir güvenlik tekniğidir. Genellikle şunları bir araya getirir:<sup>[[1]](#references)[[3]](#references)</sup>
 
-1. **Baseline karşılaştırması:** Gelecekteki karşılaştırmalar için metadata ve cryptographic checksum'ları (`SHA-256` veya daha iyisi tercih edilir) depolayın.
-2. **Real-time bildirimler:** **Hangi dosyanın ne zaman değiştiğini ve ideal olarak hangi process/user tarafından değiştirildiğini** öğrenmek için OS-native file event'lerine abone olun.
-3. **Periyodik yeniden tarama:** Reboot'lar, kaybolan event'ler, agent kesintileri veya kasıtlı anti-forensic activity sonrasında güveni yeniden oluşturun.
+1. **Temel çizgi karşılaştırması:** Gelecekteki karşılaştırmalar için meta verileri ve kriptografik sağlama toplamlarını (tercihen `SHA-256` veya daha iyisini) saklayın.
+2. **Gerçek zamanlı bildirimler:** **Hangi dosyanın, ne zaman ve tercihen hangi süreç/kullanıcı tarafından değiştirildiğini** öğrenmek için işletim sistemine özgü dosya olaylarına abone olun.
+3. **Düzenli yeniden tarama:** Yeniden başlatmalar, kaçırılan olaylar, aracı kesintileri veya kasıtlı adli incelemeyi engelleme faaliyetlerinden sonra güveni yeniden tesis edin.
 
-Threat hunting için FIM, genellikle aşağıdaki gibi **yüksek değerli path'lere** odaklandığında daha kullanışlıdır:
+Tehdit avcılığı için FIM, genellikle aşağıdaki gibi **yüksek değerli yollara** odaklandığında daha yararlıdır:
 
 - `/etc`, `/boot`, `/usr/local/bin`, `/usr/local/sbin`
-- `systemd` unit'leri, cron konumları, SSH materyalleri, PAM modülleri, web root'ları
-- Windows persistence konumları, servis binary'leri, scheduled task dosyaları, startup klasörleri
-- Container writable layer'ları ve bind-mounted secret/configuration dosyaları
+- `systemd` birimleri, cron konumları, SSH materyalleri, PAM modülleri, web kök dizinleri
+- Windows kalıcılık konumları, hizmet ikilileri, zamanlanmış görev dosyaları, başlangıç klasörleri
+- Kapsayıcıların yazılabilir katmanları ve bağlama noktasıyla bağlanmış sırlar/yapılandırmalar
 
-## Real-Time Backends & Blind Spots
+## <span class="translation-source-anchor" id="real-time-backends--blind-spots"></span>Gerçek Zamanlı Arka Uçlar ve Kör Noktalar
 
 ### Linux
 
-Collection backend önemlidir:<sup>[[2]](#references)[[9]](#references)</sup>
+Toplama arka ucu önemlidir:<sup>[[2]](#references)[[9]](#references)</sup>
 
-- **`inotify` / `fsnotify`**: kullanımı kolay ve yaygındır, ancak watch limit'leri tükenebilir ve bazı edge case'ler kaçırılabilir.
-- **`auditd` / audit framework**: **dosyayı kimin değiştirdiğini** (login UID, process ID ve process name) bilmeniz gerektiğinde daha iyidir.
-- **`eBPF` / `kprobes`**: modern FIM stack'lerinde event'leri zenginleştirmek ve yalnızca `inotify` deployment'larının bazı operasyonel zorluklarını azaltmak için kullanılan daha yeni seçeneklerdir.
+- **`inotify` / `fsnotify`**: kullanımı kolay ve yaygındır; ancak izleme sınırları aşılabilir ve bazı uç durumlar gözden kaçabilir.
+- **`auditd` / denetim çerçevesi**: **dosyayı kimin değiştirdiğini** (oturum açma UID'si, süreç kimliği ve süreç adı) bilmeniz gerektiğinde daha iyidir.
+- **`eBPF` / `kprobes`**: modern FIM yığınlarının olayları zenginleştirmek ve yalın `inotify` dağıtımlarının bazı operasyonel zorluklarını azaltmak için kullandığı daha yeni seçeneklerdir.
 
-Bazı pratik sorunlar:<sup>[[1]](#references)[[5]](#references)</sup>
+Dikkat edilmesi gereken bazı pratik noktalar:<sup>[[1]](#references)[[5]](#references)</sup>
 
-- Bir program `write temp -> rename` ile bir dosyayı **değiştirirse**, doğrudan dosyanın izlenmesi artık kullanışlı olmayabilir. Yalnızca dosyayı değil, **parent directory'yi izleyin**.
-- `inotify` tabanlı collector'lar **çok büyük directory tree'lerinde**, **hard-link activity** sırasında veya **izlenen bir dosya silindikten** sonra event'leri kaçırabilir ya da performans kaybı yaşayabilir.
-- Recursive watch set'leri çok büyük olduğunda `fs.inotify.max_user_watches`, `max_user_instances` veya `max_queued_events` değerleri çok düşükse işlemler sessizce başarısız olabilir.
-- `inotify` tabanlı monitoring için network filesystem'lar bir blind spot'tur; çünkü remote değişiklikler raporlanmaz.
+- Bir program bir dosyayı `write temp -> rename` ile **değiştirirse** , dosyanın kendisini izlemek artık işe yaramayabilir. Yalnızca dosyayı değil, **üst dizini izleyin**.
+- `inotify` tabanlı toplayıcılar, **çok büyük dizin ağaçlarında**, **sabit bağlantı etkinliğinde** veya **izlenen bir dosya silindikten** sonra olayları kaçırabilir ya da performansları düşebilir.
+- `fs.inotify.max_user_watches`, `max_user_instances` veya `max_queued_events` değerleri çok düşükse, çok büyük özyinelemeli izleme kümeleri sessizce başarısız olabilir.
+- `inotify` tabanlı izleme için ağ dosya sistemleri kör noktadır; çünkü uzaktaki değişiklikler bildirilmez.
 
-AIDE ile örnek baseline + verification:<sup>[[4]](#references)</sup>
+AIDE ile örnek temel yapılandırma + doğrulama:<sup>[[4]](#references)</sup>
+
 ```bash
 aide --init
 mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
 aide --check
 ```
-Saldırgan kalıcılık yollarına odaklanan örnek `osquery` FIM yapılandırması:<sup>[[1]](#references)</sup>
+
+Saldırganın kalıcılık yollarına odaklanan örnek `osquery` FIM yapılandırması:<sup>[[1]](#references)</sup>
+
 ```json
 {
   "schedule": {
@@ -66,68 +69,73 @@ Saldırgan kalıcılık yollarına odaklanan örnek `osquery` FIM yapılandırma
   }
 }
 ```
-Yalnızca yol düzeyindeki değişiklikler yerine **process attribution** gerekiyorsa `osquery` `process_file_events` veya Wazuh `whodata` mode gibi audit destekli telemetriyi tercih edin.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
 
-#### `io_uring`: syscall telemetrisi FIM değildir
+Yalnızca yol düzeyindeki değişiklikler yerine **sürecin kaynağını belirlemeniz** gerekiyorsa `osquery` `process_file_events` veya Wazuh `whodata` modu gibi denetim destekli telemetriyi tercih edin.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
 
-Modern Linux'ta `openat(2)`, `write(2)` veya diğer syscall giriş noktalarını izlemek, ortaya çıkan filesystem operation'ı izlemekle **eşdeğer değildir**. 2025 tarihli **Curing** proof of concept'i, file ve network request'lerini `io_uring` üzerinden kuyruğa aldı; bu nedenle yalnızca ilgili operation başına syscall girişlerine bağlı ürünler veya policy'ler process telemetrisini kaybetti. Aynı testlerde path-scoped bir FIM bileşeni file modification'larını yine de gözlemledi; bu durum bir **hook-placement blind spot** olduğunu, permission bypass veya her FIM backend'ini etkisiz kılma yöntemi olmadığını gösterir.<sup>[[10]](#references)</sup>
+#### <span class="translation-source-anchor" id="io_uring-syscall-telemetry-is-not-fim"></span>`io_uring`: sistem çağrısı telemetrisi, FIM değildir
 
-Bir sensörü doğrularken aynı canary'yi birkaç farklı yöntemle değiştirin: normal `write`, `mmap` + `msync`, `truncate`, `sendfile`/`copy_file_range`, atomic replacement ve `io_uring`. Yalnızca final hash drift'inin tespit edilip edilmediğini değil, event'in sorumlu process'i, container/cgroup'u, namespace-visible path'i, inode'u ve rename pair'i koruyup korumadığını da kontrol edin. Periodic scan mismatch'inin ardından gerçek zamanlı event'in eksik olması, **telemetry loss** olarak ele alınmalı; rutin ve açıklanamayan bir değişiklik olarak değerlendirilmemelidir.<sup>[[10]](#references)[[11]](#references)</sup>
+Modern Linux'ta `openat(2)`, `write(2)` veya diğer sistem çağrısı giriş noktalarını izlemek, **sonuçta gerçekleşen dosya sistemi işlemini izlemekle eşdeğer değildir**. 2025 tarihli **Curing** kavram kanıtı, dosya ve ağ isteklerini `io_uring` üzerinden sıraya alıyordu; bu nedenle yalnızca karşılık gelen işlem başına sistem çağrısı girişlerine bağlanan ürünler veya ilkeler süreç telemetrisini kaybediyordu. Aynı testlerde, yol kapsamlı bir FIM bileşeni dosya değişikliklerini yine de gözlemledi. Bu, bunun bir **kanca yerleşimi kör noktası** olduğunu; bir izin atlatma ya da her FIM arka ucunu etkisiz kılma yöntemi olmadığını gösteriyor.<sup>[[10]](#references)</sup>
 
-eBPF tabanlı monitoring için syscall-entry probe listesinden ziyade yaygın kernel enforcement point'lerini tercih edin. Örneğin Tetragon'un file-access policy'si ordinary I/O, `sendfile`, `copy_file_range`, AIO ve `io_uring` kapsamı için `security_file_permission` kullanır; memory mapping'lerini `security_mmap_file`, size change'lerini ise `security_path_truncate` ile ayrıca kapsar. Bu durum, tek bir hook'un neden nadiren tam kapsam sağladığını da gösterir.<sup>[[11]](#references)</sup>
+Bir sensörü doğrularken aynı kanarya dosyasını birkaç farklı yoldan değiştirin: normal `write`, `mmap` + `msync`, `truncate`, `sendfile`/`copy_file_range`, atomik değiştirme ve `io_uring`. Yalnızca son karma değerindeki sapmanın tespit edilip edilmediğini değil, olayın sorumlu süreci, kapsayıcıyı/cgroup'u, ad alanında görünen yolu, inode'u ve yeniden adlandırma çiftini koruyup korumadığını da denetleyin. Gerçek zamanlı bir olayın eksik olup ardından periyodik taramada uyuşmazlık görülmesi, rutin ve açıklanamayan bir değişiklik olarak değil, **telemetri kaybı** olarak ele alınmalıdır.<sup>[[10]](#references)[[11]](#references)</sup>
+
+eBPF tabanlı izleme için sistem çağrısı giriş noktası problarının listesi yerine yaygın çekirdek uygulama noktalarını tercih edin. Örneğin Tetragon'ın dosya erişimi ilkesi; sıradan G/Ç, `sendfile`, `copy_file_range`, AIO ve `io_uring`'i kapsamak için `security_file_permission` kullanır; bellek eşlemelerini `security_mmap_file` ve boyut değişikliklerini `security_path_truncate` ile ayrıca kapsar. Bu, tek bir kancanın neden nadiren tam kapsam sağladığını da gösterir.<sup>[[11]](#references)</sup>
 
 ### Windows
 
-Windows'ta FIM'i **change journal**'larını **high-signal process/file telemetry** ile birleştirdiğinizde daha güçlü hale gelir:<sup>[[6]](#references)[[7]](#references)</sup>
+Windows'ta FIM, **değişiklik günlüklerini** **yüksek sinyalli süreç/dosya telemetrisiyle** birleştirdiğinizde daha güçlüdür:<sup>[[6]](#references)[[7]](#references)</sup>
 
-- **NTFS USN Journal**, file change'leri için volume başına kalıcı bir log sağlar.
-- **Sysmon Event ID 11**, file creation/overwrite işlemleri için kullanışlıdır.
-- **Sysmon Event ID 2**, **timestomping** tespitine yardımcı olur.
-- **Sysmon Event ID 15**, `Zone.Identifier` veya hidden payload stream'leri gibi **named alternate data streams (ADS)** için kullanışlıdır.
+- **NTFS USN Journal** , birim başına dosya değişikliklerinin kalıcı günlüğünü tutar.
+- **Sysmon Event ID 11** , dosya oluşturma ve üzerine yazma işlemlerini izlemek için kullanışlıdır.
+- **Sysmon Event ID 2** , **zaman damgası manipülasyonunu** tespit etmeye yardımcı olur.
+- **Sysmon Event ID 15** , `Zone.Identifier` gibi **adlandırılmış alternatif veri akışlarını (ADS)** veya gizli yük akışlarını izlemek için kullanışlıdır.
 
-Hızlı USN triage örnekleri:<sup>[[7]](#references)</sup>
+USN hızlı triyaj örnekleri:<sup>[[7]](#references)</sup>
+
 ```cmd
 fsutil usn queryjournal C:
 fsutil usn readjournal C:
 fsutil usn readdata C:\Windows\Temp\sample.bin
 ```
-Daha derin **timestamp manipulation**, **ADS abuse** ve **USN tampering** fikirleri için [Anti-Forensic Techniques](anti-forensic-techniques.md) sayfasına bakın.
 
-### Container'lar
+**zaman damgası manipülasyonu**, **ADS'nin kötüye kullanımı** ve **USN kurcalaması** hakkındaki daha kapsamlı adli inceleme atlatma fikirleri için [Adli İnceleme Atlatma Teknikleri](anti-forensic-techniques.md) sayfasına göz atın.
 
-Container FIM, gerçek yazma yolunu sıklıkla gözden kaçırır. Docker `overlay2` ile container filesystem, salt okunur image `lowerdir` katmanlarını yazılabilir bir **upper layer** (`upperdir`/`diff`) ile birleştirir ve image dosyalarına yapılan yazma işlemleri bu upper layer'a kopyalanır.<sup>[[8]](#references)</sup> Bu nedenle:
+### <span class="translation-source-anchor" id="containers"></span>Kapsayıcılar
 
-- Yalnızca kısa ömürlü bir container **içindeki** yolları izlemek, container yeniden oluşturulduktan sonraki değişiklikleri gözden kaçırabilir.
-- Yazılabilir katmanı destekleyen **host path**'i veya ilgili bind-mounted volume'u izlemek çoğu zaman daha kullanışlıdır.
-- Image katmanlarındaki FIM, çalışan container filesystem'ındaki FIM'den farklıdır.
+Konteyner FIM'i çoğu zaman gerçek yazma yolunu gözden kaçırır. Docker `overlay2` kullanırken, konteyner dosya sistemi salt okunur imajın `lowerdir` katmanlarını yazılabilir bir **üst katmanla** (`upperdir`/`diff`) birleştirir ve imaj dosyalarına yapılan yazmalar bu üst katmana kopyalanır.<sup>[[8]](#references)</sup> Bu nedenle:
 
-## Saldırgan Odaklı Hunting Notları
+- Kısa ömürlü bir konteynerin **içindeki** yolları izlemek, konteyner yeniden oluşturulduktan sonraki değişiklikleri gözden kaçırabilir.
+- Yazılabilir katmanı destekleyen **ana makine yolunu** veya ilgili bağlama noktası olarak bağlanan birimi izlemek genellikle daha yararlıdır.
+- İmaj katmanlarındaki FIM, çalışan konteyner dosya sistemindeki FIM'den farklıdır.
 
-- **service definitions** ve **task schedulers**'ı binary'ler kadar dikkatli izleyin. Saldırganlar genellikle `/bin/sshd`'yi patch'lemek yerine bir unit file'ı, cron entry'yi veya task XML'ini değiştirerek persistence elde eder.
-- Tek başına bir content hash yeterli değildir. Birçok compromise ilk olarak **owner/mode/xattr/ACL drift** şeklinde ortaya çıkar.
-- Olgun bir intrusion'dan şüpheleniyorsanız ikisini de yapın: yeni etkinlikler için **real-time FIM** ve güvenilir medyadan alınan bir **cold baseline comparison**.
-- Saldırgan root veya kernel execution elde ettiyse FIM agent'ını ve veritabanını güvenilmeyen olarak değerlendirin. Log'ları ve baseline'ları mümkün olduğunda uzakta veya salt okunur medyada saklayın.<sup>[[4]](#references)</sup>
+Bir inceleme sırasında anlık görüntüleri karşılaştırmak için [Docker konteyneri ve imajı değişiklik analizi](docker-forensics.md#container-modification) başlıklı içeriğe bakın.
 
-## Araçlar
+## <span class="translation-source-anchor" id="attacker-oriented-hunting-notes"></span>Saldırgan Odaklı Avlanma Notları
+
+- **Hizmet tanımlarını** ve **görev zamanlayıcılarını** ikili dosyalar kadar dikkatle izleyin. Saldırganlar kalıcılık sağlamak için çoğu zaman `/bin/sshd` dosyasına yama uygulamak yerine bir birim dosyasını, cron girdisini veya görev XML'ini değiştirir.
+- Tek başına içerik karması yeterli değildir. Birçok ihlal ilk olarak **sahip/kip/xattr/ACL sapması** şeklinde ortaya çıkar.
+- Gelişmiş bir saldırıdan şüpheleniyorsanız ikisini de yapın: yeni etkinlikler için **gerçek zamanlı FIM** ve güvenilir bir ortamdan **çevrimdışı temel çizgi karşılaştırması** .
+- Saldırganın root veya çekirdek düzeyinde kod yürütme erişimi varsa FIM aracısını ve veritabanını güvenilmeyen kabul edin. Mümkün olduğunda günlükleri ve temel çizgileri uzaktan ya da salt okunur ortamlarda saklayın.<sup>[[4]](#references)</sup>
+
+## <span class="translation-source-anchor" id="tools"></span>Araçlar
 
 - [AIDE](https://aide.github.io/)
 - [osquery](https://osquery.io/)
-- [Wazuh FIM / Syscheck](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html).<sup>[[3]](#references)</sup>
-- [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
+- [Wazuh Dosya Bütünlüğü İzleme / Syscheck](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html).<sup>[[3]](#references)</sup>
+- [Elastic Auditbeat Dosya Bütünlüğü Modülü](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [osquery ile File Integrity Monitoring](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
-- [2] [Linux'ı izleme: Bir file integrity monitoring kullanım senaryosu (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)
-- [3] [Wazuh File Integrity Monitoring (Syscheck ve whodata mode)](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html)
-- [4] [AIDE Manual Version 0.16.2](https://aide.github.io/doc/)
-- [5] [inotify(7) Linux manual page](https://man7.org/linux/man-pages/man7/inotify.7.html)
+- [1] [osquery ile Dosya Bütünlüğü İzleme](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
+- [2] [Linux'u İzleme: Dosya bütünlüğü izleme kullanım örneği (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)
+- [3] [Wazuh Dosya Bütünlüğü İzleme (Syscheck ve whodata modu)](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html)
+- [4] [AIDE Kılavuzu, 0.16.2 Sürümü](https://aide.github.io/doc/)
+- [5] [inotify(7) Linux kılavuz sayfası](https://man7.org/linux/man-pages/man7/inotify.7.html)
 - [6] [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 - [7] [fsutil usn](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-usn)
-- [8] [OverlayFS storage driver](https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)
-- [9] [Wazuh FIM advanced settings](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
-- [10] [io_uring Rootkit Bypasses Linux Security Tools (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
-- [11] [Filename access: covering synchronous, asynchronous, mapped, and truncation paths (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+- [8] [OverlayFS depolama sürücüsü](https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)
+- [9] [Wazuh FIM gelişmiş ayarları](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
+- [10] [io_uring Rootkit'i Linux Güvenlik Araçlarını Atlatıyor (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
+- [11] [Dosya adı erişimi: eşzamanlı, eşzamansız, eşlemeli ve kesme yollarının kapsamı (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
 
 {{#include ../../banners/hacktricks-training.md}}

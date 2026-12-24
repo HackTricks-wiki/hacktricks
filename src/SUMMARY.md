@@ -93,7 +93,7 @@
 
 - [Temel Adli İnceleme Metodolojisi](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Adaptixc2 Yapılandırma Çıkarma ve TTP'ler](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Temel Durum İzleme](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Dosya Bütünlüğü İzleme (FIM) ve Temel Değerler](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Adli İncelemeyi Engelleme Teknikleri](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Docker Adli İncelemesi](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Disk Görüntüsü Alma ve Bağlama](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [USB Tuş Vuruşları](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Wi-Fi PCAP Analizi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark ipuçları](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Ağ Günlüklerinin Analizi (Zeek ve RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Belirli Yazılımlara/Dosya Türlerine Özgü Hileler](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Derlenmiş Python İkili Dosyalarını (exe, elf) Tersine Derleme - .pyc Dosyasından Geri Alma](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Tarayıcı İzleri](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)
