@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>기본 정보
 
-Electron이 무엇인지 모르신다면 [**여기에서 자세한 정보를 확인할 수 있습니다**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). 하지만 지금은 Electron이 **Node.js**를 실행한다는 것만 알아두세요.\
+Electron이 무엇인지 모르신다면 [**여기에서 자세한 정보를 확인할 수 있습니다**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). 하지만 지금은 Electron이 **Node.js**를 실행한다는 것만 알아두세요.\
 그리고 Node.js에는 지정된 파일 외에 다른 코드를 **실행하도록 만들 수 있는** 몇 가지 **매개변수**와 **환경 변수**가 있습니다.
 
 크로스 플랫폼 로컬 쓰기 전제 조건과 ASAR/V8 스냅샷 경로는 [Electron 로컬 코드 인젝션 및 스냅샷 변조](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)를 참조하세요.
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Electron 퓨즈
 
-이러한 기법은 다음에 살펴보겠지만, 최근 Electron에는 이를 **방지하기 위한 보안 플래그**가 몇 가지 추가되었습니다. 이 플래그는 [**Electron 퓨즈**](https://www.electronjs.org/docs/latest/tutorial/fuses)이며, macOS의 Electron 앱이 **임의의 코드를 로드하는 것을** **방지하는** 데 사용됩니다:<sup>[[1]](#references)</sup>
+[**Electron 퓨즈**](https://www.electronjs.org/docs/latest/tutorial/fuses)는 Electron 바이너리의 빌드 시 설정입니다. 선택적 런타임 기능과 애플리케이션 코드 로드를 제어합니다. 보호 수준은 패키징된 애플리케이션의 구성에 따라 달라집니다.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: 비활성화하면 코드 인젝션에 환경 변수 **`ELECTRON_RUN_AS_NODE`** 를 사용할 수 없습니다.
 - **`EnableNodeCliInspectArguments`**: 비활성화하면 `--inspect`, `--inspect-brk`와 같은 매개변수가 적용되지 않습니다. 이렇게 코드 인젝션을 방지할 수 있습니다.
-- **`EnableEmbeddedAsarIntegrityValidation`**: 활성화하면 로드된 **`asar`** **파일**의 무결성을 macOS에서 **검증합니다** . 이렇게 하면 파일 내용을 수정해 **코드를 인젝션하는** 것을 **방지합니다** .
-- **`OnlyLoadAppFromAsar`**: 이 옵션을 활성화하면 다음 순서로 로드할 대상을 검색하는 대신 **`app.asar`**, **`app`** , 마지막으로 **`default_app.asar`** 만 확인합니다. 따라서 **`embeddedAsarIntegrityValidation`** 퓨즈와 **함께 사용하면** 검증되지 않은 코드를 **로드하는 것이** **불가능해집니다** .
+- **`EnableEmbeddedAsarIntegrityValidation`**: `app.asar`에 대한 **Electron 런타임 검증**을 활성화합니다. 아카이브에 대한 macOS 서명 검사는 아닙니다. Electron은 헤더를 패키징 시 제공된 해시와 대조하며, 예상 해시가 없거나 일치하지 않으면 종료합니다.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: 애플리케이션 진입점 확인을 **`app.asar`** 로 제한하여, **`app`** 및 **`default_app.asar`** 대체 경로를 제거합니다. ASAR 무결성 검사와 결합하면 애플리케이션 코드 검색 경로를 보호합니다. 모든 런타임 코드 로드 메커니즘을 포괄적으로 보장하는 것은 아닙니다.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: 활성화하면 브라우저 프로세스에서 V8 스냅샷으로 `browser_v8_context_snapshot.bin` 파일을 사용합니다.
 
 코드 인젝션을 방지하지는 않지만 흥미로운 퓨즈는 다음과 같습니다:
@@ -66,7 +66,7 @@ Electron 앱에서 **외부 JS/HTML 파일**을 사용할 수도 있으므로, �
 > 하지만 현재는 두 가지 제한 사항이 있습니다:
 >
 > - 앱을 수정하려면 **`kTCCServiceSystemPolicyAppBundles`** 권한이 **필요**하므로 기본적으로 더는 수정할 수 없습니다.
-> - 컴파일된 **`asap`** 파일에서는 일반적으로 **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** 퓨즈가 `enabled`되어 있습니다.
+> - **`EnableEmbeddedAsarIntegrityValidation`** 과 **`OnlyLoadAppFromAsar`** 는 ASAR 아카이브의 속성이 아니라 **Electron 바이너리**의 설정입니다. 두 설정은 Electron에서 **기본적으로 비활성화되어 있습니다** . 애플리케이션 게시자는 패키징 중에 이를 활성화해야 합니다. 활성화되어 있다고 가정하지 말고 실제 빌드를 확인하세요.<sup>[[1]](#references)</sup>
 >
 > 따라서 이 공격 경로는 더 복잡해지거나 불가능해집니다.
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > 퓨즈 **`RunAsNode`** 가 비활성화되어 있으면 환경 변수 **`ELECTRON_RUN_AS_NODE`** 는 무시되므로 이 방법은 작동하지 않습니다.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>앱 plist를 통한 인젝션
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>앱 Plist를 통한 인젝션
 
 [**여기서 제안한**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/) 것처럼 plist에서 이 환경 변수를 악용해 지속성을 유지할 수 있습니다:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki는 애플리케이션의 JavaScript 파일을 Loki 명령 및 제어용 Jav
 - [8] [HackerOne 보고서 #1274695 - Electron 디버깅을 악용해 임의 파일 다운로드](https://hackerone.com/reports/1274695)
 - [9] [쿠키 통 뒤지기: Chromium 원격 디버거 포트로 쿠키 덤프하기 - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Chromium 원격 디버거로 쿠키 덤프 실패 디버깅하기 - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [ASAR 무결성 - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
