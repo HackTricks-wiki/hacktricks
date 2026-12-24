@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Taarifa za Msingi
 
-Ikiwa hujui Electron ni nini, unaweza kupata [**taarifa nyingi hapa**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Lakini kwa sasa fahamu tu kwamba Electron huendesha **node**.\
+Ikiwa hujui Electron ni nini, unaweza kupata [**taarifa nyingi hapa**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Lakini kwa sasa fahamu tu kwamba Electron huendesha **node**.\
 Na node ina **vigezo** na **vigezo vya mazingira** vinavyoweza kutumiwa **kuifanya itekeleze msimbo mwingine** badala ya faili iliyobainishwa.
 
 Kwa maelezo kuhusu sharti la uandishi wa ndani kwenye mifumo mbalimbali na njia za ASAR/V8 snapshot, tazama [Uingizaji wa msimbo wa ndani wa Electron na uharibifu wa snapshot](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Vifuse vya Electron
 
-Mbinu hizi zitajadiliwa baadaye, lakini hivi karibuni Electron imeongeza alama kadhaa za **usalama ili kuzizuia**. Hizi ni [**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses), nazo ndizo zinazotumiwa **kuzuia** programu za Electron kwenye macOS **kupakia msimbo holela**:<sup>[[1]](#references)</sup>
+[**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses) ni mipangilio ya wakati wa ujenzi iliyo katika programu ya Electron. Hudhibiti vipengele vya hiari vya wakati wa utekelezaji na upakiaji wa msimbo wa programu. Ulinzi wake hutegemea usanidi wa programu iliyofungashwa.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: Ikiwa imezimwa, huzuia matumizi ya kigezo cha mazingira **`ELECTRON_RUN_AS_NODE`** kuingiza msimbo.
 - **`EnableNodeCliInspectArguments`**: Ikiwa imezimwa, vigezo kama `--inspect`, `--inspect-brk` havitazingatiwa. Huzuia njia hii ya kuingiza msimbo.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Ikiwa imewezeshwa, **faili** ya **`asar`** iliyopakiwa **itathibitishwa** na macOS. **Hivyo kuzuia** **uingizaji wa msimbo** kwa kurekebisha yaliyomo kwenye faili hii.
-- **`OnlyLoadAppFromAsar`**: Ikiwa hii imewezeshwa, badala ya kutafuta cha kupakia kwa mpangilio ufuatao: **`app.asar`**, **`app`** na hatimaye **`default_app.asar`**. Itakagua na kutumia app.asar pekee, hivyo kuhakikisha kwamba ikiunganishwa **pamoja** na fuse ya **`embeddedAsarIntegrityValidation`** , inakuwa **haiwezekani** **kupakia msimbo ambao haujathibitishwa**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Huwasha **uthibitishaji wa wakati wa utekelezaji wa Electron** wa `app.asar`, si ukaguzi wa sahihi ya macOS wa kumbukumbu hiyo. Electron huthibitisha kichwa chake dhidi ya heshi iliyotolewa wakati wa ufungashaji na husitisha ikiwa heshi inayotarajiwa haipo au hailingani.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Huzuia utatuzi wa sehemu ya kuanzia ya programu kwenye **`app.asar`** pekee, na kuondoa njia mbadala za **`app`** na **`default_app.asar`** . Ikiunganishwa na uadilifu wa ASAR, hili hulinda njia ya utafutaji wa msimbo wa programu. Si hakikisho linalojumuisha kila utaratibu wa upakiaji wa msimbo wakati wa utekelezaji.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: Ikiwa imewezeshwa, mchakato wa kivinjari hutumia faili inayoitwa `browser_v8_context_snapshot.bin` kwa snapshot yake ya V8.
 
 Fuse nyingine ya kuvutia ambayo haitazuia uingizaji wa msimbo ni:
@@ -66,7 +66,7 @@ Huenda kukawa na **faili za nje za JS/HTML** zinazotumiwa na Programu ya Electro
 > Hata hivyo, kwa sasa kuna vikwazo 2:
 >
 > - Ruhusa ya **`kTCCServiceSystemPolicyAppBundles`** **inahitajika** ili kurekebisha Programu, kwa hiyo kwa chaguo-msingi hili haliwezekani tena.
-> - Faili ya **`asap`** iliyokusanywa huwa na fuse za **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** na **`OnlyLoadAppFromAsar`** ni mipangilio katika **programu ya Electron**, si sifa za kumbukumbu ya ASAR. Zote mbili **zimezimwa kwa chaguomsingi** katika Electron. Mchapishaji wa programu lazima aziwashe wakati wa kufungasha; kagua toleo halisi lililoundwa badala ya kudhani kuwa zimewashwa.<sup>[[1]](#references)</sup>
 >
 > Hivyo kufanya njia hii ya shambulio kuwa ngumu zaidi (au isiwezekane).
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > Ikiwa fuse ya **`RunAsNode`** imezimwa, kigezo cha mazingira **`ELECTRON_RUN_AS_NODE`** kitapuuzwa, na hili halitafanya kazi.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Uingizaji kutoka kwa Plist ya Programu
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Uingizaji kupitia Plist ya Programu
 
 Kama [**ilivyopendekezwa hapa**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), unaweza kutumia vibaya kigezo hiki cha mazingira katika plist ili kudumisha uwepo:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki iliundwa kuweka mlango wa nyuma kwenye programu za Electron kwa kubadilisha
 - [8] [Ripoti ya HackerOne #1274695 - Utatuzi wa hitilafu wa Electron umetumiwa vibaya kupakua faili zozote](https://hackerone.com/reports/1274695)
 - [9] [Mikono kwenye mtungi wa vidakuzi: Kuchota vidakuzi kwa kutumia mlango wa utatuzi wa mbali wa Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Utatuzi wa hitilafu za uchotaji wa vidakuzi kwa kutumia kitatuzi cha mbali cha Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [Uadilifu wa ASAR - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
