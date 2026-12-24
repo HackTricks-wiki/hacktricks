@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Podstawowe informacje
 
-Jeśli nie wiesz, czym jest Electron, [**znajdziesz tutaj wiele informacji**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Na razie wystarczy wiedzieć, że Electron uruchamia **Node.js**.\
+Jeśli nie wiesz, czym jest Electron, [**znajdziesz tutaj wiele informacji**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Na razie wystarczy wiedzieć, że Electron uruchamia **Node.js**.\
 A Node.js ma pewne **parametry** i **zmienne środowiskowe** , których można użyć, aby **uruchomić inny kod** poza wskazanym plikiem.
 
 Informacje o wymaganiu zapisu lokalnego dla różnych platform oraz ścieżkach ASAR i migawki V8 znajdziesz w artykule [Lokalne wstrzykiwanie kodu i modyfikowanie migawki w Electronie](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Bezpieczniki Electron
 
-Omówimy te techniki w dalszej części, ale w ostatnim czasie Electron dodał kilka **flag zabezpieczeń, które mają im zapobiegać**. To tak zwane [**bezpieczniki Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses). Oto te, które służą do **zapobiegania** **ładowaniu dowolnego kodu** przez aplikacje Electron w systemie macOS:<sup>[[1]](#references)</sup>
+[**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses) to ustawienia kompilacji w pliku binarnym Electron. Kontrolują opcjonalne funkcje środowiska uruchomieniowego i ładowanie kodu aplikacji. Ich ochrona zależy od konfiguracji spakowanej aplikacji.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: Po wyłączeniu uniemożliwia użycie zmiennej środowiskowej **`ELECTRON_RUN_AS_NODE`** do wstrzykiwania kodu.
 - **`EnableNodeCliInspectArguments`**: Po wyłączeniu parametry takie jak `--inspect` i `--inspect-brk` są ignorowane. Zapobiega to wstrzykiwaniu kodu w ten sposób.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Jeśli włączone, załadowany **plik** **`asar`** zostanie **zweryfikowany** przez macOS. W ten sposób **zapobiega się** **wstrzykiwaniu kodu** przez modyfikację zawartości tego pliku.
-- **`OnlyLoadAppFromAsar`**: Jeśli ta opcja jest włączona, zamiast szukać pliku do załadowania w następującej kolejności: **`app.asar`**, **`app`** , a na końcu **`default_app.asar`**. Będzie sprawdzać i używać wyłącznie pliku app.asar, co sprawia, że **w połączeniu** z bezpiecznikiem **`embeddedAsarIntegrityValidation`** niemożliwe jest **załadowanie** **niezweryfikowanego kodu**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Włącza **weryfikację w środowisku uruchomieniowym Electron** pliku `app.asar`, a nie kontrolę podpisu archiwum w systemie macOS. Electron weryfikuje jego nagłówek względem skrótu podanego podczas pakowania i kończy działanie, jeśli oczekiwany skrót nie istnieje lub jest niezgodny.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Ogranicza wyszukiwanie punktu wejścia aplikacji do pliku **`app.asar`**, usuwając mechanizmy zapasowe **`app`** i **`default_app.asar`** . W połączeniu z kontrolą integralności ASAR chroni to ścieżkę wyszukiwania kodu aplikacji. Nie stanowi to gwarancji obejmującej wszystkie mechanizmy ładowania kodu w środowisku uruchomieniowym.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: Po włączeniu proces przeglądarki używa pliku `browser_v8_context_snapshot.bin` jako migawki V8.
 
 Inny interesujący bezpiecznik, który nie zapobiega wstrzykiwaniu kodu:
@@ -66,7 +66,7 @@ Aplikacja Electron może korzystać z **zewnętrznych plików JS/HTML** , więc 
 > Obecnie istnieją jednak 2 ograniczenia:
 >
 > - Uprawnienie **`kTCCServiceSystemPolicyAppBundles`** jest **wymagane** do modyfikacji aplikacji, więc domyślnie nie jest to już możliwe.
-> - Skompilowany plik **`asap`** ma zazwyczaj włączone bezpieczniki **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** i **`OnlyLoadAppFromAsar`** to ustawienia w **pliku binarnym Electron**, a nie właściwości archiwum ASAR. Oba ustawienia są **domyślnie wyłączone** w Electron. Wydawca aplikacji musi je włączyć podczas pakowania; sprawdź faktyczną kompilację, zamiast zakładać, że są włączone.<sup>[[1]](#references)</sup>
 >
 > Co jeszcze bardziej komplikuje tę ścieżkę ataku (lub ją uniemożliwia).
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > Jeśli bezpiecznik **`RunAsNode`** jest wyłączony, zmienna środowiskowa **`ELECTRON_RUN_AS_NODE`** zostanie zignorowana, więc to nie zadziała.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Wstrzyknięcie z pliku plist aplikacji
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Wstrzyknięcie z plist aplikacji
 
 Jak [**zaproponowano tutaj**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), możesz nadużyć tej zmiennej środowiskowej w pliku plist, aby utrzymać trwały dostęp:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki zaprojektowano do instalowania backdoorów w aplikacjach Electron przez zas
 - [8] [Zgłoszenie HackerOne nr 1274695 — nadużycie debugowania Electron do pobierania dowolnych plików](https://hackerone.com/reports/1274695)
 - [9] [Ręce w słoiku z ciastkami: zrzucanie ciasteczek za pomocą portu zdalnego debugera Chromium — SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Diagnozowanie błędów zrzucania ciasteczek za pomocą zdalnego debugera Chromium — slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [Integralność ASAR — Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
