@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Informações básicas
 
-Se você não sabe o que é Electron, pode encontrar [**muitas informações aqui**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Mas, por enquanto, basta saber que o Electron executa **node**.\
+Se você não sabe o que é Electron, pode encontrar [**muitas informações aqui**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Mas, por enquanto, basta saber que o Electron executa **node**.\
 E o node tem alguns **parâmetros** e **variáveis de ambiente** que podem ser usados para **fazê-lo executar outro código** , além do arquivo indicado.
 
 Para saber mais sobre o pré-requisito de gravação local multiplataforma e os caminhos ASAR/V8 snapshot, consulte [Injeção de código local no Electron e adulteração de snapshots](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Fusíveis do Electron
 
-Essas técnicas serão discutidas a seguir, mas, recentemente, o Electron adicionou vários **indicadores de segurança para impedi-las**. Esses são os [**fusíveis do Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses), e estes são os que servem para **impedir** que aplicativos Electron no macOS **carreguem código arbitrário**:<sup>[[1]](#references)</sup>
+[**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses) são configurações definidas no momento da compilação no binário do Electron. Elas controlam recursos opcionais em tempo de execução e o carregamento do código da aplicação. Sua proteção depende da configuração da aplicação empacotada.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: se desativado, impede o uso da variável de ambiente **`ELECTRON_RUN_AS_NODE`** para injetar código.
 - **`EnableNodeCliInspectArguments`**: se desativado, parâmetros como `--inspect` e `--inspect-brk` não serão respeitados. Isso evita essa forma de injetar código.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Se ativado, o **arquivo** **`asar`** carregado será **validado** pelo macOS. **Impedindo** , assim, a **injeção de código** por meio da modificação do conteúdo desse arquivo.
-- **`OnlyLoadAppFromAsar`**: se estiver ativado, em vez de procurar para carregar na seguinte ordem: **`app.asar`**, **`app`** e, por fim, **`default_app.asar`**. Ele verificará e usará apenas app.asar, garantindo assim que, quando **combinado** com o fusível **`embeddedAsarIntegrityValidation`** , será **impossível** **carregar código não validado**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: habilita a **validação em tempo de execução do Electron** de `app.asar`, não uma verificação da assinatura do arquivo pelo macOS. O Electron verifica o cabeçalho em relação ao hash fornecido durante o empacotamento e encerra se o hash esperado estiver ausente ou não corresponder.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: restringe a resolução do ponto de entrada da aplicação a **`app.asar`**, removendo as alternativas **`app`** e **`default_app.asar`** . Em conjunto com a integridade do ASAR, isso protege o caminho de busca do código da aplicação. Isso não é uma garantia que abranja todos os mecanismos de carregamento de código em tempo de execução.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: se ativado, o processo do navegador usa o arquivo chamado `browser_v8_context_snapshot.bin` para o snapshot V8.
 
 Outro fusível interessante que não impede a injeção de código é:
@@ -66,7 +66,7 @@ Pode haver **arquivos JS/HTML externos** usados por um aplicativo Electron, ent�
 > No entanto, no momento, há 2 limitações:
 >
 > - A permissão **`kTCCServiceSystemPolicyAppBundles`** é **necessária** para modificar um app, portanto, por padrão, isso não é mais possível.
-> - O arquivo **`asap`** compilado geralmente tem os fuses **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** e **`OnlyLoadAppFromAsar`** são configurações no **binário do Electron**, não propriedades do arquivo ASAR. Ambas ficam **desativadas por padrão** no Electron. O distribuidor do aplicativo precisa ativá-las durante o empacotamento; verifique a compilação real em vez de presumir que estão ativadas.<sup>[[1]](#references)</sup>
 >
 > Tornando esse caminho de ataque mais complicado (ou impossível).
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > Se o fuse **`RunAsNode`** estiver desativado, a variável de ambiente **`ELECTRON_RUN_AS_NODE`** será ignorada, e isso não funcionará.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Injeção a partir do Plist do app
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Injeção a partir do plist do aplicativo
 
 Como [**proposto aqui**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), você poderia abusar dessa variável de ambiente em um plist para manter a persistência:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ O Loki foi concebido para instalar backdoors em aplicações Electron, substitui
 - [8] [Relatório HackerOne nº 1274695 - depuração do Electron abusada para baixar arquivos arbitrários](https://hackerone.com/reports/1274695)
 - [9] [Mãos no pote de biscoitos: extraindo cookies pela porta do depurador remoto do Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Depuração de falhas na extração de cookies com o depurador remoto do Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [Integridade ASAR - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
