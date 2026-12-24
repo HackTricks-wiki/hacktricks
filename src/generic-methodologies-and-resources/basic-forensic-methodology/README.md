@@ -13,9 +13,10 @@ Gebruik die **Digitale Forensika** -afdeling in die boeknavigasie, of kies ’n 
 | Geheuebeeld | [Ontleding van geheuestortings en Volatility](memory-dump-analysis/README.md#volatility) |
 | Klein omvalstorting | [Inspeksie van minidump-omvalverslae](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Netwerkvaslegging | [PCAP-inspeksie en inligtingonttrekking](pcap-inspection/README.md#extract-information) |
-| Zeek-logboeke | [Ontleding van Zeek-verbindings- en DNS-logboeke](pcap-inspection/README.md#zeek) |
+| Zeek-logboeke | [Ontleding van Zeek-verbindings- en DNS-logboeke](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows-lêerstelsel-, toepassings- of registerbewyse | [Windows-artefakkatalogus](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows-gebeurtenislogboeke (EVTX) | [Logboekliggings, kykers en gebeurtenisontleding](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Lêerveranderinge of basislyn-afwyking | [Lêerintegriteitsmonitering (FIM) en basislynvergelyking](file-integrity-monitoring.md#baseline) |
 | Herwonne toepassing- of lêerformaatartefak | [Inspeksie volgens sagteware- en lêertipe](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Skep en monteer ’n beeld
@@ -109,7 +110,7 @@ Hou die moontlike gebruik van anti-forensiese tegnieke in gedagte:
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Bedreigingsjag
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Lêerintegriteitmonitering en basislyne
 
 
 {{#ref}}

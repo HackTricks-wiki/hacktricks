@@ -93,7 +93,7 @@
 
 - [Basiese forensiese metodologie](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Adaptixc2-konfigurasie-onttrekking en TTP’s](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Basislynmonitering](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Lêerintegriteitmonitering (FIM) en basislyne](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Anti-forensiese tegnieke](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Docker-forensika](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Beeldverkryging en -montering](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [USB-toetsaanslae](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [WiFi-pcap-analise](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark-truuks](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Netwerklogboekontleding (Zeek en RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Truuks vir spesifieke sagteware-/lêertipes](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Dekompileer saamgestelde Python-binêre lêers (exe, elf) - Herwin vanaf .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Blaaierartefakte](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)
