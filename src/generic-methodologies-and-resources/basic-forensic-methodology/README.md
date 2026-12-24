@@ -13,9 +13,10 @@ Verwenden Sie den Abschnitt **Digitale Forensik** in der Buchnavigation oder wä
 | Speicherabbild | [Analyse von Speicherabbildern und Volatility](memory-dump-analysis/README.md#volatility) |
 | Kleines Speicherabbild eines Absturzes | [Untersuchung von Minidump-Absturzberichten](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Netzwerkaufzeichnung | [PCAP untersuchen und Informationen extrahieren](pcap-inspection/README.md#extract-information) |
-| Zeek-Protokolle | [Analyse von Zeek-Verbindungs- und DNS-Protokollen](pcap-inspection/README.md#zeek) |
+| Zeek-Protokolle | [Analyse von Zeek-Verbindungs- und DNS-Protokollen](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Belege aus dem Windows-Dateisystem, aus Anwendungen oder der Registrierung | [Katalog der Windows-Artefakte](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows-Ereignisprotokolle (EVTX) | [Protokollspeicherorte, Viewer und Ereignisanalyse](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Dateiänderungen oder Abweichungen von der Baseline | [Dateiintegritätsüberwachung (FIM) und Baseline-Vergleich](file-integrity-monitoring.md#baseline) |
 | Wiederhergestelltes Artefakt einer Anwendung oder eines Dateiformats | [Anwendungsspezifische und dateitypspezifische Untersuchung](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Erstellen und Einbinden eines Images
@@ -109,7 +110,7 @@ Behalte den möglichen Einsatz von Anti-Forensik-Techniken im Hinterkopf:
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Bedrohungssuche
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Dateiintegritätsüberwachung und Baselines
 
 
 {{#ref}}

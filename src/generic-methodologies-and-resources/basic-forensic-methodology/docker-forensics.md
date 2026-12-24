@@ -4,6 +4,8 @@
 
 ## <span class="translation-source-anchor" id="container-modification"></span>Änderungen an Containern
 
+Für die kontinuierliche Überwachung statt eines Momentaufnahmevergleichs siehe [Dateiintegritätsüberwachung für beschreibbare Container-Ebenen und Bind-Mounts](file-integrity-monitoring.md#containers).
+
 Es besteht der Verdacht, dass ein Docker-Container kompromittiert wurde:
 
 ```bash
