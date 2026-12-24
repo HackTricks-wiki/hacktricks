@@ -2,14 +2,14 @@
 
 ## Principles
 
-- One home per mechanism; link entry points; split by task. Main: general; Cloud: provider/IAM. Preserve content; redirect deleted routes.
+- One home per mechanism; link entry points; split by task. Main: general; Cloud: provider/IAM. Preserve content and deleted routes.
 
-Paths omit `src/`; short paths use the topic subtree.
+Paths omit `src/`; shorthand is topic-relative.
 
 ## Boundaries
 
-- Digital Forensics is top-level in SUMMARY; keep Forensics family `generic-methodologies-and-resources/basic-forensic-methodology/` paths stable. Route by evidence; acquisition, artifacts and Stego stay distinct.
-- Forensics EVTX/event IDs → `windows-forensics/windows-event-logs.md`; disk/app/hive catalog → `windows-forensics/README.md`. Split by evidence task, not size. Thumbnails/registry are peers of Emails.
+- Digital Forensics is top-level in SUMMARY. Keep `generic-methodologies-and-resources/basic-forensic-methodology/` paths stable; route by evidence. Acquisition, artifacts and Stego stay distinct.
+- Forensics: EVTX/event IDs → `windows-forensics/windows-event-logs.md`; disk/app/hive catalog → `windows-forensics/README.md`. Split by evidence, not size; thumbnails/registry are peers of Emails.
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
 - ADB TCP/5555 → `network-services-pentesting/5555-android-debug-bridge.md`; Android `adb-commands.md` is tool reference; mDNS links to service testing.
@@ -40,21 +40,20 @@ Paths omit `src/`; short paths use the topic subtree.
 - PHP temp-upload LFI crash → `pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; LFI variants distinct.
 - Chosen-input MD5/`0e` → `crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type juggling → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct.
 - AI fuzzing/PoV/patching → AI-assisted fuzzing; review → AI-assisted source review.
-- Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `AI/keras-model-deserialization-rce-and-gadget-hunting.md`; overview: AI Models RCE; Python/Linux sudo link here.
+- Keras/HDF5, Lambda/gadgets, pickle allowlisting → `AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE, Python and Linux sudo link here.
 - WSGI/uWSGI, Zabbix, CCTV → Network 80/443.
 - Python expression probe → `generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web links there.
 - Remote MCP → `AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local → Phishing.
 - eSIM/eUICC, Java Card and OTA/APDU → `mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
 - Android CA/proxy → `android-app-pentesting/install-burp-certificate.md`; user-CA trust → `make-apk-accept-ca-certificate.md`; pinning → `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
-- Rooting-framework manager auth bypass → `mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux links there; kernel exploits stay Binary.
+- Android manager auth bypass → Mobile `android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux links here; kernel exploits stay Binary.
 - vManage local ConfD/REST/import → `network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md`; UDP/12346 separate.
-- Under `macos-hardening/macos-security-and-privilege-escalation/`: AppleDouble/ACL quarantine → `macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md` (FS Tricks/Gatekeeper link; other Gatekeeper variants stay); interpreter startup → `macos-proces-abuse/macos-interpreter-startup-file-injection.md` (shell/Python/PowerShell separate).
+- In macOS Security/Privilege Escalation: AppleDouble/ACL → `macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md` (FS Tricks/Gatekeeper link; other variants stay). Interpreter startup → `macos-proces-abuse/macos-interpreter-startup-file-injection.md`; shell/Python/PowerShell separate.
 - MIFARE Classic balance tampering → `hardware-physical-access/radio-hacking/pentesting-rfid.md#mifare-classic-offline-stored-value-tampering-broken-crypto1`; Proxmark is tool reference.
 - Flipper iButton actions → `hardware-physical-access/radio-hacking/flipper-zero/fz-ibutton.md`; `radio-hacking/ibutton.md` owns 1-Wire background. Hub links both directly.
 - PostgreSQL `lo_import`/`dblink_connect` exfiltration → `pentesting-web/sql-injection/postgresql-injection/README.md`; other dblink tasks remain separate.
-- Legacy PHP `safe_mode` command-path, `fopen`, `proc_open` → `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/legacy-php-safe-mode-bypasses.md`; Perl extension separate.
+- In Network PHP `php-useful-functions-disable_functions-open_basedir-bypass/`: `safe_mode` command-path/`fopen`/`proc_open` → `legacy-php-safe-mode-bypasses.md`; `pcntl_exec` → `README.md#pcntl_exec-command-execution-with-disabled-functions`. Perl extension separate.
 - Apache `mod_cgi` handler → `network-services-pentesting/pentesting-web/cgi.md`; PHP `disable_functions` links there; not Shellshock.
-- PHP `pcntl_exec` → `network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/README.md#pcntl_exec-command-execution-with-disabled-functions`.
 - CSS `@import` → CSS injection; LESS distinct.
 - PHAR metadata injection → `pentesting-web/deserialization/phar-deserialization.md`; File Inclusion retains distinct code-include example and links there.
 - Format-string `FmtStr` arbitrary-write template → `binary-exploitation/format-strings/README.md#pwntools-template`; reads stay separate.
@@ -66,6 +65,8 @@ Paths omit `src/`; short paths use the topic subtree.
 - Cross-surface tools → `generic-methodologies-and-resources/third-party-tools-and-resources.md`.
 - SQLMap flags/`--eval`/tamper → `pentesting-web/sql-injection/sqlmap.md`; stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
 - Disk/media analysis → Forensics; hidden-data triage → `stego/workflow/README.md`; audio extraction → `stego/audio/README.md`.
+- Forensics: Zeek/RITA logs → `network-log-analysis.md`; captures → `pcap-inspection/README.md`. SUMMARY peers by evidence input; keep log examples together.
+- Forensics `file-integrity-monitoring.md`: live FIM/baselines. Docker: snapshot comparisons. Link, do not merge.
 - Unsorted-bin `global_max_fast` → `binary-exploitation/libc-heap/unsorted-bin-attack.md`; fastbin `__free_hook` PoCs → `binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md`. Distinct cases.
 - UDP RPC/Anno 1404 file transfer → `network-services-pentesting/custom-udp-rpc-file-transfer.md`; not HTTP. Asset relocation stays Binary.
 - Cross-language SAST/C++ review → Generic code-review tools; web/AI link there.
