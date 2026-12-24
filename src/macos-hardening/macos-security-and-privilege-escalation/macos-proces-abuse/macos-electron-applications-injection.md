@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Osnovne informacije
 
-Ако не знате шта је Electron, [**овде можете пронаћи много информација**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Али за сада је довољно да знате да Electron покреће **node**.\
+Ако не знате шта је Electron, [**овде можете пронаћи много информација**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Али за сада је довољно да знате да Electron покреће **node**.\
 А node има неке **параметре** и **променљиве окружења** које можете да употребите да бисте **покренули извршавање другог кода** , поред наведене датотеке.
 
 За предуслов уписивања на локални диск који важи за све платформе и путање до ASAR/V8 снимка стања погледајте [убацивање кода у Electron и неовлашћену измену снимка стања](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Electron осигурачи
 
-О овим техникама биће речи у наставку, али је Electron последњих година додао неколико **безбедносних заставица како би их спречио**. Ово су [**Electron осигурачи**](https://www.electronjs.org/docs/latest/tutorial/fuses), а ови се користе да **спрече** Electron апликације на macOS-у да **учитавају произвољан код**:<sup>[[1]](#references)</sup>
+[**Electron osigurači**](https://www.electronjs.org/docs/latest/tutorial/fuses) su podešavanja definisana tokom izgradnje, ugrađena u Electron binarnu datoteku. Oni kontrolišu opcione funkcije tokom izvršavanja i učitavanje koda aplikacije. Njihova zaštita zavisi od konfiguracije upakovane aplikacije.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: Ако је онемогућен, спречава употребу променљиве окружења **`ELECTRON_RUN_AS_NODE`** за убацивање кода.
 - **`EnableNodeCliInspectArguments`**: Ако је онемогућен, параметри као што су `--inspect` и `--inspect-brk` неће бити узети у обзир. Тиме се спречава овај начин убацивања кода.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Ако је омогућен, macOS ће **проверити** учитану **`asar`** **датотеку** . Тиме се **спречава** **убацивање кода** изменом садржаја ове датотеке.
-- **`OnlyLoadAppFromAsar`**: Ако је ово омогућено, уместо претраживања и учитавања следећим редоследом: **`app.asar`**, **`app`** и на крају **`default_app.asar`**. Провераваће се и користити само app.asar, чиме се осигурава да је **немогуће** **учитати непроверени код** када се овај осигурач **комбинује** са осигурачем **`embeddedAsarIntegrityValidation`** .
+- **`EnableEmbeddedAsarIntegrityValidation`**: Omogućava **Electronovu validaciju tokom izvršavanja** datoteke `app.asar`, a ne proveru potpisa arhive u macOS-u. Electron proverava njeno zaglavlje u odnosu na heš dostavljen tokom pakovanja i prekida rad ako očekivani heš nedostaje ili se ne podudara.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Ograničava razrešavanje ulazne tačke aplikacije na **`app.asar`**, uklanjajući rezervne opcije **`app`** i **`default_app.asar`** . U kombinaciji sa integritetom ASAR arhive, ovo štiti putanju pretrage koda aplikacije. To ne predstavlja garanciju koja obuhvata sve mehanizme za učitavanje koda tokom izvršavanja.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: Ако је омогућен, процес прегледача користи датотеку под називом `browser_v8_context_snapshot.bin` за свој V8 снимак стања.
 
 Још један занимљив осигурач који не спречава убацивање кода је:
@@ -66,7 +66,7 @@ Binary file Slack.app//Contents/Frameworks/Electron Framework.framework/Versions
 > Међутим, тренутно постоје 2 ограничења:
 >
 > - Дозвола **`kTCCServiceSystemPolicyAppBundles`** је **неопходна** за измену апликације, па то подразумевано више није могуће.
-> - Компилирана датотека **`asap`** обично има омогућене осигураче **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** и **`OnlyLoadAppFromAsar`** су подешавања у **бинарној датотеци Electron-а**, а не својства ASAR архиве. Обе су **подразумевано онемогућене** у Electron-у. Издавач апликације мора да их омогући током паковања; проверите стварну верзију, уместо да претпостављате да су омогућене.<sup>[[1]](#references)</sup>
 >
 > Због тога је овај пут напада сложенији (или немогућ).
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > Ако је осигурач **`RunAsNode`** онемогућен, променљива окружења **`ELECTRON_RUN_AS_NODE`** биће занемарена и ово неће радити.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Убацивање из App Plist-а
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Инјекција из plist-а апликације
 
 Као што је [**овде предложено**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), ову променљиву окружења можете злоупотребити у plist датотеци ради одржавања постојаности:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki je osmišljen za ubacivanje zadnjih vrata u Electron aplikacije, tako što 
 - [8] [HackerOne пријава бр. 1274695 — Злоупотреба Electron отклањања грешака за преузимање произвољних датотека](https://hackerone.com/reports/1274695)
 - [9] [Руке у тегли са колачићима: извлачење колачића помоћу Chromium-овог порта за удаљено отклањање грешака — SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Отклањање проблема са неуспешним извлачењем колачића помоћу Chromium-овог удаљеног програма за отклањање грешака — slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [ASAR integritet – Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
