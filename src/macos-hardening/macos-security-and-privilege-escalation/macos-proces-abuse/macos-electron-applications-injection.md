@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-Electronとは何か分からない場合は、[**こちらで詳しい情報を確認できます**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation)。ただし、ここではElectronが**node**を実行することだけ知っておけば十分です。\
+Electronとは何か分からない場合は、[**こちらで詳しい情報を確認できます**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation)。ただし、ここではElectronが**node**を実行することだけ知っておけば十分です。\
 また、nodeには、指定されたファイル以外のコードを**実行させる**ために使用できる**パラメーター**や**環境変数**があります。
 
 クロスプラットフォームでのローカル書き込みの前提条件、およびASAR/V8スナップショットのパスについては、[Electronのローカルコード注入とスナップショットの改ざん](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md)を参照してください。
 
 ### Electron Fuses
 
-これらの手法については次に説明しますが、近年、Electronにはそれらを**防止するためのセキュリティフラグ**がいくつか追加されています。これらは[**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses)と呼ばれ、macOS上のElectronアプリが**任意のコードを読み込む**のを**防ぐ**ために使われるものは次のとおりです。<sup>[[1]](#references)</sup>
+[**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses)は、Electronバイナリのビルド時設定です。任意のランタイム機能とアプリケーションコードの読み込みを制御します。保護の効果は、パッケージ化されたアプリケーションの設定に依存します。<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**：無効にすると、コード注入に環境変数 **`ELECTRON_RUN_AS_NODE`** を使用できなくなります。
 - **`EnableNodeCliInspectArguments`**：無効にすると、`--inspect`や`--inspect-brk`などのパラメーターが無視されます。これにより、この方法でのコード注入を防ぎます。
-- **`EnableEmbeddedAsarIntegrityValidation`**：有効にすると、読み込まれた **`asar`** **ファイル**はmacOSによって**検証**されます。このようにして、ファイルの内容を変更することによる**コード注入**を**防ぎます**。
-- **`OnlyLoadAppFromAsar`**：有効にすると、次の順序で読み込み対象を検索する代わりに、**`app.asar`**、**`app`**、最後に **`default_app.asar`** を検索します。app.asarのみを確認して使用するため、**`embeddedAsarIntegrityValidation`** ヒューズと**組み合わせる**ことで、**検証されていないコードを読み込む**ことが**不可能**になります。
+- **`EnableEmbeddedAsarIntegrityValidation`**：`app.asar`に対する**Electronのランタイム検証**を有効にします。アーカイブに対するmacOSの署名チェックではありません。Electronはヘッダーをパッケージ化時に指定されたハッシュと照合し、期待されるハッシュが存在しないか一致しない場合は終了します。<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**：アプリケーションのエントリーポイント解決先を **`app.asar`** に限定し、**`app`** と **`default_app.asar`** へのフォールバックを削除します。ASAR整合性検証と組み合わせることで、アプリケーションコードの検索パスを保護します。すべてのランタイムコード読み込み方式を対象とする保証ではありません。<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**：有効にすると、ブラウザープロセスはV8スナップショットとして`browser_v8_context_snapshot.bin`というファイルを使用します。
 
 コード注入を防ぐものではありませんが、もう一つ興味深いヒューズがあります：
@@ -66,7 +66,7 @@ Electronアプリが**外部のJS/HTMLファイル**を使用している場合�
 > ただし、現時点では2つの制限があります。
 >
 > - アプリを変更するには、**`kTCCServiceSystemPolicyAppBundles`** 権限が**必要**なため、デフォルトでは変更できなくなっています。
-> - コンパイル済みの **`asap`** ファイルでは通常、**`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** のフューズが`enabled`になっています。
+> - **`EnableEmbeddedAsarIntegrityValidation`** と **`OnlyLoadAppFromAsar`** は ASAR アーカイブのプロパティではなく、**Electron バイナリ**の設定です。どちらも Electron ではデフォルトで**無効**になっています。アプリケーションの配布元はパッケージ化の際にこれらを有効にする必要があります。有効になっていると決めつけず、実際のビルドを確認してください。<sup>[[1]](#references)</sup>
 >
 > この攻撃経路をより複雑（あるいは不可能）にします。
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > フューズ **`RunAsNode`** が無効の場合、環境変数 **`ELECTRON_RUN_AS_NODE`** は無視され、これは機能しません。
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>アプリのPlistからのインジェクション
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>アプリの plist からのインジェクション
 
 [**こちらで提案されているように**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/)、この環境変数をplistで悪用して永続化できます。<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Lokiは、アプリケーションのJavaScriptファイルをLokiのコマン�
 - [8] [HackerOneレポート #1274695 - Electronのデバッグ機能が悪用され、任意のファイルがダウンロードされた](https://hackerone.com/reports/1274695)
 - [9] [Cookie Jarに手を入れる：Chromiumのリモートデバッグポートを使ったCookieのダンプ - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [ChromiumのリモートデバッガーでCookieのダンプに失敗した場合のデバッグ - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [ASAR 整合性 - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
