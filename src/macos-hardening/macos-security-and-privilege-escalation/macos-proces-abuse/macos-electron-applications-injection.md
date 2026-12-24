@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>मूल जानकारी
 
-अगर आपको नहीं पता कि Electron क्या है, तो आपको [**यहाँ बहुत सारी जानकारी मिल सकती है**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation)। लेकिन अभी बस इतना जान लें कि Electron **node** चलाता है।\
+अगर आपको नहीं पता कि Electron क्या है, तो आपको [**यहाँ बहुत सारी जानकारी मिल सकती है**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation)। लेकिन अभी बस इतना जान लें कि Electron **node** चलाता है।\
 और node में कुछ **पैरामीटर** और **env वेरिएबल** होते हैं, जिनका इस्तेमाल बताई गई फ़ाइल के अलावा अन्य कोड **चलाने के लिए किया जा सकता है**।
 
 क्रॉस-प्लैटफ़ॉर्म लोकल-राइट की पूर्वापेक्षा और ASAR/V8 स्नैपशॉट पाथ के लिए, [Electron लोकल कोड इंजेक्शन और स्नैपशॉट से छेड़छाड़](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md) देखें।
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>इलेक्ट्रॉन फ़्यूज़
 
-इन तकनीकों पर आगे चर्चा की जाएगी, लेकिन हाल के समय में Electron ने इन्हें **रोकने के लिए कई सुरक्षा फ़्लैग जोड़े हैं**। इन्हें [**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses) कहा जाता है, और ये वे फ़्यूज़ हैं जिनका इस्तेमाल macOS में Electron ऐप्स को **मनमाना कोड लोड करने** से **रोकने** के लिए किया जाता है:<sup>[[1]](#references)</sup>
+[**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses) Electron बाइनरी में बिल्ड-टाइम सेटिंग्स हैं। ये वैकल्पिक रनटाइम सुविधाओं और एप्लिकेशन-कोड लोडिंग को नियंत्रित करती हैं। इनका संरक्षण पैकेज किए गए एप्लिकेशन के कॉन्फ़िगरेशन पर निर्भर करता है।<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: अक्षम होने पर, यह कोड इंजेक्ट करने के लिए env वेरिएबल **`ELECTRON_RUN_AS_NODE`** के इस्तेमाल को रोकता है।
 - **`EnableNodeCliInspectArguments`**: अक्षम होने पर, `--inspect` और `--inspect-brk` जैसे पैरामीटर काम नहीं करेंगे। इससे कोड इंजेक्ट करने का यह तरीका रुक जाता है।
-- **`EnableEmbeddedAsarIntegrityValidation`**: सक्षम होने पर, लोड की गई **`asar`** **फ़ाइल** को macOS द्वारा **सत्यापित** किया जाएगा। इस तरह, इस फ़ाइल की सामग्री में बदलाव करके **कोड इंजेक्शन** करना **रुक जाता है**।
-- **`OnlyLoadAppFromAsar`**: सक्षम होने पर, लोड करने के लिए निम्न क्रम में खोजने के बजाय: **`app.asar`**, **`app`** और अंत में **`default_app.asar`**। यह केवल app.asar की जाँच करेगा और उसका उपयोग करेगा, जिससे **मिलकर** **`embeddedAsarIntegrityValidation`** फ़्यूज़ के साथ यह **असंभव** हो जाता है कि **बिना सत्यापित कोड लोड हो**।
+- **`EnableEmbeddedAsarIntegrityValidation`**: **Electron के रनटाइम सत्यापन** को सक्षम करता है, `app.asar` का; यह आर्काइव के macOS हस्ताक्षर की जाँच नहीं है। Electron पैकेजिंग के दौरान दिए गए हैश से उसके हेडर का मिलान करता है और अपेक्षित हैश मौजूद न होने या मेल न खाने पर प्रक्रिया समाप्त कर देता है।<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: एप्लिकेशन के एंट्री-पॉइंट का रिज़ॉल्यूशन केवल **`app.asar`** तक सीमित करता है, जिससे **`app`** और **`default_app.asar`** के फ़ॉलबैक हट जाते हैं। ASAR इंटेग्रिटी के साथ मिलकर, यह एप्लिकेशन-कोड के खोज-पथ को सुरक्षित रखता है। यह रनटाइम में कोड लोड करने के हर तरीके को सुरक्षित रखने की गारंटी नहीं देता।<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: सक्षम होने पर, ब्राउज़र प्रोसेस अपने V8 स्नैपशॉट के लिए `browser_v8_context_snapshot.bin` नाम की फ़ाइल का इस्तेमाल करता है।
 
 एक और दिलचस्प फ़्यूज़, जो कोड इंजेक्शन को नहीं रोकता, यह है:
@@ -66,7 +66,7 @@ Binary file Slack.app//Contents/Frameworks/Electron Framework.framework/Versions
 > हालाँकि, फिलहाल 2 सीमाएँ हैं:
 >
 > - ऐप को संशोधित करने के लिए **`kTCCServiceSystemPolicyAppBundles`** अनुमति **आवश्यक** है, इसलिए डिफ़ॉल्ट रूप से अब ऐसा संभव नहीं है।
-> - कंपाइल की गई **`asap`** फ़ाइल में आमतौर पर **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** फ़्यूज़ `enabled` होते हैं।
+> - **`EnableEmbeddedAsarIntegrityValidation`** और **`OnlyLoadAppFromAsar`** , **Electron बाइनरी** की सेटिंग हैं, ASAR आर्काइव की प्रॉपर्टी नहीं। Electron में दोनों **डिफ़ॉल्ट रूप से अक्षम** हैं। एप्लिकेशन प्रकाशक को पैकेजिंग के दौरान इन्हें सक्षम करना होगा; इन्हें सक्षम मान लेने के बजाय वास्तविक बिल्ड की जाँच करें।<sup>[[1]](#references)</sup>
 >
 > इससे हमले का यह रास्ता अधिक जटिल (या असंभव) हो जाता है।
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > यदि **`RunAsNode`** फ़्यूज़ अक्षम है, तो **`ELECTRON_RUN_AS_NODE`** env वेरिएबल को अनदेखा किया जाएगा और यह काम नहीं करेगा।
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>App Plist से इंजेक्शन
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>ऐप प्लिस्ट से इंजेक्शन
 
 [**यहाँ सुझाए गए तरीके**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/) के अनुसार, स्थायित्व बनाए रखने के लिए आप plist में इस env वेरिएबल का दुरुपयोग कर सकते हैं:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki को Electron एप्लिकेशन में बैकडोर �
 - [8] [HackerOne रिपोर्ट #1274695 - Electron डिबगिंग का दुरुपयोग करके मनमानी फ़ाइलें डाउनलोड की गईं](https://hackerone.com/reports/1274695)
 - [9] [कुकी जार में हाथ: Chromium के रिमोट डिबगर पोर्ट से कुकीज़ डंप करना - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Chromium के रिमोट डिबगर से कुकी डंपिंग विफलताओं को डीबग करना - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [ASAR इंटेग्रिटी - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
