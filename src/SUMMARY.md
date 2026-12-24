@@ -93,7 +93,7 @@
 
 - [Metodologia básica de perícia forense](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Extração de configuração do Adaptixc2 e TTPs](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Monitoramento de linha de base](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Monitoramento da Integridade de Arquivos (FIM) e Linhas de Base](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Técnicas antiforenses](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Perícia forense em Docker](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Aquisição e montagem de imagem](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [Teclas digitadas via USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Análise de PCAP de Wi-Fi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Truques do Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Análise de Logs de Rede (Zeek e RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Truques para softwares e tipos de arquivo específicos](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Descompilar binários Python compilados (exe, elf) - Recuperar a partir de .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Artefatos de navegadores](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)
