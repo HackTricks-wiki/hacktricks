@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Основна інформація
 
-Якщо ви не знаєте, що таке Electron, [**тут можна знайти багато інформації**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). А поки просто знайте, що Electron запускає **node**.\
+Якщо ви не знаєте, що таке Electron, [**тут можна знайти багато інформації**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). А поки просто знайте, що Electron запускає **node**.\
 А в node є деякі **параметри** та **змінні середовища** , за допомогою яких можна **змусити його виконувати інший код** замість указаного файлу.
 
 Про необхідну для різних платформ можливість локального запису, а також про шляхи ASAR і знімків V8 див. у матеріалі [Локальна ін’єкція коду в Electron і втручання у знімки](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Запобіжники Electron
 
-Ці методи буде розглянуто далі, але останнім часом Electron додав кілька **прапорців безпеки, щоб запобігти їх використанню**. Це [**запобіжники Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses), і ось ті з них, які використовуються, щоб **не дозволити** програмам Electron у macOS **завантажувати довільний код**:<sup>[[1]](#references)</sup>
+[**Запобіжники Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses) — це параметри, що задаються під час збирання бінарного файла Electron. Вони керують необов’язковими функціями середовища виконання та завантаженням коду застосунку. Захист залежить від конфігурації упакованого застосунку.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: якщо вимкнено, це запобігає використанню змінної середовища **`ELECTRON_RUN_AS_NODE`** для ін’єкції коду.
 - **`EnableNodeCliInspectArguments`**: якщо вимкнено, такі параметри, як `--inspect` і `--inspect-brk`, не враховуються. Це унеможливлює ін’єкцію коду таким способом.
-- **`EnableEmbeddedAsarIntegrityValidation`**: якщо ввімкнено, завантажений **`asar`** -**файл** **перевіряється** macOS. **Це запобігає** **ін’єкції коду** шляхом зміни вмісту цього файлу.
-- **`OnlyLoadAppFromAsar`**: якщо цей параметр увімкнено, замість пошуку файлів у такому порядку: **`app.asar`**, **`app`** і, зрештою, **`default_app.asar`**. Він перевірятиме й використовуватиме лише app.asar, що гарантує: у поєднанні **з** запобіжником **`embeddedAsarIntegrityValidation`** стає **неможливо** **завантажити неперевірений код**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: вмикає **перевірку під час виконання Electron** для `app.asar`, а не перевірку підпису архіву в macOS. Electron перевіряє його заголовок за хешем, наданим під час пакування, і завершує роботу, якщо очікуваний хеш відсутній або не збігається.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: обмежує пошук точки входу застосунку файлом **`app.asar`**, вилучаючи резервні варіанти **`app`** і **`default_app.asar`** . У поєднанні з перевіркою цілісності ASAR це захищає шлях пошуку коду застосунку. Це не гарантує захисту від усіх механізмів завантаження коду під час виконання.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: якщо ввімкнено, процес браузера використовує файл `browser_v8_context_snapshot.bin` як знімок V8.
 
 Ще один цікавий запобіжник, який не перешкоджає ін’єкції коду:
@@ -66,7 +66,7 @@ Binary file Slack.app//Contents/Frameworks/Electron Framework.framework/Versions
 > Однак наразі є 2 обмеження:
 >
 > - Для зміни застосунку **потрібен** дозвіл **`kTCCServiceSystemPolicyAppBundles`** , тож за замовчуванням це більше неможливо.
-> - У скомпільованому файлі **`asap`** зазвичай увімкнено запобіжники **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** і **`OnlyLoadAppFromAsar`** — це налаштування **бінарного файла Electron**, а не властивості архіву ASAR. В Electron обидва параметри **вимкнено за замовчуванням** . Видавець програми має ввімкнути їх під час пакування; перевірте фактичну збірку, а не припускайте, що їх увімкнено.<sup>[[1]](#references)</sup>
 >
 > Це ускладнює (або унеможливлює) цей шлях атаки.
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > Якщо запобіжник **`RunAsNode`** вимкнено, змінна середовища **`ELECTRON_RUN_AS_NODE`** ігноруватиметься, і це не спрацює.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Впровадження через Plist застосунку
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Ін’єкція через plist-файл програми
 
 Як [**запропоновано тут**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), цю змінну середовища можна використати у plist для забезпечення постійної присутності:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki призначений для встановлення бекдора в п
 - [8] [Звіт HackerOne №1274695 — налагодження Electron використали для завантаження довільних файлів](https://hackerone.com/reports/1274695)
 - [9] [Руки в банці з печивом: викрадення файлів cookie через порт віддаленого налагоджувача Chromium — SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Усунення проблем із викраденням файлів cookie за допомогою віддаленого налагоджувача Chromium — slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [Цілісність ASAR — Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
