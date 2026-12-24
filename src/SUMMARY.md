@@ -93,7 +93,7 @@
 
 - [Mbinu za Msingi za Uchunguzi wa Kidijitali](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Uchimbaji wa Usanidi wa Adaptixc2 na Ttps](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Ufuatiliaji wa Msingi](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Ufuatiliaji wa Uadilifu wa Faili (FIM) na Viwango vya Msingi](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Mbinu za Kukwepa Uchunguzi wa Kidijitali](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Uchunguzi wa Kidijitali wa Docker](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Upatikanaji na Kupachika Picha za Diski](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [Mibonyezo ya vitufe kupitia USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Uchambuzi wa Pcap ya Wifi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Mbinu za Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Uchambuzi wa Kumbukumbu za Mtandao (Zeek na RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Mbinu za programu/aina mahususi za faili](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Kutenganisha msimbo wa faili jozi za Python zilizokusanywa (exe, elf) - Kurejesha kutoka .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Mabaki ya kivinjari](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)
