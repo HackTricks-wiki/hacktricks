@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Βασικές πληροφορίες
 
-Αν δεν γνωρίζετε τι είναι το Electron, μπορείτε να βρείτε [**πολλές πληροφορίες εδώ**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Προς το παρόν, αρκεί να γνωρίζετε ότι το Electron εκτελεί το **node**.\
+Αν δεν γνωρίζετε τι είναι το Electron, μπορείτε να βρείτε [**πολλές πληροφορίες εδώ**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Προς το παρόν, αρκεί να γνωρίζετε ότι το Electron εκτελεί το **node**.\
 Και το node διαθέτει ορισμένες **παραμέτρους** και **μεταβλητές περιβάλλοντος** που μπορούν να χρησιμοποιηθούν για να **εκτελέσει άλλο κώδικα** πέρα από το καθορισμένο αρχείο.
 
 Για την προϋπόθεση τοπικής εγγραφής σε όλες τις πλατφόρμες και τις διαδρομές ASAR/V8 snapshot, ανατρέξτε στο [Τοπική έγχυση κώδικα στο Electron και παραποίηση snapshot](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Ασφάλειες Electron
 
-Αυτές οι τεχνικές θα συζητηθούν στη συνέχεια, αλλά πρόσφατα το Electron πρόσθεσε αρκετές **σημαίες ασφαλείας για να τις αποτρέψει**. Αυτές είναι οι [**ασφάλειες Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses) και οι παρακάτω χρησιμοποιούνται για να **αποτρέψουν** τις εφαρμογές Electron στο macOS από το να **φορτώνουν αυθαίρετο κώδικα**:<sup>[[1]](#references)</sup>
+Οι [**ασφάλειες Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses) είναι ρυθμίσεις κατά τη δημιουργία του δυαδικού αρχείου του Electron. Ελέγχουν προαιρετικές λειτουργίες χρόνου εκτέλεσης και τη φόρτωση κώδικα της εφαρμογής. Η προστασία τους εξαρτάται από τη διαμόρφωση της συσκευασμένης εφαρμογής.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: Αν είναι απενεργοποιημένο, αποτρέπει τη χρήση της μεταβλητής περιβάλλοντος **`ELECTRON_RUN_AS_NODE`** για έγχυση κώδικα.
 - **`EnableNodeCliInspectArguments`**: Αν είναι απενεργοποιημένο, παράμετροι όπως οι `--inspect`, `--inspect-brk` δεν λαμβάνονται υπόψη. Έτσι αποτρέπεται αυτός ο τρόπος έγχυσης κώδικα.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Αν είναι ενεργοποιημένο, το φορτωμένο **`asar`** **αρχείο** θα **επαληθευτεί** από το macOS. Με αυτόν τον τρόπο **αποτρέπεται** η **έγχυση κώδικα** μέσω τροποποίησης των περιεχομένων αυτού του αρχείου.
-- **`OnlyLoadAppFromAsar`**: Αν είναι ενεργοποιημένο, αντί να αναζητήσει και να φορτώσει με την ακόλουθη σειρά: **`app.asar`**, **`app`** και τέλος **`default_app.asar`**. Θα ελέγχει και θα χρησιμοποιεί μόνο το app.asar, διασφαλίζοντας έτσι ότι, όταν **συνδυάζεται** με την ασφάλεια **`embeddedAsarIntegrityValidation`** , είναι **αδύνατο** να **φορτωθεί μη επαληθευμένος κώδικας**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Ενεργοποιεί την **επικύρωση χρόνου εκτέλεσης του Electron** για το `app.asar`, όχι έλεγχο υπογραφής macOS του αρχείου. Το Electron επαληθεύει την κεφαλίδα του σε σχέση με το hash που δόθηκε κατά τη συσκευασία και τερματίζεται αν το αναμενόμενο hash λείπει ή δεν ταιριάζει.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Περιορίζει την επίλυση του σημείου εισόδου της εφαρμογής στο **`app.asar`**, καταργώντας τις εναλλακτικές **`app`** και **`default_app.asar`** . Σε συνδυασμό με την ακεραιότητα ASAR, αυτό προστατεύει τη διαδρομή αναζήτησης κώδικα της εφαρμογής. Δεν αποτελεί εγγύηση που καλύπτει κάθε μηχανισμό φόρτωσης κώδικα κατά τον χρόνο εκτέλεσης.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: Αν είναι ενεργοποιημένο, η διεργασία του προγράμματος περιήγησης χρησιμοποιεί το αρχείο `browser_v8_context_snapshot.bin` για το V8 snapshot της.
 
 Μια άλλη ενδιαφέρουσα ασφάλεια που δεν αποτρέπει την έγχυση κώδικα είναι:
@@ -66,7 +66,7 @@ Binary file Slack.app//Contents/Frameworks/Electron Framework.framework/Versions
 > Ωστόσο, αυτήν τη στιγμή υπάρχουν 2 περιορισμοί:
 >
 > - Η άδεια **`kTCCServiceSystemPolicyAppBundles`** είναι **απαραίτητη** για την τροποποίηση μιας εφαρμογής, επομένως από προεπιλογή αυτό δεν είναι πλέον δυνατό.
-> - Το μεταγλωττισμένο αρχείο **`asap`** έχει συνήθως ενεργοποιημένες τις ασφάλειες **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - Τα **`EnableEmbeddedAsarIntegrityValidation`** και **`OnlyLoadAppFromAsar`** είναι ρυθμίσεις του **δυαδικού αρχείου του Electron**, όχι ιδιότητες του αρχείου ASAR. Και οι δύο είναι **απενεργοποιημένες από προεπιλογή** στο Electron. Ο εκδότης της εφαρμογής πρέπει να τις ενεργοποιήσει κατά τη δημιουργία του πακέτου· ελέγξτε την πραγματική έκδοση αντί να υποθέτετε ότι είναι ενεργοποιημένες.<sup>[[1]](#references)</sup>
 >
 > Κάνοντας αυτήν τη διαδρομή επίθεσης πιο περίπλοκη (ή αδύνατη).
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > Αν η ασφάλεια **`RunAsNode`** είναι απενεργοποιημένη, η μεταβλητή περιβάλλοντος **`ELECTRON_RUN_AS_NODE`** θα αγνοηθεί και αυτό δεν θα λειτουργήσει.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Εισαγωγή από το Plist της εφαρμογής
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Έγχυση από το plist της εφαρμογής
 
 Όπως [**προτείνεται εδώ**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), θα μπορούσατε να καταχραστείτε αυτήν τη μεταβλητή περιβάλλοντος σε ένα plist για να διατηρήσετε την επιμονή:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 - [8] [Αναφορά HackerOne #1274695 - Κατάχρηση του εντοπισμού σφαλμάτων του Electron για τη λήψη αυθαίρετων αρχείων](https://hackerone.com/reports/1274695)
 - [9] [Χέρι στο βάζο με τα μπισκότα: Εξαγωγή cookies με τη θύρα απομακρυσμένου εντοπισμού σφαλμάτων του Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Αντιμετώπιση προβλημάτων αποτυχίας εξαγωγής cookies με τον απομακρυσμένο εντοπισμό σφαλμάτων του Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [Ακεραιότητα ASAR - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
