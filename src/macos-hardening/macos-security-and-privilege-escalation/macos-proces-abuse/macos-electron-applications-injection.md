@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Informazioni di base
 
-Se non sai cos'è Electron, puoi trovare [**molte informazioni qui**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Per ora, però, ti basta sapere che Electron esegue **node**.\
+Se non sai cos'è Electron, puoi trovare [**molte informazioni qui**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Per ora, però, ti basta sapere che Electron esegue **node**.\
 E node ha alcuni **parametri** e **variabili d'ambiente** che possono essere usati per **eseguire altro codice** oltre al file indicato.
 
 Per i prerequisiti di scrittura locale multipiattaforma e i percorsi ASAR/V8 snapshot, consulta [Iniezione di codice locale e manomissione degli snapshot in Electron](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Fuse di Electron
 
-Queste tecniche saranno trattate più avanti, ma negli ultimi tempi Electron ha aggiunto diversi **flag di sicurezza per impedirle**. Questi sono i [**Fuse di Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses) e sono quelli usati per **impedire** alle app Electron su macOS di **caricare codice arbitrario**:<sup>[[1]](#references)</sup>
+[**Fuse di Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses) sono impostazioni definite in fase di compilazione nel binario di Electron. Controllano le funzionalità facoltative disponibili in fase di esecuzione e il caricamento del codice dell'applicazione. La loro protezione dipende dalla configurazione dell'applicazione inclusa nel pacchetto.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: se disabilitato, impedisce di usare la variabile d'ambiente **`ELECTRON_RUN_AS_NODE`** per iniettare codice.
 - **`EnableNodeCliInspectArguments`**: se disabilitato, parametri come `--inspect` e `--inspect-brk` non verranno rispettati, impedendo questo metodo di iniezione del codice.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Se abilitato, il **`asar`** **file** verrà **convalidato** da macOS. **Impedendo** così l'**iniezione di codice** tramite la modifica dei contenuti di questo file.
-- **`OnlyLoadAppFromAsar`**: se abilitato, invece di cercare e caricare i file nel seguente ordine: **`app.asar`**, **`app`** e infine **`default_app.asar`**. Controllerà e userà solo app.asar, garantendo così che, se **combinato** con il fuse **`embeddedAsarIntegrityValidation`** , sia **impossibile** **caricare codice non convalidato**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Abilita la **convalida in fase di esecuzione di Electron** di `app.asar`, non un controllo della firma macOS dell'archivio. Electron verifica l'intestazione confrontandola con l'hash fornito durante la creazione del pacchetto e termina se l'hash previsto è assente o non corrisponde.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Limita la risoluzione del punto di ingresso dell'applicazione a **`app.asar`**, rimuovendo i fallback **`app`** e **`default_app.asar`** . In combinazione con l'integrità ASAR, questo protegge il percorso di ricerca del codice dell'applicazione. Non è una garanzia che copra ogni meccanismo di caricamento del codice in fase di esecuzione.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: se abilitato, il processo browser usa il file `browser_v8_context_snapshot.bin` per il proprio snapshot V8.
 
 Un altro fuse interessante che non impedirà l'iniezione di codice è:
@@ -66,7 +66,7 @@ Potrebbero esserci **file JS/HTML esterni** utilizzati da un'app Electron: un ag
 > Tuttavia, al momento ci sono 2 limitazioni:
 >
 > - L'autorizzazione **`kTCCServiceSystemPolicyAppBundles`** è **necessaria** per modificare un'app, quindi per impostazione predefinita ciò non è più possibile.
-> - Il file compilato **`asap`** di solito ha i fuse **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** e **`OnlyLoadAppFromAsar`** sono impostazioni del **binario Electron**, non proprietà dell’archivio ASAR. In Electron, entrambe sono **disabilitate per impostazione predefinita** . Chi pubblica l’applicazione deve abilitarle durante la creazione del pacchetto; verifica la build effettiva invece di presumere che siano abilitate.<sup>[[1]](#references)</sup>
 >
 > Rendendo questo percorso d'attacco più complicato (o impossibile).
 
@@ -510,5 +510,6 @@ Loki è stato progettato per inserire una backdoor nelle applicazioni Electron, 
 - [8] [Segnalazione HackerOne n. 1274695 - Uso improprio del debugging di Electron per scaricare file arbitrari](https://hackerone.com/reports/1274695)
 - [9] [Le mani nel barattolo dei cookie: estrarre i cookie con la porta di debug remoto di Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Risolvere i problemi di estrazione dei cookie con il debugger remoto di Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [Integrità ASAR - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
