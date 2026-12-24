@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Temel Bilgiler
 
-Electron'ın ne olduğunu bilmiyorsanız [**burada birçok bilgi bulabilirsiniz**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Ama şimdilik Electron'ın **node** çalıştırdığını bilmeniz yeterli.\
+Electron'ın ne olduğunu bilmiyorsanız [**burada birçok bilgi bulabilirsiniz**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Ama şimdilik Electron'ın **node** çalıştırdığını bilmeniz yeterli.\
 Node'un, belirtilen dosyanın dışında başka kodları da **çalıştırmasını sağlayan** bazı **parametreleri** ve **ortam değişkenleri** vardır.
 
 Platformlar arası yerel yazma ön koşulu ile ASAR/V8 anlık görüntüsü yolları için [Electron'da yerel kod enjeksiyonu ve anlık görüntüde oynama](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md) başlığına bakın.
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Electron Sigortaları
 
-Bu teknikler sıradaki bölümde ele alınacak; ancak Electron yakın zamanda bunları **önlemek için çeşitli güvenlik bayrakları** ekledi. Bunlar [**Electron Sigortalarıdır**](https://www.electronjs.org/docs/latest/tutorial/fuses) ve macOS'taki Electron uygulamalarının **rastgele kod yüklemesini** **önlemek** için kullanılanlar şunlardır:<sup>[[1]](#references)</sup>
+[**Electron Füzyonları**](https://www.electronjs.org/docs/latest/tutorial/fuses), Electron ikilisinde derleme zamanı ayarlarıdır. İsteğe bağlı çalışma zamanı özelliklerini ve uygulama kodunun yüklenmesini denetlerler. Koruma düzeyleri, paketlenmiş uygulamanın yapılandırmasına bağlıdır.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: Devre dışı bırakıldığında, kod enjekte etmek için **`ELECTRON_RUN_AS_NODE`** ortam değişkeninin kullanılmasını önler.
 - **`EnableNodeCliInspectArguments`**: Devre dışı bırakıldığında `--inspect`, `--inspect-brk` gibi parametreler dikkate alınmaz. Böylece bu yöntemle kod enjekte edilmesi önlenir.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Etkinleştirilirse, yüklenen **`asar`** **dosyasının** bütünlüğü macOS tarafından **doğrulanır** . Bu sayede dosyanın içeriği değiştirilerek **kod enjeksiyonu** yapılması **önlenir** .
-- **`OnlyLoadAppFromAsar`**: Etkinleştirildiğinde, yüklemek için şu sırayla arama yapmak yerine: **`app.asar`**, **`app`** ve son olarak **`default_app.asar`**. Yalnızca app.asar dosyasını denetleyip kullanır; böylece **`embeddedAsarIntegrityValidation`** sigortasıyla **birlikte** kullanıldığında, **doğrulanmamış kodu yüklemek** **imkânsız** hâle gelir.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Electron'ın `app.asar` için **çalışma zamanı doğrulamasını** etkinleştirir; arşivin macOS imzasını denetlemez. Electron, üstbilgisini paketleme sırasında sağlanan karmayla karşılaştırır ve beklenen karma yoksa veya eşleşmiyorsa işlemi sonlandırır.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Uygulamanın giriş noktası çözümlemesini yalnızca **`app.asar`** ile sınırlandırır; **`app`** ve **`default_app.asar`** geri dönüş seçeneklerini kaldırır. ASAR bütünlüğüyle birlikte, uygulama kodunun aranacağı yolu korur. Bu, çalışma zamanında kod yüklemeye yönelik tüm mekanizmaları kapsayan bir garanti değildir.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: Etkinleştirilirse, tarayıcı süreci V8 anlık görüntüsü için `browser_v8_context_snapshot.bin` adlı dosyayı kullanır.
 
 Kod enjeksiyonunu önlemese de ilginç olan bir diğer sigorta:
@@ -66,7 +66,7 @@ Bir Electron uygulamasının kullandığı **harici JS/HTML dosyaları** olabili
 > Ancak şu anda 2 kısıtlama vardır:
 >
 > - Bir uygulamayı değiştirmek için **`kTCCServiceSystemPolicyAppBundles`** izni **gereklidir** ; bu nedenle varsayılan olarak bu artık mümkün değildir.
-> - Derlenmiş **`asap`** dosyasında genellikle **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** sigortaları `enabled` durumdadır.
+> - **`EnableEmbeddedAsarIntegrityValidation`** ve **`OnlyLoadAppFromAsar`** , ASAR arşivinin özellikleri değil, **Electron ikili dosyasındaki** ayarlardır. Electron'da her ikisi de **varsayılan olarak devre dışıdır** . Uygulamanın yayıncısı bunları paketleme sırasında etkinleştirmelidir; etkin olduklarını varsaymak yerine gerçek derlemeyi kontrol edin.<sup>[[1]](#references)</sup>
 >
 > Bu da bu saldırı yolunu daha karmaşık (veya imkânsız) hâle getirir.
 
@@ -510,5 +510,6 @@ Loki, uygulamaların JavaScript dosyalarını Loki Komuta ve Kontrol JavaScript 
 - [8] [HackerOne Raporu #1274695 - Electron hata ayıklama özelliğinin istismar edilerek rastgele dosyaların indirilmesi](https://hackerone.com/reports/1274695)
 - [9] [Kurabiye Kavanozuna Eller: Chromium'un Uzak Hata Ayıklama Bağlantı Noktasıyla Çerezleri Dökme - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Chromium'un Uzak Hata Ayıklayıcısıyla Çerez Dökme Hatalarını Ayıklama - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [ASAR Bütünlüğü - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
