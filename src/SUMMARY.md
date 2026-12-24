@@ -93,7 +93,7 @@
 
 - [Méthodologie de base en analyse forensique](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Extraction de configuration et TTP pour Adaptixc2](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Surveillance de la base de référence](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Surveillance de l’intégrité des fichiers (FIM) et lignes de base](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Techniques anti-forensiques](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Analyse forensique de Docker](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Acquisition et montage d’images](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [Frappes au clavier USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Analyse de fichiers PCAP Wi-Fi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Astuces Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Analyse des journaux réseau (Zeek et RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Astuces pour des logiciels/types de fichiers spécifiques](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Décompiler des binaires Python compilés (exe, elf) - Récupérer le code depuis un fichier .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Traces de navigation](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)

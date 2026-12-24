@@ -3,12 +3,12 @@
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> **PCAP** et **PCAPNG** sont des formats de capture distincts ; **PCAPNG est un successeur flexible et extensible de PCAP**, mais sa prise en charge varie selon les outils. Si un outil ne peut pas lire le format PCAPNG, convertissez-le au format PCAP avec Wireshark ou un autre outil compatible.<sup>[[1]](#references)[[18]](#references)</sup>
+> **PCAP** et **PCAPNG** sont des formats de capture distincts ; **PCAPNG est un successeur flexible et extensible de PCAP**, mais sa prise en charge varie selon les outils. Si un outil ne peut pas lire les fichiers PCAPNG, convertissez-les au format PCAP avec Wireshark ou un autre outil compatible.<sup>[[1]](#references)[[15]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="online-tools-for-pcaps"></span>Outils en ligne pour les fichiers PCAP
 
 - Si l’en-tête de votre fichier PCAP est **endommagé**, vous devriez essayer de le **réparer** à l’aide de : [http://f00l.de/hacking/**pcapfix.php**](http://f00l.de/hacking/pcapfix.php).<sup>[[2]](#references)</sup>
-- Extrayez des **informations** et recherchez des **logiciels malveillants** dans un fichier PCAP avec [**PacketTotal**](https://packettotal.com).<sup>[[19]](#references)</sup>
+- Extrayez des **informations** et recherchez des **logiciels malveillants** dans un fichier pcap avec [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Recherchez une **activité malveillante** avec [**www.virustotal.com**](https://www.virustotal.com) et [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Analyse complète d’un fichier PCAP depuis le navigateur dans** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
 
@@ -134,82 +134,7 @@ Vérifiez si vous pouvez trouver une empreinte d’un logiciel malveillant connu
 
 ## Zeek
 
-> [Zeek](https://docs.zeek.org/en/master/about.html) est un analyseur passif du trafic réseau et libre, utilisé comme système de surveillance de la sécurité réseau (NSM) et pour des analyses plus générales du trafic, notamment la mesure des performances et le dépannage.<sup>[[15]](#references)</sup>
-
-Zeek génère des journaux structurés plutôt que des fichiers PCAP ; utilisez donc des outils d’analyse de journaux tels que `zeek-cut` pour les examiner.<sup>[[15]](#references)[[16]](#references)</sup>
-
-### <span class="translation-source-anchor" id="connections-info"></span>Informations sur les connexions
-
-Les exemples ci-dessous utilisent `zeek-cut` pour sélectionner des champs nommés dans les journaux TSV, puis des outils Unix standard pour classer et compter les connexions ; RITA peut également ingérer les journaux Zeek afin d’analyser les connexions de longue durée, les balises et les tunnels DNS.<sup>[[16]](#references)[[17]](#references)</sup>
-
-```bash
-#Get info about longest connections (add "grep udp" to see only udp traffic)
-#The longest connection might be of malware (constant reverse shell?)
-cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto service duration | sort -nrk 7 | head -n 10
-
-10.55.100.100   49778   65.52.108.225   443     tcp     -       86222.365445
-10.55.100.107   56099   111.221.29.113  443     tcp     -       86220.126151
-10.55.100.110   60168   40.77.229.82    443     tcp     -       86160.119664
-
-
-#Improve the metrics by summing up the total duration time for connections that have the same destination IP and Port.
-cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p proto duration | awk 'BEGIN{ FS="\t" } { arr[$1 FS $2 FS $3 FS $4] += $5 } END{ for (key in arr) printf "%s%s%s\n", key, FS, arr[key] }' | sort -nrk 5 | head -n 10
-
-10.55.100.100   65.52.108.225   443     tcp     86222.4
-10.55.100.107   111.221.29.113  443     tcp     86220.1
-10.55.100.110   40.77.229.82    443     tcp     86160.1
-
-#Get the number of connections summed up per each line
-cat conn.log | zeek-cut id.orig_h id.resp_h duration | awk 'BEGIN{ FS="\t" } { arr[$1 FS $2] += $3; count[$1 FS $2] += 1 } END{ for (key in arr) printf "%s%s%s%s%s\n", key, FS, count[key], FS, arr[key] }' | sort -nrk 4 | head -n 10
-
-10.55.100.100   65.52.108.225   1       86222.4
-10.55.100.107   111.221.29.113  1       86220.1
-10.55.100.110   40.77.229.82    134       86160.1
-
-#Check if any IP is connecting to 1.1.1.1
-cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p proto service | grep '1.1.1.1' | sort | uniq -c
-
-#Get number of connections per source IP, dest IP and dest Port
-cat conn.log | zeek-cut id.orig_h id.resp_h id.resp_p proto | awk 'BEGIN{ FS="\t" } { arr[$1 FS $2 FS $3 FS $4] += 1 } END{ for (key in arr) printf "%s%s%s\n", key, FS, arr[key] }' | sort -nrk 5 | head -n 10
-
-
-# RITA
-#Something similar can be done with the tool rita
-rita show-long-connections -H --limit 10 zeek_logs
-
-+---------------+----------------+--------------------------+----------------+
-|   SOURCE IP   | DESTINATION IP | DSTPORT:PROTOCOL:SERVICE |    DURATION    |
-+---------------+----------------+--------------------------+----------------+
-| 10.55.100.100 | 65.52.108.225  | 443:tcp:-                | 23h57m2.3655s  |
-| 10.55.100.107 | 111.221.29.113 | 443:tcp:-                | 23h57m0.1262s  |
-| 10.55.100.110 | 40.77.229.82   | 443:tcp:-                | 23h56m0.1197s  |
-
-#Get connections info from rita
-rita show-beacons zeek_logs | head -n 10
-Score,Source IP,Destination IP,Connections,Avg Bytes,Intvl Range,Size Range,Top Intvl,Top Size,Top Intvl Count,Top Size Count,Intvl Skew,Size Skew,Intvl Dispersion,Size Dispersion
-1,192.168.88.2,165.227.88.15,108858,197,860,182,1,89,53341,108319,0,0,0,0
-1,10.55.100.111,165.227.216.194,20054,92,29,52,1,52,7774,20053,0,0,0,0
-0.838,10.55.200.10,205.251.194.64,210,69,29398,4,300,70,109,205,0,0,0,0
-```
-
-### <span class="translation-source-anchor" id="dns-info"></span>Informations DNS
-
-```bash
-#Get info about each DNS request performed
-cat dns.log | zeek-cut -c id.orig_h query qtype_name answers
-
-#Get the number of times each domain was requested and get the top 10
-cat dns.log | zeek-cut query | sort | uniq | rev | cut -d '.' -f 1-2 | rev | sort | uniq -c | sort -nr | head -n 10
-
-#Get all the IPs
-cat dns.log | zeek-cut id.orig_h query | grep 'example\.com' | cut -f 1 | sort | uniq -c
-
-#Sort the most common DNS record request (should be A)
-cat dns.log | zeek-cut qtype_name | sort | uniq -c | sort -nr
-
-#See top DNS domain requested with rita
-rita show-exploded-dns -H --limit 10 zeek_logs
-```
+Pour des journaux structurés plutôt qu’un PCAP, utilisez [Zeek et l’analyse des connexions avec RITA](../network-log-analysis.md#connection-durations-counts-and-beacons) et [l’analyse des journaux DNS](../network-log-analysis.md#dns-queries-record-types-and-domains).
 
 ## <span class="translation-source-anchor" id="other-pcap-analysis-tricks"></span>Autres astuces d’analyse de fichiers pcap
 
@@ -240,10 +165,7 @@ usb-keystrokes.md
 - [12] [Dépôt PCredz](https://github.com/lgandx/PCredz)
 - [13] [Options de ligne de commande de Suricata](https://docs.suricata.io/en/latest/command-line-options.html)
 - [14] [Dépôt YaraPcap](https://github.com/kevthehermit/YaraPcap)
-- [15] [Qu’est-ce que Zeek ?](https://docs.zeek.org/en/master/about/what.html)
-- [16] [Tutoriel sur les journaux Zeek](https://docs.zeek.org/en/master/tutorial/logs.html)
-- [17] [Dépôt RITA](https://github.com/activecm/rita)
-- [18] [Documentation de `editcap` de Wireshark](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
-- [19] [Annonce de l’API de téléversement de PacketTotal](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
+- [15] [Documentation de Wireshark `editcap`](https://www.wireshark.org/docs/wsug_html_chunked/AppToolseditcap.html)
+- [16] [Annonce de l’API de téléversement PacketTotal](https://medium.com/packettotal/the-packettotal-upload-api-26f48e53f0ee)
 
 {{#include ../../../banners/hacktricks-training.md}}

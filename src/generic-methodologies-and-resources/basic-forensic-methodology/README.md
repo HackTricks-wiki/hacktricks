@@ -13,9 +13,10 @@ Utilisez la section **Informatique légale** dans la navigation du livre, ou cho
 | Image mémoire | [Analyse de vidages mémoire et Volatility](memory-dump-analysis/README.md#volatility) |
 | Petit vidage sur incident | [Examen des rapports d’incident Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Capture réseau | [Examen de fichiers PCAP et extraction d’informations](pcap-inspection/README.md#extract-information) |
-| Journaux Zeek | [Analyse des journaux de connexion et DNS de Zeek](pcap-inspection/README.md#zeek) |
+| Journaux Zeek | [Analyse des journaux de connexion et DNS de Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Système de fichiers, application ou éléments de preuve du Registre Windows | [Catalogue des artefacts Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Journaux des événements Windows (EVTX) | [Emplacements des journaux, visionneuses et analyse des événements](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Modifications de fichiers ou dérive de la référence | [Surveillance de l’intégrité des fichiers (FIM) et comparaison à la référence](file-integrity-monitoring.md#baseline) |
 | Artefact d’application récupéré ou de format de fichier | [Examen spécifique aux logiciels et aux types de fichiers](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Créer et monter une image
@@ -109,7 +110,7 @@ Gardez à l’esprit la possibilité de recourir à des techniques d’anti-anal
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Recherche proactive de menaces
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Surveillance de l’intégrité des fichiers et bases de référence
 
 
 {{#ref}}
