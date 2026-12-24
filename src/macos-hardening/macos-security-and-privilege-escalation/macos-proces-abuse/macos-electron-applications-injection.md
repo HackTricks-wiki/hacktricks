@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Informations de base
 
-Si vous ne savez pas ce qu’est Electron, vous trouverez [**beaucoup d’informations ici**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Mais pour l’instant, sachez simplement qu’Electron exécute **Node**.\
+Si vous ne savez pas ce qu’est Electron, vous trouverez [**beaucoup d’informations ici**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Mais pour l’instant, sachez simplement qu’Electron exécute **Node**.\
 Et Node possède des **paramètres** et des **variables d’environnement** qui peuvent être utilisés pour **lui faire exécuter un autre code** en plus du fichier indiqué.
 
 Pour connaître les prérequis d’écriture locale multiplateforme et les chemins des instantanés ASAR/V8, consultez [Injection de code local et altération des instantanés dans Electron](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Fusibles Electron
 
-Ces techniques seront abordées ensuite, mais Electron a récemment ajouté plusieurs **indicateurs de sécurité pour les empêcher**. Ce sont les [**fusibles Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses), et voici ceux qui servent à **empêcher** les applications Electron sous macOS de **charger du code arbitraire** :<sup>[[1]](#references)</sup>
+[**Fusibles Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses) sont des paramètres de compilation intégrés au binaire Electron. Ils contrôlent les fonctionnalités d’exécution facultatives et le chargement du code de l’application. Leur protection dépend de la configuration de l’application empaquetée.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`** : s’il est désactivé, il empêche l’utilisation de la variable d’environnement **`ELECTRON_RUN_AS_NODE`** pour injecter du code.
 - **`EnableNodeCliInspectArguments`** : s’il est désactivé, les paramètres tels que `--inspect` et `--inspect-brk` ne sont pas pris en compte. Cela empêche cette méthode d’injection de code.
-- **`EnableEmbeddedAsarIntegrityValidation`** : si cette option est activée, le **fichier** **`asar`** chargé sera **validé** par macOS. **Empêchant** ainsi l’**injection de code** par modification du contenu de ce fichier.
-- **`OnlyLoadAppFromAsar`** : si cette option est activée, au lieu de rechercher les fichiers à charger dans l’ordre suivant : **`app.asar`**, **`app`** et enfin **`default_app.asar`**. Il ne vérifiera et n’utilisera que app.asar, garantissant ainsi que lorsqu’il est **combiné** au fusible **`embeddedAsarIntegrityValidation`** , il est **impossible** de **charger du code non validé**.
+- **`EnableEmbeddedAsarIntegrityValidation`** : active la **validation à l’exécution d’Electron** de `app.asar`, et non une vérification de la signature macOS de l’archive. Electron vérifie son en-tête par rapport au hachage fourni lors de l’empaquetage et s’arrête si le hachage attendu est manquant ou ne correspond pas.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`** : limite la résolution du point d’entrée de l’application à **`app.asar`**, en supprimant les solutions de repli **`app`** et **`default_app.asar`** . Combinée à l’intégrité ASAR, cette mesure protège le chemin de recherche du code de l’application. Elle ne garantit pas la protection de tous les mécanismes de chargement de code à l’exécution.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`** : s’il est activé, le processus du navigateur utilise le fichier nommé `browser_v8_context_snapshot.bin` pour son instantané V8.
 
 Un autre fusible intéressant qui n’empêche pas l’injection de code est :
@@ -66,7 +66,7 @@ Une application Electron peut utiliser des **fichiers JS/HTML externes** ; un at
 > Cependant, il existe actuellement 2 limitations :
 >
 > - L’autorisation **`kTCCServiceSystemPolicyAppBundles`** est **nécessaire** pour modifier une application ; par défaut, cela n’est donc plus possible.
-> - Le fichier **`asap`** compilé comporte généralement les fusibles **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** et **`OnlyLoadAppFromAsar`** sont des paramètres du **binaire Electron**, et non des propriétés de l’archive ASAR. Les deux sont **désactivés par défaut** dans Electron. L’éditeur de l’application doit les activer lors de la création du paquet ; vérifiez la version réellement compilée au lieu de supposer qu’ils sont activés.<sup>[[1]](#references)</sup>
 >
 > ce qui rend cette voie d’attaque plus compliquée (voire impossible).
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > Si le fusible **`RunAsNode`** est désactivé, la variable d’environnement **`ELECTRON_RUN_AS_NODE`** sera ignorée, et cela ne fonctionnera pas.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Injection depuis le fichier plist de l’application
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Injection via le plist de l’application
 
 Comme [**proposé ici**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), vous pouvez exploiter cette variable d’environnement dans un fichier plist pour assurer la persistance :<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki a été conçu pour installer une porte dérobée dans les applications Ele
 - [8] [Rapport HackerOne n° 1274695 - Le débogage d’Electron exploité pour télécharger des fichiers arbitraires](https://hackerone.com/reports/1274695)
 - [9] [La main dans le pot à cookies : extraction des cookies avec le port de débogage à distance de Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Déboguer les échecs d’extraction des cookies avec le débogueur à distance de Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [Intégrité ASAR - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
