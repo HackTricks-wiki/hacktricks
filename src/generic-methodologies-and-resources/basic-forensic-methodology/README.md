@@ -13,9 +13,10 @@ Sử dụng mục **Điều tra số** trong điều hướng sách hoặc chọ
 | Ảnh bộ nhớ | [Phân tích bản kết xuất bộ nhớ và Volatility](memory-dump-analysis/README.md#volatility) |
 | Bản kết xuất sự cố nhỏ | [Kiểm tra báo cáo sự cố Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Bản ghi lưu lượng mạng | [Kiểm tra PCAP và trích xuất thông tin](pcap-inspection/README.md#extract-information) |
-| Nhật ký Zeek | [Phân tích nhật ký kết nối và DNS của Zeek](pcap-inspection/README.md#zeek) |
+| Nhật ký Zeek | [Phân tích nhật ký kết nối và DNS của Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Bằng chứng về hệ thống tệp, ứng dụng hoặc sổ đăng ký Windows | [Danh mục hiện vật Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Nhật ký sự kiện Windows (EVTX) | [Vị trí nhật ký, trình xem và phân tích sự kiện](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Thay đổi tệp hoặc sai lệch so với đường cơ sở | [Giám sát tính toàn vẹn tệp (FIM) và so sánh với đường cơ sở](file-integrity-monitoring.md#baseline) |
 | Ứng dụng hoặc hiện vật định dạng tệp được khôi phục | [Kiểm tra theo phần mềm và loại tệp](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Tạo và gắn kết ảnh đĩa
@@ -109,7 +110,7 @@ Hãy ghi nhớ khả năng các kỹ thuật chống pháp chứng được sử
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Truy tìm mối đe dọa
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Giám sát tính toàn vẹn tệp và đường cơ sở
 
 
 {{#ref}}

@@ -93,7 +93,7 @@
 
 - [Phương pháp pháp chứng cơ bản](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Trích xuất cấu hình AdaptixC2 và TTP](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Giám sát đường cơ sở](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Giám sát tính toàn vẹn tệp (FIM) và Đường cơ sở](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Các kỹ thuật chống điều tra số](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Điều tra pháp chứng Docker](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Thu thập ảnh & Gắn kết](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [Keystroke qua USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Phân tích Pcap Wifi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Mẹo Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Phân tích nhật ký mạng (Zeek và RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Thủ thuật với phần mềm/loại tệp cụ thể](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Dịch ngược các tệp nhị phân Python đã biên dịch (exe, elf) - Khôi phục từ .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Dấu vết trình duyệt](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)
