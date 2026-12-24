@@ -107,6 +107,8 @@ Container FIM frequently misses the real write path. With Docker `overlay2`, the
 - Monitoring the **host path** that backs the writable layer or the relevant bind-mounted volume is often more useful.
 - FIM on image layers is different from FIM on the running container filesystem.
 
+For snapshot comparisons during an investigation, see [Docker container and image modification analysis](docker-forensics.md#container-modification).
+
 ## Attacker-Oriented Hunting Notes
 
 - Track **service definitions** and **task schedulers** as carefully as binaries. Attackers often get persistence by modifying a unit file, cron entry, or task XML rather than patching `/bin/sshd`.

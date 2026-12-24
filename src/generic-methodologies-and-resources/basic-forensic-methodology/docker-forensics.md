@@ -4,6 +4,8 @@
 
 ## Container modification
 
+For ongoing monitoring rather than a snapshot comparison, see [file integrity monitoring for container writable layers and bind mounts](file-integrity-monitoring.md#containers).
+
 There are suspicions that some docker container was compromised:
 
 ```bash
