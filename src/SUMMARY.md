@@ -93,7 +93,7 @@
 
 - [बुनियादी फॉरेंसिक कार्यप्रणाली](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Adaptixc2 कॉन्फ़िगरेशन निष्कर्षण और TTPs](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [आधाररेखा निगरानी](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [फ़ाइल अखंडता निगरानी (FIM) और आधाररेखाएँ](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [एंटी-फॉरेंसिक तकनीकें](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Docker फॉरेंसिक्स](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [इमेज अधिग्रहण और माउंट](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [USB कीस्ट्रोक](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [वाई-फ़ाई Pcap विश्लेषण](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark की तरकीबें](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [नेटवर्क लॉग विश्लेषण (Zeek और RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [विशिष्ट सॉफ़्टवेयर/फ़ाइल-प्रकार की तरकीबें](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [कंपाइल किए गए Python बाइनरी (exe, elf) को डीकंपाइल करना - .pyc से पुनः प्राप्त करना](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [ब्राउज़र आर्टिफ़ैक्ट](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)

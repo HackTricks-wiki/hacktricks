@@ -13,9 +13,10 @@
 | मेमोरी इमेज | [मेमोरी डंप विश्लेषण और Volatility](memory-dump-analysis/README.md#volatility) |
 | छोटा क्रैश डंप | [मिनी-डंप क्रैश रिपोर्ट का निरीक्षण](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | नेटवर्क कैप्चर | [PCAP का निरीक्षण और जानकारी निकालना](pcap-inspection/README.md#extract-information) |
-| Zeek लॉग | [Zeek कनेक्शन और DNS लॉग विश्लेषण](pcap-inspection/README.md#zeek) |
+| Zeek लॉग | [Zeek कनेक्शन और DNS लॉग विश्लेषण](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows फ़ाइल सिस्टम, एप्लिकेशन या रजिस्ट्री साक्ष्य | [Windows आर्टिफ़ैक्ट कैटलॉग](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows इवेंट लॉग (EVTX) | [लॉग के स्थान, व्यूअर और इवेंट विश्लेषण](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| फ़ाइल में बदलाव या बेसलाइन में विचलन | [फ़ाइल इंटेग्रिटी मॉनिटरिंग (FIM) और बेसलाइन की तुलना](file-integrity-monitoring.md#baseline) |
 | पुनर्प्राप्त एप्लिकेशन या फ़ाइल-फ़ॉर्मैट आर्टिफ़ैक्ट | [सॉफ़्टवेयर और फ़ाइल प्रकार के अनुसार विशिष्ट निरीक्षण](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>इमेज बनाना और माउंट करना
@@ -109,7 +110,7 @@ pcap-inspection/
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>खतरे की खोज
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>फ़ाइल की अखंडता की निगरानी और आधाररेखाएँ
 
 
 {{#ref}}
