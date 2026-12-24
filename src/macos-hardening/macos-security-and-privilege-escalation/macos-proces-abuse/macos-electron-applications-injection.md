@@ -4,19 +4,19 @@
 
 ## Basic Information
 
-If you don't know what Electron is you can find [**lots of information here**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). But for now just know that Electron runs **node**.\
+If you don't know what Electron is you can find [**lots of information here**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). But for now just know that Electron runs **node**.\
 And node has some **parameters** and **env variables** that can be use to **make it execute other code** apart from the indicated file.
 
 For the cross-platform local-write prerequisite and ASAR/V8 snapshot paths, see [Electron local code injection and snapshot tampering](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### Electron Fuses
 
-These techniques will be discussed next, but in recent times Electron has added several **security flags to prevent them**. These are the [**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses) and these are the ones used to **prevent** Electron apps in macOS from **loading arbitrary code**:<sup>[[1]](#references)</sup>
+[**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses) are build-time settings in the Electron binary. They control optional runtime features and application-code loading. Their protection depends on the packaged application's configuration.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: If disabled, it prevents the use of the env var **`ELECTRON_RUN_AS_NODE`** to inject code.
 - **`EnableNodeCliInspectArguments`**: If disabled, params like `--inspect`, `--inspect-brk` won't be respected. Avoiding his way to inject code.
-- **`EnableEmbeddedAsarIntegrityValidation`**: If enabled, the loaded **`asar`** **file** will be **validated** by macOS. **Preventing** this way **code injection** by modifying the contents of this file.
-- **`OnlyLoadAppFromAsar`**: If this is enabled, instead of searching to load in the following order: **`app.asar`**, **`app`** and finally **`default_app.asar`**. It will only check and use app.asar, thus ensuring that when **combined** with the **`embeddedAsarIntegrityValidation`** fuse it is **impossible** to **load non-validated code**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Enables **Electron's runtime validation** of `app.asar`, not a macOS signature check of the archive. Electron verifies its header against the hash supplied during packaging and terminates if the expected hash is missing or mismatched.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Restricts application entry-point resolution to **`app.asar`**, removing the **`app`** and **`default_app.asar`** fallbacks. Combined with ASAR integrity, this protects the application-code search path. It is not a guarantee covering every runtime code-loading mechanism.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: If enabled, the browser process uses the file called `browser_v8_context_snapshot.bin` for its V8 snapshot.
 
 Another interesting fuse that won't be preventing code injection is:
@@ -66,7 +66,7 @@ There could be **external JS/HTML files** that an Electron App is using, so an a
 > However, at the moment there are 2 limitations:
 >
 > - The **`kTCCServiceSystemPolicyAppBundles`** permission is **needed** to modify an App, so by default this is no longer possible.
-> - The compiled **`asap`** file usually has the fuses **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** and **`OnlyLoadAppFromAsar`** are settings in the **Electron binary**, not properties of the ASAR archive. Both are **disabled by default** in Electron. The application publisher must enable them during packaging; check the actual build rather than assuming they are enabled.<sup>[[1]](#references)</sup>
 >
 > Making this attack path more complicated (or impossible).
 
@@ -510,5 +510,6 @@ Loki was designed to backdoor Electron applications by replacing the application
 - [8] [HackerOne Report #1274695 - Electron debugging abused to download arbitrary files](https://hackerone.com/reports/1274695)
 - [9] [Hands in the Cookie Jar: Dumping Cookies with Chromium's Remote Debugger Port - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Debugging Cookie Dumping Failures with Chromium's Remote Debugger - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [ASAR Integrity - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
