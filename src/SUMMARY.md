@@ -93,7 +93,7 @@
 
 - [Основи методології комп’ютерної криміналістики](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Вилучення конфігурації AdaptixC2 та TTPs](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Моніторинг базового рівня](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Моніторинг цілісності файлів (FIM) і базові показники](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Антикриміналістичні методи](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Комп’ютерна криміналістика Docker](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Отримання образу та монтування](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [Натискання клавіш через USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Аналіз pcap-файлів Wi-Fi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Хитрощі з Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Аналіз мережевих журналів (Zeek і RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Хитрощі для конкретного програмного забезпечення та типів файлів](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Декомпіляція скомпільованих бінарних файлів Python (exe, elf) — відновлення з .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Артефакти браузера](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)

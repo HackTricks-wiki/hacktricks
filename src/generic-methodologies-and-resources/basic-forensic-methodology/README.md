@@ -13,9 +13,10 @@
 | Образ пам’яті | [Аналіз дампа пам’яті та Volatility](memory-dump-analysis/README.md#volatility) |
 | Невеликий дамп аварійного завершення | [Перегляд звітів про збої в minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Мережеве захоплення трафіку | [Перегляд PCAP і вилучення даних](pcap-inspection/README.md#extract-information) |
-| Журнали Zeek | [Аналіз журналів з’єднань і DNS у Zeek](pcap-inspection/README.md#zeek) |
+| Журнали Zeek | [Аналіз журналів з’єднань і DNS у Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Дані файлової системи Windows, застосунків або реєстру | [Каталог артефактів Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Журнали подій Windows (EVTX) | [Розташування журналів, засоби перегляду та аналіз подій](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Зміни файлів або відхилення від базового стану | [Моніторинг цілісності файлів (FIM) і порівняння з базовим станом](file-integrity-monitoring.md#baseline) |
 | Відновлений артефакт програми або формату файлу | [Дослідження з урахуванням програмного забезпечення та типу файлу](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Створення та монтування образу
@@ -109,7 +110,7 @@ pcap-inspection/
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Пошук загроз
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Моніторинг цілісності файлів і базові показники
 
 
 {{#ref}}
