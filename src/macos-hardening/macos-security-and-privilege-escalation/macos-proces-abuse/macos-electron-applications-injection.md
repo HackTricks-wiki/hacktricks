@@ -4,19 +4,19 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Thông tin cơ bản
 
-Nếu bạn chưa biết Electron là gì, bạn có thể tìm thấy [**nhiều thông tin tại đây**](https://book.hacktricks.wiki/en/desktop-application-security/electron-desktop-apps/index.html#rce-xss--contextisolation). Nhưng hiện tại, chỉ cần biết rằng Electron chạy **node**.\
+Nếu bạn chưa biết Electron là gì, bạn có thể tìm thấy [**nhiều thông tin tại đây**](../../../desktop-application-security/electron-desktop-apps/#rce-xss--contextisolation). Nhưng hiện tại, chỉ cần biết rằng Electron chạy **node**.\
 Và node có một số **tham số** cùng **biến môi trường** có thể được dùng để **khiến nó thực thi mã khác** ngoài tệp được chỉ định.
 
 Để biết điều kiện tiên quyết về ghi tệp cục bộ trên nhiều nền tảng và các đường dẫn ASAR/V8 snapshot, xem [Tiêm mã cục bộ và giả mạo snapshot trong Electron](../../../desktop-application-security/electron-desktop-apps/electron-local-code-injection-and-snapshot-tampering.md).
 
 ### <span class="translation-source-anchor" id="electron-fuses"></span>Cầu chì Electron
 
-Các kỹ thuật này sẽ được thảo luận tiếp theo, nhưng gần đây Electron đã bổ sung một số **cờ bảo mật để ngăn chặn chúng**. Đây là [**Electron Fuses**](https://www.electronjs.org/docs/latest/tutorial/fuses), gồm những fuse được dùng để **ngăn** các ứng dụng Electron trên macOS **tải mã tùy ý**:<sup>[[1]](#references)</sup>
+[**Các Fuse của Electron**](https://www.electronjs.org/docs/latest/tutorial/fuses) là các thiết lập được xác định khi xây dựng trong tệp nhị phân Electron. Chúng kiểm soát các tính năng tùy chọn trong thời gian chạy và việc tải mã ứng dụng. Mức độ bảo vệ phụ thuộc vào cấu hình của ứng dụng đã đóng gói.<sup>[[1]](#references)</sup>
 
 - **`RunAsNode`**: Nếu bị tắt, fuse này ngăn việc dùng biến môi trường **`ELECTRON_RUN_AS_NODE`** để tiêm mã.
 - **`EnableNodeCliInspectArguments`**: Nếu bị tắt, các tham số như `--inspect`, `--inspect-brk` sẽ không được áp dụng. Nhờ đó ngăn chặn cách tiêm mã này.
-- **`EnableEmbeddedAsarIntegrityValidation`**: Nếu được bật, **`asar`** **tệp** được tải sẽ được macOS **xác thực** . Nhờ đó **ngăn** việc **tiêm mã** bằng cách sửa đổi nội dung của tệp này.
-- **`OnlyLoadAppFromAsar`**: Nếu được bật, thay vì tìm kiếm để tải theo thứ tự sau: **`app.asar`**, **`app`** và cuối cùng là **`default_app.asar`**. Nó sẽ chỉ kiểm tra và sử dụng app.asar, qua đó đảm bảo rằng khi được **kết hợp** với fuse **`embeddedAsarIntegrityValidation`** thì việc **bất khả thi** là **tải mã chưa được xác thực**.
+- **`EnableEmbeddedAsarIntegrityValidation`**: Bật **tính năng xác thực trong thời gian chạy của Electron** đối với `app.asar`, chứ không phải kiểm tra chữ ký macOS của tệp lưu trữ. Electron xác minh phần đầu tệp dựa trên mã băm được cung cấp trong quá trình đóng gói và sẽ chấm dứt nếu mã băm dự kiến bị thiếu hoặc không khớp.<sup>[[11]](#references)</sup>
+- **`OnlyLoadAppFromAsar`**: Giới hạn việc phân giải điểm vào của ứng dụng trong **`app.asar`**, loại bỏ các phương án dự phòng **`app`** và **`default_app.asar`** . Kết hợp với tính toàn vẹn ASAR, thiết lập này bảo vệ đường dẫn tìm kiếm mã ứng dụng. Thiết lập này không đảm bảo bao phủ mọi cơ chế tải mã trong thời gian chạy.<sup>[[1]](#references)[[11]](#references)</sup>
 - **`LoadBrowserProcessSpecificV8Snapshot`**: Nếu được bật, tiến trình trình duyệt sẽ dùng tệp có tên `browser_v8_context_snapshot.bin` làm V8 snapshot.
 
 Một fuse thú vị khác nhưng không ngăn việc tiêm mã là:
@@ -66,7 +66,7 @@ Lưu ý rằng nếu bạn cố **ghi đè** tệp nhị phân **`Electron Frame
 > Tuy nhiên, hiện tại có 2 hạn chế:
 >
 > - Cần có quyền **`kTCCServiceSystemPolicyAppBundles`** **để sửa đổi** ứng dụng, vì vậy theo mặc định, việc này không còn khả thi.
-> - Tệp **`asap`** đã biên dịch thường có các cầu chì **`embeddedAsarIntegrityValidation`** `and` **`onlyLoadAppFromAsar`** `enabled`
+> - **`EnableEmbeddedAsarIntegrityValidation`** và **`OnlyLoadAppFromAsar`** là các cài đặt trong **tệp nhị phân Electron**, không phải thuộc tính của kho lưu trữ ASAR. Cả hai đều **bị tắt theo mặc định** trong Electron. Nhà phát hành ứng dụng phải bật chúng trong quá trình đóng gói; hãy kiểm tra bản dựng thực tế thay vì cho rằng chúng đã được bật.<sup>[[1]](#references)</sup>
 >
 > Khiến hướng tấn công này phức tạp hơn (hoặc không thể thực hiện).
 
@@ -98,7 +98,7 @@ require('child_process').execSync('/System/Applications/Calculator.app/Contents/
 > [!CAUTION]
 > Nếu cầu chì **`RunAsNode`** bị tắt, biến môi trường **`ELECTRON_RUN_AS_NODE`** sẽ bị bỏ qua và cách này sẽ không hoạt động.
 
-### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Chèn mã từ Plist của ứng dụng
+### <span class="translation-source-anchor" id="injection-from-the-app-plist"></span>Chèn mã thông qua Plist của ứng dụng
 
 Như [**đã đề xuất ở đây**](https://www.trustedsec.com/blog/macos-injection-via-third-party-frameworks/), bạn có thể lợi dụng biến môi trường này trong tệp plist để duy trì sự hiện diện:<sup>[[2]](#references)</sup>
 
@@ -510,5 +510,6 @@ Loki được thiết kế để cài cửa hậu vào các ứng dụng Electro
 - [8] [Báo cáo HackerOne #1274695 - Lạm dụng tính năng gỡ lỗi của Electron để tải xuống các tệp tùy ý](https://hackerone.com/reports/1274695)
 - [9] [Tay trong hũ bánh quy: Trích xuất cookie bằng cổng Trình gỡ lỗi từ xa của Chromium - SpecterOps](https://posts.specterops.io/hands-in-the-cookie-jar-dumping-cookies-with-chromiums-remote-debugger-port-34c4f468844e)
 - [10] [Khắc phục sự cố trích xuất cookie bằng Trình gỡ lỗi từ xa của Chromium - slyd0g](https://slyd0g.medium.com/debugging-cookie-dumping-failures-with-chromiums-remote-debugger-8a4c4d19429f)
+- [11] [Tính toàn vẹn ASAR - Electron](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
 
 {{#include ../../../banners/hacktricks-training.md}}
