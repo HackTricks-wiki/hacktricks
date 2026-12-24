@@ -93,7 +93,7 @@
 
 - [基本的なフォレンジック手法](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Adaptixc2の設定抽出とTTP](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [ベースライン監視](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [ファイル整合性監視（FIM）とベースライン](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [アンチフォレンジック技術](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Dockerフォレンジック](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [イメージの取得とマウント](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [USBキーストローク](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Wi-Fi PCAP解析](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wiresharkの裏技](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [ネットワークログ分析（ZeekとRITA）](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [特定のソフトウェア/ファイル形式に関する裏技](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [コンパイル済みPythonバイナリ（exe、elf）の逆コンパイル - .pycからの復元](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [ブラウザーの痕跡](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)

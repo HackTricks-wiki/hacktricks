@@ -13,9 +13,10 @@
 | メモリイメージ | [メモリダンプの解析とVolatility](memory-dump-analysis/README.md#volatility) |
 | 小容量のクラッシュダンプ | [ミニダンプのクラッシュレポート調査](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | ネットワークキャプチャ | [PCAPの調査と情報抽出](pcap-inspection/README.md#extract-information) |
-| Zeekログ | [Zeekの接続ログとDNSログの解析](pcap-inspection/README.md#zeek) |
+| Zeekログ | [Zeekの接続ログとDNSログの解析](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windowsのファイルシステム、アプリケーション、またはレジストリの証拠 | [Windowsアーティファクトカタログ](windows-forensics/README.md#choose-by-evidence-type) |
 | Windowsイベントログ（EVTX） | [ログの保存場所、ビューアー、イベント分析](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| ファイルの変更またはベースラインの逸脱 | [ファイル整合性監視（FIM）とベースラインの比較](file-integrity-monitoring.md#baseline) |
 | 復元したアプリケーションまたはファイル形式のアーティファクト | [ソフトウェアやファイル形式に特化した調査](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>イメージの作成とマウント
@@ -109,7 +110,7 @@ pcap-inspection/
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>脅威ハンティング
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>ファイル整合性の監視とベースライン
 
 
 {{#ref}}

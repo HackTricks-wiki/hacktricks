@@ -1,55 +1,58 @@
-# File Integrity Monitoring
+# <span class="translation-source-anchor" id="file-integrity-monitoring"></span>ファイル整合性監視
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Baseline
+## <span class="translation-source-anchor" id="baseline"></span>ベースライン
 
-Baselineとは、システムの特定部分のスナップショットを取得し、**将来の状態と比較して変更を明らかにする**ことです。
+ベースラインとは、システムの特定部分のスナップショットを取得し、**将来の状態と比較して変更点を明らかにする**ものです。
 
-たとえば、ファイルシステム内の各ファイルの hash を計算して保存し、どのファイルが変更されたかを確認できます。\
-これは、作成されたユーザーアカウント、実行中のプロセス、実行中のサービス、その他大きな変更がない、またはまったく変更されるべきでないものにも適用できます。
+たとえば、ファイルシステム内の各ファイルのハッシュを計算して保存すれば、どのファイルが変更されたかを特定できます。\
+作成されたユーザーアカウント、実行中のプロセスやサービスなど、大きく、あるいはまったく変化しないはずのものについても同様に確認できます。
 
-**有用な baseline** では通常、digestだけでなく、permissions、owner、group、timestamps、inode、symlink target、ACLs、選択した extended attributes も保存して追跡します。<sup>[[4]](#references)</sup> attacker-hunting の観点では、これにより、コンテンツの hash が最初に変化しない場合でも、**permissionsのみの改ざん**、**atomic file replacement**、**変更された service/unit files を介した persistence** を検出できます。
+**有用なベースライン**には、通常、ダイジェスト以外の情報も保存されます。権限、所有者、グループ、タイムスタンプ、inode、シンボリックリンクの参照先、ACL、選択した拡張属性も追跡する価値があります。<sup>[[4]](#references)</sup>攻撃者を探す観点では、これにより、コンテンツハッシュが最初に変化するとは限らない場合でも、**権限のみを狙った改ざん**、**アトミックなファイル置換**、**変更されたサービス／ユニットファイルを介した永続化**の検出に役立ちます。
 
-### File Integrity Monitoring
+### <span class="translation-source-anchor" id="file-integrity-monitoring-1"></span>ファイル整合性監視
 
-File Integrity Monitoring (FIM) は、ファイルの変更を追跡することで IT environments とデータを保護する重要な security technique です。通常、以下を組み合わせます。<sup>[[1]](#references)[[3]](#references)</sup>
+ファイル整合性監視（FIM）は、ファイルの変更を追跡してIT環境とデータを保護する、重要なセキュリティ技術です。通常、次の機能を組み合わせます。<sup>[[1]](#references)[[3]](#references)</sup>
 
-1. **Baseline comparison:** 将来の比較に備えて、metadata と cryptographic checksums（`SHA-256` またはそれ以上を推奨）を保存します。
-2. **Real-time notifications:** OS-native file events を購読し、**どのファイルが、いつ変更され、理想的にはどの process/user が操作したか**を把握します。
-3. **Periodic re-scan:** reboots、イベントの欠落、agent outages、または意図的な anti-forensic activity の後に、信頼性を再構築します。
+1. **ベースラインとの比較：** メタデータと暗号学的チェックサム（`SHA-256`以上を推奨）を保存し、後で比較します。
+2. **リアルタイム通知：** OSネイティブのファイルイベントを購読し、**どのファイルがいつ変更され、できればどのプロセス／ユーザーが操作したか**を把握します。
+3. **定期的な再スキャン：** 再起動、イベントの取りこぼし、エージェントの停止、意図的なフォレンジック対策活動の後に、信頼性を再確認します。
 
-Threat hunting では、FIM は通常、以下のような**重要度の高い path**に焦点を当てると、より有用です。
+脅威ハンティングでは、通常、次のような**重要度の高いパス**に対象を絞るとFIMがより役立ちます。
 
-- `/etc`、`/boot`、`/usr/local/bin`、`/usr/local/sbin`
-- `systemd` units、cron locations、SSH material、PAM modules、web roots
-- Windows persistence locations、service binaries、scheduled task files、startup folders
-- Container writable layers と bind-mounted secrets/configuration
+- `/etc`, `/boot`, `/usr/local/bin`, `/usr/local/sbin`
+- `systemd`ユニット、cronの配置場所、SSH関連ファイル、PAMモジュール、Webルート
+- Windowsの永続化に使われる場所、サービスのバイナリ、スケジュールされたタスクのファイル、スタートアップフォルダー
+- コンテナの書き込み可能レイヤーと、バインドマウントされたシークレット／設定
 
-## Real-Time Backends & Blind Spots
+## <span class="translation-source-anchor" id="real-time-backends--blind-spots"></span>リアルタイムのバックエンドと死角
 
 ### Linux
 
-collection backend は重要です。<sup>[[2]](#references)[[9]](#references)</sup>
+収集バックエンドも重要です。<sup>[[2]](#references)[[9]](#references)</sup>
 
-- **`inotify` / `fsnotify`**: 簡単で一般的ですが、watch limits が枯渇する可能性があり、一部の edge cases は見逃されます。
-- **`auditd` / audit framework**: **誰がファイルを変更したか**（login UID、process ID、process name）を知る必要がある場合に適しています。
-- **`eBPF` / `kprobes`**: modern FIM stacks で使用される新しい選択肢で、イベントを補強し、単純な `inotify` deployments に伴う運用上の負担を一部軽減します。
+- **`inotify`／`fsnotify`**：手軽で一般的ですが、監視数の上限に達することがあり、一部の例外的なケースを見落とします。
+- **`auditd`／監査フレームワーク**：**誰がファイルを変更したか**（ログインUID、プロセスID、プロセス名）を知る必要がある場合に適しています。
+- **`eBPF`／`kprobes`**：最新のFIMスタックで、イベントの情報を拡充し、単純な`inotify`の導入に伴う運用上の負担を一部軽減するために使われる新しい選択肢です。
 
-実際に注意すべき点は次のとおりです。<sup>[[1]](#references)[[5]](#references)</sup>
+実運用で注意すべき点：<sup>[[1]](#references)[[5]](#references)</sup>
 
-- プログラムが `write temp -> rename` によってファイルを**置き換える**場合、ファイル自体を監視しても役に立たなくなる可能性があります。ファイルだけでなく、**親ディレクトリを監視**してください。
-- `inotify`-based collectors は、**巨大な directory trees**、**hard-link activity**、または**監視対象のファイルが削除された後**に、イベントを見逃したり、性能が低下したりする可能性があります。
-- 再帰的な watch sets が非常に大きい場合、`fs.inotify.max_user_watches`、`max_user_instances`、または `max_queued_events` の値が低すぎると、通知なしに失敗する可能性があります。
-- `inotify`-based monitoring では、network filesystems は blind spot です。リモートでの変更は報告されないためです。
+- プログラムがファイルを`write temp -> rename`で**置き換える**と、ファイル自体を監視していても役に立たなくなる場合があります。ファイルだけでなく、**親ディレクトリを監視してください**。
+- `inotify`ベースのコレクターは、**巨大なディレクトリツリー**や**ハードリンクの操作**を見落としたり、パフォーマンスが低下したりすることがあります。また、**監視対象のファイルが削除された後**にも同様の問題が起こる場合があります。
+- 再帰的な監視対象が非常に多い場合、`fs.inotify.max_user_watches`、`max_user_instances`、または`max_queued_events`の値が小さすぎると、気づかないうちに監視に失敗することがあります。
+- `inotify`ベースの監視では、リモートの変更が通知されないため、ネットワークファイルシステムは監視の死角になります。
 
-AIDE を使用した baseline + verification の例:<sup>[[4]](#references)</sup>
+AIDEを使ったベースライン作成と検証の例：<sup>[[4]](#references)</sup>
+
 ```bash
 aide --init
 mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
 aide --check
 ```
-攻撃者の永続化パスに焦点を当てた `osquery` FIM 設定例:<sup>[[1]](#references)</sup>
+
+攻撃者の永続化に使われるパスに焦点を当てた`osquery` FIM設定の例：<sup>[[1]](#references)</sup>
+
 ```json
 {
   "schedule": {
@@ -66,68 +69,73 @@ aide --check
   }
 }
 ```
-**process attribution** が必要で、path-level changes だけでは不十分な場合は、`osquery` の `process_file_events` や Wazuh の `whodata` mode など、audit-backed telemetry を優先してください。<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
 
-#### `io_uring`: syscall telemetry is not FIM
+パスレベルの変更だけでなく**プロセスへの帰属特定**が必要な場合は、`osquery`の`process_file_events`やWazuhの`whodata`モードなど、監査ベースのテレメトリを優先してください。<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
 
-現代の Linux では、`openat(2)`、`write(2)`、その他の syscall entry point を監視することは、結果として生じる filesystem operation を監視することと**同等ではありません**。2025 年の **Curing** proof of concept では、`io_uring` を通じて file および network requests をキューに追加したため、対応する per-operation syscall entry にのみ紐付けられた製品やポリシーでは、process telemetry が失われました。同じテストでは、path-scoped FIM component が file modifications を引き続き検知しており、これは **hook-placement blind spot** であって、permission bypass や、すべての FIM backend を無効化する方法ではないことを示しています。<sup>[[10]](#references)</sup>
+#### <span class="translation-source-anchor" id="io_uring-syscall-telemetry-is-not-fim"></span>`io_uring`：システムコールのテレメトリはFIMではない
 
-sensor を検証する際は、同じ canary を複数の経路で変更してください。通常の `write`、`mmap` + `msync`、`truncate`、`sendfile`/`copy_file_range`、atomic replacement、および `io_uring` を使用します。最終的な hash drift が検知されるかだけでなく、event に responsible process、container/cgroup、namespace-visible path、inode、rename pair が保持されているかも確認してください。real-time event が欠落し、その後の periodic-scan mismatch で検知された場合は、通常の説明不能な変更ではなく、**telemetry loss** として扱う必要があります。<sup>[[10]](#references)[[11]](#references)</sup>
+最新のLinuxでは、`openat(2)`、`write(2)`などのシステムコール入口を監視しても、**結果として生じるファイルシステム操作を監視することと同等ではありません**。2025年の**Curing**の概念実証では、ファイル要求とネットワーク要求を`io_uring`経由でキューに入れていました。そのため、対応する個々の操作のシステムコール入口だけに結び付けられた製品やポリシーでは、プロセスのテレメトリが失われました。同じテストでも、パスを対象とするFIMコンポーネントはファイルの変更を引き続き検知していました。これは**フックの配置による死角**であり、権限の回避でも、あらゆるFIMバックエンドを無効化する手段でもありません。<sup>[[10]](#references)</sup>
 
-eBPF-based monitoring では、syscall-entry probes のリストよりも、一般的な kernel enforcement points を優先してください。たとえば、Tetragon の file-access policy は `security_file_permission` を使用して、通常の I/O、`sendfile`、`copy_file_range`、AIO、および `io_uring` をカバーします。また、memory mappings は `security_mmap_file` で、size changes は `security_path_truncate` で個別にカバーします。これは、1 つの hook だけでは完全な coverage になることがほとんどない理由も示しています。<sup>[[11]](#references)</sup>
+センサーを検証するときは、同じカナリアファイルを、通常の`write`、`mmap` + `msync`、`truncate`、`sendfile`/`copy_file_range`、アトミック置換、`io_uring`など、複数の経路で変更してください。最終的なハッシュの変化が検知されるかだけでなく、イベントに原因となったプロセス、コンテナ/cgroup、名前空間から見えるパス、inode、名前変更前後のペアが保持されるかも確認してください。リアルタイムイベントが欠落し、その後の定期スキャンで不一致が見つかった場合は、通常の原因不明の変更ではなく、**テレメトリの欠落**として扱う必要があります。<sup>[[10]](#references)[[11]](#references)</sup>
+
+eBPFベースの監視では、システムコール入口のプローブを列挙するより、一般的なカーネルの適用ポイントを優先してください。たとえば、Tetragonのファイルアクセス・ポリシーでは`security_file_permission`を使い、通常のI/O、`sendfile`、`copy_file_range`、AIO、`io_uring`をカバーします。また、メモリマッピングは`security_mmap_file`、サイズ変更は`security_path_truncate`で個別にカバーします。これは、単一のフックで完全にカバーできることはめったにない理由も示しています。<sup>[[11]](#references)</sup>
 
 ### Windows
 
-Windows では、**change journals** と **high-signal process/file telemetry** を組み合わせると、FIM はより強固になります。<sup>[[6]](#references)[[7]](#references)</sup>
+Windowsでは、**変更ジャーナル**と**信頼度の高いプロセス／ファイルのテレメトリ**を組み合わせると、FIMの効果が高まります。<sup>[[6]](#references)[[7]](#references)</sup>
 
-- **NTFS USN Journal** は、file changes の persistent な per-volume log を提供します。
-- **Sysmon Event ID 11** は、file creation/overwrite に役立ちます。
-- **Sysmon Event ID 2** は、**timestomping** の検知に役立ちます。
-- **Sysmon Event ID 15** は、`Zone.Identifier` や hidden payload streams などの **named alternate data streams (ADS)** に役立ちます。
+- **NTFS USN Journal**は、ボリュームごとのファイル変更を永続的に記録します。
+- **Sysmon Event ID 11**は、ファイルの作成や上書きの検知に役立ちます。
+- **Sysmon Event ID 2**は、**タイムスタンプの偽装**の検知に役立ちます。
+- **Sysmon Event ID 15**は、`Zone.Identifier`や隠しペイロードストリームなどの**名前付き代替データストリーム（ADS）** の検知に役立ちます。
 
-USN の簡単な triage 例:<sup>[[7]](#references)</sup>
+USNの簡易トリアージ例：<sup>[[7]](#references)</sup>
+
 ```cmd
 fsutil usn queryjournal C:
 fsutil usn readjournal C:
 fsutil usn readdata C:\Windows\Temp\sample.bin
 ```
-**timestamp manipulation**、**ADS abuse**、**USN tampering**に関する、より深いanti-forensicのアイデアについては、[Anti-Forensic Techniques](anti-forensic-techniques.md)を確認してください。
 
-### Containers
+**タイムスタンプの操作**、**ADSの悪用**、**USNの改ざん**に関する、より詳しいアンチフォレンジックの手法については、[アンチフォレンジック手法](anti-forensic-techniques.md)をご覧ください。
 
-Container FIMでは、実際のwrite pathを見落とすことがよくあります。Dockerの`overlay2`では、container filesystemはread-onlyのimage `lowerdir` layersと、書き込み可能な**upper layer**（`upperdir`/`diff`）を組み合わせて構成され、image filesへのwritesはそのupper layerへcopy upされます。<sup>[[8]](#references)</sup> したがって:
+### <span class="translation-source-anchor" id="containers"></span>コンテナ
 
-- 短期間だけ存在するcontainerの**内部**からpathのみを監視すると、containerの再作成後に発生したchangesを見落とす可能性があります。
-- 書き込み可能なlayerを保持する**host path**、または関連するbind-mounted volumeを監視するほうが、多くの場合有用です。
-- image layersに対するFIMは、running container filesystemに対するFIMとは異なります。
+コンテナのFIMでは、実際の書き込み先を見落とすことがよくあります。Dockerの`overlay2`では、コンテナのファイルシステムは読み取り専用イメージの`lowerdir`レイヤーと、書き込み可能な**upper layer**（`upperdir`/`diff`）を組み合わせて構成されます。イメージ内のファイルに書き込むと、そのファイルはこの上位レイヤーにコピーアップされます。<sup>[[8]](#references)</sup>したがって：
 
-## Attacker-Oriented Hunting Notes
+- 短時間しか存在しないコンテナの**内部**のパスだけを監視していると、コンテナが再作成された後の変更を見落とす場合があります。
+- 書き込み可能レイヤーを支える**ホストパス**や、関連するバインドマウントボリュームを監視するほうが、多くの場合有用です。
+- イメージレイヤー上のFIMは、実行中のコンテナファイルシステム上のFIMとは異なります。
 
-- binaryと同じくらい注意深く、**service definitions**と**task schedulers**を追跡してください。Attackersは`/bin/sshd`にpatchを適用するのではなく、unit file、cron entry、またはtask XMLを変更してpersistenceを得ることがよくあります。
-- content hashだけでは不十分です。多くのcompromiseは、最初に**owner/mode/xattr/ACL drift**として現れます。
-- 成熟したintrusionが疑われる場合は、両方を実施してください: 新しいactivityを検出する**real-time FIM**と、trusted mediaからの**cold baseline comparison**です。
-- attackerがrootまたはkernel executionを取得している場合、FIM agentとそのdatabaseはuntrustedとして扱ってください。可能な限り、logsとbaselinesはremote、またはread-only mediaに保存してください。<sup>[[4]](#references)</sup>
+調査中のスナップショット比較については、[Dockerコンテナとイメージの変更分析](docker-forensics.md#container-modification)を参照してください。
 
-## Tools
+## <span class="translation-source-anchor" id="attacker-oriented-hunting-notes"></span>攻撃者の視点に立ったハンティングの注意点
+
+- バイナリと同じように、**サービス定義**や**タスクスケジューラ**も注意深く追跡しましょう。攻撃者は`/bin/sshd`にパッチを当てるのではなく、ユニットファイル、cronエントリ、タスクXMLを変更して永続化することがよくあります。
+- コンテンツハッシュだけでは不十分です。多くの侵害では、まず**所有者／モード／拡張属性／ACLの差異**として変化が現れます。
+- 侵入が長期化している疑いがある場合は、両方を実施してください。新たな活動を捉える**リアルタイムFIM**と、信頼できるメディアからの**オフラインでのベースライン比較**です。
+- 攻撃者がroot権限またはカーネルでのコード実行権限を持っている場合、FIMエージェントとそのデータベースは信頼できないものとして扱ってください。可能な限り、ログとベースラインはリモートまたは読み取り専用メディアに保存してください。<sup>[[4]](#references)</sup>
+
+## <span class="translation-source-anchor" id="tools"></span>ツール
 
 - [AIDE](https://aide.github.io/)
 - [osquery](https://osquery.io/)
-- [Wazuh FIM / Syscheck](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html).<sup>[[3]](#references)</sup>
-- [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
+- [Wazuh ファイル整合性監視 / Syscheck](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html).<sup>[[3]](#references)</sup>
+- [Elastic Auditbeatファイル整合性モジュール](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [osqueryによるFile Integrity Monitoring](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
-- [2] [LinuxのTracing: File Integrity Monitoringのユースケース（Elastic）](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)
-- [3] [Wazuh File Integrity Monitoring（Syscheckおよびwhodata mode）](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html)
-- [4] [AIDE Manual Version 0.16.2](https://aide.github.io/doc/)
-- [5] [inotify(7) Linux manual page](https://man7.org/linux/man-pages/man7/inotify.7.html)
+- [1] [osqueryによるファイル整合性監視](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
+- [2] [Linuxのトレース：ファイル整合性監視のユースケース（Elastic）](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)
+- [3] [Wazuhのファイル整合性監視（Syscheckとwhodataモード）](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html)
+- [4] [AIDEマニュアル バージョン0.16.2](https://aide.github.io/doc/)
+- [5] [inotify(7) Linuxマニュアルページ](https://man7.org/linux/man-pages/man7/inotify.7.html)
 - [6] [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 - [7] [fsutil usn](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-usn)
-- [8] [OverlayFS storage driver](https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)
-- [9] [Wazuh FIM advanced settings](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
-- [10] [io_uring RootkitによるLinux Security ToolsのBypasses（ARMO）](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
-- [11] [Filename access: synchronous、asynchronous、mapped、およびtruncation pathsを網羅（Tetragon）](https://tetragon.io/docs/use-cases/filename-access/)
+- [8] [OverlayFSストレージドライバー](https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)
+- [9] [Wazuh FIMの詳細設定](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
+- [10] [io_uringルートキットによるLinuxセキュリティツールの回避（ARMO）](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
+- [11] [ファイル名へのアクセス：同期、非同期、メモリマップ、切り詰めの各パスへの対応（Tetragon）](https://tetragon.io/docs/use-cases/filename-access/)
 
 {{#include ../../banners/hacktricks-training.md}}

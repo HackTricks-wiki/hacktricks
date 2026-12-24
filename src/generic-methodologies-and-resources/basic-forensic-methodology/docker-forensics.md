@@ -4,6 +4,8 @@
 
 ## <span class="translation-source-anchor" id="container-modification"></span>コンテナの改変
 
+スナップショットの比較ではなく継続的なモニタリングを行う場合は、[コンテナの書き込み可能レイヤーとバインドマウントのファイル整合性モニタリング](file-integrity-monitoring.md#containers)を参照してください。
+
 Dockerコンテナが侵害された疑いがあります。
 
 ```bash
