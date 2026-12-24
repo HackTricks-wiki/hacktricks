@@ -1,55 +1,58 @@
-# Monitorowanie integralności plików
+# <span class="translation-source-anchor" id="file-integrity-monitoring"></span>Monitorowanie integralności plików
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Baseline
+## <span class="translation-source-anchor" id="baseline"></span>Punkt odniesienia
 
-Baseline polega na wykonaniu migawki określonych części systemu, aby **porównać ją z przyszłym stanem i wykryć zmiany**.
+Punkt odniesienia polega na utworzeniu migawki wybranych części systemu, aby **porównać ją z przyszłym stanem i wykryć zmiany**.
 
-Na przykład można obliczyć i zapisać hash każdego pliku w systemie plików, aby ustalić, które pliki zostały zmodyfikowane.\
-Można to również zrobić dla utworzonych kont użytkowników, uruchomionych procesów, działających usług oraz wszystkich innych elementów, które nie powinny często się zmieniać lub nie powinny zmieniać się wcale.
+Można na przykład obliczyć i zapisać skrót każdego pliku w systemie plików, aby móc ustalić, które pliki zostały zmodyfikowane.\
+Można to zrobić również w przypadku utworzonych kont użytkowników, uruchomionych procesów i usług oraz wszelkich innych elementów, które nie powinny się często zmieniać albo nie powinny zmieniać się wcale.
 
-**Użyteczny baseline** zwykle przechowuje więcej niż tylko skrót: warto również śledzić uprawnienia, właściciela, grupę, znaczniki czasu, inode, cel dowiązania symbolicznego, listy ACL oraz wybrane atrybuty rozszerzone.<sup>[[4]](#references)</sup> Z perspektywy wyszukiwania aktywności atakujących pomaga to wykrywać **manipulowanie wyłącznie uprawnieniami**, **atomową podmianę pliku** oraz **utrzymywanie dostępu za pomocą zmodyfikowanych plików usług/unitów**, nawet gdy hash zawartości nie jest pierwszą rzeczą, która ulega zmianie.
+**Przydatny punkt odniesienia** zazwyczaj przechowuje więcej niż sam skrót: warto śledzić również uprawnienia, właściciela, grupę, znaczniki czasu, i-węzeł, cel dowiązania symbolicznego, listy ACL oraz wybrane atrybuty rozszerzone.<sup>[[4]](#references)</sup> Z perspektywy poszukiwania śladów atakującego pomaga to wykrywać **manipulacje ograniczone do uprawnień**, **atomową podmianę plików** oraz **utrwalanie obecności za pomocą zmodyfikowanych plików usług/jednostek** , nawet jeśli zmiana skrótu zawartości nie jest pierwszą zmianą.
 
-### Monitorowanie integralności plików
+### <span class="translation-source-anchor" id="file-integrity-monitoring-1"></span>Monitorowanie integralności plików
 
-File Integrity Monitoring (FIM) to krytyczna technika bezpieczeństwa, która chroni środowiska IT i dane poprzez śledzenie zmian w plikach. Zwykle łączy:<sup>[[1]](#references)[[3]](#references)</sup>
+Monitorowanie integralności plików (FIM) to kluczowa technika bezpieczeństwa, która chroni środowiska IT i dane poprzez śledzenie zmian w plikach. Zwykle łączy:<sup>[[1]](#references)[[3]](#references)</sup>
 
-1. **Porównywanie z baseline:** Przechowywanie metadanych i kryptograficznych sum kontrolnych (najlepiej `SHA-256` lub lepszych) do przyszłych porównań.
-2. **Powiadomienia w czasie rzeczywistym:** Subskrybowanie natywnych dla systemu operacyjnego zdarzeń dotyczących plików, aby wiedzieć **który plik się zmienił, kiedy oraz — najlepiej — który proces/użytkownik go modyfikował**.
-3. **Okresowe ponowne skanowanie:** Odbudowywanie wiarygodności po ponownym uruchomieniu systemu, utracie zdarzeń, awarii agenta lub celowej aktywności anti-forensic.
+1. **Porównywanie z punktem odniesienia:** przechowuj metadane i kryptograficzne sumy kontrolne (najlepiej `SHA-256` lub lepsze) do późniejszych porównań.
+2. **Powiadomienia w czasie rzeczywistym:** subskrybuj natywne dla systemu operacyjnego zdarzenia dotyczące plików, aby wiedzieć, **który plik uległ zmianie, kiedy i — najlepiej — który proces lub użytkownik go zmienił**.
+3. **Okresowe ponowne skanowanie:** ponownie weryfikuj stan po ponownym uruchomieniu systemu, utracie zdarzeń, awarii agenta lub celowych działaniach antyforensycznych.
 
-W threat hunting FIM jest zwykle bardziej użyteczny, gdy koncentruje się na **ścieżkach o wysokiej wartości**, takich jak:
+Na potrzeby wyszukiwania zagrożeń FIM jest zwykle bardziej przydatny, gdy obejmuje **ścieżki o dużej wartości** , takie jak:
 
 - `/etc`, `/boot`, `/usr/local/bin`, `/usr/local/sbin`
-- unity `systemd`, lokalizacje cron, materiały SSH, moduły PAM, katalogi główne aplikacji webowych
-- lokalizacje utrzymywania dostępu w Windows, pliki binarne usług, pliki zaplanowanych zadań, foldery startowe
-- zapisywalne warstwy kontenerów oraz sekrety/konfiguracja montowane za pomocą bind mountów
+- jednostki `systemd`, lokalizacje zadań cron, materiały SSH, moduły PAM, katalogi główne witryn internetowych
+- lokalizacje utrwalania obecności w systemie Windows, pliki binarne usług, pliki zadań zaplanowanych, foldery autostartu
+- zapisywalne warstwy kontenerów oraz sekrety/konfiguracje montowane przez powiązania
 
-## Backendy czasu rzeczywistego i ślepe punkty
+## <span class="translation-source-anchor" id="real-time-backends--blind-spots"></span>Zaplecza monitorowania w czasie rzeczywistym i martwe pola
 
-### Linux
+### <span class="translation-source-anchor" id="linux"></span>Linuksie
 
-Backend gromadzenia danych ma znaczenie:<sup>[[2]](#references)[[9]](#references)</sup>
+Wybór zaplecza zbierającego dane ma znaczenie:<sup>[[2]](#references)[[9]](#references)</sup>
 
-- **`inotify` / `fsnotify`**: proste i powszechne rozwiązanie, ale limity watchy mogą zostać wyczerpane, a niektóre przypadki brzegowe mogą zostać pominięte.
-- **`auditd` / audit framework**: lepsze rozwiązanie, gdy trzeba ustalić **kto zmienił plik** (login UID, ID procesu i nazwa procesu).
-- **`eBPF` / `kprobes`**: nowsze opcje używane przez nowoczesne stosy FIM w celu wzbogacania zdarzeń i ograniczenia niektórych problemów operacyjnych typowych dla wdrożeń opartych wyłącznie na `inotify`.
+- **`inotify` / `fsnotify`**: łatwe w użyciu i powszechne, ale limity monitorowania mogą się wyczerpać, a niektóre sytuacje brzegowe pozostają niewykryte.
+- **`auditd` / framework audytowy**: lepsze rozwiązanie, gdy trzeba ustalić **kto zmienił plik** (UID logowania, identyfikator procesu i jego nazwę).
+- **`eBPF` / `kprobes`**: nowsze rozwiązania stosowane przez nowoczesne systemy FIM, które wzbogacają zdarzenia i ograniczają część problemów operacyjnych związanych z wdrożeniami opartymi wyłącznie na `inotify`.
 
 Kilka praktycznych pułapek:<sup>[[1]](#references)[[5]](#references)</sup>
 
-- Jeśli program **zastępuje** plik za pomocą `write temp -> rename`, monitorowanie samego pliku może przestać być użyteczne. **Monitoruj katalog nadrzędny**, a nie tylko plik.
-- Collectory oparte na `inotify` mogą pomijać zdarzenia lub działać gorzej w przypadku **ogromnych drzew katalogów**, **aktywności związanej z hard linkami** albo po **usunięciu monitorowanego pliku**.
-- Bardzo duże rekurencyjne zestawy watchy mogą kończyć się niepowodzeniem bez wyraźnego komunikatu, jeśli wartości `fs.inotify.max_user_watches`, `max_user_instances` lub `max_queued_events` są zbyt niskie.
-- W przypadku monitorowania opartego na `inotify` sieciowe systemy plików stanowią ślepy punkt, ponieważ zmiany zdalne nie są raportowane.
+- Jeśli program **zastępuje** plik za pomocą `write temp -> rename`, monitorowanie samego pliku może przestać być przydatne. **Monitoruj katalog nadrzędny**, a nie tylko plik.
+- Kolektory oparte na `inotify` mogą pomijać zdarzenia lub działać gorzej w przypadku **bardzo dużych drzew katalogów**, **operacji na dowiązaniach twardych** albo po **usunięciu monitorowanego pliku**.
+- Bardzo duże rekurencyjne zestawy monitorowanych katalogów mogą po cichu przestać działać, jeśli wartości `fs.inotify.max_user_watches`, `max_user_instances` lub `max_queued_events` są zbyt niskie.
+- W przypadku monitorowania opartego na `inotify` systemy plików w sieci stanowią martwy punkt, ponieważ zmiany zdalne nie są zgłaszane.
 
-Przykład baseline i weryfikacji za pomocą AIDE:<sup>[[4]](#references)</sup>
+Przykładowa konfiguracja bazowa i weryfikacja za pomocą AIDE:<sup>[[4]](#references)</sup>
+
 ```bash
 aide --init
 mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
 aide --check
 ```
-Przykładowa konfiguracja `osquery` FIM skoncentrowana na ścieżkach persystencji atakującego:<sup>[[1]](#references)</sup>
+
+Przykładowa konfiguracja `osquery` FIM ukierunkowana na ścieżki wykorzystywane przez atakujących do utrwalania dostępu:<sup>[[1]](#references)</sup>
+
 ```json
 {
   "schedule": {
@@ -66,68 +69,73 @@ Przykładowa konfiguracja `osquery` FIM skoncentrowana na ścieżkach persystenc
   }
 }
 ```
-Jeśli potrzebujesz **przypisania procesu**, a nie tylko zmian na poziomie ścieżki, preferuj telemetrykę wspieraną przez audit, taką jak `osquery` `process_file_events` lub tryb `whodata` Wazuh.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
 
-#### `io_uring`: telemetryka syscalli to nie FIM
+Jeśli potrzebujesz **przypisania zdarzenia do procesu** , a nie tylko zmian na poziomie ścieżek, wybierz telemetrię opartą na audycie, taką jak `osquery` w `process_file_events` lub tryb `whodata` w Wazuh.<sup>[[1]](#references)[[3]](#references)[[9]](#references)</sup>
 
-Na współczesnym Linuxie obserwowanie `openat(2)`, `write(2)` lub innych punktów wejścia syscalli **nie jest równoważne monitorowaniu wynikowej operacji na filesystemie**. Proof of concept **Curing** z 2025 roku kolejkował żądania dotyczące plików i sieci za pośrednictwem `io_uring`, przez co produkty lub policies podłączone wyłącznie do odpowiadających im wpisów syscalli dla poszczególnych operacji traciły telemetrykę procesu. W tych samych testach komponent FIM ograniczony do ścieżki nadal wykrywał modyfikacje plików, pokazując, że jest to **ślepy punkt wynikający z umiejscowienia hooka**, a nie obejście uprawnień ani sposób na pokonanie każdego backendu FIM.<sup>[[10]](#references)</sup>
+#### <span class="translation-source-anchor" id="io_uring-syscall-telemetry-is-not-fim"></span>`io_uring`: telemetria wywołań systemowych to nie FIM
 
-Podczas walidacji sensora modyfikuj ten sam canary różnymi metodami: zwykłym `write`, `mmap` + `msync`, `truncate`, `sendfile`/`copy_file_range`, atomową podmianą oraz `io_uring`. Sprawdzaj nie tylko, czy wykrywana jest końcowa rozbieżność hasha, ale także czy event zachowuje odpowiedzialny proces, kontener/cgroup, ścieżkę widoczną w namespace, inode oraz parę rename. Brak eventu w czasie rzeczywistym, po którym następuje niezgodność wykryta przez skanowanie okresowe, należy traktować jako **utratę telemetryki**, a nie jako rutynową, niewyjaśnioną zmianę.<sup>[[10]](#references)[[11]](#references)</sup>
+W nowoczesnym systemie Linux monitorowanie `openat(2)`, `write(2)` lub innych punktów wejścia wywołań systemowych **nie jest równoważne monitorowaniu wynikającej z nich operacji na systemie plików**. Proof of concept **Curing** z 2025 r. kolejkował żądania dotyczące plików i sieci za pośrednictwem `io_uring`, przez co produkty lub zasady podpięte wyłącznie do odpowiadających im wpisów wywołań systemowych dla poszczególnych operacji traciły telemetrię procesów. W tych samych testach komponent FIM ograniczony do ścieżki nadal wykrywał modyfikacje plików, co pokazuje, że jest to **martwy punkt wynikający z umiejscowienia punktu przechwytywania**, a nie obejście uprawnień ani sposób na pokonanie każdego zaplecza FIM.<sup>[[10]](#references)</sup>
 
-W przypadku monitorowania opartego na eBPF preferuj typowe kernelowe punkty egzekwowania zamiast listy sond na wejściu syscalli. Na przykład policy dostępu do plików Tetragon używa `security_file_permission` do obsługi zwykłego I/O, `sendfile`, `copy_file_range`, AIO i `io_uring`; osobno obsługuje mapowania pamięci za pomocą `security_mmap_file`, a zmiany rozmiaru za pomocą `security_path_truncate`. Pokazuje to również, dlaczego jeden hook rzadko zapewnia pełne pokrycie.<sup>[[11]](#references)</sup>
+Podczas weryfikacji czujnika modyfikuj ten sam plik kontrolny na kilka sposobów: zwykłym `write`, przez `mmap` + `msync`, `truncate`, `sendfile`/`copy_file_range`, atomową podmianę oraz `io_uring`. Sprawdź nie tylko, czy wykryto końcową zmianę sumy kontrolnej, lecz także, czy zdarzenie zachowuje informacje o odpowiedzialnym procesie, kontenerze/cgroup, ścieżce widocznej w przestrzeni nazw, i-węźle oraz parze nazw przed i po zmianie. Brak zdarzenia w czasie rzeczywistym, po którym skan okresowy wykrywa rozbieżność, należy traktować jako **utratę telemetrii**, a nie jako rutynową, niewyjaśnioną zmianę.<sup>[[10]](#references)[[11]](#references)</sup>
+
+W przypadku monitorowania opartego na eBPF wybieraj typowe punkty egzekwowania w jądrze zamiast listy sond w punktach wejścia wywołań systemowych. Na przykład zasada dostępu do plików w Tetragonie używa `security_file_permission`, aby objąć zwykłe operacje wejścia/wyjścia, `sendfile`, `copy_file_range`, AIO i `io_uring`; osobno obejmuje mapowania pamięci za pomocą `security_mmap_file` oraz zmiany rozmiaru za pomocą `security_path_truncate`. To również pokazuje, dlaczego jeden punkt przechwytywania rzadko zapewnia pełne pokrycie.<sup>[[11]](#references)</sup>
 
 ### Windows
 
-W Windows FIM jest skuteczniejszy, gdy połączysz **change journals** z **telemetryką procesów/plików o wysokiej wartości sygnału**:<sup>[[6]](#references)[[7]](#references)</sup>
+W systemie Windows FIM jest skuteczniejszy, gdy połączysz **dzienniki zmian** z **telemetrią procesów i plików o wysokiej wartości sygnału**:<sup>[[6]](#references)[[7]](#references)</sup>
 
-- **NTFS USN Journal** zapewnia trwały log zmian plików dla każdego woluminu.
-- **Sysmon Event ID 11** jest przydatny do wykrywania tworzenia/nadpisywania plików.
-- **Sysmon Event ID 2** pomaga wykrywać **timestomping**.
-- **Sysmon Event ID 15** jest przydatny do wykrywania **named alternate data streams (ADS)**, takich jak `Zone.Identifier` lub ukryte strumienie payloadów.
+- **Dziennik USN NTFS** zapewnia trwały, obejmujący cały wolumin rejestr zmian plików.
+- **Zdarzenie 11 w Sysmon** jest przydatne do wykrywania tworzenia i nadpisywania plików.
+- **Zdarzenie 2 w Sysmon** pomaga wykrywać **manipulowanie znacznikami czasu**.
+- **Zdarzenie 15 w Sysmon** jest przydatne do wykrywania **nazwanych alternatywnych strumieni danych (ADS)** , takich jak `Zone.Identifier` lub ukryte strumienie ładunku.
 
-Szybkie przykłady triage USN:<sup>[[7]](#references)</sup>
+Przykłady szybkiej analizy wstępnej dziennika USN:<sup>[[7]](#references)</sup>
+
 ```cmd
 fsutil usn queryjournal C:
 fsutil usn readjournal C:
 fsutil usn readdata C:\Windows\Temp\sample.bin
 ```
-W przypadku bardziej zaawansowanych koncepcji anti-forensics dotyczących **timestamp manipulation**, **ADS abuse** i **USN tampering** zobacz [Anti-Forensic Techniques](anti-forensic-techniques.md).
 
-### Kontenery
+Więcej informacji o technikach antyśledczych związanych z **manipulowaniem znacznikami czasu**, **nadużywaniem ADS** i **manipulowaniem dziennikiem USN** znajdziesz w artykule [Techniki antyśledcze](anti-forensic-techniques.md).
 
-Container FIM często pomija rzeczywistą ścieżkę zapisu. W Dockerze `overlay2` system plików kontenera łączy warstwy obrazu tylko do odczytu `lowerdir` z zapisywalną **warstwą górną** (`upperdir`/`diff`), a zapisy do plików obrazu są kopiowane do tej warstwy.<sup>[[8]](#references)</sup> Dlatego:
+### <span class="translation-source-anchor" id="containers"></span>Kontenery
 
-- Monitorowanie wyłącznie ścieżek **wewnątrz** krótkotrwałego kontenera może pominąć zmiany po jego ponownym utworzeniu.
-- Monitorowanie **ścieżki hosta**, która obsługuje zapisywalną warstwę, lub odpowiedniego wolumenu montowanego przez bind mount, jest często bardziej użyteczne.
-- FIM warstw obrazu różni się od FIM systemu plików uruchomionego kontenera.
+FIM kontenerów często nie wykrywa rzeczywistej ścieżki zapisu. W przypadku Dockera `overlay2` system plików kontenera łączy warstwy obrazu tylko do odczytu `lowerdir` z zapisywalną **warstwą górną** (`upperdir`/`diff`), a zapisy do plików obrazu są kopiowane do tej warstwy górnej.<sup>[[8]](#references)</sup> Dlatego:
 
-## Uwagi dotyczące wykrywania z perspektywy atakującego
+- Monitorowanie wyłącznie ścieżek **wewnątrz** krótkotrwałego kontenera może nie wykryć zmian po jego ponownym utworzeniu.
+- Często bardziej przydatne jest monitorowanie **ścieżki na hoście** , na której znajduje się zapisywalna warstwa, albo odpowiedniego woluminu montowanego przez bind mount.
+- FIM warstw obrazu różni się od FIM systemu plików działającego kontenera.
 
-- Śledź **definicje usług** i **harmonogramy zadań** równie dokładnie jak pliki binarne. Atakujący często uzyskują persistence, modyfikując plik jednostki, wpis cron lub XML zadania, zamiast modyfikować `/bin/sshd`.
-- Sam hash zawartości jest niewystarczający. Wiele naruszeń bezpieczeństwa najpierw ujawnia się jako **odchylenia właściciela/trybu/xattr/ACL**.
-- Jeśli podejrzewasz dojrzałą ingerencję, wykonaj oba działania: **FIM w czasie rzeczywistym** dla świeżej aktywności oraz **porównanie z zimną bazą wzorcową** z zaufanego nośnika.
-- Jeśli atakujący uzyskał uprawnienia root lub wykonuje kod w jądrze, traktuj agenta FIM i jego bazę danych jako niezaufane. W miarę możliwości przechowuj logi i bazy wzorcowe zdalnie lub na nośnikach tylko do odczytu.<sup>[[4]](#references)</sup>
+Informacje o porównywaniu migawek podczas dochodzenia znajdziesz w artykule [Analiza modyfikacji kontenerów i obrazów Docker](docker-forensics.md#container-modification).
 
-## Narzędzia
+## <span class="translation-source-anchor" id="attacker-oriented-hunting-notes"></span>Wskazówki dotyczące poszukiwania śladów z perspektywy atakującego
+
+- Śledź **definicje usług** i **harmonogramy zadań** równie uważnie jak pliki binarne. Atakujący często uzyskują trwałość, modyfikując plik jednostki, wpis cron lub plik XML zadania, zamiast łatać `/bin/sshd`.
+- Sam skrót treści nie wystarczy. Wiele naruszeń bezpieczeństwa najpierw ujawnia się jako **zmiana właściciela, trybu, atrybutów rozszerzonych lub listy ACL**.
+- Jeśli podejrzewasz zaawansowane włamanie, zastosuj obie metody: **monitorowanie integralności plików w czasie rzeczywistym** , aby wykrywać nowe działania, oraz **porównanie z bazową wersją offline** z zaufanego nośnika.
+- Jeśli atakujący uzyskał uprawnienia administratora lub możliwość wykonywania kodu w jądrze, nie ufaj agentowi FIM ani jego bazie danych. W miarę możliwości przechowuj dzienniki i bazy odniesienia zdalnie lub na nośnikach tylko do odczytu.<sup>[[4]](#references)</sup>
+
+## <span class="translation-source-anchor" id="tools"></span>Narzędzia
 
 - [AIDE](https://aide.github.io/)
 - [osquery](https://osquery.io/)
-- [Wazuh FIM / Syscheck](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html).<sup>[[3]](#references)</sup>
-- [Elastic Auditbeat File Integrity Module](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
+- [Wazuh — monitorowanie integralności plików / Syscheck](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html).<sup>[[3]](#references)</sup>
+- [Moduł integralności plików Elastic Auditbeat](https://www.elastic.co/docs/reference/beats/auditbeat/auditbeat-module-file_integrity)
 - [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Monitorowanie integralności plików za pomocą osquery](https://osquery.readthedocs.io/en/stable/deployment/file-integrity-monitoring/)
-- [2] [Śledzenie systemu Linux: przypadek użycia monitorowania integralności plików (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)
-- [3] [Monitorowanie integralności plików Wazuh (tryb Syscheck i whodata)](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html)
+- [2] [Śledzenie Linuksa: przypadek użycia monitorowania integralności plików (Elastic)](https://www.elastic.co/blog/tracing-linux-file-integrity-monitoring-use-case)
+- [3] [Monitorowanie integralności plików w Wazuh (Syscheck i tryb whodata)](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html)
 - [4] [Podręcznik AIDE w wersji 0.16.2](https://aide.github.io/doc/)
-- [5] [Strona podręcznika Linux inotify(7)](https://man7.org/linux/man-pages/man7/inotify.7.html)
+- [5] [Strona podręcznika systemu Linux: inotify(7)](https://man7.org/linux/man-pages/man7/inotify.7.html)
 - [6] [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
 - [7] [fsutil usn](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/fsutil-usn)
 - [8] [Sterownik pamięci masowej OverlayFS](https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)
-- [9] [Zaawansowane ustawienia Wazuh FIM](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
-- [10] [Obejścia narzędzi bezpieczeństwa Linux przez rootkit io_uring (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
-- [11] [Dostęp do nazw plików: ścieżki synchroniczne, asynchroniczne, mapowane i obcinania (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
+- [9] [Zaawansowane ustawienia FIM w Wazuh](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/advanced-settings.html)
+- [10] [Rootkit io_uring omija narzędzia zabezpieczeń systemu Linux (ARMO)](https://www.armosec.io/blog/io_uring-rootkit-bypasses-linux-security/)
+- [11] [Dostęp do nazw plików: obsługa ścieżek synchronicznych, asynchronicznych, mapowanych i związanych z obcinaniem (Tetragon)](https://tetragon.io/docs/use-cases/filename-access/)
 
 {{#include ../../banners/hacktricks-training.md}}

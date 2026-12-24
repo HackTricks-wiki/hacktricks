@@ -93,7 +93,7 @@
 
 - [Podstawowa metodyka informatyki śledczej](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Ekstrakcja konfiguracji AdaptixC2 i Ttps](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Monitorowanie bazowe](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Monitorowanie integralności plików (FIM) i konfiguracje bazowe](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Techniki antyforensyczne](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Informatyka śledcza w Dockerze](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Pozyskiwanie i montowanie obrazów](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [Naciśnięcia klawiszy przez USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Analiza plików PCAP z Wi-Fi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Sztuczki z Wiresharkiem](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Analiza logów sieciowych (Zeek i RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Sztuczki dotyczące określonego oprogramowania i typów plików](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Dekompilowanie skompilowanych plików binarnych Pythona (exe, elf) – odzyskiwanie z .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Artefakty przeglądarki](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)

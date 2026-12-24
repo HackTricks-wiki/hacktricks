@@ -13,9 +13,10 @@ Skorzystaj z sekcji **Informatyka śledcza** w nawigacji książki albo wybierz 
 | Obraz pamięci | [Analiza zrzutu pamięci i Volatility](memory-dump-analysis/README.md#volatility) |
 | Mały zrzut awaryjny | [Analiza raportu o awarii w formacie minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Przechwycony ruch sieciowy | [Analiza plików PCAP i ekstrakcja informacji](pcap-inspection/README.md#extract-information) |
-| Logi Zeek | [Analiza logów połączeń i DNS w Zeek](pcap-inspection/README.md#zeek) |
+| Logi Zeek | [Analiza logów połączeń i DNS w Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Ślady w systemie plików Windows, aplikacjach lub rejestrze | [Katalog artefaktów systemu Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Dzienniki zdarzeń systemu Windows (EVTX) | [Lokalizacje dzienników, przeglądarki i analiza zdarzeń](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Zmiany plików lub odchylenia od stanu bazowego | [Monitorowanie integralności plików (FIM) i porównywanie ze stanem bazowym](file-integrity-monitoring.md#baseline) |
 | Odzyskany artefakt aplikacji lub formatu pliku | [Analiza specyficzna dla oprogramowania i typu pliku](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Tworzenie i montowanie obrazu
@@ -109,7 +110,7 @@ Pamiętaj o możliwości zastosowania technik antykryminalistycznych:
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Poszukiwanie zagrożeń
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Monitorowanie integralności plików i wzorce bazowe
 
 
 {{#ref}}
