@@ -93,7 +93,7 @@
 
 - [Βασική μεθοδολογία ψηφιακής εγκληματολογικής ανάλυσης](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Εξαγωγή διαμόρφωσης Adaptixc2 και Ttps](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Παρακολούθηση βασικής γραμμής](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Παρακολούθηση ακεραιότητας αρχείων (FIM) και τιμές αναφοράς](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Αντιδικανικές τεχνικές](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Ψηφιακή εγκληματολογική ανάλυση Docker](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Απόκτηση και προσάρτηση ειδώλου](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [Πληκτρολογήσεις μέσω USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Ανάλυση Pcap Wi-Fi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Κόλπα με το Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Ανάλυση αρχείων καταγραφής δικτύου (Zeek και RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Κόλπα με συγκεκριμένο λογισμικό/τύπους αρχείων](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Απομεταγλώττιση μεταγλωττισμένων δυαδικών αρχείων Python (exe, elf) - Ανάκτηση από .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Ψηφιακά ίχνη περιηγητών](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)
