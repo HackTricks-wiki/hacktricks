@@ -13,9 +13,10 @@ Koristite odeljak **Digitalna forenzika** u navigaciji knjige ili izaberite poč
 | Slika memorije | [Analiza memorijskih ispisa i Volatility](memory-dump-analysis/README.md#volatility) |
 | Mali ispis pada sistema | [Pregled izveštaja o padu sistema u formatu minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Mrežni zapis | [Pregled PCAP zapisa i izdvajanje informacija](pcap-inspection/README.md#extract-information) |
-| Zeek dnevnici | [Analiza Zeek dnevnika veza i DNS-a](pcap-inspection/README.md#zeek) |
+| Zeek dnevnici | [Analiza Zeek dnevnika veza i DNS-a](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Dokazi iz Windows sistema datoteka, aplikacija ili registra | [Katalog Windows artefakata](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows dnevnici događaja (EVTX) | [Lokacije dnevnika, pregledači i analiza događaja](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Promene datoteka ili odstupanje od osnovne vrednosti | [Praćenje integriteta datoteka (FIM) i poređenje sa osnovnom vrednošću](file-integrity-monitoring.md#baseline) |
 | Oporavljeni artefakt aplikacije ili formata datoteke | [Pregled specifičan za softver i tip datoteke](specific-software-file-type-tricks/README.md) |
 
 ## <span class="translation-source-anchor" id="creating-and-mounting-an-image"></span>Прављење и монтирање слике
@@ -109,7 +110,7 @@ pcap-inspection/
 anti-forensic-techniques.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="threat-hunting"></span>Проактивно тражење претњи
+## <span class="translation-source-anchor" id="file-integrity-monitoring-and-baselines"></span>Nadgledanje integriteta datoteka i osnovne vrednosti
 
 
 {{#ref}}
