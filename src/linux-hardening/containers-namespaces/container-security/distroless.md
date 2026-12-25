@@ -24,6 +24,8 @@ Examples of well-known distroless-style image families include:
 - Google's distroless images <sup>[[1]](#references)</sup>
 - Chainguard hardened/minimal images <sup>[[2]](#references)</sup>
 
+Check the exact image tag when reviewing whether a workload has a shell. [Google Distroless debug images](https://github.com/GoogleContainerTools/distroless#debug-images), including `:debug` and `:debug-nonroot` variants, include a BusyBox shell. Keep those variants for troubleshooting and select the corresponding non-debug image for production workloads that are intended to run without a shell.
+
 ## What Distroless Does Not Mean
 
 A distroless container is **not**:
