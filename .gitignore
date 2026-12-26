@@ -19,3 +19,4 @@ searchindex.js
 !scripts/test_translation_seo_urls.py
 !scripts/publish_search_index.py
 !scripts/test_translation_search_index_publish.py
+!scripts/test_translation_http_retries.py
