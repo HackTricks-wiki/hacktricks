@@ -8,7 +8,7 @@
 
 मकसद यह नहीं है कि डिस्ट्रोलेस कोई नया कर्नेल आइसोलेशन प्रिमिटिव है। डिस्ट्रोलेस एक **इमेज डिज़ाइन रणनीति** है। यह बदलती है कि कंटेनर फ़ाइल सिस्टम के **अंदर** क्या उपलब्ध है, न कि कर्नेल कंटेनर को कैसे अलग रखता है। यह अंतर महत्वपूर्ण है, क्योंकि डिस्ट्रोलेस मुख्य रूप से कोड निष्पादन का अधिकार हासिल करने के बाद हमलावर के उपयोग के लिए उपलब्ध चीज़ों को कम करके वातावरण को अधिक सुरक्षित बनाता है। यह नेमस्पेस, seccomp, क्षमताओं, AppArmor, SELinux या किसी अन्य रनटाइम आइसोलेशन तंत्र का विकल्प नहीं है।
 
-## <span class="translation-source-anchor" id="distroless-कयों-मौजूद-है"></span><span class="translation-source-anchor" id="why-distroless-exists"></span>डिस्ट्रोलेस क्यों बना
+## <span class="translation-source-anchor" id="why-distroless-exists"></span>डिस्ट्रोलेस क्यों बना
 
 डिस्ट्रोलेस इमेज का इस्तेमाल मुख्य रूप से इन चीज़ों को कम करने के लिए किया जाता है:
 
@@ -24,7 +24,9 @@
 - Google की डिस्ट्रोलेस इमेज <sup>[[1]](#references)</sup>
 - Chainguard की हार्डन्ड/मिनिमल इमेज <sup>[[2]](#references)</sup>
 
-## <span class="translation-source-anchor" id="distroless-का-कया-मतलब-नहीं-है"></span><span class="translation-source-anchor" id="what-distroless-does-not-mean"></span>डिस्ट्रोलेस का क्या मतलब नहीं है
+वर्कलोड में शेल है या नहीं, इसकी समीक्षा करते समय इमेज टैग की सटीक जाँच करें। [Google Distroless डिबग इमेज](https://github.com/GoogleContainerTools/distroless#debug-images), जिनमें `:debug` और `:debug-nonroot` वेरिएंट शामिल हैं, में BusyBox शेल होता है। समस्या निवारण के लिए उन वेरिएंट को रखें और ऐसे प्रोडक्शन वर्कलोड के लिए उनसे संबंधित नॉन-डिबग इमेज चुनें जिन्हें शेल के बिना चलाने का इरादा है।
+
+## <span class="translation-source-anchor" id="what-distroless-does-not-mean"></span>डिस्ट्रोलेस का क्या मतलब नहीं है
 
 डिस्ट्रोलेस कंटेनर अपने-आप **यह नहीं होता**:
 
@@ -36,7 +38,7 @@
 
 फिर भी `--privileged`, होस्ट नेमस्पेस साझा करने, जोखिमपूर्ण बाइंड माउंट या माउंट किए गए रनटाइम सॉकेट के साथ डिस्टर्लेस इमेज चलाना संभव है। ऐसी स्थिति में इमेज भले ही न्यूनतम हो, कंटेनर फिर भी विनाशकारी रूप से असुरक्षित हो सकता है। डिस्टर्लेस **यूज़रस्पेस हमले की सतह** को बदलता है, **कर्नेल की विश्वास सीमा** को नहीं।
 
-## <span class="translation-source-anchor" id="आम-operational-विशेषताएँ"></span><span class="translation-source-anchor" id="typical-operational-characteristics"></span>सामान्य परिचालन विशेषताएँ
+## <span class="translation-source-anchor" id="typical-operational-characteristics"></span>सामान्य परिचालन विशेषताएँ
 
 जब आप किसी डिस्टर्लेस कंटेनर से समझौता कर लेते हैं, तो आम तौर पर सबसे पहले आपको एहसास होता है कि सामान्य धारणाएँ अब सही नहीं रहतीं। हो सकता है कि वहाँ `sh`, `bash`, `ls`, `id`, `cat` में से कुछ भी न हो, और कभी-कभी ऐसा libc-आधारित परिवेश भी न हो जो आपके सामान्य तरीकों के मुताबिक काम करे। इसका असर हमले और बचाव—दोनों पर पड़ता है, क्योंकि टूलिंग की कमी से डिबगिंग, घटना-प्रतिक्रिया और पोस्ट-एक्सप्लॉइटेशन का तरीका बदल जाता है।
 
@@ -49,7 +51,7 @@
 
 इसी मेल से आम तौर पर लोग “डिस्टर्लेस को हथियार बनाने” की बात करते हैं।
 
-## <span class="translation-source-anchor" id="distroless-और-post-exploitation"></span><span class="translation-source-anchor" id="distroless-and-post-exploitation"></span>डिस्टर्लेस और पोस्ट-एक्सप्लॉइटेशन
+## <span class="translation-source-anchor" id="distroless-and-post-exploitation"></span>डिस्टर्लेस और पोस्ट-एक्सप्लॉइटेशन
 
 डिस्टर्लेस परिवेश में हमले की मुख्य चुनौती हमेशा शुरुआती RCE नहीं होती। अक्सर चुनौती उसके बाद आने वाली चीज़ें होती हैं। अगर एक्सप्लॉइट किए गए वर्कलोड में Python, Node.js, Java या Go जैसे भाषा रनटाइम के ज़रिए कोड निष्पादन मिलता है, तो आप मनमाना लॉजिक चला सकते हैं, लेकिन उन सामान्य शेल-केंद्रित तरीकों से नहीं जो दूसरे Linux लक्ष्यों में आम हैं।
 
@@ -61,7 +63,7 @@
 
 ## <span class="translation-source-anchor" id="abuse"></span>दुरुपयोग
 
-### <span class="translation-source-anchor" id="आपके-पास-पहले-से-मौजूद-runtime-को-enumerate-करें"></span><span class="translation-source-anchor" id="enumerate-the-runtime-you-already-have"></span>पहले से उपलब्ध रनटाइम की जाँच करें
+### <span class="translation-source-anchor" id="enumerate-the-runtime-you-already-have"></span>पहले से उपलब्ध रनटाइम की जाँच करें
 
 कई डिस्टर्लेस कंटेनरों में शेल नहीं होता, लेकिन ऐप्लिकेशन रनटाइम फिर भी मौजूद होता है। अगर लक्ष्य Python सेवा है, तो Python मौजूद है। अगर लक्ष्य Node.js है, तो Node मौजूद है। अक्सर इससे फ़ाइलों की सूची बनाने, पर्यावरण चर पढ़ने, रिवर्स शेल खोलने और कभी भी `/bin/sh` चलाए बिना मेमोरी में निष्पादन की तैयारी करने के लिए पर्याप्त कार्यक्षमता मिल जाती है।
 
@@ -89,7 +91,7 @@ Impact:
 - `/bin/ls` के बिना फ़ाइल सिस्टम की सूची बनाना
 - लिखने योग्य पथों और माउंट किए गए रहस्यों की पहचान
 
-### <span class="translation-source-anchor" id="binsh-के-बिना-interactive-runtime"></span><span class="translation-source-anchor" id="interactive-runtime-without-binsh"></span>`/bin/sh` के बिना इंटरैक्टिव रनटाइम
+### <span class="translation-source-anchor" id="interactive-runtime-without-binsh"></span>`/bin/sh` के बिना इंटरैक्टिव रनटाइम
 
 अगर इमेज में `sh` या `bash` मौजूद नहीं है, तो क्लासिक शेल-आधारित रिवर्स शेल विफल हो जाता है। ऐसी स्थिति में, अनुपस्थित शेल को शुरू करने के बजाय इंस्टॉल किए गए भाषा रनटाइम में एक इंटरैक्टिव सत्र उपलब्ध कराएँ।
 
@@ -144,7 +146,7 @@ while True:
 '
 ```
 
-### <span class="translation-source-anchor" id="पूरा-उदाहरण-no-shell-python-command-loop"></span><span class="translation-source-anchor" id="full-example-no-shell-python-command-loop"></span>पूरा उदाहरण: नो-शेल Python कमांड लूप
+### <span class="translation-source-anchor" id="full-example-no-shell-python-command-loop"></span>पूरा उदाहरण: नो-शेल Python कमांड लूप
 
 अगर इमेज में Python है, लेकिन बिल्कुल शेल नहीं है, तो स्थानीय Python REPL से अब भी फ़ाइल सिस्टम, पर्यावरण और नेटवर्क की जाँच की जा सकती है:
 
@@ -191,7 +193,7 @@ Distroless इमेज का अक्सर इनके साथ उपय�
 
 Python, Node.js या PHP सेवा के लिए, प्रवेश बिंदु कोई एप्लिकेशन बग हो सकता है, जैसे टेम्पलेट इंजेक्शन, प्रोटोटाइप पॉल्यूशन या असुरक्षित मूल्यांकन। यदि इससे प्रक्रिया के भीतर कोड निष्पादन संभव हो जाता है, तो `/proc/self/mem` तकनीक बिना शेल या डिस्क पर निष्पादन योग्य फ़ाइल के लोडर चला सकती है। यह अब भी कंटेनर प्रक्रिया की पहचान के तहत निष्पादन ही है; कंटेनर से बाहर निकलने के लिए रनटाइम या होस्ट सीमा की कोई अलग कमज़ोरी आवश्यक है। ज़रूरी पूर्वापेक्षाओं के लिए [केवल-पढ़ने योग्य/noexec/distroless तकनीकें](../../linux-basics/bypass-linux-restrictions/bypass-fs-protections-read-only-no-exec-distroless/README.md) देखें।
 
-### <span class="translation-source-anchor" id="image-में-पहले-से-मौजूद-binaries"></span><span class="translation-source-anchor" id="existing-binaries-already-in-the-image"></span>इमेज में पहले से मौजूद बाइनरी
+### <span class="translation-source-anchor" id="existing-binaries-already-in-the-image"></span>इमेज में पहले से मौजूद बाइनरी
 
 कुछ distroless इमेज में अब भी ऐसे बाइनरी होते हैं जो संचालन के लिए ज़रूरी हैं और जिनका उपयोग सुरक्षा भंग होने के बाद किया जा सकता है। बार-बार देखा जाने वाला एक उदाहरण `openssl` है, क्योंकि कभी-कभी एप्लिकेशन को क्रिप्टो या TLS-संबंधी कार्यों के लिए इसकी ज़रूरत होती है।
 
@@ -209,7 +211,7 @@ find / -type f \( -name openssl -o -name busybox -o -name wget -o -name curl \) 
 
 दुरुपयोग का सटीक तरीका इस पर निर्भर करता है कि वास्तव में क्या इंस्टॉल है, लेकिन सामान्य विचार यह है कि distroless का मतलब "बिल्कुल भी टूल नहीं" नहीं है; इसका मतलब है "सामान्य डिस्ट्रीब्यूशन इमेज की तुलना में बहुत कम टूल"।
 
-## <span class="translation-source-anchor" id="जांच"></span><span class="translation-source-anchor" id="checks"></span>जाँच
+## <span class="translation-source-anchor" id="checks"></span>जाँच
 
 इन जाँचों का उद्देश्य यह पता लगाना है कि व्यवहार में इमेज सचमुच distroless है या नहीं और पोस्ट-एक्सप्लॉइटेशन के लिए कौन-से रनटाइम या सहायक बाइनरी अब भी उपलब्ध हैं।
 
