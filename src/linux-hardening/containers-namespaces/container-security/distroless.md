@@ -24,6 +24,8 @@ Przykłady znanych rodzin obrazów w stylu distroless:
 - obrazy distroless firmy Google <sup>[[1]](#references)</sup>
 - utwardzone/minimalne obrazy Chainguard <sup>[[2]](#references)</sup>
 
+Sprawdź dokładny tag obrazu, aby ustalić, czy obciążenie ma powłokę. [Obrazy debugowania Google Distroless](https://github.com/GoogleContainerTools/distroless#debug-images), w tym warianty `:debug` i `:debug-nonroot`, zawierają powłokę BusyBox. Zachowaj te warianty na potrzeby rozwiązywania problemów, a w przypadku obciążeń produkcyjnych, które mają działać bez powłoki, wybierz odpowiadający im obraz inny niż debugowania.
+
 ## <span class="translation-source-anchor" id="what-distroless-does-not-mean"></span>Czym Distroless nie jest
 
 Kontener distroless **nie jest**:
@@ -220,7 +222,7 @@ cat /etc/os-release 2>/dev/null                                # Often missing o
 mount | grep -E ' /( |$)|/dev/shm'                             # Check for read-only rootfs and writable tmpfs
 ```
 
-Co jest tu istotne:
+Na co warto zwrócić uwagę:
 
 - Jeśli nie ma powłoki, ale dostępne jest środowisko uruchomieniowe, takie jak Python lub Node, działania po przeprowadzeniu ataku powinny przejść na wykonywanie kodu za pośrednictwem tego środowiska.
 - Jeśli główny system plików jest tylko do odczytu, a `/dev/shm` jest zapisywalny, ale ma ustawioną opcję `noexec`, techniki wykonywania kodu z pamięci stają się znacznie bardziej przydatne.
@@ -228,7 +230,7 @@ Co jest tu istotne:
 
 ## <span class="translation-source-anchor" id="runtime-defaults"></span>Domyślne ustawienia środowiska uruchomieniowego
 
-| Obraz / styl platformy | Stan domyślny | Typowe zachowanie | Częste ręczne osłabianie zabezpieczeń |
+| Obraz / styl platformy | Stan domyślny | Typowe zachowanie | Typowe ręczne osłabianie zabezpieczeń |
 | --- | --- | --- | --- |
 | Obrazy w stylu Google Distroless | Z założenia minimalne środowisko użytkownika | Bez powłoki, menedżera pakietów — tylko zależności aplikacji i środowiska uruchomieniowego | dodawanie warstw do debugowania, powłok sidecar, kopiowanie busyboxa lub narzędzi |
 | Minimalne obrazy Chainguard | Z założenia minimalne środowisko użytkownika | Ograniczony zestaw pakietów, często przeznaczony dla jednego środowiska uruchomieniowego lub usługi | używanie `:latest-dev` lub wariantów debugowania, kopiowanie narzędzi podczas kompilacji |
