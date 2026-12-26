@@ -24,8 +24,6 @@ Parmi les familles d’images distroless bien connues, on trouve :
 - les images distroless de Google <sup>[[1]](#references)</sup>
 - les images minimales et renforcées de Chainguard <sup>[[2]](#references)</sup>
 
-Vérifiez la balise exacte de l’image pour déterminer si une charge de travail dispose d’un shell. Les [images de débogage Google Distroless](https://github.com/GoogleContainerTools/distroless#debug-images), y compris les variantes `:debug` et `:debug-nonroot`, incluent un shell BusyBox. Réservez ces variantes au dépannage et choisissez l’image correspondante sans débogage pour les charges de travail de production conçues pour fonctionner sans shell.
-
 ## <span class="translation-source-anchor" id="what-distroless-does-not-mean"></span>Ce que Distroless ne signifie pas
 
 Un conteneur distroless n’est **pas** :
