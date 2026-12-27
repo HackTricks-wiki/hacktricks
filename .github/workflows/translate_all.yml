@@ -215,9 +215,9 @@ jobs:
               test_translator_directives test_translator_batch test_translator_code_blocks test_translator_tokenizers \
               test_segment_translator \
               test_translation_backlog test_translation_source audit_translation_editions test_translation_editions; do
-            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/$script.py" "$shared_url/$script.py"
+            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 --retry-on-http-error=429,500,502,503,504 -O "$workdir/$script.py" "$shared_url/$script.py"
           done
-          wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/push_branch_with_retry.sh" "$shared_url/push_branch_with_retry.sh"
+          wget -4 -nv --tries=5 --waitretry=2 --timeout=30 --retry-on-http-error=429,500,502,503,504 -O "$workdir/push_branch_with_retry.sh" "$shared_url/push_branch_with_retry.sh"
           cp scripts/translation_matrix.py scripts/seo_postprocess.py "$workdir/"
           python -m unittest discover -s "$workdir" -p 'test_translat*.py'
           PYTHONPATH="$workdir" python -m unittest test_segment_translator.SegmentTranslatorTests.test_legacy_microsoft_net_command_citation \
@@ -244,7 +244,7 @@ jobs:
           workdir=$(mktemp -d)
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SEGMENT_CANARY_REF/scripts"
           for script in segment_canary segment_translator translator translation_backlog translation_quality; do
-            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/$script.py" "$shared_url/$script.py"
+            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 --retry-on-http-error=429,500,502,503,504 -O "$workdir/$script.py" "$shared_url/$script.py"
           done
           cp scripts/translation_matrix.py scripts/seo_postprocess.py "$workdir/"
           PYTHONPATH="$workdir" python "$workdir/segment_canary.py" \
@@ -285,7 +285,7 @@ jobs:
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
           for script in translation_backlog translation_quality audit_translation_editions; do
-            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/$script.py" "$shared_url/$script.py"
+            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 --retry-on-http-error=429,500,502,503,504 -O "$workdir/$script.py" "$shared_url/$script.py"
           done
           cp scripts/translation_matrix.py "$workdir/"
           python "$workdir/audit_translation_editions.py" \
@@ -514,9 +514,9 @@ jobs:
           cp theme/ht_searcher.js /tmp/ht_searcher.js
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           for script in translator segment_translator translation_backlog translation_quality get_and_save_refs compare_and_fix_refs; do
-            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "/tmp/$script.py" "$shared_url/$script.py"
+            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 --retry-on-http-error=429,500,502,503,504 -O "/tmp/$script.py" "$shared_url/$script.py"
           done
-          wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O /tmp/push_branch_with_retry.sh "$shared_url/push_branch_with_retry.sh"
+          wget -4 -nv --tries=5 --waitretry=2 --timeout=30 --retry-on-http-error=429,500,502,503,504 -O /tmp/push_branch_with_retry.sh "$shared_url/push_branch_with_retry.sh"
           cp scripts/mark_unchanged_s3_files.py /tmp/mark_unchanged_s3_files.py
           cp scripts/upload_immutable_images.sh /tmp/upload_immutable_images.sh
           mkdir -p /tmp/immutable-images
