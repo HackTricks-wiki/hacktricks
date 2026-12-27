@@ -1,4 +1,4 @@
-// Run: node --test scripts/test_search.js
+// Run: node --test scripts/test_search.js (requires Python 3; set PYTHON to override)
 // Full generated book indexes: HT_SEARCH_CORPUS=1 node --test scripts/test_search.js
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -7,6 +7,8 @@ const vm = require('node:vm');
 const {test} = require('node:test');
 const {performance} = require('node:perf_hooks');
 const {gzipSync} = require('node:zlib');
+const os = require('node:os');
+const {execFileSync} = require('node:child_process');
 const elasticlunr = require('../theme/elasticlunr.min.js');
 
 const root = path.resolve(__dirname, '..');
@@ -195,6 +197,39 @@ test('compact and legacy rankings agree for every regression query', () => {
   const fixtures = [legacy(documents), legacy(cloudDocuments)];
   const a = install(worker(), fixtures), b = install(worker(), fixtures.map(compact));
   for(const [query] of cases) assert.deepEqual(a(query), b(query), query);
+});
+
+test('published compact index builder preserves legacy rankings and document text', () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'ht-compact-test-'));
+  try {
+    // The JavaScript fixture for 'Constructor' creates NaN term frequencies;
+    // use finite mdBook-like postings in this serialization test. The prototype-name
+    // regression remains covered by the worker tests above.
+    const fixtures = [legacy([...documents.filter(doc => doc.title !== 'Constructor'), {
+      title:"User's guide",
+      body:'Windows path C:\\Users\\Example; café\n日本語 and quoted "text".',
+      url:'guide.html#user-guide'
+    }]), legacy(cloudDocuments)];
+    const produced = fixtures.map((fixture, i) => {
+      const input = path.join(temp, 'searchindex-' + i + '.js');
+      const output = path.join(temp, 'compact-' + i + '.json');
+      const payload = JSON.stringify({index:fixture.json, doc_urls:fixture.urls});
+      // mdBook places the JSON inside a single-quoted JavaScript string.
+      const encoded = payload.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      fs.writeFileSync(input, "window.search = Object.assign(window.search, JSON.parse('" + encoded + "'));", 'utf8');
+      const python = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+      execFileSync(python, [path.join(root, '.github/build_compact_search_index.py'), input, output], {timeout:30000});
+      const data = JSON.parse(fs.readFileSync(output, 'utf8'));
+      assert.deepEqual(data.doc_urls, fixture.urls);
+      assert.deepEqual(data.documents, compact(fixture).data.documents);
+      return {format:'compact', data};
+    });
+    const a = install(worker(), fixtures), b = install(worker(), produced);
+    for(const [query] of [...cases, ['user guide'], ['café']]) assert.deepEqual(b(query), a(query), query);
+    assert.equal(b('user guide')[0]?.title, "User's guide");
+  } finally {
+    fs.rmSync(temp, {recursive:true, force:true});
+  }
 });
 
 test('full names also find acronym-only headings', () => {

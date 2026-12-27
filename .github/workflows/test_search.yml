@@ -6,12 +6,14 @@ on:
       - 'theme/ht_searcher.js'
       - 'theme/elasticlunr.min.js'
       - 'scripts/test_search.js'
+      - '.github/build_compact_search_index.py'
       - '.github/workflows/test_search.yml'
   pull_request:
     paths:
       - 'theme/ht_searcher.js'
       - 'theme/elasticlunr.min.js'
       - 'scripts/test_search.js'
+      - '.github/build_compact_search_index.py'
       - '.github/workflows/test_search.yml'
   workflow_dispatch:
 
