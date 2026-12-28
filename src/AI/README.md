@@ -134,6 +134,10 @@ AI-A2A-Protocol.md
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
+### <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>셀프 호스팅 LLM 추론 보안 강화
+
+온프레미스 배포 제어에 대해서는 [셀프 호스팅 LLM 추론 보안 강화](AI-Self-Hosted-LLM-Inference-Hardening.md)를 참조하세요. 프롬프트 유출, 루트리스 컨테이너, GPU 장치 액세스 및 LSM 격리.
+
 ### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>AI 지원 퍼징 및 자동화된 취약점 탐지
 
 

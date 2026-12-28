@@ -9,7 +9,7 @@ AI 기능을 구축하는 팀은 자체 모델 실행기, 에이전트 빌더, �
 - 프로세스 환경 변수에 저장된 비밀 정보(LLM 제공업체 키, 클라우드 자격 증명)가 유출될 수 있습니다.
 - 일부 API는 **기능의 일부로** 코드를 실행하므로 코드 실행이 가능합니다.
 
-이 페이지에서는 이러한 서비스를 찾는 방법과 각 API 유형에서 무엇을 테스트해야 하는지 설명합니다. 자체 호스팅 추론 서버와 llama.cpp의 `/slots` 유출을 강화하는 방법은 [AI 위험 프레임워크](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening)를 참조하세요. 악성 모델 파일에 대해서는 [AI 모델 RCE](AI-Models-RCE.md)를 참조하세요.
+이 페이지에서는 이러한 서비스를 찾는 방법과 각 유형의 API에서 테스트할 항목을 설명합니다. 자체 호스팅 추론 서버와 llama.cpp `/slots` 정보 유출을 강화하는 방법은 [자체 호스팅 LLM 추론 강화](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints)를 참조하세요. 악성 모델 파일에 대해서는 [AI 모델 RCE](AI-Models-RCE.md)를 참조하세요.
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>지문 식별
 
