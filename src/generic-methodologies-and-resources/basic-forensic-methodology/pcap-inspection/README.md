@@ -11,6 +11,7 @@
 - Εξαγάγετε **πληροφορίες** και αναζητήστε **κακόβουλο λογισμικό** μέσα σε ένα αρχείο pcap στο [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Αναζητήστε **κακόβουλη δραστηριότητα** χρησιμοποιώντας το [**www.virustotal.com**](https://www.virustotal.com) και το [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Πλήρης ανάλυση pcap από το πρόγραμμα περιήγησης στο** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Πλήρης ανάλυση pcap/PCAPNG από το πρόγραμμα περιήγησης με τοπική ανάλυση** στο [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Εξαγωγή πληροφοριών
 
