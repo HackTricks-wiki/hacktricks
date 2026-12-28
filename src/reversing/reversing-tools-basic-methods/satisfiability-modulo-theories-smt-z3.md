@@ -1,10 +1,10 @@
-# In sostanza, questo strumento ci aiuta a trovare valori per variabili che devono soddisfare determinate condizioni, perché calcolarli a mano sarebbe davvero noioso. Possiamo quindi indicare a Z3 le condizioni che le variabili devono soddisfare e lo strumento troverà dei valori (se possibile).
+# <span class="translation-source-anchor" id="very-basically-this-tool-will-help-us-to-find-values-for-variables-that-need-to-satisfy-some-conditions-and-calculating-them-by-hand-will-be-so-annoying-therefore-you-can-indicate-to-z3-the-conditions-the-variables-need-to-satisfy-and-it-will-find-some-values-if-possible"></span>In parole molto semplici, questo strumento ci aiuta a trovare i valori delle variabili che devono soddisfare determinate condizioni, evitando il fastidio di calcolarli a mano. Puoi quindi indicare a Z3 le condizioni che le variabili devono soddisfare e Z3 troverà alcuni valori, se possibile.
 
 {{#include ../../banners/hacktricks-training.md}}
 
-# Operazioni di base
+# <span class="translation-source-anchor" id="basic-operations"></span>Operazioni di base
 
-## Booleani/And/Or/Not
+## Booleans/And/Or/Not
 
 ```python
 # pip3 install z3-solver
@@ -22,7 +22,7 @@ s.check() # If response is "sat" then the model is satisfiable, if "unsat" somet
 print(s.model()) # Print valid values to satisfy the model
 ```
 
-## Interi/Semplifica/Reali
+## Ints/Simplify/Reals
 
 ```python
 from z3 import *
@@ -48,7 +48,7 @@ set_option(precision=30)
 print(solve(r1**2 + r2**2 == 3, r1**3 == 2))
 ```
 
-## Modello di stampa
+## <span class="translation-source-anchor" id="printing-model"></span>Visualizzare il modello
 
 ```python
 from z3 import *
@@ -64,9 +64,9 @@ for d in m.decls():
     print("%s = %s" % (d.name(), m[d]))
 ```
 
-# Aritmetica delle macchine
+# <span class="translation-source-anchor" id="machine-arithmetic"></span>Aritmetica di macchina
 
-Le CPU moderne e i principali linguaggi di programmazione utilizzano l'aritmetica su vettori di bit di dimensione fissa. In Z3Py, l'aritmetica delle macchine è disponibile come Bit-Vectors.
+Le CPU moderne e i linguaggi di programmazione più diffusi usano l’aritmetica su vettori di bit di dimensione fissa. In Z3Py, l’aritmetica di macchina è disponibile tramite i vettori di bit.
 
 ```python
 from z3 import *
@@ -83,9 +83,9 @@ b = BitVecVal(65535, 32)
 print(simplify(a == b)) # This is False
 ```
 
-## Numeri con segno/senza segno
+## <span class="translation-source-anchor" id="signedunsigned-numbers"></span>Numeri con segno/senza segno
 
-Z3 fornisce versioni con segno di alcune operazioni aritmetiche, per le quali è importante stabilire se il bit-vector viene considerato con segno o senza segno. In Z3Py, gli operatori `<`, `<=`, `>`, `>=`, `/`, `%` e `>>` corrispondono alle versioni con segno. Gli operatori corrispondenti senza segno sono `ULT`, `ULE`, `UGT`, `UGE`, `UDiv`, `URem` e `LShR`.<sup>[[1]](#references)</sup>
+Z3 fornisce versioni con segno specifiche delle operazioni aritmetiche, per le quali fa differenza se il vettore di bit è considerato con segno o senza segno. In Z3Py, gli operatori `<`, `<=`, `>`, `>=`, `/`, `%` e `>>` corrispondono alle versioni con segno. I corrispondenti operatori senza segno sono `ULT`, `ULE`, `UGT`, `UGE`, `UDiv`, `URem` e `LShR`.<sup>[[1]](#references)</sup>
 
 ```python
 from z3 import *
@@ -105,11 +105,11 @@ solve(x < 0)
 solve(ULT(x, 0))
 ```
 
-## Funzioni
+## <span class="translation-source-anchor" id="functions"></span>Funzioni
 
-Le funzioni interpretate, come quelle aritmetiche, hanno un'interpretazione standard fissa. Le funzioni e le costanti non interpretate sono massimamente flessibili: ammettono qualsiasi interpretazione compatibile con i vincoli imposti sulla funzione o sulla costante.<sup>[[1]](#references)</sup>
+Le funzioni interpretate, come quelle aritmetiche, hanno un’interpretazione standard fissa. Le funzioni e le costanti non interpretate sono estremamente flessibili: ammettono qualsiasi interpretazione coerente con i vincoli sulla funzione o sulla costante.<sup>[[1]](#references)</sup>
 
-Esempio: applicando `f` due volte a `x` si ottiene di nuovo `x`, mentre applicando `f` una sola volta a `x` si ottiene un risultato diverso da `x`.
+Esempio: `f` applicata due volte a `x` restituisce di nuovo `x`, mentre `f` applicata una sola volta a `x` dà un risultato diverso da `x`.
 
 ```python
 from z3 import *
@@ -130,13 +130,13 @@ s.check()
 print(s.model())
 ```
 
-# Pattern orientati al reversing
+# <span class="translation-source-anchor" id="reversing-oriented-patterns"></span>Schemi di inversione
 
-Se ti serve un’esecuzione simbolica completa su un binario anziché ricostruire manualmente solo pochi controlli, consulta [Angr - Examples](angr/angr-examples.md). In pratica, un workflow molto comune consiste nel recuperare i predicati rilevanti dal decompiler/assembly e ricostruire in Z3 solo i vincoli aritmetici o di memoria interessanti.
+Se ti serve un’esecuzione simbolica completa di un binario, invece di ricostruire manualmente solo alcuni controlli, consulta [Angr - Esempi](angr/angr-examples.md). In pratica, un flusso di lavoro molto comune consiste nel recuperare i predicati pertinenti dal decompilatore o dall’assembly e ricostruire in Z3 solo i vincoli aritmetici o di memoria interessanti.
 
-## Modella prima i dati controllati dall’utente come byte
+## <span class="translation-source-anchor" id="model-user-controlled-data-as-bytes-first"></span>Modellare prima i dati controllati dall’utente come byte
 
-Per il reversing, di solito è meglio iniziare con `BitVec(..., 8)` per ogni byte di input e poi ricostruire le word esattamente come fa il target. In questo modo si preservano wrap-around, bug di signedness, shift, rotate e problemi di byte order.<sup>[[2]](#references)</sup>
+Per il reverse engineering, in genere è meglio partire da `BitVec(..., 8)` per ogni byte di input e poi ricostruire le parole esattamente come fa il programma di destinazione. In questo modo si preservano il riporto ciclico, i problemi di interpretazione con o senza segno, gli shift, le rotazioni e l’ordine dei byte.<sup>[[2]](#references)</sup>
 
 ```python
 from z3 import *
@@ -153,16 +153,16 @@ print(s.check())
 print(hex(s.model().eval(dword).as_long()))
 ```
 
-Helper utili quando si traducono codice assembly o del decompiler:
+Funzioni utili per tradurre codice assembly o del decompilatore:
 
-- `Concat`: ricostruisce valori a 16/32/64 bit a partire da byte
-- `Extract`: confronta word alti/bassi o simula maschere e shift
-- `ZeroExt` / `SignExt`: modella correttamente i bug di estensione con zero/segno
-- `LShR` / `RotateLeft` / `RotateRight`: comuni in crackme, hash e offuscatori
+- `Concat`: ricostruisce valori a 16/32/64 bit a partire dai byte
+- `Extract`: confronta le parole alte/basse o simula maschere e shift
+- `ZeroExt` / `SignExt`: modella correttamente gli errori di estensione con zeri o con segno
+- `LShR` / `RotateLeft` / `RotateRight`: comuni nei crackme, negli hash e negli offuscatori
 
-## Modellare tabelle di memoria/registri con array
+## <span class="translation-source-anchor" id="model-memoryregister-tables-with-arrays"></span>Modellare tabelle di memoria/registri con gli array
 
-Quando un controllo dipende da `buf[i]`, tabelle di lookup o memoria emulata, `Array` può essere più pratico che creare decine di variabili separate.<sup>[[3]](#references)</sup>
+Quando un controllo dipende da `buf[i]`, da tabelle di lookup o da memoria emulata, `Array` può essere una soluzione più pulita che creare decine di variabili separate.<sup>[[3]](#references)</sup>
 
 ```python
 from z3 import *
@@ -181,11 +181,11 @@ s.add(word == 0x4241)
 print(s.check())
 ```
 
-È particolarmente utile quando il binario copia valori in memoria prima di convalidarli, oppure quando vuoi modellare l’effetto di alcune operazioni `mov`/`xor`/`add` senza eseguire l’intero programma.
+È particolarmente utile quando il binario copia valori in memoria prima di convalidarli, oppure quando vuoi modellare l'effetto di alcune operazioni `mov`/`xor`/`add` senza eseguire l'intero programma.
 
-## La risoluzione incrementale è ottima per il triage dei branch
+## <span class="translation-source-anchor" id="incremental-solving-is-great-for-branch-triage"></span>La risoluzione incrementale è ottima per analizzare i rami
 
-Quando hai già estratto i vincoli di base, usa `push()` / `pop()` (o le assunzioni) per testare branch alternativi senza ricostruire ogni volta il solver:<sup>[[3]](#references)</sup>
+Quando hai già estratto i vincoli di base, usa `push()` / `pop()` (o le assunzioni) per testare rami alternativi senza ricreare ogni volta il risolutore:<sup>[[3]](#references)</sup>
 
 ```python
 from z3 import *
@@ -205,11 +205,11 @@ print("branch 2:", s.check())
 s.pop()
 ```
 
-Questo è utile quando si riproducono le condizioni di percorso recuperate da un decompilatore, oppure quando si vuole identificare rapidamente quale confronto rende il modello `unsat`.
+È utile quando riproduci condizioni di percorso ricavate da un decompilatore, oppure quando vuoi individuare rapidamente quale confronto rende il modello `unsat`.
 
-## Ottimizzare per payload più pratici
+## <span class="translation-source-anchor" id="optimize-for-nicer-payloads"></span>Ottimizza per ottenere payload più pratici
 
-Una volta che un modello è soddisfacibile, `Optimize()` può aiutarti a ottenere una soluzione più pratica: per esempio, preferire byte stampabili, minimizzare una componente del checksum o massimizzare una struttura che renda la password recuperata più facile da digitare o copiare.<sup>[[3]](#references)</sup>
+Una volta che un modello è soddisfacibile, `Optimize()` può aiutarti a ottenere una soluzione più utilizzabile: per esempio, preferire byte stampabili, minimizzare una componente del checksum o massimizzare una struttura che renda la password recuperata più facile da digitare o copiare.<sup>[[3]](#references)</sup>
 
 ```python
 from z3 import *
@@ -224,9 +224,9 @@ print(o.check())
 print(bytes(o.model()[c].as_long() for c in key))
 ```
 
-## Stringhe/sequenze per seriali con formati complessi
+## <span class="translation-source-anchor" id="stringssequences-for-format-heavy-serials"></span>Stringhe/sequenze per seriali con formati complessi
 
-Se l'obiettivo verifica principalmente prefissi, suffissi, sottostringhe o strutture simili a regex, i vincoli `String`/`Seq` possono essere più semplici dei bit-vectors byte per byte:<sup>[[3]](#references)</sup>
+Se il target controlla principalmente prefissi, suffissi, sottostringhe o strutture simili a espressioni regolari, i vincoli `String`/`Seq` possono essere più semplici dei vettori di bit, byte per byte:<sup>[[3]](#references)</sup>
 
 ```python
 from z3 import *
@@ -239,11 +239,11 @@ s.add(SuffixOf(StringVal("}"), serial))
 s.add(Contains(serial, StringVal("_")))
 ```
 
-Tuttavia, quando il binario inizia a eseguire operazioni aritmetiche, rotazioni, checksum o cast sui caratteri, di solito è meglio tornare ai bit-vector a 8 bit.
+Tuttavia, quando il binario inizia a eseguire operazioni aritmetiche, rotazioni, checksum o cast sui caratteri, di solito è meglio tornare ai vettori di bit a 8 bit.
 
-# Esempi
+# <span class="translation-source-anchor" id="examples"></span>Esempi
 
-## Risolutore di Sudoku
+## <span class="translation-source-anchor" id="sudoku-solver"></span>Risolutore di Sudoku
 
 ```python
 # 9x9 matrix of integer variables
@@ -295,8 +295,8 @@ else:
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Guida Z3Py con esempi (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
-- [2] [Guida Z3 - Teoria dei vettori di bit (Microsoft z3guide)](https://microsoft.github.io/z3guide/)
-- [3] [Programmare con Z3 (Nikolaj Bjørner, Leonardo de Moura, Lev Nachmanson, Christoph Wintersteiger)](https://theory.stanford.edu/~nikolaj/programmingz3.html)
+- [1] [Guida a Z3Py con esempi (ericpony z3py-tutorial)](https://ericpony.github.io/z3py-tutorial/guide-examples.htm)
+- [2] [Guida a Z3 - Teoria dei vettori di bit (Microsoft z3guide)](https://microsoft.github.io/z3guide/)
+- [3] [Programmare Z3 (Nikolaj Bjørner, Leonardo de Moura, Lev Nachmanson, Christoph Wintersteiger)](https://theory.stanford.edu/~nikolaj/programmingz3.html)
 
 {{#include ../../banners/hacktricks-training.md}}

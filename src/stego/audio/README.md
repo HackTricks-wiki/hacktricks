@@ -1,51 +1,51 @@
-# Steganografia audio
+# <span class="translation-source-anchor" id="audio-steganography"></span>Steganografia audio
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Pattern comuni:
+Schemi comuni:
 
 - Messaggi nello spettrogramma
-- Embedding LSB in WAV
-- Codifica DTMF / toni di chiamata
+- Incorporamento LSB in WAV
+- Codifica DTMF / toni di selezione
 - Payload nei metadati
 
-## Triage rapido
+## <span class="translation-source-anchor" id="quick-triage"></span>Triage rapida
 
-Prima di usare strumenti specializzati:
+Prima di ricorrere a strumenti specializzati:
 
-- Verifica i dettagli del codec e del container e cerca anomalie:
+- Verifica i dettagli del codec e del contenitore, nonché eventuali anomalie:
   - `file audio`
   - `ffmpeg -v info -i audio -f null -`
-- Se l’audio contiene rumore o una struttura tonale, esamina subito uno spettrogramma.
+- Se l’audio contiene suoni simili a rumore o una struttura tonale, esamina subito uno spettrogramma.
 
 ```bash
 ffmpeg -v info -i stego.mp3 -f null -
 ```
 
-## Steganografia dello spettrogramma
+## <span class="translation-source-anchor" id="spectrogram-steganography"></span>Steganografia nello spettrogramma
 
-### Tecnica
+### <span class="translation-source-anchor" id="technique"></span>Tecnica
 
-La steganografia nello spettrogramma nasconde i dati modellando l’energia nel tempo e in frequenza, rendendola visibile in un grafico tempo-frequenza, mentre l’audio può sembrare composto da toni o rumore.<sup>[[3]](#references)</sup>
+La steganografia nello spettrogramma nasconde i dati modellando l’energia nel tempo e in frequenza, in modo che diventi visibile in un grafico tempo-frequenza, mentre l’audio può sembrare composto da toni o rumore.<sup>[[3]](#references)</sup>
 
 ### Sonic Visualiser
 
-Strumento principale per l’ispezione degli spettrogrammi:
+Strumento principale per esaminare gli spettrogrammi:
 
 - [Sonic Visualiser](https://www.sonicvisualiser.org/)<sup>[[3]](#references)</sup>
 
-### Alternative
+### <span class="translation-source-anchor" id="alternatives"></span>Alternative
 
-- Audacity (visualizzazione dello spettrogramma e filtri).<sup>[[6]](#references)</sup>
-- `sox` può generare spettrogrammi dalla CLI:
+- Audacity (vista spettrogramma e filtri).<sup>[[6]](#references)</sup>
+- `sox` può generare spettrogrammi dalla riga di comando:
 
 ```bash
 sox input.wav -n spectrogram -o spectrogram.png
 ```
 
-## Decodifica FSK / modem
+## <span class="translation-source-anchor" id="fsk--modem-decoding"></span>Decodifica FSK / modem
 
-L'audio modulato con frequency-shift keying spesso appare come una successione alternata di toni singoli in uno spettrogramma. Dopo aver stimato approssimativamente la frequenza centrale, lo shift e il baud rate, prova a forza bruta con `minimodem`:<sup>[[1]](#references)</sup>
+L’audio a modulazione FSK appare spesso nello spettrogramma come una successione di singoli toni alternati. Dopo aver stimato approssimativamente la frequenza centrale, la deviazione e il baud rate, prova a forza bruta con `minimodem`:<sup>[[1]](#references)</sup>
 
 ```bash
 # Visualize the band to pick baud/frequency
@@ -58,24 +58,24 @@ minimodem -f noise.wav 1200
 minimodem -f noise.wav 2400
 ```
 
-`minimodem` supporta Bell e altre modalità FSK, oltre a frequenze mark/space personalizzate; consulta le sue opzioni invece di presumere che ogni registrazione possa essere rilevata automaticamente. Prova `--rx-invert`, una modalità baud esplicita o `--samplerate <Hz>` se l'output è distorto.<sup>[[4]](#references)</sup>
+`minimodem` supporta Bell e altre modalità FSK, oltre a frequenze mark/space personalizzate; consulta le opzioni anziché presumere che ogni registrazione possa essere rilevata automaticamente. Prova `--rx-invert`, una modalità baud esplicita oppure `--samplerate <Hz>` se l’output è illeggibile.<sup>[[4]](#references)</sup>
 
-## WAV LSB
+## <span class="translation-source-anchor" id="wav-lsb"></span>LSB in WAV
 
-### Tecnica
+### <span class="translation-source-anchor" id="technique-1"></span>Tecnica
 
-Per il PCM non compresso (WAV), ogni sample è un intero. Modificare i bit meno significativi cambia la forma d'onda in misura minima, quindi gli attaccanti possono nascondere:
+Per il PCM non compresso (WAV), ogni campione è un numero intero. Modificare i bit meno significativi cambia la forma d’onda in modo impercettibile, quindi gli attaccanti possono nascondere:
 
-- 1 bit per sample (o più)
+- 1 bit per campione (o più)
 - Intercalati tra i canali
-- Con uno stride/una permutazione
+- Con un passo o una permutazione
 
-Altre famiglie di tecniche di occultamento audio che potresti incontrare:
+Altre tecniche di occultamento audio che potresti incontrare:
 
-- Phase coding
-- Echo hiding
-- Embedding spread-spectrum
-- Canali laterali a livello di codec (dipendenti dal formato e dallo strumento)
+- Codifica di fase
+- Occultamento tramite eco
+- Incorporamento a spettro espanso
+- Canali laterali del codec (dipendenti dal formato e dagli strumenti)
 
 ### WavSteg
 
@@ -90,11 +90,11 @@ python3 WavSteg.py -r -b 2 -s sound.wav -o out.bin
 
 - Repository ufficiale e release di DeepSound.<sup>[[7]](#references)</sup>
 
-## DTMF / toni di selezione
+## <span class="translation-source-anchor" id="dtmf--dial-tones"></span>DTMF / toni di composizione
 
-### Tecnica
+### <span class="translation-source-anchor" id="technique-2"></span>Tecnica
 
-DTMF rappresenta ogni segnale della tastiera usando una frequenza di un gruppo basso e una di un gruppo alto. Se l’audio sembra contenere toni di tastiera o bip regolari a doppia frequenza, prova subito la decodifica DTMF.<sup>[[5]](#references)</sup>
+Il DTMF rappresenta ogni segnale della tastiera usando una frequenza di un gruppo basso e una di un gruppo alto. Se l’audio ricorda i toni di una tastiera o dei bip regolari a doppia frequenza, prova subito a decodificare il DTMF.<sup>[[5]](#references)</sup>
 
 Decoder online:
 
@@ -103,13 +103,13 @@ Decoder online:
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Flagvent 2025 (Medium) — rosa, Lista dei desideri di Santa, Metadati natalizi, Rumore catturato](https://0xdf.gitlab.io/flagvent2025/medium)
+- [1] [Flagvent 2025 (Medio) — pink, Santa’s Wishlist, Christmas Metadata, Captured Noise](https://0xdf.gitlab.io/flagvent2025/medium)
 - [2] [ragibson/Steganography](https://github.com/ragibson/Steganography#WavSteg)
 - [3] [Sonic Visualiser — documentazione](https://www.sonicvisualiser.org/documentation.html)
-- [4] [kamalmostafa/minimodem — modem FSK da riga di comando](https://github.com/kamalmostafa/minimodem)
-- [5] [Raccomandazione ITU-T Q.23 — caratteristiche tecniche dei telefoni a tastiera](https://www.itu.int/rec/T-REC-Q.23/en)
+- [4] [kamalmostafa/minimodem — modem FSK a riga di comando](https://github.com/kamalmostafa/minimodem)
+- [5] [Raccomandazione ITU-T Q.23 — caratteristiche tecniche degli apparecchi telefonici a tastiera](https://www.itu.int/rec/T-REC-Q.23/en)
 - [6] [Audacity](https://www.audacityteam.org/)
-- [7] [Jpinsoft/DeepSound — repository ufficiale e release](https://github.com/Jpinsoft/DeepSound)
+- [7] [Jpinsoft/DeepSound — repository ufficiale e versioni](https://github.com/Jpinsoft/DeepSound)
 - [8] [`dtmf-detect`](https://unframework.github.io/dtmf-detect/)
 - [9] [ribt/dtmf-decoder](https://github.com/ribt/dtmf-decoder)
 

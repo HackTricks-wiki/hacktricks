@@ -1,693 +1,693 @@
-# Catalogo delle tecniche per l'accesso anonimo a Internet
+# <span class="translation-source-anchor" id="anonymous-internet-access-technique-catalog"></span>Catalogo delle tecniche di accesso anonimo a Internet
 
 {{#include ../banners/hacktricks-training.md}}
 
-Questo è l'inventario canonico dei percorsi di accesso. Copre le **famiglie** di protocolli e operative, non ogni nome di vendor. Nessun percorso Internet garantisce l'anonimato: account, browser, endpoint, tempistiche, pagamenti, control plane cloud e prove fisiche possono compromettere anche un percorso apparentemente perfetto.
+Questo è l’inventario canonico dei percorsi di accesso. Comprende **famiglie** di protocolli e modalità operative, non tutti i nomi dei fornitori. Nessun percorso Internet garantisce l’anonimato: prove relative all’account, al browser, all’endpoint, alla tempistica, ai pagamenti, al piano di controllo cloud e alla presenza fisica possono compromettere anche un percorso apparentemente perfetto.
 
-Ogni voce usa gli stessi campi. “Procedura” indica un'implementazione lecita o un'emulazione in un lab di proprietà. Quando la tecnica reale dipende dal compromettere un router, rubare l'accesso o abusare di un intermediario non consenziente, la riproduzione sostituisce tali sistemi con sistemi di proprietà dell'esercitazione.
+Ogni voce usa gli stessi campi. «Procedura» indica una distribuzione lecita o un’emulazione in un laboratorio di proprietà. Quando la tecnica reale dipende dalla compromissione di un router, dal furto di credenziali di accesso o dall’abuso di un intermediario non consenziente, la riproduzione usa sistemi di proprietà dell’esercitazione.
 
-## Matrice di copertura
+## <span class="translation-source-anchor" id="coverage-matrix"></span>Matrice di copertura
 
 | Famiglia | Cosa vede la destinazione | Proprietà più forte | Velocità | Trattamento |
 |---|---|---|---|---|
-| Shared NAT/CGNAT | indirizzo pubblico condiviso | ambiguità tra abbonati | alta | implementabile |
-| VPN, VPS, proxy SOCKS/HTTP/SSH | indirizzo del relay | rapida separazione dell'indirizzo sorgente | alta | implementabile |
-| Multi-hop/split relay, MASQUE | proxy finale | separazione della conoscenza o tunnel IP completo | alta/moderata | implementabile con relay affidabili |
-| Tor, bridge, onion service | exit o identità onion | percorso multiparte e browser comune | moderata | implementabile |
-| I2P, GNUnet, mixnet | peer/gateway overlay | overlay o resistenza all'analisi temporale | bassa/variabile | specifico per applicazione |
-| OHTTP/ODoH, Private Relay | gateway/egress | partizionamento sorgente/richiesta | alta | solo applicazioni supportate |
-| Wi-Fi pubblico, travel router | indirizzo della sede/tunnel | cambio di posizione/percorso di accesso | alta | richiede autorizzazione |
-| Cellulare/eSIM, satellite | indirizzo carrier/provider | uplink fisico indipendente | alta/variabile | osservato dall'abbonamento/provider |
-| Browser remoto/jump host | workspace remoto | separazione di endpoint ed egress | alta | implementabile |
-| Proxy residenziale/mobile | indirizzo consumer/carrier | aspetto di rete consumer | alta | consenso/provenienza critici |
-| ORB/relay compromesso | indirizzo di un'altra vittima | occultamento dell'origine e reputazione presa in prestito | alta | solo riproduzione in lab di proprietà |
-| CDN/fronting/redirector | indirizzo front della CDN | protezione dell'infrastruttura back-end | alta | richiede approvazione di provider/proprietario |
-| Fast flux/DGA/dead drop | nodo/servizio rotante | resistenza alla scoperta dell'infrastruttura | variabile | solo riproduzione in lab di proprietà |
-| Drop/nearest-neighbor | indirizzo adiacente al target | attraversamento di un confine geografico/di rete | alta | solo lab su siti di proprietà |
-| Store-and-forward/offline | gateway o ricevitore fisico | riduzione del collegamento temporale interattivo | bassa | specifico per applicazione |
-| Pluggable/refraction transport | ingresso Tor o proxy diversion cooperante | raggiungibilità resistente alla censura | variabile | client supportato o lab di ricerca |
-| Gateway IPFS/PIR/remote fetcher | gateway o servizio applicativo | separazione publisher/query/richiesta | variabile | solo applicazioni circoscritte |
-| Anycast/QUIC/MPTCP | broker stabile o più subflow | rendezvous e continuità della sessione | alta | disponibilità, non anonimato |
-| Runner di automazione CI/CD | indirizzo del runner hosted | egress effimero e attribuibile | alta | solo workflow di proprietà |
-| Primo hop locale non-IP | gateway dell'organizzazione | rimozione dello stack Internet dal sensore | bassa | implementazione approvata dal proprietario |
+| NAT condiviso/CGNAT | indirizzo pubblico condiviso | ambiguità tra abbonati | elevata | implementabile |
+| VPN, VPS, proxy SOCKS/HTTP/SSH | indirizzo del relay | rapida separazione dell’indirizzo sorgente | elevata | implementabile |
+| Multi-hop/relay separato, MASQUE | proxy finale | separazione delle informazioni o tunnel con IP completo | high/moderate | implementabile con relay fidati |
+| Tor, bridge, servizio onion | identità di uscita o onion | percorso multi-party e browser comune | moderata | implementabile |
+| I2P, GNUnet, mixnet | peer/gateway overlay | resistenza all’overlay o alle analisi temporali | low/variable | specifico dell’applicazione |
+| OHTTP/ODoH, Relay privato | gateway/egress | partizionamento di origine/richiesta | elevata | solo applicazioni supportate |
+| Wi-Fi pubblico, router da viaggio | indirizzo della sede/del tunnel | cambiamento di posizione/percorso di accesso | elevata | è necessaria l’autorizzazione |
+| rete cellulare/eSIM, satellite | indirizzo dell’operatore/del provider | uplink fisico indipendente | high/variable | l’abbonamento/il provider osserva |
+| browser remoto/host di salto | ambiente di lavoro remoto | separazione tra endpoint e uscita | elevata | distribuibile |
+| Proxy residenziale/mobile | indirizzo del consumatore/operatore | aspetto di rete del consumatore | elevata | consenso/provenienza cruciali |
+| ORB/relay compromesso | indirizzo di un'altra vittima | occultamento dell'origine e reputazione presa in prestito | elevata | riproduzione solo in laboratorio di proprietà |
+| CDN/fronting/redirector | indirizzo CDN/front-end | protegge l'infrastruttura di back-end | elevata | è necessaria l'approvazione del provider/titolare |
+| fast flux/DGA/dead drop | nodo/servizio rotante | resistenza all'individuazione dell'infrastruttura | variabile | riproduzione solo in laboratorio di proprietà |
+| Drop/nearest-neighbor | indirizzo locale adiacente al target | attraversa un confine geografico/di rete | elevata | solo laboratorio su sito di proprietà |
+| Store-and-forward/offline | gateway o ricevitore fisico | riduce il collegamento temporale delle interazioni | basso | specifico dell'applicazione |
+| Trasporto pluggable/a rifrazione | nodo di ingresso Tor o proxy di deviazione cooperante | raggiungibilità resistente alla censura | variabile | client supportato o laboratorio di ricerca |
+| gateway IPFS/PIR/recupero remoto | gateway o servizio applicativo | partizionamento di publisher/query/richieste | variabile | solo applicazione con ambito limitato |
+| Anycast/QUIC/MPTCP | broker stabile o più sottoflussi | continuità di rendezvous e sessione | alto | disponibilità, non anonimato |
+| runner di automazione CI/CD | indirizzo del runner ospitato | uscita tracciabile e temporanea | alto | solo workflow di proprietà |
+| Primo hop locale non IP | gateway dell’organizzazione | rimuove lo stack Internet dal sensore | basso | implementazione approvata dal proprietario |
 
-## NAT condiviso diretto e NAT carrier-grade
+## <span class="translation-source-anchor" id="direct-shared-nat-and-carrier-grade-nat"></span>NAT condiviso diretto e NAT di livello carrier
 
-**Meccanica:** più utenti condividono un indirizzo pubblico; l'access provider associa indirizzi e porte lato abbonato alla tupla pubblica.
+**Meccanismo:** più utenti condividono un unico indirizzo pubblico; il provider di accesso associa gli indirizzi e le porte lato abbonato alla tupla pubblica.
 
-**Vantaggi:** rapido; nessun client speciale; il solo IP lato destinazione può identificare soltanto una casa, una sede o un pool del carrier.
+**Vantaggi:** rapido; non serve un client speciale; il solo IP sul lato destinazione può identificare soltanto un’abitazione, un luogo o un insieme di utenti dello stesso operatore.
 
-**Svantaggi:** il provider può conservare le associazioni abbonato/porta/ora; account e fingerprint restano; altri utenti possono danneggiare la reputazione dell'indirizzo.
+**Svantaggi:** il provider può conservare le associazioni tra abbonato, porta e orario; gli account e le impronte digitali restano; altri utenti possono danneggiare la reputazione dell’indirizzo.
 
-**Procedura:** (1) confermare se l'accesso autorizzato usa NAT/CGNAT; (2) registrare IP pubblico esatto e porta sorgente presso un endpoint di proprietà; (3) mantenere separata l'identità delle applicazioni; (4) non trattare l'indirizzamento condiviso come controllo di privacy; (5) usare un percorso più forte se l'ISP non deve conoscere le destinazioni.
+**Procedura:** (1) verificare se l’accesso autorizzato usa NAT/CGNAT; (2) registrare l’IP pubblico esatto e la porta sorgente su un endpoint di proprietà; (3) mantenere separate le identità applicative; (4) non considerare gli indirizzi condivisi una misura di privacy; (5) usare un percorso più robusto se l’ISP non deve conoscere le destinazioni.
 
-**Rilevamento:** le destinazioni dovrebbero conservare porta sorgente e ora precisa, non solo l'IP. I provider correlano i log di allocazione NAT; gli investigatori uniscono prove relative ad account, dispositivo e browser.
+**Rilevamento:** le destinazioni dovrebbero conservare la porta sorgente e l’orario preciso, non soltanto l’IP. I provider correlano i log di assegnazione NAT; gli investigatori associano le prove relative ad account, dispositivi e browser.
 
-## VPN commerciale
+## <span class="translation-source-anchor" id="commercial-vpn"></span>VPN commerciale
 
-**Meccanica:** una connessione full-tunnel cifrata termina presso la VPN; le destinazioni vedono il suo egress. La VPN può normalmente associare sorgente, tempistiche e destinazioni.
+**Meccanismo:** una connessione cifrata a tunnel completo termina presso la VPN; le destinazioni vedono il suo punto di uscita. Normalmente la VPN può associare origine, orari e destinazioni.
 
-**Vantaggi:** rapida; semplice; protegge dall'osservazione passiva locale; exit stabili o condivisi; utile per l'egress controllato dei red team.
+**Vantaggi:** rapido; semplice; protegge dall’osservazione passiva locale; punti di uscita stabili o condivisi; adatto all’uscita controllata di un red team.
 
-**Svantaggi:** fiducia concentrata; telemetria di fatturazione/login; errori di kill-switch/DNS/IPv6; gli exit condivisi sono spesso bloccati per reputazione.
+**Svantaggi:** fiducia concentrata; telemetria di fatturazione/accesso; errori di kill switch/DNS/IPv6; spesso i punti di uscita condivisi vengono bloccati per motivi di reputazione.
 
-**Procedura:** (1) identificare provider, proprietario, giurisdizione, conservazione dei dati e policy di assessment; (2) installare il client ufficiale firmato; (3) abilitare full tunnel, always-on e comportamento fail-closed; (4) instradare deliberatamente DNS e IPv6; (5) verificare IPv4/IPv6/DNS osservati presso un endpoint di proprietà; (6) arrestare/riconnettere il tunnel e confermare l'assenza di fallback in chiaro.<sup>[[1]](#references)</sup>
+**Procedura:** (1) identificare provider, proprietario, giurisdizione, conservazione dei dati e policy di valutazione; (2) installare il client ufficiale firmato; (3) abilitare il tunnel completo, la connessione sempre attiva e il comportamento fail-closed; (4) instradare deliberatamente DNS e IPv6; (5) verificare IPv4/IPv6/DNS osservati su un endpoint di proprietà; (6) interrompere/riconnettere il tunnel e confermare che non vi sia alcun fallback in chiaro.<sup>[[1]](#references)</sup>
 
-**Rilevamento:** le reti locali vedono un flusso cifrato prolungato verso l'infrastruttura VPN; i provider dispongono dei record di autenticazione/connessione; le destinazioni usano ASN/reputazione insieme a correlazioni di account, TLS/browser e comportamento.
+**Rilevamento:** le reti locali vedono un flusso cifrato prolungato verso l’infrastruttura VPN; i provider dispongono di registri di autenticazione/connessione; le destinazioni usano ASN/reputazione insieme alla correlazione di account, TLS/browser e comportamento.
 
-## Egress VPN self-hosted o VPS noleggiato
+## <span class="translation-source-anchor" id="self-hosted-vpn-or-rented-vps-egress"></span>VPN autogestita o traffico in uscita tramite VPS a noleggio
 
-**Meccanica:** l'operatore controlla un gateway WireGuard/OpenVPN o inoltra il traffico tramite un server noleggiato.
+**Meccanismo:** l’operatore controlla un gateway WireGuard/OpenVPN o inoltra il traffico tramite un server a noleggio.
 
-**Vantaggi:** velocità elevata prevedibile; indirizzo fisso inseribile in allowlist; logging/firewall personalizzati; buon controllo degli incidenti.
+**Vantaggi:** velocità elevata e prevedibile; indirizzo fisso inseribile in allowlist; logging/firewall personalizzati; buon controllo degli incidenti.
 
-**Svantaggi:** anonymity set ridotto; tenant cloud, pagamenti, login sorgente, API e cronologia delle immagini collegano l'operatore; un server nuovo e distintivo è facile da raggruppare.
+**Svantaggi:** insieme di anonimato ridotto; tenant cloud, pagamento, accesso sorgente, API e cronologia delle immagini collegano l’operatore; un nuovo server distintivo è facile da raggruppare.
 
-**Procedura:** (1) creare un project dell'organizzazione dedicato all'engagement; (2) fornire un'immagine supportata e un indirizzo fisso; (3) limitare la gestione ad amministrazione basata su MFA/chiavi; (4) configurare egress full-tunnel e DNS; (5) consentire solo destinazioni circoscritte quando pratico; (6) testare comportamento di leak/failure; (7) conservare i record di audit del controller; (8) distruggere credenziali e risorse al teardown.
+**Procedura:** (1) creare un progetto organizzativo specifico per l’incarico; (2) distribuire un’immagine supportata e un indirizzo fisso; (3) limitare la gestione all’amministrazione tramite MFA/chiavi; (4) configurare il traffico in uscita a tunnel completo e il DNS; (5) consentire solo le destinazioni incluse nell’ambito, ove possibile; (6) verificare il comportamento in caso di perdite/guasti; (7) conservare i registri di audit del controller; (8) eliminare credenziali e risorse al termine dell’incarico.
 
-**Rilevamento:** correlare ASN di hosting, indirizzo visto per la prima volta, fingerprint di certificato/servizio e comportamento di scanning; i proprietari cloud usano log del control plane, console, fatturazione e flussi.
+**Rilevamento:** correlare ASN dell’hosting, indirizzo osservato per la prima volta, impronta del certificato/servizio e comportamento di scansione; i proprietari del cloud utilizzano i log del piano di controllo, della console, della fatturazione e dei flussi.
 
-## Forwarding HTTP CONNECT, SOCKS e SSH
+## <span class="translation-source-anchor" id="http-connect-socks-and-ssh-forwarding"></span>HTTP CONNECT, SOCKS e inoltro SSH
 
-**Meccanica:** un'applicazione chiede a un proxy di aprire un flusso TCP; SOCKS può anche trasportare risoluzione dei nomi e UDP a seconda della versione; SSH inoltra flussi dentro una sessione cifrata.
+**Meccanismo:** un’applicazione chiede a un proxy di aprire un flusso TCP; SOCKS può anche gestire la risoluzione dei nomi e UDP, a seconda della versione; SSH inoltra i flussi all’interno di un’unica sessione crittografata.
 
-**Vantaggi:** leggero; per singola applicazione; rapido; utile per il chaining e per raggiungere reti segmentate.
+**Vantaggi:** leggero; per singola applicazione; veloce; utile per concatenare proxy e raggiungere reti segmentate.
 
-**Svantaggi:** le applicazioni possono aggirarlo; il DNS può fuoriuscire; il proxy vede gli endpoint adiacenti; lo stato del browser resta; gli open proxy possono essere trappole o sistemi compromessi.
+**Svantaggi:** le applicazioni possono aggirarlo; il DNS può trapelare; il proxy vede gli endpoint adiacenti; lo stato del browser rimane; i proxy aperti possono essere trappole o sistemi compromessi.
 
-**Procedura:** (1) implementare il proxy su un host di proprietà; (2) richiedere autenticazione e limitare sorgente/destinazione; (3) configurare un profilo applicativo usa-e-getta; (4) garantire la risoluzione DNS remota quando richiesta; (5) verificare con un endpoint DNS/HTTP di proprietà; (6) bloccare l'egress diretto del workload; (7) ispezionare e ruotare le credenziali del proxy.
+**Procedura:** (1) distribuire il proxy su un host di proprietà; (2) richiedere l’autenticazione e limitare le origini e le destinazioni; (3) configurare un profilo applicativo usa e getta; (4) assicurarsi che la risoluzione DNS remota sia attiva quando necessario; (5) verificare con un endpoint DNS/HTTP di proprietà; (6) bloccare l’uscita diretta del carico di lavoro; (7) controllare e ruotare le credenziali del proxy.
 
-**Rilevamento:** identificare processi capaci di creare tunnel, negoziazioni CONNECT/SOCKS, sessioni SSH lunghe e destinazioni incoerenti con l'applicazione; i log del proxy ricostruiscono i flussi.
+**Rilevamento:** individuare i processi in grado di creare tunnel, la negoziazione CONNECT/SOCKS, le sessioni SSH prolungate e le destinazioni non coerenti con l’applicazione; i log del proxy consentono di ricostruire i flussi.
 
-## Web proxy con riscrittura degli URL ed estensione proxy del browser
+## <span class="translation-source-anchor" id="url-rewriting-web-proxy-and-browser-proxy-extension"></span>Proxy web con riscrittura degli URL ed estensione proxy per browser
 
-**Meccanica:** un sito recupera una destinazione e riscrive link/form attraverso la propria origine, oppure un'estensione dirige le richieste del browser verso un proxy. La destinazione vede il servizio, mentre il servizio può vedere il testo in chiaro dopo la terminazione TLS e iniettare o conservare contenuti.
+**Meccanismo:** un sito web recupera una destinazione e riscrive i link e i moduli attraverso la propria origine, oppure un’estensione indirizza le richieste del browser a un proxy. La destinazione vede il servizio, mentre il servizio può vedere il testo in chiaro dopo la terminazione TLS e iniettare o conservare contenuti.
 
-**Vantaggi:** nessun client a livello di sistema; rapido per la navigazione semplice; funziona dove è impossibile installare una VPN.
+**Vantaggi:** non serve un client a livello di sistema; veloce per la navigazione semplice; funziona quando è impossibile installare una VPN.
 
-**Svantaggi:** il proxy può leggere credenziali/contenuti, riscrivere download e creare fingerprint degli utenti; script/WebSocket/download possono aggirarlo; l'estensione del browser ha privilegi ampi; anonymity set ridotto e blocchi frequenti.
+**Svantaggi:** il proxy può leggere credenziali e contenuti, modificare i download e rilevare l’impronta degli utenti; script/WebSocket/download possono aggirarlo; l’estensione del browser dispone di privilegi estesi; insieme di anonimato ridotto e blocchi frequenti.
 
-**Procedura:** (1) usare esclusivamente un proxy gestito dall'organizzazione per test autorizzati; (2) isolarlo in un browser usa-e-getta senza account personali; (3) vietare l'inserimento di password e i download sensibili; (4) verificare che ogni subresource di una pagina di proprietà venga risolta tramite il proxy; (5) testare comportamento di WebSocket, download e form; (6) rimuovere estensione e profilo dopo l'uso.
+**Procedura:** (1) utilizzare solo un proxy gestito dall’organizzazione per i test autorizzati; (2) isolarlo in un browser usa e getta senza account personali; (3) vietare l’inserimento di password e il download di file sensibili; (4) verificare che ogni sottorisorsa di una pagina di proprietà venga risolta tramite il proxy; (5) testare il comportamento di WebSocket, download e moduli; (6) rimuovere l’estensione/il profilo dopo l’uso.
 
-**Rilevamento:** la destinazione registra il proxy; proxy/DNS aziendali e inventario delle estensioni identificano il servizio; subresource canary con content-security/reporting o di proprietà rivelano bypass diretti; i log del proxy associano la sessione utente ai target.
+**Rilevamento:** la destinazione registra il proxy; l’inventario dei proxy/DNS aziendali e delle estensioni identifica il servizio; i report di sicurezza dei contenuti o le sottorisorse canary di proprietà rivelano gli aggiramenti diretti; i log del proxy associano la sessione utente alle destinazioni.
 
-## Multi-hop proxy o VPN multi-hop del provider
+## <span class="translation-source-anchor" id="multi-hop-proxy-or-provider-multi-hop-vpn"></span>Proxy multi-hop o VPN multi-hop del provider
 
-**Meccanica:** un entry vede la sorgente, mentre uno o più relay di transito la separano da un exit che vede la destinazione.
+**Meccanismo:** un nodo d’ingresso vede la sorgente, mentre uno o più relay intermedi la separano dal nodo d’uscita, che vede la destinazione.
 
-**Vantaggi:** nessun relay ordinario deve conoscere entrambe le estremità; il guasto/sequestro di un nodo rivela meno informazioni; geografia flessibile.
+**Vantaggi:** nessun relay ordinario deve conoscere entrambe le estremità; il guasto o il sequestro di un nodo rivela meno informazioni; geografia flessibile.
 
-**Svantaggi:** amministrazione e log condivisi annullano la separazione; latenza; correlazione temporale; più failure e percorsi DNS; stesso account/pagamento può collegare tutti gli hop.
+**Svantaggi:** amministrazione e log condivisi vanificano la separazione; latenza; correlazione temporale; più possibilità di guasti e percorsi DNS; lo stesso account o metodo di pagamento può collegare tutti i nodi.
 
-**Procedura:** (1) definire quale osservatore viene rimosso da ogni hop; (2) usare relay di proprietà/approvati e amministrati indipendentemente quando la separazione è importante; (3) imporre accesso solo-entry dal workload; (4) garantire che ogni relay possa raggiungere solo l'hop successivo; (5) verificare i log a ogni livello; (6) arrestare ogni hop e confermare il comportamento fail-closed. Riprodurre con [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain).
+**Procedura:** (1) definire quale osservatore viene escluso da ciascun nodo; (2) utilizzare relay di proprietà o approvati e amministrati in modo indipendente quando la separazione è importante; (3) imporre l’accesso solo tramite il nodo d’ingresso dal carico di lavoro; (4) assicurarsi che ogni relay possa raggiungere solo il nodo successivo; (5) verificare i log a ogni livello; (6) arrestare ciascun nodo e confermare il comportamento fail-closed. Riprodurre con [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain).
 
-**Rilevamento:** correlare tempistiche/volumi NetFlow adiacenti, handshake proxy ripetuti e infrastruttura comune del controller; non dedurre la geografia dell'operatore dall'exit.
+**Rilevamento:** correlare temporizzazione e volume dei flussi NetFlow adiacenti, handshake ripetuti del proxy e infrastruttura di controllo comune; non dedurre la posizione geografica dell’operatore da quella del nodo d’uscita.
 
-## Relay applicativo a conoscenza divisa e OHTTP
+## <span class="translation-source-anchor" id="split-knowledge-application-relay-and-ohttp"></span>Relay applicativo a conoscenza separata e OHTTP
 
-**Meccanica:** il client cifra un messaggio HTTP stateless verso un gateway e lo invia tramite un relay. Il relay vede l'IP del client ma non la richiesta; il gateway vede la richiesta ma normalmente solo l'IP del relay.
+**Meccanismo:** il client cifra un messaggio HTTP senza stato e lo invia a un gateway tramite un relay. Il relay vede l’IP del client, ma non la richiesta; il gateway vede la richiesta, ma normalmente solo l’IP del relay.
 
-**Vantaggi:** separazione della privacy forte e verificabile per richieste supportate; overhead inferiore rispetto alle reti di anonimato generiche.
+**Vantaggi:** compartimentazione della privacy solida e verificabile per le richieste supportate; costi inferiori rispetto alle reti di anonimato generiche.
 
-**Svantaggi:** non consente browsing arbitrario; cookie/autenticazione possono ricollegare; collusione relay/gateway e analisi del traffico restano possibili; l'applicazione deve implementarlo.
+**Svantaggi:** non consente la navigazione arbitraria; cookie e autenticazione possono permettere di ricollegare le richieste; restano possibili la collusione tra relay e gateway e l’analisi del traffico; l’applicazione deve implementarlo.
 
-**Procedura:** (1) selezionare un'applicazione che supporti esplicitamente RFC 9458; (2) verificare le chiavi del gateway tramite il percorso di configurazione ufficiale; (3) evitare campi stabili per utente; (4) inviare soltanto la richiesta stateless supportata; (5) confrontare i log di relay, gateway e target; (6) testare rotazione delle chiavi/failure senza fallback diretto.<sup>[[2]](#references)</sup>
+**Procedura:** (1) selezionare un’applicazione che supporti esplicitamente RFC 9458; (2) verificare le chiavi del gateway tramite il percorso di configurazione ufficiale; (3) evitare campi stabili specifici dell’utente; (4) inviare solo la richiesta senza stato supportata; (5) confrontare i log del relay, del gateway e del destinatario; (6) verificare la rotazione delle chiavi e il comportamento in caso di errore senza ricorrere a una connessione diretta.<sup>[[2]](#references)</sup>
 
-**Rilevamento:** gli endpoint espongono il processo iniziale e il relay OHTTP; i gateway rilevano traffico malformato/riprodotto; tempistiche e campi payload/account stabili possono correlare le richieste.
+**Rilevamento:** gli endpoint aziendali mostrano il processo che avvia la richiesta e il relay OHTTP; i gateway rilevano il traffico malformato o riprodotto; i tempi e i campi stabili del payload o dell’account possono consentire di correlare le richieste.
 
-## MASQUE CONNECT-UDP/CONNECT-IP e proxy HTTP per la privacy
+## <span class="translation-source-anchor" id="masque-connect-udpconnect-ip-and-http-privacy-proxies"></span>MASQUE CONNECT-UDP/CONNECT-IP e proxy HTTP per la privacy
 
-**Meccanica:** HTTP Extended CONNECT su TLS/QUIC trasporta pacchetti UDP o IP attraverso un proxy. Può implementare un tunnel moderno simile a una VPN e confondere il trasporto con HTTP/3, ma il proxy resta un osservatore.<sup>[[3]](#references)</sup>
+**Meccanismo:** HTTP Extended CONNECT su TLS/QUIC trasporta pacchetti UDP o IP attraverso un proxy. Può realizzare un tunnel moderno simile a una VPN e integrare il trasporto con HTTP/3, ma il proxy continua a poter osservare il traffico.<sup>[[3]](#references)</sup>
 
-**Vantaggi:** multiplexing/roaming efficienti; supporto UDP o IP completo; implementazione tramite infrastruttura HTTP moderna.
+**Vantaggi:** multiplexing e roaming efficienti; supporto per UDP o IP completo; implementazione tramite infrastrutture HTTP moderne.
 
-**Svantaggi:** non è una rete di anonimato; proxy/account vedono sorgente e destinazioni; fingerprint QUIC/HTTP e percorsi noti sono visibili a endpoint/provider.
+**Svantaggi:** non è una rete di anonimato; il proxy e l’account vedono la sorgente e le destinazioni; le impronte digitali QUIC/HTTP e i percorsi noti sono visibili agli endpoint e ai provider.
 
-**Procedura:** (1) usare un client/servizio che documenti il supporto a RFC 9298/9484; (2) autenticare certificato/configurazione del proxy; (3) definire i percorsi target consentiti; (4) abilitare DNS cifrato nel percorso; (5) verificare UDP, TCP, IPv6 e failover contro endpoint di proprietà; (6) ispezionare log di richieste e flussi del proxy.
+**Procedura:** (1) usare un client o servizio che documenti il supporto per RFC 9298/9484; (2) autenticare il certificato e la configurazione del proxy; (3) definire le rotte di destinazione consentite; (4) abilitare il DNS cifrato all’interno del percorso; (5) verificare UDP, TCP, IPv6 e il failover con endpoint di propria gestione; (6) esaminare i log delle richieste e dei flussi del proxy.
 
-**Rilevamento:** gli endpoint vedono il processo client e l'interfaccia virtuale; le reti possono classificare QUIC/TLS prolungato verso un proxy; i log del proxy espongono target/percorso CONNECT e route assegnate.
+**Rilevamento:** gli endpoint vedono il processo client e l’interfaccia virtuale; le reti possono classificare il traffico QUIC/TLS prolungato diretto a un proxy; i log del proxy mostrano la destinazione e il percorso CONNECT, oltre alle rotte assegnate.
 
 ## Tor Browser
 
-**Meccanica:** Tor seleziona relay guard, middle ed exit; la cifratura a strati limita ciò che ogni relay può vedere. Tor Browser aggiunge un browser standardizzato pensato per resistere al fingerprinting.
+**Meccanismo:** Tor seleziona relay di ingresso, intermedi e di uscita; la cifratura a strati limita ciò che ciascun relay può vedere. Tor Browser aggiunge un browser standardizzato, progettato per contrastare il fingerprinting.
 
-**Vantaggi:** ampio anonymity set pubblico; nessun relay ordinario conosce entrambe le estremità; unlinkability verso la destinazione senza gestire server.
+**Vantaggi:** ampio insieme pubblico di utenti anonimi; nessun normale relay conosce entrambi gli estremi; impossibilità di collegare l’identità alla destinazione senza gestire server.
 
-**Svantaggi:** più lento; principalmente TCP; reputazione/blocchi degli exit; login e divulgazioni identificano l'utente; resta possibile la correlazione temporale a bassa latenza.
+**Svantaggi:** più lento; incentrato su TCP; reputazione e blocchi dei nodi di uscita; gli accessi agli account e le informazioni divulgate identificano l’utente; resta possibile la correlazione temporale a bassa latenza.
 
-**Procedura:** (1) scaricare e verificare Tor Browser dal progetto; (2) mantenere le impostazioni predefinite ed evitare estensioni; (3) scegliere un livello di sicurezza appropriato; (4) creare identità/sessione separata; (5) evitare account identificativi e documenti attivi esterni; (6) usare HTTPS o onion service autenticati; (7) verificare l'exit solo con un endpoint di proprietà.<sup>[[4]](#references)</sup>
+**Procedura:** (1) scaricare Tor Browser dal sito del progetto e verificarne l’integrità; (2) mantenere le impostazioni predefinite ed evitare le estensioni; (3) scegliere un livello di sicurezza adeguato; (4) creare un’identità o sessione separata; (5) evitare account identificativi e documenti attivi esterni; (6) usare HTTPS o servizi onion autenticati; (7) verificare il nodo di uscita solo con un endpoint di propria gestione.<sup>[[4]](#references)</sup>
 
-**Rilevamento:** le reti locali possono identificare il traffico verso guard noti se non si usa un bridge/transport; le destinazioni vedono gli exit e il comportamento di Tor Browser; gli osservatori end-to-end correlano tempistiche/volumi.
+**Rilevamento:** le reti locali possono identificare il traffico diretto ai nodi di ingresso noti, a meno che non si usi un bridge o un trasporto; le destinazioni vedono i nodi di uscita e il comportamento di Tor Browser; gli osservatori alle due estremità possono correlare tempi e volumi.
 
-## Tor bridge e pluggable transport
+## <span class="translation-source-anchor" id="tor-bridges-and-pluggable-transports"></span>Bridge Tor e trasporti collegabili
 
-**Meccanica:** un bridge non pubblico sostituisce il guard pubblico; obfs4, Snowflake o WebTunnel modificano il trasporto del primo hop per resistere a blocchi/probing semplici.
+**Meccanismo:** un bridge non pubblico sostituisce il nodo di ingresso pubblico; obfs4, Snowflake o WebTunnel modificano il trasporto del primo hop per contrastare i blocchi e le verifiche più semplici.
 
-**Vantaggi:** aggira la censura e nasconde destinazioni verso relay pubblici evidenti; conserva il circuito Tor dopo l'ingresso.
+**Vantaggi:** aggira la censura e nasconde le destinazioni dei relay pubblici più facilmente riconoscibili; mantiene il circuito Tor dopo l’ingresso.
 
-**Svantaggi:** pattern di trasporto/scoperta del bridge restano possibili; prestazioni variabili; non protegge da account o timing globale.
+**Svantaggi:** è comunque possibile identificare gli schemi di trasporto o scoprire i bridge; prestazioni variabili; non offre maggiore protezione contro account o analisi temporali globali.
 
-**Procedura:** (1) provare prima Tor diretto; (2) nelle impostazioni Connection di Tor Browser selezionare un transport supportato integrato o richiedere un bridge ufficiale; (3) non usare binari/liste casuali; (4) connettersi ed eseguire un test innocuo; (5) testare riconnessione e orologio; (6) mantenere standard tutte le altre impostazioni del browser.<sup>[[5]](#references)</sup>
+**Procedura:** (1) provare prima Tor direttamente; (2) nelle impostazioni di connessione di Tor Browser, selezionare un trasporto supportato integrato oppure richiedere un bridge ufficiale; (3) non usare binari o elenchi casuali; (4) connettersi ed eseguire un test innocuo; (5) verificare la riconnessione e l’orologio; (6) mantenere standard tutte le altre impostazioni del browser.<sup>[[5]](#references)</sup>
 
-**Rilevamento:** i censori usano scoperta della destinazione, classificazione di protocollo/flusso e probing attivo; i defender devono distinguere l'uso di circumvention dal compromesso e basarsi su processo/contesto dell'endpoint.
+**Rilevamento:** i censori usano l'individuazione delle destinazioni, la classificazione dei protocolli/flussi e il probing attivo; i difensori dovrebbero distinguere l'uso per aggirare le restrizioni da una compromissione e basarsi sul processo e sul contesto dell'endpoint.
 
-## VPN prima di Tor e Tor prima della VPN
+## <span class="translation-source-anchor" id="vpn-before-tor-and-tor-before-vpn"></span>VPN prima di Tor e Tor prima della VPN
 
-**Meccanica:** VPN-before-Tor nasconde l'uso diretto di Tor all'ISP di accesso ma espone la sorgente alla VPN. Tor-before-VPN fornisce alla VPN traffico post-Tor e spesso un'identità stabile di cliente/tunnel.
+**Meccanismi:** usare una VPN prima di Tor nasconde l'uso diretto di Tor al provider di accesso, ma espone la sorgente alla VPN. Usare Tor prima della VPN fornisce alla VPN il traffico successivo a Tor e spesso un'identità cliente/tunnel stabile.
 
-**Vantaggi:** rimuove uno specifico osservatore se progettato correttamente; può raggiungere reti che bloccano uno dei livelli.
+**Vantaggi:** rimuove un osservatore specifico se progettato correttamente; può raggiungere reti che bloccano uno dei livelli.
 
-**Svantaggi:** complessità, fingerprint insolito, leak, anonymity set ridotto e falsa sicurezza; Tor Project considera queste combinazioni avanzate.<sup>[[6]](#references)</sup>
+**Svantaggi:** complessità, impronta digitale insolita, fughe di dati, insieme di anonimato ridotto e falsa sicurezza; Tor Project considera queste combinazioni tecniche avanzate.<sup>[[6]](#references)</sup>
 
-**Procedura:** (1) scrivere quale osservatore viene rimosso e quale nuovo osservatore viene introdotto; (2) usare un ambiente usa-e-getta; (3) stabilire soltanto il percorso esterno previsto; (4) imporre route tramite firewall; (5) verificare DNS/IPv4/IPv6 e l'ordine di ogni failure; (6) confrontare la visibilità dei due provider; (7) abbandonare lo stack se non offre un vantaggio misurabile.
+**Procedura:** (1) annotare quale osservatore viene rimosso e quale viene introdotto; (2) usare un ambiente usa e getta; (3) stabilire solo il percorso esterno previsto; (4) applicare le route del firewall; (5) verificare DNS/IPv4/IPv6 e l'ordine di ogni possibile guasto; (6) confrontare ciò che è visibile ai due provider; (7) abbandonare la catena se non offre vantaggi misurabili.
 
-**Rilevamento:** osservatori locali/VPN/Tor vedono livelli adiacenti differenti; il timing resta end-to-end; fingerprint di tunnel annidati e account provider possono collegare le sessioni.
+**Rilevamento:** gli osservatori locali, VPN e Tor vedono livelli adiacenti diversi; la correlazione temporale resta possibile da un'estremità all'altra; impronte digitali insolite di tunnel annidati e account dei provider possono collegare le sessioni.
 
-## Onion service
+## <span class="translation-source-anchor" id="onion-service"></span>Servizio onion
 
-**Meccanica:** client e servizio costruiscono entrambi circuiti Tor verso un rendezvous, nascondendo l'IP del servizio ed evitando un exit.
+**Meccanismi:** sia il client sia il servizio creano circuiti Tor verso un punto di rendezvous, nascondendo l'IP del servizio ed evitando un nodo di uscita.
 
-**Vantaggi:** protezione di origine e posizione del servizio; autenticazione onion end-to-end; nessuna porta inbound pubblica; autorizzazione client opzionale.
+**Vantaggi:** protezione della posizione della sorgente e del servizio; autenticazione onion end-to-end; nessuna porta in ingresso pubblica; autorizzazione client facoltativa.
 
-**Svantaggi:** leak dell'origine tramite update/analytics/errori; la chiave onion è critica; identità applicativa, timing e compromissione dell'host restano.
+**Svantaggi:** aggiornamenti, analisi e messaggi di errore possono rivelare l'origine; la chiave onion è fondamentale; restano esposti l'identità e i tempi dell'applicazione, nonché la compromissione dell'host.
 
-**Procedura:** (1) isolare l'applicazione e associarla solo a loopback/socket; (2) installare Tor supportato; (3) configurare un onion service v3 seguendo le istruzioni ufficiali; (4) proteggere/backup della chiave solo se serve un'identità stabile; (5) aggiungere autorizzazione client per uso chiuso; (6) rimuovere fetch di terze parti; (7) verificare esternamente che l'origine non sia raggiungibile.<sup>[[7]](#references)</sup>
+**Procedura:** (1) isolare l'applicazione e associarla solo al loopback/socket; (2) installare una versione supportata di Tor; (3) configurare un servizio onion v3 seguendo le istruzioni ufficiali; (4) proteggere ed eseguire il backup della chiave solo se serve un'identità stabile; (5) aggiungere l'autorizzazione client per l'uso privato; (6) rimuovere le richieste a risorse di terze parti; (7) verificare dall'esterno che l'origine non sia raggiungibile.<sup>[[7]](#references)</sup>
 
-**Rilevamento:** i defender dell'host/rete trovano processo/configurazione Tor e circuiti outbound; errori applicativi, DNS, certificati o risorse di terze parti possono esporre l'origine.
+**Rilevamento:** i difensori di host e rete possono rilevare il processo e la configurazione di Tor, nonché i circuiti in uscita; errori dell'applicazione, DNS, certificati o risorse di terze parti possono rivelare l'origine.
 
-## Servizi interni I2P
+## <span class="translation-source-anchor" id="i2p-internal-services"></span>Servizi interni I2P
 
-**Meccanica:** I2P usa tunnel inbound/outbound unidirezionali separati per destinazioni interne all'overlay; gli outproxy verso Internet pubblico aggiungono un punto di fiducia.
+**Meccanismi:** I2P usa tunnel unidirezionali separati, in entrata e in uscita, per le destinazioni all'interno della rete overlay; i proxy di uscita verso Internet pubblica introducono un punto di fiducia.
 
-**Vantaggi:** publishing interno decentralizzato; nessuna dipendenza da un exit ufficiale; percorsi inbound/outbound separati.
+**Vantaggi:** pubblicazione decentralizzata di contenuti interni; nessuna dipendenza da nodi di uscita ufficiali; percorsi separati in entrata e in uscita.
 
-**Svantaggi:** non sostituisce il web generale; ecosistema più piccolo; comportamento dei peer di lunga durata; l'outproxy può osservare il browsing pubblico.
+**Svantaggi:** non sostituisce il web in generale; ecosistema più ristretto; comportamento dei peer di lunga durata; un proxy di uscita può osservare la navigazione pubblica.
 
-**Procedura:** (1) installare dalla fonte ufficiale; (2) usare un contesto dedicato; (3) consentire stabilizzazione dell'integrazione/banda; (4) accedere a un servizio nativo I2P di proprietà; (5) evitare outproxy salvo necessità esplicita; (6) verificare che lo shutdown non produca fallback diretto; (7) ispezionare log locali di peer e servizio.<sup>[[8]](#references)</sup>
+**Procedura:** (1) installare dalla fonte ufficiale; (2) usare un contesto dedicato; (3) attendere il completamento dell'integrazione e la stabilizzazione della banda; (4) accedere a un servizio nativo I2P di cui si è proprietari; (5) evitare i proxy di uscita, salvo esplicita necessità; (6) verificare che, all'arresto, non si attivi una connessione diretta alternativa; (7) esaminare i log locali dei peer e dei servizi.<sup>[[8]](#references)</sup>
 
-**Rilevamento:** le reti locali vedono traffico peer di lunga durata e bootstrap; gli endpoint espongono processi router/applicazione; gli outproxy registrano gli exit.
+**Rilevamento:** le reti locali vedono traffico dei peer di lunga durata e il comportamento di bootstrap; gli endpoint rivelano i processi del router e dell'applicazione; i proxy di uscita registrano le connessioni in uscita.
 
-## Mixnet
+## <span class="translation-source-anchor" id="mixnets"></span>Mixnet
 
-**Meccanica:** pacchetti di dimensione fissa, batching, ritardi, riordinamento e cover traffic riducono la correlazione temporale; i gateway collegano le applicazioni.
+**Meccanismi:** pacchetti di dimensioni fisse, trasmissione in batch, ritardi, riordino e traffico di copertura riducono la correlazione temporale; i gateway collegano le applicazioni.
 
-**Vantaggi:** maggiore resistenza all'analisi temporale rispetto ai proxy a bassa latenza; utile per messaggi/transazioni asincroni.
+**Pro:** migliore resistenza all’analisi temporale rispetto ai proxy a bassa latenza; utile per messaggi/transazioni asincroni.
 
-**Svantaggi:** latenza, overhead di banda, deployment più limitato e vincoli applicativi; metadata di gateway/account possono persistere.
+**Contro:** latenza, sovraccarico di banda, minore diffusione e limiti applicativi; i metadati di gateway/account possono persistere.
 
-**Procedura:** (1) selezionare un client mantenuto e un'applicazione supportata; (2) leggere il threat model effettivo; (3) installare in un compartimento separato; (4) inviare dati innocui a un endpoint di proprietà; (5) misurare latenza/affidabilità e percorso di risposta; (6) testare il failure del gateway; (7) non disabilitare mai ritardi/cover traffic solo per aumentare la velocità.<sup>[[9]](#references)</sup>
+**Procedura:** (1) selezionare un client aggiornato e un’applicazione supportata; (2) leggere il modello di minaccia effettivo; (3) installare in un compartimento separato; (4) inviare dati innocui a un endpoint di propria gestione; (5) misurare latenza/affidabilità e percorso di risposta; (6) testare il guasto del gateway; (7) non disabilitare mai ritardi/traffico di copertura solo per aumentare la velocità.<sup>[[9]](#references)</sup>
 
-**Rilevamento:** gli endpoint identificano il client; le reti di accesso possono classificare gateway/cadenza dei pacchetti; gateway ed exit osservano i ruoli adiacenti, mentre una correlazione più ampia richiede finestre statistiche più lunghe.
+**Rilevamento:** gli endpoint identificano il client; le reti di accesso possono classificare gateway e cadenza dei pacchetti; gateway e nodi di uscita osservano ruoli adiacenti, mentre una correlazione più ampia richiede finestre statistiche più lunghe.
 
-## File sharing anonimo GNUnet
+## <span class="translation-source-anchor" id="gnunet-anonymous-file-sharing"></span>Condivisione anonima di file GNUnet
 
-**Meccanica:** GNUnet può instradare richieste di pubblicazione/ricerca/download attraverso peer e aggiungere cover traffic in base al livello di anonimato. La documentazione avverte che il livello predefinito 1 non richiede cover traffic e che una forte analisi del traffico può identificare l'origine.<sup>[[10]](#references)</sup>
+**Meccanismi:** GNUnet può instradare le richieste di pubblicazione/ricerca/download tramite peer e aggiungere traffico di copertura in base al livello di anonimato. La sua documentazione avverte che il livello predefinito 1 non richiede traffico di copertura e che un’analisi del traffico sofisticata può identificare l’origine.<sup>[[10]](#references)</sup>
 
-**Vantaggi:** condivisione decentralizzata, anonima e nativa dell'applicazione; requisito di cover traffic configurabile.
+**Pro:** condivisione decentralizzata e anonima integrata nell’applicazione; requisito di traffico di copertura regolabile.
 
-**Svantaggi:** non è normale accesso web anonimo; costi di prestazioni/storage; limiti dei peer e dell'analisi del traffico; la documentazione GNUnet VPN afferma che il suo overlay IP non fornisce buon anonimato.
+**Contro:** non consente la normale navigazione web anonima; costi in termini di prestazioni/spazio di archiviazione; limiti dei peer e dell’analisi del traffico; la documentazione della VPN GNUnet afferma che il suo overlay IP non garantisce un buon anonimato.
 
-**Procedura:** (1) installare una build ufficiale mantenuta; (2) isolare un peer di test; (3) limitare banda/storage; (4) pubblicare un file di test innocuo e unico con un livello di anonimato scelto; (5) recuperarlo da un altro peer di proprietà; (6) registrare cover traffic e latenza; (7) evitare di affermare che il componente IP VPN fornisca anonimato equivalente.
+**Procedura:** (1) installare una versione ufficiale aggiornata; (2) isolare un peer di test; (3) limitare larghezza di banda/spazio di archiviazione; (4) pubblicare un file di test innocuo e univoco con un livello di anonimato scelto; (5) recuperarlo da un altro peer di propria gestione; (6) registrare il traffico di copertura e la latenza; (7) evitare di affermare che il componente VPN IP garantisca un anonimato equivalente.
 
-**Rilevamento:** bootstrap dei peer, traffico overlay, datastore/processo locale e identificatori dei file; un osservatore ampio può analizzare il volume rispetto al cover traffic.
+**Rilevamento:** bootstrap del peer, traffico overlay, datastore/processo locale e identificatori dei file; un osservatore esteso può analizzare il volume del traffico rispetto al traffico di copertura.
 
-## DNS cifrato, ODoH ed ECH
+## <span class="translation-source-anchor" id="encrypted-dns-odoh-and-ech"></span>DNS cifrato, ODoH ed ECH
 
-**Meccanica:** DoH/DoT/DoQ cifrano verso un resolver; ODoH separa l'indirizzo client dalla query tra proxy e resolver; ECH cifra il ClientHello TLS interno/nome server.
+**Meccanismi:** DoH/DoT/DoQ cifrano la comunicazione con un resolver; ODoH separa l’indirizzo del client dalla query tra proxy e resolver; ECH cifra il ClientHello TLS interno/nome del server.
 
-**Vantaggi:** rimuove DNS/SNI in chiaro da alcuni osservatori locali; ODoH separa la conoscenza di sorgente/query.
+**Pro:** rimuove il DNS/SNI in chiaro dalla vista di alcuni osservatori locali; ODoH separa le informazioni su origine e query.
 
-**Svantaggi:** non è un percorso di anonimato IP; resolver/proxy conservano i propri ruoli; IP destinazione, timing, volume ed endpoint restano; il fallback può creare leak.
+**Contro:** non offre anonimato a livello IP; resolver/proxy/server mantengono i rispettivi ruoli; IP di destinazione, tempi, volume ed endpoint restano visibili; il fallback può causare fughe di dati.
 
-**Procedura:** (1) scegliere se il DNS è gestito da OS, applicazione o tunnel; (2) abilitare modalità cifrata strict o ODoH supportato; (3) testare un dominio di proprietà unico; (4) catturare localmente per confermare l'assenza di query in chiaro; (5) interrompere il resolver e verificare il comportamento previsto; (6) per ECH, confermare dai diagnostici del server l'accettazione del ClientHello interno.<sup>[[11]](#references)</sup>
+**Procedura:** (1) scegliere se la gestione del DNS spetta al sistema operativo, all’applicazione o al tunnel; (2) abilitare la modalità cifrata rigorosa o ODoH, se supportato; (3) testare un dominio univoco di propria gestione; (4) acquisire il traffico localmente per verificare che non vi siano query in chiaro; (5) simulare un guasto del resolver e verificare il comportamento previsto; (6) per ECH, verificare che la diagnostica del server confermi l’accettazione del ClientHello interno.<sup>[[11]](#references)</sup>
 
-**Rilevamento:** i log di endpoint/resolver espongono le query; le reti identificano endpoint di resolver cifrati e flussi di destinazione; lo stato ECH è visibile a endpoint/CDN anche quando è nascosto nel percorso.
+**Rilevamento:** i log di endpoint/resolver espongono le query; le reti identificano gli endpoint dei resolver cifrati e i flussi verso le destinazioni; lo stato ECH è visibile agli endpoint/CDN anche se è nascosto lungo il percorso.
 
-## Relay di privacy con provider separati
+## <span class="translation-source-anchor" id="split-provider-privacy-relay"></span>Relay per la privacy con provider separati
 
-**Meccanica:** prodotti come iCloud Private Relay usano un ingresso che conosce il client e un egress gestito indipendentemente che conosce la destinazione, con gestione per regione approssimativa.
+**Meccanismi:** prodotti come iCloud Private Relay usano un nodo di ingresso che conosce il client e un nodo di uscita gestito in modo indipendente che conosce la destinazione, con una gestione approssimativa della regione.
 
-**Vantaggi:** separazione della conoscenza con bassa frizione; rapidità; protezione DNS/web integrata per il traffico supportato.
+**Pro:** separazione delle informazioni senza complicazioni; velocità elevata; protezione integrata di DNS/web per il traffico supportato.
 
-**Svantaggi:** scope limitato a prodotto/applicazione; il provider account/platform identifica comunque il cliente; non fornisce anonimato arbitrario a livello di sistema; restano rischi di collusione/legali e temporali.
+**Contro:** l’ambito del prodotto e delle applicazioni è limitato; il provider dell’account/piattaforma continua a identificare il cliente; non garantisce anonimato per l’intero sistema; rischi di collusione, legali e legati ai tempi.
 
-**Procedura:** (1) confermare applicazioni e tipi di traffico esattamente supportati; (2) abilitare la funzione in un contesto platform dedicato quando appropriato; (3) selezionare il comportamento regionale; (4) testare separatamente Safari/DNS e applicazioni non supportate; (5) ispezionare l'indirizzo visto dalla destinazione; (6) testare cambio rete/failure.<sup>[[12]](#references)</sup>
+**Procedura:** (1) confermare le applicazioni e i tipi di traffico esattamente supportati; (2) abilitare la funzione in un contesto di piattaforma dedicato, ove opportuno; (3) selezionare il comportamento relativo alla regione; (4) testare separatamente Safari/DNS e le applicazioni non supportate; (5) controllare l’indirizzo di destinazione; (6) testare il passaggio da una rete all’altra e il comportamento in caso di guasto.<sup>[[12]](#references)</sup>
 
-**Rilevamento:** l'accesso vede l'ingresso; la destinazione vede l'egress; log di platform/relay e record account coprono i rispettivi livelli; le applicazioni non supportate espongono percorsi normali.
+**Rilevamento:** l’accesso vede il traffico in ingresso; la destinazione vede quello in uscita; i log della piattaforma/del relay e i registri degli account coprono i rispettivi livelli; le applicazioni non supportate espongono i percorsi normali.
 
-## Browser remoto, VDI, RDP o jump host dell'organizzazione
+## <span class="translation-source-anchor" id="remote-browser-vdi-rdp-or-organization-jump-host"></span>Browser remoto, VDI, RDP o host jump dell’organizzazione
 
-**Meccanica:** browsing/esecuzione degli strumenti avvengono su un sistema remoto; la destinazione vede il suo egress mentre il provider del workspace vede connessione dell'operatore e control plane.
+**Meccanismi:** la navigazione/l’esecuzione degli strumenti avviene su un sistema remoto; la destinazione vede il suo traffico in uscita, mentre il provider dell’area di lavoro vede la connessione dell’operatore e il piano di controllo.
 
-**Vantaggi:** rapido; isola contenuti rischiosi; egress stabile e controllato; stato usa-e-getta e audit organizzativo forte.
+**Vantaggi:** rapido; isola i contenuti rischiosi; traffico in uscita controllato e stabile; stato effimero e audit organizzativo rigoroso.
 
-**Svantaggi:** provider/admin può osservare sessione/account; canali schermo/clipboard/file creano leak; il fingerprint del browser remoto può essere unico; non è anonimo verso il proprietario del workspace.
+**Svantaggi:** il provider/l’amministratore può osservare la sessione e l’account; i canali di schermo/appunti/file possono causare fughe di dati; l’impronta digitale del browser remoto può essere univoca; non garantisce l’anonimato rispetto al proprietario dell’area di lavoro.
 
-**Procedura:** (1) creare un workspace di proprietà dell'organizzazione per ogni engagement; (2) richiedere MFA e limitare l'amministrazione; (3) disabilitare o limitare clipboard/upload/download; (4) instradare tramite egress fisso approvato; (5) non usare IdP/sync personali; (6) esportare solo evidenze revisionate; (7) distruggere workspace e credenziali secondo pianificazione.
+**Procedura:** (1) crea un’area di lavoro di proprietà dell’organizzazione per ogni incarico; (2) richiedi l’autenticazione a più fattori e limita l’amministrazione; (3) disabilita o limita gli appunti e il caricamento/download; (4) instrada il traffico tramite un’uscita fissa approvata; (5) non usare IdP/sincronizzazioni personali; (6) esporta solo le prove esaminate; (7) elimina l’area di lavoro e le credenziali secondo il programma previsto.
 
-**Rilevamento:** log provider e IdP associano l'utente alla sessione; le destinazioni raggruppano egress/fingerprint del workspace; i defender aziendali identificano protocolli di controllo remoto e sessioni cloud anomale.
+**Rilevamento:** i log del provider e dell’IdP associano l’utente alla sessione; le destinazioni raggruppano il traffico in base all’uscita/all’impronta del browser dell’area di lavoro; i responsabili della difesa aziendale identificano i protocolli di controllo remoto e le sessioni cloud anomale.
 
-## Wi-Fi pubblico o guest
+## <span class="translation-source-anchor" id="public-or-guest-wi-fi"></span>Wi-Fi pubblico o per ospiti
 
-**Meccanica:** il traffico esce tramite il NAT della sede o un tunnel avviato in quella sede.
+**Meccanismi:** il traffico esce tramite il NAT del luogo oppure attraverso un tunnel avviato da lì.
 
 **Vantaggi:** alta velocità e indirizzo condiviso non domestico; nessuna infrastruttura dedicata.
 
-**Svantaggi:** associazione alla sede/DHCP/portal, telecamere, acquisti e prove di posizione; peer/AP ostili; termini di servizio; rischio fisico.
+**Svantaggi:** prove relative al luogo, come associazione, DHCP e portale, telecamere, acquisti e geolocalizzazione; peer/AP ostili; condizioni d’uso; rischi fisici.
 
-**Procedura:** (1) ottenere l'accesso offerto agli ospiti e verificare l'SSID con il personale; (2) usare un dispositivo aggiornato e a bassa fiducia; (3) disabilitare condivisione/auto-join e abilitare MAC privato; (4) completare il portal senza identità riutilizzata; (5) avviare un percorso VPN/Tor fail-closed; (6) verificare il traffico tethered; (7) dimenticare la rete.
+**Procedura:** (1) ottieni l’accesso offerto agli ospiti e verifica l’SSID con il personale; (2) usa un dispositivo aggiornato e a basso livello di fiducia; (3) disabilita la condivisione e la connessione automatica e abilita il MAC privato; (4) completa il portale senza riutilizzare la tua identità; (5) avvia un percorso VPN/Tor che blocchi il traffico in caso di errore; (6) verifica il traffico instradato tramite tethering; (7) dimentica la rete.
 
-**Rilevamento:** la sede correla AP, MAC, DHCP, portal e ora; la destinazione vede sede/tunnel; gli investigatori combinano prove fisiche e del dispositivo. Non aggirare mai i controlli di accesso.
+**Rilevamento:** il gestore del luogo correla AP, MAC, DHCP, portale e orari; la destinazione vede il luogo/tunnel; gli investigatori combinano prove fisiche e del dispositivo. Non aggirare mai i controlli di accesso.
 
-## Travel router
+## <span class="translation-source-anchor" id="travel-router"></span>Router da viaggio
 
-**Meccanica:** un router di proprietà dell'operatore si collega al Wi-Fi/Ethernet della sede e fornisce una rete interna isolata con policy del tunnel applicata.
+**Meccanismi:** un router di proprietà dell’operatore si connette al Wi-Fi/Ethernet del luogo e fornisce una rete interna isolata con criteri di tunnel imposti.
 
-**Vantaggi:** isola le workstation; kill switch/DNS centralizzati; rete client coerente; protegge gli endpoint privilegiati dai broadcast locali.
+**Vantaggi:** isola le postazioni di lavoro; kill switch/DNS centralizzati; rete client uniforme; protegge gli endpoint con privilegi dalle trasmissioni locali.
 
-**Svantaggi:** il router diventa un fingerprint radio/DHCP stabile; aggiunge superficie d'attacco; portal captive e tethering possono aggirare il tunnel.
+**Svantaggi:** il router diventa un’impronta radio/DHCP stabile; aumenta la superficie di attacco; i portali captive e il tethering possono aggirare il tunnel.
 
-**Procedura:** (1) aggiornare il firmware supportato; (2) impostare credenziali di gestione uniche e disabilitare WAN admin/WPS/UPnP; (3) configurare MAC upstream privato dove consentito; (4) creare un SSID interno separato; (5) imporre policy firewall full-tunnel DNS/IPv6; (6) testare portal, riconnessione e failure del tunnel.
+**Procedura:** (1) aggiorna il firmware supportato; (2) imposta credenziali di amministrazione univoche e disabilita l’amministrazione WAN/WPS/UPnP; (3) configura un MAC privato per la connessione a monte, se consentito; (4) crea un SSID interno separato; (5) imponi criteri firewall per DNS/IPv6 con tunnel completo; (6) verifica il portale, la riconnessione e il guasto del tunnel.
 
-**Rilevamento:** la sede vede associazione del router e forma del traffico; il fingerprinting RF/DHCP locale lo identifica; il provider VPN vede la sorgente della sede.
+**Rilevamento:** il gestore del luogo vede l’associazione del router e il profilo del traffico; il rilevamento locale delle impronte RF/DHCP lo identifica; il provider VPN vede la sorgente del luogo.
 
-## Cellulare, SIM prepagata ed eSIM
+## <span class="translation-source-anchor" id="cellular-prepaid-sim-and-esim"></span>Rete cellulare, SIM prepagata ed eSIM
 
-**Meccanica:** un modem usa l'accesso radio del carrier e normalmente il NAT del carrier; un livello VPN/Tor può modificare l'exit visibile alla destinazione.
+**Meccanismi:** un modem usa l’accesso radio dell’operatore e in genere il NAT dell’operatore; un livello VPN/Tor può modificare l’uscita visibile alla destinazione.
 
-**Vantaggi:** indipendente dalla rete locale cablata/Wi-Fi; mobile; alta velocità; utile come backhaul per drop autorizzati.
+**Vantaggi:** indipendente dalla rete cablata/Wi-Fi locale; mobile; alta velocità; utile come collegamento di backhaul per attività sul campo autorizzate.
 
-**Svantaggi:** il carrier conosce abbonato/eSIM, IMSI, IMEI, celle, ora e porte assegnate; le leggi di registrazione variano; la co-localizzazione con il telefono personale collega i dispositivi.
+**Svantaggi:** l’operatore conosce l’abbonato/eSIM, IMSI, IMEI, celle, orari e porte assegnate; le leggi sulla registrazione variano; la vicinanza al telefono personale collega i dispositivi.
 
-**Procedura:** (1) ottenere legalmente il servizio con i dati richiesti corretti; (2) usare modem/dispositivo separato di proprietà dell'organizzazione; (3) registrarlo presso il controller dell'esercitazione; (4) disabilitare radio/account non pertinenti; (5) stabilire il tunnel approvato; (6) verificare che i client tethered lo seguano effettivamente; (7) verificare ipotesi di provider e conservazione prima del viaggio.<sup>[[13]](#references)</sup>
+**Procedura:** (1) ottenere il servizio legalmente, fornendo dati obbligatori accurati; (2) usare un modem/dispositivo separato di proprietà dell'organizzazione; (3) registrarlo presso il responsabile dell'esercitazione; (4) disattivare radio e account non pertinenti; (5) stabilire il tunnel approvato; (6) verificare che i client connessi in tethering lo utilizzino effettivamente; (7) verificare le ipotesi relative al provider e alla conservazione dei dati prima del viaggio.<sup>[[13]](#references)</sup>
 
-**Rilevamento:** record del carrier e posizione RF; inventario enterprise USB/PCI/MDM e survey degli hotspot non autorizzati; timing di destinazione/tunnel.
+**Rilevamento:** registri dell'operatore e localizzazione RF; inventario aziendale di dispositivi USB/PCI/MDM e rilevamenti di hotspot non autorizzati; tempistiche di destinazione/tunnel.
 
-## Internet satellitare e abuso del downlink satellitare
+## <span class="translation-source-anchor" id="satellite-internet-and-satellite-downlink-abuse"></span>Abuso di Internet satellitare e dei downlink satellitari
 
-**Meccanica:** il servizio normale usa un terminale/provider registrato. Il vecchio abuso DVB-S unidirezionale consentiva a un ricevitore dentro un beam di osservare traffico downlink non cifrato indirizzato a un abbonato legittimo, usando un altro percorso per le richieste outbound.
+**Meccanismi:** il servizio normale utilizza un terminale/provider registrato. Il vecchio abuso DVB-S unidirezionale consentiva a un ricevitore all'interno di un fascio di osservare il traffico downlink non cifrato destinato a un abbonato legittimo, usando un altro percorso per le richieste in uscita.
 
-**Vantaggi:** ampia copertura; last mile indipendente; l'abuso storico unidirezionale poteva attribuire erroneamente il C2 alla geografia dell'abbonato.
+**Vantaggi:** ampia copertura; ultimo miglio indipendente; in passato, l'abuso unidirezionale poteva attribuire erroneamente il C2 all'area geografica di un abbonato.
 
-**Svantaggi:** apparecchiature/RF/record del provider; latenza e copertura; i sistemi bidirezionali moderni sono diversi; percorso outbound e routing asimmetrico restano prove.
+**Svantaggi:** registri delle apparecchiature/RF/provider; latenza e copertura; i moderni sistemi bidirezionali sono diversi; il percorso in uscita e l'instradamento asimmetrico restano elementi probatori.
 
-**Procedura:** per l'accesso lecito, registrare un terminale di proprietà e instradare il traffico tramite tunnel quando necessario. Per emulare il comportamento storico di Turla, riprodurre packet capture sintetici unidirezionali in un lab privo di RF e verificare se gli analisti rilevano una risposta a un host che non ha effettuato richieste; non intercettare traffico satellitare live.<sup>[[14]](#references)</sup>
+**Procedura:** per l'accesso legale, registrare un terminale di proprietà e incanalare il traffico nel tunnel, se richiesto. Per emulare il comportamento storico di Turla, riprodurre acquisizioni sintetiche di pacchetti unidirezionali in un laboratorio privo di RF e verificare se gli analisti rilevano una risposta a un host che non ha effettuato richieste; non intercettare traffico satellitare in tempo reale.<sup>[[14]](#references)</sup>
 
-**Rilevamento:** telemetria provider/terminale, radiogoniometria RF, flussi impossibili/asimmetrici, incoerenza RTT/routing e configurazione malware.
+**Rilevamento:** telemetria del provider/terminale, radiogoniometria RF, flussi impossibili/asimmetrici, incongruenze di RTT/instradamento e configurazione del malware.
 
-## Proxy residenziale/mobile o proxyware consensuale
+## <span class="translation-source-anchor" id="residentialmobile-proxy-or-consented-proxyware"></span>Proxy residenziali/mobili o proxyware con consenso
 
-**Meccanica:** un gateway backconnect assegna exit broadband/mobile consumer, fissi o rotanti. La fornitura può essere consensuale, ottenuta tramite bundle ingannevoli o malevola.
+**Meccanismi:** un gateway backconnect assegna uscite di connessioni a banda larga mobili o residenziali, fisse o a rotazione. La fornitura può avvenire con il consenso dell'utente, tramite inclusione ingannevole in pacchetti software o in modo doloso.
 
-**Vantaggi:** alta velocità; scelta geografica; ASN consumer evita alcuni blocchi di hosting; pool ampi.
+**Vantaggi:** alta velocità; scelta della posizione geografica; un ASN consumer evita alcuni blocchi applicati agli hosting provider; pool di grandi dimensioni.
 
-**Svantaggi:** rischio di provenienza/consenso e legale; il broker vede il cliente; exit infetti danneggiano vittime; la rotazione crea anomalie; costoso e inaffidabile.
+**Svantaggi:** rischi relativi a provenienza, consenso e aspetti legali; il broker vede il cliente; le uscite infette danneggiano le vittime; la rotazione crea anomalie; costoso e inaffidabile.
 
-**Procedura:** usare solo agenti documentati e con consenso informato, di proprietà dell'organizzazione, per l'emulazione: (1) registrare endpoint di test; (2) inventariare proprietari/IP; (3) configurare un gateway; (4) ruotare modalità sticky/per-request; (5) inviare solo verso un target di proprietà; (6) confrontare log gateway/exit/target; (7) rimuovere ogni agente.
+**Procedura:** per l'emulazione, usare solo agent di proprietà dell'organizzazione, documentati e basati sul consenso informato: (1) registrare gli endpoint di test; (2) censire proprietari/IP; (3) configurare un gateway; (4) alternare le modalità fissa e per richiesta; (5) inviare traffico solo a una destinazione di proprietà; (6) confrontare i log di gateway/uscita/destinazione; (7) rimuovere tutti gli agent.
 
-**Rilevamento:** viaggi impossibili, stesso browser/account attraverso cambi rapidi di IP/ASN, protocolli backconnect, artefatti di processo/rete proxyware e relazioni broker/controller.
+**Rilevamento:** spostamenti impossibili, browser/account stabili nonostante rapidi cambi di IP/ASN, protocolli backconnect, tracce di processi/rete proxyware e relazioni broker/controller.
 
-## ORB, botnet e relay di edge device compromessi
+## <span class="translation-source-anchor" id="orb-botnet-and-compromised-edge-device-relays"></span>Relay ORB, botnet e dispositivi edge compromessi
 
-**Meccanica:** router/IoT/server noleggiati o compromessi formano ruoli di accesso, transito ed exit amministrati come una flotta. Più clienti APT possono condividerla.
+**Meccanismi:** router/IoT/server noleggiati o compromessi svolgono i ruoli di accesso, transito e uscita, gestiti come una flotta. Più clienti APT potrebbero condividerla.
 
-**Vantaggi:** reputazione/geografia prese in prestito; exit di breve durata; mesh multi-hop resiliente; debole collegamento diretto attore-IP.
+**Vantaggi:** reputazione/posizione geografica prese in prestito; uscite di breve durata; mesh multi-hop resiliente; debole legame diretto tra autore e IP.
 
-**Svantaggi:** vittimizzazione criminale; pattern di implant/controller e flotta; sequestro dell'intermediario; prestazioni incoerenti; record di operatore/servizio clienti.
+**Svantaggi:** vittimizzazione criminale; tracce di impianti/controller e schemi della flotta; sequestro dell'intermediario; prestazioni incostanti; registri dell'operatore/servizio clienti.
 
-**Procedura:** non compromettere mai dispositivi reali. Usare [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain): (1) creare reti isolate di ingresso/transito/target; (2) collegare container relay dual-homed di proprietà; (3) inoltrare una sola porta di test; (4) inviare una richiesta innocua; (5) verificare che il target veda solo l'exit; (6) ruotare l'exit; (7) smantellare tutti gli asset nominati.<sup>[[15]](#references)</sup>
+**Procedura:** non compromettere mai dispositivi reali. Usare [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain): (1) creare reti isolate di ingresso/transito/destinazione; (2) collegare container relay di proprietà con doppia connessione; (3) inoltrare una sola porta di test; (4) inviare una richiesta innocua; (5) verificare che la destinazione veda solo l'uscita; (6) ruotare l'uscita; (7) dismettere tutte le risorse nominate.<sup>[[15]](#references)</sup>
 
-**Rilevamento:** tracciare topologia, porte/servizi, relazioni del controller, fingerprint degli implant e ciclo di vita dei nodi; centralizzare telemetria edge di configurazione/flussi/integrità; non equiparare l'IP dell'exit all'attore.
+**Rilevamento:** monitorare topologia, porte/servizi, relazioni con i controller, impronte degli impianti e ciclo di vita dei nodi; centralizzare la telemetria di configurazione/flussi/integrità dei dispositivi edge; non identificare l'autore in base al solo IP di uscita.
 
-## CDN redirector, domain fronting e domainless fronting
+## <span class="translation-source-anchor" id="cdn-redirector-domain-fronting-and-domainless-fronting"></span>Redirector CDN, domain fronting e domain fronting senza dominio
 
-**Meccanica:** un edge pubblico inoltra soltanto traffico conforme a una grammatica; il fronting usa uno SNI esterno benigno e una diversa authority HTTP interna, o SNI vuoto, quando l'intermediario lo consente.
+**Meccanica:** un edge pubblico inoltra solo il traffico conforme a una grammatica; il fronting usa un SNI esterno innocuo e un’autorità HTTP interna diversa, oppure un SNI vuoto, se l’intermediario lo consente.
 
-**Vantaggi:** nasconde/protegge il back-end; edge globale rapido; confonde la destinazione con un servizio condiviso; cutover rapido.
+**Vantaggi:** nasconde/protegge il back-end; edge globale veloce; la destinazione si confonde con un servizio condiviso; passaggio rapido.
 
-**Svantaggi:** la CDN vede tutto il routing e il tenant; molti provider vietano il fronting cross-tenant; artefatti SNI/Host/processo/flusso/account; il riuso della configurazione raggruppa le campagne.
+**Svantaggi:** il CDN vede tutto il routing e il tenant; molti provider vietano il fronting tra tenant; tracce di SNI/Host/processo/flusso e dell’account; il riutilizzo delle configurazioni raggruppa le campagne.
 
-**Procedura:** riprodurre solo su un reverse proxy di proprietà con [Lab 2](authorized-adversary-emulation-labs.md#lab-2-snihost-mismatch-and-redirector-logging): creare certificato/edge locale, instradare un Host non corrispondente verso un target di proprietà, registrare SNI e Host, inviare richieste normali/non corrispondenti, poi rimuovere i container.<sup>[[16]](#references)</sup>
+**Procedura:** riprodurre solo su un reverse proxy di proprietà con [Laboratorio 2](authorized-adversary-emulation-labs.md#lab-2-snihost-mismatch-and-redirector-logging): creare un certificato/edge locale, instradare un Host non corrispondente verso una destinazione di proprietà, registrare SNI e Host, inviare richieste normali/non corrispondenti, quindi rimuovere i container.<sup>[[16]](#references)</sup>
 
-**Rilevamento:** confrontare SNI/ECH/Host/`:authority` all'endpoint o sull'edge terminante; correlare processo iniziale, tenant/origine, grammatica delle richieste e cadenza dei flussi.
+**Rilevamento:** confrontare SNI/ECH/Host/`:authority` all’endpoint o all’edge che termina la connessione; correlare il processo che avvia la connessione, il tenant/origine, la grammatica delle richieste e la cadenza dei flussi.
 
-## Dynamic DNS, DGA, fast flux e double flux
+## <span class="translation-source-anchor" id="dynamic-dns-dga-fast-flux-and-double-flux"></span>DNS dinamico, DGA, fast flux e double flux
 
-**Meccanica:** DDNS aggiorna un nome stabile; DGA deriva nomi candidati mutevoli; fast flux ruota gli indirizzi del servizio con TTL bassi; double flux ruota anche i name server.
+**Meccanica:** il DDNS aggiorna un nome stabile; il DGA genera nomi candidati variabili; il fast flux ruota gli indirizzi dei servizi con TTL basso; il double flux ruota anche i server dei nomi.
 
-**Vantaggi:** discovery resiliente; sostituzione rapida dell'infrastruttura; controller nascosto dietro molti nodi.
+**Vantaggi:** individuazione resiliente; sostituzione rapida dell’infrastruttura; il controller è schermato da numerosi nodi.
 
-**Svantaggi:** il DNS crea telemetria centralizzata; entropia/NXDOMAIN/churn; TTL bassi e pattern ASN ampi; registrazione e infrastruttura authoritative restano.
+**Svantaggi:** il DNS genera telemetria centralizzata; entropia/NXDOMAIN/variazioni frequenti; TTL basso e schemi ASN estesi; registrazione e infrastruttura autoritativa restano.
 
-**Procedura:** usare [Lab 3](authorized-adversary-emulation-labs.md#lab-3-fast-flux-dns-telemetry): servire una zona di proprietà che restituisca indirizzi RFC 5737 con TTL di cinque secondi, interrogarla ripetutamente, cambiare l'epoca sintetica e validare gli analytics. Non puntare mai record di test verso terze parti.<sup>[[17]](#references)</sup>
+**Procedura:** usare [Laboratorio 3](authorized-adversary-emulation-labs.md#lab-3-fast-flux-dns-telemetry): servire una zona di proprietà che restituisce indirizzi RFC 5737 con TTL di cinque secondi, interrogarla ripetutamente, modificare l’epoca sintetica e convalidare le analisi. Non indirizzare mai record di test verso terze parti.<sup>[[17]](#references)</sup>
 
-**Rilevamento:** risposte/ASN unici su finestra mobile, TTL mediano, geografia, churn authoritative, cluster DGA di NXDOMAIN/lessicali/temporali e follow-on del processo; escludere CDN legittime con il contesto.
+**Rilevamento:** risposte/ASN univoci in finestre temporali mobili, TTL mediano, geografia, variazioni frequenti dei server autoritativi, cluster DGA basati su NXDOMAIN/caratteristiche lessicali/temporali e attività successive del processo; escludere i CDN legittimi tenendo conto del contesto.
 
-## Servizio web legittimo, dead-drop resolver e tasking unidirezionale
+## <span class="translation-source-anchor" id="legitimate-web-service-dead-drop-resolver-and-one-way-tasking"></span>Servizio web legittimo, resolver dead-drop e tasking unidirezionale
 
-**Meccanica:** un post pubblico, repository, documento, object o feed contiene un endpoint corrente o task codificato. Il client può restituire i risultati tramite un altro canale.
+**Meccanica:** un post pubblico, repository, documento, oggetto o feed contiene un endpoint corrente o un task codificato. Il client può restituire i risultati tramite un altro canale.
 
-**Vantaggi:** servizio consentito ad alta reputazione; TLS; rotazione dell'endpoint senza modificare il binario; tasking asimmetrico che ostacola la semplice correlazione dei flussi.
+**Vantaggi:** servizio con reputazione elevata e consentito; TLS; rotazione dell’endpoint senza modificare il binario; il tasking asimmetrico ostacola le semplici correlazioni dei flussi.
 
-**Svantaggi:** identificatori stabili di object/account/API; record del provider; sequenza decode/follow-on dell'endpoint; il contenuto può essere sequestrato o modificato.
+**Svantaggi:** identificatori stabili di oggetti/account/API; registri del provider; sequenza di decodifica dell’endpoint e attività successive; il contenuto può essere acquisito o modificato.
 
-**Procedura:** usare [Lab 5](authorized-adversary-emulation-labs.md#lab-5-dead-drop-resolver-sequence): ospitare un puntatore codificato su un container di proprietà, recuperarlo/decodificarlo da un client di breve durata, contattare un secondo servizio di proprietà, conservare entrambi i log, poi smantellare.
+**Procedura:** usare [Laboratorio 5](authorized-adversary-emulation-labs.md#lab-5-dead-drop-resolver-sequence): ospitare un puntatore codificato in un container di proprietà, recuperarlo/decodificarlo da un client di breve durata, contattare un secondo servizio di proprietà, conservare entrambi i log, quindi dismettere.
 
-**Rilevamento:** correlare processo insolito → lettura di object stabile → decode → nuova destinazione; fare hash e conservare il contenuto, mantenendo i percorsi completi degli object, non solo il dominio.
+**Rilevamento:** correlare processo insolito → lettura di un oggetto stabile → decodifica → nuova destinazione; calcolare l’hash/conservare il contenuto e registrare i percorsi completi degli oggetti, non solo il dominio.
 
-## Egress serverless, container effimero e cloud-NAT
+## <span class="translation-source-anchor" id="serverless-ephemeral-container-and-cloud-nat-egress"></span>Egress tramite serverless, container effimeri e NAT cloud
 
-**Meccanica:** funzioni/job di breve durata eseguono dietro NAT provider o front; il servizio logico resta stabile mentre istanze e indirizzi ruotano.
+**Meccanica:** funzioni/job di breve durata vengono eseguiti dietro il NAT del provider o un front; il servizio logico resta stabile mentre le istanze e gli indirizzi ruotano.
 
-**Vantaggi:** deployment/distruzione rapidi; egress condiviso su scala provider; poco disco locale; routing regionale elastico.
+**Vantaggi:** distribuzione/distruzione rapida; egress condiviso su scala provider; poco spazio su disco locale; routing regionale elastico.
 
-**Svantaggi:** tenant, ruolo, API, immagine, secret, invocazione, fatturazione e log front-to-origin sono duraturi; fingerprint di cold start e platform; policy del provider.
+**Svantaggi:** tenant, ruolo, API, immagine, segreto, invocazione, fatturazione e log dal front all’origine sono persistenti; impronte di cold start e della piattaforma; policy del provider.
 
-**Procedura:** (1) usare un tenant di esercitazione di proprietà dell'organizzazione; (2) distribuire una funzione innocua che richieda solo un endpoint di proprietà; (3) registrare project/ruolo/immagine/configurazione; (4) invocare su più istanze; (5) confrontare IP target con audit/request ID; (6) testare la conservazione dei log; (7) rimuovere funzione, ruoli e secret.
+**Procedura:** (1) usare un tenant di esercitazione di proprietà dell’organizzazione; (2) distribuire una funzione innocua che richiede solo un endpoint di proprietà; (3) registrare progetto/ruolo/immagine/configurazione; (4) invocarla su più istanze; (5) confrontare gli IP di destinazione con gli ID di audit/richiesta; (6) verificare la conservazione dei log; (7) rimuovere funzione, ruoli e segreti.
 
-**Rilevamento:** log cloud di audit/invocazione, creazione insolita di ruoli, egress condiviso con grammatica stabile delle richieste, riuso di immagini/layer e secret, correlazione front-origin.
+**Rilevamento:** log di audit/invocazione cloud, creazione insolita di ruoli, egress condiviso con grammatica delle richieste stabile, riutilizzo di immagini/livelli e segreti, e correlazione tra front e origine.
 
-## Drop autorizzato sul posto
+## <span class="translation-source-anchor" id="authorized-on-site-drop"></span>Drop autorizzato in loco
 
-**Meccanica:** un piccolo computer inventariato usa rete locale cablata/Wi-Fi e rendezvous VPN/cellulare outbound, presentando una sorgente locale.
+**Meccanica:** un piccolo computer inventariato usa connessioni cablate/Wi-Fi locali e un rendezvous VPN/cellulare in uscita, presentando una sorgente locale.
 
-**Vantaggi:** test realistico dell'origine interna; alta velocità; consente di testare NAC, inventario fisico e controlli di egress.
+**Vantaggi:** test realistici da una rete interna; alta velocità; consente di testare NAC, inventario fisico e controlli sul traffico in uscita.
 
-**Svantaggi:** scoperta/furto fisico; prove serial/MAC/USB/DHCP/PoE/RF e telecamere; la perdita può esporre credenziali.
+**Svantaggi:** rischio di scoperta/furto fisico; prove da numero di serie/MAC/USB/DHCP/PoE/RF e telecamere; in caso di smarrimento, le credenziali potrebbero essere esposte.
 
-**Procedura:** seguire [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md): (1) ottenere autorizzazione scritta precisa al posizionamento; (2) registrare seriale, MAC, foto, posizione e ora di recupero; (3) usare un'immagine minima firmata e credenziali mutual di breve durata; (4) limitare destinazioni/capacità outbound-only; (5) aggiungere quarantena server-side e limiti di banda; (6) testare visibilità del SOC e risposta alla perdita; (7) recuperare, preservare le evidenze necessarie, poi sanificare secondo la policy del ciclo di vita concordata. Non nasconderne mai uno in una sede non consenziente.
+**Procedura:** segui [Nodi sul campo autorizzati e resilienti alla cattura](capture-resilient-authorized-field-nodes.md): (1) ottieni un'autorizzazione scritta precisa per il posizionamento; (2) registra numero di serie, MAC, foto, posizione e ora del recupero; (3) usa un'immagine minima firmata e credenziali reciproche di breve durata; (4) limita destinazioni e funzionalità accessibili solo in uscita; (5) aggiungi quarantena lato server e limiti di larghezza di banda; (6) verifica la visibilità nel SOC e la risposta in caso di smarrimento; (7) recupera il dispositivo, conserva le prove richieste e poi sanifica secondo la policy concordata per il ciclo di vita. Non nasconderlo mai in un luogo senza il consenso dei responsabili.
 
-**Rilevamento:** NAC/802.1X, switchport/PoE/DHCP, inventario USB, survey RF, tunnel ricorrente, ricezione/telecamere e ispezione fisica.
+**Rilevamento:** NAC/802.1X, porta dello switch/PoE/DHCP, inventario USB, rilevamento RF, tunnel ricorrenti, registri di ricezione/telecamere e ispezione fisica.
 
-## Pivot wireless nearest-neighbor
+## <span class="translation-source-anchor" id="nearest-neighbor-wireless-pivot"></span>Pivot wireless tramite dispositivi vicini
 
-**Meccanica:** un attore controlla un host nel raggio radio del target e usa quindi le credenziali Wi-Fi del target per attraversare il confine da remoto. APT28 ha usato in questo modo organizzazioni compromesse vicine.<sup>[[18]](#references)</sup>
+**Meccanica:** un attore controlla un host nel raggio radio del bersaglio, poi usa le credenziali Wi-Fi del bersaglio per oltrepassare da remoto il confine. APT28 ha usato in questo modo organizzazioni vicine compromesse.<sup>[[18]](#references)</sup>
 
-**Vantaggi:** nessun viaggio dell'operatore; il target vede una sorgente radio locale; aggira controlli applicati solo all'ingresso Internet.
+**Vantaggi:** nessuno spostamento dell'operatore; il bersaglio vede una sorgente radio locale; aggira i controlli applicati solo agli accessi da Internet.
 
-**Svantaggi:** richiede un host dual-radio vicino, compromesso o di proprietà, e accesso valido; restano prove RADIUS/NAC/AP ed endpoint vicino; anomalie di segnale/dispositivo.
+**Svantaggi:** richiede un host vicino compromesso o controllato, con due interfacce radio, e accesso valido; produce tracce su RADIUS/NAC/AP e sugli endpoint vicini; anomalie di segnale/dispositivo.
 
-**Procedura:** riprodurre solo con il [two-owned-AP Lab 4](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot): collegare un pivot di proprietà agli SSID lab del vicino e del target, inoltrare un solo servizio, raccogliere log di entrambi gli AP/pivot, poi abilitare EAP-TLS/device posture e confermare il fallimento del secondo tentativo.
+**Procedura:** riproduci lo scenario solo con il [Lab 4 con due AP di proprietà](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot): collega un pivot di proprietà agli SSID di laboratorio del vicino e del bersaglio, inoltra un solo servizio, raccogli i log di entrambi gli AP e del pivot, quindi abilita EAP-TLS e la verifica dello stato del dispositivo e conferma che il secondo tentativo fallisca.
 
-**Rilevamento:** correlare identità RADIUS, certificato/posture gestiti, dispositivo visto per la prima volta, bordo/segnale AP, login concomitante e presenza fisica; cercare endpoint vicini con radio simultanee, forwarding e tunnel.
+**Rilevamento:** correla identità RADIUS, certificato gestito/stato del dispositivo, dispositivo visto per la prima volta, edge/segnale dell'AP, accessi simultanei e presenza fisica; cerca negli endpoint vicini radio simultanee, inoltri e tunnel.
 
-## Mesh comunitaria, delay-tolerant e store-and-forward offline
+## <span class="translation-source-anchor" id="community-mesh-delay-tolerant-and-offline-store-and-forward"></span>Reti mesh comunitarie, reti tolleranti ai ritardi e archiviazione-inoltro offline
 
-**Meccanica:** il traffico attraversa peer locali, gateway asincroni, supporti rimovibili o code pianificate invece di una singola sessione Internet interattiva.
+**Meccanica:** il traffico attraversa peer locali, gateway asincroni, supporti rimovibili o code pianificate, anziché una singola sessione Internet interattiva.
 
-**Vantaggi:** funziona durante interruzioni/censura; delivery ritardato/batch indebolisce il semplice timing; nessun last mile centrale per le comunicazioni locali.
+**Vantaggi:** funziona durante interruzioni/censura; la consegna ritardata/a lotti indebolisce le semplici correlazioni temporali; per le comunicazioni locali non è necessario un ultimo miglio centralizzato.
 
-**Svantaggi:** latenza elevata; anonymity set ridotto; metadati di custodia/fisici; peer malevoli; i dati raggiungono infine un gateway che li osserva.
+**Svantaggi:** latenza elevata; insieme di anonimato ridotto; metadati di custodia/fisici; peer malevoli; i dati raggiungono infine un gateway che può osservarli.
 
-**Procedura:** (1) costruire una mesh o coda file isolata a tre nodi di proprietà; (2) cifrare/autenticare i contenuti end-to-end; (3) rimuovere route Internet dirette dall'origine; (4) inoltrare un file innocuo dopo un ritardo controllato; (5) verificare che solo il gateway contatti la destinazione di proprietà; (6) confrontare custodia/timestamp; (7) preservare le evidenze necessarie, poi sanificare media/code temporanei alla chiusura approvata.
+**Procedura:** (1) crea una mesh isolata di tre nodi di proprietà o una coda di file; (2) cifra e autentica i contenuti end-to-end; (3) rimuovi dall'origine le route Internet dirette; (4) inoltra un file innocuo dopo un ritardo controllato; (5) verifica che solo il gateway contatti la destinazione di proprietà; (6) confronta i registri di custodia e i timestamp; (7) conserva le prove richieste e poi sanifica i supporti/le code temporanei al termine approvato.
 
-**Rilevamento:** attività file/processo dell'endpoint, collegamenti radio peer, audit dei supporti rimovibili, periodicità di coda/gateway e identificatori del contenuto. Finestre di correlazione più lunghe sostituiscono l'analisi dei flussi interattivi.
+**Rilevamento:** attività di file/processi degli endpoint, collegamenti radio tra peer, audit dei supporti rimovibili, periodicità di code/gateway e identificatori dei contenuti. Per sostituire l'analisi dei flussi interattivi, usa finestre di correlazione più ampie.
 
-## Relay TURN e WebRTC con relay obbligatorio
+## <span class="translation-source-anchor" id="turn-relay-and-forced-relay-webrtc"></span>Relay TURN e WebRTC con relay obbligatorio
 
-**Meccanica:** Traversal Using Relays around NAT (TURN) alloca un indirizzo relay pubblico e trasporta traffico UDP, TCP o TLS tra client e peer. Una policy ICE può imporre l'uso del relay invece di esporre un candidato diretto. TURN risolve la raggiungibilità, non l'anonimato generale: il server autentica il client e osserva allocazioni, peer, ora e volume.<sup>[[19]](#references)</sup>
+**Meccanica:** Traversal Using Relays around NAT (TURN) assegna un indirizzo relay pubblico e trasporta traffico UDP, TCP o TLS tra un client e i peer. Una policy ICE può imporre l'uso del relay invece di esporre un candidato diretto. TURN risolve la raggiungibilità, non l'anonimato in generale: il server autentica il client e osserva allocazioni, peer, orari e volumi.<sup>[[19]](#references)</sup>
 
-**Vantaggi:** ampiamente implementato; gestisce NAT restrittivi; supporta WebRTC mobile; il peer non riceve l'indirizzo di trasporto diretto del client quando la policy relay-only è applicata correttamente.
+**Vantaggi:** ampiamente implementato; gestisce NAT restrittivi; supporta WebRTC su dispositivi mobili; se i criteri di solo relay sono applicati correttamente, il peer non riceve l'indirizzo di trasporto diretto del client.
 
-**Svantaggi:** l'operatore TURN vede entrambi i lati adiacenti; identità applicativa, fingerprint media e signaling restano; relay-only costa banda e latenza; una configurazione errata può comunque raccogliere candidati host o server-reflexive.
+**Svantaggi:** l'operatore TURN vede entrambi i lati adiacenti; identità dell'applicazione, impronta digitale dei contenuti multimediali e segnalazione restano visibili; il solo relay comporta costi di banda e latenza; una configurazione errata può comunque raccogliere candidati host o server-reflexive.
 
-**Procedura:** (1) distribuire un servizio TURN di proprietà dell'organizzazione con TLS e credenziali di breve durata; (2) limitare realm, peer, porte, quote e scadenza; (3) impostare l'applicazione di test su ICE relay-only; (4) chiamare un peer di proprietà; (5) ispezionare `getStats()` e packet capture per confermare che solo i candidati relay trasportino i media; (6) interrompere il relay e confermare l'assenza di fallback diretto; (7) conservare i log delle allocazioni per l'engagement.
+**Procedura:** (1) distribuire un servizio TURN di proprietà dell'organizzazione con TLS e credenziali di breve durata; (2) limitare realm, peer, porte, quote e scadenza; (3) impostare l'applicazione di test affinché usi ICE in modalità solo relay; (4) chiamare un peer di proprietà; (5) esaminare `getStats()` e l'acquisizione dei pacchetti per confermare che i contenuti multimediali siano transitati solo tramite candidati relay; (6) interrompere il relay e verificare che non ci sia un fallback diretto; (7) conservare i log delle allocazioni per l'attività.
 
-**Rilevamento:** signaling, processo browser e allocazioni TURN collegano la sessione al relay; le reti osservano flussi prolungati verso porte TURN o endpoint TLS; il peer vede il relay allocato. **Nodo catturato:** stato applicativo e credenziali TURN effimere possono rivelare realm e servizio rendezvous. Ridurre l'esposizione con credenziali per dispositivo e di breve durata, mantenendo l'autenticazione dell'operatore solo presso il controller.
+**Rilevamento:** segnalazione, processo del browser e allocazioni TURN collegano la sessione al relay; le reti osservano flussi prolungati verso porte TURN o endpoint TLS; il peer vede il relay allocato. **Nodo acquisito:** lo stato dell'applicazione e le credenziali TURN effimere possono rivelare il realm e il servizio di rendezvous. Ridurre al minimo l'esposizione usando credenziali per dispositivo e di breve durata; mantenere l'autenticazione dell'operatore solo sul controller.
 
-## Rendezvous outbound-only o reverse overlay
+## <span class="translation-source-anchor" id="outbound-only-rendezvous-or-reverse-overlay"></span>Rendezvous solo in uscita o overlay inverso
 
-**Meccanica:** un nodo dietro NAT avvia una connessione autenticata verso un broker controllato dall'organizzazione. L'operatore si autentica separatamente al broker, che autorizza un canale di gestione ristretto; non servono port forwarding inbound né un percorso diretto operatore-nodo.
+**Funzionamento:** un nodo dietro NAT avvia una connessione autenticata verso un broker controllato dall'organizzazione. L'operatore si autentica separatamente al broker, che autorizza un canale di gestione circoscritto; non sono necessari né l'inoltro di porte in ingresso né un percorso diretto dall'operatore al nodo.
 
-**Vantaggi:** stabile dietro NAT e last mile captive; revoca e audit centralizzati; il cambio di indirizzo del field node non richiede discovery dell'operatore; separa nettamente identità dell'operatore e credenziale del nodo.
+**Vantaggi:** funziona in modo stabile dietro NAT e su connessioni di accesso soggette a restrizioni; revoca e audit centralizzati; i cambi di indirizzo del nodo sul campo non richiedono che l'operatore lo individui; separa nettamente l'identità dell'operatore dalle credenziali del nodo.
 
-**Svantaggi:** il broker diventa un punto di correlazione di alto valore; i keepalive periodici sono riconoscibili; un tunnel ampio può diventare un pivot non sicuro; la perdita del broker interrompe la gestione.
+**Svantaggi:** il broker diventa un punto di correlazione di grande valore; i keepalive periodici sono riconoscibili; un tunnel troppo ampio può diventare un punto di accesso laterale non sicuro; se il broker non è disponibile, la gestione si interrompe.
 
-**Procedura:** seguire [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md#step-4-stable-outbound-rendezvous): rilasciare un'identità dispositivo circoscritta, consentire solo broker di proprietà e servizio di gestione approvato, usare keepalive autenticato, imporre routing fail-closed, testare cambio indirizzo e ripristino dopo reboot, e revocare l'identità durante l'esercitazione di perdita. WireGuard documenta un persistent keepalive di 25 secondi come intervallo NAT generalmente utile quando effettivamente necessario.<sup>[[20]](#references)</sup>
+**Procedura:** seguire [Nodi autorizzati sul campo resilienti all'acquisizione](capture-resilient-authorized-field-nodes.md#step-4-stable-outbound-rendezvous): rilasciare una singola identità del dispositivo con ambito limitato, consentire solo un broker di proprietà e un servizio di gestione approvato, usare keepalive autenticati, applicare l'instradamento con blocco in caso di errore, testare i cambi di indirizzo e il ripristino dopo il riavvio, quindi revocare l'identità durante l'esercitazione di perdita. La documentazione di WireGuard indica un keepalive persistente di 25 secondi come intervallo NAT ampiamente utile, quando è effettivamente necessario.<sup>[[20]](#references)</sup>
 
-**Rilevamento:** log broker e identity provider associano entrambi i lati; la rete di accesso vede una destinazione/cadenza cifrata ripetuta; l'inventario dell'endpoint mostra l'agent overlay. **Nodo catturato:** presumere esposte chiave dispositivo, nome broker, indirizzi tunnel e task memorizzati. Non deve contenere chiave privata dell'operatore, account personale o token riutilizzabile del controller.
+**Rilevamento:** i log del broker e del provider di identità mappano entrambi i lati; la rete di accesso vede una destinazione e una cadenza ripetute di traffico cifrato; l'inventario degli endpoint mostra l'agente overlay. **Nodo acquisito:** considerare esposti la chiave del dispositivo, il nome del broker, gli indirizzi del tunnel e i dati delle attività memorizzati nella cache. Non deve contenere chiavi private dell'operatore, account personali o token riutilizzabili del controller.
 
-## Mailbox pull, message queue o rendezvous object-store
+## <span class="translation-source-anchor" id="pull-mailbox-message-queue-or-object-store-rendezvous"></span>Rendezvous tramite casella di posta, coda di messaggi o archivio di oggetti con prelievo
 
-**Meccanica:** un workload sul campo interroga una mailbox autenticata per job firmati e pre-approvati e pubblica risultati limitati. L'operatore scrive nella coda tramite un control plane separato; non esiste un socket interattivo tra loro.
+**Funzionamento:** un carico di lavoro sul campo controlla una casella di posta autenticata per cercare attività firmate e preapprovate, quindi invia risultati circoscritti. L'operatore scrive nella coda tramite un piano di controllo separato; tra i due non esiste un socket interattivo.
 
-**Vantaggi:** tollera link intermittenti; disaccoppia tempistiche e indirizzamento; quote e schema limitano la capacità; audit e revoca centralizzati semplici.
+**Vantaggi:** tollera connessioni intermittenti; disaccoppia tempi e indirizzamento; quote e schemi possono limitare le capacità; facilita l'audit e la revoca centralizzati.
 
-**Svantaggi:** cadenza di polling e nomi stabili di object/coda creano fingerprint; i log del provider uniscono producer e consumer; controllo ritardato; dati accodati catturati possono esporre l'esercitazione.
+**Svantaggi:** la cadenza di polling e i nomi stabili di oggetti o code possono identificare il sistema; i log del provider collegano produttore e consumatore; controllo ritardato; i dati in coda acquisiti possono rivelare l'esercitazione.
 
-**Procedura:** (1) creare una coda per engagement e un'identità dispositivo; (2) definire uno schema firmato di job innocui e circoscritti; (3) impostare TTL dei messaggi, dimensione massima dei risultati e rate; (4) consentire al nodo di leggere solo la propria coda e scrivere solo il proprio prefisso risultati; (5) testare accumulo offline, consegna duplicata e revoca; (6) centralizzare log di accesso immutabili; (7) eliminare la coda dopo il periodo di conservazione richiesto.
+**Procedura:** (1) creare una coda per l'attività e un'identità del dispositivo; (2) definire uno schema firmato di attività innocue e con ambito esplicitamente delimitato; (3) impostare la TTL dei messaggi, la dimensione massima dei risultati e la frequenza; (4) consentire al nodo di prelevare solo dalla propria coda e di scrivere solo nel proprio prefisso dei risultati; (5) testare l'accumulo offline, la consegna duplicata e la revoca; (6) centralizzare log di accesso immutabili; (7) eliminare la coda una volta soddisfatti i requisiti di conservazione.
 
-**Rilevamento:** cercare chiamate API periodiche da un processo insolito, percorsi stabili bucket/object/queue, stesso user-agent o comportamento TLS e sequenza fetch→nuova connessione. **Nodo catturato:** la cache locale può rivelare job pendenti e nomi object; mantenere la cache cifrata, limitata e usa-e-getta, conservando i log autorevoli del controller.
+**Rilevamento:** cercare chiamate API periodiche da parte di un processo insolito, percorsi stabili di bucket/oggetti/code, user-agent o comportamento TLS identici e una sequenza di recupero seguita da una nuova connessione. **Nodo acquisito:** la cache locale può rivelare processi in attesa e nomi degli oggetti; mantenere la cache cifrata, con limiti e smaltibile, preservando al contempo i log autorevoli del controller.
 
-## Failover dual-uplink e migrazione della connessione
+## <span class="translation-source-anchor" id="dual-uplink-failover-and-connection-migration"></span>Failover a doppio uplink e migrazione delle connessioni
 
-**Meccanica:** un field node approvato ha due uplink indipendenti, come Ethernet/Wi-Fi della sede e cellulare dell'organizzazione, e mantiene la sessione di controllo tramite overlay o message broker mentre cambiano le route. È ingegneria della disponibilità, non anonimato.
+**Meccanismo:** un nodo sul campo autorizzato dispone di due uplink indipendenti, ad esempio Ethernet/Wi-Fi della sede e rete cellulare dell'organizzazione, e mantiene la sessione di controllo tramite un overlay o un broker di messaggistica mentre le rotte cambiano. È ingegneria della disponibilità, non anonimato.
 
-**Vantaggi:** sopravvive al failure di un provider, AP o captive portal; supporta manutenzione pianificata; consente isolamento rapido di un percorso sospetto.
+**Vantaggi:** resiste al guasto di un provider, di un AP o di un captive portal; consente interventi di manutenzione pianificati; permette di isolare rapidamente un percorso sospetto.
 
-**Svantaggi:** due provider creano due record di posizione/account; l'uso simultaneo facilita la correlazione; leak di route e DNS durante il failover; resta la prova di co-localizzazione cellulare.
+**Svantaggi:** due provider generano due record di localizzazione/account; l'uso simultaneo facilita la correlazione; durante il failover possono verificarsi fughe di informazioni su rotte e DNS; restano le prove di co-localizzazione cellulare.
 
-**Procedura:** (1) registrare entrambe le interfacce e i provider di proprietà dell'organizzazione; (2) assegnare priorità route e health check deterministici verso endpoint di proprietà; (3) associare DNS e management all'overlay; (4) impedire al percorso secondario di accettare traffico inbound; (5) scollegare ogni percorso e verificare ripristino sessione, policy sorgente e assenza di accesso diretto alla destinazione; (6) generare alert sui cambi percorso non pianificati; (7) documentare uso dati e limiti di roaming.
+**Procedura:** (1) registrare entrambe le interfacce e i provider di proprietà dell'organizzazione; (2) assegnare priorità di instradamento deterministiche e controlli di integrità a endpoint di proprietà; (3) vincolare DNS e gestione all'overlay; (4) impedire al percorso secondario di accettare traffico in ingresso; (5) scollegare ciascun percorso e verificare il ripristino della sessione, le policy di origine e l'assenza di accesso diretto alle destinazioni; (6) generare un avviso in caso di cambio di percorso non pianificato; (7) documentare l'uso dei dati e i limiti di roaming.
 
-**Rilevamento:** correlare stesso certificato dispositivo, grammatica delle richieste e timing tra ASN; l'inventario locale vede entrambe le radio; carrier/sedi conservano i propri record. **Nodo catturato:** possono essere visibili entrambi gli identificatori SIM/dispositivo e gli SSID noti; usare asset dell'organizzazione e non associare mai il nodo a dispositivi personali.
+**Rilevamento:** correlare lo stesso certificato del dispositivo, la struttura delle richieste e i tempi tra AS; l'inventario locale rileva entrambe le radio; gli operatori e le sedi conservano i propri record. **Nodo acquisito:** potrebbero essere visibili entrambi gli identificativi di SIM/dispositivo e gli SSID noti; usare risorse dell'organizzazione e non collocare mai il nodo insieme a dispositivi personali né associarlo a essi.
 
-## APN privato dell'organizzazione o tunnel cellulare gestito
+## <span class="translation-source-anchor" id="organization-private-apn-or-managed-cellular-tunnel"></span>APN privato dell'organizzazione o tunnel cellulare gestito
 
-**Meccanica:** un APN privato del carrier colloca SIM registrate in un dominio instradato privato o inoltra il traffico verso un gateway enterprise. Separa il dispositivo dall'Internet mobile pubblico ma non lo nasconde al carrier o all'organizzazione contraente.
+**Meccanismo:** un APN privato dell'operatore inserisce le SIM registrate in un dominio instradato privato oppure crea un tunnel del traffico verso un gateway aziendale. Separa il dispositivo dalla rete Internet mobile pubblica, ma non lo nasconde all'operatore né all'organizzazione contraente.
 
-**Vantaggi:** indirizzamento privato stabile; enrollment e policy del traffico a livello carrier; evita esposizione inbound pubblica; utile per appliance remote autorizzate.
+**Vantaggi:** indirizzamento privato stabile; registrazione e policy del traffico a livello di operatore; evita l'esposizione pubblica delle connessioni in ingresso; utile per dispositivi remoti autorizzati.
 
-**Svantaggi:** attribuzione forte di abbonato, IMSI/IMEI, cella e fatturazione; tempi e costi di procurement; failure carrier/gateway; non è anonimo verso l'operatore.
+**Svantaggi:** attribuzione certa dell'abbonato, IMSI/IMEI, cella e fatturazione; tempi e costi di approvvigionamento; interruzioni dell'operatore/del gateway; non garantisce l'anonimato rispetto all'operatore.
 
-**Procedura:** (1) stipulare il contratto APN a nome dell'organizzazione di assessment; (2) consentire solo SIM registrate e prefissi gateway; (3) aggiungere autenticazione mutual a livello applicativo; (4) limitare la route APN a rendezvous e servizi di update; (5) testare rimozione SIM, roaming, uscita Internet pubblica e revoca; (6) monitorare record carrier e gateway; (7) cancellare o mettere in quarantena ogni SIM alla chiusura.
+**Procedura:** (1) stipulare il contratto APN a nome dell'organizzazione che conduce la valutazione; (2) inserire nella whitelist solo le SIM registrate e i prefissi del gateway; (3) aggiungere l'autenticazione reciproca a livello applicativo; (4) limitare il percorso APN ai servizi di rendezvous e aggiornamento; (5) verificare la rimozione della SIM, il roaming, l'accesso diretto a Internet pubblico e la revoca; (6) monitorare i record dell'operatore e del gateway; (7) disattivare o mettere in quarantena ogni SIM al termine dell'attività.
 
-**Rilevamento:** inventario carrier e telemetria cella, flussi gateway APN, mismatch SIM/IMEI e record asset enterprise. **Nodo catturato:** SIM e modem identificano il contratto anche con storage cifrato; la resilienza alla cattura significa quindi sospensione rapida e autorizzazione ristretta, non negabilità.
+**Rilevamento:** inventario dell'operatore e telemetria delle celle, flussi del gateway APN, discrepanze tra SIM e IMEI e record delle risorse aziendali. **Nodo acquisito:** la SIM e il modem identificano il contratto anche se lo storage è cifrato; la resilienza in caso di acquisizione richiede quindi una sospensione rapida e autorizzazioni circoscritte, non la possibilità di negare l'accaduto.
 
-## Bridge wireless point-to-point a lunga distanza
+## <span class="translation-source-anchor" id="long-range-point-to-point-wireless-bridge"></span>Ponte radio punto-punto a lungo raggio
 
-**Meccanica:** Wi-Fi direzionale o altra radio point-to-point autorizzata collega due siti approvati dal proprietario, con egress Internet presso il sito remoto. Può spostare la posizione IP apparente senza usare un proxy commerciale.
+**Meccanismo:** una connessione Wi-Fi direzionale o un'altra radio punto-punto, con o senza licenza, collega due sedi autorizzate dai rispettivi proprietari, con uscita Internet presso la sede remota. Può spostare la localizzazione IP apparente senza ricorrere a un proxy commerciale.
 
-**Vantaggi:** throughput elevato; indipendenza dai carrier cablati intermedi; RF e routing controllabili; utile per testare segmentazione e monitoraggio del sito remoto.
+**Vantaggi:** elevata velocità di trasmissione; indipendenza dagli operatori cablati intermedi; controllo della radiofrequenza e dell'instradamento; utile per testare la segmentazione e il monitoraggio di sedi remote.
 
-**Svantaggi:** linea di vista, spettro, proprietari e vincoli normativi; emissioni RF e hardware distintivi; entrambi gli endpoint sono prove fisiche; meteo/alimentazione/allineamento influenzano la stabilità.
+**Svantaggi:** vincoli di visibilità diretta, spettro, proprietari degli immobili e normative; emissioni RF e hardware riconoscibili; entrambi gli endpoint costituiscono prove fisiche; condizioni meteorologiche, alimentazione e allineamento influiscono sulla stabilità.
 
-**Procedura:** (1) ottenere autorizzazione scritta per entrambi i siti e verificare regole su spettro/potenza; (2) esaminare il percorso senza trasmettere fuori dai parametri approvati; (3) usare cifratura autenticata e VLAN di gestione; (4) limitare il bridge a rendezvous o subnet di test di proprietà; (5) testare failover, allineamento, recupero alimentazione e contenimento RF; (6) etichettare/inventariare entrambe le radio; (7) rimuoverle e verificare il reset della configurazione dopo l'esercitazione.
+**Procedura:** (1) ottenere l'autorizzazione scritta per entrambe le sedi e verificare le norme su spettro e potenza; (2) esaminare il percorso senza trasmettere al di fuori dei parametri autorizzati; (3) usare cifratura autenticata e una VLAN di gestione; (4) limitare il ponte a un rendezvous di proprietà o a una subnet di test; (5) verificare il failover, l'allineamento, il ripristino dell'alimentazione e il contenimento RF; (6) etichettare e inventariare entrambe le radio; (7) rimuoverle e verificare il ripristino della configurazione al termine dell'esercitazione.
 
-**Rilevamento:** survey RF, analisi dello spettro, ispezione di tetto/sito, MAC/OUI del bridge, traffico di gestione e log di egress del sito remoto. **Nodo catturato:** la configurazione rivela peer e dominio di gestione; usare credenziali uniche per l'esercitazione, nessun account personale di gestione e revoca rapida della chiave peer.
+**Rilevamento:** rilevamenti RF, analisi dello spettro, ispezioni di tetti/sedi, MAC/OUI del ponte, traffico di gestione e log dell'uscita Internet della sede remota. **Nodo acquisito:** la configurazione rivela il peer e il dominio di gestione; usare credenziali univoche per l'esercitazione, evitare account di gestione personali e revocare rapidamente le chiavi dei peer.
 
-## Exit cooperativo o comunitario consensuale
+## <span class="translation-source-anchor" id="consented-cooperative-or-community-exit"></span>Uscita cooperativa o comunitaria consensuale
 
-**Meccanica:** volontari o organizzazioni partner eseguono relay consapevolmente secondo una policy pubblicata. Il traffico esce da un pool comunitario condiviso mentre il livello di coordinamento gestisce abuso e revoca.
+**Meccanismo:** volontari o organizzazioni partner gestiscono consapevolmente i relay secondo una policy pubblicata. Il traffico esce da un pool comunitario condiviso, mentre il livello di coordinamento tiene conto degli abusi e delle revoche.
 
-**Vantaggi:** reti non-cloud diversificate; il consenso esplicito è più sicuro del proxyware; la governance condivisa può distribuire la fiducia; utile per ricerca e studi di resilienza alla censura.
+**Vantaggi:** reti non cloud diversificate; il consenso esplicito è più sicuro del proxyware; la governance condivisa può distribuire la fiducia; utile per la ricerca e gli studi sulla resilienza alla censura.
 
-**Svantaggi:** pool piccoli e record dei membri riducono l'anonimato; gli operatori exit ricevono reclami e osservano metadata del traffico; partecipanti malevoli, uptime variabile e differenze di giurisdizione.
+**Svantaggi:** pool ridotti e registri dei membri riducono l'anonimato; chi gestisce i nodi di uscita riceve reclami e osserva i metadati del traffico; possibili partecipanti malevoli, disponibilità variabile e differenze giurisdizionali.
 
-**Procedura:** (1) pubblicare policy di uso accettabile e logging; (2) ottenere opt-in informato da ogni operatore; (3) emettere un'identità relay unica e limitare destinazioni/rate; (4) fornire gestione degli abusi e revoca con un'azione; (5) inviare durante i test solo traffico autorizzato verso endpoint di proprietà; (6) misurare churn ed esposizione alla correlazione; (7) rimuovere correttamente il relay quando termina il consenso.
+**Procedura:** (1) pubblicare una policy sull'uso accettabile e sulla registrazione dei dati; (2) ottenere il consenso informato di ogni operatore; (3) assegnare un'identità univoca al relay e limitare destinazioni e frequenze; (4) predisporre la gestione degli abusi e la revoca con una sola azione; (5) durante i test inviare solo traffico autorizzato verso endpoint di proprietà; (6) misurare la rotazione dei nodi e l'esposizione alla correlazione; (7) rimuovere il relay correttamente al termine del consenso.
 
-**Rilevamento:** record di membership/control plane, certificati relay, fingerprint software comune e comportamento dell'exit identificano il pool. **Nodo catturato:** la configurazione relay può identificare il cooperante ma non dovrebbe contenere identità dei client; conservare l'accountability client-session presso il controller autorizzato con controllo degli accessi.
+**Rilevamento:** i registri dei membri e del piano di controllo, i certificati dei relay, l'impronta del software comune e il comportamento dei nodi di uscita permettono di identificare il pool. **Nodo acquisito:** la configurazione del relay può identificare la cooperativa, ma non dovrebbe contenere identità dei client; conservare presso il controller autorizzato, con controlli di accesso, i dati che associano i client alle sessioni.
 
-## Indirizzi temporanei IPv6 e rotazione dei prefissi
+## <span class="translation-source-anchor" id="ipv6-temporary-addresses-and-prefix-rotation"></span>Indirizzi temporanei IPv6 e rotazione dei prefissi
 
-**Meccanica:** le privacy extension IPv6 creano identificatori temporanei dell'interfaccia, così un indirizzo stabile non viene riutilizzato per ogni connessione outbound. I cambi di prefisso del provider possono aggiungere rotazione, ma prefisso delegato, record dell'abbonato e fingerprint dei livelli superiori restano.<sup>[[21]](#references)</sup>
+**Meccanismo:** le estensioni per la privacy di IPv6 creano identificatori temporanei delle interfacce, evitando di riutilizzare un indirizzo stabile per ogni connessione in uscita. Le variazioni del prefisso da parte del provider possono aggiungere rotazione, ma il prefisso delegato, il record dell'abbonato e l'impronta dei livelli superiori restano.<sup>[[21]](#references)</sup>
 
-**Vantaggi:** riduce il tracking passivo a lungo termine tramite un identificatore stabile dell'interfaccia; integrato nei sistemi operativi comuni; nessun overhead di relay.
+**Vantaggi:** riduce il tracciamento passivo a lungo termine basato su un identificatore stabile dell'interfaccia; è integrato nei sistemi operativi più diffusi; non comporta l'overhead di un relay.
 
-**Svantaggi:** non è anonimato della sorgente; ISP e rete locale conoscono ancora prefisso/dispositivo; DNS, account e stato browser collegano le sessioni; il churn degli indirizzi complica allowlist e logging.
+**Svantaggi:** non rende anonimo l'indirizzo sorgente; l'ISP e la rete locale conoscono ancora il prefisso e il dispositivo; DNS, account e stato del browser collegano le sessioni; la rotazione degli indirizzi complica le allowlist e la registrazione dei dati.
 
-**Procedura:** (1) ispezionare indirizzi stabili e temporanei correnti su un client di proprietà; (2) abilitare il default degli indirizzi privacy supportato dall'OS invece di spoofing di terze parti; (3) richiedere ripetutamente un endpoint IPv6 di proprietà durante i cicli di vita degli indirizzi; (4) confermare che i servizi inbound si associno solo agli indirizzi stabili previsti; (5) conservare log DHCPv6/RA/neighbor ed endpoint precisi; (6) testare comportamento VPN/firewall per ogni indirizzo IPv6.
+**Procedura:** (1) controllare gli indirizzi stabili e temporanei attuali su un client di proprietà; (2) abilitare l'impostazione predefinita degli indirizzi di privacy supportata dal sistema operativo, anziché ricorrere allo spoofing di terze parti; (3) inviare ripetutamente richieste a un endpoint IPv6 di proprietà durante i diversi periodi di validità degli indirizzi; (4) verificare che i servizi in ingresso siano associati solo agli indirizzi stabili previsti; (5) conservare i log DHCPv6/RA/neighbor e quelli dettagliati degli endpoint; (6) verificare il comportamento di VPN/firewall per ogni indirizzo IPv6.
 
-**Rilevamento:** correlare prefisso delegato, identità layer 2, neighbor discovery, account e telemetria dell'endpoint invece di trattare un indirizzo come un dispositivo. **Nodo catturato:** profili di rete e identificatori di interfaccia restano; l'indirizzamento temporaneo impedisce un identificatore passivo, non l'attribuzione forense.
+**Rilevamento:** correlare il prefisso delegato, l'identità di livello 2, il rilevamento dei nodi vicini, gli account e la telemetria degli endpoint, anziché considerare un indirizzo equivalente a un dispositivo. **Nodo acquisito:** i profili di rete e gli identificatori delle interfacce restano; gli indirizzi temporanei evitano un singolo identificatore passivo, ma non l'attribuzione forense.
 
-## Tor pluggable transport: Snowflake, WebTunnel, obfs4 e meek
+## <span class="translation-source-anchor" id="tor-pluggable-transports-snowflake-webtunnel-obfs4-and-meek"></span>Trasporti pluggable di Tor: Snowflake, WebTunnel, obfs4 e meek
 
-**Meccanica:** un pluggable transport modifica l'aspetto della prima connessione Tor o il modo in cui raggiunge un bridge. Snowflake usa proxy WebRTC volontari di breve durata, WebTunnel assomiglia a HTTPS ordinario, obfs4 resiste alla semplice identificazione del protocollo e al probing attivo, mentre meek inoltra tramite infrastruttura web supportata. Sono transport di circumvention verso Tor, non ulteriori livelli di anonimato end-to-end.<sup>[[22]](#references)</sup>
+**Meccanismo:** un trasporto pluggable modifica l'aspetto della prima connessione Tor o il modo in cui raggiunge un bridge. Snowflake usa proxy WebRTC volontari di breve durata, WebTunnel assomiglia al normale HTTPS, obfs4 resiste alla semplice identificazione del protocollo e alle sonde attive, mentre meek inoltra il traffico tramite infrastrutture web supportate. Sono trasporti per aggirare la censura e connettersi a Tor, non livelli aggiuntivi di anonimato end-to-end.<sup>[[22]](#references)</sup>
 
-**Vantaggi:** utile quando Tor diretto o relay noti sono bloccati; Snowflake evita un indirizzo bridge pubblico stabile; integrato nei client Tor mantenuti; la destinazione riceve comunque le normali proprietà Tor.
+**Vantaggi:** utili quando Tor o i relay noti sono bloccati; Snowflake evita un indirizzo pubblico stabile per il bridge; sono integrati nei client Tor mantenuti; la destinazione continua a ricevere le normali garanzie di Tor.
 
-**Svantaggi:** prestazioni inferiori o variabili; broker/front/bridge e rete locale osservano metadata diversi; fingerprint e blocchi del transport restano possibili; il proxy volontario non sostituisce Tor e non deve essere considerato affidabile per il plaintext applicativo.
+**Svantaggi:** prestazioni inferiori o variabili; broker/front/bridge e rete locale osservano metadati diversi; restano possibili l'identificazione e il blocco del trasporto; il proxy volontario non sostituisce Tor e non ci si dovrebbe fidare per la riservatezza del testo in chiaro delle applicazioni.
 
-**Procedura:** (1) installare e verificare Tor Browser ufficiale o un client Tor supportato; (2) selezionare il transport integrato in Connection/Bridges; (3) connettersi solo a una pagina diagnostica di proprietà; (4) confermare che la pagina veda un exit Tor, non il peer Snowflake/WebTunnel; (5) confrontare bootstrap e prestazioni; (6) interrompere il transport e confermare che il client non si connetta silenziosamente in modo diretto; (7) tornare alla configurazione standard supportata dopo il test.
+**Procedura:** (1) installare e verificare il Tor Browser ufficiale o un client Tor supportato; (2) selezionare il trasporto integrato in Connessione/Bridge; (3) connettersi solo a una pagina diagnostica di proprietà; (4) verificare che la pagina rilevi un nodo di uscita Tor, non il peer Snowflake/WebTunnel; (5) confrontare l'avvio della connessione e le prestazioni; (6) interrompere il trasporto e verificare che il client non si connetta direttamente senza avvisare; (7) al termine del test, ripristinare la configurazione standard supportata.
 
-**Rilevamento:** un censore può combinare allowlist delle destinazioni, comportamento TLS/WebRTC, discovery del broker e analisi dei flussi; gli endpoint espongono Tor e la configurazione del transport. **OPSEC resiliente alla cattura:** usare il client standard, non copiare mai stato browser personale e presumere recuperabile la cronologia di bridge/broker. **Monitoraggio:** osservare log di bootstrap Tor, tentativi DNS/connessione diretti inattesi e osservazioni delle pagine di proprietà lato controller; il failure del transport non prova la scoperta.
+**Rilevamento:** chi censura può combinare allowlist delle destinazioni, comportamento TLS/WebRTC, rilevamento dei broker e analisi dei flussi; gli endpoint espongono la configurazione di Tor e del trasporto. **OPSEC resiliente all'acquisizione:** usare il client standard, non copiarvi mai lo stato del browser personale e presumere che la cronologia di bridge/broker sia recuperabile. **Monitoraggio:** controllare i log di avvio di Tor, i tentativi imprevisti di connessione/DNS diretti e le osservazioni delle pagine di proprietà sul lato controller; il malfunzionamento del trasporto non prova che sia stato individuato.
 
-## Refraction networking o decoy routing
+## <span class="translation-source-anchor" id="refraction-networking-or-decoy-routing"></span>Reti di refrazione o routing diversivo
 
-**Meccanica:** un operatore di rete cooperante rileva un segnale covert in traffico apparentemente indirizzato a un decoy consentito e devia il flusso verso un proxy di circumvention. Il deployment richiede infrastruttura nel percorso di rete; non è qualcosa che un client possa creare selezionando semplicemente un sito innocente.<sup>[[23]](#references)</sup>
+**Meccanismo:** un operatore di rete collaboratore rileva nei dati di traffico un segnale occulto apparentemente diretto a un’esca consentita e devia il flusso verso un proxy di elusione. L’implementazione richiede infrastruttura lungo il percorso di rete; non è qualcosa che un client può creare semplicemente selezionando un sito web innocuo.<sup>[[23]](#references)</sup>
 
-**Vantaggi:** la destinazione apparente può essere difficile da bloccare per un censore senza danni collaterali; non è necessario distribuire un indirizzo bridge pubblico; utile come modello di ricerca per circumvention assistita on-path.
+**Vantaggi:** la destinazione apparente può essere difficile da bloccare per un censore senza danni collaterali; non è necessario distribuire pubblicamente l’indirizzo di un bridge; è un modello di ricerca utile per l’elusione assistita da un nodo intermedio.
 
-**Svantaggi:** partecipazione ISP/transit specializzata; implementabilità e prestazioni dipendono dal routing; flusso client-decoy e attività lato proxy restano; un osservatore globale o cooperante può correlare il timing.
+**Svantaggi:** richiede la partecipazione di ISP/transit specializzati; possibilità di implementazione e prestazioni dipendono dal routing; il flusso client-esca e l’attività lato proxy restano visibili; un osservatore globale o collaboratore può correlare le tempistiche.
 
-**Procedura:** non segnalare attraverso reti non coinvolte. Riprodurre l'architettura in un lab isolato: (1) creare namespace client, router, decoy e proxy di proprietà; (2) usare una richiesta di test benignamente marcata; (3) fare in modo che il router di proprietà reindirizzi solo quel tag al proxy; (4) registrare tuple e request ID pre/post-routing; (5) confrontare flussi ordinari e segnalati; (6) testare falsi positivi e rimozione; (7) distruggere le route del lab.
+**Procedura:** non inviare segnali attraverso reti non coinvolte. Riprodurre l’architettura in un laboratorio isolato: (1) creare namespace di client, router, esca e proxy di propria gestione; (2) usare una richiesta di test innocua e contrassegnata; (3) lasciare che il router di propria gestione reindirizzi al proxy solo quel contrassegno; (4) registrare le tuple prima/dopo il routing e gli ID delle richieste; (5) confrontare i flussi ordinari e quelli segnalati; (6) verificare i falsi positivi e la rimozione; (7) eliminare le route del laboratorio.
 
-**Rilevamento:** gli operatori autorizzati possono ispezionare divergenza del routing, comportamento insolito di client hello/tag e discrepanze tra flussi decoy e back-end. **OPSEC resiliente alla cattura:** un client di ricerca dovrebbe contenere solo chiavi di test e indirizzi documentali. **Monitoraggio:** confrontare decisioni firmate del router lab con gli arrivi al proxy; non sondare provider transit di produzione per determinare se hanno rilevato la segnalazione.
+**Rilevamento:** gli operatori di rete autorizzati possono esaminare le divergenze di routing, i comportamenti insoliti dei client hello/contrassegni e le discrepanze tra i flussi verso l’esca e quelli verso il back-end. **OPSEC resiliente alla cattura:** un client di ricerca dovrebbe contenere solo chiavi di test e indirizzi di documentazione. **Monitoraggio:** confrontare le decisioni firmate del router di laboratorio con gli arrivi al proxy; non sondare i provider di transito in produzione per determinare se hanno rilevato la segnalazione.
 
-## Gateway content-addressed o recupero da peer in cache
+## <span class="translation-source-anchor" id="content-addressed-gateway-or-cached-peer-retrieval"></span>Gateway basato su indirizzi di contenuto o recupero da peer in cache
 
-**Meccanica:** un gateway HTTP recupera un content identifier (CID) IPFS, eventualmente dalla cache o da peer, e restituisce al client il contenuto verificabile. Il publisher originale può vedere il gateway o altri peer invece del lettore finale; il gateway vede l'IP del lettore e il CID richiesto. Il recupero peer-to-peer nativo espone il client ai peer e ai partecipanti DHT/routing.<sup>[[24]](#references)</sup>
+**Meccanismo:** un gateway HTTP recupera un identificatore di contenuto IPFS (CID), eventualmente dalla propria cache o da peer, e restituisce al client il contenuto verificabile. L’editore originale potrebbe vedere il gateway o altri peer anziché il lettore finale; il gateway vede l’indirizzo IP del lettore e il CID richiesto. Il recupero nativo peer-to-peer espone il client ai peer e ai partecipanti alla DHT/al routing.<sup>[[24]](#references)</sup>
 
-**Vantaggi:** publisher e lettore possono essere separati dalle cache; il contenuto immutabile è verificabile tramite hash; i dati replicati sopravvivono alla perdita di un host; i client HTTP non richiedono uno stack peer nativo.
+**Vantaggi:** le cache possono separare editore e lettore; l’integrità dei contenuti immutabili è verificabile tramite hash; i dati replicati sopravvivono alla perdita di un host; i client HTTP non richiedono uno stack peer nativo.
 
-**Svantaggi:** CID pubblici e log del gateway rivelano gli interessi; il timing del primo recupero può correlare publisher e lettore; contenuti web malevoli e rischi same-origin dei percorsi; i gateway pubblici sono best-effort e vietano gli abusi.
+**Svantaggi:** i CID pubblici e i log dei gateway rivelano gli interessi; le tempistiche del primo recupero possono correlare editore e lettore; contenuti web malevoli e rischi di origine condivisa con percorsi simili; i gateway pubblici funzionano al meglio e vietano gli abusi.
 
-**Procedura:** (1) pubblicare un file di test innocuo su una swarm IPFS privata di proprietà o gateway di proprietà; (2) registrarne il CID; (3) recuperarlo tramite un gateway HTTP separato di proprietà usando isolamento tramite subdomain; (4) verificare i byte rispetto al CID; (5) ripetere dopo il caching; (6) confrontare log publisher, peer e gateway; (7) unpin e rimuovere i contenuti di test al termine della conservazione.
+**Procedura:** (1) pubblicare un file di test innocuo su una rete IPFS privata di propria gestione o su un gateway di propria gestione; (2) annotarne il CID; (3) recuperarlo tramite un gateway HTTP distinto di propria gestione, usando l’isolamento per sottodominio; (4) verificare i byte rispetto al CID; (5) ripetere dopo la memorizzazione nella cache; (6) confrontare i log dell’editore, dei peer e del gateway; (7) rimuovere il pin e il contenuto di test al termine del periodo di conservazione.
 
-**Rilevamento:** i gateway registrano sorgente/CID; connessioni DHT e peer rivelano il recupero; cronologia dell'endpoint e hash dei file identificano il contenuto. **OPSEC resiliente alla cattura:** non conservare chiavi private di publishing su un field client read-only e cifrare i contenuti sensibili prima del content addressing. **Monitoraggio:** alert su pinning inatteso, cambiamento del set di peer, richieste CID fuori allowlist o notifiche dell'account gateway.
+**Rilevamento:** i gateway registrano l’origine/CID; le connessioni DHT e ai peer rivelano il recupero; la cronologia degli endpoint e gli hash dei file identificano il contenuto. **OPSEC resiliente alla cattura:** non conservare chiavi private di pubblicazione su un client operativo di sola lettura e cifrare i contenuti sensibili prima di assegnare loro un indirizzo basato sul contenuto. **Monitoraggio:** generare un avviso in caso di pinning inatteso, variazione dell’insieme di peer, richieste di CID fuori dalla lista consentita o notifiche dell’account del gateway.
 
-## Servizio Private Information Retrieval
+## <span class="translation-source-anchor" id="private-information-retrieval-service"></span>Servizio di recupero privato delle informazioni
 
-**Meccanica:** Private Information Retrieval (PIR) permette a un client di recuperare un record da un database nascondendo crittograficamente al server l'indice selezionato secondo un threat model single- o multi-server dichiarato. Protegge la selezione della query per un dataset circoscritto; non è accesso web generale né anonimato IP.<sup>[[25]](#references)</sup>
+**Meccanismo:** il recupero privato delle informazioni (PIR) consente a un client di recuperare un record da un database nascondendo crittograficamente al server l’indice selezionato, secondo un modello di minaccia dichiarato a server singolo o multiplo. Protegge la selezione delle query per un insieme di dati circoscritto; non consente l’accesso generale al web né garantisce l’anonimato dell’indirizzo IP.<sup>[[25]](#references)</sup>
 
-**Vantaggi:** forte privacy della query specifica per applicazione; modello di leakage misurabile; utile per directory di chiavi, blocklist o piccoli database pubblici; può ridurre la necessità di rivelare termini di ricerca esatti.
+**Vantaggi:** forte riservatezza delle query specifiche dell’applicazione; modello di perdita misurabile; utile per directory di chiavi, liste di blocco o piccoli database pubblici; può ridurre la necessità di rivelare i termini esatti delle ricerche.
 
-**Svantaggi:** overhead computazionale/di banda; il server conosce tempo/IP della connessione salvo combinazione con un relay; versione del dataset, dimensione della risposta e stato dell'applicazione possono partizionare gli utenti; maturità dell'implementazione variabile.
+**Svantaggi:** costi in termini di calcolo e larghezza di banda; il server apprende l’ora della connessione e l’indirizzo IP, salvo l’uso combinato con un relay; la versione del dataset, le dimensioni della risposta e lo stato dell’applicazione possono distinguere gli utenti; il livello di maturità delle implementazioni varia.
 
-**Procedura:** (1) distribuire un'implementazione PIR verificata su un database sintetico di proprietà; (2) pubblicare versione e parametri del dataset; (3) recuperare più indici usando richieste di dimensione identica; (4) verificare localmente la correttezza; (5) confrontare i log server e confermare l'assenza dell'indice; (6) testare risposte malevole/troncate e mismatch di versione; (7) documentare l'assunzione esatta sulla privacy invece di definirlo browsing anonimo.
+**Procedura:** (1) distribuire un’implementazione PIR verificata rispetto a un database sintetico di proprietà; (2) pubblicare la versione del dataset e i parametri; (3) recuperare più indici con richieste di dimensioni identiche; (4) verificare localmente la correttezza; (5) confrontare i log del server e verificare che l’indice non sia presente; (6) testare risposte malevole o troncate e le discrepanze di versione; (7) documentare l’esatta ipotesi di privacy, anziché definirla navigazione anonima.
 
-**Rilevamento:** le reti vedono uso e volume del servizio; la telemetria endpoint espone client e uso del record finale; un server compromesso può manipolare dataset o timing. **OPSEC resiliente alla cattura:** conservare sul client solo parametri pubblici del database e una cache limitata. **Monitoraggio:** validare root firmate del dataset, forme fisse delle richieste, variazioni dell'error rate e rotazioni delle chiavi server.
+**Rilevamento:** le reti vedono l’uso del servizio e il volume; la telemetria degli endpoint espone il client e l’utilizzo del record finale; un server compromesso può manipolare i dataset o le tempistiche. **OPSEC resiliente alla cattura:** mantenere sul client solo i parametri pubblici del database e una cache di dimensioni limitate. **Monitoraggio:** convalidare le radici dei dataset firmate, i formati fissi delle richieste, le variazioni del tasso di errore e le rotazioni delle chiavi del server.
 
-## Fetcher server-side limitato, servizio preview o rendering
+## <span class="translation-source-anchor" id="constrained-server-side-fetcher-preview-or-rendering-service"></span>Fetcher lato server, servizio di anteprima o rendering con restrizioni
 
-**Meccanica:** un servizio remoto recupera o renderizza un URL e restituisce screenshot, metadata o contenuti sanificati. La destinazione vede l'indirizzo del fetcher; il servizio vede requester, URL e risultato. Abusare di bot di link-preview, security scanner o fetcher URL di terze parti non è uso autorizzato di un proxy.
+**Funzionamento:** un servizio remoto recupera o renderizza un URL e restituisce uno screenshot, metadati o contenuti sanificati. La destinazione vede l’indirizzo del fetcher; il servizio vede il richiedente, l’URL e il risultato. L’uso improprio di bot per l’anteprima dei link, scanner di sicurezza o fetcher di URL di terze parti non è un uso autorizzato come proxy.
 
-**Vantaggi:** isola i contenuti attivi dalla workstation; la destinazione riceve un fingerprint controllato del fetcher; può imporre limiti su tipo file, dimensione, destinazione e rendering; ambiente di esecuzione usa-e-getta.
+**Vantaggi:** isola i contenuti attivi dalla workstation; la destinazione riceve l’impronta digitale di un fetcher controllato; può imporre limiti al tipo e alle dimensioni dei file, alle destinazioni e al rendering; ambiente di esecuzione usa e getta.
 
-**Svantaggi:** il servizio conosce l'intera richiesta; record account/API/fatturazione; rischi SSRF ed esfiltrazione dati; script, autenticazione e siti interattivi possono non funzionare; URL unici correlano requester e fetch.
+**Svantaggi:** il servizio conosce tutte le richieste; registrazioni di account/API/fatturazione; rischio di SSRF ed esfiltrazione dei dati; script, autenticazione e siti interattivi potrebbero non funzionare; gli URL univoci correlano il richiedente e il fetch.
 
-**Procedura:** (1) distribuire un fetcher di proprietà dell'organizzazione con allowlist rigida di domini di test di proprietà; (2) bloccare indirizzi privati, link-local, metadata e redirect verso indirizzi non approvati; (3) limitare metodi, redirect, byte e tempo di rendering; (4) rimuovere credenziali/cookie; (5) inviare un URL di proprietà; (6) confrontare log requester/fetcher/target; (7) distruggere l'istanza di rendering e conservare l'audit centrale secondo policy.
+**Procedura:** (1) distribuire un fetcher di proprietà dell’organizzazione con una rigorosa allowlist di domini di test propri; (2) bloccare gli indirizzi privati, link-local, di metadati e quelli che reindirizzano verso destinazioni non approvate; (3) limitare metodi, reindirizzamenti, byte e durata del rendering; (4) rimuovere credenziali/cookie; (5) inviare un URL di propria proprietà; (6) confrontare i log del richiedente, del fetcher e della destinazione; (7) distruggere l’istanza di rendering e conservare l’audit centralizzato secondo le policy.
 
-**Rilevamento:** il target vede ASN/fingerprint del servizio; log provider e controller associano requester e URL; processo endpoint/chiamate API mostrano l'invio. **OPSEC resiliente alla cattura:** usare un token di progetto di breve durata senza autorità su destinazioni arbitrarie. **Monitoraggio:** alert su rifiuti allowlist, violazioni dei redirect, fetch senza controller job ID e notifiche di abuso del provider.
+**Rilevamento:** la destinazione vede l’ASN/impronta digitale del servizio; i log del provider e del controller associano il richiedente all’URL; il processo/API dell’endpoint mostra l’invio. **OPSEC resiliente alla cattura:** usare un solo token di progetto a breve durata, privo dell’autorizzazione a raggiungere destinazioni arbitrarie. **Monitoraggio:** inviare avvisi per dinieghi dell’allowlist, violazioni dei reindirizzamenti, fetch senza un ID del job del controller e notifiche di abuso del provider.
 
-## Pool di rendezvous Anycast
+## <span class="translation-source-anchor" id="anycast-rendezvous-pool"></span>Pool di rendezvous anycast
 
-**Meccanica:** più nodi controllati dall'organizzazione annunciano o frontano un unico indirizzo stabile del servizio, e il routing seleziona un'istanza vicina. Anycast migliora la disponibilità e nasconde al client un singolo back-end, ma l'operatore controlla tutte le istanze e l'indirizzo del servizio è stabile.<sup>[[26]](#references)</sup>
+**Funzionamento:** più nodi controllati dall’organizzazione annunciano o frontano un unico indirizzo di servizio stabile, e il routing seleziona un’istanza vicina. Anycast migliora la disponibilità e nasconde al client un singolo back-end, ma l’operatore continua a controllare tutte le istanze e l’indirizzo del servizio rimane stabile.<sup>[[26]](#references)</sup>
 
-**Vantaggi:** ingresso regionale resiliente; nessuna riconfigurazione del field node quando un'istanza fallisce; distribuzione DDoS/carico; policy centrale per spostare sessioni tra nodi noti.
+**Vantaggi:** ingresso regionale resiliente; nessuna riconfigurazione sul campo quando un’istanza non è disponibile; distribuzione del carico e mitigazione DDoS; le policy centralizzate possono spostare le sessioni tra nodi noti.
 
-**Svantaggi:** record BGP/CDN e provider identificano l'organizzazione; cambi di percorso possono interrompere sessioni stateful; il monitoraggio varia con la posizione del client; un singolo indirizzo stabile è facile da bloccare o raggruppare per reputazione.
+**Svantaggi:** BGP/CDN e i registri del provider identificano l’organizzazione; le variazioni del percorso possono interrompere le sessioni stateful; il monitoraggio varia in base alla posizione del client; un unico indirizzo stabile è facile da bloccare o associare a un gruppo in base alla reputazione.
 
-**Procedura:** usare un project dell'organizzazione supportato dal provider o un lab di routing isolato: (1) distribuire due endpoint health autenticati identici; (2) esporre un unico indirizzo di servizio documentato; (3) mantenere lo stato della sessione nel broker invece che nell'edge; (4) ritirare un nodo e verificare la riconnessione; (5) testare coerenza di certificato, policy e log; (6) generare alert su origine/regione non autorizzata; (7) rimuovere annunci e credenziali alla chiusura.
+**Procedura:** usare un progetto dell’organizzazione supportato dal provider o un laboratorio di routing isolato: (1) distribuire due endpoint di integrità identici e autenticati; (2) esporre un unico indirizzo di servizio documentato; (3) mantenere lo stato delle sessioni presso il broker anziché sul nodo edge; (4) ritirare un nodo e verificare la riconnessione; (5) testare la coerenza di certificati, policy e log; (6) attivare avvisi per origini/regioni non autorizzate; (7) rimuovere gli annunci e le credenziali al termine delle operazioni.
 
-**Rilevamento:** BGP/RPKI/storia, tenancy del provider, certificati e comportamento identico del servizio identificano il pool. **OPSEC resiliente alla cattura:** un edge conserva solo l'identità del servizio regionale e nessuna chiave dell'operatore o di enrollment della flotta. **Monitoraggio:** sondare ogni regione da monitor autorizzati, confrontare origine della route e digest della configurazione, e trattare un'origine inattesa come incidente.
+**Rilevamento:** BGP/RPKI/storico, tenancy del provider, certificati e comportamento identico del servizio identificano il pool. **OPSEC resiliente alla cattura:** un nodo edge conserva solo l’identità del servizio regionale e nessuna chiave dell’operatore o per l’onboarding della flotta. **Monitoraggio:** eseguire probe in ogni regione da monitor autorizzati, confrontare l’origine della rotta e il digest della configurazione e considerare un’origine imprevista come un incidente.
 
-## Migrazione QUIC e continuità Multipath TCP
+## <span class="translation-source-anchor" id="quic-migration-and-multipath-tcp-continuity"></span>Migrazione QUIC e continuità di Multipath TCP
 
-**Meccanica:** i connection ID QUIC possono mantenere viva una sessione client attraverso rebinding NAT o cambio di indirizzo; Multipath TCP può trasportare un singolo byte stream affidabile su più subflow. Migliorano la continuità tra transizioni Wi-Fi/cellulare ma espongono entrambi i percorsi al peer comune e possono facilitare la correlazione cross-path.<sup>[[27]](#references)</sup>
+**Funzionamento:** gli ID di connessione QUIC possono mantenere attiva una sessione client in caso di riassegnazione NAT o cambio di indirizzo; Multipath TCP può trasportare un unico flusso di byte affidabile su più sottoflussi. Migliorano la continuità durante i passaggi tra Wi-Fi e rete cellulare, ma espongono al peer comune i percorsi vecchio e nuovo e possono facilitare la correlazione tra percorsi.<sup>[[27]](#references)</sup>
 
-**Vantaggi:** recupero più rapido durante cambi uplink; la sessione applicativa non deve ripartire; MPTCP può combinare resilienza e throughput; utile per field node approvati.
+**Pro:** ripristino più rapido durante i cambi di uplink; non è necessario riavviare la sessione dell’applicazione; MPTCP può combinare resilienza e throughput; utile per nodi sul campo autorizzati.
 
-**Svantaggi:** non è anonimato; il peer vede migrazione/subflow; connection ID e traffico simultaneo collegano i percorsi; supporto middlebox/carrier variabile; record duplicati del provider aumentano l'esposizione.
+**Contro:** non garantisce l’anonimato; il peer vede la migrazione e le sottoflussi; gli identificatori di connessione e il traffico simultaneo collegano i percorsi; il supporto di middlebox e operatori varia; i record duplicati dei provider aumentano l’esposizione.
 
-**Procedura:** (1) abilitare il transport supportato solo tra field client e rendezvous di proprietà; (2) autenticare l'applicazione indipendentemente dall'IP; (3) iniziare un trasferimento limitato su Wi-Fi approvato; (4) passare al cellulare dell'organizzazione; (5) confermare path validation, integrità dei dati e assenza di fallback diretto/in chiaro; (6) testare idle timeout e ritorno; (7) conservare nel broker i record di ogni transizione del percorso.
+**Procedura:** (1) abilitare il trasporto supportato solo tra un client sul campo di proprietà e un punto di rendezvous; (2) autenticare l’applicazione indipendentemente dall’IP; (3) avviare un trasferimento limitato tramite una rete Wi-Fi approvata; (4) passare alla rete cellulare dell’organizzazione; (5) confermare la convalida del percorso, l’integrità dei dati e l’assenza di fallback in chiaro o diretto; (6) testare il timeout di inattività e il ripristino; (7) conservare i record del broker relativi a ogni cambio di percorso.
 
-**Rilevamento:** il peer osserva direttamente migrazione dell'indirizzo o subflow MPTCP; gli access provider vedono la propria parte; connection ID, identità TLS e timing uniscono entrambi i percorsi. **OPSEC resiliente alla cattura:** conservare solo materiale di sessione circoscritto al dispositivo e far scadere rapidamente lo stato resumable. **Monitoraggio:** alert su cambi impossibili del percorso, reti simultanee non approvate, migration storm e ripresa dopo quarantena.
+**Rilevamento:** il peer osserva direttamente la migrazione degli indirizzi o le sottoflussi MPTCP; i provider di accesso vedono la propria parte; gli ID di connessione, l’identità TLS e la temporizzazione collegano entrambe. **OPSEC resistente alla compromissione:** archiviare solo materiale di sessione associato al dispositivo e far scadere rapidamente lo stato ripristinabile. **Monitoraggio:** generare avvisi per cambi di percorso impossibili, reti non approvate simultanee, raffiche di migrazioni e ripristini dopo la quarantena.
 
-## Egress di runner CI/CD gestito o automazione effimera
+## <span class="translation-source-anchor" id="managed-cicd-or-ephemeral-automation-runner-egress"></span>Uscita di rete tramite CI/CD gestita o runner di automazione effimero
 
-**Meccanica:** un workflow di proprietà dell'organizzazione esegue un controllo di rete limitato su un runner hosted. La destinazione vede un indirizzo cloud del runner, mentre la platform conserva attribuzione di repository, attore, workflow, token, log e fatturazione. È esecuzione remota con egress attribuibile, non anonimato verso il provider.<sup>[[28]](#references)</sup>
+**Meccanismo:** un flusso di lavoro di proprietà dell’organizzazione esegue un controllo di rete circoscritto su un runner ospitato. La destinazione vede l’indirizzo di un runner cloud, mentre la piattaforma conserva l’attribuzione al repository, all’autore, al flusso di lavoro, al token, ai log e alla fatturazione. Si tratta di esecuzione remota con uscita di rete tracciabile, non di anonimato nei confronti del provider.<sup>[[28]](#references)</sup>
 
-**Vantaggi:** ambiente pulito usa-e-getta; job riproducibile; nessuna connessione inbound; utile per controlli di disponibilità distribuiti geograficamente; audit forte del controller.
+**Pro:** ambiente pulito e usa e getta; definizione riproducibile del job; nessuna connessione in ingresso; utile per controlli di disponibilità distribuiti geograficamente; audit approfondito da parte del controllore.
 
-**Svantaggi:** platform e organizzazione identificano l'iniziatore; token workflow ampi e pull request non affidabili sono pericolosi; reputazione IP condivisa; log/artifact possono conservare secret o dati del target.
+**Contro:** la piattaforma e l’organizzazione identificano chi avvia l’esecuzione; i token di flusso di lavoro con privilegi ampi e le pull request non attendibili sono pericolosi; reputazione IP condivisa; log e artefatti possono conservare segreti o dati di destinazione.
 
-**Procedura:** (1) creare repository e environment privati dell'organizzazione per l'assessment; (2) consentire solo job benigni fissi e approvati manualmente verso endpoint di proprietà; (3) usare permessi workflow minimi read-only e nessun secret di produzione; (4) eseguire il controllo; (5) confrontare record workflow/provider/target; (6) verificare che gli artifact non contengano credenziali; (7) eliminare il token dell'environment e conservare l'audit richiesto.
+**Procedura:** (1) creare un repository privato dell’organizzazione e un ambiente per la valutazione; (2) consentire solo job innocui, predefiniti e approvati manualmente, diretti a endpoint di proprietà; (3) usare autorizzazioni minime di sola lettura per il flusso di lavoro e nessun segreto di produzione; (4) eseguire il controllo; (5) confrontare i record del flusso di lavoro, del provider e della destinazione; (6) verificare che gli artefatti non contengano credenziali; (7) eliminare il token dell’ambiente e conservare gli audit richiesti.
 
-**Rilevamento:** audit provider e log workflow forniscono attribuzione diretta; i target identificano ASN/range dei runner e grammatica stabile delle richieste. **OPSEC resiliente alla cattura:** non inserire mai secret di field device, signing, wallet o cloud administrator nelle variabili del runner. **Monitoraggio:** richiedere approvazione branch/environment e generare alert su modifiche workflow, esecuzione da fork, letture di secret e destinazioni inattese.
+**Rilevamento:** l’audit del provider e i log del flusso di lavoro forniscono un’attribuzione diretta; le destinazioni identificano gli ASN e gli intervalli degli IP dei runner, oltre a una sintassi stabile delle richieste. **OPSEC resistente alla compromissione:** non inserire mai variabili del runner contenenti segreti dei dispositivi sul campo, di firma, del wallet o di amministrazione cloud. **Monitoraggio:** richiedere l’approvazione del branch e dell’ambiente e generare avvisi per modifiche ai flussi di lavoro, esecuzioni da fork, accessi ai segreti e destinazioni inattese.
 
-## Primo hop locale non-IP verso un gateway di proprietà
+## <span class="translation-source-anchor" id="non-ip-local-first-hop-to-an-owned-gateway"></span>Primo hop locale non IP verso un gateway di proprietà
 
-**Meccanica:** Bluetooth mesh, Wi-Fi Aware/Direct, radio a basso consumo o collegamento seriale/ottico trasporta messaggi limitati da un sensore vicino a un gateway Internet approvato dal proprietario. Il dispositivo sul campo non ha route Internet; il gateway è l'unico egress. Portata radio e limiti del protocollo lo rendono un design telemetry/store-and-forward, non Internet anonimo interattivo.
+**Meccanismo:** una mesh Bluetooth, Wi-Fi Aware/Direct, una radio a basso consumo o un collegamento seriale/ottico trasporta messaggi circoscritti da un sensore nelle vicinanze a un gateway Internet approvato dal proprietario. Il dispositivo sul campo non dispone di un percorso verso Internet; il gateway è l’unico punto di uscita. La portata radio e i limiti del protocollo lo rendono una soluzione di telemetria e archiviazione con inoltro successivo, non un sistema per l’accesso interattivo e anonimo a Internet.
 
-**Vantaggi:** rimuove stack Internet e credenziali dal dispositivo più piccolo; basso consumo; il gateway centralizza la policy; può attraversare zone morte temporanee.
+**Pro:** elimina lo stack Internet e le credenziali dal dispositivo sul campo più piccolo; basso consumo energetico; il gateway centralizza le policy; può colmare zone d’ombra temporanee.
 
-**Svantaggi:** scoperta RF/fisica, pairing e identificatori dispositivo; banda e portata ridotte; il gateway collega tutti i messaggi; vincoli su spettro e cifratura variabili; la cattura può esporre dati accodati.
+**Contro:** rilevamento RF/fisico, associazione e identificatori dei dispositivi; banda e portata ridotte; il gateway continua a collegare tutti i messaggi; le restrizioni su spettro e crittografia variano; una compromissione può esporre i dati in coda.
 
-**Procedura:** (1) ottenere approvazione del sito e dello spettro; (2) associare un sensore di proprietà a un gateway di proprietà usando chiavi uniche; (3) definire tipi di messaggio firmati e di dimensione fissa, TTL e rate; (4) dare al sensore nessuna route IP predefinita; (5) consentire al gateway l'inoltro solo verso un collector di proprietà; (6) testare replay, perdita della portata e failure del gateway; (7) inventariare e recuperare entrambi i dispositivi.
+**Procedura:** (1) ottenere l’approvazione per il sito e lo spettro; (2) associare un sensore di proprietà a un gateway di proprietà usando chiavi univoche; (3) definire tipi di messaggio firmati e di dimensioni fisse, TTL e frequenza; (4) non assegnare al sensore alcun percorso IP predefinito; (5) consentire al gateway di inoltrare i dati solo a un collettore di proprietà; (6) testare la riproduzione dei messaggi, la perdita di portata e l’interruzione del gateway; (7) inventariare e recuperare entrambi i dispositivi.
 
-**Rilevamento:** survey RF, database di pairing, ispezione fisica e log di processo/flusso del gateway rivelano il percorso. **OPSEC resiliente alla cattura:** il sensore conserva solo chiave pairwise e coda cifrata limitata, mai credenziali operatore, Wi-Fi, cellulare o controller. **Monitoraggio:** alert su nuovi peer, rollback della sequenza, failure della chiave, rate RF insolito e messaggi ricevuti tramite gateway non registrato.
+**Rilevamento:** l’analisi RF, il database di pairing, l’ispezione fisica e i log dei processi e dei flussi del gateway rivelano il percorso. **OPSEC resiliente alla cattura:** il sensore conserva solo la propria chiave pairwise e una coda crittografata di dimensioni limitate, mai le credenziali dell’operatore, Wi-Fi, cellulari o controller. **Monitoraggio:** inviare avvisi in caso di nuovi peer, rollback della sequenza, errori della chiave, frequenza RF insolita e messaggi ricevuti tramite un gateway non registrato.
 
-## Matrice di esposizione a cattura/compromissione
+## <span class="translation-source-anchor" id="capturecompromise-exposure-matrix"></span>Matrice dell’esposizione in caso di cattura/compromissione
 
-Questa tabella applica un controllo di resilienza alla cattura a ogni famiglia sopra. “Minimizzare” significa ridurre secret e blast radius sugli asset autorizzati; non significa mai cancellare evidenze o nascondersi da un'indagine.
+Questa tabella applica una verifica della resilienza alla cattura a ogni famiglia descritta sopra. «Ridurre al minimo» significa limitare i segreti e il raggio d’impatto sugli asset autorizzati; non significa mai cancellare prove o sottrarsi a un’indagine.
 
-| Famiglia di tecniche | Cosa può rivelare un endpoint/relay catturato | Controllo autorizzato minimo |
+| Famiglia di tecniche | Cosa può rivelare un endpoint/relay catturato | Controllo minimo autorizzato |
 |---|---|---|
-| NAT/CGNAT, Wi-Fi pubblico, travel router | reti note, cronologia DHCP/portal, MAC, peer del tunnel | dispositivo organizzativo separato; MAC privato dove supportato; nessun account personale; inventario controller |
-| VPN, VPS, HTTP/SOCKS/SSH, multi-hop | provider/hostname, chiavi, route, log e hop adiacente | un'identità per engagement; TTL breve; route ristrette; revoca lato broker; nessuna master key |
-| OHTTP/ODoH, MASQUE, relay split-provider | configurazione relay/gateway, identificatori applicativi e richieste in cache | minimizzare identificatori payload; pin della configurazione approvata; cache limitata; nessun fallback diretto |
-| Tor, bridge, onion service, I2P, mixnet, GNUnet | software installato, materiale bridge/onion, stato locale e cronologia peer | client standard; chiavi servizio separate; stato minimo cifrato; ruotare l'identità del servizio compromessa |
-| Browser remoto/VDI/jump host | token workspace, clipboard/file e tenant remoto | MFA resistente al phishing sul gateway; canali di trasferimento disabilitati; revoca rapida della sessione |
-| Cellulare, satellite, APN privato | SIM/eSIM, identità IMEI/terminale, provider e posizione approssimativa | contratto organizzativo; nessuna co-localizzazione personale; policy APN/overlay ristretta; runbook di sospensione provider |
-| Proxy residenziale/cooperativo, ORB lab | identità agente, controller/next hop, traffico in cache | solo nodi consensuali/di proprietà; agent firmato; credenziale per nodo; mapping partecipanti conservato dal controller |
-| CDN/fronting, fast flux, serverless | tenant/origine/configurazione, token API, riferimenti deployment/fatturazione | project dedicato; ruolo least-privilege; token deploy breve; audit provider conservato centralmente |
-| Dead drop, pull mailbox, store-and-forward | nomi object, coda, job/risultati in cache e dati di custodia | job firmati e limitati; TTL; cache cifrata; identità producer separata; log server immutabili |
-| Drop, nearest-neighbor, bridge lunga distanza | seriale/radio/SSID/peer, chiave dispositivo, artefatti di posizionamento | posizionamento scritto; identità dispositivo unica; nessun secret operatore; telemetria tamper/stato; revoca e recupero |
-| TURN, reverse overlay, dual-uplink | realm/broker, credenziale dispositivo, peer/route e profili uplink | servizio outbound-only ristretto; credenziale breve; login operatore indipendente; percorsi fail-closed |
-| Indirizzamento temporaneo IPv6 | profili, cronologia prefissi e stato endpoint/applicazione | trattarlo solo come anti-tracking; conservare log di rete; abbinarlo a compartmentation dell'endpoint |
-| Pluggable transport/refraction lab | impostazioni bridge/broker/decoy, stato Tor e chiavi di ricerca | client standard o lab isolato; nessuno stato browser personale; nessuna segnalazione di produzione |
-| IPFS/PIR/fetcher | CID/query richiesti dal client, contenuto in cache, token gateway/servizio | cache cifrata e limitata; soli parametri pubblici; token servizio breve e in allowlist |
-| Anycast/QUIC/MPTCP | nodi servizio, connection ID, stato resumable e ogni percorso noto | solo identità regionale; breve durata del resume; revoca centrale di route/sessione |
-| Runner CI/CD gestito | repository, workflow, token provider, log e artifact | workflow least-privilege; nessun secret produzione/campo/wallet; approvazione environment |
-| Hop locale non-IP | peer radio, chiave pairwise, messaggi accodati e identità gateway | chiave pairwise unica; schema messaggi fisso; nessuna credenziale Wi-Fi/cellulare/operatore |
+| NAT/CGNAT, Wi-Fi pubblico, router da viaggio | reti note, cronologia DHCP/portale, MAC, peer del tunnel | dispositivo aziendale separato; MAC privato, se supportato; nessun account personale; inventario dei controller |
+| VPN, VPS, HTTP/SOCKS/SSH, multi-hop | provider/nomi host, chiavi, route, log e hop adiacente | un’identità per ogni incarico; TTL breve; route circoscritte; revoca lato broker; nessuna chiave master |
+| OHTTP/ODoH, MASQUE, relay con provider separati | configurazione del relay/gateway, identificatori delle applicazioni e richieste memorizzate nella cache | ridurre al minimo gli identificatori nei payload; bloccare la configurazione approvata; cache limitata; nessun fallback diretto |
+| Tor, bridge, servizio onion, I2P, mixnet, GNUnet | software installato, materiale bridge/onion, stato locale e cronologia dei peer | client standard; chiavi di servizio separate; stato minimo crittografato; ruotare l’identità del servizio compromessa |
+| Browser remoto/VDI/jump host | token dell’area di lavoro, appunti/file e tenant remoto | MFA resistente al phishing sul gateway; canali di trasferimento disabilitati; revoca rapida delle sessioni |
+| Cellulare, satellite, APN privato | SIM/eSIM, IMEI/identità del terminale, provider e posizione approssimativa | contratto con l’organizzazione; nessuna co-localizzazione personale; policy APN/overlay ristretta; procedura operativa per la sospensione da parte del provider |
+| Proxy residenziale/cooperativo, laboratorio ORB | identità dell’agente, controller/hop successivo, traffico memorizzato nella cache | solo nodi di proprietà o con consenso; agente firmato; credenziale per nodo; mappatura dei partecipanti custodita dal controller |
+| fronting tramite CDN, flux rapido, serverless | tenant/origin/configurazione, token API, riferimenti a deployment e fatturazione | progetto dedicato; ruolo con privilegi minimi; token di deployment di breve durata; audit del provider conservato centralmente |
+| Dead drop, casella di posta per il recupero, archiviazione e inoltro | nomi degli oggetti, coda, job e risultati memorizzati nella cache, dati di custodia | job firmati e con limiti definiti; TTL; cache crittografata; identità del produttore separata; log server immutabili |
+| Drop, nodo più vicino, bridge a lunga distanza | seriale/radio/SSID/peer, chiave del dispositivo, tracce del posizionamento fisico | posizionamento documentato; identità univoca del dispositivo; nessun segreto dell’operatore; telemetria di manomissione/stato; revoca e recupero |
+| TURN, overlay inverso, doppio uplink | realm/broker, credenziale del dispositivo, profili di peer/route e uplink | servizio ristretto, solo in uscita; credenziale del dispositivo di breve durata; accesso indipendente dell’operatore; percorsi con chiusura in caso di errore |
+| Indirizzamento temporaneo IPv6 | profili, cronologia dei prefissi e stato degli endpoint/delle applicazioni | considerarlo solo come misura anti-tracciamento; conservare i log di rete; abbinarlo alla compartimentazione degli endpoint |
+| Laboratorio di trasporto pluggable/refrazione | impostazioni di bridge/broker/esca, stato di Tor e chiavi di ricerca | client standard o laboratorio isolato; nessuno stato del browser personale; nessuna segnalazione in produzione |
+| IPFS/PIR/fetcher | client della CID/query richiesta, contenuto memorizzato nella cache, token del gateway o del servizio | cache crittografata con limiti definiti; parametri solo pubblici; token di servizio allowlistato e di breve durata |
+| Anycast/QUIC/MPTCP | nodi di servizio, ID di connessione, stato ripristinabile e ogni percorso noto | solo identità regionale; breve durata della ripresa; revoca centralizzata di route/sessione |
+| Runner CI/CD gestito | repository, workflow, token del provider, log e artefatti | workflow con privilegi minimi; nessun segreto di produzione/campo/wallet; approvazione dell’ambiente |
+| Hop locale non IP | peer radio, chiave pairwise, messaggi in coda e identità del gateway | chiave pairwise univoca; schema dei messaggi fisso; nessuna credenziale Wi-Fi/cellulare/operatore |
 
-## Monitoraggio della possibile scoperta per ogni famiglia di accesso
+## <span class="translation-source-anchor" id="monitoring-possible-discovery-for-every-access-family"></span>Monitorare possibili attività di ricognizione per ogni famiglia di accesso
 
-Nessun test lato client dimostra che un investigatore o defender stia osservando. Monitorare i cambiamenti nei sistemi di proprietà dell'engagement, corroborarli con controller/client e fermarsi invece di sondare gli osservatori. Le righe seguenti coprono ogni tecnica sopra; combinarle con gli [stati di alert e il runbook di risposta dei field node](capture-resilient-authorized-field-nodes.md#monitoring-for-discovery-loss-or-compromise).
+Nessun test lato client può dimostrare che un investigatore o un difensore stia osservando. Monitorare le modifiche nei sistemi di proprietà dell’incarico, corroborarle con il controller/client e fermarsi invece di sondare chi osserva. Le righe seguenti coprono tutte le tecniche sopra indicate; abbinale agli [stati di allerta del nodo sul campo e al runbook di risposta](capture-resilient-authorized-field-nodes.md#monitoring-for-discovery-loss-or-compromise).
 
-| Tecniche coperte | Segnali sicuri lato controller | Condizione di quarantena/stop |
+| Tecniche coperte | Segnali sicuri lato controller | Condizione di quarantena/arresto |
 |---|---|---|
-| NAT/CGNAT, Wi-Fi pubblico/guest, travel router, cellulare/eSIM, satellite, APN privato | sessione lease/portal/carrier, tupla pubblica, cambio BSSID/cella/percorso, avviso provider | rete/SIM/dispositivo non approvato, spostamento inspiegato o escalation provider/SOC |
-| VPN/VPS, HTTP/SOCKS/SSH, multi-hop, proxy residenziale/cooperativo | autenticazione peer, stato tunnel, leak route/DNS, nuovo evento admin/API, reclamo | credenziale duplicata/rubata, amministratore sconosciuto, fallback diretto o egress fuori scope |
-| OHTTP/ODoH/ECH, MASQUE, relay split-provider, TURN | allocazione relay/gateway, versione chiave/config, connessione diretta non supportata, rate errore/replay | mismatch chiave, fallback diretto, realm/peer sconosciuto o avviso abuso provider |
-| Tor Browser, bridge, Snowflake/WebTunnel/obfs4/meek, VPN±Tor, onion service | stato bootstrap, failure circuito, descriptor onion/health servizio e pagina canary di proprietà | crossover ad account personale, connessione non-Tor inattesa o chiave servizio compromessa |
-| I2P, mixnet, GNUnet, mesh/store-forward, hop locale non-IP | set peer, età/sequence coda, arrivo gateway, associazione radio e hash contenuto | peer/gateway sconosciuto, rollback sequence, contenuto non autorizzato o record di custodia mancante |
-| Browser remoto/VDI/jump host, runner CI/CD, serverless | sessione IdP, modifica workflow/immagine/config, nuovo uso token, artifact/export e audit cloud | login/modifica workflow sconosciuto, lettura secret, destinazione inattesa o escalation project-role |
-| ORB lab, fast flux/DGA, CDN/fronting, dead drop/pull mailbox | inventario nodi di proprietà, accesso DNS/edge/object, grafo controller, firma job e TTL | nodo/origine/object writer sconosciuto, job non firmato/riprodotto, topologia fuori dal lab |
-| Drop/nearest-neighbor/bridge lunga distanza/overlay outbound/dual uplink | heartbeat firmato, hash boot/config, stato enclosure, contesto AP/switch, identità duplicata | nodo spostato/aperto, boot/hash/percorso inatteso, uso sentinel o report della sede |
-| Indirizzi temporanei IPv6, migrazione QUIC, MPTCP | prefisso delegato, connection ID/subflow, path validation e sessione broker | migrazione impossibile, percorsi simultanei non approvati o resume sessione dopo revoca |
-| IPFS/cache, PIR, fetcher limitato | forma CID/query/root version, cambio peer/gateway, rifiuto redirect/allowlist | pin/query/destinazione inattesa, root dataset non firmata o avviso abuso provider |
-| Lab refraction/decoy-routing, rendezvous anycast | decisione diversion di proprietà, arrivo proxy, origine BGP/RPKI, digest configurazione regionale | segnale su percorso di produzione, origine route sconosciuta, incoerenza regione/configurazione |
+| NAT/CGNAT, Wi-Fi pubblico/ospiti, router da viaggio, cellulare/eSIM, satellite, APN privato | lease/sessione del portale/operatore, tupla pubblica, modifica di BSSID/cella/percorso, avviso del provider | rete/SIM/dispositivo non approvati, trasferimento inspiegato o escalation del provider/SOC |
+| VPN/VPS, HTTP/SOCKS/SSH, multi-hop, proxy residenziale/cooperativo | autenticazione del peer, stato del tunnel, perdite di route/DNS, nuovo evento amministrativo/API, reclamo | credenziale duplicata/rubata, amministratore sconosciuto, fallback diretto o uscita fuori ambito |
+| OHTTP/ODoH/ECH, MASQUE, relay con provider separati, TURN | assegnazione di relay/gateway, versione della chiave/configurazione, connessione diretta non supportata, frequenza di errori/replay | chiave non corrispondente, fallback diretto, realm/peer sconosciuto o avviso di abuso del provider |
+| Tor Browser, bridge, Snowflake/WebTunnel/obfs4/meek, VPN±Tor, servizio onion | stato di avvio, errore del circuito, stato di salute del descrittore/servizio onion e pagina canary di proprietà | incrocio con account personali, connessione inattesa non instradata tramite Tor o chiave del servizio compromessa |
+| I2P, mixnet, GNUnet, rete mesh/store-and-forward, hop locale non IP | insieme di peer, età/numero di sequenza della coda, arrivo al gateway, associazione radio e hash del contenuto | peer/gateway sconosciuto, rollback della sequenza, contenuto non autorizzato o record di custodia mancante |
+| browser remoto/VDI/jump host, runner CI/CD, serverless | sessione IdP, modifica del workflow/immagine/configurazione, nuovo utilizzo del token, audit degli artefatti/esportazioni e del cloud | accesso sconosciuto/modifica del workflow, lettura di segreti, destinazione inattesa o escalation del ruolo nel progetto |
+| laboratorio ORB, fast flux/DGA, CDN/fronting, dead drop/casella di posta per il recupero | inventario dei nodi di proprietà, accessi DNS/edge/oggetti, grafo del controller, firma del job e TTL | nodo/origine/scrittore di oggetti sconosciuto, job non firmato/riprodotto, uscita dalla topologia del laboratorio |
+| drop/nearest-neighbor/bridge a lungo raggio/overlay in uscita/uplink doppio | heartbeat firmato, hash di avvio/configurazione, stato dell'involucro, contesto AP/switch, identità duplicata | nodo spostato/aperto, avvio/hash/percorso inatteso, uso del sentinel o segnalazione del sito |
+| indirizzi temporanei IPv6, migrazione QUIC, MPTCP | prefisso delegato, ID connessione/sottostream, convalida del percorso e sessione del broker | migrazione impossibile, percorsi simultanei non approvati o ripresa della sessione dopo la revoca |
+| IPFS/cache, PIR, fetcher con restrizioni | CID/forma della query/versione della radice, modifica di peer/gateway, reindirizzamento/rifiuto dell'allowlist | pin/query/destinazione inattesa, radice del dataset non firmata o segnalazione di abuso del provider |
+| laboratorio di instradamento per rifrazione/decoy, rendezvous anycast | decisione di diversione di proprietà, arrivo al proxy, origine BGP/RPKI, digest della configurazione regionale | segnale sul percorso di produzione, origine della route sconosciuta, incoerenza tra regione e configurazione |
 
-## Scelta e test di un percorso
+## <span class="translation-source-anchor" id="choosing-and-testing-a-path"></span>Scegliere e testare un percorso
 
-1. Nominare l'osservatore da rimuovere e i dati da nascondere.
-2. Selezionare la famiglia meno complessa che lo rimuove.
-3. Disegnare gli osservatori di sorgente, ingresso, transito, uscita, DNS, account e pagamento.
-4. Usare un'identità separata per endpoint/applicazione.
-5. Verificare bypass IPv4, IPv6, DNS, WebRTC/applicazione e vista della destinazione.
-6. Interrompere ogni hop e confermare che il failure sia chiuso.
-7. Confrontare i log di ogni componente sotto il proprio controllo.
-8. Registrare i collegamenti residui temporali, provider, endpoint e fisici.
+1. Individua l’osservatore da rimuovere e i dati da nascondere.
+2. Scegli la famiglia meno complessa che lo rimuove.
+3. Mappa gli osservatori della sorgente, dell’ingresso, del transito, dell’uscita, del DNS, degli account e dei pagamenti.
+4. Usa un’identità distinta per endpoint/applicazione.
+5. Verifica IPv4, IPv6, DNS, eventuali aggiramenti tramite WebRTC/applicazioni e la visualizzazione della destinazione.
+6. Interrompi ogni passaggio e verifica che, in caso di guasto, il sistema blocchi il traffico.
+7. Confronta i log di ogni componente che controlli.
+8. Registra le informazioni residue su tempistiche, provider, endpoint e collegamenti fisici.
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
-- [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
-- [3] [RFC 9298 — Proxying UDP in HTTP](https://www.rfc-editor.org/rfc/rfc9298.html) and [RFC 9484 — Proxying IP in HTTP](https://www.rfc-editor.org/rfc/rfc9484.html)
-- [4] [Tor Project — Tor protections](https://support.torproject.org/about-tor/introduction/protections/) and [Tor specification introduction](https://spec.torproject.org/intro/)
-- [5] [Tor Project — Unblocking Tor](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/)
-- [6] [Tor Project — Using Tor Browser with a VPN](https://support.torproject.org/tor-browser/general/vpn-with-tor/)
-- [7] [Tor Project — Onion services overview](https://community.torproject.org/onion-services/overview/)
-- [8] [I2P — Threat model](https://www.i2p.net/en/docs/overview/threat-model/)
-- [9] [Katzenpost — Threat model](https://katzenpost.network/docs/threat_model/)
-- [10] [GNUnet — Anonymous file sharing](https://docs.gnunet.org/master/users/fs.html) and [GNUnet VPN limitations](https://docs.gnunet.org/latest/users/vpn.html)
-- [11] [RFC 9230 — Oblivious DoH](https://www.rfc-editor.org/rfc/rfc9230.html) and [RFC 9849 — Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849.html)
-- [12] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/guide/security/secad8ce3233/web)
-- [13] [GSMA — Mandatory SIM registration](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/programme/digital-identity/mandatory-sim-registration-policy-and-regulatory-perspectives-in-the-absence-of-data-protection-laws/)
-- [14] [Kaspersky Securelist — Satellite Turla](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
-- [15] [Google Cloud/Mandiant — China-nexus espionage actors use ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
-- [16] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
-- [17] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
-- [18] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
-- [19] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [20] [WireGuard — Quick Start: NAT and Firewall Traversal Persistence](https://www.wireguard.com/quickstart/)
-- [21] [RFC 8981 — Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6](https://www.rfc-editor.org/rfc/rfc8981.html)
-- [22] [Tor Project — Pluggable transports and bridges](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/) and [Using Snowflake](https://support.torproject.org/anti-censorship/how-can-i-use-snowflake/)
-- [23] [Refraction Networking — project and deployment research](https://refraction.network/) and [Running Refraction Networking for Real](https://refraction.network/papers/deployment-pets20.pdf)
-- [24] [IPFS — HTTP Gateway concepts and request lifecycle](https://docs.ipfs.tech/concepts/ipfs-gateway/)
-- [25] [IETF PEARG — Private Information Retrieval overview](https://datatracker.ietf.org/meeting/121/materials/slides-121-pearg-call-me-by-my-name-simple-practical-private-information-retrieval-for-keyword-queries-00)
-- [26] [RFC 4786 — Operation of Anycast Services](https://www.rfc-editor.org/rfc/rfc4786.html)
-- [27] [RFC 9000 — QUIC connection migration](https://www.rfc-editor.org/rfc/rfc9000.html) and [RFC 8684 — Multipath TCP](https://www.rfc-editor.org/rfc/rfc8684.html)
-- [28] [GitHub — GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+- [1] [EFF — Scegliere la VPN giusta per te](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
+- [2] [RFC 9458 — HTTP Oblivious](https://www.rfc-editor.org/rfc/rfc9458.html)
+- [3] [RFC 9298 — Inoltro di UDP su HTTP](https://www.rfc-editor.org/rfc/rfc9298.html) e [RFC 9484 — Inoltro di IP su HTTP](https://www.rfc-editor.org/rfc/rfc9484.html)
+- [4] [Tor Project — Protezioni di Tor](https://support.torproject.org/about-tor/introduction/protections/) e [Introduzione alle specifiche di Tor](https://spec.torproject.org/intro/)
+- [5] [Tor Project — Come aggirare i blocchi di Tor](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/)
+- [6] [Tor Project — Usare Tor Browser con una VPN](https://support.torproject.org/tor-browser/general/vpn-with-tor/)
+- [7] [Tor Project — Panoramica dei servizi onion](https://community.torproject.org/onion-services/overview/)
+- [8] [I2P — Modello di minaccia](https://www.i2p.net/en/docs/overview/threat-model/)
+- [9] [Katzenpost — Modello di minaccia](https://katzenpost.network/docs/threat_model/)
+- [10] [GNUnet — Condivisione anonima di file](https://docs.gnunet.org/master/users/fs.html) e [Limiti della VPN di GNUnet](https://docs.gnunet.org/latest/users/vpn.html)
+- [11] [RFC 9230 — DoH Oblivious](https://www.rfc-editor.org/rfc/rfc9230.html) e [RFC 9849 — Client Hello crittografato](https://www.rfc-editor.org/rfc/rfc9849.html)
+- [12] [Sicurezza delle piattaforme Apple — Sicurezza di iCloud Private Relay](https://support.apple.com/guide/security/secad8ce3233/web)
+- [13] [GSMA — Registrazione obbligatoria delle SIM](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/programme/digital-identity/mandatory-sim-registration-policy-and-regulatory-perspectives-in-the-absence-of-data-protection-laws/)
+- [14] [Kaspersky Securelist — Turla satellitare](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
+- [15] [Google Cloud/Mandiant — Attori di spionaggio legati alla Cina usano reti ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
+- [16] [MITRE ATT&CK — Domain fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
+- [17] [MITRE ATT&CK — DNS a flusso rapido (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
+- [18] [Volexity — L’attacco del vicino più prossimo](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
+- [19] [RFC 8656 — Attraversamento tramite relay intorno al NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [20] [WireGuard — Guida rapida: persistenza dell’attraversamento di NAT e firewall](https://www.wireguard.com/quickstart/)
+- [21] [RFC 8981 — Estensioni degli indirizzi temporanei per la configurazione automatica senza stato degli indirizzi in IPv6](https://www.rfc-editor.org/rfc/rfc8981.html)
+- [22] [Tor Project — Trasporti collegabili e bridge](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/) e [Uso di Snowflake](https://support.torproject.org/anti-censorship/how-can-i-use-snowflake/)
+- [23] [Refraction Networking — ricerca sul progetto e sulla distribuzione](https://refraction.network/) e [Usare Refraction Networking nella pratica](https://refraction.network/papers/deployment-pets20.pdf)
+- [24] [IPFS — Concetti dei gateway HTTP e ciclo di vita delle richieste](https://docs.ipfs.tech/concepts/ipfs-gateway/)
+- [25] [IETF PEARG — Panoramica sul recupero privato delle informazioni](https://datatracker.ietf.org/meeting/121/materials/slides-121-pearg-call-me-by-my-name-simple-practical-private-information-retrieval-for-keyword-queries-00)
+- [26] [RFC 4786 — Funzionamento dei servizi Anycast](https://www.rfc-editor.org/rfc/rfc4786.html)
+- [27] [RFC 9000 — Migrazione della connessione QUIC](https://www.rfc-editor.org/rfc/rfc9000.html) e [RFC 8684 — TCP multipath](https://www.rfc-editor.org/rfc/rfc8684.html)
+- [28] [GitHub — Riferimento ai runner ospitati da GitHub](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 {{#include ../banners/hacktricks-training.md}}

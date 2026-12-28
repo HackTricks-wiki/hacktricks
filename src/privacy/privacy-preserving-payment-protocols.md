@@ -1,137 +1,137 @@
-# Protocolli di pagamento che preservano la privacy
+# <span class="translation-source-anchor" id="privacy-preserving-payment-protocols"></span>Protocolli di pagamento che tutelano la privacy
 
 {{#include ../banners/hacktricks-training.md}}
 
-I sistemi di pagamento avanzati possono nascondere il pagatore al merchant, nascondere un destinatario o un importo da un ledger pubblico oppure impedire a una mint di collegare un prelievo a un riscatto. Si tratta di proprietà diverse. Nessuna elimina i record relativi ad acquisizione, dispositivo, rete, consegna, contabilità, sanzioni o endpoint.
+I sistemi di pagamento avanzati possono nascondere il pagatore al commerciante, occultare il destinatario o l’importo in un registro pubblico oppure impedire a una zecca di collegare un prelievo a un riscatto. Si tratta di proprietà diverse. Nessuna cancella le tracce di acquisizione, dispositivo, rete, consegna, contabilità, sanzioni o endpoint.
 
-Il [Catalogo delle tecniche di pagamento anonimo](anonymous-payment-techniques.md) fornisce una voce standardizzata `Pros`, `Cons`, `Procedure` passo-passo e `Detection` per ogni famiglia di pagamenti. Questa pagina approfondisce i protocolli avanzati.
+Il [Catalogo delle tecniche di pagamento anonimo](anonymous-payment-techniques.md) offre per ogni categoria di pagamento una voce standardizzata con `Pros`, `Cons`, `Procedure` dettagliata e `Detection`. Questa pagina approfondisce i protocolli avanzati.
 
 {% hint style="danger" %}
-Utilizza esclusivamente fondi e controparti leciti. Non utilizzare protocolli di privacy per eludere gli obblighi di identificazione, sanzioni, imposte, verifiche sull'origine dei fondi o segnalazione delle transazioni. Non gestire un exchange, una mint o un servizio di trasmissione senza comprendere gli obblighi relativi a licenze, custodia, AML e tutela dei consumatori.
+Utilizza solo fondi e controparti leciti. Non usare protocolli per la privacy allo scopo di eludere gli obblighi di identificazione, le sanzioni, gli obblighi fiscali, i controlli sull’origine dei fondi o la segnalazione delle transazioni. Non gestire un servizio di scambio, una zecca o un servizio di trasferimento senza conoscere gli obblighi relativi a licenze, custodia, antiriciclaggio e tutela dei consumatori.
 {% endhint %}
 
-## Confronto tra le opzioni avanzate
+## <span class="translation-source-anchor" id="compare-the-advanced-options"></span>Confronta le opzioni avanzate
 
-| Protocollo | Cosa nasconde al pubblico/merchant | Parte fidata o che osserva | Maturità/disponibilità |
+| Protocollo | Cosa nasconde al pubblico/commerciante | Parte fidata o in grado di osservare | Maturity/availability |
 |---|---|---|---|
-| Bitcoin Silent Payments (BIP 352) | Gli osservatori esterni non possono collegare un payment code riutilizzabile ai relativi output monouso | Il grafo pubblico di Bitcoin rimane; il wallet/index server può vedere le scansioni | Specifica completa; il supporto dei wallet varia |
-| Zcash completamente shielded Orchard | Mittente, destinatario e importo sono cifrati on-chain | Il backend/network del wallet e l'acquisizione/off-ramp rimangono visibili | Implementato; il supporto shielded varia tra wallet/exchange |
-| GNU Taler | Il merchant non deve conoscere l'identità del pagatore; i ricavi del merchant rimangono rendicontabili | L'exchange/banca Taler vede il finanziamento; il merchant vede l'ordine | Le implementazioni sono geograficamente limitate |
-| Federated Chaumian e-cash | La federation non dovrebbe collegare le note emesse ai trasferimenti/riscatti interni | Il quorum dei guardian custodisce le riserve; i gateway vedono l'attività ai confini | Implementazioni community emergenti |
-| Lightning BOLT 12/route blinding | Riduce la divulgazione di destinatario/node e route | Endpoint, hop selezionati, funding chain e wallet services | Il supporto dipende dal wallet |
-| Virtual card/token | Il merchant riceve una credenziale vincolata, non un PAN riutilizzabile | Issuer/network conservano pagatore e transazione | Maturo e ampiamente disponibile |
+| Pagamenti silenziosi di Bitcoin (BIP 352) | Gli osservatori esterni non possono collegare un codice di pagamento riutilizzabile ai relativi output monouso | Il grafo pubblico di Bitcoin resta visibile; il server di scansione/indicizzazione del portafoglio potrebbe osservare le scansioni | Specifiche complete; il supporto dei portafogli varia |
+| Zcash Orchard completamente schermato | Mittente, destinatario e importo sono cifrati on-chain | Restano visibili il backend del portafoglio/la rete e le fasi di acquisizione/conversione in valuta tradizionale | In uso; il supporto alle transazioni schermate varia a seconda del portafoglio/exchange |
+| GNU Taler | Il commerciante non deve conoscere l’identità del pagatore; i ricavi del commerciante restano tracciabili | L’exchange/la banca Taler vede il finanziamento; il commerciante vede l’ordine | La disponibilità è geograficamente limitata |
+| Moneta elettronica federata di Chaum | La federazione non dovrebbe poter collegare le banconote emesse ai trasferimenti interni o al riscatto | Il quorum dei custodi Guardian custodisce le riserve; i gateway vedono l’attività ai confini | Implementazioni emergenti nelle community |
+| Lightning BOLT 12/offuscamento del percorso | Riduce la divulgazione del destinatario/nodo e del percorso | Endpoint, hop selezionati, catena di finanziamento e servizi di wallet | Il supporto dipende dal wallet |
+| Carta/token virtuale | L’esercente riceve una credenziale con limitazioni, non un PAN riutilizzabile | L’emittente/la rete conservano i dati del pagante e della transazione | Maturo e ampiamente disponibile |
 
-## Bitcoin Silent Payments (BIP 352)
+## <span class="translation-source-anchor" id="bitcoin-silent-payments-bip-352"></span>Pagamenti silenziosi Bitcoin (BIP 352)
 
-Silent Payments consente a un destinatario di pubblicare un unico payment code statico, mentre ogni mittente deriva un output Taproot univoco. Un osservatore esterno della chain non può collegare direttamente tali output al code pubblicato e non è necessaria alcuna richiesta interattiva di indirizzo né un output di notifica on-chain. BIP 352 è contrassegnato come **Complete**, ma introduce un costo di scansione ed è incompatibile con i wallet che non lo hanno implementato.<sup>[[1]](#references)</sup>
+Silent Payments consente al destinatario di pubblicare un unico codice di pagamento statico, mentre ogni mittente ricava un output Taproot univoco. Un osservatore esterno della blockchain non può collegare direttamente questi output al codice pubblicato e non è necessaria alcuna richiesta interattiva di indirizzo né un output di notifica on-chain. BIP 352 è contrassegnato come **completo**, ma comporta costi di scansione ed è incompatibile con i wallet che non lo hanno implementato.<sup>[[1]](#references)</sup>
 
-### Workflow del destinatario
+### <span class="translation-source-anchor" id="receiver-workflow"></span>Procedura per il destinatario
 
-1. Seleziona un wallet mantenuto attivamente che supporti esplicitamente la ricezione BIP 352; verifica la funzionalità nella documentazione attuale del wallet, non in un'affermazione sui social media.
-2. Esegui il backup del seed del wallet e del materiale relativo a descriptor/key di Silent Payment utilizzando il metodo di recovery documentato dal wallet. Testa la discovery con un piccolo importo su testnet/mainnet prima di pubblicare il code.
-3. Genera **labels** separate per campagne, fatture o controparti quando il wallet supporta le labels BIP 352. Le labels aiutano la contabilità locale senza pubblicare indirizzi collegabili.
-4. Pubblica il code statico di Silent Payment tramite un canale autenticato. È riutilizzabile, ma un impostore può sostituirlo con il proprio code.
-5. Esegui la scansione tramite un full node locale quando possibile. Un server di indicizzazione/scansione di terze parti può apprendere i tempi delle richieste o i dati dei filtri, anche se non può effettuare spese.
-6. Mantieni gli UTXO scoperti con le relative labels e applica le stesse regole di coin control del Bitcoin ordinario. Spenderli o consolidarli può rivelare relazioni di proprietà.
-7. Verifica che il recovery individui i pagamenti senza dipendere da un indice esterno di cui non è stato eseguito il backup.
+1. Scegli un wallet aggiornato che supporti esplicitamente la ricezione tramite BIP 352; verifica la funzionalità nella documentazione aggiornata del wallet, non sulla base di un’affermazione sui social media.
+2. Esegui il backup del seed del wallet e dei dati del descriptor/della chiave Silent Payment usando il metodo di ripristino documentato dal wallet. Prima di pubblicare il codice, verifica il rilevamento con un piccolo importo su testnet/mainnet.
+3. Crea **etichette** separate per campagne, fatture o controparti, se il wallet supporta le etichette BIP 352. Le etichette agevolano la contabilità locale senza pubblicare indirizzi collegabili.
+4. Pubblica il codice Silent Payment statico tramite un canale autenticato. È riutilizzabile, ma un impostore potrebbe sostituirlo con un proprio codice.
+5. Quando possibile, esegui la scansione tramite un nodo completo locale. Un server di indicizzazione/scansione di terze parti può apprendere gli orari delle richieste o i dati dei filtri, anche se non può spendere i fondi.
+6. Tieni le UTXO rilevate etichettate e applica le stesse regole di controllo delle monete usate per i normali Bitcoin. Spenderle o consolidarle può rivelare legami tra i proprietari.
+7. Verifica che il ripristino individui i pagamenti senza dipendere da un indice esterno di cui non è stato eseguito il backup.
 
-### Workflow del mittente
+### <span class="translation-source-anchor" id="sender-workflow"></span>Procedura per il mittente
 
-1. Verifica che il wallet supporti l'invio alla versione dell'indirizzo e autentica il code statico lungo del destinatario.
-2. Lascia che sia il wallet a costruire l'output; non convertire né troncare manualmente il code.
-3. Esamina attentamente gli input selezionati. Silent Payments migliora la privacy dell'indirizzo del destinatario, ma gli input del mittente rimangono nel grafo pubblico.
-4. Utilizza il fee bumping/il comportamento PSBT supportato dal wallet. BIP 352 richiede una nuova derivazione dell'output se gli input cambiano e alcune modalità di signing non sono sicure.
-5. Conserva una ricevuta o una prova cifrata necessaria per controversie o contabilità.
+1. Verifica che il wallet supporti l’invio alla versione dell’indirizzo e autentica il lungo codice statico del destinatario.
+2. Lascia che sia il wallet a generare l’output; non convertire né troncare manualmente il codice.
+3. Esamina attentamente gli input selezionati. I Silent Payments migliorano la privacy degli indirizzi dei destinatari, ma gli input del mittente restano visibili sulla blockchain pubblica.
+4. Usa le funzionalità di aumento delle commissioni e di gestione PSBT supportate dal wallet. BIP 352 richiede di ricalcolare gli output se gli input cambiano, e alcune modalità di firma non sono sicure.
+5. Conserva una ricevuta o una prova cifrata necessaria per eventuali contestazioni o per la contabilità.
 
-Silent Payments risolve il problema della pubblicazione ripetuta dell'indirizzo del destinatario. Non nasconde l'importo, i tempi della transazione, il cluster del mittente, la cronologia di acquisizione o la successiva co-spesa.
+I Silent Payments risolvono il problema della pubblicazione ripetuta degli indirizzi dei destinatari. Non nascondono gli importi, la tempistica delle transazioni, il cluster del mittente, la cronologia di acquisizione o le successive spese congiunte.
 
-## Pagamenti Zcash completamente shielded
+## <span class="translation-source-anchor" id="zcash-fully-shielded-payments"></span>Pagamenti Zcash completamente schermati
 
-Zcash supporta pool di valore transparent e shielded. Le transazioni shielded Orchard utilizzano zero-knowledge proofs, consentendo ai nodi di verificare la validità mentre i dettagli della transazione sono cifrati; gli Unified Addresses possono contenere più tipi di destinatario.<sup>[[2]](#references)</sup> La privacy dipende dal percorso effettivamente selezionato dal wallet, non dal primo carattere dell'indirizzo visualizzato.
+Zcash supporta pool di valore trasparenti e schermati. Le transazioni schermate Orchard usano prove a conoscenza zero, così i nodi possono verificarne la validità mentre i dettagli della transazione sono cifrati; Gli indirizzi unificati possono contenere più tipi di destinatario.<sup>[[2]](#references)</sup> La privacy dipende dal percorso effettivamente scelto dal wallet, non dal primo carattere dell’indirizzo visualizzato.
 
-### Workflow shielded
+### <span class="translation-source-anchor" id="shielded-workflow"></span>Procedura schermata
 
-1. Scegli un wallet mantenuto attivamente che identifichi chiaramente il comportamento **shielded-by-default** e il supporto Orchard attuale. Verifica il download ed esegui il backup/test del seed.
-2. Ottieni ZEC legalmente e registra base/origine. Un exchange conosce comunque l'acquisizione e il withdrawal.
-3. Ricevi verso un Unified Address supportato dal wallet, quindi verifica se la transazione è finita in un pool shielded. Non presumere lo shielding automatico senza confermare il comportamento del wallet.
-4. Preferisci i trasferimenti **shielded-to-shielded**. I movimenti transparent-to-shielded e shielded-to-transparent ai confini espongono valori/tempi pubblici e possono consentire la correlazione degli importi; la specifica Orchard osserva che una spesa verso un indirizzo non-Orchard rivela il valore della transazione.<sup>[[3]](#references)</sup>
-5. Evita round trip con importi esatti distintivi e attraversamenti immediati dei confini. Si tratta di igiene della privacy, non di un'autorizzazione a oscurare la proprietà o la rendicontazione.
-6. Utilizza il percorso di network privacy supportato dal wallet. La crittografia shielded non nasconde IP/tempi ai wallet server o ai peer.
-7. Conserva i record interni di compliance e utilizza le viewing key solo per audit/disclosure deliberati, dopo averne compreso l'ambito.
-8. Conferma il supporto del wallet/exchange del destinatario prima dell'invio; un destinatario transparent imposto modifica la proprietà di privacy.
+1. Scegli un wallet aggiornato che indichi chiaramente il comportamento **schermato per impostazione predefinita** e il supporto attuale per Orchard. Verifica il download ed esegui il backup e il test della seed.
+2. Ottieni ZEC legalmente e registra la base e la provenienza. L’exchange conosce comunque l’acquisto e il prelievo.
+3. Ricevi su un indirizzo unificato supportato dal wallet, poi controlla se la transazione è finita in un pool schermato. Non dare per scontato che la schermatura avvenga automaticamente: verifica il funzionamento del wallet.
+4. Preferisci i trasferimenti **da schermato a schermato** . I trasferimenti dal trasparente allo schermato e dallo schermato al trasparente espongono valori e tempistiche pubblici e possono consentire di correlare gli importi; la specifica Orchard osserva che spendere verso un indirizzo non Orchard rivela il valore della transazione.<sup>[[3]](#references)</sup>
+5. Evita trasferimenti di andata e ritorno con importi esatti e insoliti e attraversamenti immediati del confine. È una buona pratica per la privacy, non un’autorizzazione a occultare la titolarità o le informazioni da dichiarare.
+6. Usa il percorso per la privacy di rete supportato dal wallet. La crittografia schermata non nasconde l’indirizzo IP o la tempistica ai server del wallet o ai peer.
+7. Conserva registrazioni interne per la conformità e usa le chiavi di visualizzazione solo per audit o divulgazioni intenzionali, dopo averne compreso la portata.
+8. Verifica che il wallet o l’exchange del destinatario siano compatibili prima di inviare; un destinatario trasparente imposto modifica le caratteristiche di privacy.
 
-## GNU Taler: pagatore anonimo, merchant rendicontabile
+## <span class="translation-source-anchor" id="gnu-taler-anonymous-payer-accountable-merchant"></span>GNU Taler: pagatore anonimo, commerciante identificabile
 
-GNU Taler è un protocollo open di pagamento elettronico che utilizza valute tradizionali, blind signatures e l'integrazione con exchange/banca regolamentati. Il suo design mira a mantenere anonimi i clienti nei confronti dei merchant, mentre i merchant rimangono identificabili e soggetti a imposte.<sup>[[4]](#references)</sup> Non è una cryptocurrency e la disponibilità dipende da un exchange regionale compatibile, una banca, un wallet e un merchant.
+GNU Taler è un protocollo di pagamento elettronico aperto che usa valute tradizionali, firme cieche e l’integrazione con exchange e banche regolamentati. Il suo design mira a mantenere anonimi i clienti nei confronti dei commercianti, mentre questi ultimi restano identificabili e soggetti a tassazione.<sup>[[4]](#references)</sup> Non è una criptovaluta e la disponibilità dipende dalla presenza di un exchange, una banca, un wallet e un commerciante compatibili nella regione.
 
-### Workflow dell'utente dove disponibile
+### <span class="translation-source-anchor" id="user-workflow-where-deployed"></span>Procedura utente nei luoghi in cui il servizio è disponibile
 
-1. Identifica un exchange Taler operativo e un merchant nella valuta/giurisdizione pertinente; leggi i termini attuali, le commissioni, le informazioni KYC e le informative sulla privacy.
-2. Installa il wallet ufficiale e verifica la sua origine. Proteggi i dati di backup/recovery del wallet come denaro contante, perché il valore del wallet può essere un bearer asset.
-3. Preleva il valore tramite il flusso banca/exchange supportato utilizzando informazioni veritiere. L'istituto di finanziamento/exchange può conoscere il withdrawal, anche se le blind signatures interrompono il collegamento diretto tra coin e withdrawal.
-4. Esamina il merchant contract nel wallet: identità del merchant, articolo/riepilogo, importo, commissioni, rimborso e condizioni di consegna.
-5. Paga e conserva i dati della ricevuta necessari per rimborso, garanzia, contabilità o imposte.
-6. Non riutilizzare identificatori opzionali di sessione/account del merchant se è richiesta l'unlinkability nei confronti del merchant.
-7. Mantieni nel threat model i metadati del wallet, della rete e della consegna; la crittografia di pagamento di Taler non nasconde un indirizzo di spedizione o un endpoint compromesso.
+1. Individua un exchange Taler operativo e un commerciante che operi nella valuta e nella giurisdizione pertinenti; leggi i termini, le commissioni e le informative KYC e sulla privacy aggiornati.
+2. Installa il wallet ufficiale e verificane la provenienza. Proteggi i dati di backup e ripristino del wallet come denaro contante, perché il valore contenuto nel wallet può essere un bene al portatore.
+3. Preleva valore tramite la procedura bancaria o dell’exchange supportata, fornendo informazioni veritiere. L’istituto che fornisce i fondi o l’exchange può conoscere il prelievo, anche se le firme cieche interrompono il collegamento diretto tra la moneta e il prelievo.
+4. Esamina il contratto del commerciante nel wallet: identità del commerciante, articolo/riepilogo, importo, commissioni, condizioni di rimborso e consegna.
+5. Effettua il pagamento e conserva i dati della ricevuta necessari per rimborsi, garanzie, contabilità o imposte.
+6. Non riutilizzare gli identificatori facoltativi di sessione/account del commerciante se è necessario che il commerciante non possa collegare le tue attività.
+7. Includi nel modello di minaccia i metadati del wallet, della rete e della consegna: la crittografia dei pagamenti di Taler non nasconde un indirizzo di spedizione né un endpoint compromesso.
 
-Il merchant e l'exchange rimangono responsabili e la gestione di uno dei due componenti può costituire un'attività regolamentata di servizi di pagamento.
+Il commerciante e l'exchange restano responsabili e la gestione di uno dei due componenti può costituire un'attività regolamentata di servizi di pagamento.
 
-## Federated Chaumian e-cash
+## <span class="translation-source-anchor" id="federated-chaumian-e-cash"></span>E-cash Chaumian federato
 
-Chaumian e-cash utilizza blind signatures affinché una mint firmi un token senza vedere il token non blinding speso successivamente. Fedimint distribuisce la custodia delle riserve e il signing tra una guardian federation; la sua documentazione afferma che i guardian vedono le riserve aggregate/le note in circolazione, ma non dovrebbero vedere il saldo individuale né chi ha pagato chi all'interno della federation.<sup>[[5]](#references)</sup>
+L'e-cash Chaumian usa firme cieche, affinché una zecca firmi un token senza vedere il token non accecato che verrà speso in seguito. Fedimint distribuisce la custodia delle riserve e la firma tra i membri di una federazione di guardian; la sua documentazione afferma che i guardian vedono le riserve aggregate e le banconote in circolazione, ma non dovrebbero vedere i singoli saldi né chi ha pagato chi all'interno della federazione.<sup>[[5]](#references)</sup>
 
-Si tratta di **valore bearer custodial**. Un quorum sufficiente di guardian controlla le riserve; il malfunzionamento della federation, guardian disonesti, bug software o la perdita dello stato client possono causare una perdita. Depositi, withdrawal e gateway Lightning sono eventi di confine visibili e possono correlare tempi/importi.
+Si tratta di **valore al portatore custodito da terzi**. Un quorum sufficiente di guardian controlla le riserve; il fallimento della federazione, guardian disonesti, bug nel software o la perdita dello stato del client possono causare perdite. I depositi, i prelievi e i gateway Lightning sono eventi visibili ai confini del sistema e possono consentire correlazioni basate su tempi e importi.
 
-### Workflow a rischio limitato
+### <span class="translation-source-anchor" id="limited-risk-workflow"></span>Procedura a rischio limitato
 
-1. Utilizza solo un piccolo importo che puoi permetterti di perdere. Considera le federation pubbliche/sconosciute più rischiose rispetto a guardian con una responsabilità nel mondo reale.
-2. Verifica l'invito alla federation tramite un canale autenticato e registra identità dei guardian, quorum, giurisdizione, commissioni, recovery e policy di chiusura.
-3. Installa un wallet compatibile mantenuto attivamente, verificalo e comprendi il suo schema di backup prima di depositare.
-4. Deposita Bitcoin acquisiti legalmente tramite il percorso documentato. Registra il peg-in per la contabilità e considera pubblici o noti al confine i relativi tempi/importi.
-5. All'interno della federation, utilizza payment request fresche ed evita di aggiungere identificatori di account/chat/consegna che ricreino il collegamento rimosso dalla blind signature.
-6. Per i pagamenti Lightning, considera il gateway un osservatore aggiuntivo delle invoice e dei tempi al confine.
-7. Esegui il redeem/withdraw secondo la policy, aspettandoti che un importo distintivo e tempi immediati possano essere correlati a un deposito o a un pagamento esterno.
-8. Conserva privatamente i record fiscali, di origine e di autorizzazione; non chiedere ai guardian o ai gateway di dichiarare erroneamente l'attività.
+1. Usa solo una piccola somma che puoi permetterti di perdere. Considera le federazioni pubbliche o sconosciute più rischiose di quelle con guardian responsabili nel mondo reale.
+2. Verifica l'invito alla federazione tramite un canale autenticato e annota le identità dei guardian, il quorum, la giurisdizione, le commissioni, le procedure di recupero e le politiche di chiusura.
+3. Installa un wallet compatibile e aggiornato, verificalo e comprendi il suo sistema di backup prima di depositare.
+4. Deposita Bitcoin acquisiti legalmente tramite la procedura documentata. Registra l'operazione di peg-in ai fini contabili e supponi che i tempi e l'importo siano pubblici o noti al confine del sistema.
+5. All'interno della federazione, usa richieste di pagamento nuove ed evita di aggiungere identificatori di account, chat o consegna che ricreino il collegamento eliminato dalla firma cieca.
+6. Per i pagamenti Lightning, considera il gateway un ulteriore osservatore delle fatture e dei tempi degli eventi al confine del sistema.
+7. Riscatta o preleva secondo le regole, tenendo presente che un importo insolito e tempi ravvicinati possono essere correlati a un deposito o a un pagamento esterno.
+8. Conserva privatamente i documenti fiscali, di provenienza e di autorizzazione; non chiedere ai guardian o ai gateway di dichiarare il falso sulle attività.
 
-Non descrivere il federated e-cash come trustless, self-custodial o anonimo garantito.
+Non descrivere l'e-cash federato come privo di fiducia, a custodia autonoma o garantito anonimo.
 
-## BOLT 12 offers e route blinding
+## <span class="translation-source-anchor" id="bolt-12-offers-and-route-blinding"></span>Offerte BOLT 12 e offuscamento delle rotte
 
-Le BOLT 12 offers possono essere riutilizzabili senza pubblicare un indirizzo on-chain stabile e possono utilizzare blinded paths, in modo che il pagatore non debba conoscere l'identità o il percorso clear del node del destinatario. Questo integra, ma non sostituisce, l'onion routing già esistente di Lightning.
+Le offerte BOLT 12 possono essere riutilizzate senza pubblicare un indirizzo on-chain stabile e possono usare percorsi offuscati, così che chi paga non debba conoscere l'identità o il percorso chiari del nodo del destinatario. Questa funzione integra, ma non sostituisce, l'attuale instradamento onion di Lightning.
 
 Prima dell'uso:
 
-1. Conferma che i wallet del mittente e del destinatario supportino le stesse funzionalità BOLT 12 attuali; non dedurre il supporto dal generico branding “Lightning”.
-2. Autentica l'offer out of band e controlla importo, issuer/descrizione e regole di ricorrenza.
-3. Utilizza un contesto invoice/payment fresco generato dall'offer.
-4. Mantieni al minimo gli alias dei node, le informazioni di contatto pubbliche e gli endpoint di rete stabili.
-5. Presumi che mittente/destinatario, primo/ultimo hop, wallet service, grafo dei canali e funding/chiusura on-chain divulghino comunque parti della relazione.
+1. Verifica che i wallet del mittente e del destinatario supportino le stesse funzionalità BOLT 12 aggiornate; non dedurre il supporto dalla generica dicitura «Lightning».
+2. Autentica l'offerta tramite un canale separato e controlla l'importo, l'emittente o la descrizione e le regole di ricorrenza.
+3. Usa un contesto di fatturazione/pagamento nuovo, generato dall’offerta.
+4. Mantieni al minimo gli alias dei nodi, le informazioni di contatto pubbliche e gli endpoint di rete stabili.
+5. Presumi che mittente/destinatario, primo/ultimo hop, servizio di wallet, grafo dei canali e finanziamento/chiusura on-chain continuino a rivelare parti della relazione.
 
-## Auditabilità senza divulgazione pubblica
+## <span class="translation-source-anchor" id="auditability-without-public-disclosure"></span>Verificabilità senza divulgazione pubblica
 
 Privacy e audit possono coesistere:
 
-- Conserva labels, invoice, autorizzazione, cost basis e mapping della proprietà in forma cifrata al di fuori del protocollo pubblico.
-- Separa una **view/audit key** da una spending key quando il protocollo ne fornisce una; testa prima la sua divulgazione esatta su un wallet di esempio.
-- Fornisci all'auditor la prova con il minimo ambito necessario, non un seed o una credenziale di spesa senza restrizioni.
-- Registra versione del software, protocollo/pool, transaction ID o proof, finalità della controparte e fonte del tasso di cambio al momento della transazione.
-- Definisci conservazione e cancellazione invece di accumulare un identity graph permanente non cifrato.
+- Mantieni etichette, fatture, autorizzazioni, costo di acquisto e mappature della proprietà crittografati al di fuori del protocollo pubblico.
+- Separa una **chiave di visualizzazione/audit** da una chiave di spesa, quando il protocollo la prevede; prima verifica su un wallet di prova cosa rivela esattamente.
+- Fornisci al revisore la prova minima con ambito limitato, anziché un seed o una credenziale di spesa senza restrizioni.
+- Registra la versione del software, il protocollo/pool, l’ID della transazione o la prova, lo scopo della controparte e la fonte del tasso di cambio al momento della transazione.
+- Definisci tempi di conservazione e cancellazione, invece di accumulare un grafo permanente delle identità non crittografato.
 
-## Checklist di selezione
+## <span class="translation-source-anchor" id="selection-checklist"></span>Lista di controllo per la scelta
 
-- [ ] Il campo nascosto e l'osservatore sono indicati con precisione.
-- [ ] Il supporto di wallet/protocollo è stato verificato alla data della transazione.
-- [ ] Sono documentati i collegamenti relativi ad acquisizione, rete, node/RPC, controparte, consegna e spesa successiva.
-- [ ] Sono accettati i rischi relativi a custodia, recovery, liquidità, solvibilità di issuer/federation e rimborsi.
-- [ ] I record obbligatori relativi a identità, imposte, sanzioni, origine e organizzazione rimangono accurati.
-- [ ] Un piccolo test end-to-end, incluso recovery e audit proof, è andato a buon fine.
+- [ ] Il campo nascosto e l’osservatore sono definiti con precisione.
+- [ ] Il supporto del wallet/protocollo è stato verificato alla data della transazione.
+- [ ] I collegamenti tra acquisizione, rete, nodo/RPC, controparte, consegna e spesa successiva sono documentati.
+- [ ] I rischi relativi a custodia, recupero, liquidità, solvibilità dell’emittente/federazione e rimborsi sono accettati.
+- [ ] I dati richiesti su identità, imposte, sanzioni, provenienza e organizzazione restano accurati.
+- [ ] Un test completo su piccola scala, compresi il recupero e la prova di audit, è riuscito.
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [BIP 352 — Pagamenti silenziosi](https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki)
-- [2] [Zcash — Indirizzi unificati](https://z.cash/learn/what-are-zcash-unified-addresses/) and [The Orchard Book — Keys and addresses](https://zcash.github.io/orchard/design/keys.html)
-- [3] [ZIP 224 — Protocollo shielded Orchard](https://zips.z.cash/zip-0224)
-- [4] [Documentazione GNU Taler](https://docs.taler.net/) and [Merchant Manual — About GNU Taler](https://docs.taler.net/taler-merchant-manual.html)
-- [5] [Fedimint — Come funziona](https://fedimint.org/users/how-it-works), [How federations work](https://fedimint.org/guardians/how-federations-work), and [Threshold blind signatures](https://docs.fedimint.org/crypto/index.html)
-- [6] [BOLT 12 — Offers](https://github.com/lightning/bolts/blob/master/12-offer-encoding.md)
+- [2] [Zcash — Indirizzi unificati](https://z.cash/learn/what-are-zcash-unified-addresses/) e [Il libro di Orchard — Chiavi e indirizzi](https://zcash.github.io/orchard/design/keys.html)
+- [3] [ZIP 224 — Protocollo schermato Orchard](https://zips.z.cash/zip-0224)
+- [4] [Documentazione di GNU Taler](https://docs.taler.net/) e [Manuale per commercianti — Informazioni su GNU Taler](https://docs.taler.net/taler-merchant-manual.html)
+- [5] [Fedimint — Come funziona](https://fedimint.org/users/how-it-works), [Come funzionano le federazioni](https://fedimint.org/guardians/how-federations-work) e [Firme cieche a soglia](https://docs.fedimint.org/crypto/index.html)
+- [6] [BOLT 12 — Offerte](https://github.com/lightning/bolts/blob/master/12-offer-encoding.md)
 {{#include ../banners/hacktricks-training.md}}

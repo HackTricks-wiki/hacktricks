@@ -1,13 +1,13 @@
-# Angr - Esempi
+# <span class="translation-source-anchor" id="angr---examples"></span>Angr - Esempi
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> angr può modellare più conversioni `scanf`, ma la sua SimProcedure è incompleta. Prova prima il modello integrato. Se gestisce male un formato specifico, sostituisci quella chiamata con un hook specifico per il formato oppure avvia l'esecuzione dopo la chiamata e inizializza tu stesso i suoi output.<sup>[[2]](#references)[[3]](#references)</sup>
+> angr può modellare più conversioni `scanf`, ma la sua SimProcedure è incompleta. Prova prima il modello integrato. Se gestisce male un formato specifico, sostituisci quella chiamata con un hook specifico per il formato oppure riprendi l'esecuzione dopo la chiamata e inizializza manualmente i suoi output.<sup>[[2]](#references)[[3]](#references)</sup>
 
-Codice tratto da [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup> Vedi anche [le basi di angr](./) per le API di stato, solver e hook.
+Codici tratti da [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup> Vedi anche [le basi di angr](./) per le API di stato, solver e hook.
 
-### Input per raggiungere un indirizzo (indicando l'indirizzo)
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-the-address"></span>Input per raggiungere l'indirizzo (che indica l'indirizzo)
 
 ```python
 import angr
@@ -42,7 +42,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Input per raggiungere l'indirizzo (indicando le stampe)
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-prints"></span>Input per raggiungere l'indirizzo (che indica le stampe)
 
 ```python
 # If you don't know the address you want to recah, but you know it's printing something
@@ -79,7 +79,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Valori del registro
+### <span class="translation-source-anchor" id="registry-values"></span>Valori dei registri
 
 ```python
 # If a particular scanf format is modeled incorrectly, begin after the call
@@ -144,7 +144,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Valori dello stack
+### <span class="translation-source-anchor" id="stack-values"></span>Valori dello stack
 
 ```python
 # Put bit vectors in th stack to find out the vallue that stack position need to
@@ -208,11 +208,11 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-In questo scenario, l'input è stato acquisito con `scanf("%u %u")` ed è stato fornito il valore `"1 1"`, quindi i valori **`0x00000001`** sullo stack provengono dall'**input dell'utente**. Puoi vedere che questi valori iniziano in `$ebp - 8`. Pertanto, nel codice abbiamo **sottratto 8 byte a `$esp` (poiché in quel momento `$ebp` e `$esp` avevano lo stesso valore)** e poi abbiamo eseguito il push del BVS.
+In questo scenario, l'input è stato acquisito con `scanf("%u %u")` ed è stato fornito il valore `"1 1"`, quindi i valori **`0x00000001`** sullo stack provengono dall'**input dell'utente**. Puoi vedere come questo valore inizia in `$ebp - 8`. Pertanto, nel codice abbiamo **sottratto 8 byte a `$esp` (poiché in quel momento `$ebp` e `$esp` avevano lo stesso valore)** e poi abbiamo inserito il BVS.
 
-![Inserire bit vector nello stack per scoprire il valore che una posizione dello stack deve avere per raggiungere un flusso del programma: in questo scenario, l'input è stato acquisito con scanf("%u %u") ed è stato fornito il valore "1...](<../../../images/image (136).png>)
+![Inserisci vettori di bit nello stack per scoprire il valore richiesto in quella posizione dello stack per raggiungere un flusso del programma: in questo scenario, l'input è stato acquisito con scanf("%u %u") ed è stato fornito il valore "1...](<../../../images/image (136).png>)
 
-### Valori di memoria statici (variabili globali)
+### <span class="translation-source-anchor" id="static-memory-values-global-variables"></span>Valori della memoria statica (variabili globali)
 
 ```python
 import angr
@@ -275,7 +275,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Valori di memoria dinamica (Malloc)
+### <span class="translation-source-anchor" id="dynamic-memory-values-malloc"></span>Valori della memoria dinamica (Malloc)
 
 ```python
 import angr
@@ -336,7 +336,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Simulazione di file
+### <span class="translation-source-anchor" id="file-simulation"></span>Simulazione dei file
 
 ```python
 #In this challenge a password is read from a file and we want to simulate its content
@@ -394,7 +394,7 @@ if __name__ == '__main__':
 ```
 
 > [!TIP]
-> Nota che il file simbolico potrebbe anche contenere dati costanti uniti a dati simbolici:
+> Nota che il file simbolico può contenere anche dati costanti combinati con dati simbolici:
 >
 > ```python
 >  # Hello world, my name is John.
@@ -417,11 +417,11 @@ if __name__ == '__main__':
 >  # (!)
 > ```
 
-### Applicare vincoli
+### <span class="translation-source-anchor" id="applying-constrains"></span>Applicazione dei vincoli
 
 > [!TIP]
-> A volte operazioni semplici per una persona, come confrontare 2 parole di 16 caratteri **carattere per carattere** (in un loop), **costano** molto ad **angr**, perché deve generare rami **esponenzialmente**, dato che genera 1 ramo per ogni if: `2^16`\
-> Perciò è più facile **chiedere ad angr di raggiungere un punto precedente** (in cui la parte davvero difficile è già stata completata) e **impostare manualmente quei vincoli**.
+> A volte, operazioni semplici per una persona, come confrontare due parole di 16 caratteri **carattere per carattere** (in un ciclo), **costano** molto ad **angr** , perché deve generare rami **esponenzialmente** dato che crea un ramo per ogni if: `2^16`\
+> Pertanto, è più semplice **chiedere ad angr di raggiungere un punto precedente** (in cui la parte davvero difficile è già stata completata) e **impostare manualmente quei vincoli**.
 
 ```python
 # After perform some complex poperations to the input the program checks
@@ -500,10 +500,10 @@ if __name__ == '__main__':
 > [!TIP]
 > Un'altra cosa che puoi fare in questi scenari è **agganciare la funzione, fornendo ad angr qualcosa che possa comprendere** più facilmente.
 
-### Manager di simulazione
+### <span class="translation-source-anchor" id="simulation-managers"></span>Manager di simulazione
 
-Alcuni manager di simulazione possono essere più utili di altri. Nell'esempio precedente c'era un problema, perché venivano creati molti rami utili. Qui, la tecnica **veritesting** li unirà e troverà una soluzione.\
-Questo manager di simulazione può anche essere attivato con: `simulation = project.factory.simgr(initial_state, veritesting=True)`
+Alcuni manager di simulazione possono essere più utili di altri. Nell'esempio precedente si è verificato un problema perché sono stati creati molti rami utili. Qui, la tecnica **veritesting** li unirà e troverà una soluzione.\
+Questo manager di simulazione può essere attivato anche con: `simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 ```python
 import angr
@@ -543,7 +543,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Hooking/Bypassing una chiamata a una funzione
+### <span class="translation-source-anchor" id="hookingbypassing-one-call-to-a-function"></span>Hooking/aggirare una chiamata a una funzione
 
 ```python
 # This level performs the following computations:
@@ -613,7 +613,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Hooking di una funzione / Simprocedure
+### <span class="translation-source-anchor" id="hooking-a-function--simprocedure"></span>Hooking di una funzione / Simprocedure
 
 ```python
 # Hook to the function called check_equals_WQNDNKKWAWOLXBAC
@@ -699,9 +699,9 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Simulare scanf con più parametri
+### <span class="translation-source-anchor" id="simulate-scanf-with-several-params"></span>Simulare scanf con più parametri
 
-Per un modello `scanf("%u %u", ...)` non supportato o impreciso, un hook specifico per il formato può scrivere entrambi gli output. Restituisci il numero di conversioni riuscite, così il chiamante ottiene un risultato coerente. Questo evita il parsing e non modella EOF o input malformato.<sup>[[2]](#references)[[3]](#references)</sup>
+Per un modello `scanf("%u %u", ...)` non supportato o impreciso, un hook specifico per il formato può scrivere entrambi i risultati. Restituisci il numero di conversioni riuscite, così il chiamante ottiene un risultato coerente. In questo modo si evita l’analisi del formato e non si modellano EOF o input malformati.<sup>[[2]](#references)[[3]](#references)</sup>
 
 ```python
 # Replace this one known scanf format, not scanf in general.
@@ -765,14 +765,14 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Individuare puntatori alle istruzioni controllati dall'input
+### <span class="translation-source-anchor" id="finding-input-controlled-instruction-pointers"></span>Individuare puntatori alle istruzioni controllati dall’input
 
-Quando analizzi un binario con un salto indiretto controllato dall'input o un indirizzo di ritorno sovrascritto, salva gli stati in cui il puntatore alle istruzioni può assumere molti valori. Uno stato `unconstrained` è un indizio, non una prova di exploitability: angr può generare valori unconstrained anche a partire da memoria non inizializzata o da un ambiente impreciso. Verifica se i *byte dell'input* possono indirizzare il salto a un indirizzo eseguibile a scelta, quindi riprova il programma reale con i byte risultanti.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Quando si analizza un binario con un salto indiretto controllato dall’input o un indirizzo di ritorno sovrascritto, salva gli stati il cui puntatore alle istruzioni può assumere molti valori. Uno stato `unconstrained` è un indizio, non una prova di sfruttabilità: angr può creare valori non vincolati anche a partire da memoria non inizializzata o da un ambiente modellato in modo impreciso. Verifica se i *byte di input* possono consentire un salto a un indirizzo eseguibile scelto, quindi riproduci i byte risultanti nel programma reale.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-L'esempio presuppone un binario con un simbolo `win` noto e input da stdin. Imposta la lunghezza dell'input in base alla quantità di dati che il programma può leggere. Per PIE, risolvi l'indirizzo usando la base runtime corretta prima di riprovare; il solver, da solo, non aggira ASLR né altre mitigazioni.<sup>[[6]](#references)[[7]](#references)</sup>
+L’esempio presuppone un binario con un simbolo `win` noto e input da stdin. Imposta la lunghezza dell’input in base alla quantità che il programma può leggere. Per PIE, risolvi l’indirizzo usando la base di esecuzione corretta prima di riprodurlo; il solo solver non aggira ASLR né altre mitigazioni.<sup>[[6]](#references)[[7]](#references)</sup>
 
 <details>
-<summary>Verificare se un input simbolico da stdin consente il redirezionamento del flusso di controllo</summary>
+<summary>Verificare la redirezione del flusso di controllo con un input simbolico da stdin</summary>
 
 ```python
 import angr
@@ -800,7 +800,7 @@ print(repr(payload) if payload is not None else "No satisfiable jump found")
 
 </details>
 
-### Binari statici
+### <span class="translation-source-anchor" id="static-binaries"></span>Binari statici
 
 ```python
 # This challenge is the exact same as the first challenge, except that it was
@@ -873,11 +873,11 @@ if __name__ == '__main__':
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [jakespringer/angr_ctf - repository GitHub](https://github.com/jakespringer/angr_ctf)
-- [2] [sorgente del parser di formato scanf di angr](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)
-- [3] [angr: problemi da tenere presenti quando si usa angr](https://docs.angr.io/en/stable/advanced-topics/gotchas.html)
+- [1] [jakespringer/angr_ctf - Repository GitHub](https://github.com/jakespringer/angr_ctf)
+- [2] [Codice sorgente del parser dei formati scanf di angr](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)
+- [3] [angr: insidie nell’uso di angr](https://docs.angr.io/en/stable/advanced-topics/gotchas.html)
 - [4] [angr: gestori di simulazione](https://docs.angr.io/en/latest/core-concepts/pathgroups.html)
 - [5] [angr: simulazione e strumentazione](https://docs.angr.io/en/latest/core-concepts/simulation.html)
 - [6] [angr-examples: solver AEG di InsomniHack](https://github.com/angr/angr-examples/blob/master/examples/insomnihack_aeg/solve.py)
-- [7] [angr SimOS: gestione di stdin](https://github.com/angr/angr/blob/master/angr/simos/simos.py)
+- [7] [Gestione di stdin in angr SimOS](https://github.com/angr/angr/blob/master/angr/simos/simos.py)
 {{#include ../../../banners/hacktricks-training.md}}
