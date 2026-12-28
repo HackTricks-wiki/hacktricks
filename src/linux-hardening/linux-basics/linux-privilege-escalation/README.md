@@ -1545,6 +1545,7 @@ Speichere die Datei unter **/tmp/pe.c**
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");
@@ -1981,7 +1982,7 @@ Diese Dateien beeinflussen, wer sich anmelden kann und auf welche Weise:
 - **`/etc/securetty`**: schränkt ein, von wo aus sich root anmelden kann (TTY-Zulassungsliste).
 - **`/etc/motd`**: Anmeldebanner nach dem Login (kann Informationen zur Umgebung oder Wartung preisgeben).
 
-### PermitRootLogin
+### <span class="translation-source-anchor" id="permitrootlogin"></span>Root-Anmeldung erlauben
 
 Legt fest, ob sich root per SSH anmelden kann. Der OpenSSH-Standard des Upstream-Projekts lautet `prohibit-password`; die Konfiguration der Distribution kann diesen Wert überschreiben. Mögliche Werte:
 
@@ -1998,7 +1999,7 @@ Ein privater CA-Schlüssel kann auch dann verwendbar sein, wenn er für den aktu
 
 Informationen zum separaten CA-Vertrauenspfad pro Konto finden Sie unter [Verwechslung von Trennzeichen bei SSH-Zertifikatsprincipals](../../../network-services-pentesting/pentesting-ssh.md#ssh-certificate-principal-delimiter-confusion).
 
-### AuthorizedKeysFile
+### <span class="translation-source-anchor" id="authorizedkeysfile"></span>Datei für autorisierte Schlüssel
 
 Gibt Dateien an, die die öffentlichen Schlüssel für die Benutzerauthentifizierung enthalten. Der Wert kann Platzhalter wie `%h` enthalten, die durch das Home-Verzeichnis ersetzt werden. **Sie können absolute Pfade angeben** (beginnend mit `/`) oder **relative Pfade ausgehend vom Home-Verzeichnis des Benutzers**. Zum Beispiel:
 
