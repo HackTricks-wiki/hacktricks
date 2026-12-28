@@ -10,6 +10,7 @@
 # 🤩 Genel Metodolojiler ve Kaynaklar
 
 - [Sızma Testi Metodolojisi](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Tehdit Modellemesi](generic-methodologies-and-resources/threat-modeling.md)
 - [İstismar Sonrası Veri Toplama Araçları](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Üçüncü Taraf Araçlar ve Kaynaklar](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Kaynak Kodu İnceleme / SAST Araçları](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Temel Python](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE Messenger Teslimat Makbuzu Zamanlama Yan Kanalları](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp Ön Anahtar Paketi Yenileme Yan Kanalı](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Tehdit Modellemesi](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua Korumalı Alanından Kaçış](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Dijital Adli Bilişim
@@ -1166,6 +1166,7 @@
   - [Yapay Zekâ Modeli Veri Hazırlama](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Yapay Zekâ Modeli Araçları ve Platformları](AI/AI-Model-Tools-and-Platforms.md)
   - [Açıkta Kalan Kendi Barındırdığı Yapay Zekâ Hizmetleri](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Kendi Barındırılan LLM Çıkarımını Güçlendirme](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [Yapay Zekâ Modellerinde RCE](AI/AI-Models-RCE.md)
     - [Keras Model Serileştirme RCE'si ve Gadget Avı](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Yapay Zekâ Kullanarak KYC Atlatma](AI/KYC-Bypass-Using-AI.md)
