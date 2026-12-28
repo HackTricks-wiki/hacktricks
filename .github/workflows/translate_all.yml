@@ -658,6 +658,11 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             verify_options=(--push-range "$PUSH_BEFORE" "$PUSH_AFTER")
             plan_options+=("${verify_options[@]}")
+          elif [[ -n "$TRANSLATION_BASE_SHA" || -n "$TRANSLATION_HEAD_SHA" ]]; then
+            # A dispatched catch-up must use the requested range for planning
+            # AND verification, not backfill every old page in the book.
+            verify_options=(--push-range "$base_sha" "$head_sha")
+            plan_options+=("${verify_options[@]}")
           fi
           if [[ ! "$TRANSLATION_REPAIR_LIMIT" =~ ^[0-9]+$ ]]; then
             echo "Invalid repair limit: $TRANSLATION_REPAIR_LIMIT" >&2
