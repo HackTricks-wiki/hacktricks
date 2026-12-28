@@ -154,7 +154,6 @@
     "src/pentesting-web/command-injection.md": "47239738c3d40db9ad8b2cc9c0d102bf0d30546a",
     "src/pentesting-web/cors-bypass.md": "b65c26ab735cd521e324db61ad83576bb2ea7af5",
     "src/pentesting-web/csrf-cross-site-request-forgery.md": "be4c88c3798f4ce660b19e0e327df28e66ae0749",
-    "src/pentesting-web/dependency-confusion.md": "cad1b0f80d99f9c081616755bb044baba73a4ec1",
     "src/pentesting-web/deserialization/README.md": "7b052decfa03b651f52fdd42cf4b9a269b225608",
     "src/pentesting-web/deserialization/exploiting-__viewstate-parameter.md": "845020fd440b0865828625058909ca430871610a",
     "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "7ccbbed1c3f79c3da935aa7009bf76344869a411",
