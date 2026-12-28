@@ -1415,7 +1415,7 @@ cat /home/$USER/docker/previous/public/examples/flag
 
 Terraform rozwiązuje dowiązanie symboliczne i kopiuje rzeczywisty plik `/root/root.txt` do miejsca docelowego, które może odczytać atakujący. Tę samą metodę można zastosować, aby **zapisywać** w uprzywilejowanych ścieżkach, tworząc wcześniej dowiązania symboliczne w miejscu docelowym (np. wskazujące ścieżkę docelową dostawcy do katalogu `/etc/cron.d/`).
 
-### requiretty / !requiretty
+### <span class="translation-source-anchor" id="requiretty--requiretty"></span>wymaga terminala / !wymaga terminala
 
 W niektórych starszych dystrybucjach sudo może być skonfigurowane z opcją `requiretty`, która wymusza uruchamianie sudo wyłącznie z interaktywnego terminala TTY. Jeśli ustawiono `!requiretty` (lub tej opcji nie ma), sudo można uruchamiać z kontekstów nieinteraktywnych, takich jak powłoki zwrotne, zadania cron czy skrypty.
 
@@ -1545,6 +1545,7 @@ Zapisz jako **/tmp/pe.c**
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");

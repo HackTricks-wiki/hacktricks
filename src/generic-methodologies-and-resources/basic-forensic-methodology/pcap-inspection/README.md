@@ -11,6 +11,7 @@
 - Wyodrębnij **informacje** i wyszukaj **złośliwe oprogramowanie** w pliku pcap w [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Wyszukaj **złośliwą aktywność** za pomocą [**www.virustotal.com**](https://www.virustotal.com) i [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Pełna analiza pliku pcap w przeglądarce za pomocą** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Pełna analiza pcap/PCAPNG w przeglądarce z lokalnym przetwarzaniem** w [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Wyodrębnianie informacji
 
