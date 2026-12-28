@@ -9,7 +9,7 @@
 - 进程环境中的机密信息泄露（LLM 提供商密钥、云凭据）。
 - 代码执行，因为其中一些 API 会将运行代码作为**功能**提供。
 
-本页介绍如何发现这些服务，以及如何测试各类 API。有关加固自托管推理服务器以及 llama.cpp 的 `/slots` 泄露，请参阅[AI 风险框架](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening)。有关恶意模型文件，请参阅[AI 模型远程代码执行](AI-Models-RCE.md)。
+本页介绍如何找到这些服务，以及针对每种类型的 API 要测试什么。有关加固自托管推理服务器以及 llama.cpp `/slots` 泄漏问题，请参阅[自托管 LLM 推理加固](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints)。有关恶意模型文件，请参阅[AI 模型 RCE](AI-Models-RCE.md)。
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>指纹识别
 
