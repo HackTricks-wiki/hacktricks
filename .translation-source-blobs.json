@@ -57,7 +57,6 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-tools-reference.md": "6f83a870ca2b557e8b245f071cee1e795dba5d0a",
     "src/generic-methodologies-and-resources/phishing-methodology/README.md": "dc0e2452ba05728d2fce3085d3012a4db3872c3c",
     "src/generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md": "99a96708348f94b9b996f0c9c2aefec1af0f999e",
-    "src/generic-methodologies-and-resources/phishing-methodology/homograph-attacks.md": "a6d2a6d53e11434eb221a3d72a9b4cfc6c1a1ad6",
     "src/generic-methodologies-and-resources/phishing-methodology/phishing-documents.md": "46228db4f990c497509a38d43e5352cab21c7748",
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "a12624085de4512768ba6d7a672f3a3edc6e667a",
     "src/generic-methodologies-and-resources/rust-basics.md": "238a81322e1426149d5617ead249c4f96f32ce4b",
