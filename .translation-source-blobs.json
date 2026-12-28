@@ -5,7 +5,6 @@
     "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "fa9004d41aec0fd89daaf2ebd14e022b179500f6",
     "src/AI/AI-Models-RCE.md": "98b27f4a074fd2c5ce765a20afd425cb30263f13",
     "src/AI/AI-Prompts.md": "d231c7c21a6b9e1cc0e5a88c4dd01dd4fe082129",
-    "src/AI/AI-Self-Hosted-LLM-Inference-Hardening.md": "666d66845f083dcab2027c0f0327d9e7f202c9cd",
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "fb6b4dd3e0ef31b071097bc96e5f697f24ab8217",
     "src/AI/README.md": "2cad48746254d3269f38102d58e552ea66d291bf",
     "src/AI/Web-Black-Box-AI-Pentester-Bots.md": "fe2c9abc424e2b902cc45579aad78e25e29cb3ac",
