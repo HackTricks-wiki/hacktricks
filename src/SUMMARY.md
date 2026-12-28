@@ -10,6 +10,7 @@
 # 🤩 Metodologias e Recursos Genéricos
 
 - [Metodologia de Pentest](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Modelagem de ameaças](generic-methodologies-and-resources/threat-modeling.md)
 - [Ferramentas de Coleta Pós-Exploração](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Ferramentas e Recursos de Terceiros](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Ferramentas de revisão de código-fonte / SAST](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Fundamentos de Python](generic-methodologies-and-resources/python/basic-python.md)
 - [Canais laterais de temporização dos recibos de entrega do mensageiro E2EE](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [Canal lateral de reabastecimento do pacote de pré-chaves do WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Modelagem de ameaças](generic-methodologies-and-resources/threat-modeling.md)
 - [Escapada da sandbox do Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Perícia Digital
@@ -1166,6 +1166,7 @@
   - [Preparação de dados para modelos de IA](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Ferramentas e plataformas para modelos de IA](AI/AI-Model-Tools-and-Platforms.md)
   - [Serviços de IA auto-hospedados expostos](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Reforço da segurança da inferência de LLMs auto-hospedados](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE em modelos de IA](AI/AI-Models-RCE.md)
     - [Desserialização de modelos Keras para RCE e busca de gadgets](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Contorno de KYC usando IA](AI/KYC-Bypass-Using-AI.md)
