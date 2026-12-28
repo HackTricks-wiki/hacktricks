@@ -668,7 +668,7 @@ jobs:
             echo "Invalid repair limit: $TRANSLATION_REPAIR_LIMIT" >&2
             exit 1
           fi
-          if [[ "$TRANSLATION_REPAIR_LIMIT" != 0 ]]; then
+          if [[ "$TRANSLATION_REPAIR_LIMIT" != 0 && "$RETRY_ONLY" != true ]]; then
             # The plan writes the validation backlog; verify rechecks the chapters it repaired.
             # The history rotates repairs that keep failing and caches chapter checks between runs.
             # Only a missing history starts a new one. Any other S3 error fails the job,

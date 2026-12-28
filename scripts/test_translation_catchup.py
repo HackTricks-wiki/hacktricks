@@ -36,6 +36,26 @@ class CatchupScopeTests(unittest.TestCase):
                     self.assertIn(f"{array}:resolved-head", result)
                 self.assertNotIn("plan:push-before", result)
 
+    def test_chapter_retries_do_not_fetch_whole_book_repair_history(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/translate_all.yml").read_text()
+        start = workflow.index('          if [[ ! "$TRANSLATION_REPAIR_LIMIT"')
+        end = workflow.index('          "${backlog[@]}" plan', start)
+        selection = workflow[start:end]
+        shell = ('aws() { echo "Unexpected repair-history access" >&2; exit 99; }\n'
+                 + 'verify() { printf "checked:%s\\n" "$@"; }\n'
+                 + 'backlog=(verify); scope=(--language it); plan_options=(); verify_options=()\n'
+                 + selection + '\nprintf "continued\\n"\n')
+        for reviewed in ("true", "false"):
+            with self.subTest(reviewed=reviewed):
+                env = dict(os.environ, RETRY_ONLY="true", PUBLISH_REVIEWED=reviewed,
+                           TRANSLATION_REPAIR_LIMIT="500")
+                output = subprocess.check_output(["bash", "-eu", "-c", shell], env=env, text=True)
+                if reviewed == "true":
+                    self.assertIn("checked:--only-requested", output)
+                    self.assertNotIn("continued", output)
+                else:
+                    self.assertIn("continued", output)
+
     def test_dispatch_without_range_keeps_full_backfill_mode(self):
         result = self.run_scope("workflow_dispatch")
         self.assertNotIn("plan:--push-range", result)
