@@ -11,6 +11,7 @@
 - [**PacketTotal**](https://packettotal.com) içinde bir pcap dosyasından **bilgi** çıkarın ve **kötü amaçlı yazılım** arayın.<sup>[[16]](#references)</sup>
 - **kötü amaçlı etkinlikleri** [**www.virustotal.com**](https://www.virustotal.com) kullanarak arayın ve [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Tarayıcı üzerinden eksiksiz PCAP analizi için** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Tarayıcıda yerel ayrıştırmayla tam pcap/PCAPNG analizi** [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Bilgi Çıkarma
 

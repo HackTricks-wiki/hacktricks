@@ -1415,7 +1415,7 @@ cat /home/$USER/docker/previous/public/examples/flag
 
 Terraform sembolik bağlantıyı çözümler ve gerçek `/root/root.txt` dosyasını saldırganın okuyabileceği bir hedefe kopyalar. Aynı yöntem, hedef sembolik bağlantıları önceden oluşturarak ayrıcalıklı yollara **yazmak** için de kullanılabilir (ör. sağlayıcının hedef yolunu `/etc/cron.d/` içindeki bir konuma yönlendirmek).
 
-### requiretty / !requiretty
+### <span class="translation-source-anchor" id="requiretty--requiretty"></span>TTY gerektir / !TTY gerektir
 
 Bazı eski dağıtımlarda sudo, sudo'nun yalnızca etkileşimli bir TTY'den çalışmasını zorunlu kılan `requiretty` ile yapılandırılabilir. `!requiretty` ayarlanmışsa (veya seçenek yoksa), sudo ters kabuklar, cron işleri ya da betikler gibi etkileşimli olmayan bağlamlardan çalıştırılabilir.
 
@@ -1545,6 +1545,7 @@ Defaults        env_keep += LD_PRELOAD
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");
