@@ -9,7 +9,7 @@ Los equipos que desarrollan funciones de IA suelen ejecutar sus propios ejecutor
 - Filtración de secretos del entorno del proceso (claves de proveedores de LLM, credenciales de la nube).
 - Ejecución de código, porque algunas de estas API ejecutan código **como función**.
 
-Esta página describe cómo encontrar estos servicios y qué probar en cada tipo de API. Para reforzar un servidor de inferencia autoalojado y la filtración de `/slots` de llama.cpp, consulta [Marcos de riesgo de IA](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Para archivos de modelos maliciosos, consulta [Ejecución remota de código en modelos de IA](AI-Models-RCE.md).
+Esta página describe cómo encontrar estos servicios y qué probar en cada tipo de API. Para proteger un servidor de inferencia autoalojado y abordar la filtración de `/slots` de llama.cpp, consulta [protección de la inferencia de LLM autoalojada](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Para obtener información sobre archivos de modelos maliciosos, consulta [RCE en modelos de IA](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Identificación por huella digital
 
