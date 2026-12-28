@@ -10,6 +10,7 @@
 # 🤩 Allgemeine Methoden und Ressourcen
 
 - [Penetrationstest-Methodik](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Bedrohungsmodellierung](generic-methodologies-and-resources/threat-modeling.md)
 - [Tools zur Sammlung nach der Ausnutzung](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Tools und Ressourcen von Drittanbietern](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Quellcodeprüfung / SAST-Werkzeuge](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Python-Grundlagen](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE-Messenger-Seitenkanäle beim Timing von Zustellbestätigungen](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp-Seitenkanal beim Auffüllen des Prekey-Bundles](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Bedrohungsmodellierung](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua-Sandbox-Ausbruch](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Digitale Forensik
@@ -1166,6 +1166,7 @@
   - [Datenaufbereitung für KI-Modelle](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Werkzeuge und Plattformen für KI-Modelle](AI/AI-Model-Tools-and-Platforms.md)
   - [Offen zugängliche, selbst gehostete KI-Dienste](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Härtung der Inferenz selbst gehosteter LLMs](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE in KI-Modellen](AI/AI-Models-RCE.md)
     - [RCE durch Keras-Modell-Deserialisierung und Gadget-Suche](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [KYC-Umgehung mithilfe von KI](AI/KYC-Bypass-Using-AI.md)
