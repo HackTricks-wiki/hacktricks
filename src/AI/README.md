@@ -2,9 +2,9 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="main-machine-learning-algorithms"></span>Zentrale Algorithmen des maschinellen Lernens
+## <span class="translation-source-anchor" id="main-machine-learning-algorithms"></span>Wichtige Machine-Learning-Algorithmen
 
-Der beste Einstieg in das Thema KI ist, zu verstehen, wie die wichtigsten Algorithmen des maschinellen Lernens funktionieren. Das hilft dir zu verstehen, wie KI funktioniert, wie man sie einsetzt und wie man sie angreift:
+Am besten lernst du KI kennen, indem du verstehst, wie die wichtigsten Machine-Learning-Algorithmen funktionieren. So verstehst du, wie KI funktioniert, wie du sie einsetzt und wie du sie angreifen kannst:
 
 
 {{#ref}}
@@ -28,11 +28,11 @@ Der beste Einstieg in das Thema KI ist, zu verstehen, wie die wichtigsten Algori
 
 ### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>Datenaufbereitung und Evaluierung von Modellen
 
-Informationen zu Datensatzaufteilungen, klassischen Metriken und Angriffen auf die Antwortseite bei der Bewertung auf Basis von LLMs findest du unter [Datenaufbereitung und Evaluierung von Modellen](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
+Informationen zu Datensatzaufteilungen, klassischen Metriken und antwortseitigen Angriffen auf LLM-basiertes Grading findest du unter [Datenaufbereitung und Evaluierung von Modellen](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
 
 ### <span class="translation-source-anchor" id="llms-architecture"></span>LLM-Architektur
 
-Auf der folgenden Seite findest du die Grundlagen zu jeder Komponente, die zum Aufbau eines einfachen LLM mit Transformers benötigt wird:
+Auf der folgenden Seite findest du die Grundlagen zu den einzelnen Komponenten, mit denen sich ein einfaches LLM auf Basis von Transformers erstellen lässt:
 
 
 {{#ref}}
@@ -41,13 +41,13 @@ AI-llm-architecture/README.md
 
 ## <span class="translation-source-anchor" id="model-tools-and-platforms"></span>Modelltools und Plattformen
 
-Zum Ausführen, Feintunen, Bereitstellen oder Ausprobieren von Modellen kannst du den [Leitfaden zu KI-Modelltools und -plattformen](AI-Model-Tools-and-Platforms.md) verwenden.
+Zum Ausführen, Feinabstimmen, Bereitstellen oder Ausprobieren von Modellen findest du im [Leitfaden zu KI-Modelltools und -Plattformen](AI-Model-Tools-and-Platforms.md) die passenden Informationen.
 
 ## <span class="translation-source-anchor" id="ai-security"></span>KI-Sicherheit
 
 ### <span class="translation-source-anchor" id="llm-gateway-trust-boundaries"></span>Vertrauensgrenzen von LLM-Gateways
 
-Informationen zur Gateway-Sicherheit findest du hier:
+Informationen zur Gateway-Sicherheit findest du unter:
 
 {{#ref}}
 AI-LLM-Gateway-Security.md
@@ -59,16 +59,16 @@ AI-LLM-Gateway-Security.md
 AI-Agent-Security-Methodology.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>KI-Risikoframeworks
+### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>KI-Risikomodelle
 
-Zwei nützliche Frameworks für den Einstieg in die Bewertung von KI-Systemrisiken sind die OWASP Machine Learning Security Top 10 und Googles Secure AI Framework (SAIF). Sie ergänzen einander, bilden aber keine vollständige Liste von KI-Risikoframeworks.<sup>[[1]](#references)[[2]](#references)</sup>
+Zwei nützliche Einstiegsmodelle zur Bewertung von Risiken von KI-Systemen sind die OWASP Machine Learning Security Top 10 und Googles Secure AI Framework (SAIF). Sie ergänzen sich, bilden aber keine vollständige Liste von KI-Risikomodellen.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
 {{#ref}}
 AI-Risk-Frameworks.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="mechanistic-interpretability-guided-adversarial-attacks"></span>Adversariale Angriffe unter Anleitung mechanistischer Interpretierbarkeit
+### <span class="translation-source-anchor" id="mechanistic-interpretability-guided-adversarial-attacks"></span>Mechanistisch-Interpretierbarkeitsgestützte adversariale Angriffe
 
 {{#ref}}
 AI-Mechanistic-Interpretability-Adversarial-Attacks.md
@@ -76,63 +76,67 @@ AI-Mechanistic-Interpretability-Adversarial-Attacks.md
 
 ### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>Vertrauensgrenzen eingebetteter Browser
 
-Informationen zu Browser-Bridges von Desktop-Assistenten, zur Manipulation von Tab-Adressen und zum Auslesen lokaler Dateien aus dem Worker-Kontext findest du unter [Vertrauensgrenzen eingebetteter Browser von KI-Assistenten](AI-Embedded-Browser-Trust-Boundaries.md).
+Informationen zu Browser-Bridges für Desktop-Assistenten, der Adressfälschung in Tabs und dem Auslesen lokaler Dateien im Worker-Kontext findest du unter [Vertrauensgrenzen eingebetteter Browser von KI-Assistenten](AI-Embedded-Browser-Trust-Boundaries.md).
 
 ### <span class="translation-source-anchor" id="ai-prompts-security"></span>Sicherheit von KI-Prompts
 
-LLMs haben in den letzten Jahren zu einer explosionsartigen Zunahme der KI-Nutzung geführt, sind aber nicht perfekt und können durch adversariale Prompts ausgetrickst werden. Dieses Thema ist sehr wichtig, um zu verstehen, wie man KI sicher einsetzt und wie man sie angreift:
+Durch LLMs hat die Nutzung von KI in den letzten Jahren stark zugenommen. Sie sind jedoch nicht perfekt und lassen sich durch adversariale Prompts manipulieren. Das ist ein sehr wichtiges Thema, um zu verstehen, wie man KI sicher einsetzt und wie man sie angreifen kann:
 
 
 {{#ref}}
 AI-Prompts.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-models-rce"></span>RCE über KI-Modelle
+### <span class="translation-source-anchor" id="ai-models-rce"></span>RCE in KI-Modellen
 
-Es kommt häufig vor, dass Entwickler und Unternehmen Modelle aus dem Internet ausführen. Das bloße Laden eines Modells kann jedoch bereits ausreichen, um beliebigen Code auf dem System auszuführen. Dieses Thema ist sehr wichtig, um zu verstehen, wie man KI sicher einsetzt und wie man sie angreift:
+Entwickler und Unternehmen führen sehr häufig Modelle aus, die sie aus dem Internet heruntergeladen haben. Doch schon das Laden eines Modells kann ausreichen, um beliebigen Code auf dem System auszuführen. Das ist ein sehr wichtiges Thema, um zu verstehen, wie man KI sicher einsetzt und wie man sie angreifen kann:
 
 
 {{#ref}}
 AI-Models-RCE.md
 {{#endref}}
 
-Informationen zu Risiken beim Laden von Keras-Modellen im `.keras`-/HDF5-Format, Lambda-Layern und zur Gadget-Analyse nach dem Fix findest du unter [Deserialisierung von Keras-Modellen und Gadget-Suche](keras-model-deserialization-rce-and-gadget-hunting.md).
+Informationen zu Risiken beim Laden von Keras-`.keras`-/HDF5-Modellen, Lambda-Layern und der Gadget-Analyse nach dem Fix findest du unter [Deserialisierung von Keras-Modellen und Gadget-Jagd](keras-model-deserialization-rce-and-gadget-hunting.md).
 
-### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>Umgehung von KYC mit KI-Unterstützung
+### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>Umgehung von KYC-Prüfungen mithilfe von KI
 
-Generative Videos können mit der Einspeisung virtueller Kameras und der Manipulation von Kamera-APIs kombiniert werden, um schwache KYC-, Altersverifizierungs- und biometrische Lebenderkennungs-Workflows zu umgehen:
+Generative Videos können mit virtueller Kameraeinspeisung und der Manipulation von Kamera-APIs kombiniert werden, um schwache KYC-, Altersverifizierungs- und biometrische Lebenderkennungsverfahren zu umgehen:
 
 
 {{#ref}}
 KYC-Bypass-Using-AI.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-model-context-protocol"></span>KI Model Context Protocol
+### <span class="translation-source-anchor" id="ai-model-context-protocol"></span>Model Context Protocol für KI
 
-MCP (Model Context Protocol) ist ein offenes Protokoll, um KI-Anwendungen mit Tools und Datenquellen zu verbinden. Da MCP-Server Daten und Aktionen verfügbar machen können, müssen Sicherheitsprüfungen Autorisierung, Einwilligung, Validierung von Tool-Eingaben und die Überprüfung von Vertrauensgrenzen umfassen.<sup>[[3]](#references)</sup>
+MCP (Model Context Protocol) ist ein offenes Protokoll, das KI-Anwendungen mit Tools und Datenquellen verbindet. Da MCP-Server Daten und Aktionen bereitstellen können, müssen Prüfungen Autorisierung, Einwilligung, Validierung von Tool-Eingaben und die Überprüfung von Vertrauensgrenzen umfassen.<sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 AI-MCP-Servers.md
 {{#endref}}
 
-Informationen zur Verwendung eines MCP-Clients für die Überprüfung abgefangenen Web-Traffics findest du unter [Burp MCP: LLM-gestützte Überprüfung von Traffic](../pentesting-web/burp-mcp.md); das Testen des MCP-Servers selbst bleibt dem MCP-Sicherheitskapitel vorbehalten.
+Wie Sie einen MCP-Client zur Überprüfung abgefangenen Web-Datenverkehrs verwenden, erfahren Sie unter [Burp MCP: LLM-gestützte Überprüfung des Datenverkehrs](../pentesting-web/burp-mcp.md); das Testen des MCP-Servers selbst wird weiterhin im Kapitel zur MCP-Sicherheit behandelt.
 
-### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>KI-Agent-zu-Agent-Protokoll (A2A)
+### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>A2A-Protokoll für KI-Agenten
 
-A2A ermöglicht es Agenten, sich über eine Agentenkarte gegenseitig zu entdecken und über HTTP Aufgaben auszutauschen. Teste Agentenkarten, die Autorisierung von Aufgaben, Webhooks für Push-Benachrichtigungen und erweiterte Karten:
+Mit A2A können Agenten einander über eine Agentenkarte finden und sich über HTTP Aufgaben senden. Testen Sie Agentenkarten, Aufgabenautorisierung, Webhooks für Push-Benachrichtigungen und erweiterte Karten:
 
 {{#ref}}
 AI-A2A-Protocol.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>Offen zugängliche, selbst gehostete KI-Dienste
+### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>Offengelegte selbst gehostete KI-Dienste
 
-Fingerprinting und Tests von offen zugänglichen Model-Runnern, Agenten-Buildern, ML-Demo-UIs, Rechenclustern und Vektordatenbanken, die ohne Authentifizierung betrieben werden:
+Fingerprinting und Testen nicht authentifizierter, exponierter Model-Runner, Agentenbaukästen, ML-Demo-UIs, Rechencluster und Vektordatenbanken:
 
 {{#ref}}
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
+
+### <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>Absicherung selbst gehosteter LLM-Inferenz
+
+Informationen zu Kontrollen für On-Premises-Bereitstellungen finden Sie unter [Absicherung selbst gehosteter LLM-Inferenz](AI-Self-Hosted-LLM-Inference-Hardening.md): Prompt-Lecks, rootless Container, Zugriff auf GPU-Geräte und LSM-Isolierung.
 
 ### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>KI-gestütztes Fuzzing und automatisierte Schwachstellenerkennung
 
@@ -141,9 +145,9 @@ AI-Exposed-Self-Hosted-AI-Services.md
 AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>KI-gestützte Quellcodeprüfung und Schwachstellenvalidierung
+### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>KI-gestützte Quellcodeprüfung und Validierung von Schwachstellen
 
-Informationen zur Prüfung von Quellen und Senken, zu Taskflows für mobile Einstiegspunkte, zu Audits von Kernel-Mustern und zur evidenzbasierten Validierung:
+Für die Überprüfung von Quellen und Senken, mobiler Einstiegspunkt-Taskflows, Kernel-Pattern-Audits und evidenzbasierter Validierung:
 
 {{#ref}}
 AI-Assisted-Source-Review-and-Vulnerability-Validation.md
@@ -151,11 +155,11 @@ AI-Assisted-Source-Review-and-Vulnerability-Validation.md
 
 ### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>KI-gestütztes Reverse Engineering
 
-[Partielles Lifting, Erkennung invarianten MBA-Verhaltens, umgebungsgebundene Dekodierung und Validierung automatisierter Extraktoren](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
+[Partielle Hebung, Erkennung invarianten MBA, umgebungsgebundene Dekodierung und Validierung automatisierter Extraktoren](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
 
-### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Black-Box-Pentester-Bots für Webanwendungen
+### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Web-Black-Box-KI-Pentest-Bots
 
-LLM-gestützte Agenten können lang laufende Black-Box-Pentesting-Workflows für Webanwendungen automatisieren, sofern sie durch Beobachtbarkeit, Orchestrierung, authentifizierte Sitzungsverwaltung und adversariale Validierung unterstützt werden:
+LLM-gestützte Agenten können langwierige Black-Box-Web-Penetrationstests automatisieren, sofern sie durch Beobachtbarkeit, Orchestrierung, authentifizierte Sitzungsverwaltung und adversariale Validierung unterstützt werden:
 
 
 {{#ref}}
@@ -166,7 +170,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [OWASP Top 10 für die Sicherheit des maschinellen Lernens](https://owasp.org/www-project-machine-learning-security-top-10/)
-- [2] [Google — Sicheres KI-Framework (SAIF)](https://saif.google/)
-- [3] [Model Context Protocol — Einleitung](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [1] [OWASP Top 10 für Machine-Learning-Sicherheit](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [2] [Google — Framework für sichere KI (SAIF)](https://saif.google/)
+- [3] [Model Context Protocol — Einführung](https://modelcontextprotocol.io/docs/getting-started/intro)
 {{#include ../banners/hacktricks-training.md}}

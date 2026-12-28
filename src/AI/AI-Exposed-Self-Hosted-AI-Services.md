@@ -9,7 +9,7 @@ Teams, die KI-Funktionen entwickeln, betreiben häufig eigene Modell-Runner, Age
 - Offenlegung von Geheimnissen aus der Prozessumgebung (LLM-Anbieterschlüssel, Cloud-Zugangsdaten).
 - Codeausführung, da einige dieser APIs Code **als Funktion** ausführen.
 
-Auf dieser Seite wird beschrieben, wie Sie diese Dienste finden und was bei den einzelnen API-Typen zu prüfen ist. Informationen zur Absicherung eines selbst gehosteten Inferenzservers und zur `/slots`-Datenpanne in llama.cpp finden Sie unter [KI-Risikoframeworks](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Informationen zu schädlichen Modelldateien finden Sie unter [RCE durch KI-Modelle](AI-Models-RCE.md).
+Auf dieser Seite wird beschrieben, wie Sie diese Dienste finden und was Sie bei den einzelnen API-Typen testen sollten. Informationen zum Absichern eines selbst gehosteten Inferenzservers und zur `/slots`-Datenpanne in llama.cpp finden Sie unter [Absicherung selbst gehosteter LLM-Inferenz](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Informationen zu bösartigen Modelldateien finden Sie unter [RCE über KI-Modelle](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Fingerabdruckerkennung
 
