@@ -134,6 +134,10 @@ Empreinte et tests des moteurs de modèles, générateurs d’agents, interfaces
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
+### <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>Renforcement de l’inférence LLM auto-hébergée
+
+Pour les contrôles de déploiement sur site, consultez [le renforcement de l’inférence LLM auto-hébergée](AI-Self-Hosted-LLM-Inference-Hardening.md) : fuite de prompts, conteneurs sans privilèges root, accès aux périphériques GPU et confinement LSM.
+
 ### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Fuzzing assisté par l’IA et découverte automatisée de vulnérabilités
 
 

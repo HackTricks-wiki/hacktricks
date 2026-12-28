@@ -9,7 +9,7 @@ Les équipes qui développent des fonctionnalités d’IA exécutent souvent leu
 - Fuite de secrets provenant de l’environnement du processus (clés de fournisseurs de LLM, identifiants cloud).
 - Exécution de code, car certaines de ces API exécutent du code **comme fonctionnalité**.
 
-Cette page explique comment trouver ces services et quels tests effectuer pour chaque type d’API. Pour renforcer la sécurité d’un serveur d’inférence auto-hébergé et de la fuite llama.cpp `/slots`, consultez [Cadres de gestion des risques liés à l’IA](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Pour les fichiers de modèles malveillants, consultez [Exécution de code à distance via des modèles d’IA](AI-Models-RCE.md).
+Cette page décrit comment trouver ces services et ce qu’il faut tester pour chaque type d’API. Pour renforcer la sécurité d’un serveur d’inférence auto-hébergé et corriger la fuite de `/slots` dans llama.cpp, consultez [le renforcement de la sécurité de l’inférence LLM auto-hébergée](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Pour les fichiers de modèles malveillants, consultez [l’exécution de code à distance (RCE) via des modèles d’IA](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Identification par empreinte
 
