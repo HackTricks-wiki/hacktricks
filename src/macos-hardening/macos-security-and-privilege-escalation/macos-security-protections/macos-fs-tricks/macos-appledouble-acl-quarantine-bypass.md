@@ -1,16 +1,16 @@
-# Riproduzione del bypass della quarantena tramite AppleDouble ACL
+# <span class="translation-source-anchor" id="appledouble-acl-quarantine-bypass-reproduction"></span>Riproduzione dell’elusione della quarantena AppleDouble ACL
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-Questa proof of concept storica ricrea la tecnica AppleDouble/ACL utilizzata nella ricerca sul bypass di Gatekeeper Achilles. Serializza un ACL, lo memorizza in un sidecar AppleDouble, rinomina l’attributo in `com.apple.acl.text` e riconfeziona lo ZIP.<sup>[[1]](#references)[[2]](#references)</sup>
+Questa prova di concetto storica ricrea la tecnica AppleDouble/ACL usata nella ricerca sull’elusione di Gatekeeper Achilles. Serializza un ACL, lo memorizza in un file sidecar AppleDouble, rinomina l’attributo in `com.apple.acl.text` e ricrea lo ZIP.<sup>[[1]](#references)[[2]](#references)</sup>
 
-Apple ha corretto il bypass di Gatekeeper in macOS Ventura 13, Monterey 12.6.2 e Big Sur 11.7.2; ripristinare un ACL su un Mac attuale non dimostra che il bypass di Gatekeeper funzioni.<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+Apple ha corretto l’elusione di Gatekeeper in macOS Ventura 13, Monterey 12.6.2 e Big Sur 11.7.2; ripristinare un ACL su un Mac attuale non dimostra che l’elusione di Gatekeeper sia ancora funzionante.<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 Per i controlli della quarantena e del primo avvio, consulta [macOS Gatekeeper](../macos-gatekeeper.md#gatekeeper-bypasses).
 
-## Comportamento del filesystem relativo ad ACL e AppleDouble
+## <span class="translation-source-anchor" id="acl-and-appledouble-filesystem-behavior"></span>Comportamento del filesystem ACL e AppleDouble
 
-### ACL writeextattr
+### <span class="translation-source-anchor" id="writeextattr-acl"></span>ACL writeextattr
 
 Questo ACL impedisce di aggiungere `xattrs` al file
 
@@ -35,15 +35,15 @@ sleep 1
 ls -le /tmp/test
 ```
 
-### **com.apple.acl.text xattr + AppleDouble**
+### <span class="translation-source-anchor" id="comappleacltext-xattr--appledouble"></span>**xattr com.apple.acl.text + AppleDouble**
 
-Il formato file **AppleDouble** copia un file, inclusi i suoi ACE.
+Il formato di file **AppleDouble** copia un file, inclusi i relativi ACE.
 
-Nel [**codice sorgente**](https://opensource.apple.com/source/Libc/Libc-391/darwin/copyfile.c.auto.html) è possibile vedere che la rappresentazione testuale dell'ACL memorizzata nell'xattr chiamato **`com.apple.acl.text`** verrà impostata come ACL nel file decompresso. Quindi, se comprimi un'applicazione in un file zip con il formato file **AppleDouble** e un ACL che impedisce la scrittura di altri xattr... l'xattr di quarantine non viene impostato sull'applicazione:
+Nel [**codice sorgente**](https://opensource.apple.com/source/Libc/Libc-391/darwin/copyfile.c.auto.html) è possibile vedere che la rappresentazione testuale dell’ACL memorizzata nell’xattr chiamato **`com.apple.acl.text`** verrà impostata come ACL nel file decompresso. Quindi, se comprimi un’applicazione in un file ZIP usando il formato di file **AppleDouble** con un ACL che impedisce la scrittura di altri xattr al suo interno... l’xattr di quarantena non veniva impostato sull’applicazione:
 
-Consulta il [**report originale**](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/) per ulteriori informazioni.<sup>[[1]](#references)</sup>
+Consulta il [**rapporto originale**](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/) per ulteriori informazioni.<sup>[[1]](#references)</sup>
 
-Per replicare questa tecnica, dobbiamo prima ottenere la stringa ACL corretta:
+Per replicare la procedura, dobbiamo prima ottenere la stringa ACL corretta:
 
 ```bash
 # Everything will be happening here
@@ -63,9 +63,9 @@ ditto -x -k --rsrc test.zip .
 ls -le test
 ```
 
-(Nota che, anche se funziona, la sandbox scrive prima l'attributo xattr di quarantine)
+(Nota: anche se funziona, il sandbox scrive prima l’xattr di quarantena)
 
-## Costruzione e convalida del sidecar AppleDouble
+## <span class="translation-source-anchor" id="appledouble-sidecar-construction-and-validation"></span>Creazione e convalida del file sidecar AppleDouble
 
 ```bash
 rm -rf /tmp/test*
@@ -136,7 +136,7 @@ echo something > start/protected/something
 
 <details>
 
-<summary>Code of set_xattr</summary>
+<summary>Codice di set_xattr</summary>
 
 ```c
 // gcc -o set_xattr set_xattr.c
@@ -250,9 +250,9 @@ xattr -p com.apple.quarantine protected
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Microsoft Security Blog — Il tallone d'Achille di Gatekeeper: alla scoperta di una vulnerabilità di macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
-- [2] [Apple Developer — Creare pacchetti software per Mac per la distribuzione con `ditto`](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)
-- [3] [Apple Support — Informazioni sui contenuti di sicurezza di macOS Ventura 13](https://support.apple.com/en-ae/102853)
-- [4] [Apple Support — Informazioni sui contenuti di sicurezza di macOS Monterey 12.6.2](https://support.apple.com/en-ae/102806)
-- [5] [Apple Support — Informazioni sui contenuti di sicurezza di macOS Big Sur 11.7.2](https://support.apple.com/en-us/102785)
+- [1] [Blog Microsoft Security — Il tallone d’Achille di Gatekeeper: alla scoperta di una vulnerabilità di macOS](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
+- [2] [Apple Developer — Creare pacchetti di software Mac per la distribuzione con `ditto`](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)
+- [3] [Supporto Apple — Informazioni sui contenuti di sicurezza di macOS Ventura 13](https://support.apple.com/en-ae/102853)
+- [4] [Supporto Apple — Informazioni sui contenuti di sicurezza di macOS Monterey 12.6.2](https://support.apple.com/en-ae/102806)
+- [5] [Supporto Apple — Informazioni sui contenuti di sicurezza di macOS Big Sur 11.7.2](https://support.apple.com/en-us/102785)
 {{#include ../../../../banners/hacktricks-training.md}}
