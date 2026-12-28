@@ -134,6 +134,10 @@ Fingerprinting and testing exposed model runners, agent builders, ML demo UIs, c
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
+### Self-Hosted LLM Inference Hardening
+
+For on-premise deployment controls, see [self-hosted LLM inference hardening](AI-Self-Hosted-LLM-Inference-Hardening.md): prompt leakage, rootless containers, GPU device access and LSM confinement.
+
 ### AI-Assisted Fuzzing & Automated Vulnerability Discovery
 
 

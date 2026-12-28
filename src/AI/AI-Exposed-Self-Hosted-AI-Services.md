@@ -9,7 +9,7 @@ Teams that build AI features often run their own model runners, agent builders, 
 - Leakage of secrets from the process environment (LLM provider keys, cloud credentials).
 - Code execution, because some of these APIs run code **as a feature**.
 
-This page describes how to find these services and what to test on each type of API. For hardening a self-hosted inference server and the llama.cpp `/slots` leak, see [AI Risk Frameworks](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). For malicious model files, see [AI Models RCE](AI-Models-RCE.md).
+This page describes how to find these services and what to test on each type of API. For hardening a self-hosted inference server and the llama.cpp `/slots` leak, see [self-hosted LLM inference hardening](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). For malicious model files, see [AI Models RCE](AI-Models-RCE.md).
 
 ## Fingerprinting
 

@@ -13,15 +13,15 @@ Paths omit `src/`; shorthand is topic-relative.
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
 - ADB TCP/5555 → `network-services-pentesting/5555-android-debug-bridge.md`; Android `adb-commands.md` is tool reference; mDNS links to service testing.
-- DNSCat: tunnel → Generic Hacking; PCAP decode → Forensics.
+- DNSCat: tunnel → Generic Hacking; PCAP → Forensics.
 - Messenger receipt timing and WhatsApp prekey refills → Generic Methodologies; Privacy links there.
 - SSDP/UPnP/IGD/EvilSSDP → `network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md`; methodology/AD link there.
-- Rlogin/Rsh trusted-host → `network-services-pentesting/pentesting-rlogin.md`; Rexec separate.
+- Rlogin/Rsh trusted-host → `network-services-pentesting/pentesting-rlogin.md`; Rexec distinct.
 - rusersd RPC 100002 (not port 1026) → `network-services-pentesting/pentesting-rusersd.md` under rpcbind; AFP TCP/548 → `network-services-pentesting/548-pentesting-afp.md`. Old routes redirect.
 - SCMR PsExec/WinExec/SMBExec/SharpMove SCMExec → `windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
-- Impacket Task Scheduler `atexec`/SMB `\\pipe\\atsvc` → `windows-hardening/lateral-movement/atexec.md#impacket-atexec-via-smb`; silver-ticket variants stay with AD.
+- Task Scheduler `atexec`/SMB `\\pipe\\atsvc` → `windows-hardening/lateral-movement/atexec.md#impacket-atexec-via-smb`; silver-ticket variants stay with AD.
 - POSIX CPU timer TOCTOU/ptrace → `binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
-- AI serving → `AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → Web; MCP testing → AI.
+- AI catalog → `AI/AI-Model-Tools-and-Platforms.md`; hardening → `AI/AI-Self-Hosted-LLM-Inference-Hardening.md` (deployment ≠ taxonomy/testing). Burp MCP → Web; MCP tests → AI.
 - WebRTC DTLS/ICE race DoS → `network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
 - OT safety/protocol entry → `industrial-control-systems/README.md`; refrigeration case → `industrial-control-systems/supervisory-refrigeration-controller-abuse.md`; protocol tests → Network; DDS/RTPS → `network-services-pentesting/dds-rtps-security.md`.
 - Android imaging/LiME → Forensics `android-forensics.md`; Mobile owns app tests; malware separate.
@@ -40,7 +40,7 @@ Paths omit `src/`; shorthand is topic-relative.
 - PHP temp-upload LFI crash → `pentesting-web/file-inclusion/lfi2rce-via-temp-file-uploads.md#segmentation-fault-variant-on-php-70-and-72`; LFI variants distinct.
 - Chosen-input MD5/`0e` → `crypto/hashes/README.md#chosen-input-md5-hash-searches`; PHP type juggling → `network-services-pentesting/pentesting-web/php-tricks-esp/README.md#loose-comparisons-and-type-juggling`. Distinct.
 - AI fuzzing/PoV/patching → AI-assisted fuzzing; review → AI-assisted source review.
-- Keras/HDF5, Lambda/gadgets, pickle allowlisting → `AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE, Python and Linux sudo link here.
+- Keras/HDF5/Lambda gadgets/pickle allowlists → `AI/keras-model-deserialization-rce-and-gadget-hunting.md`; linked from Models RCE/Python/Linux sudo.
 - WSGI/uWSGI, Zabbix, CCTV → Network 80/443.
 - Python expression probe → `generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web links there.
 - Remote MCP → `AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local → Phishing.
@@ -66,12 +66,12 @@ Paths omit `src/`; shorthand is topic-relative.
 - SQLMap flags/`--eval`/tamper → `pentesting-web/sql-injection/sqlmap.md`; stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
 - Disk/media analysis → Forensics; hidden-data triage → `stego/workflow/README.md`; audio extraction → `stego/audio/README.md`.
 - Forensics: Zeek/RITA logs → `network-log-analysis.md`; captures → `pcap-inspection/README.md`. SUMMARY peers by evidence input; keep log examples together.
-- Forensics `file-integrity-monitoring.md`: live FIM/baselines. Docker: snapshot comparisons. Link, do not merge.
+- Forensics `file-integrity-monitoring.md`: live FIM/baselines; Docker: snapshots. Link, don't merge.
 - Unsorted-bin `global_max_fast` → `binary-exploitation/libc-heap/unsorted-bin-attack.md`; fastbin `__free_hook` PoCs → `binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md`. Distinct cases.
 - UDP RPC/Anno 1404 file transfer → `network-services-pentesting/custom-udp-rpc-file-transfer.md`; not HTTP. Asset relocation stays Binary.
-- Cross-language SAST/C++ review → Generic code-review tools; web/AI link there.
+- Cross-language SAST/C++ review → Generic code-review tools; linked from Web/AI.
 - Forward shell over existing RCE (outbound blocked) → `generic-hacking/forward-shells-over-rce.md`; reverse-shell pages link there. Not connect-back or TTY upgrade.
-- Deserialization → `pentesting-web/deserialization/README.md`: surface-first links; SUMMARY by language. JSF ViewState and ASP.NET `__VIEWSTATE` stay distinct.
+- Deserialization → `pentesting-web/deserialization/README.md`: surface-first; SUMMARY by language; JSF ViewState ≠ ASP.NET `__VIEWSTATE`.
 
 ## Lookup terms
 
