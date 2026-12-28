@@ -75,6 +75,10 @@ Use um token da sua conta autorizada do Hub; isso **não** é um pedido do segre
 * **Modelos:** Um repositório de modelos de aprendizado de máquina contribuídos pela comunidade, que os usuários podem pesquisar, experimentar e integrar em seus aplicativos com o mínimo de esforço.
 * **Acesso à API:** APIs para invocar modelos a partir de aplicativos sem operar a infraestrutura de inferência subjacente.
 
+## <span class="translation-source-anchor" id="self-hosted-inference-hardening"></span>Reforço da inferência auto-hospedada
+
+Para implantar um servidor de modelos local, consulte [reforço da inferência de LLM auto-hospedada](AI-Self-Hosted-LLM-Inference-Hardening.md) para listas de permissões de endpoints, contêineres com soquetes UNIX sem privilégios de root, permissões de dispositivos GPU e confinamento por LSM.
+
 ## <span class="translation-source-anchor" id="attacking-exposed-self-hosted-ai-services"></span>Atacando serviços de IA auto-hospedados expostos
 
 Para identificação por impressão digital e testes de caixa-preta de executores de modelos auto-hospedados, criadores de agentes, interfaces de demonstração de ML, clusters de computação e bancos de dados vetoriais, consulte [Serviços de IA auto-hospedados expostos](AI-Exposed-Self-Hosted-AI-Services.md).

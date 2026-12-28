@@ -9,7 +9,7 @@ As equipes que desenvolvem funcionalidades de IA costumam executar seus próprio
 - Exposição de segredos do ambiente do processo (chaves de provedores de LLM, credenciais de nuvem).
 - Execução de código, porque algumas dessas APIs executam código **como funcionalidade**.
 
-Esta página descreve como encontrar esses serviços e o que testar em cada tipo de API. Para proteger um servidor de inferência auto-hospedado e a exposição de `/slots` do llama.cpp, consulte [Estruturas de risco de IA](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Para arquivos de modelo maliciosos, consulte [Execução remota de código em modelos de IA](AI-Models-RCE.md).
+Esta página descreve como encontrar esses serviços e o que testar em cada tipo de API. Para proteger um servidor de inferência auto-hospedado e evitar o vazamento de `/slots` do llama.cpp, consulte [proteção da inferência de LLM auto-hospedada](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Para arquivos de modelo maliciosos, consulte [RCE em modelos de IA](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Identificação por fingerprint
 
