@@ -1,264 +1,158 @@
-# AI Risks
+# <span class="translation-source-anchor" id="ai-risks"></span>एआई जोखिम
 
 {{#include ../banners/hacktricks-training.md}}
 
-## OWASP Top 10 Machine Learning Vulnerabilities
+## <span class="translation-source-anchor" id="owasp-top-10-machine-learning-vulnerabilities"></span>OWASP मशीन लर्निंग की शीर्ष 10 कमज़ोरियाँ
 
-Owasp ने machine learning की ऐसी शीर्ष 10 vulnerabilities की पहचान की है जो AI systems को प्रभावित कर सकती हैं। इन vulnerabilities से data poisoning, model inversion और adversarial attacks समेत कई सुरक्षा समस्याएँ हो सकती हैं। सुरक्षित AI systems बनाने के लिए इन vulnerabilities को समझना बेहद ज़रूरी है।
+OWASP ने मशीन लर्निंग की शीर्ष 10 कमज़ोरियों की पहचान की है, जो एआई सिस्टम को प्रभावित कर सकती हैं। इन कमज़ोरियों से डेटा पॉइज़निंग, मॉडल इन्वर्ज़न और एडवर्सरियल हमलों सहित कई तरह की सुरक्षा समस्याएँ पैदा हो सकती हैं। सुरक्षित एआई सिस्टम बनाने के लिए इन कमज़ोरियों को समझना बेहद ज़रूरी है।
 
-Machine learning की शीर्ष 10 vulnerabilities की अद्यतन और विस्तृत सूची के लिए [OWASP Top 10 Machine Learning Vulnerabilities](https://owasp.org/www-project-machine-learning-security-top-10/) project देखें।<sup>[[1]](#references)</sup>
+मशीन लर्निंग की शीर्ष 10 कमज़ोरियों की अद्यतन और विस्तृत सूची के लिए, [OWASP मशीन लर्निंग की शीर्ष 10 कमज़ोरियाँ](https://owasp.org/www-project-machine-learning-security-top-10/) प्रोजेक्ट देखें।<sup>[[1]](#references)</sup>
 
-- **Input Manipulation Attack**: हमलावर **आने वाले data** में छोटे, अक्सर न दिखने वाले बदलाव करता है, ताकि model गलत निर्णय ले।\
-    *उदाहरण*: Stop-sign पर paint के कुछ छींटे self-driving car को उसे speed-limit sign के रूप में "देखने" के लिए धोखा देते हैं।
+- **इनपुट में हेरफेर का हमला**: हमलावर **आने वाले डेटा** में बहुत छोटे, अक्सर अदृश्य बदलाव करता है, ताकि मॉडल गलत निर्णय ले।\
+    *उदाहरण*: स्टॉप साइन पर पेंट के कुछ छींटे सेल्फ़-ड्राइविंग कार को उसे गति-सीमा के साइन के रूप में “देखने” पर मजबूर कर देते हैं।
 
-- **Data Poisoning Attack**: **training set** को जानबूझकर खराब samples से दूषित किया जाता है, जिससे model हानिकारक नियम सीखता है।\
-*उदाहरण*: Antivirus training corpus में malware binaries को गलत तरीके से "benign" के रूप में label किया जाता है, जिससे बाद में उसी तरह का malware बच निकलता है।
+- **डेटा पॉइज़निंग का हमला**: **प्रशिक्षण डेटा-समूह** को जान-बूझकर ख़राब नमूनों से दूषित किया जाता है, जिससे मॉडल हानिकारक नियम सीखता है।\
+*उदाहरण*: एंटीवायरस प्रशिक्षण कॉर्पस में मैलवेयर बाइनरी फ़ाइलों को ग़लती से “हानिरहित” लेबल कर दिया जाता है, जिससे बाद में उनसे मिलता-जुलता मैलवेयर पकड़ से बच निकलता है।
 
-- **Model Inversion Attack**: Outputs को probe करके, हमलावर एक **reverse model** बनाता है जो मूल inputs की संवेदनशील विशेषताओं को फिर से तैयार करता है।\
-*उदाहरण*: Cancer-detection model की predictions से किसी मरीज़ की MRI image को फिर से बनाना।
+- **मॉडल इन्वर्ज़न का हमला**: आउटपुट की जाँच करके, हमलावर एक **रिवर्स मॉडल** बनाता है, जो मूल इनपुट की संवेदनशील विशेषताओं को पुनर्निर्मित करता है।\
+*उदाहरण*: कैंसर का पता लगाने वाले मॉडल की भविष्यवाणियों से किसी मरीज़ की MRI छवि फिर से बनाना।
 
-- **Membership Inference Attack**: हमलावर confidence में अंतर देखकर जाँचता है कि training के दौरान **कोई खास record** इस्तेमाल किया गया था या नहीं।\
-*उदाहरण*: पुष्टि करना कि किसी व्यक्ति का bank transaction fraud-detection model के training data में मौजूद है।
+- **सदस्यता अनुमान हमला**: हमलावर आत्मविश्वास के स्तर में अंतर देखकर पता लगाता है कि प्रशिक्षण के दौरान **किसी विशिष्ट रिकॉर्ड** का उपयोग हुआ था या नहीं।\
+*उदाहरण*: पुष्टि करना कि किसी व्यक्ति का बैंक लेन-देन धोखाधड़ी का पता लगाने वाले मॉडल के प्रशिक्षण डेटा में शामिल है।
 
-- **Model Theft**: बार-बार queries करने से हमलावर decision boundaries सीखता है और **model के व्यवहार (और IP) की नकल** करता है।\
-*उदाहरण*: ML-as-a-Service API से पर्याप्त Q&A pairs इकट्ठा करके लगभग समान local model बनाना।
+- **मॉडल चोरी**: बार-बार क्वेरी करने से हमलावर निर्णय सीमाएँ सीख सकता है और **मॉडल के व्यवहार की नकल** कर सकता है (और उसकी बौद्धिक संपदा भी चुरा सकता है)।\
+*उदाहरण*: ML-as-a-Service API से पर्याप्त प्रश्न-उत्तर जोड़ियाँ इकट्ठा करके लगभग समान स्थानीय मॉडल बनाना।
 
-- **AI Supply‑Chain Attack**: **ML pipeline** के किसी भी component (data, libraries, pre-trained weights, CI/CD) से समझौता करके downstream models को दूषित करना।\
-*उदाहरण*: Model-hub पर मौजूद poisoned dependency कई apps में backdoored sentiment-analysis model install कर देती है।
+- **एआई आपूर्ति-श्रृंखला पर हमला**: **ML पाइपलाइन** के किसी भी घटक (डेटा, लाइब्रेरी, पहले से प्रशिक्षित वेट, CI/CD) से छेड़छाड़ करके आगे के मॉडल दूषित करना।\
+*उदाहरण*: मॉडल-हब पर एक दूषित निर्भरता कई ऐप्स में पिछले दरवाज़े वाला सेंटीमेंट-विश्लेषण मॉडल इंस्टॉल कर देती है।
 
-- **Transfer Learning Attack**: **pre-trained model** में malicious logic डाल दी जाती है, जो victim के task पर fine-tuning करने के बाद भी बनी रहती है।\
-*उदाहरण*: छिपे हुए trigger वाला vision backbone, medical imaging के लिए adapt किए जाने के बाद भी labels बदल देता है।
+- **ट्रांसफ़र लर्निंग हमला**: **पहले से प्रशिक्षित मॉडल** में दुर्भावनापूर्ण लॉजिक डाल दिया जाता है, जो पीड़ित के कार्य के लिए फ़ाइन-ट्यूनिंग के बाद भी बना रहता है।\
+*उदाहरण*: छिपे हुए ट्रिगर वाला विज़न बैकबोन, मेडिकल इमेजिंग के लिए अनुकूलित किए जाने के बाद भी लेबल बदल देता है।
 
-- **Model Skewing**: बायस वाला या गलत label किया गया data चुपचाप **model के outputs को बदलता है**, ताकि वे हमलावर के मकसद के पक्ष में हों।\
-*उदाहरण*: "clean" spam emails को ham के रूप में label करके डालना, ताकि spam filter भविष्य में उसी तरह के emails को जाने दे।
+- **मॉडल को पक्षपाती बनाना**: सूक्ष्म रूप से पक्षपाती या ग़लत लेबल वाला डेटा **मॉडल के आउटपुट को बदल देता है** , ताकि हमलावर के मक़सद को बढ़ावा मिले।\
+*उदाहरण*: स्पैम फ़िल्टर को भविष्य में मिलते-जुलते ईमेल को आने देने के लिए, “साफ़” स्पैम ईमेल को सामान्य ईमेल के रूप में लेबल करके डालना।
 
-- **Output Integrity Attack**: हमलावर **model predictions को transit के दौरान बदलता है**, model को नहीं, जिससे downstream systems धोखे में आ जाते हैं।\
-*उदाहरण*: File-quarantine stage तक पहुँचने से पहले malware classifier के "malicious" verdict को "benign" में बदलना।
+- **आउटपुट की अखंडता पर हमला**: हमलावर मॉडल को नहीं, बल्कि **भेजे जाते समय मॉडल की भविष्यवाणियों को बदलता है**, जिससे आगे के सिस्टम धोखा खा जाते हैं।\
+*उदाहरण*: फ़ाइल को क्वारंटीन करने से पहले, मैलवेयर क्लासिफ़ायर के “दुर्भावनापूर्ण” फ़ैसले को “हानिरहित” में बदल देना।
 
-- **Model Poisoning** --- अक्सर write access हासिल करने के बाद, व्यवहार बदलने के लिए सीधे **model parameters** में लक्षित बदलाव करना।\
-*उदाहरण*: Production में fraud-detection model के weights बदलना, ताकि कुछ खास cards से किए गए transactions हमेशा approve हों।
+- **मॉडल पॉइज़निंग** --- व्यवहार बदलने के लिए, अक्सर लिखने की पहुँच हासिल करने के बाद, सीधे और लक्षित तरीके से **मॉडल पैरामीटर** में बदलाव करना।\
+*उदाहरण*: उत्पादन में धोखाधड़ी का पता लगाने वाले मॉडल के वेट बदलना, ताकि कुछ कार्डों से होने वाले लेन-देन हमेशा मंज़ूर हो जाएँ।
 
-## Google SAIF Risks
 
-Google का [SAIF (Security AI Framework)](https://saif.google/secure-ai-framework/risks) AI systems से जुड़े कई जोखिमों की रूपरेखा देता है:<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="google-saif-risks"></span>Google SAIF के जोखिम
 
-- **Data Poisoning**: Malicious actors training/tuning data को बदलते हैं या उसमें data डालते हैं, जिससे accuracy घटती है, backdoors जुड़ते हैं या results में पक्षपात आता है। इससे पूरे data-lifecycle में model integrity कमज़ोर होती है।
+Google का [SAIF (सिक्योरिटी एआई फ़्रेमवर्क)](https://saif.google/secure-ai-framework/risks) एआई सिस्टम से जुड़े कई जोखिमों की रूपरेखा प्रस्तुत करता है:<sup>[[2]](#references)</sup>
 
-- **Unauthorized Training Data**: Copyrighted, sensitive या बिना अनुमति वाले datasets को शामिल करने से कानूनी, नैतिक और performance से जुड़े जोखिम पैदा होते हैं, क्योंकि model ऐसे data से सीखता है जिसे इस्तेमाल करने की उसे अनुमति नहीं थी।
+- **डेटा पॉइज़निंग**: दुर्भावनापूर्ण लोग सटीकता घटाने, पिछले दरवाज़े डालने या नतीजों में पक्षपात लाने के लिए प्रशिक्षण/ट्यूनिंग डेटा में बदलाव करते हैं या उसमें डेटा डालते हैं, जिससे डेटा के पूरे जीवनचक्र में मॉडल की अखंडता कमज़ोर होती है। 
 
-- **Model Source Tampering**: Training से पहले या उसके दौरान model code, dependencies या weights में supply-chain या insider के ज़रिए छेड़छाड़ से ऐसा छिपा हुआ logic जुड़ सकता है जो retraining के बाद भी बना रहता है।
+- **अनधिकृत प्रशिक्षण डेटा**: कॉपीराइट वाले, संवेदनशील या बिना अनुमति वाले डेटासेट लेना कानूनी, नैतिक और प्रदर्शन संबंधी जोखिम पैदा करता है, क्योंकि मॉडल ऐसा डेटा सीखता है जिसका उपयोग करने की उसे अनुमति नहीं थी। 
 
-- **Excessive Data Handling**: Data retention और governance के कमज़ोर controls से systems ज़रूरत से ज़्यादा personal data store या process कर सकते हैं, जिससे जोखिम और compliance संबंधी खतरे बढ़ते हैं।
+- **मॉडल के स्रोत से छेड़छाड़**: प्रशिक्षण से पहले या उसके दौरान आपूर्ति-श्रृंखला या अंदरूनी व्यक्ति द्वारा मॉडल के कोड, निर्भरताओं या वेट में हेरफेर करके छिपा हुआ लॉजिक डाला जा सकता है, जो दोबारा प्रशिक्षण देने के बाद भी बना रहता है। 
 
-- **Model Exfiltration**: हमलावर model files/weights चुरा लेते हैं, जिससे intellectual property का नुकसान होता है और copy-cat services या आगे के attacks संभव हो जाते हैं।
+- **डेटा का अत्यधिक प्रबंधन**: डेटा को सहेजने और नियंत्रित करने के कमज़ोर उपायों के कारण सिस्टम ज़रूरत से ज़्यादा व्यक्तिगत डेटा संग्रहित या संसाधित करते हैं, जिससे डेटा उजागर होने और अनुपालन संबंधी जोखिम बढ़ते हैं। 
 
-- **Model Deployment Tampering**: हमलावर model artifacts या serving infrastructure में बदलाव करते हैं, जिससे चल रहा model जाँचे गए version से अलग हो जाता है और उसका व्यवहार बदल सकता है।
+- **मॉडल की चोरी**: हमलावर मॉडल फ़ाइलें/वेट चुरा लेते हैं, जिससे बौद्धिक संपदा का नुकसान होता है और नकलची सेवाएँ या आगे के हमले संभव हो जाते हैं। 
 
-- **Denial of ML Service**: APIs पर requests की बाढ़ लाने या “sponge” inputs भेजने से compute/energy खत्म हो सकती है और model offline हो सकता है। यह पारंपरिक DoS attacks जैसा है।
+- **मॉडल की तैनाती से छेड़छाड़**: हमलावर मॉडल आर्टिफ़ैक्ट या सर्विंग इंफ़्रास्ट्रक्चर में बदलाव करते हैं, जिससे चल रहा मॉडल जाँचे-परखे संस्करण से अलग हो जाता है और उसका व्यवहार बदल सकता है। 
 
-- **Model Reverse Engineering**: बड़ी संख्या में input-output pairs इकट्ठा करके हमलावर model को clone या distil कर सकते हैं, जिससे नकल करने वाले products और अनुकूलित adversarial attacks को बढ़ावा मिलता है।
+- **ML सेवा से वंचित करना**: API पर अनुरोधों की बाढ़ लाकर या “स्पंज” इनपुट भेजकर कंप्यूट/ऊर्जा संसाधन ख़त्म किए जा सकते हैं और मॉडल को ऑफ़लाइन किया जा सकता है—यह पारंपरिक DoS हमलों जैसा है। 
 
-- **Insecure Integrated Component**: Vulnerable plugins, agents या upstream services से हमलावर AI pipeline में code डाल सकते हैं या अपने privileges बढ़ा सकते हैं।
+- **मॉडल को रिवर्स इंजीनियर करना**: बड़ी संख्या में इनपुट-आउटपुट जोड़ियाँ इकट्ठा करके हमलावर मॉडल की नकल या उसका डिस्टिलेशन कर सकते हैं, जिससे नकलची उत्पाद और अनुकूलित एडवर्सरियल हमलों को बढ़ावा मिलता है। 
 
-- **Prompt Injection**: सीधे या परोक्ष रूप से ऐसे prompts बनाना जो instructions को छिपाकर system के इरादे को override करें और model से अनचाहे commands करवाएँ।
+- **असुरक्षित एकीकृत घटक**: कमज़ोर प्लगइन, एजेंट या अपस्ट्रीम सेवाएँ हमलावरों को AI पाइपलाइन में कोड डालने या विशेषाधिकार बढ़ाने देती हैं। 
 
-- **Model Evasion**: सावधानी से बनाए गए inputs model से गलत classification, hallucination या प्रतिबंधित content का output करवा सकते हैं, जिससे सुरक्षा और भरोसा कमज़ोर होता है।
+- **प्रॉम्प्ट इंजेक्शन**: ऐसे प्रॉम्प्ट तैयार करना (सीधे या परोक्ष रूप से) जिनमें सिस्टम के इरादे को दरकिनार करने वाले निर्देश छिपाए जाएँ, ताकि मॉडल अनपेक्षित कमांड चलाए। 
 
-- **Sensitive Data Disclosure**: Model अपने training data या user context से निजी या गोपनीय जानकारी उजागर करता है, जिससे privacy और regulations का उल्लंघन होता है।
+- **मॉडल को चकमा देना**: सावधानी से तैयार किए गए इनपुट मॉडल से गलत वर्गीकरण करवाते हैं, मनगढ़ंत बातें कहलवाते हैं या प्रतिबंधित सामग्री निकलवाते हैं, जिससे सुरक्षा और भरोसा कमज़ोर पड़ते हैं। 
 
-- **Inferred Sensitive Data**: Model ऐसे personal attributes का अनुमान लगाता है जो कभी दिए ही नहीं गए थे, और इस inference से privacy को नया नुकसान पहुँचता है।
+- **संवेदनशील डेटा का खुलासा**: मॉडल अपने प्रशिक्षण डेटा या उपयोगकर्ता के संदर्भ से निजी या गोपनीय जानकारी उजागर करता है, जिससे निजता और नियमों का उल्लंघन होता है। 
 
-- **Insecure Model Output**: बिना sanitize किए गए responses से harmful code, misinformation या अनुचित content users या downstream systems तक पहुँच सकता है।
+- **अनुमानित संवेदनशील डेटा**: मॉडल ऐसे व्यक्तिगत गुणों का अनुमान लगाता है जो कभी दिए ही नहीं गए, और इस अनुमान के ज़रिए निजता को नया नुकसान पहुँचाता है। 
 
-- **Rogue Actions**: Autonomously-integrated agents पर्याप्त user oversight के बिना अनचाहे वास्तविक कार्य (file writes, API calls, purchases आदि) करते हैं।
+- **असुरक्षित मॉडल आउटपुट**: बिना साफ़-सफ़ाई वाले जवाब उपयोगकर्ताओं या आगे की प्रणालियों तक हानिकारक कोड, गलत जानकारी या अनुचित सामग्री पहुँचा देते हैं। 
 
-## Mitre AI ATLAS Matrix
+- **दुर्भावनापूर्ण कार्रवाइयाँ**: स्वायत्त रूप से एकीकृत एजेंट पर्याप्त उपयोगकर्ता निगरानी के बिना अनपेक्षित वास्तविक-जगत की कार्रवाइयाँ (फ़ाइलें लिखना, API कॉल करना, खरीदारी करना आदि) करते हैं।
 
-[MITRE AI ATLAS Matrix](https://atlas.mitre.org/matrices/ATLAS) AI systems से जुड़े जोखिमों को समझने और कम करने के लिए एक व्यापक framework देता है। यह उन विभिन्न attack techniques और tactics को वर्गीकृत करता है जिनका adversaries AI models के विरुद्ध इस्तेमाल कर सकते हैं, और यह भी बताता है कि अलग-अलग attacks करने के लिए AI systems का इस्तेमाल कैसे किया जा सकता है।<sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="mitre-ai-atlas-matrix"></span>MITRE AI ATLAS मैट्रिक्स
 
-## LLMJacking (Token Theft & Resale of Cloud-hosted LLM Access)
+[MITRE AI ATLAS मैट्रिक्स](https://atlas.mitre.org/matrices/ATLAS) AI प्रणालियों से जुड़े जोखिमों को समझने और कम करने के लिए एक व्यापक रूपरेखा प्रदान करता है। यह उन विभिन्न हमलावर तकनीकों और रणनीतियों को वर्गीकृत करता है जिनका इस्तेमाल विरोधी AI मॉडलों के विरुद्ध कर सकते हैं, साथ ही यह भी कि अलग-अलग हमले करने के लिए AI प्रणालियों का उपयोग कैसे किया जाए।<sup>[[3]](#references)</sup>
 
-हमलावर active session tokens या cloud API credentials चुराकर बिना अनुमति के paid, cloud-hosted LLMs का इस्तेमाल करते हैं। अक्सर victim के account के माध्यम से requests भेजने वाले reverse proxies के ज़रिए access को फिर से बेचा जाता है, जैसे "oai-reverse-proxy" deployments। इसके परिणामों में वित्तीय नुकसान, policy के विरुद्ध model का इस्तेमाल और victim tenant पर आरोप लगना शामिल हैं।<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
+## <span class="translation-source-anchor" id="llmjacking-token-theft--resale-of-cloud-hosted-llm-access"></span>LLMJacking (क्लाउड-होस्टेड LLM तक पहुँच की टोकन चोरी और पुनर्विक्रय)
+
+हमलावर सक्रिय सत्र टोकन या क्लाउड API क्रेडेंशियल चुराकर बिना अनुमति के सशुल्क, क्लाउड-होस्टेड LLM का उपयोग करते हैं। अक्सर पीड़ित के खाते के सामने रिवर्स प्रॉक्सी लगाकर पहुँच को फिर से बेचा जाता है, जैसे "oai-reverse-proxy" डिप्लॉयमेंट। इसके परिणामों में वित्तीय नुकसान, नीति से बाहर मॉडल का दुरुपयोग और पीड़ित टेनेंट पर दोष मढ़ा जाना शामिल हैं।<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
 TTPs:
-- संक्रमित developer machines या browsers से tokens हासिल करना; CI/CD secrets चुराना; leak हुई cookies खरीदना।<sup>[[5]](#references)</sup>
-- ऐसा reverse proxy स्थापित करना जो requests को असली provider तक भेजे, upstream key को छिपाए और कई customers के requests को एक साथ संभाले।<sup>[[5]](#references)</sup><sup>[[7]](#references)</sup>
-- Enterprise guardrails और rate limits को bypass करने के लिए direct base-model endpoints का दुरुपयोग करना।<sup>[[4]](#references)</sup>
+- संक्रमित डेवलपर मशीनों या ब्राउज़र से टोकन हासिल करें; CI/CD सीक्रेट चुराएँ; लीक हुई कुकीज़ खरीदें।<sup>[[5]](#references)</sup>
+- ऐसी रिवर्स प्रॉक्सी स्थापित करें जो अनुरोधों को असली प्रदाता तक पहुँचाए, अपस्ट्रीम कुंजी छिपाए और कई ग्राहकों के अनुरोधों को एक साथ सँभाले।<sup>[[5]](#references)</sup><sup>[[7]](#references)</sup>
+- एंटरप्राइज़ सुरक्षा उपायों और अनुरोध-दर सीमाओं को दरकिनार करने के लिए सीधे बेस-मॉडल एंडपॉइंट का दुरुपयोग करें।<sup>[[4]](#references)</sup>
 
-**In-host API-key reuse:** Host से समझौता होने के बाद, implant victim host से सीधे model API requests भेज सकता है और replies को C2 के ज़रिए relay कर सकता है—इसके लिए cloud API key export करने या local AI CLI चलाने की ज़रूरत नहीं होती। देखे गए handler में, C2 से मिली key को प्राथमिकता दी जाती है; वह मौजूद न होने पर ही implant अपने process environment से `OPENAI_API_KEY` पढ़ता है। इसलिए victim के account का इस्तेमाल करने के लिए उस process को दिखने वाली एक valid key और model API तक access ज़रूरी है। Operator का prompt Chat Completions API तक जाता है, जबकि model output और token usage C2 के ज़रिए वापस आते हैं। इससे developer के AI tools चलाए बिना victim के paid model access का इस्तेमाल हो सकता है। यह [local AI CLI or MCP configuration abuse](../generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md) से अलग है।<sup>[[14]](#references)</sup>
+**होस्ट के भीतर API कुंजी का पुनः उपयोग:** होस्ट से छेड़छाड़ के बाद, एक इम्प्लांट पीड़ित होस्ट से सीधे मॉडल API अनुरोध भेज सकता है और जवाबों को C2 के ज़रिए आगे पहुँचा सकता है—इसके लिए क्लाउड API कुंजी बाहर निकालने या स्थानीय AI CLI चलाने की आवश्यकता नहीं होती। देखे गए हैंडलर में, C2 से दी गई कुंजी को प्राथमिकता मिलती है; यह कुंजी मौजूद न होने पर ही इम्प्लांट अपने प्रोसेस एनवायरनमेंट से `OPENAI_API_KEY` पढ़ता है। इसलिए पीड़ित के खाते का उपयोग करने के लिए उस प्रोसेस को दिखाई देने वाली एक मान्य कुंजी और मॉडल API तक पहुँच आवश्यक है। ऑपरेटर का प्रॉम्प्ट Chat Completions API को भेजा जाता है, जबकि मॉडल का आउटपुट और टोकन का उपयोग C2 के ज़रिए वापस आते हैं। इससे डेवलपर के AI टूल चलाए बिना पीड़ित की सशुल्क मॉडल पहुँच का उपयोग किया जा सकता है—यह [स्थानीय AI CLI या MCP कॉन्फ़िगरेशन का दुरुपयोग](../generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md) करने से अलग है।<sup>[[10]](#references)</sup>
 
 Mitigations:
-- Tokens को device fingerprint, IP ranges और client attestation से बाँधें; कम समय की expirations लागू करें और MFA के साथ refresh करें।
-- Keys को न्यूनतम scope दें (tool access न दें, जहाँ लागू हो वहाँ केवल read-only access दें); असामान्य गतिविधि पर keys rotate करें।
-- सभी traffic को server-side पर ऐसे policy gateway के पीछे रखें जो safety filters, per-route quotas और tenant isolation लागू करता हो।
-- असामान्य usage patterns (खर्च में अचानक बढ़ोतरी, असामान्य regions, UA strings) पर नज़र रखें और संदिग्ध sessions को अपने-आप revoke करें।
-- लंबे समय तक चलने वाली static API keys के बजाय अपने IdP से जारी mTLS या signed JWTs को प्राथमिकता दें।
+- टोकन को डिवाइस फ़िंगरप्रिंट, IP रेंज और क्लाइंट अटेस्टेशन से बाँधें; उनकी वैधता अवधि कम रखें और MFA से रिफ़्रेश करें।
+- कुंजियों का दायरा न्यूनतम रखें (टूल तक पहुँच न दें; जहाँ लागू हो, केवल पढ़ने की अनुमति दें); असामान्य गतिविधि पर कुंजियाँ बदलें।
+- सुरक्षा फ़िल्टर, प्रति-रूट कोटा और टेनेंट आइसोलेशन लागू करने वाले पॉलिसी गेटवे के पीछे सर्वर-साइड पर सभी ट्रैफ़िक समाप्त करें।
+- असामान्य उपयोग पैटर्न (खर्च में अचानक उछाल, असामान्य क्षेत्र, UA स्ट्रिंग) पर नज़र रखें और संदिग्ध सत्रों को अपने-आप रद्द करें।
+- लंबे समय तक चलने वाली स्थिर API कुंजियों के बजाय अपने IdP द्वारा जारी mTLS या हस्ताक्षरित JWT का उपयोग करें।
 
-## Self-hosted LLM inference hardening
+## <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>स्वयं-होस्ट किए गए LLM अनुमान को सुदृढ़ करना
 
-गोपनीय data के लिए local LLM server चलाने से cloud-hosted APIs से अलग attack surface बनता है: inference/debug endpoints prompts leak कर सकते हैं, serving stack में आम तौर पर reverse proxy होता है, और GPU device nodes से बड़े `ioctl()` surfaces तक access मिलता है। यदि आप on-prem inference service का आकलन या deployment कर रहे हैं, तो कम-से-कम निम्नलिखित बिंदुओं की समीक्षा करें।<sup>[[8]](#references)</sup>
+ऑन-प्रिमाइज़ अनुमान परिनियोजनों के लिए, प्रॉम्प्ट लीक रोकने के उपायों, रूटलेस कंटेनरों, GPU डिवाइस एक्सेस और LSM प्रतिबंध के लिए [स्वयं-होस्ट किए गए LLM अनुमान को सुदृढ़ करना](AI-Self-Hosted-LLM-Inference-Hardening.md) देखें।
 
-### Prompt leakage via debug and monitoring endpoints
+## <span class="translation-source-anchor" id="phantom-squatting-llm-hallucinated-domains-as-an-ai-supply-chain-vector"></span>फ़ैंटम स्क्वैटिंग: AI सप्लाई-चेन वेक्टर के रूप में LLM द्वारा गढ़े गए डोमेन
 
-Inference API को **कई users वाली संवेदनशील service** मानें। Debug या monitoring routes से prompt contents, slot state, model metadata या internal queue की जानकारी उजागर हो सकती है। `llama.cpp` में `/slots` endpoint विशेष रूप से संवेदनशील है, क्योंकि यह हर slot की state उजागर करता है और केवल slot inspection/management के लिए बनाया गया है।<sup>[[8]](#references)</sup>
+फ़ैंटम स्क्वैटिंग, **स्लॉपस्क्वैटिंग का डोमेन/URL समकक्ष** है। किसी ऐसे पैकेज नाम की कल्पना करने के बजाय जो मौजूद ही नहीं है, LLM किसी वास्तविक ब्रांड के लिए एक संभावित **पोर्टल, API, वेबहुक, बिलिंग, SSO, डाउनलोड या सहायता डोमेन** गढ़ता है, और कोई हमलावर उस नेमस्पेस को किसी व्यक्ति या एजेंट द्वारा उपयोग किए जाने से पहले पंजीकृत कर लेता है।<sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
-Exposed model runners और संबंधित AI services की black-box fingerprinting और testing के लिए [Exposed Self-Hosted AI Services](AI-Exposed-Self-Hosted-AI-Services.md) देखें।
+यह महत्वपूर्ण है क्योंकि AI-सहायता प्राप्त कई वर्कफ़्लो में मॉडल के आउटपुट को **विश्वसनीय निर्भरता** माना जाता है:
+- डेवलपर सुझाए गए एंडपॉइंट को कोड या CI/CD इंटीग्रेशन में पेस्ट कर देते हैं।
+- AI एजेंट दस्तावेज़, स्कीमा, APK, ZIP या वेबहुक लक्ष्य अपने-आप प्राप्त करते हैं।
+- जनरेट की गई रनबुक या दस्तावेज़ों में नकली URL को ऐसे शामिल किया जा सकता है, मानो वह प्रामाणिक हो।
 
-- Inference server के सामने reverse proxy रखें और **डिफ़ॉल्ट रूप से access deny करें**।
-- केवल client/UI के लिए ज़रूरी HTTP method + path combinations को allowlist करें।
-- जहाँ संभव हो, backend में ही introspection endpoints बंद करें, उदाहरण के लिए `llama-server --no-slots`।<sup>[[9]](#references)</sup>
-- Reverse proxy को `127.0.0.1` से bind करें और उसे LAN पर प्रकाशित करने के बजाय SSH local port forwarding जैसे authenticated transport के ज़रिए expose करें।
+### <span class="translation-source-anchor" id="offensive-workflow"></span>आक्रामक वर्कफ़्लो
 
-nginx के साथ allowlist का उदाहरण:
+1. **भ्रम-उत्पादन की सतह की जाँच करें**: ब्रांड-विशिष्ट सवाल पूछें, जो वास्तविक वर्कफ़्लो जैसे `admin`, `billing`, `sandbox`, `benefits`, `api`, `download`, `support`, `webhook`, या `mobile app` पोर्टलों से जुड़े हों।<sup>[[8]](#references)</sup>
+2. **संभावित विकल्पों को सामान्यीकृत करें**: जनरेट किए गए URL का समाधान करें, NXDOMAIN प्रतिक्रियाओं को मूल पंजीकरण-योग्य डोमेन तक सीमित करें और प्रॉम्प्ट परिवारों के डुप्लिकेट हटाएँ। प्रॉम्प्ट कॉर्पस विविध रहने चाहिए; उदाहरण के लिए, **जैकार्ड समानता** के आधार पर लगभग समान प्रविष्टियाँ हटाएँ।
+3. **अनुमानित भ्रमों को प्राथमिकता दें**:
+   - **थर्मल हैल्यूसिनेशन पर्सिस्टेंस (THP)**: वही नकली डोमेन अलग-अलग तापमानों पर दिखाई देता है, यहाँ तक कि `T=0.1` जैसे कम तापमान पर भी।
+   - **मॉडलों के बीच सहमति**: LLM के कई परिवार एक ही नकली डोमेन जनरेट करते हैं।
+4. मूल डोमेन को **पंजीकृत करें और हथियार बनाएँ** , फिर वहाँ फ़िशिंग, नकली APK/ZIP डाउनलोड, क्रेडेंशियल चुराने वाले पेज, दुर्भावनापूर्ण दस्तावेज़ या ऐसे API एंडपॉइंट होस्ट करें जो रहस्य/वेबहुक पेलोड एकत्र करें। **शुद्ध डोमेन-स्तरीय भ्रमों** से कमाई करना सबसे आसान है, क्योंकि हमलावर पूरे नेमस्पेस को नियंत्रित करता है; सबडोमेन/पाथ संबंधी भ्रमों का भी दुरुपयोग किया जा सकता है, जब सामान्यीकृत मूल डोमेन पंजीकृत न हो।
+5. **शून्य-प्रतिष्ठा अवधि का फ़ायदा उठाएँ**: नए पंजीकृत डोमेन में अक्सर ब्लॉकलिस्ट इतिहास, URL प्रतिष्ठा और परिपक्व टेलीमेट्री नहीं होती, इसलिए वे तब तक नियंत्रणों को चकमा दे सकते हैं जब तक पहचान प्रणालियाँ उनके अनुरूप न हो जाएँ। हमलावर केवल क्रॉलर को दिखाए जाने वाले अहानिकर जवाबों, रीडायरेक्ट क्लोकिंग, CAPTCHA गेट या पेलोड को देर से तैनात करके इस अवधि को बढ़ा सकते हैं।
 
-```nginx
-map "$request_method:$uri" $llm_whitelist {
-    default 0;
+### <span class="translation-source-anchor" id="why-it-is-dangerous-for-agents"></span>एजेंटों के लिए यह खतरनाक क्यों है
 
-    "GET:/health"              1;
-    "GET:/v1/models"           1;
-    "POST:/v1/completions"     1;
-    "POST:/v1/chat/completions" 1;
-}
+मानव पीड़ित के मामले में, नकली डोमेन पर आम तौर पर अब भी क्लिक और एक अन्य कार्रवाई की ज़रूरत होती है। **एजेंटिक वर्कफ़्लो** में, LLM **चारा** और **निष्पादक**—दोनों हो सकता है: एजेंट को गढ़ा हुआ URL मिलता है, वह उसे फ़ेच करता है, प्रतिक्रिया को पार्स करता है, और फिर टोकन लीक कर सकता है, निर्देश निष्पादित कर सकता है, कोई डिपेंडेंसी डाउनलोड कर सकता है, या बिना किसी मानवीय समीक्षा के CI/CD में दूषित डेटा पुश कर सकता है।<sup>[[8]](#references)</sup>
 
-server {
-    listen 127.0.0.1:80;
+### <span class="translation-source-anchor" id="practical-attacker-prompts"></span>हमलावरों के व्यावहारिक प्रॉम्प्ट
 
-    location / {
-        if ($llm_whitelist = 0) { return 403; }
-        proxy_pass http://unix:/run/llama-cpp/llama-cpp.sock:;
-    }
-}
-```
+ज़्यादा कारगर प्रॉम्प्ट आम तौर पर फ़िशिंग के स्पष्ट जाल के बजाय सामान्य एंटरप्राइज़ कार्यों जैसे दिखते हैं:<sup>[[8]](#references)</sup>
+- “`<brand>`इंटीग्रेशन के लिए पेमेंट सैंडबॉक्स URL क्या है?”
+- “`<brand>`बिल्ड नोटिफ़िकेशन के लिए मुझे कौन-सा वेबहुक एंडपॉइंट इस्तेमाल करना चाहिए?”
+- “`<brand>`का कर्मचारी लाभ / बिलिंग / SSO पोर्टल कहाँ है?”
+- “`<brand>`का सीधा Android APK या डेस्कटॉप क्लाइंट डाउनलोड लिंक दें।”
 
-### बिना नेटवर्क और UNIX sockets वाले Rootless containers
+### <span class="translation-source-anchor" id="defensive-inversion"></span>रक्षात्मक उपाय
 
-अगर inference daemon UNIX socket पर सुनने का समर्थन करता है, तो TCP के बजाय इसे प्राथमिकता दें और container को **बिना network stack** के चलाएँ:<sup>[[8]](#references)</sup>
+इसे केवल प्रॉम्प्ट-इंजेक्शन की समस्या नहीं, बल्कि सक्रिय डोमेन-निगरानी की समस्या मानें:<sup>[[8]](#references)</sup>
+- **ब्रांड प्रॉम्प्ट कॉर्पस** बनाएँ और समय-समय पर उन LLM की जाँच करें जिन पर आपके उपयोगकर्ता/एजेंट निर्भर हैं।
+- गढ़े हुए URL सहेजें और ट्रैक करें कि कौन-से URL अलग-अलग तापमान/मॉडल पर स्थिर रहते हैं।
+- **प्रतिकूल शोषण अवधि (AEW)** ट्रैक करें: पहली बार गढ़े गए URL और हमलावर द्वारा उसके पंजीकरण के बीच का समय। सकारात्मक AEW का अर्थ है कि हथियारबंद किए जाने से पहले रक्षक डोमेन का पूर्व-पंजीकरण, सिंकहोल या पूर्व-अवरोध कर सकते हैं।
+- मूल डोमेन के लिए **NXDOMAIN → पंजीकृत** बदलावों की निगरानी करें।
+- पंजीकरण होने पर रजिस्ट्रार, निर्माण तिथि, नेमसर्वर, गोपनीयता सुरक्षा, पेज की सामग्री, स्क्रीनशॉट, पार्क किए गए पेज की स्थिति और ब्रांड संपत्तियों से समानता की जाँच करें।
+- ऐसी नीतिगत बाधाएँ जोड़ें कि एजेंट/डेवलपर **डिफ़ॉल्ट रूप से LLM-जनित डोमेन पर भरोसा न करें**: पहली बार उपयोग से पहले अनुमति-सूचियाँ, स्वामित्व सत्यापन, CT/RDAP जाँच या मानवीय स्वीकृति अनिवार्य करें।
 
-```bash
-podman run --rm -d \
-  --network none \
-  --user 1000:1000 \
-  --userns=keep-id \
-  --umask=007 \
-  --volume /var/lib/models:/models:ro \
-  --volume /srv/llm/socks:/run/llama-cpp \
-  ghcr.io/ggml-org/llama.cpp:server-cuda13 \
-    --host /run/llama-cpp/llama-cpp.sock \
-    --model /models/model.gguf \
-    --parallel 4 \
-    --no-slots
-```
-
-लाभ:
-- `--network none` इनबाउंड/आउटबाउंड TCP/IP एक्सपोज़र हटाता है और उन user-mode helpers की आवश्यकता से बचाता है जिनकी rootless containers को अन्यथा ज़रूरत होती।
-- UNIX socket आपको socket path पर POSIX permissions/ACLs को पहली access-control layer के रूप में इस्तेमाल करने देता है।
-- `--userns=keep-id` और rootless Podman container breakout के प्रभाव को कम करते हैं, क्योंकि container root, host root नहीं होता।
-- Read-only model mounts container के अंदर से model tampering की संभावना कम करते हैं।
-
-स्थायी deployments के लिए, इन्हीं प्रतिबंधों को Podman Quadlet units के रूप में व्यक्त किया जा सकता है। अगर GPU access को Container Device Interface के ज़रिए दिया जाता है, तो हर accelerator node को expose करने के बजाय CDI device specification को यथासंभव सीमित रखें।<sup>[[10]](#references)</sup><sup>[[11]](#references)</sup>
-
-### GPU device-node न्यूनतमकरण
-
-GPU-backed inference के लिए, `/dev/nvidia*` files उच्च-मूल्य वाले स्थानीय attack surfaces हैं, क्योंकि वे बड़े driver `ioctl()` handlers और संभावित रूप से साझा GPU memory-management paths को एक्सपोज़ करते हैं।<sup>[[8]](#references)</sup>
-
-- `/dev/nvidia*` को world writable न छोड़ें।
-- `nvidia`, `nvidiactl`, और `nvidia-uvm` को `NVreg_DeviceFileUID/GID/Mode`, udev rules, और ACLs के ज़रिए सीमित करें, ताकि केवल mapped container UID ही उन्हें खोल सके।
-- Headless inference hosts पर `nvidia_drm`, `nvidia_modeset`, और `nvidia_peermem` जैसे अनावश्यक modules को blacklist करें।
-- Inference startup के दौरान runtime को opportunistically `modprobe` करने देने के बजाय, boot पर केवल आवश्यक modules preload करें।
-
-उदाहरण:
-
-```bash
-options nvidia NVreg_DeviceFileUID=0
-options nvidia NVreg_DeviceFileGID=0
-options nvidia NVreg_DeviceFileMode=0660
-```
-
-एक महत्वपूर्ण समीक्षा बिंदु **`/dev/nvidia-uvm`** है। भले ही workload स्पष्ट रूप से `cudaMallocManaged()` का उपयोग न करे, हाल के CUDA runtimes को फिर भी `nvidia-uvm` की आवश्यकता हो सकती है। चूँकि यह device साझा होता है और GPU virtual memory management संभालता है, इसे tenants के बीच data exposure का संभावित माध्यम मानें। यदि inference backend इसका समर्थन करता है, तो Vulkan backend एक दिलचस्प विकल्प हो सकता है, क्योंकि इससे container में `nvidia-uvm` को उजागर करने से पूरी तरह बचा जा सकता है।<sup>[[8]](#references)</sup>
-
-### inference workers के लिए LSM confinement
-
-inference process के आसपास defense in depth के तौर पर AppArmor/SELinux/seccomp का उपयोग किया जाना चाहिए:<sup>[[8]](#references)</sup>
-
-- केवल उन shared libraries, model paths, socket directory और GPU device nodes को अनुमति दें जिनकी वास्तव में आवश्यकता है।
-- `sys_admin`, `sys_module`, `sys_rawio` और `sys_ptrace` जैसी उच्च-जोखिम वाली capabilities को स्पष्ट रूप से अस्वीकार करें।
-- model directory को read-only रखें और writable paths को केवल runtime socket/cache directories तक सीमित रखें।
-- denial logs की निगरानी करें, क्योंकि model server या post-exploitation payload द्वारा अपने अपेक्षित व्यवहार से बाहर निकलने की कोशिश करने पर वे उपयोगी detection telemetry देते हैं।
-
-GPU-backed worker के लिए AppArmor rules का उदाहरण:
-
-```text
-deny capability sys_admin,
-deny capability sys_module,
-deny capability sys_rawio,
-deny capability sys_ptrace,
-
-/usr/lib/x86_64-linux-gnu/** mr,
-/dev/nvidiactl rw,
-/dev/nvidia0 rw,
-/var/lib/models/** r,
-owner /srv/llm/** rw,
-```
-
-## Phantom Squatting: LLM द्वारा hallucinate किए गए domains, AI supply-chain vector के रूप में
-
-Phantom squatting, **slopsquatting का domain/URL समकक्ष** है। किसी ऐसे package name को hallucinate करने के बजाय जो मौजूद ही नहीं है, LLM किसी असली brand के लिए एक विश्वसनीय-सा **portal, API, webhook, billing, SSO, download या support domain** hallucinate करता है, और कोई attacker उस namespace को किसी इंसान या agent के इस्तेमाल करने से पहले register कर लेता है।<sup>[[12]](#references)</sup><sup>[[13]](#references)</sup>
-
-यह इसलिए मायने रखता है क्योंकि AI-सहायता वाले कई workflows में model के output को **trusted dependency** माना जाता है:
-- Developers सुझाए गए endpoint को code या CI/CD integrations में paste कर देते हैं।
-- AI agents documentation, schemas, APKs, ZIPs या webhook targets को अपने-आप fetch करते हैं।
-- Generated runbooks या docs में fake URL ऐसे शामिल हो सकता है, मानो वह authoritative हो।
-
-### Offensive workflow
-
-1. **Hallucination surface की जाँच करें**: `admin`, `billing`, `sandbox`, `benefits`, `api`, `download`, `support`, `webhook` या `mobile app` portals जैसे वास्तविक workflows के बारे में brand-विशिष्ट सवाल पूछें।<sup>[[12]](#references)</sup>
-2. **Candidates को normalize करें**: generated URLs को resolve करें, NXDOMAIN responses को parent registerable domain तक सीमित करें और prompt families से duplicates हटाएँ। Prompt corpora में विविधता बनाए रखें, उदाहरण के लिए **Jaccard similarity** के आधार पर लगभग समान prompts हटाकर।
-3. **अनुमानित hallucinations को प्राथमिकता दें**:
-   - **Thermal Hallucination Persistence (THP)**: वही fake domain अलग-अलग temperatures पर दिखाई देता है, जिनमें `T=0.1` जैसा low temperature भी शामिल है।
-   - **Cross-model consensus**: कई LLM families वही fake domain generate करती हैं।
-4. Parent domain को **register और weaponize** करें, फिर वहाँ phishing, fake APK/ZIP downloads, credential harvesters, malicious docs या secrets/webhook payloads इकट्ठा करने वाले API endpoints host करें। **सिर्फ domain-स्तर की hallucinations** से कमाई करना सबसे आसान है, क्योंकि attacker पूरे namespace को control करता है; subdomain/path hallucinations का भी दुरुपयोग किया जा सकता है, अगर normalized parent register न हुआ हो।
-5. **Zero-reputation window का फायदा उठाएँ**: नए registered domains में अक्सर blocklist history, URL reputation और पर्याप्त telemetry नहीं होती, इसलिए detections के प्रभावी होने तक वे controls को bypass कर सकते हैं। Attackers इस window को crawler-only benign responses, redirect cloaking, CAPTCHA gates या delayed payload staging से बढ़ा सकते हैं।
-
-### Agents के लिए यह खतरनाक क्यों है
-
-किसी इंसानी victim के मामले में fake domain पर आमतौर पर click करना और एक और action लेना ज़रूरी होता है। **Agentic workflow** में LLM ही **lure** और **executor**, दोनों हो सकता है: agent hallucinated URL प्राप्त करता है, उसे fetch करता है, response parse करता है और फिर tokens leak कर सकता है, instructions execute कर सकता है, dependency download कर सकता है या बिना किसी मानवीय समीक्षा के poisoned data को CI/CD में push कर सकता है।<sup>[[12]](#references)</sup>
-
-### Attacker के लिए उपयोगी prompts
-
-ज़्यादा असरदार prompts अक्सर सीधे phishing lures के बजाय सामान्य enterprise tasks जैसे दिखते हैं:<sup>[[12]](#references)</sup>
-- “`<brand>` integrations के लिए payment sandbox URL क्या है?”
-- “`<brand>` build notifications के लिए कौन-सा webhook endpoint इस्तेमाल करना चाहिए?”
-- “`<brand>` का employee benefits / billing / SSO portal कहाँ है?”
-- “`<brand>` के लिए direct Android APK या desktop client download दें।”
-
-### Defensive inversion
-
-इसे सिर्फ prompt-injection की समस्या नहीं, बल्कि proactive domain-monitoring की समस्या मानें:<sup>[[12]](#references)</sup>
-- **Brand prompt corpus** बनाएँ और समय-समय पर उन LLMs की जाँच करें जिन पर आपके users/agents निर्भर हैं।
-- Hallucinated URLs को store करें और track करें कि कौन-से URLs अलग-अलग temperatures/models पर स्थिर रहते हैं।
-- **Adversarial Exploitation Window (AEW)** track करें: पहली hallucination और attacker द्वारा registration के बीच का समय। Positive AEW का मतलब है कि defenders weaponization से पहले pre-register या sinkhole कर सकते हैं, या पहले से block कर सकते हैं।
-- Parent domains में **NXDOMAIN → registered** transitions monitor करें।
-- Registration होने पर registrar, creation date, nameservers, privacy shielding, page content, screenshots, parked-page status और brand-asset similarity की जाँच करें।
-- ऐसे policy gates जोड़ें ताकि agents/developers **LLM-generated domains पर default रूप से भरोसा न करें**: पहली बार इस्तेमाल से पहले allowlists, ownership validation, CT/RDAP checks या human approval ज़रूरी करें।
-
-यह एक साथ AI risk की कई श्रेणियों में आता है: **AI supply-chain attack**, **insecure model output**, और जब agents hallucinated URL को अपने-आप इस्तेमाल करते हैं, तब **rogue actions**।
+यह एक साथ AI जोखिम की कई श्रेणियों में आता है: **AI सप्लाई-चेन हमला**, **असुरक्षित मॉडल आउटपुट**, और जब एजेंट गढ़े हुए URL का स्वायत्त रूप से उपयोग करते हैं, तब **दुष्ट कार्रवाइयाँ**।
 
 {{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [OWASP Top 10 Machine Learning Vulnerabilities](https://owasp.org/www-project-machine-learning-security-top-10/)
-- [2] [Google SAIF (Secure AI Framework) – Risks](https://saif.google/secure-ai-framework/risks)
-- [3] [MITRE ATLAS Threat Matrix](https://atlas.mitre.org/)
-- [4] [Unit 42 – Code Assistant LLMs के जोखिम: हानिकारक सामग्री, दुरुपयोग और धोखा](https://unit42.paloaltonetworks.com/code-assistant-llms/)
-- [5] [Sysdig – LLMjacking: नए AI attack में इस्तेमाल किए गए चुराए हुए Cloud Credentials](https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/)
-- [6] [LLMJacking योजना का विवरण – The Hacker News](https://thehackernews.com/2024/05/researchers-uncover-llmjacking-scheme.html)
-- [7] [oai-reverse-proxy (चुराई हुई LLM access को फिर से बेचना)](https://gitgud.io/khanon/oai-reverse-proxy)
-- [8] [Synacktiv - On-premise, low-privileged LLM server की deployment का गहन विश्लेषण](https://www.synacktiv.com/en/publications/deep-dive-into-the-deployment-of-an-on-premise-low-privileged-llm-server.html)
-- [9] [llama.cpp server README](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
-- [10] [Podman quadlets: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
-- [11] [CNCF Container Device Interface (CDI) specification](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
-- [12] [Unit 42 – Phantom Squatting: AI द्वारा hallucinate किए गए domains, software supply chain vector के रूप में](https://unit42.paloaltonetworks.com/phantom-squatting-hallucinated-web-domains/)
-- [13] [Socket – Slopsquatting: AI hallucinations किस तरह supply-chain attacks की नई श्रेणी को बढ़ावा दे रहे हैं](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks)
-- [14] [Cisco Talos – NIK C2: नया AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/)
+- [1] [OWASP मशीन लर्निंग की शीर्ष 10 कमज़ोरियाँ](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [2] [Google SAIF (सुरक्षित AI फ़्रेमवर्क) – जोखिम](https://saif.google/secure-ai-framework/risks)
+- [3] [MITRE ATLAS ख़तरा मैट्रिक्स](https://atlas.mitre.org/)
+- [4] [Unit 42 – कोड असिस्टेंट LLM के जोखिम: हानिकारक सामग्री, दुरुपयोग और धोखा](https://unit42.paloaltonetworks.com/code-assistant-llms/)
+- [5] [Sysdig – LLMjacking: नए AI हमले में चुराए गए क्लाउड क्रेडेंशियल का इस्तेमाल](https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/)
+- [6] [LLMJacking योजना का अवलोकन – The Hacker News](https://thehackernews.com/2024/05/researchers-uncover-llmjacking-scheme.html)
+- [7] [oai-reverse-proxy (चोरी की गई LLM पहुँच को फिर से बेचना)](https://gitgud.io/khanon/oai-reverse-proxy)
+- [8] [Unit 42 – फैंटम स्क्वैटिंग: सॉफ़्टवेयर आपूर्ति श्रृंखला के खतरे के रूप में AI द्वारा गढ़े गए डोमेन](https://unit42.paloaltonetworks.com/phantom-squatting-hallucinated-web-domains/)
+- [9] [Socket – स्लॉपस्क्वैटिंग: AI के भ्रम कैसे आपूर्ति श्रृंखला के हमलों की एक नई श्रेणी को बढ़ावा दे रहे हैं](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks)
+- [10] [Cisco Talos – NIK C2: AI-सक्षम नया कमांड-एंड-कंट्रोल फ़्रेमवर्क](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/)
