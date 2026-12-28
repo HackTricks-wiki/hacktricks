@@ -9,7 +9,7 @@ Timu zinazounda vipengele vya AI mara nyingi huendesha zenyewe programu za kuend
 - Kuvuja kwa siri kutoka kwenye mazingira ya mchakato (funguo za watoa huduma wa LLM, vitambulisho vya wingu).
 - Utekelezaji wa msimbo, kwa sababu baadhi ya API hizi hutekeleza msimbo **kama kipengele**.
 
-Ukurasa huu unaeleza jinsi ya kupata huduma hizi na mambo ya kujaribu kwenye kila aina ya API. Kwa maelekezo ya kuimarisha seva ya uelekezaji wa hitimisho inayojipangia na uvujaji wa llama.cpp `/slots`, tazama [Mifumo ya Hatari za AI](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Kuhusu faili hasidi za modeli, tazama [Utekelezaji wa Msimbo wa Mbali kupitia Modeli za AI](AI-Models-RCE.md).
+Ukurasa huu unaeleza jinsi ya kupata huduma hizi na mambo ya kujaribu kwenye kila aina ya API. Kwa kuimarisha usalama wa seva ya inference inayojipangia mwenyewe na uvujaji wa llama.cpp `/slots`, angalia [kuimarisha usalama wa inference ya LLM inayojipangia mwenyewe](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Kuhusu faili za modeli hasidi, angalia [Utekelezaji wa Msimbo wa Mbali (RCE) kupitia Modeli za AI](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Utambuzi wa alama bainifu
 

@@ -26,28 +26,28 @@ Mahali pazuri pa kuanzia kujifunza kuhusu AI ni kuelewa jinsi algoriti kuu za ku
 ./AI-Deep-Learning.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>Maandalizi na tathmini ya data ya modeli
+### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>Utayarishaji na Tathmini ya Data ya Modeli
 
-Kwa mgawanyo wa seti za data, vipimo vya kawaida, na mashambulizi ya upande wa majibu dhidi ya upimaji unaotegemea LLM, angalia [maandalizi na tathmini ya data ya modeli](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
+Kwa migawanyo ya seti za data, vipimo vya kawaida, na mashambulizi yanayolenga majibu dhidi ya upangaji madaraja unaotegemea LLM, tazama [utayarishaji na tathmini ya data ya modeli](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
 
 ### <span class="translation-source-anchor" id="llms-architecture"></span>Usanifu wa LLM
 
-Katika ukurasa ufuatao utapata misingi ya kila kipengele cha kujenga LLM ya msingi kwa kutumia transformers:
+Katika ukurasa unaofuata utapata misingi ya kila kijenzi cha kujenga LLM ya msingi kwa kutumia transfoma:
 
 
 {{#ref}}
 AI-llm-architecture/README.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="model-tools-and-platforms"></span>Zana na mifumo ya AI
+## <span class="translation-source-anchor" id="model-tools-and-platforms"></span>Zana na Majukwaa ya Modeli
 
-Kwa kuendesha, kurekebisha vyema, kuhudumia, au kujaribu modeli, tumia [mwongozo wa zana na mifumo ya modeli za AI](AI-Model-Tools-and-Platforms.md).
+Ili kuendesha, kurekebisha vizuri, kutoa huduma kwa, au kujaribu modeli, tumia [mwongozo wa zana na majukwaa ya modeli za AI](AI-Model-Tools-and-Platforms.md).
 
 ## <span class="translation-source-anchor" id="ai-security"></span>Usalama wa AI
 
 ### <span class="translation-source-anchor" id="llm-gateway-trust-boundaries"></span>Mipaka ya Uaminifu ya Lango la LLM
 
-Kwa usalama wa lango, angalia:
+Kwa usalama wa lango, tazama:
 
 {{#ref}}
 AI-LLM-Gateway-Security.md
@@ -59,103 +59,107 @@ AI-LLM-Gateway-Security.md
 AI-Agent-Security-Methodology.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>Mifumo ya Hatari za AI
+### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>Mifumo ya Usimamizi wa Hatari za AI
 
-Mifumo miwili mizuri ya kuanzia kutathmini hatari za mifumo ya AI ni OWASP Machine Learning Security Top 10 na Google's Secure AI Framework (SAIF). Ni mifumo inayokamilishana, wala si orodha kamili ya mifumo ya hatari za AI.<sup>[[1]](#references)[[2]](#references)</sup>
+Mifumo miwili mizuri ya kuanzia kutathmini hatari za mifumo ya AI ni OWASP Machine Learning Security Top 10 na Secure AI Framework (SAIF) ya Google. Inakamilishana badala ya kuwa orodha kamili ya mifumo ya hatari za AI.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
 {{#ref}}
 AI-Risk-Frameworks.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="mechanistic-interpretability-guided-adversarial-attacks"></span>Mashambulizi ya Uadui Yanayoongozwa na Ufafanuzi wa Kimekanika
+### <span class="translation-source-anchor" id="mechanistic-interpretability-guided-adversarial-attacks"></span>Mashambulizi ya Kiadui Yanayoongozwa na Ufafanuzi wa Kimekanika
 
 {{#ref}}
 AI-Mechanistic-Interpretability-Adversarial-Attacks.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>Mipaka ya uaminifu ya kivinjari kilichopachikwa
+### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>Mipaka ya Uaminifu ya Kivinjari Kilichopachikwa
 
-Kwa madaraja ya kivinjari ya wasaidizi wa kompyuta za mezani, udanganyifu wa anwani za vichupo, na usomaji wa faili za ndani katika muktadha wa worker, angalia [mipaka ya uaminifu ya kivinjari kilichopachikwa cha msaidizi wa AI](AI-Embedded-Browser-Trust-Boundaries.md).
+Kwa madaraja ya kivinjari ya wasaidizi wa kompyuta ya mezani, ughushi wa anwani ya kichupo, na usomaji wa faili za ndani katika muktadha wa worker, tazama [mipaka ya uaminifu ya kivinjari kilichopachikwa katika msaidizi wa AI](AI-Embedded-Browser-Trust-Boundaries.md).
 
-### <span class="translation-source-anchor" id="ai-prompts-security"></span>Usalama wa Maelekezo ya AI
+### <span class="translation-source-anchor" id="ai-prompts-security"></span>Usalama wa Vidokezo vya AI
 
-Matumizi ya AI yameongezeka sana katika miaka ya hivi karibuni kutokana na LLM, lakini si kamilifu na yanaweza kudanganywa kwa maelekezo ya uadui. Hili ni jambo muhimu sana kuelewa ili kujua jinsi ya kutumia AI kwa usalama na jinsi ya kuishambulia:
+LLM zimefanya matumizi ya AI kuongezeka sana katika miaka ya hivi karibuni, lakini si kamilifu na zinaweza kudanganywa kwa vidokezo hasidi. Hii ni mada muhimu sana ili kuelewa jinsi ya kutumia AI kwa usalama na jinsi ya kuishambulia:
 
 
 {{#ref}}
 AI-Prompts.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-models-rce"></span>RCE ya Miundo ya AI
+### <span class="translation-source-anchor" id="ai-models-rce"></span>RCE kupitia Modeli za AI
 
-Ni jambo la kawaida sana kwa watengenezaji na kampuni kuendesha modeli zilizopakuliwa kutoka kwenye Intaneti, hata hivyo kupakia modeli tu kunaweza kutosha kutekeleza msimbo holela kwenye mfumo. Hili ni jambo muhimu sana kuelewa ili kujua jinsi ya kutumia AI kwa usalama na jinsi ya kuishambulia:
+Ni jambo la kawaida kwa wasanidi programu na kampuni kuendesha modeli zilizopakuliwa kutoka kwenye Intaneti; hata hivyo, kupakia modeli tu kunaweza kutosha kutekeleza msimbo wowote kwenye mfumo. Hii ni mada muhimu sana ili kuelewa jinsi ya kutumia AI kwa usalama na jinsi ya kuishambulia:
 
 
 {{#ref}}
 AI-Models-RCE.md
 {{#endref}}
 
-Kwa hatari za kupakia modeli za Keras `.keras`/HDF5, tabaka za Lambda, na uchanganuzi wa gadget baada ya marekebisho, angalia [uondoshaji mfululizo wa modeli za Keras na utafutaji wa gadget](keras-model-deserialization-rce-and-gadget-hunting.md).
+Kwa hatari za kupakia modeli za Keras `.keras`/HDF5, tabaka za Lambda, na uchanganuzi wa gadget baada ya marekebisho, tazama [uondoshaji wa mfululizo wa modeli za Keras na utafutaji wa gadget](keras-model-deserialization-rce-and-gadget-hunting.md).
 
 ### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>Kukwepa KYC kwa Usaidizi wa AI
 
-Video zalishi zinaweza kuunganishwa na uingizaji wa kamera pepe na udanganyifu wa API ya kamera ili kukwepa taratibu dhaifu za KYC, uthibitishaji wa umri na uthibitishaji wa uhai wa kibayometriki:
+Video ya uzalishaji inaweza kuunganishwa na uingizaji wa kamera pepe na udanganyifu wa API ya kamera ili kukwepa taratibu dhaifu za KYC, uthibitishaji wa umri na uthibitishaji wa uhai wa kibayometriki:
 
 
 {{#ref}}
 KYC-Bypass-Using-AI.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-model-context-protocol"></span>Itifaki ya Muktadha wa Modeli ya AI
+### <span class="translation-source-anchor" id="ai-model-context-protocol"></span>Itifaki ya Muktadha wa Modeli za AI
 
-MCP (Model Context Protocol) ni itifaki huria ya kuunganisha programu za AI na zana na vyanzo vya data. Kwa kuwa seva za MCP zinaweza kufichua data na vitendo, tathmini lazima zijumuishe uidhinishaji, idhini, uthibitishaji wa ingizo la zana na mapitio ya mipaka ya uaminifu.<sup>[[3]](#references)</sup>
+MCP (Itifaki ya Muktadha wa Modeli) ni itifaki huria ya kuunganisha programu za AI na zana pamoja na vyanzo vya data. Kwa kuwa seva za MCP zinaweza kufichua data na vitendo, tathmini lazima zijumuishe uidhinishaji, idhini, uthibitishaji wa ingizo la zana na ukaguzi wa mipaka ya uaminifu.<sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 AI-MCP-Servers.md
 {{#endref}}
 
-Kwa kutumia mteja wa MCP kukagua trafiki ya wavuti iliyonaswa, angalia [Burp MCP: mapitio ya trafiki kwa usaidizi wa LLM](../pentesting-web/burp-mcp.md); kujaribu seva ya MCP yenyewe bado kunafanywa katika sura ya usalama wa MCP.
+Ili kutumia mteja wa MCP kukagua trafiki ya wavuti iliyonaswa, angalia [Burp MCP: Ukaguzi wa trafiki kwa usaidizi wa LLM](../pentesting-web/burp-mcp.md); kujaribu seva ya MCP yenyewe kunabaki katika sura ya usalama wa MCP.
 
-### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>Itifaki ya Wakala-kwa-Wakala wa AI (A2A)
+### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>Itifaki ya Mawakala kwa Mawakala (A2A) ya AI
 
-A2A huwezesha mawakala kugundua wenzao kupitia kadi ya wakala na kutumiana kazi kupitia HTTP. Jaribu kadi za mawakala, uidhinishaji wa kazi, webhook za arifa zinazotumwa na kadi zilizopanuliwa:
+A2A huruhusu mawakala kugundua wenzao kupitia kadi ya wakala na kutumiana kazi kupitia HTTP. Jaribu kadi za mawakala, uidhinishaji wa kazi, webhook za arifa za push na kadi zilizopanuliwa:
 
 {{#ref}}
 AI-A2A-Protocol.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>Huduma za AI Zilizofichuliwa Zinazopangishwa Binafsi
+### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>Huduma za AI zinazojipangia kwenye seva na zilizo wazi kwa umma
 
-Utambuzi na majaribio ya viendeshaji modeli, wajenzi wa mawakala, violesura vya maonyesho ya ML, makundi ya kompyuta na hifadhidata za vekta zilizofichuliwa ambazo zinaendeshwa bila uthibitishaji:
+Kubaini alama za kipekee na kujaribu viendeshi vya modeli vilivyo wazi, zana za kuunda mawakala, UI za maonyesho ya ML, nguzo za kompyuta na hifadhidata za vekta zinazoendeshwa bila uthibitishaji:
 
 {{#ref}}
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Ufuzzishaji kwa Usaidizi wa AI na Ugunduzi wa Kiotomatiki wa Udhaifu
+### <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>Kuimarisha Uendeshaji wa Uhitimishaji wa LLM unaojidhibitiwa
+
+Kwa vidhibiti vya uwekaji ndani ya mazingira yako, angalia [kuimarisha uendeshaji wa uhitimishaji wa LLM unaojidhibitiwa](AI-Self-Hosted-LLM-Inference-Hardening.md): kuvuja kwa vidokezo, kontena zisizoendeshwa kama root, ufikiaji wa vifaa vya GPU na udhibiti wa LSM.
+
+### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Ufuzzaji Unaosaidiwa na AI na Ugunduzi wa Kiotomatiki wa Udhaifu wa Usalama
 
 
 {{#ref}}
 AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>Mapitio ya Msimbo Chanzo na Uthibitishaji wa Udhaifu kwa Usaidizi wa AI
+### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>Ukaguzi wa Chanzo na Uthibitishaji wa Athari za Usalama kwa Usaidizi wa AI
 
-Kwa mapitio ya chanzo/sink, mtiririko wa kazi za sehemu za kuingilia kwenye simu, ukaguzi wa mifumo ya kernel, na uthibitishaji unaohitaji ushahidi:
+Kwa ukaguzi wa chanzo/lengo, mtiririko wa kazi wa sehemu za kuingilia kwenye simu, ukaguzi wa mifumo ya kernel na uthibitishaji unaohitaji ushahidi:
 
 {{#ref}}
 AI-Assisted-Source-Review-and-Vulnerability-Validation.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>Uhandisi wa Nyuma kwa Usaidizi wa AI
+### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>Uhandisi wa Kinyume Unaosaidiwa na AI
 
-[Kuinua sehemu za msimbo, ugunduzi wa MBA zisizobadilika, usimbuaji unaotegemea mazingira, na uthibitishaji wa vichimbaji otomatiki](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
+[Kuinua sehemu, kugundua MBA isiyobadilika, usimbuaji unaotegemea mazingira na uthibitishaji wa kichimbaji otomatiki](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
 
-### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Boti za AI za Pentest ya Wavuti ya Black-Box
+### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Roboti za AI ya kupima usalama wa wavuti kwa njia ya black-box
 
-Mawakala wanaotumia LLM wanaweza kugeuza kiotomatiki mtiririko mrefu wa kazi za pentest ya wavuti ya black-box wanaposaidiwa na uangalizi, uratibu, ushughulikiaji wa vipindi vilivyothibitishwa na uthibitishaji wa uadui:
+Mawakala wanaotumia LLM wanaweza kuendesha kiotomatiki mitiririko ya muda mrefu ya majaribio ya kupenya ya wavuti ya black-box wanapoungwa mkono na uangalizi, uratibu, ushughulikiaji wa vipindi vilivyothibitishwa na uthibitishaji pinzani:
 
 
 {{#ref}}
@@ -166,7 +170,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [OWASP 10 Bora za Usalama wa Kujifunza kwa Mashine](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [1] [Orodha 10 Bora za OWASP za Usalama wa Kujifunza kwa Mashine](https://owasp.org/www-project-machine-learning-security-top-10/)
 - [2] [Google — Mfumo Salama wa AI (SAIF)](https://saif.google/)
-- [3] [Model Context Protocol — Utangulizi](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [3] [Itifaki ya Muktadha wa Modeli — Utangulizi](https://modelcontextprotocol.io/docs/getting-started/intro)
 {{#include ../banners/hacktricks-training.md}}
