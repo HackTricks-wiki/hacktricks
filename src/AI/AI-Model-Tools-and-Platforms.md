@@ -1,56 +1,56 @@
-# AI Model Tools and Platforms
+# <span class="translation-source-anchor" id="ai-model-tools-and-platforms"></span>Алати и платформе за AI моделе
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Lokalno pokretanje i treniranje modela
+## <span class="translation-source-anchor" id="run--train-models-locally"></span>Покретање и обучавање модела локално
 
-### [**Hugging Face Transformers**](https://github.com/huggingface/transformers)
+### <span class="translation-source-anchor" id="hugging-face-transformers"></span>[**Transformers biblioteka kompanije Hugging Face**](https://github.com/huggingface/transformers)
 
-Hugging Face Transformers je open-source biblioteka za učitavanje, treniranje i posluživanje prethodno obučenih modela za zadatke obrade teksta, vida, zvuka, videa i multimodalne zadatke. Modeli i skupovi podataka hostuju se odvojeno, na Hugging Face Hub-u.<sup>[[1]](#references)</sup>
+Hugging Face Transformers је библиотека отвореног кода за учитавање, обучавање и послуживање унапред обучених модела за задатке обраде текста, вида, звука, видеа и мултимодалне задатке. Модели и скупови података се засебно хостују на Hugging Face Hub-у.<sup>[[1]](#references)</sup>
 
 ### [**LangChain**](https://github.com/langchain-ai/langchain)
 
-LangChain je framework za izradu aplikacija i agenata zasnovanih na modelima, sa funkcijama za sastavljanje promptova, upravljanje istorijom/stanjem razgovora, alatima, preuzimanjem podataka i integracijama modela, API-ja i baza podataka.<sup>[[2]](#references)</sup>
+LangChain је оквир за изградњу апликација и агената заснованих на моделима, који обухвата састављање упита, управљање историјом разговора и стањем, алате, проналажење података и интеграције са моделима, API-јима и базама података.<sup>[[2]](#references)</sup>
 
-#### Testiranje oživljavanja serijalizovanih objekata u LangChain-u
+#### <span class="translation-source-anchor" id="test-langchain-serialized-object-revival"></span>Тестирање поновног оживљавања серијализованих објеката у LangChain-у
 
-Kada aplikacija prihvata **strukturirani** korisnički unos ili izlaz modela, proverite da li ugnježdeni rečnici ostaju sačuvani u `metadata`, `additional_kwargs`, `response_metadata`, sačuvanoj istoriji ćaskanja ili toku izvršavanja. LangChain koristi rečnike označene sa `lc` kao serijalizovane objekte. U ranjivim ciklusima `dumps()`/`dumpd()` → `load()`/`loads()`, rečnik pod kontrolom napadača mogao bi da se oživi kao objekat framework-a umesto da ostane podatak. Direktno učitavanje nepouzdanog manifesta takođe je opasno; običan string unos koji se nikada ne parsira kao rečnik ne ispunjava ovaj preduslov.<sup>[[10]](#references)[[11]](#references)</sup>
+Када апликација прихвата **структурирани** кориснички унос или излаз модела, проверите да ли угнежђени речници опстају у `metadata`, `additional_kwargs`, `response_metadata`, сачуваној историји ћаскања или току извршавања. LangChain користи речнике означене са `lc` као серијализоване објекте. У погођеним кружним конверзијама `dumps()`/`dumpd()` → `load()`/`loads()`, речник под контролом нападача могао би да се поново оживи као објекат оквира уместо да остане податак. И директно учитавање непоузданог манифеста је опасно; обичан стринг који се никада не рашчлањује као речник не испуњава овај предуслов.<sup>[[10]](#references)[[11]](#references)</sup>
 
-Za ovlašćeni test pošaljite bezopasan canary oblikovan kao konstruktor **u vidu ugnježdenog JSON objekta**, a ne kao string, i proverite da li istorija ili tok u daljem procesu sadrže objekat `AIMessage` umesto izvornog rečnika:<sup>[[11]](#references)</sup>
+За овлашћено тестирање, пошаљите безопасни канаринац обликован као конструктор **као угнежђени JSON објекат**, а не као стринг, и проверите да ли наредна историја или ток садрже објекат `AIMessage` уместо изворног речника:<sup>[[11]](#references)</sup>
 
 ```json
 {"lc":1,"type":"constructor","id":["langchain_core","messages","ai","AIMessage"],"kwargs":{"content":"serialization-canary"}}
 ```
 
-Proverite `RunnableWithMessageHistory`, `astream_log()` i `astream_events(version="v1")` kada se zaista koriste. Uspešna obnova objekta može da zagadi kasniju istoriju razgovora; šire liste dozvoljenih objekata mogu da instanciraju druge pouzdane klase čiji konstruktori imaju sporedne efekte. Nemojte ovo poistovećivati sa neograničenim izvršavanjem pickle-a. Prvobitni propust koji je omogućavao izlazak iz ograničenog okruženja ispravljen je u `langchain-core` 0.3.81/1.2.5, a kasnija ispravka za široku listu dozvoljenih objekata i oznake tajni objavljena je u verzijama 0.3.85/1.3.3. Za manifeste iz nepouzdanih izvora koristite aktuelno izdanje i ograničite `allowed_objects` na klase poruka ili izričitu bezbednu listu, uz `secrets_from_env=False`.<sup>[[10]](#references)[[11]](#references)[[12]](#references)</sup> Za [mapiranje granica poverenja agenta](AI-Agent-Security-Methodology.md), razlikujte ovo od [RCE-a pri učitavanju datoteka modela](AI-Models-RCE.md).
+Проверите `RunnableWithMessageHistory`, `astream_log()` и `astream_events(version="v1")` ако се заиста користе. Успешно поновно оживљавање објекта може да затрује каснију историју ћаскања; шири спискови дозвољених објеката могу да инстанцирају друге поуздане класе чији конструктори имају споредне ефекте. Немојте ово поистовећивати са неограниченим извршавањем pickle-а. Првобитни пропуст у escaping-у исправљен је у верзијама `langchain-core` 0.3.81/1.2.5, а каснија исправка широког списка дозвољених објеката и ознака тајни уведена је у верзијама 0.3.85/1.3.3. За непоуздане манифесте користите актуелно издање и ограничите `allowed_objects` на класе порука или изричито безбедну листу, уз `secrets_from_env=False`.<sup>[[10]](#references)[[11]](#references)[[12]](#references)</sup> За [мапирање граница поверења агента](AI-Agent-Security-Methodology.md), разликујте ово од [RCE-а при учитавању датотека модела](AI-Models-RCE.md).
 
 ### [**LitGPT**](https://github.com/Lightning-AI/litgpt)
 
-LitGPT nudi pregledne implementacije i tokove rada iz komandne linije za predtreniranje, fino podešavanje, evaluaciju i primenu podržanih jezičkih modela.<sup>[[3]](#references)</sup>
+LitGPT нуди читљиве имплементације и токове рада преко командне линије за претходно обучавање, дообучавање, евалуацију и примену подржаних језичких модела.<sup>[[3]](#references)</sup>
 
 ### [**LitServe**](https://github.com/Lightning-AI/LitServe)
 
-**Opis:**\
-LitServe je okvir kompanije Lightning AI za posluživanje modela, koji omogućava izlaganje API-ja za inferenciju uz grupisanje zahteva, strimovanje, ubrzavanje i mogućnosti skaliranja.<sup>[[4]](#references)</sup>
+**Опис:**\
+LitServe је Lightning AI оквир за послуживање модела, намењен излагању API-ја за инференцију, са могућностима груписања захтева, стримовања, убрзања и скалирања.<sup>[[4]](#references)</sup>
 
 ### [**Axolotl**](https://github.com/axolotl-ai-cloud/axolotl)
 
-Axolotl je okvir otvorenog koda za post-trening i fino podešavanje, kojim se upravlja putem YAML konfiguracije. Podržava tehnike kao što su potpuno fino podešavanje, LoRA/QLoRA, optimizacija preferencija i treniranje na više GPU-ova; sam po sebi nije platforma za primenu u oblaku.<sup>[[5]](#references)</sup>
+Axolotl је оквир отвореног кода за дообучавање и посттренинг, којим се управља путем YAML конфигурације. Подржава технике као што су потпуно дообучавање, LoRA/QLoRA, оптимизација преференција и обучавање на више GPU-ова; сам по себи није платформа за примену у облаку.<sup>[[5]](#references)</sup>
 
-## Isprobajte modele na mreži
+## <span class="translation-source-anchor" id="try-models-online"></span>Испробајте моделе на мрежи
 
 ### [**Hugging Face**](https://huggingface.co/)
 
-**Hugging Face** je vodeća platforma i zajednica za mašinsko učenje, posebno poznata po radu na obradi prirodnog jezika (NLP). Pruža alate, biblioteke i resurse koji olakšavaju razvoj, deljenje i primenu modela mašinskog učenja.\
-Hub nudi nekoliko relevantnih odeljaka:<sup>[[6]](#references)</sup>
+**Hugging Face** је водећа платформа и заједница за машинско учење, посебно позната по свом раду у области обраде природног језика (NLP). Пружа алате, библиотеке и ресурсе који олакшавају развој, дељење и примену модела машинског учења.\
+Hub нуди неколико релевантних одељака:<sup>[[6]](#references)</sup>
 
-* **Models**: Ogromno skladište **unapred treniranih modela mašinskog učenja** u kojem korisnici mogu da pretražuju, preuzimaju i integrišu modele za različite zadatke, kao što su generisanje teksta, prevođenje, prepoznavanje slika i drugo.
-* **Datasets:** Obimna **kolekcija skupova podataka** koji se koriste za treniranje i evaluaciju modela. Omogućava jednostavan pristup raznovrsnim izvorima podataka, pa korisnici mogu da pronađu i koriste podatke za svoje konkretne projekte mašinskog učenja.
-* **Spaces:** Platforma za hostovanje i deljenje **interaktivnih aplikacija i demonstracija mašinskog učenja**. Omogućava programerima da **predstave** svoje modele u radu, kreiraju korisnički prilagođena okruženja i sarađuju sa drugima deljenjem demonstracija uživo.
+* **Модели**: Обимно складиште **унапред обучених модела машинског учења** у којем корисници могу да прегледају, преузимају и интегришу моделе за различите задатке као што су генерисање текста, превођење, препознавање слика и друго.
+* **Скупови података:** Свеобухватна **колекција скупова података** који се користе за обучавање и евалуацију модела. Омогућава лак приступ разноврсним изворима података, па корисници могу да пронађу и користе податке за своје конкретне пројекте машинског учења.
+* **Spaces:** Платформа за хостовање и дељење **интерактивних апликација машинског учења** и демонстрација. Омогућава програмерима да **представе** своје моделе у раду, креирају интерфејсе једноставне за коришћење и сарађују са другима делећи демонстрације уживо.
 
-#### Pregledajte javne logove izvršavanja Space-a
+#### <span class="translation-source-anchor" id="inspect-public-space-runtime-logs"></span>Прегледајте јавне евиденције извршавања у Space-у
 
-Kod repozitorijuma javnog Space-a može da otkrije koje ulaze i promenljive okruženja njegova aplikacija zapisuje u logove. Tokom ovlašćene procene, pregledajte tok logova za **run** kao zasebnu površinu, odvojenu od korisničkog interfejsa aplikacije. Hugging Face dokumentuje SSE krajnju tačku za logove Space-a; istraživanje je pokazalo da su logove javnih Space-ova mogli da čitaju drugi korisnici Huba i da su oni ponekad sadržali API ključeve, korisničke upite ili pristupni token za Dev Mode zapisan u URL-u zahteva. Token u logu predstavlja rizik samo ako je odgovarajući privilegovani režim i dalje omogućen i token još važi.<sup>[[13]](#references)[[14]](#references)</sup>
+Код репозиторијума јавног Space-а може да открије које уносе и променљиве окружења његова апликација бележи. Током овлашћене процене, прегледајте ток евиденције **покретања** као засебну површину, независно од корисничког интерфејса апликације. Hugging Face документује SSE крајњу тачку за евиденције Space-а; истраживање је показало да су евиденције јавних Space-ова могле да читају и други корисници Hub-а и да су понекад садржале API кључеве, корисничке упите или приступни токен за Dev Mode забележен у URL-у захтева. Токен у евиденцији је важан само ако одговарајући привилеговани режим остаје омогућен и ако је токен још увек важећи.<sup>[[13]](#references)[[14]](#references)</sup>
 
 ```bash
 SPACE='owner/space-name'
@@ -58,32 +58,36 @@ curl -NsS -H "Authorization: Bearer $HF_TOKEN" \
   "https://huggingface.co/api/spaces/$SPACE/logs/run?tail=100"
 ```
 
-Koristite token za svoj ovlašćeni Hub nalog; ovo **nije** zahtev za tajnu vlasnika Space-a. Odgovor je SSE tok (linije `data:`). Povežite izložene vrednosti sa kodom Space-a i trenutnim runtime-om, umesto da pretpostavite da je vrednost procurila samo na osnovu imena promenljive. Za [Gradio ili model-runner endpoint koji sami hostujete](AI-Exposed-Self-Hosted-AI-Services.md), pratite uputstva na toj stranici.<sup>[[13]](#references)[[14]](#references)</sup>
+Користите токен за свој овлашћени Hub налог; ово **није** захтев за тајном власника Space-а. Одговор је SSE ток (`data:` линије). Упоредите откривене вредности са кодом Space-а и тренутним окружењем извршавања, уместо да претпостављате да назив променљиве доказује да је њена вредност процурила. За [самостално хостовану Gradio или model-runner крајњу тачку](AI-Exposed-Self-Hosted-AI-Services.md), уместо тога пратите ту страницу.<sup>[[13]](#references)[[14]](#references)</sup>
 
-## [**TensorFlow Hub**](https://www.tensorflow.org/hub) **&** [**Kaggle**](https://www.kaggle.com/)
+## <span class="translation-source-anchor" id="tensorflow-hub--kaggle"></span>[**TensorFlow Hub**](https://www.tensorflow.org/hub) **и** [**Kaggle**](https://www.kaggle.com/)
 
-**TensorFlow Hub** je repozitorijum i biblioteka komponenti obučenih modela za višekratnu upotrebu, naročito modula koji se koriste putem TensorFlow/Keras-a. **Kaggle** zasebno pruža notebook-ove, skupove podataka, takmičenja i modele.<sup>[[7]](#references)[[9]](#references)</sup>
+**TensorFlow Hub** је складиште и библиотека поново употребљивих обучених компоненти модела, нарочито модула који се користе преко TensorFlow/Keras-а. **Kaggle** засебно нуди бележнице, скупове података, такмичења и моделе.<sup>[[7]](#references)[[9]](#references)</sup>
 
-* **Moduli:** Obimna kolekcija unapred obučenih modela i komponenti modela koje korisnici mogu da pregledaju, preuzmu i integrišu za zadatke kao što su klasifikacija slika, tekstualno ugrađivanje i drugo.
-* **Tutorijali:** Uputstva i primeri korak po korak koji korisnicima pomažu da implementiraju i fino podešavaju modele koristeći TensorFlow Hub.
-* **Dokumentacija:** Sveobuhvatna uputstva i API reference koje pomažu programerima da efikasno koriste resurse repozitorijuma.
+* **Модули:** Обимна колекција унапред обучених модела и компоненти модела у којој корисници могу да прегледају, преузимају и интегришу модуле за задатке као што су класификација слика, уграђивање текста и друго.
+* **Туторијали:** Водичи и примери корак по корак који помажу корисницима да примене и фино подесе моделе користећи TensorFlow Hub.
+* **Документација:** Свеобухватни водичи и референце за API који програмерима помажу да ефикасно користе ресурсе репозиторијума.
 
 ## [**Replicate**](https://replicate.com/home)
 
-**Replicate** je hostovana platforma za pokretanje upakovanih modela mašinskog učenja putem veb-interfejsa ili API-ja.<sup>[[8]](#references)</sup>
+**Replicate** је хостована платформа за покретање упакованих модела машинског учења преко веб интерфејса или API-ја.<sup>[[8]](#references)</sup>
 
-* **Modeli:** Repozitorijum modela mašinskog učenja koje doprinosi zajednica, a koje korisnici mogu da pregledaju i isprobaju, kao i da ih uz minimalan trud integrišu u svoje aplikacije.
-* **Pristup API-ju:** API-ji za pozivanje modela iz aplikacija bez upravljanja infrastrukturom za inference.
+* **Модели:** Репозиторијум модела машинског учења које је допринела заједница, где корисници могу да прегледају, испробају и интегришу моделе у своје апликације уз минималан напор.
+* **Приступ API-ју:** API-ји за позивање модела из апликација без управљања основном инфраструктуром за инференцију.
 
-## Napadi na izložene AI servise koje sami hostujete
+## <span class="translation-source-anchor" id="self-hosted-inference-hardening"></span>Ojačavanje bezbednosti samostalno hostovanog zaključivanja
 
-Za black-box fingerprinting i testiranje model-runner-a, agent builder-a, ML demo interfejsa, računarskih klastera i vektorskih baza podataka koje sami hostujete, pogledajte [Izloženi AI servisi koje sami hostujete](AI-Exposed-Self-Hosted-AI-Services.md).
+Za primenu lokalnog servera modela pogledajte [ojačavanje bezbednosti samostalno hostovanog LLM zaključivanja](AI-Self-Hosted-LLM-Inference-Hardening.md) za liste dozvoljenih krajnjih tačaka, kontejnere bez root privilegija sa UNIX utičnicama, dozvole za GPU uređaje i izolaciju pomoću LSM-a.
+
+## <span class="translation-source-anchor" id="attacking-exposed-self-hosted-ai-services"></span>Napadi na izložene samostalno hostovane AI usluge
+
+Za crno-kutijsku identifikaciju i testiranje samostalno hostovanih izvršnih okruženja modela, alata za izradu agenata, korisničkih interfejsa za ML demonstracije, računarskih klastera i vektorskih baza podataka pogledajte [Izložene samostalno hostovane AI usluge](AI-Exposed-Self-Hosted-AI-Services.md).
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Hugging Face Transformers](https://github.com/huggingface/transformers)
+- [1] [Transformeri kompanije Hugging Face](https://github.com/huggingface/transformers)
 - [2] [LangChain](https://github.com/langchain-ai/langchain)
 - [3] [LitGPT](https://github.com/Lightning-AI/litgpt)
 - [4] [LitServe](https://github.com/Lightning-AI/LitServe)
@@ -92,9 +96,9 @@ Za black-box fingerprinting i testiranje model-runner-a, agent builder-a, ML dem
 - [7] [TensorFlow Hub](https://www.tensorflow.org/hub)
 - [8] [Dokumentacija za Replicate](https://replicate.com/docs)
 - [9] [Dokumentacija za Kaggle](https://www.kaggle.com/docs)
-- [10] [LangChain bezbednosno upozorenje o ubacivanju serijalizacije](https://github.com/langchain-ai/langchain/security/advisories/GHSA-c67j-w6g6-q2cm)
-- [11] [LangChain bezbednosno upozorenje o nesigurnom oživljavanju objekata](https://github.com/langchain-ai/langchain/security/advisories/GHSA-pjwx-r37v-7724)
-- [12] [LangChain load API i model pretnji](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/load/load.py)
-- [13] [Hugging Face Spaces API za logove](https://huggingface.co/docs/hub/main/en/spaces-gpus#streaming-logs-events-and-metrics)
-- [14] [Tvoj Space je moja zona: Bezbednosni rizici AI aplikacija na model hub-ovima](https://arxiv.org/abs/2606.30373)
+- [10] [Bezbednosno upozorenje za LangChain o ubacivanju pri serijalizaciji](https://github.com/langchain-ai/langchain/security/advisories/GHSA-c67j-w6g6-q2cm)
+- [11] [Bezbednosno upozorenje za LangChain o nesigurnom ponovnom kreiranju objekata](https://github.com/langchain-ai/langchain/security/advisories/GHSA-pjwx-r37v-7724)
+- [12] [LangChain API za učitavanje i model pretnji](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/load/load.py)
+- [13] [API za evidenciju zapisnika Hugging Face Spaces](https://huggingface.co/docs/hub/main/en/spaces-gpus#streaming-logs-events-and-metrics)
+- [14] [Tvoj Space je moja zona: bezbednosni rizici AI aplikacija na čvorištima modela](https://arxiv.org/abs/2606.30373)
 {{#include ../banners/hacktricks-training.md}}

@@ -9,7 +9,7 @@ Timovi koji razvijaju AI funkcije često pokreću sopstvene izvršioce modela, a
 - Curenje tajni iz okruženja procesa (ključevi za LLM provajdere, akreditivi za cloud).
 - Izvršavanje koda, jer neki od ovih API-ja pokreću kod **kao funkciju**.
 
-Ova stranica opisuje kako pronaći ove usluge i šta testirati na svakom tipu API-ja. Za ojačavanje bezbednosti samostalno hostovanog servera za inferenciju i curenje preko llama.cpp `/slots`, pogledajte [okvire za procenu AI rizika](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Za zlonamerne datoteke modela pogledajte [RCE u AI modelima](AI-Models-RCE.md).
+Ова страница описује како да пронађете ове услуге и шта да тестирате код сваког типа API-ја. За ојачавање безбедности самостално хостованог inference сервера и цурење llama.cpp `/slots`, погледајте [ојачавање безбедности самостално хостованог LLM inference-а](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). За злонамерне датотеке модела погледајте [AI Models RCE](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Prepoznavanje otiska
 

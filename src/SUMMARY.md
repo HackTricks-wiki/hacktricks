@@ -10,6 +10,7 @@
 # 🤩 Opšte metodologije i resursi
 
 - [Metodologija testiranja penetracije](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Modelovanje pretnji](generic-methodologies-and-resources/threat-modeling.md)
 - [Alati za prikupljanje podataka nakon eksploatacije](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Alati i resursi trećih strana](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Alati za pregled izvornog koda / SAST](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,14 +87,13 @@
   - [Osnove jezika Python](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE Messenger vremenski bočni kanali potvrda o isporuci](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp bočni kanal dopune paketa predključeva](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Modelovanje pretnji](generic-methodologies-and-resources/threat-modeling.md)
 - [Izlazak iz Lua peskovnika](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Digitalna forenzika
 
 - [Osnovna forenzička metodologija](generic-methodologies-and-resources/basic-forensic-methodology/README.md)
   - [Izdvajanje konfiguracije Adaptixc2 i TTP-ovi](generic-methodologies-and-resources/basic-forensic-methodology/adaptixc2-config-extraction-and-ttps.md)
-  - [Nadzor osnovnog stanja](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
+  - [Nadzor integriteta datoteka (FIM) i referentne vrednosti](generic-methodologies-and-resources/basic-forensic-methodology/file-integrity-monitoring.md)
   - [Antiforenzičke tehnike](generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.md)
   - [Forenzika Docker okruženja](generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md)
   - [Pribavljanje slike i montiranje](generic-methodologies-and-resources/basic-forensic-methodology/image-acquisition-and-mount.md)
@@ -112,6 +112,7 @@
     - [Pritisci na tastere preko USB-a](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Analiza Wi-Fi PCAP datoteka](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Trikovi za Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
+  - [Analiza mrežnih zapisa (Zeek i RITA)](generic-methodologies-and-resources/basic-forensic-methodology/network-log-analysis.md)
   - [Trikovi za određene programe i tipove datoteka](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/README.md)
     - [Dekompilacija kompajliranih Python binarnih fajlova (exe, elf) – izdvajanje iz .pyc](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md)
     - [Artefakti pregledača](generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/browser-artifacts.md)
@@ -1165,6 +1166,7 @@
   - [Priprema podataka za AI modele](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Alati i platforme za AI modele](AI/AI-Model-Tools-and-Platforms.md)
   - [Izložene AI usluge koje se samostalno hostuju](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Ojačavanje bezbednosti inferencije LLM-ova na sopstvenoj infrastrukturi](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE u AI modelima](AI/AI-Models-RCE.md)
     - [RCE pri deserijalizaciji Keras modela i potraga za gadžetima](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Zaobilaženje KYC provera pomoću AI-ja](AI/KYC-Bypass-Using-AI.md)

@@ -1,10 +1,10 @@
-# <span class="translation-source-anchor" id="ai-in-cybersecurity"></span>AI u sajber-bezbednosti
+# <span class="translation-source-anchor" id="ai-in-cybersecurity"></span>Veštačka inteligencija u sajber-bezbednosti
 
 {{#include ../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="main-machine-learning-algorithms"></span>Glavni algoritmi mašinskog učenja
 
-Najbolje je početi učenje o AI-ju razumevanjem načina rada glavnih algoritama mašinskog učenja. To će vam pomoći da razumete kako AI funkcioniše, kako da ga koristite i kako da ga napadnete:
+Najbolje je da učenje o veštačkoj inteligenciji počnete tako što ćete razumeti kako rade glavni algoritmi mašinskog učenja. To će vam pomoći da razumete kako veštačka inteligencija funkcioniše, kako da je koristite i kako da je napadnete:
 
 
 {{#ref}}
@@ -26,9 +26,9 @@ Najbolje je početi učenje o AI-ju razumevanjem načina rada glavnih algoritama
 ./AI-Deep-Learning.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>Priprema podataka za model i evaluacija
+### <span class="translation-source-anchor" id="model-data-preparation-and-evaluation"></span>Priprema i evaluacija podataka za model
 
-Za podele skupa podataka, klasične metrike i napade sa strane odgovora na ocenjivanje zasnovano na LLM-ovima, pogledajte [pripremu podataka za model i evaluaciju](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
+Informacije o podeli skupova podataka, klasičnim metrikama i napadima na odgovore u ocenjivanju zasnovanom na LLM-ovima potražite u odeljku [priprema i evaluacija podataka za model](AI-Model-Data-Preparation-and-Evaluation.md#attacking-llm-based-evaluation-with-answer-side-injection).
 
 ### <span class="translation-source-anchor" id="llms-architecture"></span>Arhitektura LLM-ova
 
@@ -43,25 +43,25 @@ AI-llm-architecture/README.md
 
 Za pokretanje, fino podešavanje, posluživanje ili isprobavanje modela koristite [vodič za alate i platforme za AI modele](AI-Model-Tools-and-Platforms.md).
 
-## <span class="translation-source-anchor" id="ai-security"></span>Bezbednost AI-ja
+## <span class="translation-source-anchor" id="ai-security"></span>Bezbednost veštačke inteligencije
 
-### <span class="translation-source-anchor" id="llm-gateway-trust-boundaries"></span>Granice poverenja AI gateway-a
+### <span class="translation-source-anchor" id="llm-gateway-trust-boundaries"></span>Granice poverenja LLM gejtveja
 
-Za bezbednost gateway-a pogledajte:
+Informacije o bezbednosti gejtveja potražite u:
 
 {{#ref}}
 AI-LLM-Gateway-Security.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-agent-security-methodology"></span>Metodologija bezbednosti AI agenata
+### <span class="translation-source-anchor" id="ai-agent-security-methodology"></span>Metodologija za bezbednost AI agenata
 
 {{#ref}}
 AI-Agent-Security-Methodology.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>Okviri za procenu rizika AI-ja
+### <span class="translation-source-anchor" id="ai-risk-frameworks"></span>Okviri za rizike veštačke inteligencije
 
-Dva korisna početna okvira za procenu rizika AI sistema su OWASP Machine Learning Security Top 10 i Google-ov Secure AI Framework (SAIF). Oni se međusobno dopunjuju, a ne predstavljaju iscrpan spisak okvira za procenu rizika AI-ja.<sup>[[1]](#references)[[2]](#references)</sup>
+Dva korisna početna okvira za procenu rizika AI sistema jesu OWASP Machine Learning Security Top 10 i Google Secure AI Framework (SAIF). Oni se međusobno dopunjuju i ne predstavljaju iscrpan spisak okvira za rizike veštačke inteligencije.<sup>[[1]](#references)[[2]](#references)</sup>
 
 
 {{#ref}}
@@ -74,13 +74,13 @@ AI-Risk-Frameworks.md
 AI-Mechanistic-Interpretability-Adversarial-Attacks.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>Granice poverenja ugrađenog pregledača u AI-ju
+### <span class="translation-source-anchor" id="embedded-browser-trust-boundaries"></span>Granice poverenja ugrađenog pregledača
 
-Za mostove pregledača u desktop asistentima, lažiranje adrese kartice i čitanje lokalnih datoteka iz konteksta radnika, pogledajte [granice poverenja ugrađenog pregledača u AI asistentima](AI-Embedded-Browser-Trust-Boundaries.md).
+Informacije o vezama pregledača sa desktop asistentima, lažiranju adresa kartica i čitanju lokalnih datoteka iz konteksta radnika potražite u odeljku [granice poverenja ugrađenog pregledača AI asistenta](AI-Embedded-Browser-Trust-Boundaries.md).
 
 ### <span class="translation-source-anchor" id="ai-prompts-security"></span>Bezbednost AI promptova
 
-LLM-ovi su poslednjih godina doveli do naglog porasta upotrebe AI-ja, ali nisu savršeni i mogu ih prevariti adversarijalni promptovi. Ovo je veoma važna tema za razumevanje bezbednog korišćenja AI-ja i načina na koji ga možete napasti:
+LLM-ovi su poslednjih godina doveli do naglog porasta upotrebe veštačke inteligencije, ali nisu savršeni i mogu se prevariti zlonamernim promptovima. Ovo je veoma važna tema za razumevanje bezbedne upotrebe veštačke inteligencije i načina na koji se ona može napasti:
 
 
 {{#ref}}
@@ -89,38 +89,38 @@ AI-Prompts.md
 
 ### <span class="translation-source-anchor" id="ai-models-rce"></span>RCE u AI modelima
 
-Veoma je uobičajeno da programeri i kompanije pokreću modele preuzete sa interneta, ali samo učitavanje modela može biti dovoljno za izvršavanje proizvoljnog koda na sistemu. Ovo je veoma važna tema za razumevanje bezbednog korišćenja AI-ja i načina na koji ga možete napasti:
+Programeri i kompanije često pokreću modele preuzete sa interneta, ali samo učitavanje modela može biti dovoljno za izvršavanje proizvoljnog koda na sistemu. Ovo je veoma važna tema za razumevanje bezbedne upotrebe veštačke inteligencije i načina na koji se ona može napasti:
 
 
 {{#ref}}
 AI-Models-RCE.md
 {{#endref}}
 
-Za rizike učitavanja modela Keras `.keras`/HDF5, Lambda slojeve i analizu gadgeta nakon ispravki, pogledajte [deserijalizaciju Keras modela i pronalaženje gadgeta](keras-model-deserialization-rce-and-gadget-hunting.md).
+Informacije o rizicima učitavanja Keras `.keras`/HDF5 modela, Lambda slojevima i analizi gadžeta nakon ispravke potražite u odeljku [deserijalizacija Keras modela i lov na gadžete](keras-model-deserialization-rce-and-gadget-hunting.md).
 
-### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>Zaobilaženje KYC-a uz pomoć AI-ja
+### <span class="translation-source-anchor" id="ai-assisted-kyc-bypass"></span>Zaobilaženje KYC-a uz pomoć veštačke inteligencije
 
-Generativni video može da se kombinuje sa ubacivanjem virtuelne kamere i manipulacijom API-ja kamere kako bi se zaobišli slabi KYC postupci, provere uzrasta i biometrijske provere živosti:
+Generativni video može se kombinovati sa ubacivanjem virtuelne kamere i manipulacijom API-ja kamere kako bi se zaobišli slabi KYC postupci, provere starosti i provere biometrijske živosti:
 
 
 {{#ref}}
 KYC-Bypass-Using-AI.md
 {{#endref}}
 
-### AI Model Context Protocol
+### <span class="translation-source-anchor" id="ai-model-context-protocol"></span>Protokol konteksta AI modela
 
-MCP (Model Context Protocol) je otvoreni protokol za povezivanje AI aplikacija sa alatima i izvorima podataka. Budući da MCP serveri mogu da izlažu podatke i radnje, procene moraju da obuhvate autorizaciju, saglasnost, validaciju ulaza za alate i pregled granica poverenja.<sup>[[3]](#references)</sup>
+MCP (Model Context Protocol) je otvoreni protokol za povezivanje AI aplikacija sa alatima i izvorima podataka. Pošto MCP serveri mogu da izlažu podatke i radnje, procene moraju obuhvatiti autorizaciju, pristanak, validaciju ulaznih podataka alata i pregled granica poverenja.<sup>[[3]](#references)</sup>
 
 
 {{#ref}}
 AI-MCP-Servers.md
 {{#endref}}
 
-Za korišćenje MCP klijenta za pregled presretnutog veb-saobraćaja pogledajte [Burp MCP: pregled saobraćaja uz pomoć LLM-a](../pentesting-web/burp-mcp.md); testiranje samog MCP servera i dalje je obrađeno u poglavlju o bezbednosti MCP-a.
+Za korišćenje MCP klijenta za pregled presretnutog veb-saobraćaja, pogledajte [Burp MCP: pregled saobraćaja uz pomoć LLM-a](../pentesting-web/burp-mcp.md); testiranje samog MCP servera i dalje je deo poglavlja o MCP bezbednosti.
 
-### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>Protokol AI agent-ka-agentu (A2A)
+### <span class="translation-source-anchor" id="ai-agent-to-agent-a2a-protocol"></span>Protokol za komunikaciju između AI agenata (A2A)
 
-A2A omogućava agentima da se međusobno otkrivaju putem agentske kartice i da jedni drugima šalju zadatke preko HTTP-a. Testirajte agentske kartice, autorizaciju zadataka, webhook-ove za push obaveštenja i proširene kartice:
+A2A omogućava agentima da se međusobno otkrivaju putem agentske kartice i šalju jedni drugima zadatke preko HTTP-a. Testirajte agentske kartice, autorizaciju zadataka, veb-kuke za push obaveštenja i proširene kartice:
 
 {{#ref}}
 AI-A2A-Protocol.md
@@ -128,34 +128,38 @@ AI-A2A-Protocol.md
 
 ### <span class="translation-source-anchor" id="exposed-self-hosted-ai-services"></span>Izložene samostalno hostovane AI usluge
 
-Otkrivanje otiska i testiranje izloženih izvršavača modela, alata za izradu agenata, demonstracionih ML interfejsa, računarskih klastera i vektorskih baza podataka koji rade bez autentifikacije:
+Otkrivanje otiska i testiranje izloženih pokretača modela, alata za izradu agenata, demonstracionih korisničkih interfejsa za ML, računarskih klastera i vektorskih baza podataka koji rade bez autentifikacije:
 
 {{#ref}}
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Fuzzing uz pomoć AI-ja i automatizovano otkrivanje ranjivosti
+### <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>Ојачавање самостално хостованог LLM система за инференцију
+
+Za kontrole lokalnog postavljanja pogledajte [ojačavanje bezbednosti lokalno hostovanog LLM zaključivanja](AI-Self-Hosted-LLM-Inference-Hardening.md): curenje prompta, kontejneri bez root privilegija, pristup GPU uređajima i ograničavanje pomoću LSM-a.
+
+### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Фазинг уз помоћ вештачке интелигенције и аутоматизовано откривање рањивости
 
 
 {{#ref}}
 AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>Pregled izvornog koda uz pomoć AI-ja i validacija ranjivosti
+### <span class="translation-source-anchor" id="ai-assisted-source-review-and-vulnerability-validation"></span>Pregled izvornog koda uz pomoć veštačke inteligencije i potvrda ranjivosti
 
-Za pregled izvora i odredišta, tokove zadataka mobilnih ulaznih tačaka, revizije obrazaca u jezgru i validaciju zasnovanu na dokazima:
+Za pregled izvora i ponora, tokove zadataka mobilnih ulaznih tačaka, revizije obrazaca u jezgru i validaciju uslovljenu dokazima:
 
 {{#ref}}
 AI-Assisted-Source-Review-and-Vulnerability-Validation.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>Reverzno inženjerstvo uz pomoć AI-ja
+### <span class="translation-source-anchor" id="ai-assisted-reverse-engineering"></span>Obrnuti inženjering uz pomoć AI-ja
 
 [Delimično podizanje nivoa apstrakcije, otkrivanje invarijantnih MBA izraza, dekodiranje vezano za okruženje i validacija automatizovanih ekstraktora](../reversing/reversing-tools-basic-methods/README.md#bypass-flattened-control-flow-with-a-narrow-execution-slice)
 
-### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Veb botovi za black-box pentestiranje zasnovani na AI-ju
+### <span class="translation-source-anchor" id="web-black-box-ai-pentester-bots"></span>Veb botovi za pentestiranje crne kutije pomoću AI-ja
 
-Agenti zasnovani na LLM-ovima mogu da automatizuju dugotrajne tokove rada za black-box pentestiranje veba kada su podržani observabilnošću, orkestracijom, upravljanjem autentifikovanim sesijama i adversarijalnom validacijom:
+Agenti zasnovani na LLM-ovima mogu da automatizuju dugotrajne tokove rada za testiranje veb-aplikacija crne kutije kada su podržani mogućnošću praćenja, orkestracijom, rukovanjem autentifikovanim sesijama i adversarijalnom validacijom:
 
 
 {{#ref}}
@@ -166,7 +170,7 @@ Web-Black-Box-AI-Pentester-Bots.md
 
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [OWASP Machine Learning Security Top 10](https://owasp.org/www-project-machine-learning-security-top-10/)
-- [2] [Google — Secure AI Framework (SAIF)](https://saif.google/)
-- [3] [Model Context Protocol — Introduction](https://modelcontextprotocol.io/docs/getting-started/intro)
+- [1] [OWASP-ovih 10 najvažnijih oblasti bezbednosti mašinskog učenja](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [2] [Google — Bezbedni AI okvir (SAIF)](https://saif.google/)
+- [3] [Model Context Protocol — Uvod](https://modelcontextprotocol.io/docs/getting-started/intro)
 {{#include ../banners/hacktricks-training.md}}

@@ -1,265 +1,158 @@
-# AI ризици
+# <span class="translation-source-anchor" id="ai-risks"></span>Rizici veštačke inteligencije
 
 {{#include ../banners/hacktricks-training.md}}
 
-## OWASP Top 10 Machine Learning Vulnerabilities
+## <span class="translation-source-anchor" id="owasp-top-10-machine-learning-vulnerabilities"></span>OWASP-ovih 10 najvažnijih ranjivosti mašinskog učenja
 
-OWASP је идентификовао 10 најчешћих рањивости машинског учења које могу да утичу на AI системе. Ове рањивости могу довести до различитих безбедносних проблема, укључујући тровање података, инверзију модела и adversarial нападе. Разумевање ових рањивости је кључно за изградњу безбедних AI система.
+OWASP je identifikovao 10 najvažnijih ranjivosti mašinskog učenja koje mogu uticati na sisteme veštačke inteligencije. Ove ranjivosti mogu dovesti do različitih bezbednosnih problema, uključujući trovanje podataka, inverziju modela i adversarijalne napade. Razumevanje ovih ranjivosti ključno je za izgradnju bezbednih sistema veštačke inteligencije.
 
-За ажуриран и детаљан списак 10 најчешћих рањивости машинског учења погледајте пројекат [OWASP Top 10 Machine Learning Vulnerabilities](https://owasp.org/www-project-machine-learning-security-top-10/).<sup>[[1]](#references)</sup>
+Za ažuriran i detaljan spisak 10 najvažnijih ranjivosti mašinskog učenja pogledajte projekat [OWASP-ovih 10 najvažnijih ranjivosti mašinskog učenja](https://owasp.org/www-project-machine-learning-security-top-10/).<sup>[[1]](#references)</sup>
 
-- **Input Manipulation Attack**: Нападач уноси ситне, често невидљиве измене у **улазне податке** да би навео модел на погрешну одлуку.\
-    *Пример*: Неколико тачкица боје на знаку стоп наведе самовозећи аутомобил да га „види“ као знак ограничења брзине.
+- **Napad manipulacijom ulaznih podataka**: Napadač unosi sitne, često nevidljive izmene u **dolazne podatke** kako bi model doneo pogrešnu odluku.\
+    *Primer*: Nekoliko mrlja boje na znaku STOP navede samovozeći automobil da ga „vidi” kao znak ograničenja brzine.
 
-- **Data Poisoning Attack**: **Скуп за обучавање** намерно се затрује неисправним узорцима, чиме модел учи штетна правила.\
-*Пример*: Бинарне датотеке малвера у корпусу за обучавање антивируса погрешно се означе као „безопасне“, па сличан малвер касније прође непримећено.
+- **Napad trovanjem podataka**: **Skup za obuku** namerno se zagađuje lošim uzorcima, čime se model uči štetnim pravilima.\
+*Primer*: Binarne datoteke zlonamernog softvera pogrešno se označe kao „bezopasne” u korpusu za obuku antivirusnog softvera, što omogućava da sličan zlonamerni softver kasnije prođe neprimećeno.
 
-- **Model Inversion Attack**: Испитујући излазе, нападач прави **обрнути модел** који реконструише осетљиве карактеристике првобитних улаза.\
-*Пример*: Реконструкција MRI снимка пацијента на основу предвиђања модела за откривање рака.
+- **Napad inverzijom modela**: Ispitivanjem izlaznih rezultata napadač pravi **obrnuti model** koji rekonstruiše osetljive karakteristike izvornih ulaznih podataka.\
+*Primer*: Rekonstrukcija snimka magnetnom rezonancom pacijenta na osnovu predviđanja modela za otkrivanje raka.
 
-- **Membership Inference Attack**: Нападач проверава да ли је **одређени запис** коришћен током обучавања, уочавајући разлике у поузданости предвиђања.\
-*Пример*: Потврђивање да се трансакција неке особе налази у подацима за обучавање модела за откривање превара.
+- **Napad zaključivanjem o članstvu**: Napadač proverava da li je **određeni zapis** korišćen tokom obuke tako što uočava razlike u pouzdanosti predviđanja.\
+*Primer*: Potvrđivanje da se bankovna transakcija neke osobe nalazi u podacima za obuku modela za otkrivanje prevara.
 
-- **Model Theft**: Понављаним слањем упита нападач може да открије границе одлучивања и **клонира понашање модела** (и IP).\
-*Пример*: Прикупљање довољно парова питања и одговора из API-ја ML-as-a-Service ради изградње локалног модела сличних могућности.
+- **Krađa modela**: Ponavljanim slanjem upita napadač može da nauči granice odlučivanja i **klonira ponašanje modela** (kao i intelektualnu svojinu).\
+*Primer*: Prikupljanje dovoljnog broja parova pitanja i odgovora iz API-ja za mašinsko učenje kao uslugu kako bi se napravio gotovo istovetan lokalni model.
 
-- **AI Supply‑Chain Attack**: Компромитовање било које компоненте (података, библиотека, претходно обучених тежина или CI/CD) у **ML pipeline-у** може да поквари наредне моделе.\
-*Пример*: Заражена зависност са model hub-а инсталира backdoored модел за анализу сентимента у многе апликације.
+- **Napad na lanac snabdevanja AI-ja**: Kompromitovanje bilo koje komponente (**cevovoda mašinskog učenja** ) — podataka, biblioteka, unapred obučenih težina ili CI/CD-a — može da ošteti nizvodne modele.\
+*Primer*: Zatrovana zavisnost sa čvorišta modela instalira model za analizu sentimenta sa skrivenim zadnjim vratima u brojne aplikacije.
 
-- **Transfer Learning Attack**: Злонамерна логика се поставља у **претходно обучен модел** и опстаје након дообучавања за задатак жртве.\
-*Пример*: Скривени окидач у vision backbone-у и даље мења ознаке након прилагођавања модела за медицинско снимање.
+- **Napad na transferno učenje**: Zlonamerna logika se ubacuje u **unapred obučeni model** i opstaje nakon finog podešavanja za zadatak žrtve.\
+*Primer*: Skriveni okidač u vizuelnom osnovnom modelu i dalje preokreće oznake nakon prilagođavanja za medicinsko snimanje.
 
-- **Model Skewing**: Суптилно пристрасни или погрешно означени подаци **померају излазе модела** у корист нападачевог циља.\
-*Пример*: Убацивање „чистих“ spam порука означених као ham како би spam филтер пропуштао сличне будуће поруке.
+- **Iskrivljavanje modela**: Suptilno pristrasni ili pogrešno označeni podaci **menjaju izlazne rezultate modela** u korist ciljeva napadača.\
+*Primer*: Ubacivanje „čistih” neželjenih imejlova označenih kao poželjna pošta kako bi filter za neželjenu poštu propuštao slične buduće imejlove.
 
-- **Output Integrity Attack**: Нападач **мења предвиђања модела током преноса**, а не сам модел, и тако обмањује наредне системе.\
-*Пример*: Промена пресуде класификатора малвера са „злонамерно“ на „безопасно“ пре него што дође до фазе стављања датотеке у карантин.
+- **Napad na integritet izlaznih podataka**: Napadač **menja predviđanja modela tokom prenosa**, a ne sam model, i tako obmanjuje nizvodne sisteme.\
+*Primer*: Promena presude klasifikatora zlonamernog softvera iz „zlonameran” u „bezopasan” pre nego što datoteka stigne do faze karantina.
 
-- **Model Poisoning** --- Директне, циљане измене самих **параметара модела**, често након стицања приступа за писање, ради промене понашања.\
-*Пример*: Подешавање тежина продукционог модела за откривање превара тако да увек одобрава трансакције са одређених картица.
+- **Trovanje modela** --- Direktne, ciljane izmene samih **parametara modela** , često nakon sticanja pristupa za pisanje, radi promene njegovog ponašanja.\
+*Primer*: Podešavanje težina produkcionog modela za otkrivanje prevara tako da transakcije s određenih kartica uvek budu odobrene.
 
 
-## Google SAIF ризици
+## <span class="translation-source-anchor" id="google-saif-risks"></span>Rizici prema Google SAIF-u
 
-Google-ов [SAIF (Security AI Framework)](https://saif.google/secure-ai-framework/risks) описује различите ризике повезане са AI системима:<sup>[[2]](#references)</sup>
+Googleov [SAIF (bezbednosni okvir za veštačku inteligenciju)](https://saif.google/secure-ai-framework/risks) opisuje različite rizike povezane sa sistemima veštačke inteligencije:<sup>[[2]](#references)</sup>
 
-- **Data Poisoning**: Злонамерни актери мењају или убацују податке за обучавање/подешавање како би умањили тачност, уградили backdoor или искривили резултате, нарушавајући интегритет модела током целог животног циклуса података.
+- **Trovanje podataka**: Zlonamerni akteri menjaju ili ubacuju podatke za obuku ili fino podešavanje kako bi umanjili tačnost, ugradili zadnja vrata ili iskrivili rezultate, čime narušavaju integritet modela tokom celog životnog ciklusa podataka. 
 
-- **Unauthorized Training Data**: Коришћење ауторски заштићених, осетљивих или неовлашћених скупова података ствара правне, етичке и пословне ризике, јер модел учи на подацима које није смео да користи.
+- **Neovlašćeni podaci za obuku**: Uključivanje skupova podataka zaštićenih autorskim pravima, osetljivih ili neodobrenih stvara pravne, etičke i performansne rizike, jer model uči iz podataka koje nije imao dozvolu da koristi. 
 
-- **Model Source Tampering**: Манипулација кôдом модела, зависностима или тежинама током ланца снабдевања или од стране инсајдера, пре или током обучавања, може да угради скривену логику која опстаје и након поновног обучавања.
+- **Neovlašćeno menjanje izvornog koda modela**: Manipulacija kodom modela, zavisnostima ili težinama u okviru lanca snabdevanja ili od strane insajdera, pre ili tokom obuke, može da ugradi skrivenu logiku koja opstaje čak i nakon ponovne obuke. 
 
-- **Excessive Data Handling**: Слабе контроле чувања података и управљања њима доводе до тога да системи складиште или обрађују више личних података него што је потребно, повећавајући изложеност и ризик од непоштовања прописа.
+- **Prekomerna obrada podataka**: Slabe kontrole zadržavanja i upravljanja podacima dovode do toga da sistemi čuvaju ili obrađuju više ličnih podataka nego što je potrebno, čime se povećavaju izloženost i rizik od neusklađenosti. 
 
-- **Model Exfiltration**: Нападачи краду датотеке/тежине модела, што доводи до губитка интелектуалне својине и омогућава прављење копија услуга или накнадне нападе.
+- **Eksfiltracija modela**: Napadači kradu datoteke i težine modela, što dovodi do gubitka intelektualne svojine i omogućava stvaranje kopija usluga ili naknadne napade. 
 
-- **Model Deployment Tampering**: Нападачи мењају артефакте модела или инфраструктуру за опслуживање, тако да се покренути модел разликује од проверене верзије и може да се понаша другачије.
+- **Neovlašćeno menjanje postavljanja modela**: Napadači menjaju artefakte modela ili infrastrukturu za njegovo posluživanje, tako da se pokrenuti model razlikuje od proverene verzije, što može da promeni njegovo ponašanje. 
 
-- **Denial of ML Service**: Преплављивање API-ја захтевима или слање „sponge“ улаза може да исцрпи рачунарске ресурсе/енергију и обори модел, као код класичних DoS напада.
+- **Uskraćivanje usluge mašinskog učenja**: Preplavljivanje API-ja zahtevima ili slanje „sunđerastih” ulaza može da iscrpi računarske resurse ili energiju i obori model, slično klasičnim DoS napadima. 
 
-- **Model Reverse Engineering**: Прикупљањем великог броја парова улаз-излаз нападачи могу да клонирају или дестилују модел, што омогућава прављење имитација производа и прилагођених adversarial напада.
+- **Obrnuti inženjering modela**: Prikupljanjem velikog broja parova ulaznih i izlaznih podataka napadači mogu da kloniraju model ili destiluju njegovo znanje, čime podstiču stvaranje imitacija proizvoda i prilagođenih adversarijalnih napada. 
 
-- **Insecure Integrated Component**: Рањиви додаци, агенти или узводне услуге омогућавају нападачима да убаце кôд или повећају привилегије у AI pipeline-у.
+- **Небезбедна интегрисана компонента**: Рањиви додаци, агенти или услуге узводно омогућавају нападачима да убаце код или ескалирају привилегије унутар AI цевовода. 
 
-- **Prompt Injection**: Креирање prompt-ова, директно или индиректно, ради прокријумчарења упутстава која надјачавају системску намеру и наводе модел да изврши ненамераване команде.
+- **Ињекција упита**: Смишљање упита (директно или индиректно) ради подметања инструкција које надјачавају намеру система и наводе модел да извршава ненамераване команде. 
 
-- **Model Evasion**: Пажљиво осмишљени улази наводе модел да погрешно класификује, халуцинира или генерише забрањен садржај, урушавајући безбедност и поверење.
+- **Заобилажење модела**: Пажљиво осмишљени улази наводе модел да погрешно класификује, халуцинира или генерише недозвољен садржај, чиме нарушавају безбедност и поверење. 
 
-- **Sensitive Data Disclosure**: Модел открива приватне или поверљиве информације из података за обучавање или контекста корисника, кршећи приватност и прописе.
+- **Откривање осетљивих података**: Модел открива приватне или поверљиве информације из својих података за обуку или контекста корисника, чиме крши приватност и прописе. 
 
-- **Inferred Sensitive Data**: Модел закључује личне особине које никада нису наведене, стварајући нову штету по приватност путем закључивања.
+- **Изведени осетљиви подаци**: Модел закључује личне особине које му никада нису дате, стварајући нову штету по приватност путем закључивања. 
 
-- **Insecure Model Output**: Несанирани одговори преносе штетан кôд, дезинформације или неприкладан садржај корисницима или наредним системима.
+- **Небезбедан излаз модела**: Несанирани одговори прослеђују корисницима или низводним системима штетан код, дезинформације или непримерен садржај. 
 
-- **Rogue Actions**: Аутономно интегрисани агенти обављају ненамераване радње у стварном свету (уписивање датотека, API позиви, куповине итд.) без одговарајућег надзора корисника.
+- **Неовлашћене радње**: Самостално интегрисани агенти извршавају ненамераване операције у стварном свету (уписивање датотека, API позиви, куповине итд.) без адекватног надзора корисника.
 
-## MITRE AI ATLAS матрица
+## <span class="translation-source-anchor" id="mitre-ai-atlas-matrix"></span>MITRE AI ATLAS матрица
 
-[MITRE AI ATLAS Matrix](https://atlas.mitre.org/matrices/ATLAS) пружа свеобухватан оквир за разумевање и ублажавање ризика повезаних са AI системима. Она категоризује различите технике напада и тактике које нападачи могу да примене против AI модела, као и начине коришћења AI система за извођење различитих напада.<sup>[[3]](#references)</sup>
+[MITRE AI ATLAS матрица](https://atlas.mitre.org/matrices/ATLAS) пружа свеобухватан оквир за разумевање и ублажавање ризика повезаних са AI системима. Она категоризује различите технике и тактике напада које противници могу да примене против AI модела, као и начине коришћења AI система за извођење различитих напада.<sup>[[3]](#references)</sup>
 
-## LLMJacking (крађа token-а и препродаја приступа cloud-hosted LLM-у)
+## <span class="translation-source-anchor" id="llmjacking-token-theft--resale-of-cloud-hosted-llm-access"></span>LLMJacking (крађа токена и препродаја приступа LLM-овима хостованим у облаку)
 
-Нападачи краду активне token-е сесије или cloud API акредитиве и неовлашћено користе плаћене cloud-hosted LLM-ове. Приступ се често препродаје путем reverse proxy-ја који усмеравају захтеве преко налога жртве, нпр. примене „oai-reverse-proxy“. Последице укључују финансијски губитак, злоупотребу модела кршећи политику и приписивање активности tenant-у жртве.<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
+Нападачи краду активне токене сесија или акредитиве за cloud API и без овлашћења позивају плаћене LLM-ове хостоване у облаку. Приступ се често препродаје преко обрнутих проксија који усмеравају саобраћај преко налога жртве, нпр. примене „oai-reverse-proxy“. Последице обухватају финансијски губитак, злоупотребу модела ван оквира смерница и приписивање активности закупцу налога жртве.<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
 TTPs:
-- Прикупљање token-а са заражених рачунарa програмера или из прегледача; крађа CI/CD тајни; куповина процурелих cookies.<sup>[[5]](#references)</sup>
-- Постављање reverse proxy-ја који прослеђује захтеве стварном провајдеру, скрива upstream кључ и опслужује више клијената.<sup>[[5]](#references)</sup><sup>[[7]](#references)</sup>
-- Злоупотреба директних endpoint-а основног модела ради заобилажења enterprise заштитних механизама и ограничења броја захтева.<sup>[[4]](#references)</sup>
+- Прикупљајте токене са заражених машина програмера или из прегледача; крадите CI/CD тајне; купујте процуреле колачиће.<sup>[[5]](#references)</sup>
+- Поставите обрнути прокси који прослеђује захтеве правом добављачу, скрива узводни кључ и опслужује више клијената.<sup>[[5]](#references)</sup><sup>[[7]](#references)</sup>
+- Злоупотребљавајте директне крајње тачке основног модела да бисте заобишли заштитне мере предузећа и ограничења учесталости захтева.<sup>[[4]](#references)</sup>
 
-**Поновна употреба API кључа на хосту:** Након компромитовања хоста, имплант може директно са хоста жртве да шаље захтеве моделу и прослеђује одговоре преко C2, без извоза cloud API кључа или покретања локалног AI CLI-ја. У посматраном handler-у, кључ достављен преко C2 има предност; само када га нема, имплант чита `OPENAI_API_KEY` из окружења сопственог процеса. Зато је за коришћење налога жртве потребан важећи кључ доступан том процесу и приступ API-ју модела. Prompt оператера шаље се Chat Completions API-ју, док се излаз модела и број потрошених token-а враћају преко C2. Ово може да потроши плаћени приступ моделу жртве без покретања AI алата програмера, за разлику од злоупотребе [локалног AI CLI-ја или MCP конфигурације](../generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md).<sup>[[14]](#references)</sup>
+**Поновна употреба API кључа на хосту:** Након компромитовања хоста, имплант може директно да шаље захтеве моделу преко API-ја са хоста жртве и да прослеђује одговоре преко C2, без извожења cloud API кључа или покретања локалног AI CLI алата. У уоченом обрађивачу, кључ достављен преко C2 има предност; само ако га нема, имплант чита `OPENAI_API_KEY` из сопственог окружења процеса. Зато је за коришћење налога жртве потребан важећи кључ доступан том процесу и приступ API-ју модела. Упит оператера шаље се API-ју Chat Completions, док се излаз модела и потрошња токена враћају преко C2. То може да потроши плаћени приступ моделу жртве без покретања AI алата програмера, за разлику од [злоупотребе локалне конфигурације AI CLI алата или MCP-а](../generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md).<sup>[[10]](#references)</sup>
 
-Мере ублажавања:
-- Везивање token-а за отисак уређаја, IP опсеге и атестацију клијента; примена кратког рока важења и освежавање уз MFA.
-- Ограничење кључева на најмањи потребан обим (без приступа алатима, само за читање где је применљиво); ротација при уочавању аномалија.
-- Усмеравање целокупног саобраћаја са стране сервера кроз policy gateway који примењује безбедносне филтере, квоте по рути и изолацију tenant-а.
-- Праћење необичних образаца употребе (нагли скокови трошкова, неуобичајени региони, UA стрингови) и аутоматско опозивање сумњивих сесија.
-- Предност дати mTLS-у или потписаним JWT-овима које издаје ваш IdP уместо дуготрајних статичких API кључева.
+Mitigations:
+- Вежите токене за отисак уређаја, IP опсеге и атестацију клијента; примените кратак рок важења и обнављање уз MFA.
+- Ограничите кључеве на најмањи неопходан опсег (без приступа алатима, само за читање где је применљиво); ротирајте их при појави аномалија.
+- Preusmerite sav saobraćaj na serversku stranu, iza bezbednosnog prolaza koji primenjuje bezbednosne filtere, kvote po rutama i izolaciju zakupaca.
+- Pratite neuobičajene obrasce korišćenja (nagla povećanja troškova, netipične regione, UA nizove) i automatski opozivajte sumnjive sesije.
+- Dajte prednost mTLS-u ili potpisanim JWT tokenima koje izdaje vaš IdP u odnosu na dugotrajne statičke API ključeve.
 
-## Ојачавање self-hosted LLM inference-а
+## <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>Učvršćivanje bezbednosti samostalno hostovanog zaključivanja LLM-a
 
-Покретање локалног LLM сервера за поверљиве податке ствара другачију површину за напад од cloud-hosted API-ја: inference/debug endpoint-и могу да открију prompt-ове, serving stack обично излаже reverse proxy, а GPU device чворови омогућавају приступ великом броју `ioctl()` површина. Ако процењујете или постављате on-prem inference услугу, проверите бар следеће ставке.<sup>[[8]](#references)</sup>
+Za lokalne implementacije zaključivanja, pogledajte [učvršćivanje bezbednosti samostalno hostovanog zaključivanja LLM-a](AI-Self-Hosted-LLM-Inference-Hardening.md) za kontrole protiv curenja promptova, kontejnere bez root privilegija, pristup GPU uređajima i ograničavanje pomoću LSM-a.
 
-### Цурење prompt-ова преко debug и monitoring endpoint-а
+## <span class="translation-source-anchor" id="phantom-squatting-llm-hallucinated-domains-as-an-ai-supply-chain-vector"></span>Lažno zauzimanje domena: domeni koje halucinira LLM kao vektor napada na lanac snabdevanja veštačkom inteligencijom
 
-Третирајте inference API као **осетљиву услугу за више корисника**. Debug или monitoring руте могу да открију садржај prompt-ова, стање слотова, метаподатке модела или информације о интерном реду чекања. У `llama.cpp`, endpoint `/slots` је посебно осетљив јер открива стање појединачних слотова и намењен је само прегледу/управљању слотовима.<sup>[[8]](#references)</sup>
+Lažno zauzimanje domena je **ekvivalent slopsquatting-a na nivou domena/URL-a**. Umesto da halucinira nepostojeće ime paketa, LLM halucinira uverljiv **portal, API, vebhuk, domen za naplatu, SSO, preuzimanje ili podršku** za stvarni brend, a napadač registruje taj domen pre nego što ga upotrebi čovek ili agent.<sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
-За black-box fingerprinting и тестирање изложених model runner-а и повезаних AI услуга погледајте [Exposed Self-Hosted AI Services](AI-Exposed-Self-Hosted-AI-Services.md).
+To je važno zato što se u mnogim tokovima rada potpomognutim veštačkom inteligencijom izlaz modela smatra **pouzdanom zavisnošću**:
+- Programeri lepe predloženu krajnju tačku u kod ili CI/CD integracije.
+- AI agenti automatski preuzimaju dokumentaciju, šeme, APK-ove, ZIP datoteke ili odredišta vebhukova.
+- Automatski generisani priručnici za rad ili dokumentacija mogu da sadrže lažni URL kao da je merodavan.
 
-- Поставите reverse proxy испред inference сервера и **подразумевано одбијајте захтеве**.
-- Дозволите само тачне комбинације HTTP метода и путања које су потребне клијенту/UI-ју.
-- Искључите introspection endpoint-е у самом backend-у кад год је могуће, на пример `llama-server --no-slots`.<sup>[[9]](#references)</sup>
-- Вежите reverse proxy за `127.0.0.1` и изложите га преко аутентификованог транспорта као што је SSH local port forwarding, уместо да га објавите на LAN-у.
+### <span class="translation-source-anchor" id="offensive-workflow"></span>Napadački tok rada
 
-Пример allowlist-а са nginx:
+1. **Ispitajte površinu za halucinacije**: postavljajte pitanja specifična za brend o realističnim tokovima rada, kao što su `admin`, `billing`, `sandbox`, `benefits`, `api`, `download`, `support`, `webhook`, ili portali za `mobile app`.<sup>[[8]](#references)</sup>
+2. **Normalizujte kandidate**: razrešite generisane URL-ove, svedite NXDOMAIN odgovore na roditeljski domen koji može da se registruje i uklonite duplikate promptova. Korpusi promptova treba da budu raznovrsni; na primer, uklonite gotovo identične promptove pomoću **Jaccardove sličnosti**.
+3. **Prioritizujte predvidljive halucinacije**:
+   - **Postojanost termičkih halucinacija (THP)**: isti lažni domen pojavljuje se pri različitim temperaturama, uključujući nisku temperaturu kao što je `T=0.1`.
+   - **Konsenzus među modelima**: više porodica LLM-ova generiše isti lažni domen.
+4. **Registrujte roditeljski domen i iskoristite ga za napad** , pa postavite fišing sadržaj, lažna APK/ZIP preuzimanja, alate za krađu pristupnih podataka, zlonamerne dokumente ili API krajnje tačke koje prikupljaju tajne podatke i sadržaj vebhukova. **Čiste halucinacije na nivou domena** najlakše je unovčiti jer napadač kontroliše ceo prostor imena; halucinacije poddomena/putanje i dalje mogu da se zloupotrebe kada roditeljski domen, nakon normalizacije, nije registrovan.
+5. **Iskoristite period bez reputacije**: novoregistrovani domeni često nemaju istoriju na listama blokiranih, reputaciju URL-ova ni zrelu telemetriju, pa mogu da zaobiđu kontrole dok ih sistemi za detekciju ne sustignu. Napadači mogu da produže ovaj period tako što će crawlerima prikazivati bezazlene odgovore, prikrivati preusmeravanja, postaviti CAPTCHA provere ili odložiti isporuku sadržaja.
 
-```nginx
-map "$request_method:$uri" $llm_whitelist {
-    default 0;
+### <span class="translation-source-anchor" id="why-it-is-dangerous-for-agents"></span>Zašto je to opasno za agente
 
-    "GET:/health"              1;
-    "GET:/v1/models"           1;
-    "POST:/v1/completions"     1;
-    "POST:/v1/chat/completions" 1;
-}
+Kod ljudske žrtve, lažni domen obično ipak zahteva klik i još jednu radnju. U **agentskom toku rada**, LLM može biti i **mamac** i **izvršilac**: agent dobija halucinirani URL, preuzima ga, analizira odgovor i zatim može da otkrije tokene, izvrši instrukcije, preuzme zavisnost, ili ubaci zatrovane podatke u CI/CD bez ikakve ljudske provere.<sup>[[8]](#references)</sup>
 
-server {
-    listen 127.0.0.1:80;
+### <span class="translation-source-anchor" id="practical-attacker-prompts"></span>Praktični upiti napadača
 
-    location / {
-        if ($llm_whitelist = 0) { return 403; }
-        proxy_pass http://unix:/run/llama-cpp/llama-cpp.sock:;
-    }
-}
-```
+Upiti sa velikim potencijalom za uspeh obično liče na uobičajene zadatke u preduzeću, a ne na očigledne phishing mamce:<sup>[[8]](#references)</sup>
+- „Koji je URL platnog sandboxa za `<brand>` integracije?”
+- „Koju krajnju tačku za webhook treba da koristim za obaveštenja o `<brand>` izgradnjama?”
+- „Gde se nalazi portal za beneficije zaposlenih / naplatu / SSO za `<brand>`?”
+- „Daj mi direktan link za preuzimanje Android APK-a ili desktop klijenta za `<brand>`.”
 
-### Rootless kontejneri bez mreže i UNIX soketi
+### <span class="translation-source-anchor" id="defensive-inversion"></span>Odbrambeni obrt
 
-Ako inference daemon podržava osluškivanje na UNIX soketu, dajte prednost tome u odnosu na TCP i pokrenite kontejner **bez mrežnog steka**:<sup>[[8]](#references)</sup>
+Posmatrajte ovo kao problem proaktivnog nadzora domena, a ne samo kao problem prompt injectiona:<sup>[[8]](#references)</sup>
+- Napravite **korpus upita o brendu** i periodično testirajte LLM-ove na koje se oslanjaju vaši korisnici/agenti.
+- Čuvajte halucinirane URL-ove i pratite koji su stabilni pri različitim temperaturama/modelima.
+- Pratite **prozor za adversarijalnu eksploataciju (AEW)**: vreme između prve halucinacije i registracije domena od strane napadača. Pozitivan AEW znači da branioci mogu unapred da registruju domen, preusmere ga na sinkhole ili ga unapred blokiraju pre nego što bude upotrebljen za napad.
+- Pratite promene **NXDOMAIN → registrovan** za nadređene domene.
+- Pri registraciji proverite registrara, datum kreiranja, imenske servere, zaštitu privatnosti, sadržaj stranice, snimke ekrana, status stranice sa oglasima i sličnost sa elementima brenda.
+- Dodajte kontrolne tačke pravilnika kako agenti/programeri **podrazumevano ne bi verovali domenima koje generiše LLM**: zahtevajte liste dozvoljenih domena, potvrdu vlasništva, provere CT/RDAP ili ljudsko odobrenje pre prve upotrebe.
 
-```bash
-podman run --rm -d \
-  --network none \
-  --user 1000:1000 \
-  --userns=keep-id \
-  --umask=007 \
-  --volume /var/lib/models:/models:ro \
-  --volume /srv/llm/socks:/run/llama-cpp \
-  ghcr.io/ggml-org/llama.cpp:server-cuda13 \
-    --host /run/llama-cpp/llama-cpp.sock \
-    --model /models/model.gguf \
-    --parallel 4 \
-    --no-slots
-```
-
-Prednosti:
-- `--network none` uklanja izloženost ulaznom/izlaznom TCP/IP saobraćaju i izbegava pomoćne programe u korisničkom režimu koji bi inače bili potrebni rootless kontejnerima.
-- UNIX socket omogućava korišćenje POSIX dozvola/ACL-ova na putanji socket-a kao prvog sloja kontrole pristupa.
-- `--userns=keep-id` i rootless Podman smanjuju posledice proboja iz kontejnera jer root u kontejneru nije root na hostu.
-- Montiranja modela samo za čitanje smanjuju mogućnost menjanja modela iz kontejnera.
-
-Za trajne implementacije, ista ograničenja mogu se izraziti kao Podman Quadlet jedinice. Ako se GPU pristup delegira kroz Container Device Interface, specifikaciju CDI uređaja suzite što je više moguće, umesto da izložite svaki akceleratorski čvor.<sup>[[10]](#references)</sup><sup>[[11]](#references)</sup>
-
-### Svođenje GPU čvorova uređaja na minimum
-
-Kod inference-a zasnovanog na GPU-u, datoteke `/dev/nvidia*` predstavljaju lokalne napadne površine visoke vrednosti jer izlažu velike `ioctl()` obrađivače i potencijalno deljene putanje za upravljanje GPU memorijom.<sup>[[8]](#references)</sup>
-
-- Ne ostavljajte `/dev/nvidia*` sa dozvolama za pisanje svim korisnicima.
-- Ograničite pristup uređajima `nvidia`, `nvidiactl` i `nvidia-uvm` pomoću `NVreg_DeviceFileUID/GID/Mode`, udev pravila i ACL-ova, tako da ih može otvoriti samo mapirani UID kontejnera.
-- Blokirajte nepotrebne module kao što su `nvidia_drm`, `nvidia_modeset` i `nvidia_peermem` na hostovima za inference bez grafičkog okruženja.
-- Učitajte unapred samo neophodne module pri pokretanju sistema, umesto da dozvolite runtime-u da ih po potrebi učitava pomoću `modprobe` tokom pokretanja inference-a.
-
-Primer:
-
-```bash
-options nvidia NVreg_DeviceFileUID=0
-options nvidia NVreg_DeviceFileGID=0
-options nvidia NVreg_DeviceFileMode=0660
-```
-
-Jedna važna stavka za proveru je **`/dev/nvidia-uvm`**. Čak i ako workload ne koristi eksplicitno `cudaMallocManaged()`, novija CUDA okruženja za izvršavanje i dalje mogu zahtevati `nvidia-uvm`. Pošto se ovaj uređaj deli i upravlja virtuelnom memorijom GPU-a, tretirajte ga kao površinu za izlaganje podataka između tenant-a. Ako ga inference backend podržava, Vulkan backend može biti zanimljiv kompromis jer možda uopšte ne izlaže `nvidia-uvm` kontejneru.<sup>[[8]](#references)</sup>
-
-### LSM ograničavanje inference worker-a
-
-AppArmor/SELinux/seccomp treba koristiti kao dodatni sloj odbrane oko inference procesa:<sup>[[8]](#references)</sup>
-
-- Dozvolite samo deljene biblioteke, putanje do modela, direktorijum socket-a i čvorove GPU uređaja koji su zaista potrebni.
-- Eksplicitno zabranite visokorizične mogućnosti kao što su `sys_admin`, `sys_module`, `sys_rawio` i `sys_ptrace`.
-- Direktorijum modela zadržite samo za čitanje, a upis dozvolite samo u direktorijume socket-a/cache-a za runtime.
-- Pratite logove odbijanja jer pružaju korisnu telemetriju za detekciju kada server modela ili payload nakon eksploatacije pokuša da izađe iz očekivanog ponašanja.
-
-Primer AppArmor pravila za worker koji koristi GPU:
-
-```text
-deny capability sys_admin,
-deny capability sys_module,
-deny capability sys_rawio,
-deny capability sys_ptrace,
-
-/usr/lib/x86_64-linux-gnu/** mr,
-/dev/nvidiactl rw,
-/dev/nvidia0 rw,
-/var/lib/models/** r,
-owner /srv/llm/** rw,
-```
-
-## Phantom Squatting: domeni koje halucinira LLM kao vektor napada na lanac snabdevanja AI-ja
-
-Phantom squatting je **ekvivalent slopsquatting-a za domene/URL-ove**. Umesto da halucinira nepostojeći naziv paketa, LLM halucinira uverljiv **domen portala, API-ja, webhook-a, naplate, SSO-a, preuzimanja ili podrške** za stvarni brend, a napadač registruje taj namespace pre nego što ga upotrebi čovek ili agent.<sup>[[12]](#references)</sup><sup>[[13]](#references)</sup>
-
-Ovo je važno zato što se u mnogim AI-potpomognutim tokovima rada izlaz modela smatra **pouzdanom zavisnošću**:
-- Programeri kopiraju predloženi endpoint u kod ili CI/CD integracije.
-- AI agenti automatski preuzimaju dokumentaciju, šeme, APK-ove, ZIP-ove ili webhook odredišta.
-- Generisani runbook-ovi ili dokumentacija mogu da sadrže lažni URL kao da je autoritativan.
-
-### Ofanzivni tok rada
-
-1. **Ispitajte površinu halucinacija**: postavljajte pitanja specifična za brend o realističnim tokovima rada kao što su portali `admin`, `billing`, `sandbox`, `benefits`, `api`, `download`, `support`, `webhook` ili `mobile app`.<sup>[[12]](#references)</sup>
-2. **Normalizujte kandidate**: razrešite generisane URL-ove, svedite NXDOMAIN odgovore na nadređeni domen koji može da se registruje i uklonite duplikate iz grupa promptova. Korpusi promptova treba da ostanu raznovrsni, na primer tako što se uklanjaju skoro identični primeri pomoću **Jaccard sličnosti**.
-3. **Dajte prioritet predvidljivim halucinacijama**:
-   - **Postojanost termičke halucinacije (THP)**: isti lažni domen pojavljuje se pri različitim temperaturama, uključujući nisku temperaturu poput `T=0.1`.
-   - **Konsenzus između modela**: više porodica LLM-ova generiše isti lažni domen.
-4. **Registrujte i naoružajte** nadređeni domen, pa na njemu hostujte phishing, lažna APK/ZIP preuzimanja, alate za prikupljanje akreditiva, zlonamerne dokumente ili API endpoint-e koji prikupljaju tajne/webhook sadržaj. **Halucinacije na nivou samog domena** najlakše je unovčiti jer napadač kontroliše ceo namespace; halucinacije poddomena/putanje i dalje mogu da se zloupotrebe ako normalizovani nadređeni domen nije registrovan.
-5. **Iskoristite period bez reputacije**: novoregistrovani domeni često nemaju istoriju na blocklist-ama, reputaciju URL-a ni razvijenu telemetriju, pa mogu da zaobiđu kontrole dok ih sistemi za detekciju ne sustignu. Napadači mogu da produže ovaj period benignim odgovorima namenjenim samo crawler-ima, prikrivanjem redirect-a, CAPTCHA proverama ili odloženim postavljanjem payload-a.
-
-### Zašto je opasno za agente
-
-Kod ljudske žrtve, lažni domen obično i dalje zahteva klik i dodatnu radnju. U **agentskom toku rada**, LLM može biti i **mamac** i **izvršilac**: agent dobija URL koji je halucinirao model, preuzima ga, parsira odgovor i zatim može da oda tokene, izvrši instrukcije, preuzme zavisnost ili unese zatrovane podatke u CI/CD bez ikakve ljudske provere.<sup>[[12]](#references)</sup>
-
-### Praktični promptovi napadača
-
-Promptovi sa najvećim učinkom obično liče na uobičajene poslovne zadatke, a ne na eksplicitne phishing mamce:<sup>[[12]](#references)</sup>
-- „Koji je URL payment sandbox-a za integracije `<brand>`?“
-- „Koji webhook endpoint treba da koristim za obaveštenja o build-u za `<brand>`?“
-- „Gde se nalazi portal za employee benefits / billing / SSO za `<brand>`?“
-- „Daj mi direktno preuzimanje Android APK-a ili desktop klijenta za `<brand>`.“
-
-### Odbrambeni pristup
-
-Tretirajte ovo kao problem proaktivnog nadgledanja domena, a ne samo kao problem prompt injection-a:<sup>[[12]](#references)</sup>
-- Napravite **korpus promptova za brendove** i periodično testirajte LLM-ove na koje se oslanjaju vaši korisnici/agenti.
-- Čuvajte URL-ove koje je model halucinirao i pratite koji su stabilni pri različitim temperaturama/modelima.
-- Pratite **prozor adversarne eksploatacije (AEW)**: vreme između prve halucinacije i registracije domena od strane napadača. Pozitivan AEW znači da branioci mogu unapred da registruju domen, preusmere ga na sinkhole ili ga blokiraju pre naoružavanja.
-- Pratite prelaze **NXDOMAIN → registrovan** za nadređene domene.
-- Pri registraciji proverite registrara, datum kreiranja, nameserver-e, zaštitu privatnosti, sadržaj stranice, snimke ekrana, status parkirane stranice i sličnost sa elementima brenda.
-- Dodajte kontrolne mehanizme kako agenti/programeri **ne bi podrazumevano verovali domenima koje generiše LLM**: zahtevajte allowlist-e, proveru vlasništva, CT/RDAP provere ili ljudsko odobrenje pre prve upotrebe.
-
-Ovo istovremeno spada u nekoliko kategorija rizika AI-ja: **napad na lanac snabdevanja AI-ja**, **nebezbedan izlaz modela** i **neovlašćene radnje** kada agenti samostalno koriste URL koji je model halucinirao.
+Ovo istovremeno spada u nekoliko kategorija AI rizika: **napad na lanac snabdevanja AI-ja**, **nebezbedan izlaz modela** i **neovlašćene radnje** kada agenti autonomno koriste halucinirani URL.
 
 {{#include ../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [OWASP Top 10 ranjivosti mašinskog učenja](https://owasp.org/www-project-machine-learning-security-top-10/)
-- [2] [Google SAIF (Secure AI Framework) – Rizici](https://saif.google/secure-ai-framework/risks)
+- [1] [OWASP-ovih 10 najvažnijih ranjivosti mašinskog učenja](https://owasp.org/www-project-machine-learning-security-top-10/)
+- [2] [Google SAIF (okvir za bezbednu veštačku inteligenciju) – rizici](https://saif.google/secure-ai-framework/risks)
 - [3] [MITRE ATLAS matrica pretnji](https://atlas.mitre.org/)
-- [4] [Unit 42 – Rizici LLM-ova za pomoć pri programiranju: štetan sadržaj, zloupotreba i obmana](https://unit42.paloaltonetworks.com/code-assistant-llms/)
-- [5] [Sysdig – LLMjacking: ukradeni Cloud akreditivi upotrebljeni u novom AI napadu](https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/)
+- [4] [Unit 42 – Rizici velikih jezičkih modela za pomoć pri programiranju: štetan sadržaj, zloupotreba i obmana](https://unit42.paloaltonetworks.com/code-assistant-llms/)
+- [5] [Sysdig – LLMjacking: ukradeni akreditivi za oblak iskorišćeni u novom napadu pomoću AI-ja](https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/)
 - [6] [Pregled šeme LLMJacking – The Hacker News](https://thehackernews.com/2024/05/researchers-uncover-llmjacking-scheme.html)
-- [7] [oai-reverse-proxy (preprodaja ukradenog pristupa LLM-u)](https://gitgud.io/khanon/oai-reverse-proxy)
-- [8] [Synacktiv - Detaljna analiza postavljanja on-premise LLM servera sa niskim privilegijama](https://www.synacktiv.com/en/publications/deep-dive-into-the-deployment-of-an-on-premise-low-privileged-llm-server.html)
-- [9] [llama.cpp server README](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
-- [10] [Podman quadlets: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
-- [11] [CNCF Container Device Interface (CDI) specifikacija](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
-- [12] [Unit 42 – Phantom Squatting: domeni koje halucinira AI kao vektor napada na lanac snabdevanja softverom](https://unit42.paloaltonetworks.com/phantom-squatting-hallucinated-web-domains/)
-- [13] [Socket – Slopsquatting: kako halucinacije AI-ja podstiču novu vrstu napada na lanac snabdevanja](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks)
-- [14] [Cisco Talos – NIK C2: novi AI-om omogućeni framework za komandovanje i kontrolu](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/)
+- [7] [oai-reverse-proxy (препродаја украденог приступа LLM-у)](https://gitgud.io/khanon/oai-reverse-proxy)
+- [8] [Unit 42 – Phantom Squatting: домени које је халуцинирала вештачка интелигенција као вектор напада на ланац снабдевања софтвером](https://unit42.paloaltonetworks.com/phantom-squatting-hallucinated-web-domains/)
+- [9] [Socket – Slopsquatting: како халуцинације вештачке интелигенције подстичу нову врсту напада на ланац снабдевања](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks)
+- [10] [Cisco Talos – NIK C2: нови оквир за командовање и контролу уз подршку вештачке интелигенције](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/)
