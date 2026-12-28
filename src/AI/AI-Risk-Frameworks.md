@@ -1,3 +1,6 @@
+<span class="translation-source-anchor" id="perché-è-pericoloso-per-gli-agent"></span>
+<span class="translation-source-anchor" id="workflow-offensivo"></span>
+
 # <span class="translation-source-anchor" id="ai-risks"></span>Rischi dell’IA
 
 {{#include ../banners/hacktricks-training.md}}
@@ -99,7 +102,7 @@ Mitigations:
 
 Per le distribuzioni di inferenza on-premise, consulta [il rafforzamento dell'inferenza LLM self-hosted](AI-Self-Hosted-LLM-Inference-Hardening.md) per i controlli contro la fuga di prompt, i container rootless, l'accesso ai dispositivi GPU e il confinamento LSM.
 
-## <span class="translation-source-anchor" id="phantom-squatting-llm-hallucinated-domains-as-an-ai-supply-chain-vector"></span>Phantom squatting: domini allucinati dagli LLM come vettore per la supply chain dell'IA
+## <span class="translation-source-anchor" id="phantom-squatting-domini-allucinati-dagli-llm-come-vettore-per-la-supply-chain-dellai"></span><span class="translation-source-anchor" id="phantom-squatting-llm-hallucinated-domains-as-an-ai-supply-chain-vector"></span>Phantom squatting: domini allucinati dagli LLM come vettore per la supply chain dell'IA
 
 Il phantom squatting è l'**equivalente di slopsquatting per domini/URL**. Invece di allucinare un nome di pacchetto inesistente, l'LLM allucina un **dominio plausibile per un portale, un'API, un webhook, la fatturazione, l'SSO, i download o l'assistenza** di un marchio reale, e un attaccante registra quel namespace prima che venga usato da una persona o da un agente.<sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
@@ -108,7 +111,7 @@ Questo è importante perché in molti flussi di lavoro assistiti dall'IA l'outpu
 - Gli agenti IA recuperano automaticamente documentazione, schemi, APK, ZIP o destinazioni webhook.
 - Le procedure operative o la documentazione generate possono incorporare l'URL falso come se fosse autorevole.
 
-### <span class="translation-source-anchor" id="offensive-workflow"></span>Flusso di lavoro offensivo
+### <span class="translation-source-anchor" id="esposizione-dei-prompt-tramite-endpoint-di-debug-e-monitoraggio"></span><span class="translation-source-anchor" id="offensive-workflow"></span>Flusso di lavoro offensivo
 
 1. **Esplora la superficie delle allucinazioni**: poni domande specifiche sul marchio relative a flussi di lavoro realistici, come `admin`, `billing`, `sandbox`, `benefits`, `api`, `download`, `support`, `webhook`, oppure portali per `mobile app`.<sup>[[8]](#references)</sup>
 2. **Normalizza i candidati**: risolvi gli URL generati, riconduci le risposte NXDOMAIN al dominio registrabile di livello superiore ed elimina i duplicati tra le famiglie di prompt. I corpus di prompt dovrebbero rimanere diversificati, ad esempio eliminando i quasi duplicati con la **similarità di Jaccard**.
@@ -118,11 +121,11 @@ Questo è importante perché in molti flussi di lavoro assistiti dall'IA l'outpu
 4. **Registra e arma** il dominio di livello superiore, quindi ospita pagine di phishing, download di APK/ZIP falsi, strumenti per sottrarre credenziali, documenti dannosi o endpoint API che raccolgono segreti e payload dei webhook. Le **allucinazioni limitate al dominio** sono le più facili da monetizzare, perché l'attaccante controlla l'intero namespace; le allucinazioni di sottodomini o percorsi possono comunque essere sfruttate quando il dominio di livello superiore normalizzato non è registrato.
 5. **Sfrutta la finestra senza reputazione**: i domini appena registrati spesso non hanno precedenti nelle blocklist, reputazione URL o telemetria consolidata, quindi possono aggirare i controlli finché i sistemi di rilevamento non si aggiornano. Gli attaccanti possono prolungare questa finestra mostrando risposte innocue solo ai crawler, usando cloaking tramite reindirizzamenti, CAPTCHA o predisponendo i payload con ritardo.
 
-### <span class="translation-source-anchor" id="why-it-is-dangerous-for-agents"></span>Perché è pericoloso per gli agenti
+### <span class="translation-source-anchor" id="container-rootless-senza-rete-e-socket-unix"></span><span class="translation-source-anchor" id="why-it-is-dangerous-for-agents"></span>Perché è pericoloso per gli agenti
 
 Per una vittima umana, il dominio falso richiede in genere comunque un clic e un’altra azione. Per un **flusso di lavoro agentico**, l’LLM può essere sia l’**esca** sia l’**esecutore**: l’agente riceve l’URL allucinato, lo recupera, analizza la risposta e può quindi sottrarre token, eseguire istruzioni, scaricare una dipendenza, oppure immettere dati avvelenati in CI/CD senza alcuna revisione umana.<sup>[[8]](#references)</sup>
 
-### <span class="translation-source-anchor" id="practical-attacker-prompts"></span>Prompt pratici per gli attaccanti
+### <span class="translation-source-anchor" id="riduzione-al-minimo-dei-nodi-dispositivo-gpu"></span><span class="translation-source-anchor" id="practical-attacker-prompts"></span>Prompt pratici per gli attaccanti
 
 I prompt ad alto rendimento sembrano solitamente normali attività aziendali, anziché espliciti tentativi di phishing:<sup>[[8]](#references)</sup>
 - «Qual è l’URL della sandbox di pagamento per le integrazioni `<brand>`?»
@@ -130,7 +133,7 @@ I prompt ad alto rendimento sembrano solitamente normali attività aziendali, an
 - «Dov’è il portale per i benefit dei dipendenti / la fatturazione / l’SSO di `<brand>`?»
 - «Dammi il link diretto per scaricare l’APK Android o il client desktop di `<brand>`.»
 
-### <span class="translation-source-anchor" id="defensive-inversion"></span>Inversione difensiva
+### <span class="translation-source-anchor" id="confinamento-lsm-per-i-worker-di-inferenza"></span><span class="translation-source-anchor" id="defensive-inversion"></span>Inversione difensiva
 
 Consideralo un problema di monitoraggio proattivo dei domini, non solo un problema di prompt injection:<sup>[[8]](#references)</sup>
 - Crea un **corpus di prompt relativo al brand** e verifica periodicamente gli LLM su cui fanno affidamento i tuoi utenti/agenti.

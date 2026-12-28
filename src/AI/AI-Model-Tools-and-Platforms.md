@@ -1,4 +1,4 @@
-# <span class="translation-source-anchor" id="ai-model-tools-and-platforms"></span>Strumenti e piattaforme per modelli di IA
+# <span class="translation-source-anchor" id="strumenti-e-piattaforme-per-modelli-di-ai"></span><span class="translation-source-anchor" id="ai-model-tools-and-platforms"></span>Strumenti e piattaforme per modelli di IA
 
 {{#include ../banners/hacktricks-training.md}}
 
@@ -12,7 +12,7 @@ Hugging Face Transformers è una libreria open source per caricare, addestrare e
 
 LangChain è un framework per creare applicazioni e agenti basati su modelli, con funzionalità per la costruzione di prompt, la gestione della cronologia e dello stato delle conversazioni, strumenti, recupero delle informazioni e integrazioni con modelli, API e database.<sup>[[2]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="test-langchain-serialized-object-revival"></span>Verificare il ripristino degli oggetti serializzati di LangChain
+#### <span class="translation-source-anchor" id="verificare-la-ricostruzione-di-oggetti-serializzati-in-langchain"></span><span class="translation-source-anchor" id="test-langchain-serialized-object-revival"></span>Verificare il ripristino degli oggetti serializzati di LangChain
 
 Quando un'applicazione accetta input utente o output del modello **strutturati**, verifica se i dizionari annidati sopravvivono in `metadata`, `additional_kwargs`, `response_metadata`, nella cronologia delle chat salvata o in uno stream di esecuzione. LangChain usa dizionari contrassegnati con `lc` come oggetti serializzati. Nei cicli vulnerabili `dumps()`/`dumpd()` → `load()`/`loads()`, un dizionario controllato dall'attaccante poteva essere ripristinato come oggetto del framework anziché rimanere semplice dato. Anche caricare direttamente un manifesto non attendibile è pericoloso; un semplice input testuale che non viene mai interpretato come dizionario non soddisfa questo prerequisito.<sup>[[10]](#references)[[11]](#references)</sup>
 
@@ -37,7 +37,7 @@ LitServe è un framework di serving dei modelli di Lightning AI per esporre API 
 
 Axolotl è un framework open source per il post-training e il fine-tuning, gestito tramite configurazione YAML. Supporta tecniche come il fine-tuning completo, LoRA/QLoRA, l’ottimizzazione delle preferenze e l’addestramento multi-GPU; non è di per sé una piattaforma di deployment cloud.<sup>[[5]](#references)</sup>
 
-## <span class="translation-source-anchor" id="try-models-online"></span>Provare i modelli online
+## <span class="translation-source-anchor" id="prova-i-modelli-online"></span><span class="translation-source-anchor" id="try-models-online"></span>Provare i modelli online
 
 ### [**Hugging Face**](https://huggingface.co/)
 
@@ -48,7 +48,7 @@ L’Hub offre diverse sezioni pertinenti:<sup>[[6]](#references)</sup>
 * **Dataset:** Una **raccolta completa di dataset** utilizzati per addestrare e valutare i modelli. Facilita l'accesso a diverse fonti di dati, consentendo agli utenti di trovare e utilizzare i dati per i propri progetti specifici di machine learning.
 * **Spaces:** Una piattaforma per ospitare e condividere **applicazioni interattive di machine learning** e demo. Consente agli sviluppatori di **presentare** i propri modelli in azione, creare interfacce intuitive e collaborare con altri condividendo demo interattive.
 
-#### <span class="translation-source-anchor" id="inspect-public-space-runtime-logs"></span>Esamina i log pubblici del runtime di Space
+#### <span class="translation-source-anchor" id="esamina-i-log-di-runtime-pubblici-di-space"></span><span class="translation-source-anchor" id="inspect-public-space-runtime-logs"></span>Esamina i log pubblici del runtime di Space
 
 Il codice del repository di uno Space pubblico può rivelare quali input e variabili di ambiente registra la sua app. In una valutazione autorizzata, esamina il flusso dei log di **esecuzione** come superficie separata dall'interfaccia utente dell'app. Hugging Face documenta l’endpoint SSE dei log degli Space; la ricerca ha rilevato che i log pubblici degli Space potevano essere letti da altri utenti di Hub e talvolta contenevano chiavi API, prompt degli utenti o un token di accesso Dev Mode registrato nell’URL di una richiesta. Un token in un log è rilevante solo se la modalità privilegiata corrispondente rimane abilitata e il token è ancora valido.<sup>[[13]](#references)[[14]](#references)</sup>
 
@@ -75,7 +75,7 @@ Usa un token per il tuo account Hub autorizzato; questa **non** è una richiesta
 * **Modelli:** Un archivio di modelli di machine learning forniti dalla community, che gli utenti possono esplorare e provare, e integrare nelle proprie applicazioni con il minimo sforzo.
 * **Accesso API:** API per richiamare modelli dalle applicazioni senza gestire l'infrastruttura di inferenza sottostante.
 
-## <span class="translation-source-anchor" id="self-hosted-inference-hardening"></span>Rafforzamento dell'inferenza ospitata autonomamente
+## <span class="translation-source-anchor" id="attaccare-servizi-ai-self-hosted-esposti"></span><span class="translation-source-anchor" id="self-hosted-inference-hardening"></span>Rafforzamento dell'inferenza ospitata autonomamente
 
 Per distribuire un server di modelli on-premise, consulta [l'irrigidimento dell'inferenza LLM self-hosted](AI-Self-Hosted-LLM-Inference-Hardening.md) per le allowlist degli endpoint, i container con socket UNIX rootless, le autorizzazioni per i dispositivi GPU e il confinamento LSM.
 
