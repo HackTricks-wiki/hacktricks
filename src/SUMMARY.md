@@ -10,6 +10,7 @@
 # 🤩 Γενικές μεθοδολογίες και πόροι
 
 - [Μεθοδολογία δοκιμών διείσδυσης](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Μοντελοποίηση Απειλών](generic-methodologies-and-resources/threat-modeling.md)
 - [Εργαλεία συλλογής μετά την εκμετάλλευση](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Εργαλεία και πόροι τρίτων](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Ανασκόπηση πηγαίου κώδικα / Εργαλεία SAST](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Βασικές αρχές της Python](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE Messenger Πλευρικά κανάλια χρονισμού αποδεικτικών παράδοσης](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp Πλευρικό κανάλι αναπλήρωσης πακέτου Prekey](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Μοντελοποίηση Απειλών](generic-methodologies-and-resources/threat-modeling.md)
 - [Διαφυγή από το Sandbox της Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Ψηφιακή εγκληματολογία
@@ -1166,6 +1166,7 @@
   - [Προετοιμασία δεδομένων μοντέλων ΤΝ](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Εργαλεία και πλατφόρμες μοντέλων ΤΝ](AI/AI-Model-Tools-and-Platforms.md)
   - [Εκτεθειμένες υπηρεσίες ΤΝ με αυτοφιλοξενία](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Θωράκιση της συναγωγής συμπερασμάτων LLM σε αυτοφιλοξενούμενο περιβάλλον](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE σε μοντέλα ΤΝ](AI/AI-Models-RCE.md)
     - [Αποσειριοποίηση μοντέλου Keras για RCE και αναζήτηση gadget](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Παράκαμψη KYC με χρήση ΤΝ](AI/KYC-Bypass-Using-AI.md)
