@@ -10,6 +10,7 @@
 # 🤩 Ogólne metodyki i zasoby
 
 - [Metodyka testów penetracyjnych](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Modelowanie zagrożeń](generic-methodologies-and-resources/threat-modeling.md)
 - [Narzędzia do zbierania danych po eksploatacji](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Narzędzia i zasoby innych firm](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Narzędzia do przeglądu kodu źródłowego / SAST](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Podstawy języka Python](generic-methodologies-and-resources/python/basic-python.md)
 - [Boczne kanały czasowe potwierdzeń dostarczenia w komunikatorze E2EE](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [Kanał boczny uzupełniania pakietu kluczy wstępnych WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Modelowanie zagrożeń](generic-methodologies-and-resources/threat-modeling.md)
 - [Ucieczka z piaskownicy Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Informatyka śledcza
@@ -1166,6 +1166,7 @@
   - [Przygotowanie danych dla modeli AI](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Narzędzia i platformy dla modeli AI](AI/AI-Model-Tools-and-Platforms.md)
   - [Ujawnione samodzielnie hostowane usługi AI](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Wzmacnianie zabezpieczeń inferencji samodzielnie hostowanego LLM-a.](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE w modelach AI](AI/AI-Models-RCE.md)
     - [Deserializacja modeli Keras prowadząca do RCE i poszukiwanie gadżetów](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Omijanie weryfikacji KYC za pomocą AI](AI/KYC-Bypass-Using-AI.md)

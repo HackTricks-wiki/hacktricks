@@ -75,6 +75,10 @@ Użyj tokenu swojego autoryzowanego konta Hub; **nie** chodzi tu o sekret właś
 * **Modele:** Repozytorium modeli uczenia maszynowego udostępnianych przez społeczność, które użytkownicy mogą przeglądać, testować i z łatwością integrować ze swoimi aplikacjami.
 * **Dostęp przez API:** Interfejsy API umożliwiające wywoływanie modeli z aplikacji bez konieczności obsługi infrastruktury wnioskowania.
 
+## <span class="translation-source-anchor" id="self-hosted-inference-hardening"></span>Zabezpieczanie samodzielnie hostowanego wnioskowania
+
+Informacje o wdrażaniu lokalnego serwera modeli znajdziesz w artykule [Zabezpieczanie samodzielnie hostowanego wnioskowania LLM](AI-Self-Hosted-LLM-Inference-Hardening.md), który omawia listy dozwolonych punktów końcowych, kontenery z gniazdami UNIX działające bez uprawnień roota, uprawnienia do urządzeń GPU oraz ograniczenia LSM.
+
 ## <span class="translation-source-anchor" id="attacking-exposed-self-hosted-ai-services"></span>Atakowanie odsłoniętych, samodzielnie hostowanych usług AI
 
 Aby znaleźć informacje o odciskach palców i testowaniu typu black box samodzielnie hostowanych środowisk uruchomieniowych modeli, kreatorów agentów, interfejsów demonstracyjnych ML, klastrów obliczeniowych i baz danych wektorowych, sprawdź [Odsłonięte, samodzielnie hostowane usługi AI](AI-Exposed-Self-Hosted-AI-Services.md).

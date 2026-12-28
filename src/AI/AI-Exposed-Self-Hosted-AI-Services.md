@@ -9,7 +9,7 @@ Zespoły tworzące funkcje AI często uruchamiają własne środowiska wykonawcz
 - Ujawnienie sekretów ze środowiska procesu (kluczy dostawców LLM, poświadczeń chmurowych).
 - Wykonanie kodu, ponieważ niektóre z tych interfejsów API uruchamiają kod **w ramach swojej funkcjonalności**.
 
-Na tej stronie opisano, jak znaleźć te usługi i co sprawdzać w każdym typie API. Informacje o zabezpieczaniu samodzielnie hostowanego serwera wnioskowania i wycieku z llama.cpp `/slots` znajdziesz w [ramach oceny ryzyka AI](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Informacje o złośliwych plikach modeli znajdziesz w [RCE w modelach AI](AI-Models-RCE.md).
+Ta strona opisuje, jak znaleźć te usługi i co testować w każdym typie API. Informacje o zabezpieczaniu samodzielnie hostowanego serwera wnioskowania i wycieku `/slots` w llama.cpp znajdziesz w artykule [zabezpieczanie samodzielnie hostowanego wnioskowania LLM](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Informacje o złośliwych plikach modeli znajdziesz w artykule [RCE w modelach AI](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Identyfikacja
 
