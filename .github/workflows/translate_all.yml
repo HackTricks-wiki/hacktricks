@@ -149,8 +149,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: f17a086abea82cb996b69a057feb359886f8ec62
-  SEGMENT_CANARY_REF: f17a086abea82cb996b69a057feb359886f8ec62
+  SHARED_TRANSLATOR_REF: c29b01c576f62a7b9839defe5d4188be839a7ff1
+  SEGMENT_CANARY_REF: c29b01c576f62a7b9839defe5d4188be839a7ff1
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -221,7 +221,8 @@ jobs:
           cp scripts/translation_matrix.py scripts/seo_postprocess.py "$workdir/"
           python -m unittest discover -s "$workdir" -p 'test_translat*.py'
           PYTHONPATH="$workdir" python -m unittest test_segment_translator.SegmentTranslatorTests.test_legacy_microsoft_net_command_citation \
-            test_segment_translator.InsistedUnchangedCopyTests
+            test_segment_translator.InsistedUnchangedCopyTests \
+            test_segment_translator.WaveRejectShapeTests
           PYTHONPATH="$workdir" python "$workdir/check_translation_source.py"
           python -m unittest discover -s scripts -p 'test_translation_*.py'
           python scripts/translation_matrix.py --check-menu theme/index.hbs
