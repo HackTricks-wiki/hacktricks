@@ -11,6 +11,7 @@
 - Toa **taarifa** na utafute **programu hasidi** ndani ya pcap katika [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Tafuta **shughuli hasidi** ukitumia [**www.virustotal.com**](https://www.virustotal.com) na [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Uchambuzi kamili wa pcap kupitia kivinjari katika** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Uchambuzi kamili wa pcap/PCAPNG kutoka kwenye kivinjari kwa uchanganuzi wa ndani** katika [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Toa Maelezo
 
