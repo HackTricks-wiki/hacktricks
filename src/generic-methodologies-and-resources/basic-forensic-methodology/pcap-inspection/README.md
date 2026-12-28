@@ -11,6 +11,7 @@
 - Extrayez des **informations** et recherchez des **logiciels malveillants** dans un fichier pcap avec [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Recherchez une **activité malveillante** avec [**www.virustotal.com**](https://www.virustotal.com) et [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Analyse complète d’un fichier PCAP depuis le navigateur dans** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Analyse complète de pcap/PCAPNG depuis le navigateur avec analyse locale** dans [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Extraire des informations
 
@@ -154,7 +155,7 @@ usb-keystrokes.md
 - [1] [Guide de l’utilisateur de Wireshark : ouvrir des fichiers de capture](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - service en ligne de réparation des fichiers pcap / pcapng](https://f00l.de/hacking/pcapfix.php)
 - [3] [Présentation de l’API VirusTotal v3](https://docs.virustotal.com/reference/overview)
-- [4] [Hybrid Analysis](https://www.hybrid-analysis.com/)
+- [4] [Analyse hybride](https://www.hybrid-analysis.com/)
 - [5] [Analyseur PCAP A-Packets](https://apackets.com/)
 - [6] [Xplico - À propos](https://www.xplico.org/about)
 - [7] [NetworkMiner](https://www.netresec.com/?page=NetworkMiner)
