@@ -9,7 +9,7 @@ I team che sviluppano funzionalità di IA spesso gestiscono i propri runner di m
 - Furto di segreti dall'ambiente del processo (chiavi dei provider LLM, credenziali cloud).
 - Esecuzione di codice, perché alcune di queste API eseguono codice **come funzionalità**.
 
-Questa pagina spiega come individuare questi servizi e cosa verificare per ogni tipo di API. Per rafforzare la sicurezza di un server di inferenza self-hosted e per la fuga di dati tramite `/slots` di llama.cpp, consulta [Framework di rischio per l'IA](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Per i file di modelli malevoli, consulta [Esecuzione di codice remoto tramite modelli IA](AI-Models-RCE.md).
+Questa pagina descrive come trovare questi servizi e cosa testare per ciascun tipo di API. Per proteggere un server di inferenza self-hosted e prevenire la fuga di dati da llama.cpp `/slots`, consulta [protezione dell'inferenza LLM self-hosted](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Per i file di modelli malevoli, consulta [RCE nei modelli IA](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Identificazione
 
