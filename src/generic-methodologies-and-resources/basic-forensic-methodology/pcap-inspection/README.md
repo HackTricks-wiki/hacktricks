@@ -11,6 +11,7 @@
 - Trích xuất **thông tin** và tìm kiếm **phần mềm độc hại** bên trong tệp pcap trên [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Tìm kiếm **hoạt động độc hại** bằng [**www.virustotal.com**](https://www.virustotal.com) và [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Phân tích toàn diện tệp pcap ngay trên trình duyệt bằng** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Phân tích pcap/PCAPNG đầy đủ ngay trên trình duyệt bằng cách phân tích cục bộ** trong [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Trích xuất thông tin
 
@@ -154,7 +155,7 @@ usb-keystrokes.md
 - [1] [Hướng dẫn sử dụng Wireshark: Mở tệp bản ghi](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection.html)
 - [2] [pcapfix - dịch vụ sửa chữa pcap / pcapng trực tuyến](https://f00l.de/hacking/pcapfix.php)
 - [3] [Tổng quan về VirusTotal API v3](https://docs.virustotal.com/reference/overview)
-- [4] [Hybrid Analysis](https://www.hybrid-analysis.com/)
+- [4] [Phân tích lai](https://www.hybrid-analysis.com/)
 - [5] [Trình phân tích PCAP A-Packets](https://apackets.com/)
 - [6] [Xplico - Giới thiệu](https://www.xplico.org/about)
 - [7] [NetworkMiner](https://www.netresec.com/?page=NetworkMiner)

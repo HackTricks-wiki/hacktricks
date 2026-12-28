@@ -96,7 +96,7 @@ Bạn có thể dùng lệnh grep này để kiểm tra phiên bản sudo có d�
 sudo -V | grep "Sudo ver" | grep "1\.[01234567]\.[0-9]\+\|1\.8\.1[0-9]\*\|1\.8\.2[01234567]"
 ```
 
-### Sudo < 1.9.17p1
+### <span class="translation-source-anchor" id="sudo--1917p1"></span>Sudo phiên bản thấp hơn 1.9.17p1
 
 Sudo bản thượng nguồn từ **1.9.14 đến 1.9.17** cho phép người dùng cục bộ không có đặc quyền nâng quyền lên root thông qua tùy chọn `--chroot` khi sudo tải `/etc/nsswitch.conf` từ một thư mục do người dùng kiểm soát; bản thượng nguồn đã khắc phục lỗi này trong **1.9.17p1**. Kiểm tra mọi tệp nhị phân sudo có bit setuid của root trong các đường dẫn liên quan, vì `sudo -V` chỉ báo cáo tệp nhị phân được chọn theo `PATH`. Các gói của bản phân phối có thể chuyển ngược bản sửa lỗi mà không thay đổi chuỗi phiên bản thượng nguồn, vì vậy hãy kiểm tra cả trạng thái của gói từ nhà cung cấp. Xem [thông báo của người bảo trì sudo](https://www.openwall.com/lists/oss-security/2025/06/30/3).<sup>[[28]](#references)[[29]](#references)</sup>
 
@@ -129,7 +129,7 @@ sudo -h devbox -i
 
 Nếu quá trình phân giải tên đã chọn bị treo, hãy xác minh cách tên đó được phân giải trên máy chủ. Việc chỉ thấy tên trong nhật ký hoặc tệp cấu hình không có nghĩa là tên đó có thể phân giải được; thông thường, cần có quyền ghi đặc quyền để thay đổi `/etc/hosts`.
 
-#### sudo < v1.8.28
+#### <span class="translation-source-anchor" id="sudo--v1828"></span>sudo phiên bản thấp hơn v1.8.28
 
 Lỗi [bỏ qua UID Runas ở bản thượng nguồn](https://ubuntu.com/security/CVE-2019-14287) này đòi hỏi một quy tắc sudo có hiệu lực cho phép chạy lệnh với tư cách người dùng `ALL` nhưng loại trừ root, chẳng hạn như `(ALL, !root) /bin/bash`. Người gọi cũng phải được phép sử dụng quy tắc đó, bao gồm mọi yêu cầu xác thực. Kiểm tra thông báo của gói đã cài đặt: các nhà cung cấp đã chuyển ngược bản sửa lỗi vào những bản phát hành có phiên bản thượng nguồn hiển thị vẫn thấp hơn 1.8.28. Chỉ riêng quy tắc `!root` hoặc phiên bản cũ không xác nhận rằng hệ thống bị ảnh hưởng. Không thử chạy lệnh đặc quyền trong quá trình liệt kê thụ động.
 
@@ -1545,6 +1545,7 @@ Lưu thành **/tmp/pe.c**
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");
