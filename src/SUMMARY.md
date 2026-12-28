@@ -10,6 +10,7 @@
 # 🤩 Metodologías y recursos generales
 
 - [Metodología de pruebas de penetración](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Modelado de amenazas](generic-methodologies-and-resources/threat-modeling.md)
 - [Herramientas de recopilación de datos tras la explotación](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Herramientas y recursos de terceros](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Herramientas de revisión de código fuente / análisis estático de seguridad (SAST)](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Fundamentos de Python](generic-methodologies-and-resources/python/basic-python.md)
 - [Canales laterales de temporización de los recibos de entrega de mensajería E2EE](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [Canal lateral de recarga del paquete de preclaves de WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Modelado de amenazas](generic-methodologies-and-resources/threat-modeling.md)
 - [Escape del entorno aislado de Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Análisis forense digital
@@ -1166,6 +1166,7 @@
   - [Preparación de datos para modelos de IA](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Herramientas y plataformas para modelos de IA](AI/AI-Model-Tools-and-Platforms.md)
   - [Servicios de IA autoalojados expuestos](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Endurecimiento de la inferencia de LLM autohospedados](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE en modelos de IA](AI/AI-Models-RCE.md)
     - [Deserialización de modelos de Keras que permite RCE y búsqueda de gadgets](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Omisión de KYC mediante IA](AI/KYC-Bypass-Using-AI.md)
