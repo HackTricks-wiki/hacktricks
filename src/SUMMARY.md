@@ -10,6 +10,7 @@
 # 🤩 Загальні методології та ресурси
 
 - [Методологія пентестингу](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Моделювання загроз](generic-methodologies-and-resources/threat-modeling.md)
 - [Інструменти для збору даних після експлуатації](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Сторонні інструменти та ресурси](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Рецензування вихідного коду / Інструменти SAST](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Основи Python](generic-methodologies-and-resources/python/basic-python.md)
 - [Часові побічні канали квитанцій про доставлення в E2EE-месенджері](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [Побічний канал поповнення пакета попередніх ключів WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Моделювання загроз](generic-methodologies-and-resources/threat-modeling.md)
 - [Вихід із пісочниці Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Цифрова криміналістика
@@ -1166,6 +1166,7 @@
   - [Підготовка даних для моделей ШІ](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Інструменти та платформи для моделей ШІ](AI/AI-Model-Tools-and-Platforms.md)
   - [Відкриті для зовнішнього доступу самостійно розміщені служби ШІ](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Посилення захищеності інференсу LLM із власним розміщенням](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE у моделях ШІ](AI/AI-Models-RCE.md)
     - [Keras: RCE через десеріалізацію моделі та пошук гаджетів](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Обхід KYC за допомогою ШІ](AI/KYC-Bypass-Using-AI.md)
