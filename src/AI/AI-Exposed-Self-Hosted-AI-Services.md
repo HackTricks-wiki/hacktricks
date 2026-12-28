@@ -9,7 +9,7 @@ Các nhóm xây dựng tính năng AI thường tự vận hành trình chạy m
 - Rò rỉ thông tin bí mật từ môi trường tiến trình (khóa của nhà cung cấp LLM, thông tin xác thực đám mây).
 - Thực thi mã, vì một số API này chạy mã **như một tính năng**.
 
-Trang này mô tả cách tìm các dịch vụ này và những gì cần kiểm tra trên từng loại API. Để tăng cường bảo mật cho máy chủ suy luận tự lưu trữ và xử lý vụ rò rỉ `/slots` của llama.cpp, hãy xem [Khung rủi ro AI](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening). Để tìm hiểu về các tệp mô hình độc hại, hãy xem [Thực thi mã từ xa qua mô hình AI](AI-Models-RCE.md).
+Trang này mô tả cách tìm các dịch vụ này và những gì cần kiểm tra trên từng loại API. Để tăng cường bảo mật cho máy chủ suy luận tự lưu trữ và xử lý lỗ hổng rò rỉ `/slots` của llama.cpp, hãy xem [tăng cường bảo mật cho suy luận LLM tự lưu trữ](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Để biết về các tệp mô hình độc hại, hãy xem [Thực thi mã từ xa (RCE) trong mô hình AI](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Nhận diện dấu vân tay
 

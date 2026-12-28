@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="chạy-và-huấn-luyện-mô-hình-cục-bộ"></span><span class="translation-source-anchor" id="run--train-models-locally"></span>Chạy và huấn luyện mô hình trên máy cục bộ
+## <span class="translation-source-anchor" id="run--train-models-locally"></span>Chạy và huấn luyện mô hình trên máy cục bộ
 
 ### <span class="translation-source-anchor" id="hugging-face-transformers"></span>[**Thư viện Transformers của Hugging Face**](https://github.com/huggingface/transformers)
 
@@ -12,7 +12,7 @@ Hugging Face Transformers là thư viện mã nguồn mở để tải, huấn l
 
 LangChain là một framework để xây dựng các ứng dụng và tác nhân dựa trên mô hình, với khả năng tạo prompt, quản lý lịch sử/trạng thái hội thoại, tích hợp công cụ, truy xuất, mô hình, API và cơ sở dữ liệu.<sup>[[2]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="kiểm-tra-việc-phục-hồi-đối-tượng-đã-tuần-tự-hóa-của-langchain"></span><span class="translation-source-anchor" id="test-langchain-serialized-object-revival"></span>Kiểm thử khả năng khôi phục đối tượng đã tuần tự hóa của LangChain
+#### <span class="translation-source-anchor" id="test-langchain-serialized-object-revival"></span>Kiểm thử khả năng khôi phục đối tượng đã tuần tự hóa của LangChain
 
 Khi ứng dụng chấp nhận đầu vào hoặc đầu ra của mô hình **có cấu trúc** , hãy kiểm tra xem các từ điển lồng nhau có được giữ nguyên trong `metadata`, `additional_kwargs`, `response_metadata`, lịch sử trò chuyện đã lưu hay luồng thực thi hay không. LangChain dùng các từ điển được gắn thẻ `lc` làm đối tượng đã tuần tự hóa. Trong các vòng chuyển đổi `dumps()`/`dumpd()` → `load()`/`loads()` bị ảnh hưởng, một từ điển do kẻ tấn công kiểm soát có thể được khôi phục thành đối tượng framework thay vì vẫn là dữ liệu. Tải trực tiếp một manifest không đáng tin cậy cũng nguy hiểm; đầu vào dạng chuỗi thuần không bao giờ được phân tích thành từ điển thì không đáp ứng điều kiện tiên quyết này.<sup>[[10]](#references)[[11]](#references)</sup>
 
@@ -37,7 +37,7 @@ LitServe là framework phục vụ mô hình của Lightning AI, giúp cung cấ
 
 Axolotl là framework mã nguồn mở cho hậu huấn luyện và tinh chỉnh, được điều khiển bằng cấu hình YAML. Framework hỗ trợ các kỹ thuật như tinh chỉnh toàn phần, LoRA/QLoRA, tối ưu hóa theo sở thích và huấn luyện đa GPU; bản thân nó không phải là nền tảng triển khai đám mây.<sup>[[5]](#references)</sup>
 
-## <span class="translation-source-anchor" id="dùng-thử-model-trực-tuyến"></span><span class="translation-source-anchor" id="try-models-online"></span>Dùng thử mô hình trực tuyến
+## <span class="translation-source-anchor" id="try-models-online"></span>Dùng thử mô hình trực tuyến
 
 ### [**Hugging Face**](https://huggingface.co/)
 
@@ -48,7 +48,7 @@ Hub cung cấp một số mục liên quan:<sup>[[6]](#references)</sup>
 * **Bộ dữ liệu:** **Bộ sưu tập toàn diện các bộ dữ liệu** được dùng để huấn luyện và đánh giá mô hình. Kho này giúp dễ dàng truy cập nhiều nguồn dữ liệu đa dạng, cho phép người dùng tìm và sử dụng dữ liệu cho các dự án học máy cụ thể của họ.
 * **Spaces:** Nền tảng lưu trữ và chia sẻ **các ứng dụng học máy tương tác** cùng bản demo. Nền tảng này cho phép nhà phát triển **giới thiệu** mô hình đang hoạt động, tạo giao diện thân thiện với người dùng và cộng tác với người khác bằng cách chia sẻ bản demo trực tiếp.
 
-#### <span class="translation-source-anchor" id="kiểm-tra-log-runtime-của-space-công-khai"></span><span class="translation-source-anchor" id="inspect-public-space-runtime-logs"></span>Kiểm tra nhật ký thời gian chạy của Space công khai
+#### <span class="translation-source-anchor" id="inspect-public-space-runtime-logs"></span>Kiểm tra nhật ký thời gian chạy của Space công khai
 
 Mã trong kho lưu trữ của một Space công khai có thể cho biết những đầu vào và biến môi trường nào được ứng dụng ghi vào nhật ký. Trong một cuộc đánh giá được ủy quyền, hãy kiểm tra luồng nhật ký **run** của Space như một bề mặt riêng biệt với giao diện ứng dụng. Hugging Face có tài liệu về điểm cuối SSE của nhật ký Space; nghiên cứu cho thấy người dùng Hub khác có thể đọc nhật ký của Space công khai, và đôi khi nhật ký chứa khóa API, lời nhắc của người dùng hoặc mã thông báo truy cập Dev Mode được ghi lại trong URL yêu cầu. Mã thông báo trong nhật ký chỉ đáng lưu ý nếu chế độ đặc quyền tương ứng vẫn được bật và mã thông báo vẫn còn hiệu lực.<sup>[[13]](#references)[[14]](#references)</sup>
 
@@ -75,7 +75,11 @@ Hãy dùng mã thông báo của tài khoản Hub mà bạn được phép sử 
 * **Mô hình:** Kho lưu trữ các mô hình học máy do cộng đồng đóng góp, cho phép người dùng duyệt, dùng thử và tích hợp mô hình vào ứng dụng với ít công sức nhất.
 * **Truy cập API:** API cho phép gọi mô hình từ ứng dụng mà không cần vận hành hạ tầng suy luận bên dưới.
 
-## <span class="translation-source-anchor" id="tấn-công-các-dịch-vụ-ai-tự-host-bị-lộ"></span><span class="translation-source-anchor" id="attacking-exposed-self-hosted-ai-services"></span>Tấn công các dịch vụ AI tự lưu trữ bị lộ
+## <span class="translation-source-anchor" id="self-hosted-inference-hardening"></span>Tăng cường bảo mật cho suy luận tự lưu trữ
+
+Để triển khai máy chủ mô hình tại chỗ, hãy xem [hướng dẫn tăng cường bảo mật cho suy luận LLM tự lưu trữ](AI-Self-Hosted-LLM-Inference-Hardening.md) để biết về danh sách cho phép endpoint, container dùng socket UNIX không cần quyền root, quyền truy cập thiết bị GPU và cơ chế cô lập LSM.
+
+## <span class="translation-source-anchor" id="attacking-exposed-self-hosted-ai-services"></span>Tấn công các dịch vụ AI tự lưu trữ bị lộ
 
 Để nhận diện dấu vân tay và kiểm thử hộp đen các trình chạy mô hình tự lưu trữ, công cụ xây dựng tác tử, giao diện demo ML, cụm máy tính và cơ sở dữ liệu vectơ, hãy xem [Các dịch vụ AI tự lưu trữ bị lộ](AI-Exposed-Self-Hosted-AI-Services.md).
 

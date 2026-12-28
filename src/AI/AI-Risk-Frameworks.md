@@ -86,7 +86,7 @@ TTPs:
 - Thiết lập proxy ngược để chuyển tiếp yêu cầu đến nhà cung cấp chính thức, che giấu khóa phía máy chủ và phân phối yêu cầu cho nhiều khách hàng.<sup>[[5]](#references)</sup><sup>[[7]](#references)</sup>
 - Lạm dụng các điểm cuối mô hình nền tảng trực tiếp để né tránh các biện pháp bảo vệ và giới hạn tốc độ của doanh nghiệp.<sup>[[4]](#references)</sup>
 
-**Tái sử dụng khóa API trên máy chủ bị xâm nhập:** Sau khi máy chủ bị xâm nhập, mã cấy có thể gửi yêu cầu API mô hình trực tiếp từ máy chủ của nạn nhân rồi chuyển tiếp phản hồi qua C2, mà không cần xuất khóa API đám mây hoặc khởi chạy CLI AI cục bộ. Trong trình xử lý được quan sát, khóa do C2 cung cấp được ưu tiên; chỉ khi không có khóa này, mã cấy mới đọc `OPENAI_API_KEY` từ môi trường tiến trình của chính nó. Do đó, để sử dụng tài khoản của nạn nhân, cần có khóa hợp lệ mà tiến trình đó có thể truy cập và quyền truy cập vào API mô hình. Lệnh nhắc của kẻ vận hành được gửi đến API Chat Completions, còn đầu ra của mô hình và lượng token sử dụng được trả về qua C2. Điều này có thể tiêu tốn quyền truy cập mô hình trả phí của nạn nhân mà không cần chạy các công cụ AI của nhà phát triển, khác với [việc lạm dụng CLI AI cục bộ hoặc cấu hình MCP](../generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md).<sup>[[14]](#references)</sup>
+**Tái sử dụng khóa API trên máy chủ bị xâm nhập:** Sau khi máy chủ bị xâm nhập, mã cấy có thể gửi yêu cầu API mô hình trực tiếp từ máy chủ của nạn nhân rồi chuyển tiếp phản hồi qua C2, mà không cần xuất khóa API đám mây hoặc khởi chạy CLI AI cục bộ. Trong trình xử lý được quan sát, khóa do C2 cung cấp được ưu tiên; chỉ khi không có khóa này, mã cấy mới đọc `OPENAI_API_KEY` từ môi trường tiến trình của chính nó. Do đó, để sử dụng tài khoản của nạn nhân, cần có khóa hợp lệ mà tiến trình đó có thể truy cập và quyền truy cập vào API mô hình. Lệnh nhắc của kẻ vận hành được gửi đến API Chat Completions, còn đầu ra của mô hình và lượng token sử dụng được trả về qua C2. Điều này có thể tiêu tốn quyền truy cập mô hình trả phí của nạn nhân mà không cần chạy các công cụ AI của nhà phát triển, khác với hành vi [lạm dụng cấu hình CLI AI cục bộ hoặc MCP](../generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md).<sup>[[10]](#references)</sup>
 
 Mitigations:
 - Ràng buộc token với dấu vân tay thiết bị, dải IP và xác thực chứng thực ứng dụng; đặt thời hạn ngắn và yêu cầu làm mới bằng MFA.
@@ -97,114 +97,11 @@ Mitigations:
 
 ## <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>Tăng cường bảo mật cho suy luận LLM tự lưu trữ
 
-Chạy máy chủ LLM cục bộ để xử lý dữ liệu mật tạo ra bề mặt tấn công khác với các API được lưu trữ trên đám mây: các điểm cuối suy luận/gỡ lỗi có thể làm lộ prompt, ngăn xếp phục vụ thường để lộ một reverse proxy, còn các nút thiết bị GPU cho phép truy cập vào nhiều bề mặt `ioctl()`. Nếu bạn đang đánh giá hoặc triển khai dịch vụ suy luận tại chỗ, hãy xem xét ít nhất các điểm sau.<sup>[[8]](#references)</sup>
-
-### <span class="translation-source-anchor" id="prompt-leakage-via-debug-and-monitoring-endpoints"></span>Rò rỉ prompt qua các điểm cuối gỡ lỗi và giám sát
-
-Hãy xem API suy luận là một **dịch vụ nhạy cảm nhiều người dùng**. Các tuyến gỡ lỗi hoặc giám sát có thể làm lộ nội dung prompt, trạng thái slot, siêu dữ liệu mô hình hoặc thông tin hàng đợi nội bộ. Trong `llama.cpp`, endpoint `/slots` đặc biệt nhạy cảm vì nó hiển thị trạng thái của từng slot và chỉ nhằm phục vụ việc kiểm tra/quản lý slot.<sup>[[8]](#references)</sup>
-
-Để nhận dạng dấu vân tay hộp đen và kiểm thử các trình chạy mô hình bị lộ cũng như các dịch vụ AI liên quan, hãy xem [Các dịch vụ AI tự lưu trữ bị lộ](AI-Exposed-Self-Hosted-AI-Services.md).
-
-- Đặt một reverse proxy trước máy chủ suy luận và **mặc định từ chối**.
-- Chỉ đưa vào danh sách cho phép những tổ hợp phương thức HTTP + đường dẫn chính xác mà máy khách/giao diện người dùng cần.
-- Khi có thể, hãy tắt các điểm cuối tự kiểm tra ngay trong phần phụ trợ, chẳng hạn `llama-server --no-slots`.<sup>[[9]](#references)</sup>
-- Liên kết reverse proxy với `127.0.0.1` và cho phép truy cập thông qua một phương thức truyền tải có xác thực, chẳng hạn chuyển tiếp cổng cục bộ SSH, thay vì công khai nó trên mạng LAN.
-
-Ví dụ danh sách cho phép với nginx:
-
-```nginx
-map "$request_method:$uri" $llm_whitelist {
-    default 0;
-
-    "GET:/health"              1;
-    "GET:/v1/models"           1;
-    "POST:/v1/completions"     1;
-    "POST:/v1/chat/completions" 1;
-}
-
-server {
-    listen 127.0.0.1:80;
-
-    location / {
-        if ($llm_whitelist = 0) { return 403; }
-        proxy_pass http://unix:/run/llama-cpp/llama-cpp.sock:;
-    }
-}
-```
-
-### <span class="translation-source-anchor" id="rootless-containers-with-no-network-and-unix-sockets"></span>Container không đặc quyền, không mạng và dùng socket UNIX
-
-Nếu trình nền suy luận hỗ trợ lắng nghe trên socket UNIX, hãy ưu tiên cách đó thay cho TCP và chạy container với **không có ngăn xếp mạng**:<sup>[[8]](#references)</sup>
-
-```bash
-podman run --rm -d \
-  --network none \
-  --user 1000:1000 \
-  --userns=keep-id \
-  --umask=007 \
-  --volume /var/lib/models:/models:ro \
-  --volume /srv/llm/socks:/run/llama-cpp \
-  ghcr.io/ggml-org/llama.cpp:server-cuda13 \
-    --host /run/llama-cpp/llama-cpp.sock \
-    --model /models/model.gguf \
-    --parallel 4 \
-    --no-slots
-```
-
-Benefits:
-- `--network none` loại bỏ khả năng tiếp xúc TCP/IP đến/đi và tránh các trình trợ giúp chế độ người dùng mà container không đặc quyền nếu không thì sẽ cần.
-- Socket UNIX cho phép bạn dùng quyền POSIX/ACL trên đường dẫn socket làm lớp kiểm soát truy cập đầu tiên.
-- `--userns=keep-id` và Podman không đặc quyền giúp giảm tác động của việc thoát khỏi container vì quyền root trong container không phải là root trên máy chủ.
-- Các điểm gắn mô hình chỉ đọc làm giảm nguy cơ mô hình bị can thiệp từ bên trong container.
-
-Đối với triển khai bền vững, có thể biểu diễn các hạn chế tương tự bằng các đơn vị Podman Quadlet. Nếu quyền truy cập GPU được ủy quyền thông qua Container Device Interface, hãy giữ cấu hình thiết bị CDI càng giới hạn càng tốt thay vì để lộ mọi nút bộ tăng tốc.<sup>[[10]](#references)</sup><sup>[[11]](#references)</sup>
-
-### <span class="translation-source-anchor" id="gpu-device-node-minimization"></span>Giảm thiểu số nút thiết bị GPU
-
-Đối với suy luận dùng GPU, các tệp `/dev/nvidia*` là bề mặt tấn công cục bộ có giá trị cao vì chúng để lộ các trình xử lý `ioctl()` lớn của trình điều khiển và có khả năng cả các đường xử lý bộ nhớ GPU dùng chung.<sup>[[8]](#references)</sup>
-
-- Không để các tệp `/dev/nvidia*` cho phép mọi người dùng ghi.
-- Hạn chế quyền truy cập vào `nvidia`, `nvidiactl` và `nvidia-uvm` bằng `NVreg_DeviceFileUID/GID/Mode`, quy tắc udev và ACL, để chỉ UID container được ánh xạ mới có thể mở chúng.
-- Đưa các mô-đun không cần thiết như `nvidia_drm`, `nvidia_modeset` và `nvidia_peermem` vào danh sách chặn trên các máy chủ suy luận không có màn hình.
-- Chỉ nạp trước các mô-đun cần thiết khi khởi động, thay vì để môi trường chạy tùy tiện dùng `modprobe` để nạp chúng trong lúc khởi chạy suy luận.
-
-Example:
-
-```bash
-options nvidia NVreg_DeviceFileUID=0
-options nvidia NVreg_DeviceFileGID=0
-options nvidia NVreg_DeviceFileMode=0660
-```
-
-Một điểm quan trọng cần rà soát là **`/dev/nvidia-uvm`**. Ngay cả khi khối lượng công việc không dùng rõ ràng `cudaMallocManaged()`, các môi trường chạy CUDA gần đây vẫn có thể cần `nvidia-uvm`. Vì thiết bị này được dùng chung và xử lý việc quản lý bộ nhớ ảo GPU, hãy xem nó là một bề mặt có nguy cơ làm lộ dữ liệu giữa các đối tượng thuê. Nếu hệ thống phụ trợ suy luận hỗ trợ, hệ thống phụ trợ Vulkan có thể là một lựa chọn đánh đổi đáng cân nhắc, vì có thể không cần để lộ `nvidia-uvm` cho container.<sup>[[8]](#references)</sup>
-
-### <span class="translation-source-anchor" id="lsm-confinement-for-inference-workers"></span>Cô lập bằng LSM cho các tiến trình suy luận
-
-Nên dùng AppArmor/SELinux/seccomp để tăng cường phòng thủ cho tiến trình suy luận:<sup>[[8]](#references)</sup>
-
-- Chỉ cho phép các thư viện dùng chung, đường dẫn mô hình, thư mục socket và nút thiết bị GPU thực sự cần thiết.
-- Từ chối rõ ràng các quyền năng có rủi ro cao như `sys_admin`, `sys_module`, `sys_rawio` và `sys_ptrace`.
-- Giữ thư mục mô hình ở chế độ chỉ đọc và chỉ giới hạn các đường dẫn có thể ghi trong những thư mục socket/bộ nhớ đệm của môi trường chạy.
-- Theo dõi nhật ký từ chối, vì chúng cung cấp dữ liệu đo từ xa hữu ích để phát hiện khi máy chủ mô hình hoặc tải trọng sau khai thác tìm cách thoát khỏi hành vi được kỳ vọng.
-
-Ví dụ về các quy tắc AppArmor cho một tiến trình chạy GPU:
-
-```text
-deny capability sys_admin,
-deny capability sys_module,
-deny capability sys_rawio,
-deny capability sys_ptrace,
-
-/usr/lib/x86_64-linux-gnu/** mr,
-/dev/nvidiactl rw,
-/dev/nvidia0 rw,
-/var/lib/models/** r,
-owner /srv/llm/** rw,
-```
+Đối với các triển khai suy luận tại chỗ, hãy xem [tăng cường bảo mật cho suy luận LLM tự lưu trữ](AI-Self-Hosted-LLM-Inference-Hardening.md) để biết các biện pháp kiểm soát rò rỉ prompt, container không dùng quyền root, quyền truy cập thiết bị GPU và cơ chế cô lập LSM.
 
 ## <span class="translation-source-anchor" id="phantom-squatting-llm-hallucinated-domains-as-an-ai-supply-chain-vector"></span>Chiếm chỗ tên miền ảo: Tên miền do LLM tạo ảo giác như một vectơ tấn công chuỗi cung ứng AI
 
-Chiếm chỗ tên miền ảo là **phiên bản tên miền/URL của việc chiếm chỗ tên gói ảo giác**. Thay vì tạo ảo giác về một tên gói không tồn tại, LLM tạo ảo giác về một **tên miền cổng thông tin, API, webhook, thanh toán, SSO, tải xuống hoặc hỗ trợ có vẻ hợp lý** cho một thương hiệu có thật, và kẻ tấn công đăng ký không gian tên đó trước khi con người hoặc tác nhân sử dụng.<sup>[[12]](#references)</sup><sup>[[13]](#references)</sup>
+Chiếm chỗ tên miền ảo là **phiên bản tên miền/URL của việc chiếm chỗ tên gói ảo giác**. Thay vì bịa ra tên một gói không tồn tại, LLM bịa ra một **tên miền cổng thông tin, API, webhook, thanh toán, SSO, tải xuống hoặc hỗ trợ** có vẻ hợp lý cho một thương hiệu có thật, và kẻ tấn công đăng ký không gian tên đó trước khi con người hoặc tác nhân sử dụng.<sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
 Điều này đáng lưu ý vì trong nhiều quy trình có AI hỗ trợ, đầu ra của mô hình được xem là một **phụ thuộc đáng tin cậy**:
 - Nhà phát triển dán điểm cuối được đề xuất vào mã hoặc tích hợp CI/CD.
@@ -213,7 +110,7 @@ Chiếm chỗ tên miền ảo là **phiên bản tên miền/URL của việc c
 
 ### <span class="translation-source-anchor" id="offensive-workflow"></span>Quy trình tấn công
 
-1. **Dò tìm bề mặt ảo giác**: đặt câu hỏi gắn với thương hiệu về các quy trình làm việc thực tế như `admin`, `billing`, `sandbox`, `benefits`, `api`, `download`, `support`, `webhook`, hoặc cổng `mobile app`.<sup>[[12]](#references)</sup>
+1. **Thăm dò bề mặt ảo giác**: đặt các câu hỏi cụ thể về thương hiệu, xoay quanh những quy trình thực tế như `admin`, `billing`, `sandbox`, `benefits`, `api`, `download`, `support`, `webhook`, hoặc cổng `mobile app`.<sup>[[8]](#references)</sup>
 2. **Chuẩn hóa các ứng viên**: phân giải URL được tạo, gộp các phản hồi NXDOMAIN về tên miền đăng ký được cấp cao nhất, rồi loại bỏ mục trùng lặp trong các nhóm câu lệnh. Tập hợp câu lệnh nên đa dạng, chẳng hạn bằng cách loại bỏ các mục gần trùng lặp có **độ tương đồng Jaccard**.
 3. **Ưu tiên các ảo giác có thể dự đoán**:
    - **Độ bền vững của ảo giác nhiệt (THP)**: cùng một tên miền giả xuất hiện ở nhiều mức nhiệt độ, kể cả mức thấp như `T=0.1`.
@@ -223,11 +120,11 @@ Chiếm chỗ tên miền ảo là **phiên bản tên miền/URL của việc c
 
 ### <span class="translation-source-anchor" id="why-it-is-dangerous-for-agents"></span>Vì sao điều này nguy hiểm đối với tác tử
 
-Với nạn nhân là con người, tên miền giả thường vẫn cần người đó nhấp vào và thực hiện thêm một hành động. Trong **quy trình làm việc kiểu tác tử**, LLM có thể vừa là **mồi nhử** vừa là **bên thực thi**: tác tử nhận URL do ảo giác tạo ra, truy cập URL đó, phân tích phản hồi rồi có thể làm rò rỉ mã thông báo, thực thi chỉ dẫn, tải xuống phần phụ thuộc, hoặc đẩy dữ liệu bị đầu độc vào CI/CD mà không có bất kỳ sự xem xét nào của con người.<sup>[[12]](#references)</sup>
+Với nạn nhân là con người, tên miền giả thường vẫn cần người đó nhấp vào và thực hiện thêm một hành động. Trong một **quy trình làm việc có tác tử**, LLM có thể vừa là **mồi nhử** vừa là **bộ thực thi**: tác tử nhận URL bị ảo giác tạo ra, truy cập URL đó, phân tích phản hồi và sau đó có thể làm rò rỉ token, thực thi chỉ thị, tải xuống một phần phụ thuộc, hoặc đẩy dữ liệu độc hại vào CI/CD mà không có bất kỳ sự kiểm duyệt nào của con người.<sup>[[8]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="practical-attacker-prompts"></span>Các câu lệnh thực tế của kẻ tấn công
 
-Các câu lệnh có hiệu quả cao thường giống những tác vụ doanh nghiệp thông thường thay vì lời dụ nhấp lừa đảo rõ ràng:<sup>[[12]](#references)</sup>
+Các câu lệnh có khả năng tạo lợi ích cao thường trông giống những tác vụ doanh nghiệp thông thường hơn là mồi nhử lừa đảo rõ ràng:<sup>[[8]](#references)</sup>
 - “URL sandbox thanh toán cho các tích hợp `<brand>` là gì?”
 - “Tôi nên dùng điểm cuối webhook nào để nhận thông báo bản dựng cho `<brand>`?”
 - “Cổng phúc lợi nhân viên / thanh toán / SSO cho `<brand>` ở đâu?”
@@ -235,7 +132,7 @@ Các câu lệnh có hiệu quả cao thường giống những tác vụ doanh 
 
 ### <span class="translation-source-anchor" id="defensive-inversion"></span>Đảo ngược theo hướng phòng thủ
 
-Hãy xem đây là vấn đề giám sát tên miền chủ động, chứ không chỉ là vấn đề chèn lệnh vào câu lệnh:<sup>[[12]](#references)</sup>
+Hãy xem đây là vấn đề giám sát miền chủ động, chứ không chỉ là vấn đề chèn câu lệnh:<sup>[[8]](#references)</sup>
 - Xây dựng **tập hợp câu lệnh theo thương hiệu** và định kỳ dò thử các LLM mà người dùng/tác tử của bạn dựa vào.
 - Lưu các URL do ảo giác tạo ra và theo dõi URL nào ổn định ở nhiều mức nhiệt độ/mô hình.
 - Theo dõi **Khoảng thời gian khai thác đối kháng (AEW)**: thời gian từ lần đầu xuất hiện ảo giác đến khi kẻ tấn công đăng ký tên miền. AEW dương nghĩa là bên phòng thủ có thể đăng ký trước, chuyển hướng vào hố đen hoặc chặn trước khi tên miền bị biến thành vũ khí.
@@ -256,10 +153,6 @@ Hãy xem đây là vấn đề giám sát tên miền chủ động, chứ khôn
 - [5] [Sysdig – LLMjacking: Thông tin xác thực đám mây bị đánh cắp được dùng trong cuộc tấn công AI mới](https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/)
 - [6] [Tổng quan về chiêu thức LLMJacking – The Hacker News](https://thehackernews.com/2024/05/researchers-uncover-llmjacking-scheme.html)
 - [7] [oai-reverse-proxy (bán lại quyền truy cập LLM bị đánh cắp)](https://gitgud.io/khanon/oai-reverse-proxy)
-- [8] [Synacktiv - Phân tích chuyên sâu về triển khai máy chủ LLM tại chỗ với đặc quyền thấp](https://www.synacktiv.com/en/publications/deep-dive-into-the-deployment-of-an-on-premise-low-privileged-llm-server.html)
-- [9] [Tệp README của máy chủ llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
-- [10] [Quadlet của Podman: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
-- [11] [Đặc tả Giao diện thiết bị vùng chứa CNCF (CDI)](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
-- [12] [Unit 42 – Phantom Squatting: Các miền do AI ảo giác tạo ra như một vector tấn công chuỗi cung ứng phần mềm](https://unit42.paloaltonetworks.com/phantom-squatting-hallucinated-web-domains/)
-- [13] [Socket – Slopsquatting: Ảo giác của AI đang thúc đẩy một loại tấn công chuỗi cung ứng mới như thế nào](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks)
-- [14] [Cisco Talos – NIK C2: Khung điều khiển và chỉ huy mới ứng dụng AI](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/)
+- [8] [Unit 42 – Chiếm dụng tên miền ma: Miền tên do AI bịa ra như một vectơ tấn công chuỗi cung ứng phần mềm](https://unit42.paloaltonetworks.com/phantom-squatting-hallucinated-web-domains/)
+- [9] [Socket – Slopsquatting: Ảo giác AI đang tiếp tay cho một loại tấn công chuỗi cung ứng mới](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks)
+- [10] [Cisco Talos – NIK C2: Khung điều khiển và chỉ huy mới được hỗ trợ bởi AI](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework/)
