@@ -10,6 +10,7 @@
 # 🤩 सामान्य कार्यप्रणालियाँ और संसाधन
 
 - [पैठ-परीक्षण की कार्यप्रणाली](generic-methodologies-and-resources/pentesting-methodology.md)
+- [खतरा मॉडलिंग](generic-methodologies-and-resources/threat-modeling.md)
 - [पोस्ट-एक्सप्लॉइटेशन संग्रह उपकरण](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [तृतीय-पक्ष उपकरण और संसाधन](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [स्रोत कोड समीक्षा / SAST उपकरण](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Python की मूल बातें](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE मैसेंजर की डिलीवरी-रसीद समय-संबंधी पार्श्व-चैनल](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp प्रीकी-बंडल पुनःपूर्ति पार्श्व-चैनल](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [खतरा मॉडलिंग](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua सैंडबॉक्स से बच निकलना](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 डिजिटल फॉरेंसिक्स
@@ -1166,6 +1166,7 @@
   - [AI मॉडल डेटा तैयारी](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [AI मॉडल उपकरण और मंच](AI/AI-Model-Tools-and-Platforms.md)
   - [उजागर स्व-होस्टेड AI सेवाएँ](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [स्वयं-होस्टेड LLM अनुमान प्रक्रिया का सुरक्षा सुदृढ़ीकरण](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [AI मॉडल RCE](AI/AI-Models-RCE.md)
     - [Keras मॉडल डिसेरियलाइज़ेशन RCE और गैजेट खोज](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [AI का उपयोग करके KYC को बायपास करना](AI/KYC-Bypass-Using-AI.md)
