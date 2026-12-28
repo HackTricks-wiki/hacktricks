@@ -9,7 +9,7 @@ Spanne wat KI-funksies bou, laat dikwels hul eie modelomgewings, agentbouers, de
 - Lekkasie van geheime uit die prosesomgewing (LLM-verskaffersleutels, wolkgeloofsbriewe).
 - Kode-uitvoering, omdat sommige van hierdie API’s kode laat loop **as ’n funksie**.
 
-Hierdie bladsy beskryf hoe om hierdie dienste te vind en wat om op elke API-tipe te toets. Raadpleeg [KI-risikoraamwerke](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening) vir die verharding van ’n selfgehoste afleidingsbediener en die llama.cpp `/slots`-lekkasie. Raadpleeg [KI-modelle: RCE](AI-Models-RCE.md) vir kwaadwillige modelläers.
+Hierdie bladsy beskryf hoe om hierdie dienste te vind en wat om op elke tipe API te toets. Vir die verharding van ’n selfgehuisveste afleidingsbediener en die llama.cpp `/slots`-lek, sien [verharding van selfgehuisveste LLM-afleiding](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints). Vir kwaadwillige modelleêrs, sien [RCE in KI-modelle](AI-Models-RCE.md).
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Vingerafdrukke
 

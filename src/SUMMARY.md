@@ -10,6 +10,7 @@
 # 🤩 Algemene metodologieë en hulpbronne
 
 - [Penetrasietoetsmetodologie](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Bedreigingsmodellering](generic-methodologies-and-resources/threat-modeling.md)
 - [Gereedskap vir versameling ná uitbuiting](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Derdeparty-gereedskap en hulpbronne](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Bronkodehersiening / SAST-gereedskap](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Basiese Python](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE-boodskapper se sykanaal vir afleweringskwitansie-tydsberekening](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp-prekey-bundel-hervullingsykanaal](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Bedreigingsmodellering](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua-sandputontsnapping](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Digitale Forensiese Ondersoek
@@ -1166,6 +1166,7 @@
   - [KI-modeldatavoorbereiding](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [KI-modelnutsgoed en -platforms](AI/AI-Model-Tools-and-Platforms.md)
   - [Blootgestelde selfgehoste KI-dienste](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Verharding van selfgehuisvesde LLM-inferensie](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE in KI-modelle](AI/AI-Models-RCE.md)
     - [Keras-modeldeserialisering-RCE en gadgetjag](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [KYC-omseiling met KI](AI/KYC-Bypass-Using-AI.md)
