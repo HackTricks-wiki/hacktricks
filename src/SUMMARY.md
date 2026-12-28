@@ -10,6 +10,7 @@
 # 🤩 Phương pháp luận và tài nguyên chung
 
 - [Phương pháp Pentesting](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Mô hình hóa mối đe dọa](generic-methodologies-and-resources/threat-modeling.md)
 - [Công cụ thu thập hậu khai thác](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Công cụ và tài nguyên của bên thứ ba](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Công cụ rà soát mã nguồn / SAST](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Python cơ bản](generic-methodologies-and-resources/python/basic-python.md)
 - [Các kênh kề thời gian của biên nhận gửi tin nhắn trên E2EE Messenger](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [Kênh kề về việc nạp lại gói prekey của WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Mô hình hóa mối đe dọa](generic-methodologies-and-resources/threat-modeling.md)
 - [Thoát sandbox Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Pháp chứng số
@@ -1166,6 +1166,7 @@
   - [Chuẩn bị dữ liệu cho mô hình AI](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Công cụ và nền tảng mô hình AI](AI/AI-Model-Tools-and-Platforms.md)
   - [Các dịch vụ AI tự host bị lộ](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Củng cố bảo mật suy luận LLM tự lưu trữ](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE trong mô hình AI](AI/AI-Models-RCE.md)
     - [RCE trong quá trình giải tuần tự hóa mô hình Keras và săn tìm gadget](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Bỏ qua KYC bằng AI](AI/KYC-Bypass-Using-AI.md)
