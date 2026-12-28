@@ -11,6 +11,7 @@
 - [**PacketTotal**](https://packettotal.com)에서 pcap 파일의 **정보**를 추출하고 내부에서 **맬웨어**를 검색하세요.<sup>[[16]](#references)</sup>
 - **악성 활동**을 [**www.virustotal.com**](https://www.virustotal.com)에서 검색하고 [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **브라우저에서 전체 pcap 분석** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **브라우저에서 로컬 파싱을 통한 전체 pcap/PCAPNG 분석** — [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>정보 추출
 
