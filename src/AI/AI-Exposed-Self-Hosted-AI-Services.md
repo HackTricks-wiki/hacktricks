@@ -9,7 +9,7 @@ AI機能を構築するチームは、多くの場合、独自のモデルラン
 - プロセス環境変数に含まれるシークレット（LLMプロバイダーのキー、クラウド認証情報）の漏えい。
 - 一部のAPIは**機能として**コードを実行するため、コード実行につながる可能性があります。
 
-このページでは、こうしたサービスの見つけ方と、各種APIでテストすべき項目を説明します。セルフホスト型推論サーバーの強化とllama.cppの`/slots`情報漏えいについては、[AIリスクフレームワーク](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening)を参照してください。悪意のあるモデルファイルについては、[AIモデルのRCE](AI-Models-RCE.md)を参照してください。
+このページでは、これらのサービスの見つけ方と、各タイプのAPIでテストすべき内容について説明します。セルフホスト型推論サーバーの強化とllama.cppの`/slots`リークについては、[セルフホスト型LLM推論の強化](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints)をご覧ください。悪意のあるモデルファイルについては、[AIモデルのRCE](AI-Models-RCE.md)をご覧ください。
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>フィンガープリンティング
 

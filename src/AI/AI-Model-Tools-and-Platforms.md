@@ -75,6 +75,10 @@ curl -NsS -H "Authorization: Bearer $HF_TOKEN" \
 * **モデル：** コミュニティが提供する機械学習モデルのリポジトリです。ユーザーはモデルを閲覧、試用し、最小限の手間でアプリケーションに統合できます。
 * **APIアクセス：** 基盤となる推論インフラストラクチャを運用することなく、アプリケーションからモデルを呼び出すためのAPIです。
 
+## <span class="translation-source-anchor" id="self-hosted-inference-hardening"></span>セルフホスト型推論のセキュリティ強化
+
+オンプレミスのモデルサーバーをデプロイする場合は、エンドポイントの許可リスト、rootless UNIXソケットコンテナ、GPUデバイスの権限、LSMによる隔離について、[セルフホスト型LLM推論のセキュリティ強化](AI-Self-Hosted-LLM-Inference-Hardening.md)をご覧ください。
+
 ## <span class="translation-source-anchor" id="attacking-exposed-self-hosted-ai-services"></span>公開状態のセルフホスト型AIサービスへの攻撃
 
 セルフホスト型のモデルランナー、エージェントビルダー、MLデモ用UI、コンピューティングクラスター、ベクトルデータベースのブラックボックス型フィンガープリンティングとテストについては、[公開状態のセルフホスト型AIサービス](AI-Exposed-Self-Hosted-AI-Services.md)をご確認ください。

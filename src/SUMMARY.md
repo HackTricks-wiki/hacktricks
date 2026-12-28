@@ -10,6 +10,7 @@
 # 🤩 一般的な方法論とリソース
 
 - [ペネトレーションテストの方法論](generic-methodologies-and-resources/pentesting-methodology.md)
+- [脅威モデリング](generic-methodologies-and-resources/threat-modeling.md)
 - [ポストエクスプロイテーション用情報収集ツール](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [サードパーティ製ツールとリソース](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [ソースコードレビュー／静的アプリケーションセキュリティテスト（SAST）ツール](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Pythonの基礎](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EEメッセンジャーの配信確認通知タイミングのサイドチャネル](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsAppのプレキー・バンドル補充サイドチャネル](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [脅威モデリング](generic-methodologies-and-resources/threat-modeling.md)
 - [Luaサンドボックスの脱出](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 デジタル・フォレンジック
@@ -1166,6 +1166,7 @@
   - [AIモデルのデータ準備](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [AIモデルのツールとプラットフォーム](AI/AI-Model-Tools-and-Platforms.md)
   - [外部公開されたセルフホスト型AIサービス](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [セルフホスト型LLM推論の堅牢化](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [AIモデルのRCE](AI/AI-Models-RCE.md)
     - [KerasモデルのデシリアライゼーションRCEとガジェット探索](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [AIを使ったKYCの回避](AI/KYC-Bypass-Using-AI.md)
