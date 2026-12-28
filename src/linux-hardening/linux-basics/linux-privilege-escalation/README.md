@@ -1545,6 +1545,7 @@ Stoor as **/tmp/pe.c**
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");
@@ -2368,7 +2369,7 @@ Lees hier meer en sien ’n algemene patroon wat op ander ontdekking-/monitering
 ### <span class="translation-source-anchor" id="best-tool-to-look-for-linux-local-privilege-escalation-vectors-linpeas"></span>**Beste hulpmiddel om plaaslike Linux-vektore vir voorregteverhoging op te spoor:** [**LinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/linPEAS)
 
 **LinEnum**: [https://github.com/rebootuser/LinEnum](https://github.com/rebootuser/LinEnum)(-t-opsie)\
-**Enumy**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
+**Enumerasie**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
 **Unix-kontrole vir voorregte-eskalasie:** [http://pentestmonkey.net/tools/audit/unix-privesc-check](http://pentestmonkey.net/tools/audit/unix-privesc-check)\
 **Linux-voorregkontroleerder:** [www.securitysift.com/download/linuxprivchecker.py](http://www.securitysift.com/download/linuxprivchecker.py)\
 **BeeRoot:** [https://github.com/AlessandroZ/BeRoot/tree/master/Linux](https://github.com/AlessandroZ/BeRoot/tree/master/Linux)\

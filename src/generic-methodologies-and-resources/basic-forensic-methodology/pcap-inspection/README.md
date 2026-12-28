@@ -11,6 +11,7 @@
 - Onttrek **inligting** en soek na **w wanware** in ’n pcap in [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Soek vir **kwaadwillige aktiwiteit** met [**www.virustotal.com**](https://www.virustotal.com) en [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Volledige pcap-ontleding vanuit die blaaier in** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Volledige pcap/PCAPNG-ontleding vanuit die blaaier met plaaslike ontleding** in [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Onttrek inligting
 
