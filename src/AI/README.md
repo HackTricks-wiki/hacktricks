@@ -134,6 +134,10 @@ Kimlik doğrulama olmadan çalışan ve dışarıya açık model çalıştırıc
 AI-Exposed-Self-Hosted-AI-Services.md
 {{#endref}}
 
+### <span class="translation-source-anchor" id="self-hosted-llm-inference-hardening"></span>Kendi Sunucunuzda Barındırılan LLM Çıkarımını Güçlendirme
+
+Şirket içi dağıtım denetimleri için [kendi sunucunuzda barındırılan LLM çıkarımını güçlendirme](AI-Self-Hosted-LLM-Inference-Hardening.md) bölümüne bakın: istem sızıntısı, köksüz kapsayıcılar, GPU aygıt erişimi ve LSM kısıtlaması.
+
 ### <span class="translation-source-anchor" id="ai-assisted-fuzzing--automated-vulnerability-discovery"></span>Yapay Zekâ Destekli Fuzzing ve Otomatik Güvenlik Açığı Keşfi
 
 

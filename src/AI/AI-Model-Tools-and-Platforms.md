@@ -75,6 +75,10 @@ Yetkili Hub hesabınıza ait bir belirteç kullanın; bu, Space sahibinin gizli 
 * **Modeller:** Topluluğun katkıda bulunduğu makine öğrenimi modellerinden oluşan bir depo; kullanıcılar bu modelleri inceleyebilir, deneyebilir ve çok az çabayla uygulamalarına entegre edebilir.
 * **API erişimi:** Altta yatan çıkarım altyapısını işletmeden uygulamalardan model çağırmaya yönelik API'ler.
 
+## <span class="translation-source-anchor" id="self-hosted-inference-hardening"></span>Kendi barındırdığınız çıkarım hizmetini güçlendirme
+
+Şirket içinde bir model sunucusu dağıtmak için uç nokta izin listeleri, köksüz UNIX soketli kapsayıcılar, GPU aygıt izinleri ve LSM kısıtlaması hakkında [kendi barındırdığınız LLM çıkarım hizmetini güçlendirme](AI-Self-Hosted-LLM-Inference-Hardening.md) bölümüne bakın.
+
 ## <span class="translation-source-anchor" id="attacking-exposed-self-hosted-ai-services"></span>İnternete açık, kendi barındırdığınız yapay zekâ hizmetlerine saldırmak
 
 Kendi barındırdığınız model çalıştırıcılarının, ajan oluşturucularının, makine öğrenimi demo arayüzlerinin, işlem kümelerinin ve vektör veritabanlarının kara kutu parmak izi çıkarma ve test işlemleri için [İnternete Açık, Kendi Barındırılan Yapay Zekâ Hizmetleri](AI-Exposed-Self-Hosted-AI-Services.md) sayfasına göz atın.

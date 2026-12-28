@@ -9,7 +9,7 @@ Yapay zekâ özellikleri geliştiren ekipler genellikle kendi model çalıştır
 - İşlem ortamındaki gizli bilgilerin sızdırılması (LLM sağlayıcı anahtarları, bulut kimlik bilgileri).
 - Kod yürütme; çünkü bu API'lerin bazıları **özellik olarak** kod çalıştırır.
 
-Bu sayfada bu hizmetlerin nasıl bulunacağı ve her API türünde nelerin test edileceği açıklanmaktadır. Kendi barındırdığınız çıkarım sunucusunun güvenliğini artırmak ve llama.cpp `/slots` sızıntısı hakkında bilgi için [Yapay Zekâ Risk Çerçeveleri](AI-Risk-Frameworks.md#self-hosted-llm-inference-hardening) sayfasına bakın. Kötü amaçlı model dosyaları için [Yapay Zekâ Modellerinde RCE](AI-Models-RCE.md) sayfasına bakın.
+Bu sayfada, bu hizmetleri nasıl bulacağınız ve her API türünde neleri test edeceğiniz açıklanır. Kendi sunucunuzda barındırdığınız bir çıkarım sunucusunu sağlamlaştırma ve llama.cpp `/slots` sızıntısı hakkında bilgi için [kendi sunucunuzda barındırılan LLM çıkarımını sağlamlaştırma](AI-Self-Hosted-LLM-Inference-Hardening.md#prompt-leakage-via-debug-and-monitoring-endpoints) sayfasına bakın. Kötü amaçlı model dosyaları için [AI Modellerinde RCE](AI-Models-RCE.md) sayfasına bakın.
 
 ## <span class="translation-source-anchor" id="fingerprinting"></span>Parmak İzi Tespiti
 
