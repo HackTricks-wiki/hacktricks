@@ -1,10 +1,10 @@
-# Python di base
+# <span class="translation-source-anchor" id="basic-python"></span>Python di base
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Ambienti virtuali e build dei wheel (`venv`)
+## <span class="translation-source-anchor" id="virtual-environments-and-wheel-builds-venv"></span>Ambienti virtuali e build di wheel (`venv`)
 
-Il modulo standard di Python `venv` crea ambienti virtuali, il cui script di attivazione POSIX è `<venv>/bin/activate`; digita `deactivate` per uscire dall'ambiente attivo.<sup>[[3]](#references)</sup> Su Ubuntu, il pacchetto `python3-venv` fornisce il modulo quando non è installato con il pacchetto Python di base.<sup>[[4]](#references)</sup>
+Il modulo standard `venv` di Python crea ambienti virtuali, il cui script di attivazione POSIX è `<venv>/bin/activate`; digita `deactivate` per uscire dall'ambiente attivo.<sup>[[3]](#references)</sup> Su Ubuntu, il pacchetto `python3-venv` fornisce il modulo se non è installato insieme al pacchetto Python di base.<sup>[[4]](#references)</sup>
 
 ```bash
 sudo apt-get install python3-venv
@@ -17,7 +17,7 @@ source pvenv/bin/activate #Activate the environment
 deactivate #To deactivate the virtual environment
 ```
 
-Per i flussi di lavoro meno recenti basati su setuptools e `setup.py bdist_wheel`, installare `wheel` nell'ambiente attivo forniva il comando `bdist_wheel`.<sup>[[5]](#references)</sup> Le versioni attuali di setuptools non richiedono più `wheel` per quel comando e le indicazioni attuali sul packaging raccomandano `python -m build --wheel` invece di invocare direttamente `setup.py`.<sup>[[6]](#references)[[7]](#references)</sup>
+Nei vecchi flussi di lavoro basati su setuptools con `setup.py bdist_wheel`, installare `wheel` nell'ambiente attivo forniva il comando `bdist_wheel`.<sup>[[5]](#references)</sup> Le versioni attuali di setuptools non richiedono più `wheel` per quel comando, e le indicazioni attuali per il packaging raccomandano `python -m build --wheel` invece di eseguire direttamente `setup.py`.<sup>[[6]](#references)[[7]](#references)</sup>
 
 ```text
 error: invalid command 'bdist_wheel'
@@ -32,15 +32,15 @@ python3 -m pip install build
 python3 -m build --wheel
 ```
 
-## Fondamenti di Python
+## <span class="translation-source-anchor" id="python-basics"></span>Nozioni di base su Python
 
-### Informazioni utili
+### <span class="translation-source-anchor" id="useful-information"></span>Informazioni utili
 
-Tutti gli esempi seguenti presuppongono **Python 3**, salvo indicazione esplicita.\
-`range()` restituisce un oggetto iterabile in Python 3 (simile a `xrange()` in Python 2).\
-La differenza tra una **tupla** e una **lista** è che la **posizione** di un valore in una tupla di solito ne determina il significato, mentre una lista è di solito solo una sequenza ordinata di valori.
+Tutti gli esempi riportati di seguito presuppongono **Python 3** , salvo indicazione esplicita.\
+In Python 3, `range()` restituisce un oggetto iterabile (simile a `xrange()` in Python 2).\
+La differenza tra una **tupla** e una **lista** è che la **posizione** di un valore in una tupla di solito gli attribuisce un significato, mentre una lista è in genere solo una sequenza ordinata di valori.
 
-### Operazioni principali
+### <span class="translation-source-anchor" id="main-operations"></span>Operazioni principali
 
 Per elevare un numero a potenza si usa: `3**2` (non `3^2`)\
 `2/3 == 0.666666...` in Python 3, mentre `2//3 == 0` esegue una divisione intera.\
@@ -109,9 +109,9 @@ for letter in "hola":
     # something with each letter
 ```
 
-### Byte, esadecimale e codifiche
+### <span class="translation-source-anchor" id="bytes-hex-and-encodings"></span>Byte, esadecimali e codifiche
 
-È molto comune nell'exploit-dev, nel reversing e nei CTF:
+Questo è molto comune nello sviluppo di exploit, nel reverse engineering e nei CTF:
 
 ```python
 b"ABC".hex() == "414243"
@@ -122,27 +122,27 @@ int.from_bytes(b"\x41\x42\x43", "big") == 0x414243
 b"admin".decode() == "admin"
 ```
 
-### Tuple
+### <span class="translation-source-anchor" id="tuples"></span>Tuple
 
 `t1 = (1, '2', 'three')`\
 `t2 = (5, 6)`\
 `t3 = t1 + t2 == (1, '2', 'three', 5, 6)`\
-`(4,)` = tupla con un solo elemento\
+`(4,)` = tupla singola\
 `d = ()` tupla vuota\
 `d += (4,)` --> aggiungere a una tupla\
 `# t1[1] = 'new value'` --> le tuple sono immutabili\
 `list(t2) == [5, 6]` --> da tupla a lista
 
-### Lista (array)
+### <span class="translation-source-anchor" id="list-array"></span>Lista (array)
 
-`d = []` vuota\
+`d = []` vuoto\
 `a = [1, 2, 3]`\
 `b = [4, 5]`\
 `a + b == [1, 2, 3, 4, 5]`\
 `b.append(6)` --> `b == [4, 5, 6]`\
 `tuple(a) == (1, 2, 3)` --> da lista a tupla
 
-### Dizionario
+### <span class="translation-source-anchor" id="dictionary"></span>Dizionario
 
 ```python
 month_numbers = {1: 'Jan', 2: 'Feb', 'Feb': 2}
@@ -157,7 +157,7 @@ mn = month_numbers.copy()  # independent copy
 month_numbers.get('key', 0)  # default value if key does not exist
 ```
 
-### Insiemi
+### <span class="translation-source-anchor" id="set"></span>Insieme
 
 Negli insiemi non ci sono ripetizioni.\
 `myset = set(['a', 'b']) == {'a', 'b'}`\
@@ -171,14 +171,14 @@ Negli insiemi non ci sono ripetizioni.\
 `myset.intersection(myset2)`\
 `myset.difference(myset2)`\
 `myset.symmetric_difference(myset2)`\
-`myset.pop()` --> restituisce un elemento arbitrario e lo rimuove\
+`myset.pop()` --> recupera un elemento arbitrario e lo rimuove\
 `myset.intersection_update(myset2)`\
 `myset.difference_update(myset2)`\
 `myset.symmetric_difference_update(myset2)`
 
-### Classi
+### <span class="translation-source-anchor" id="classes"></span>Classi
 
-Il metodo in `__lt__` sarà quello usato da `sort()` / `sorted()` per confrontare gli oggetti.
+Il metodo `__lt__` sarà quello usato da `sort()` / `sorted()` per confrontare gli oggetti.
 
 ```python
 import datetime
@@ -214,9 +214,9 @@ class MITPerson(Person):
         return self.id_num < other.id_num
 ```
 
-### map, zip, filter, lambda, sorted e one-liners
+### <span class="translation-source-anchor" id="map-zip-filter-lambda-sorted-and-one-liners"></span>map, zip, filter, lambda, sorted e istruzioni su una sola riga
 
-In **Python 3**, `map()` e `filter()` restituiscono iteratori, quindi convertili con `list()` se vuoi stampare tutti i valori in una volta.
+In **Python 3**, `map()` e `filter()` restituiscono iteratori, quindi convertili con `list()` se vuoi stampare tutti i valori in una volta sola.
 
 **Map** è come `[f(x) for x in iterable]`:
 
@@ -228,16 +228,16 @@ list(map(lambda x: x % 3 == 0, [1, 2, 3, 4, 5, 6, 7, 8, 9]))
 # [False, False, True, False, False, True, False, False, True]
 ```
 
-**zip** si arresta quando termina l'iterabile più corto:
+**zip** si ferma quando termina l'iterabile più corto:
 
 ```python
 for f, b in zip(foo, bar):
     print(f, b)
 ```
 
-**Lambda** viene usata per definire una funzione:\
-`(lambda x, y: x + y)(5, 3) == 8` --> usare lambda come funzione semplice\
-`sorted(range(-5, 6), key=lambda x: x**2)` --> usare lambda per ordinare\
+**Lambda** si usa per definire una funzione:\
+`(lambda x, y: x + y)(5, 3) == 8` --> usa lambda come funzione semplice\
+`sorted(range(-5, 6), key=lambda x: x**2)` --> usa lambda per ordinare\
 `list(filter(lambda x: x % 3 == 0, [1, 2, 3, 4, 5, 6, 7, 8, 9])) == [3, 6, 9]`\
 `reduce(lambda x, y: x * y, [1, 2, 3, 4]) == 24`
 
@@ -263,7 +263,7 @@ my_car.crash()  # Boom!
 
 `mult1 = [x for x in [1, 2, 3, 4, 5, 6, 7, 8, 9] if x % 3 == 0]`
 
-### Eccezioni
+### <span class="translation-source-anchor" id="exceptions"></span>Eccezioni
 
 ```python
 def divide(x, y):
@@ -281,8 +281,8 @@ def divide(x, y):
 
 ### Assert()
 
-Se la condizione è falsa, verrà stampata la stringa.\
-Ricorda che le istruzioni `assert` possono essere disabilitate con `python -O`, quindi non usarle per il controllo degli accessi o la convalida degli input.
+Se la condizione è falsa, la stringa verrà stampata.\
+Ricorda che le istruzioni `assert` possono essere disabilitate con `python -O`, quindi non usarle per il controllo degli accessi o la convalida dell'input.
 
 ```python
 def avg(grades, weights):
@@ -290,9 +290,9 @@ def avg(grades, weights):
     assert len(grades) == len(weights), 'wrong number of grades'
 ```
 
-### Generatori, yield
+### <span class="translation-source-anchor" id="generators-yield"></span>Generatori, yield
 
-Un generatore, invece di restituire tutto in una volta, **produce** valori uno alla volta. È molto utile per wordlist enormi, strumenti di brute force o risposte di grandi dimensioni.
+Un generatore, invece di restituire tutto in una volta, **genera** i valori uno alla volta. È molto utile per elenchi di parole enormi, programmi di brute force o risposte di grandi dimensioni.
 
 ```python
 def my_gen(n):
@@ -305,7 +305,7 @@ def my_gen(n):
 `next(g) == 7`\
 `next(g)` --> `StopIteration`
 
-### Espressioni regolari
+### <span class="translation-source-anchor" id="regular-expressions"></span>Espressioni regolari
 
 ```python
 import re
@@ -320,12 +320,12 @@ re.findall(r"\w+(la)", "hola caracola") == ['la', 'la']
 `\w` --> `[a-zA-Z0-9_]`\
 `\d` --> cifra\
 `\s` --> carattere di spazio bianco `[ \n\r\t\f]`\
-`\S` --> carattere che non è uno spazio bianco\
+`\S` --> carattere non di spazio bianco\
 `^` --> inizia con\
 `$` --> termina con\
 `+` --> uno o più\
-`*` --> 0 o più\
-`?` --> 0 o 1 occorrenze
+`*` --> zero o più\
+`?` --> zero o una occorrenza
 
 **Opzioni:**\
 `re.search(pat, string, re.IGNORECASE)`\
@@ -343,7 +343,7 @@ re.findall(r"<.*?>", "<b>foo</b>and<i>so on</i>")
 ### IterTools
 
 **product**\
-`from itertools import product` --> prodotto cartesiano tra 1 o più iterabili
+`from itertools import product` --> prodotto cartesiano tra uno o più iterabili
 
 ```python
 list(product([1, 2, 3], [3, 4]))
@@ -354,7 +354,7 @@ list(product([1, 2, 3], repeat=2))
 ```
 
 **permutations**\
-`from itertools import permutations` --> ogni possibile disposizione
+`from itertools import permutations` --> tutte le disposizioni possibili
 
 ```python
 list(permutations(['1', '2', '3']))
@@ -362,7 +362,7 @@ list(permutations('123', 2))
 ```
 
 **combinations**\
-`from itertools import combinations` --> tutte le possibili combinazioni senza ripetizione
+`from itertools import combinations` --> tutte le combinazioni possibili senza ripetizioni
 
 ```python
 list(combinations('123', 2))
@@ -378,14 +378,14 @@ list(combinations_with_replacement('123', 2))
 ```
 
 **batched**\
-`from itertools import batched` --> disponibile in Python 3.12+, utile per suddividere in blocchi grandi liste di candidati per il bruteforce o file IOC.
+`from itertools import batched` --> disponibile in Python 3.12+, utile per suddividere in blocchi grandi liste di candidati per il brute force o file IOC
 
 ```python
 list(batched(range(10), 4))
 # [(0, 1, 2, 3), (4, 5, 6, 7), (8, 9)]
 ```
 
-### Decoratori
+### <span class="translation-source-anchor" id="decorators"></span>Decoratori
 
 Decoratore che misura il tempo necessario per eseguire una funzione:
 
@@ -419,9 +419,9 @@ Decorated func!
 Execution time: 4.79e-05 seconds
 ```
 
-### Helper utili della libreria standard per il pentesting
+### <span class="translation-source-anchor" id="useful-standard-library-helpers-for-pentesting"></span>Utili helper della libreria standard per il penetration testing
 
-**Esplorazione del filesystem con `pathlib`** (`Path.walk()` è disponibile in Python 3.12+; usa `os.walk()` con gli interpreti più datati):
+**Esplorazione del file system con `pathlib`** (`Path.walk()` è disponibile in Python 3.12+; nelle versioni precedenti dell'interprete usa `os.walk()`):
 
 ```python
 from pathlib import Path
@@ -434,7 +434,7 @@ for root, dirs, files in Path(".").walk():
             print(root / name)
 ```
 
-**Avvia i comandi in modo sicuro** (`shell=False` è solitamente l'impostazione predefinita che vuoi usare):
+**Esecuzione sicura dei comandi** (`shell=False` è l'impostazione predefinita ed è in genere quella desiderata):
 
 ```python
 import subprocess
@@ -448,14 +448,14 @@ cp = subprocess.run(
 print(cp.stdout)
 ```
 
-Se **devi** creare un comando shell, racchiudi prima tra virgolette ogni token controllato dall’attaccante:
+Se **devi** costruire un comando shell, esegui prima l'escape di ogni token controllato da un utente malintenzionato:
 
 ```python
 import shlex
 cmd = f"grep -R {shlex.quote(user_controlled)} /var/www"
 ```
 
-**File / directory temporanei** (più sicuri dei percorsi `/tmp/foo` inseriti direttamente nel codice):
+**File / directory temporanei** (più sicuri dei percorsi `/tmp/foo` hardcoded):
 
 ```python
 import tempfile
@@ -467,11 +467,11 @@ with tempfile.TemporaryDirectory() as tmp:
     print(out.read_text())
 ```
 
-Per l'automazione HTTP, consulta [questa altra pagina sulle richieste web in Python](web-requests.md).
+Per automatizzare le richieste HTTP, consulta [quest'altra pagina sulle richieste web in Python](web-requests.md).
 
-### Insidie nell'estrazione di archivi (importante per gli strumenti e i parser di file)
+### <span class="translation-source-anchor" id="archive-extraction-gotchas-important-for-tooling-and-file-parsers"></span>Problemi nell'estrazione degli archivi (importanti per gli strumenti e i parser di file)
 
-A partire da **Python 3.14**, `tarfile.extract()` / `extractall()` usano per impostazione predefinita il filtro più sicuro `data`. Nelle versioni precedenti di Python, dovresti impostarlo esplicitamente quando gestisci archivi controllati da un utente malintenzionato.<sup>[[1]](#references)[[2]](#references)</sup>
+A partire da **Python 3.14**, `tarfile.extract()` / `extractall()` usano per impostazione predefinita il filtro più sicuro `data`. Nelle versioni precedenti di Python, dovresti impostarlo esplicitamente quando gestisci archivi controllati da utenti malintenzionati.<sup>[[1]](#references)[[2]](#references)</sup>
 
 ```python
 import tarfile
@@ -482,9 +482,9 @@ with tempfile.TemporaryDirectory() as out:
         tf.extractall(out, filter="data")
 ```
 
-Anche con `filter="data"`, estrai gli archivi non attendibili in una directory temporanea nuova e convalida ciò che è stato scritto prima di spostare i file in posizioni importanti.
+Anche con `filter="data"`, estrai gli archivi non attendibili in una directory temporanea appena creata e verifica cosa è stato scritto prima di spostare i file in posizioni importanti.
 
-`zipfile.Path` è diverso: **non sanifica i nomi dei file** per te, quindi convalida i percorsi prima di estrarre membri ZIP controllati da un utente malintenzionato:
+`zipfile.Path` è diverso: **non sanifica i nomi dei file** al posto tuo, quindi convalida i percorsi prima di estrarre membri ZIP controllati da utenti malintenzionati:
 
 ```python
 import os
@@ -499,18 +499,18 @@ with zipfile.ZipFile("sample.zip") as zf:
         zf.extract(info, base)
 ```
 
-### Primitive pericolose da ricordare
+### <span class="translation-source-anchor" id="dangerous-primitives-to-remember"></span>Primitive pericolose da ricordare
 
 - `eval()` / `exec()` **non** sono sandbox.
-- `ast.literal_eval()` **non** esegue codice Python, ma può comunque essere abusato per causare denial of service di memoria / CPU con input controllato dall'attaccante.
-- `pickle.loads()` **non** è sicuro; non deserializzare mai byte controllati dall'attaccante con pickle.
-- Per tecniche offensive più approfondite, consulta [Bypass Python sandboxes](bypass-python-sandboxes/README.md), [Python internal read gadgets](python-internal-read-gadgets.md) e [Python deserializations](../../pentesting-web/deserialization/README.md).
+- `ast.literal_eval()` **non** esegue codice Python, ma può comunque essere sfruttato per causare un denial of service della memoria o della CPU con input controllato da un utente malintenzionato.
+- `pickle.loads()` **non è sicuro**; non deserializzare mai byte controllati da un utente malintenzionato.
+- Per approfondire le tecniche offensive, consulta [Eludere le sandbox Python](bypass-python-sandboxes/README.md), [Gadget di lettura interni di Python](python-internal-read-gadgets.md) e [Deserializzazioni Python](../../pentesting-web/deserialization/README.md).
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Documentazione Python di tarfile](https://docs.python.org/3/library/tarfile.html)
+- [1] [Documentazione di Python tarfile](https://docs.python.org/3/library/tarfile.html)
 - [2] [PEP 706 – Filtro per tarfile.extractall()](https://peps.python.org/pep-0706/)
-- [3] [venv — Creazione di ambienti virtuali — Documentazione Python 3.14](https://docs.python.org/3/library/venv.html)
+- [3] [venv — Creazione di ambienti virtuali — Documentazione di Python 3.14](https://docs.python.org/3/library/venv.html)
 - [4] [Pacchetto: python3-venv — Pacchetti Ubuntu](https://packages.ubuntu.com/noble/python/python3-venv)
 - [5] [wheel 0.24.0 — PyPI](https://pypi.org/project/wheel/0.24.0/)
 - [6] [wheel — PyPI](https://pypi.org/project/wheel/)
