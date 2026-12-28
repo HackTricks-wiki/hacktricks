@@ -11,6 +11,7 @@
 - 在 [**PacketTotal**](https://packettotal.com) 中提取**信息**并搜索 pcap 中的**恶意软件**。<sup>[[16]](#references)</sup>
 - 使用 [**www.virustotal.com**](https://www.virustotal.com) 搜索**恶意活动**，以及 [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com)。<sup>[[3]](#references)[[4]](#references)</sup>
 - **在浏览器中进行完整的 pcap 分析：** [**https://apackets.com/**](https://apackets.com/)。<sup>[[5]](#references)</sup>
+- **通过浏览器进行完整的 pcap/PCAPNG 分析，并在本地解析**，位于 [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/)。
 
 ## <span class="translation-source-anchor" id="extract-information"></span>提取信息
 

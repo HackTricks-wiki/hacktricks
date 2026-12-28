@@ -1545,6 +1545,7 @@ Defaults        env_keep += LD_PRELOAD
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");
