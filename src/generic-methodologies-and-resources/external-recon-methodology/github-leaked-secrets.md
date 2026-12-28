@@ -1,8 +1,8 @@
-# Github Dorks & Leaks
+# <span class="translation-source-anchor" id="github-dorks--leaks"></span>Dork e fughe di dati su GitHub
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### Strumenti per trovare segreti nei repository git e nei file system
+### <span class="translation-source-anchor" id="tools-to-find-secrets-in-git-repos-and-file-system"></span>Strumenti per trovare segreti nei repository Git e nei file system
 
 - [TruffleHog](https://github.com/dxa4481/truffleHog)
 - [Gitleaks](https://github.com/gitleaks/gitleaks)
@@ -20,33 +20,33 @@
 - [GitDorker](https://github.com/obheda12/GitDorker)
 
 > Note
-> - TruffleHog v3 può verificare molti credential in tempo reale e analizzare organizzazioni GitHub, issue/PR, gist e wiki. Esempio: `trufflehog github --org <ORG> --results=verified`.<sup>[[2]](#references)[[13]](#references)</sup>
+> - TruffleHog v3 può verificare in tempo reale molte credenziali e analizzare organizzazioni GitHub, issue/PR, gist e wiki. Esempio: `trufflehog github --org <ORG> --results=verified`.<sup>[[2]](#references)[[13]](#references)</sup>
 > - Gitleaks analizza repository Git, directory e archivi. Usa `gitleaks git -v --log-opts="--all" <repo>` per la cronologia, `gitleaks dir -v <path>` per le directory e `--max-archive-depth 1` per esaminare gli archivi.<sup>[[6]](#references)</sup>
-> - Nosey Parker è archiviato e sostituito da Titus. Le installazioni esistenti supportano ancora `noseyparker scan --datastore np.db <path|repo>`, seguito da `noseyparker report --datastore np.db`.<sup>[[7]](#references)[[8]](#references)</sup>
-> - ggshield (CLI di GitGuardian) analizza file, repository e immagini Docker e si integra con i workflow locali o CI: `ggshield secret scan repo <path-or-url>`.<sup>[[9]](#references)</sup>
+> - Nosey Parker è archiviato e sostituito da Titus. Le installazioni esistenti supportano ancora `noseyparker scan --datastore np.db <path|repo>` seguito da `noseyparker report --datastore np.db`.<sup>[[7]](#references)[[8]](#references)</sup>
+> - ggshield (CLI di GitGuardian) analizza file, repository e immagini Docker e si integra con flussi di lavoro locali o CI: `ggshield secret scan repo <path-or-url>`.<sup>[[9]](#references)</sup>
 
-### Dove i segreti vengono comunemente esposti su GitHub
+### <span class="translation-source-anchor" id="where-secrets-commonly-leak-in-github"></span>Dove si verificano comunemente fughe di segreti su GitHub
 
-- GitHub Code Search indicizza solo il branch predefinito; esamina direttamente gli altri branch o clonali.<sup>[[4]](#references)</sup>
-- Cronologia git completa e altri branch/tag (clona e analizza con gitleaks/trufflehog; la ricerca GitHub copre solo i contenuti indicizzati).<sup>[[4]](#references)[[6]](#references)</sup>
-- Issue, pull request, commenti e descrizioni (la sorgente GitHub di TruffleHog li supporta tramite flag come `--issue-comments` e `--pr-comments`).<sup>[[2]](#references)</sup>
-- Log e artifact dei workflow Actions (l'accesso in lettura permette di visualizzarli o scaricarli; la redazione dei segreti non è garantita).<sup>[[11]](#references)[[12]](#references)</sup>
+- GitHub Code Search indicizza solo il branch predefinito; esamina direttamente i branch non predefiniti oppure clonali.<sup>[[4]](#references)</sup>
+- Cronologia completa di Git e altri branch/tag (clona e analizza con gitleaks/trufflehog; la ricerca di GitHub copre solo i contenuti indicizzati).<sup>[[4]](#references)[[6]](#references)</sup>
+- Problemi, richieste pull, commenti e descrizioni (il codice sorgente di TruffleHog su GitHub supporta queste funzionalità tramite flag come `--issue-comments` e `--pr-comments`).<sup>[[2]](#references)</sup>
+- Log e artefatti dei workflow di Actions (l’accesso in lettura consente di visualizzarli o scaricarli e la redazione dei segreti non è garantita).<sup>[[11]](#references)[[12]](#references)</sup>
 - Wiki e risorse delle release.
-- Gist (cercali con strumenti o tramite l'interfaccia; alcuni strumenti possono includere i gist).<sup>[[2]](#references)[[13]](#references)</sup>
+- Gist (esegui ricerche con strumenti o tramite l’interfaccia; alcuni strumenti possono includere i Gist).<sup>[[2]](#references)[[13]](#references)</sup>
 
-> Avvertenze
-> - L'interfaccia di Code Search di GitHub supporta le regex, mentre il percorso REST/API (incluso `gh search code`) usa il motore legacy e non offre funzionalità per le regex. Per le query con regex, preferisci l'interfaccia.<sup>[[3]](#references)[[5]](#references)</sup>
-> - La ricerca GitHub esclude i file che superano il limite di dimensione documentato e non è esaustiva. Per un controllo approfondito, clona e analizza in locale con uno scanner di segreti.<sup>[[4]](#references)</sup>
+> Aspetti da tenere presenti
+> - L’interfaccia di ricerca del codice di GitHub supporta le espressioni regolari, mentre il percorso REST/API (incluso `gh search code`) usa il motore legacy e non espone funzionalità per le espressioni regolari. Per le query con espressioni regolari, preferisci l’interfaccia.<sup>[[3]](#references)[[5]](#references)</sup>
+> - La ricerca di GitHub esclude i file che superano il limite di dimensione documentato e non è esaustiva. Per un controllo approfondito, clona i repository ed esegui la scansione in locale con uno scanner di segreti.<sup>[[4]](#references)</sup>
 
-### Analisi programmatica a livello di organizzazione
+### <span class="translation-source-anchor" id="programmatic-org-wide-scanning"></span>Scansione programmatica a livello di organizzazione
 
-- TruffleHog (sorgente GitHub).<sup>[[2]](#references)[[13]](#references)</sup>
+- TruffleHog (codice sorgente GitHub).<sup>[[2]](#references)[[13]](#references)</sup>
 ```bash
 export GITHUB_TOKEN=<token>
 trufflehog github --org Target --results=verified \
   --include-wikis --issue-comments --pr-comments --gist-comments
 ```
-- Gitleaks su tutti i repository dell'organizzazione (clonare in modalità shallow ed eseguire la scansione con `gitleaks dir`).<sup>[[6]](#references)</sup>
+- Usa Gitleaks su tutti i repository dell’organizzazione (clona in modalità shallow ed esegui la scansione con `gitleaks dir`).<sup>[[6]](#references)</sup>
 ```bash
 gh repo list Target --limit 1000 --json nameWithOwner,url \
 | jq -r '.[].url' | while read -r r; do
@@ -54,12 +54,12 @@ gh repo list Target --limit 1000 --json nameWithOwner,url \
   gitleaks dir -v "$tmp" || true; rm -rf "$tmp";
 done
 ```
-- Nosey Parker su un checkout mono (per installazioni esistenti).<sup>[[7]](#references)</sup>
+- Nosey Parker su un checkout monolitico (per le installazioni esistenti).<sup>[[7]](#references)</sup>
 ```bash
 # after cloning many repos beneath ./org
 noseyparker scan --datastore np.db org/ && noseyparker report --datastore np.db
 ```
-- scansioni rapide con ggshield.<sup>[[9]](#references)</sup>
+- Scansioni rapide con ggshield.<sup>[[9]](#references)</sup>
 ```bash
 # current working tree
 ggshield secret scan path -r .
@@ -67,13 +67,13 @@ ggshield secret scan path -r .
 ggshield secret scan repo <path-or-url>
 ```
 
-> Suggerimento: per la cronologia Git, preferisci scanner che analizzano `git log -p --all` per individuare i secret rimossi.<sup>[[6]](#references)</sup>
+> Suggerimento: per la cronologia Git, preferisci gli scanner che analizzano `git log -p --all` per individuare i segreti rimossi.<sup>[[6]](#references)</sup>
 
-### Ref delle pull request e cronologia delle revisioni di Gist
+### <span class="translation-source-anchor" id="pull-request-refs-and-gist-revision-history"></span>Riferimenti delle richieste pull e cronologia delle revisioni dei Gist
 
-I clone normali non scaricano i ref GitHub `refs/pull/<number>/head`, quindi `git log --all` non rileva i commit raggiungibili solo tramite questi ref finché non li scarichi.<sup>[[14]](#references)[[17]](#references)</sup> I ref delle PR possono esporre commit non uniti anche dopo che un contributor ha eliminato il proprio fork.<sup>[[15]](#references)</sup> La sola riscrittura della cronologia del branch può lasciare commit sensibili raggiungibili tramite i ref delle PR.<sup>[[16]](#references)</sup>
+I cloni normali non recuperano i riferimenti `refs/pull/<number>/head` di GitHub, quindi `git log --all` non mostra i commit raggiungibili solo tramite questi riferimenti, finché non li recuperi.<sup>[[14]](#references)[[17]](#references)</sup> I riferimenti delle richieste pull possono esporre commit non uniti anche dopo che un collaboratore ha eliminato il proprio fork.<sup>[[15]](#references)</sup> La sola riscrittura della cronologia dei branch può lasciare commit sensibili raggiungibili tramite i riferimenti delle richieste pull.<sup>[[16]](#references)</sup>
 
-In un clone completo, scarica l'head di una PR selezionata prima della scansione oppure usa il refspec wildcard per tutti gli head delle PR pubblicizzati, se il download aggiuntivo è giustificato.<sup>[[17]](#references)[[18]](#references)</sup> Gitleaks analizza le patch dei commit locali con `git log -p`, quindi eseguilo di nuovo dopo aver scaricato i ref.<sup>[[6]](#references)</sup>
+In un clone completo, recupera la head di una richiesta pull selezionata prima della scansione oppure usa la refspec jolly per tutte le head delle richieste pull annunciate, se il download aggiuntivo è giustificato.<sup>[[17]](#references)[[18]](#references)</sup> Gitleaks analizza le patch dei commit locali con `git log -p`, quindi eseguilo di nuovo dopo aver recuperato i riferimenti.<sup>[[6]](#references)</sup>
 
 ```bash
 git fetch origin 'refs/pull/123/head:refs/remotes/origin/pr/123'
@@ -82,14 +82,14 @@ git fetch origin '+refs/pull/*/head:refs/remotes/origin/pr/*'
 gitleaks git -v --log-opts="--all" .
 ```
 
-Anche un Gist ha una cronologia Git, quindi controllare solo i file attuali può far sfuggire una credenziale rimossa in una revisione successiva.<sup>[[19]](#references)</sup> Per un Gist pubblico compreso nell'ambito, clona il suo repository Git ed esamina le revisioni.<sup>[[19]](#references)[[6]](#references)</sup>
+Anche un Gist ha una cronologia Git, quindi controllare solo i file attuali può far sfuggire una credenziale rimossa in una revisione successiva.<sup>[[19]](#references)</sup> Per un Gist pubblico incluso nell’ambito, clona il suo repository Git ed esegui la scansione delle revisioni.<sup>[[19]](#references)[[6]](#references)</sup>
 
 ```bash
 git clone https://gist.github.com/GIST_ID.git
 gitleaks git -v --log-opts="--all" GIST_ID
 ```
 
-### Dorks aggiornati per i token moderni
+### <span class="translation-source-anchor" id="updated-dorks-for-modern-tokens"></span>Dork aggiornati per i token moderni
 
 - Token GitHub: `ghp_` `gho_` `ghu_` `ghs_` `ghr_` `github_pat_`.<sup>[[10]](#references)</sup>
 - Token Slack: `xoxb-` `xoxp-` `xoxa-` `xoxs-` `xoxc-` `xoxe-`
@@ -98,7 +98,7 @@ gitleaks git -v --log-opts="--all" GIST_ID
   - `GOOGLE_API_KEY` `AZURE_TENANT_ID` `AZURE_CLIENT_SECRET`
   - `OPENAI_API_KEY` `ANTHROPIC_API_KEY`
 
-### **Dorks**
+### <span class="translation-source-anchor" id="dorks"></span>**Dork**
 
 ```bash
 ".mlab.com password"
@@ -374,29 +374,29 @@ AWS SECRET
 "private" extension:pgp
 ```
 
-Per ulteriori workflow di ricerca del codice, consulta [Wide Source Code Search](wide-source-code-search.md).
+Per ulteriori flussi di lavoro per la ricerca nel codice, consulta [Ricerca estesa nel codice sorgente](wide-source-code-search.md).
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Tenere i segreti fuori dai repository pubblici (GitHub Blog, 29 feb 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
-- [2] [TruffleHog v3 – Find, verify, and analyze leaked credentials](https://github.com/trufflesecurity/trufflehog)
+- [1] [Mantenere i segreti fuori dai repository pubblici (blog di GitHub, 29 febbraio 2024)](https://github.blog/news-insights/product-news/keeping-secrets-out-of-public-repositories/)
+- [2] [TruffleHog v3 – Trova, verifica e analizza le credenziali divulgate](https://github.com/trufflesecurity/trufflehog)
 - [3] [Comprendere la sintassi di GitHub Code Search](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
-- [4] [Ricerca del codice (legacy)](https://docs.github.com/en/search-github/searching-on-github/searching-code)
+- [4] [Ricerca nel codice (versione precedente)](https://docs.github.com/en/search-github/searching-on-github/searching-code)
 - [5] [gh search code](https://cli.github.com/manual/gh_search_code)
 - [6] [README di Gitleaks](https://github.com/gitleaks/gitleaks/blob/master/README.md)
 - [7] [README di Nosey Parker](https://github.com/praetorian-inc/noseyparker#readme)
 - [8] [README di Titus](https://github.com/praetorian-inc/titus#readme)
 - [9] [README di ggshield](https://github.com/GitGuardian/ggshield#readme)
-- [10] [Riferimento ai secrets (GitHub Actions)](https://docs.github.com/en/actions/reference/security/secrets)
-- [11] [Secrets (GitHub Actions)](https://docs.github.com/en/actions/concepts/security/secrets)
-- [12] [Usare i log di esecuzione dei workflow (GitHub Actions)](https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs)
-- [13] [Codice sorgente GitHub di TruffleHog](https://github.com/trufflesecurity/trufflehog/blob/main/main.go)
-- [14] [Riferimenti delle pull request e branch di merge (GitHub Docs)](https://docs.github.com/en/pull-requests/reference/pull-requests)
-- [15] [Eseguire il checkout delle pull request in locale (GitHub Docs)](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/checking-out-pull-requests-locally)
-- [16] [Rimuovere dati sensibili da un repository (GitHub Docs)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
-- [17] [Documentazione di git-fetch](https://git-scm.com/docs/git-fetch)
-- [18] [Scansione di una pull request (betterleaks)](https://github.com/betterleaks/betterleaks/blob/main/docs/scanning.md)
-- [19] [Endpoint REST API per Gists (GitHub Docs)](https://docs.github.com/en/rest/gists/gists)
+- [10] [Riferimento sui segreti (GitHub Actions)](https://docs.github.com/en/actions/reference/security/secrets)
+- [11] [Segreti (GitHub Actions)](https://docs.github.com/en/actions/concepts/security/secrets)
+- [12] [Usare i log di esecuzione dei flussi di lavoro (GitHub Actions)](https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs)
+- [13] [Codice sorgente di TruffleHog su GitHub](https://github.com/trufflesecurity/trufflehog/blob/main/main.go)
+- [14] [Riferimenti delle richieste pull e branch di merge (documentazione GitHub)](https://docs.github.com/en/pull-requests/reference/pull-requests)
+- [15] [Estrarre localmente le richieste pull (documentazione GitHub)](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/checking-out-pull-requests-locally)
+- [16] [Rimuovere dati sensibili da un repository (documentazione GitHub)](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+- [17] [git-fetch documentation](https://git-scm.com/docs/git-fetch)
+- [18] [Scansione di una richiesta pull (betterleaks)](https://github.com/betterleaks/betterleaks/blob/main/docs/scanning.md)
+- [19] [Endpoint dell'API REST per i Gist (documentazione GitHub)](https://docs.github.com/en/rest/gists/gists)
 {{#include ../../banners/hacktricks-training.md}}
