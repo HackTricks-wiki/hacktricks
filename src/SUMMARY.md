@@ -10,6 +10,7 @@
 # 🤩 通用方法与资源
 
 - [渗透测试方法](generic-methodologies-and-resources/pentesting-methodology.md)
+- [威胁建模](generic-methodologies-and-resources/threat-modeling.md)
 - [后渗透收集工具](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [第三方工具与资源](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [源代码审查 / SAST 工具](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Python 基础](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE Messenger 投递回执时序侧信道](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp 预密钥包补充侧信道](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [威胁建模](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua 沙箱逃逸](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 数字取证
@@ -1166,6 +1166,7 @@
   - [AI 模型数据准备](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [AI 模型工具与平台](AI/AI-Model-Tools-and-Platforms.md)
   - [暴露在外的自托管 AI 服务](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [自托管 LLM 推理加固](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [AI 模型 RCE](AI/AI-Models-RCE.md)
     - [Keras 模型反序列化 RCE 与利用链小工具搜寻](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [使用 AI 绕过 KYC](AI/KYC-Bypass-Using-AI.md)
