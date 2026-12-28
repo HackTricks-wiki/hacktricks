@@ -1,55 +1,55 @@
-# Steganografia nelle immagini
+# <span class="translation-source-anchor" id="image-steganography"></span>Steganografia delle immagini
 
 {{#include ../../banners/hacktricks-training.md}}
 
-La steganografia nelle immagini nei CTF si riduce spesso a una di queste categorie:
+La maggior parte degli stego delle immagini nei CTF rientra in una di queste categorie:
 
 - LSB/piani di bit (PNG/BMP)
-- Payload nei metadati/commenti
-- Anomalie o riparazione di chunk PNG
-- Strumenti nel dominio DCT JPEG (OutGuess, ecc.)
-- Tecniche basate sui frame (GIF/APNG)
+- Payload nei metadati o nei commenti
+- Anomalie nei chunk PNG / riparazione di file corrotti
+- Strumenti per il dominio DCT JPEG (OutGuess, ecc.)
+- Basati sui fotogrammi (GIF/APNG)
 
-## Triage rapido
+## <span class="translation-source-anchor" id="quick-triage"></span>Triage rapida
 
-Dai priorità alle prove a livello di container prima di analizzare in profondità il contenuto. Consulta il [flusso di lavoro generale per la steganografia](../workflow/) per identificare e recuperare i file prima dei test specifici per le immagini.
+Dai priorità agli indizi a livello di contenitore prima di un’analisi approfondita del contenuto. Consulta il [flusso di lavoro generale per la steganografia](../workflow/) per identificare ed estrarre i file prima di eseguire test specifici per le immagini.
 
-- Convalida il file e ispezionane la struttura: `file`, `magick identify -verbose`, validatori di formato (ad es., `pngcheck`).
+- Convalida il file e ispezionane la struttura: `file`, `magick identify -verbose`, validatori di formato (ad es. `pngcheck`).
 - Estrai i metadati e le stringhe visibili: `exiftool -a -u -g1`, `strings`.
-- Verifica la presenza di contenuti incorporati o aggiunti: `binwalk` e ispezione della fine del file (`tail | xxd`).
-- Scegli il percorso in base al container:
+- Controlla la presenza di contenuti incorporati o aggiunti in coda: `binwalk` e ispeziona la fine del file (`tail | xxd`).
+- Scegli il percorso in base al contenitore:
   - PNG/BMP: piani di bit/LSB e anomalie a livello di chunk.
-  - JPEG: metadati e strumenti nel dominio DCT (famiglie in stile OutGuess/F5).
-  - GIF/APNG: estrazione dei frame, differenziazione tra frame, trucchi con le palette.
+  - JPEG: metadati e strumenti per il dominio DCT (famiglie simili a OutGuess/F5).
+  - GIF/APNG: estrazione dei fotogrammi, confronto tra fotogrammi, trucchi con le palette.
 
-## Piani di bit / LSB
+## <span class="translation-source-anchor" id="bit-planes--lsb"></span>Piani di bit / LSB
 
-### Tecnica
+### <span class="translation-source-anchor" id="technique"></span>Tecnica
 
-PNG/BMP sono popolari nei CTF perché memorizzano i pixel in modo da rendere semplice la **manipolazione a livello di bit**. Il classico meccanismo per nascondere/estrarre dati è il seguente:
+PNG/BMP sono popolari nei CTF perché memorizzano i pixel in modo da facilitare la **manipolazione a livello di bit** . Il meccanismo classico per nascondere ed estrarre dati è il seguente:
 
-- Ogni canale del pixel (R/G/B/A) contiene più bit.
+- Ogni canale di un pixel (R/G/B/A) contiene più bit.
 - Il **bit meno significativo** (LSB) di ciascun canale modifica pochissimo l’immagine.
-- Gli attacker nascondono dati in questi bit meno significativi, talvolta usando uno stride, una permutazione o una selezione specifica per canale.
+- Gli attaccanti nascondono i dati nei bit meno significativi, a volte usando un passo, una permutazione o una scelta specifica del canale.
 
 Cosa aspettarsi nelle challenge:
 
-- Il payload si trova in un solo canale (ad es., LSB di `R`).
+- Il payload si trova in un solo canale (ad es. LSB di `R`).
 - Il payload si trova nel canale alpha.
-- Il payload viene compresso/codificato dopo l’estrazione.
-- Il messaggio è distribuito su più piani o nascosto tramite XOR tra i piani.
+- Il payload viene compresso/codificato dopo l'estrazione.
+- Il messaggio è distribuito tra i piani oppure nascosto tramite XOR tra i piani.
 
-Altre famiglie che potresti incontrare (a seconda dell’implementazione):
+Altre famiglie che potresti incontrare (a seconda dell'implementazione):
 
-- **LSB matching** (non solo inversione del bit, ma modifiche di +/-1 per ottenere il bit desiderato)
-- **Tecniche basate su palette/indici** (PNG/GIF indicizzati: il payload è negli indici dei colori, non nei valori RGB grezzi)
-- **Payload solo nel canale alpha** (completamente invisibili nella visualizzazione RGB)
+- **LSB matching** (non si inverte semplicemente il bit, ma si applicano modifiche di +/-1 per ottenere il bit desiderato)
+- **Nascondimento basato su palette/indici** (PNG/GIF indicizzati: il payload è nei valori degli indici di colore, non nei valori RGB grezzi)
+- **Payload solo nel canale alpha** (completamente invisibile nella visualizzazione RGB)
 
-### Indici delle palette a colori indicizzati
+### <span class="translation-source-anchor" id="indexed-color-palette-indices"></span>Indici della palette di colori indicizzata
 
-Un PNG o GIF indicizzato memorizza un **indice** della palette per ogni pixel, non una terna RGB. Due indici possono corrispondere allo stesso colore visibile, quindi convertire l’immagine in RGB prima dell’analisi può cancellare la distinzione nascosta. Esamina le voci duplicate o quasi duplicate della palette, poi crea una maschera binaria dei pixel che usano ciascun indice sospetto. Questa tecnica ha permesso di scoprire testo nascosto e modifiche a QR code in recenti challenge GIF.<sup>[[2]](#references)[[3]](#references)[[4]](#references)</sup>
+Un PNG o GIF indicizzato memorizza un **indice** della palette per ogni pixel, non una terna RGB. Due indici possono corrispondere allo stesso colore visibile, quindi la conversione in RGB prima dell'analisi può cancellare la distinzione nascosta. Esamina le voci duplicate o quasi duplicate della palette, quindi crea una maschera binaria dei pixel che usano ciascun indice sospetto. Questo metodo ha permesso di rivelare testo nascosto e modifiche ai codici QR in recenti challenge GIF.<sup>[[2]](#references)[[3]](#references)[[4]](#references)</sup>
 
-Per un PNG indicizzato a singolo frame (o il **primo frame** di una GIF), mantieni la modalità `P` di Pillow e modifica `target` impostandolo su un indice interessante segnalato dallo script. Considera la trasparenza (`tRNS` o l’indice di trasparenza GIF), oltre ai valori RGB, quando scegli gli indici.<sup>[[3]](#references)[[5]](#references)</sup>
+Per un PNG indicizzato a fotogramma singolo (o il **primo fotogramma** di una GIF), mantieni la modalità `P` di Pillow e imposta `target` su un indice interessante segnalato dallo script. Quando scegli gli indici, controlla la trasparenza (`tRNS` o l'indice di trasparenza GIF) oltre ai valori RGB.<sup>[[3]](#references)[[5]](#references)</sup>
 
 ```python
 from PIL import Image
@@ -66,62 +66,62 @@ mask = bytes(255 if i == target else 0 for i in im.getdata())
 Image.frombytes("L", im.size, mask).save("index-mask.png")
 ```
 
-Per le GIF animate, esamina i fotogrammi separatamente. Pillow normalmente converte i fotogrammi successivi in RGB/RGBA durante il compositing; `GifImagePlugin.LOADING_STRATEGY = GifImagePlugin.LoadingStrategy.RGB_AFTER_DIFFERENT_PALETTE_ONLY` mantiene la modalità `P` solo finché la palette non cambia. Se un fotogramma ha una palette locale o è già stato sottoposto a compositing, esamina i dati originali del fotogramma indicizzato invece di trattare i pixel convertiti in RGB come indici.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Per le GIF animate, esamina separatamente i fotogrammi. Pillow normalmente converte i fotogrammi successivi in RGB/RGBA durante la composizione; `GifImagePlugin.LOADING_STRATEGY = GifImagePlugin.LoadingStrategy.RGB_AFTER_DIFFERENT_PALETTE_ONLY` mantiene la modalità `P` solo se la palette non cambia. Se un fotogramma ha una palette locale o è già stato composto, esamina i dati originali del fotogramma indicizzato invece di trattare i pixel convertiti in RGB come indici.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-### Strumenti
+### <span class="translation-source-anchor" id="tooling"></span>Strumenti
 
 #### zsteg
 
-`zsteg` enumera numerosi pattern di estrazione LSB/bit-plane per PNG/BMP:
+`zsteg` elenca molti schemi di estrazione LSB/piano di bit per PNG/BMP:
 
 ```bash
 zsteg -a file.png
 ```
 
-Repo: https://github.com/zed-0xff/zsteg
+Repository: https://github.com/zed-0xff/zsteg
 
 #### StegoVeritas / Stegsolve
 
-- `stegoVeritas`: esegue una serie di trasformazioni (metadati, trasformazioni dell’immagine, brute force delle varianti LSB).
+- `stegoVeritas`: esegue una serie di trasformazioni (metadati, trasformazioni dell'immagine, ricerca esaustiva delle varianti LSB).
 - `stegsolve`: filtri visivi manuali (isolamento dei canali, ispezione dei piani, XOR, ecc.).
 
 Download di Stegsolve: https://github.com/eugenekolo/sec-tools/tree/master/stego/stegsolve/stegsolve
 
-#### Trucchi di visibilità basati su FFT
+#### <span class="translation-source-anchor" id="fft-based-visibility-tricks"></span>Tecniche di visualizzazione basate su FFT
 
-La FFT non è un metodo di estrazione LSB; serve per i casi in cui il contenuto è nascosto deliberatamente nello spazio delle frequenze o in pattern sottili.
+La FFT non è un’estrazione LSB; si usa quando il contenuto è nascosto intenzionalmente nello spazio delle frequenze o in schemi sottili.
 
 - Demo EPFL: http://bigwww.epfl.ch/demo/ip/demos/FFT/
 - Fourifier: https://www.ejectamenta.com/Fourifier-fullscreen/
 - FFTStegPic: https://github.com/0xcomposure/FFTStegPic
 
-Strumenti di analisi preliminare basati sul web, spesso usati nei CTF:
+Strumenti di analisi preliminare basati sul Web, spesso usati nei CTF:
 
 - Aperi’Solve: https://aperisolve.com/
 - StegOnline: https://stegonline.georgeom.net/
 
-## Interni PNG: chunk, corruzione e dati nascosti
+## <span class="translation-source-anchor" id="png-internals-chunks-corruption-and-hidden-data"></span>Struttura interna dei PNG: chunk, corruzione e dati nascosti
 
-### Tecnica
+### <span class="translation-source-anchor" id="technique-1"></span>Tecnica
 
-PNG è un formato basato su chunk. In molte challenge il payload è memorizzato a livello di container/chunk anziché nei valori dei pixel:
+Il PNG è un formato suddiviso in chunk. In molte sfide il payload è memorizzato a livello di contenitore/chunk, anziché nei valori dei pixel:
 
-- **Byte extra dopo `IEND`** (molti visualizzatori ignorano i byte finali)
-- **Chunk ancillari non standard** che contengono payload; vedi il [flusso di lavoro per l’analisi dei chunk PNG e il carving](../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/png-tricks.md#extract-ancillary-chunk-payloads).
-- **Header corrotti** che nascondono le dimensioni o bloccano i parser finché non vengono corretti
+- **Byte aggiuntivi dopo `IEND`** (molti visualizzatori ignorano i byte finali)
+- **Chunk ausiliari non standard** che contengono payload; vedi [Procedura per esplorare i chunk PNG ed estrarre i dati](../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/png-tricks.md#extract-ancillary-chunk-payloads).
+- **Intestazioni corrotte** che nascondono le dimensioni o bloccano i parser finché non vengono corrette
 
-Posizioni dei chunk particolarmente interessanti da esaminare:
+Posizioni dei chunk da esaminare con particolare attenzione:
 
-- `tEXt` / `iTXt` / `zTXt` (metadati testuali, a volte compressi)
-- `iCCP` (profilo ICC) e altri chunk ancillari usati come vettori
-- `eXIf` (dati EXIF in PNG)
+- `tEXt` / `iTXt` / `zTXt` (metadati testuali, talvolta compressi)
+- `iCCP` (profilo ICC) e altri chunk ausiliari usati come vettore
+- `eXIf` (dati EXIF nei PNG)
 
-### Byte di filtro delle scanline PNG come vettore
+### <span class="translation-source-anchor" id="png-scanline-filter-bytes-as-a-carrier"></span>Byte di filtro delle linee di scansione PNG usati come vettore
 
-PNG memorizza un byte del tipo di filtro (0–4) prima di ogni scanline nel flusso `IDAT` decompresso. Questi byte non sono valori dei pixel; i pixel RGB decodificati non conservano le scelte originali dei filtri e la ricodifica può modificarle. Un encoder può variare legittimamente i filtri, ma i pattern deliberati possono codificare un breve messaggio; una challenge recente usava i valori di filtro 1–4 come simboli a due bit. Esamina il **file originale** e concatena tutti i dati `IDAT` prima di decomprimerli. Nel caso seguente di immagini RGB/RGBA non interlacciate a 8 bit, lo stride è pari alla larghezza moltiplicata per il numero di canali; le immagini Adam7 richiedono larghezze delle scanline specifiche per ciascun pass.<sup>[[3]](#references)[[7]](#references)</sup>
+Prima di ogni linea di scansione, il PNG memorizza un byte con il tipo di filtro (0–4) nel flusso `IDAT` decompresso. Questi byte non sono valori dei pixel; i pixel RGB decodificati non conservano le scelte originali dei filtri, che possono cambiare durante la ricodifica. Un codificatore può variare legittimamente i filtri, ma schemi intenzionali possono codificare un breve messaggio; in una recente sfida i valori di filtro da 1 a 4 sono stati usati come simboli a due bit. Esamina il **file originale** e concatena tutti i dati `IDAT` prima di decomprimerli. Nel caso seguente, non interlacciato e a 8 bit RGB/RGBA, lo stride è pari alla larghezza moltiplicata per il numero di canali; le immagini Adam7 richiedono larghezze delle linee di scansione specifiche per ogni passaggio.<sup>[[3]](#references)[[7]](#references)</sup>
 
 <details>
-<summary>Elenco dei byte di filtro delle scanline PNG senza ricodificare</summary>
+<summary>Elencare i byte di filtro delle linee di scansione PNG senza ricodificare</summary>
 
 ```python
 from pathlib import Path
@@ -150,9 +150,9 @@ print(filters.hex(" "))
 
 </details>
 
-Eseguilo come `python3 filters.py suspect.png`. Verifica se la sequenza dei filtri, anziché i pixel decodificati, segue una mappatura plausibile dei simboli. La mappatura scelta dipende dalla challenge; la sola variazione non è una prova di steganografia.<sup>[[3]](#references)[[7]](#references)</sup>
+Eseguilo con `python3 filters.py suspect.png`. Verifica se la sequenza dei filtri, anziché i pixel decodificati, segue una mappatura plausibile dei simboli. La scelta della mappatura dipende dalla sfida; la sola variazione non prova la presenza di steganografia.<sup>[[3]](#references)[[7]](#references)</sup>
 
-### Comandi di triage
+### <span class="translation-source-anchor" id="triage-commands"></span>Comandi di triage
 
 ```bash
 magick identify -verbose file.png
@@ -162,10 +162,10 @@ pngcheck -v file.png
 Cosa cercare:
 
 - Combinazioni insolite di larghezza/altezza/profondità di bit/tipo di colore
-- Errori CRC/chunk (pngcheck di solito indica l’offset esatto)
+- Errori CRC/dei chunk (di solito pngcheck indica l'offset esatto)
 - Avvisi sulla presenza di dati aggiuntivi dopo `IEND`
 
-Se serve una visualizzazione più dettagliata dei chunk:
+Se ti serve un'analisi più approfondita dei chunk:
 
 ```bash
 pngcheck -vp file.png
@@ -174,24 +174,24 @@ exiftool -a -u -g1 file.png
 
 Riferimenti utili:
 
-- Specifica PNG (struttura, chunk): https://www.w3.org/TR/PNG/
-- Trucchi sui formati di file (casi limite PNG/JPEG/GIF): https://github.com/corkami/docs
+- Specifiche PNG (struttura, chunk): https://www.w3.org/TR/PNG/
+- Trucchi sui formati di file (casi particolari di PNG/JPEG/GIF): https://github.com/corkami/docs
 
-## JPEG: metadata, strumenti nel dominio DCT e limiti di ELA
+## <span class="translation-source-anchor" id="jpeg-metadata-dct-domain-tools-and-ela-limitations"></span>JPEG: metadati, strumenti per il dominio DCT e limiti dell'ELA
 
-### Tecnica
+### <span class="translation-source-anchor" id="technique-2"></span>Tecnica
 
-JPEG non viene memorizzato come pixel grezzi: viene compresso nel dominio DCT. Per questo gli strumenti stego per JPEG sono diversi dagli strumenti LSB per PNG:
+JPEG non è memorizzato come pixel grezzi: è compresso nel dominio DCT. Per questo gli strumenti di steganografia per JPEG sono diversi da quelli per LSB in PNG:
 
-- I payload nei metadata/commenti sono a livello di file (facili da individuare e veloci da ispezionare)
-- Gli strumenti stego nel dominio DCT incorporano bit nei coefficienti di frequenza
+- I payload di metadati/commenti sono a livello di file (facili da individuare e rapidi da esaminare)
+- Gli strumenti di steganografia nel dominio DCT incorporano bit nei coefficienti di frequenza
 
-Dal punto di vista operativo, considera JPEG come:
+In pratica, considera JPEG come:
 
-- Un contenitore per segmenti di metadata (facili da individuare e veloci da ispezionare)
-- Un dominio di segnali compressi (coefficienti DCT) in cui operano strumenti stego specializzati
+- Un contenitore di segmenti di metadati (facili da individuare e rapidi da esaminare)
+- Un dominio di segnali compressi (coefficienti DCT) in cui operano strumenti di steganografia specializzati
 
-### Controlli rapidi
+### <span class="translation-source-anchor" id="quick-checks"></span>Controlli rapidi
 
 ```bash
 exiftool file.jpg
@@ -199,38 +199,38 @@ strings -n 6 file.jpg | head
 binwalk file.jpg
 ```
 
-Posizioni ad alto segnale:
+Posizioni con alta probabilità di rilevamento:
 
 - Metadati EXIF/XMP/IPTC
-- Segmento commento JPEG (`COM`)
-- Segmenti applicazione (`APP1` per EXIF, `APPn` per dati del produttore)
+- Segmento di commento JPEG (`COM`)
+- Segmenti applicativi (`APP1` per EXIF, `APPn` per dati dei produttori)
 
-### Strumenti comuni
+### <span class="translation-source-anchor" id="common-tools"></span>Strumenti comuni
 
 - OutGuess: https://github.com/resurrecting-open-source-projects/outguess
 - OpenStego: https://www.openstego.com/
 
-Se stai cercando specificamente payload steghide nei JPEG, valuta l'uso di `stegseek` (bruteforce più veloce rispetto agli script meno recenti):
+Se hai a che fare specificamente con payload di steghide nei JPEG, valuta di usare `stegseek` (più veloce nel brute force rispetto agli script precedenti):
 
 - [https://github.com/RickdeJager/stegseek](https://github.com/RickdeJager/stegseek)
 
-### Error Level Analysis
+### <span class="translation-source-anchor" id="error-level-analysis"></span>Analisi del livello di errore
 
-ELA evidenzia diversi artefatti di ricompressione; può indicare le regioni che sono state modificate, ma non è di per sé un rilevatore di stego:
+L’ELA evidenzia diversi artefatti di ricompressione; può indicare le aree che sono state modificate, ma non è di per sé un rilevatore di steganografia:
 
 - [https://29a.ch/sandbox/2012/imageerrorlevelanalysis/](https://29a.ch/sandbox/2012/imageerrorlevelanalysis/)
 
-## Immagini animate
+## <span class="translation-source-anchor" id="animated-images"></span>Immagini animate
 
-### Tecnica
+### <span class="translation-source-anchor" id="technique-3"></span>Tecnica
 
-Per le immagini animate, presumi che il messaggio sia:
+Per le immagini animate, supponi che il messaggio sia:
 
-- In un singolo frame (facile), oppure
-- Distribuito su più frame (l'ordine è importante), oppure
-- Visibile solo confrontando frame consecutivi
+- In un singolo fotogramma (facile), oppure
+- Distribuito su più fotogrammi (l’ordine è importante), oppure
+- Visibile solo confrontando fotogrammi consecutivi
 
-### Estrai i frame
+### <span class="translation-source-anchor" id="extract-frames"></span>Estrai i fotogrammi
 
 ```bash
 ffmpeg -i anim.gif frame_%04d.png
@@ -243,17 +243,17 @@ Strumenti alternativi:
 - `gifsicle --explode anim.gif` (estrazione rapida dei fotogrammi)
 - `imagemagick`/`magick` per le trasformazioni dei singoli fotogrammi
 
-Il frame differencing è spesso decisivo:
+Il confronto tra fotogrammi è spesso decisivo:
 
 ```bash
 magick frame_0001.png frame_0002.png -compose difference -composite diff.png
 ```
 
-### Codifica APNG tramite conteggio dei pixel
+### <span class="translation-source-anchor" id="apng-pixel-count-encoding"></span>Codifica tramite conteggio dei pixel APNG
 
 - Rileva i contenitori APNG: `exiftool -a -G1 file.png | grep -i animation` oppure `file`.
-- Estrai i frame senza modificarne la temporizzazione: `ffmpeg -i file.png -vsync 0 frames/frame_%03d.png`.
-- Recupera i payload codificati come conteggi di pixel per frame:
+- Estrai i fotogrammi senza modificarne la temporizzazione: `ffmpeg -i file.png -vsync 0 frames/frame_%03d.png`.
+- Recupera i payload codificati come conteggi di pixel per fotogramma:
 
 ```python
 from PIL import Image
@@ -266,22 +266,22 @@ for f in sorted(glob.glob('frames/frame_*.png')):
 print(bytes(out).decode('latin1'))
 ```
 
-Le sfide animate possono codificare ogni byte come il numero di pixel di un colore specifico in ogni fotogramma; concatenando i conteggi si ricostruisce il messaggio.<sup>[[1]](#references)</sup>
+Le challenge animate possono codificare ogni byte come il conteggio di un colore specifico in ciascun fotogramma; concatenando i conteggi si ricostruisce il messaggio.<sup>[[1]](#references)</sup>
 
-## Incorporamento protetto da password
+## <span class="translation-source-anchor" id="password-protected-embedding"></span>Incorporamento protetto da password
 
-Se sospetti che l’incorporamento sia protetto da una passphrase anziché basarsi su manipolazioni a livello di pixel, di solito questa è la strada più rapida.
+Se sospetti un incorporamento protetto da passphrase anziché una manipolazione a livello di pixel, di solito questa è la strada più veloce.
 
 ### steghide
 
-Supporta `JPEG, BMP, WAV, AU` e può incorporare/estrarre payload cifrati.
+Supporta `JPEG, BMP, WAV, AU` e può incorporare/estrarre payload crittografati.
 
 ```bash
 steghide info file
 steghide extract -sf file --passphrase 'password'
 ```
 
-Repo: https://github.com/StefanoDeVuono/steghide
+Repository: https://github.com/StefanoDeVuono/steghide
 
 ### StegCracker
 
@@ -289,13 +289,13 @@ Repo: https://github.com/StefanoDeVuono/steghide
 stegcracker file.jpg wordlist.txt
 ```
 
-Repo: https://github.com/Paradoxis/StegCracker
+Repository: https://github.com/Paradoxis/StegCracker
 
 ### stegpy
 
 Supporta PNG/BMP/GIF/WebP/WAV.
 
-Repo: https://github.com/dhsdshdhk/stegpy
+Repository: https://github.com/dhsdshdhk/stegpy
 
 
 
@@ -303,11 +303,11 @@ Repo: https://github.com/dhsdshdhk/stegpy
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Flagvent 2025 (Medium) — pink, La lista dei desideri di Babbo Natale, Metadati di Natale, Rumore catturato](https://0xdf.gitlab.io/flagvent2025/medium)
-- [2] [Write-up HackVent 2024 — Colori contorti](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)
-- [3] [Specifica Portable Network Graphics (PNG), terza edizione](https://www.w3.org/TR/png-3/)
-- [4] [XESXOR — In profondità c’è qualcosa nell’acqua](https://www.xesxor.com/writeups/custom-other-deep-down-there-s-something-in-the-water)
-- [5] [Formati di file immagine Pillow — GIF](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html)
-- [6] [Specifica GIF89a](https://giflib.sourceforge.net/gifstandard/GIF89a.html)
-- [7] [Protocollo Afterimage — write-up CTF](https://github.com/Team-Cyfer-Trace/Crest-CTF-2.0-Writeup-by-Cyfer-Trace/blob/main/stegno/Afterimage-Protocol/writeup.md)
+- [1] [Flagvent 2025 (Medio) — pink, Santa’s Wishlist, Christmas Metadata, Captured Noise](https://0xdf.gitlab.io/flagvent2025/medium)
+- [2] [Resoconto di HackVent 2024 — Twisted Colors](https://www.bigigloo.de/download/Write-Up_HackVent_2024.pdf)
+- [3] [Specifiche Portable Network Graphics (PNG), terza edizione](https://www.w3.org/TR/png-3/)
+- [4] [XESXOR — In profondità c'è qualcosa nell'acqua](https://www.xesxor.com/writeups/custom-other-deep-down-there-s-something-in-the-water)
+- [5] [Formati di file immagine di Pillow — GIF](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html)
+- [6] [Specifiche GIF89a](https://giflib.sourceforge.net/gifstandard/GIF89a.html)
+- [7] [Protocollo Afterimage — resoconto CTF](https://github.com/Team-Cyfer-Trace/Crest-CTF-2.0-Writeup-by-Cyfer-Trace/blob/main/stegno/Afterimage-Protocol/writeup.md)
 {{#include ../../banners/hacktricks-training.md}}
