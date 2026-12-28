@@ -10,6 +10,7 @@
 # 🤩 일반적인 방법론 및 자료
 
 - [침투 테스트 방법론](generic-methodologies-and-resources/pentesting-methodology.md)
+- [위협 모델링](generic-methodologies-and-resources/threat-modeling.md)
 - [침투 후 수집 도구](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [타사 도구 및 리소스](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [소스 코드 검토 / SAST 도구](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [기본 Python](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE 메신저 전달 확인 타이밍 부채널](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp 프리키 번들 보충 부채널](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [위협 모델링](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua 샌드박스 탈출](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 디지털 포렌식
@@ -1166,6 +1166,7 @@
   - [AI 모델 데이터 준비](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [AI 모델 도구 및 플랫폼](AI/AI-Model-Tools-and-Platforms.md)
   - [노출된 자체 호스팅 AI 서비스](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [자체 호스팅 LLM 추론 보안 강화](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [AI 모델 원격 코드 실행(RCE)](AI/AI-Models-RCE.md)
     - [Keras 모델 역직렬화 RCE 및 가젯 탐색](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [AI를 이용한 KYC 우회](AI/KYC-Bypass-Using-AI.md)
