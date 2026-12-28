@@ -11,6 +11,7 @@
 - Издвојте **информације** и потражите **малвер** унутар pcap датотеке у [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Потражите **злонамерне активности** помоћу сајта [**www.virustotal.com**](https://www.virustotal.com) и [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Потпуна анализа pcap датотеке из прегледача у** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Potpuna pcap/PCAPNG analiza iz pregledača uz lokalno parsiranje** u [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Издвајање информација
 

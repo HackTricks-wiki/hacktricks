@@ -1415,7 +1415,7 @@ cat /home/$USER/docker/previous/public/examples/flag
 
 Terraform razrešava simboličku vezu i kopira stvarni `/root/root.txt` na odredište koje napadač može da čita. Isti pristup može da se iskoristi za **upis** u privilegovane putanje tako što se unapred kreiraju simboličke veze ka odredištu (npr. usmeravanjem odredišne putanje provajdera unutar `/etc/cron.d/`).
 
-### requiretty / !requiretty
+### <span class="translation-source-anchor" id="requiretty--requiretty"></span>zahteva TTY / !zahteva TTY
 
 U nekim starijim distribucijama sudo može biti konfigurisan sa opcijom `requiretty`, koja primorava sudo da se pokreće samo iz interaktivnog TTY-ja. Ako je podešeno `!requiretty` (ili opcija nije navedena), sudo može da se izvrši iz neinteraktivnih konteksta, kao što su obrnute ljuske, cron poslovi ili skripte.
 
@@ -1545,6 +1545,7 @@ Defaults        env_keep += LD_PRELOAD
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");
@@ -2411,7 +2412,7 @@ S druge strane, `/etc/init` povezuje se sa **Upstart-om**, novijim sistemom za *
 - [27] [NVISO – Назовите это, VMware это упростит (CVE-2025-41244)](https://blog.nviso.eu/2025/09/29/you-name-it-vmware-elevates-it-cve-2025-41244/)
 - [28] [Stratascale – CVE-2025-32463: Повишење привилегија путем Sudo chroot-а](https://www.stratascale.com/resource/cve-2025-32463-sudo-chroot-elevation-of-privilege/)
 - [29] [Rich Mirch – рањивости за повишење привилегија у Sudo-у CVE-2025-32462 и CVE-2025-32463](https://blog.mirch.io/sudo-elevation-of-privilege-vulnerabilities/)
-- [30] [0xdf – HTB: Browsed](https://0xdf.gitlab.io/2026/03/28/htb-browsed.html)
+- [30] [0xdf – HTB: Pregledano](https://0xdf.gitlab.io/2026/03/28/htb-browsed.html)
 - [31] [PEP 3147 – директоријуми PYC складишта](https://peps.python.org/pep-3147/)
 - [32] [Документација за Python importlib](https://docs.python.org/3/library/importlib.html)
 - [33] [проблема № 74 в polkit/polkit](https://gitlab.freedesktop.org/polkit/polkit/issues/74)
