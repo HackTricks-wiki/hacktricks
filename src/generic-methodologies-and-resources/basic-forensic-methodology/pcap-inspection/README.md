@@ -11,6 +11,7 @@
 - [**PacketTotal**](https://packettotal.com) में pcap के अंदर **मैलवेयर** खोजें और **जानकारी** निकालें।<sup>[[16]](#references)</sup>
 - [**www.virustotal.com**](https://www.virustotal.com) का उपयोग करके **दुर्भावनापूर्ण गतिविधि** खोजें और [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com)।<sup>[[3]](#references)[[4]](#references)</sup>
 - **ब्राउज़र से सीधे pcap का पूरा विश्लेषण करें** [**https://apackets.com/**](https://apackets.com/)।<sup>[[5]](#references)</sup>
+- **ब्राउज़र से स्थानीय पार्सिंग के साथ पूरा pcap/PCAPNG विश्लेषण** [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/) में।
 
 ## <span class="translation-source-anchor" id="extract-information"></span>जानकारी निकालें
 

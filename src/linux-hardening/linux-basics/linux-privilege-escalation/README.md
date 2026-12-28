@@ -1545,6 +1545,7 @@ Defaults        env_keep += LD_PRELOAD
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");
@@ -1981,7 +1982,7 @@ tmux -S /tmp/dev_sess attach -t 0 #Attach using a non-default tmux socket
 - **`/etc/securetty`**: उन स्थानों को सीमित करता है जहाँ root लॉग इन कर सकता है (TTY अनुमति-सूची)।
 - **`/etc/motd`**: लॉगिन के बाद दिखने वाला बैनर (इससे परिवेश या रखरखाव संबंधी विवरण उजागर हो सकते हैं)।
 
-### PermitRootLogin
+### <span class="translation-source-anchor" id="permitrootlogin"></span>रूट लॉगिन की अनुमति दें
 
 निर्दिष्ट करता है कि root ssh का उपयोग करके लॉग इन कर सकता है या नहीं। अपस्ट्रीम OpenSSH का डिफ़ॉल्ट `prohibit-password` है; वितरण का कॉन्फ़िगरेशन इसे बदल सकता है। संभावित मान:
 
@@ -1998,7 +1999,7 @@ tmux -S /tmp/dev_sess attach -t 0 #Attach using a non-default tmux socket
 
 प्रति-खाता CA विश्वास के अलग मार्ग के लिए, [SSH प्रमाणपत्र प्रिंसिपल सीमांकक भ्रम](../../../network-services-pentesting/pentesting-ssh.md#ssh-certificate-principal-delimiter-confusion) देखें।
 
-### AuthorizedKeysFile
+### <span class="translation-source-anchor" id="authorizedkeysfile"></span>अधिकृत कुंजियों की फ़ाइल
 
 यह उन फ़ाइलों को निर्दिष्ट करता है जिनमें उपयोगकर्ता प्रमाणीकरण के लिए इस्तेमाल की जा सकने वाली सार्वजनिक कुंजियाँ होती हैं। इसमें `%h` जैसे टोकन हो सकते हैं, जिन्हें होम डायरेक्टरी से बदल दिया जाएगा। **आप निरपेक्ष पथ निर्दिष्ट कर सकते हैं** (जो `/` से शुरू होते हैं) या **उपयोगकर्ता की होम डायरेक्टरी के सापेक्ष पथ**। उदाहरण के लिए:
 
