@@ -11,6 +11,7 @@
 - Estrai **informazioni** e cerca **malware** all'interno di un file pcap in [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Cerca **attività dannose** usando [**www.virustotal.com**](https://www.virustotal.com) e [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Analisi completa dei pcap dal browser con** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Análisis completo de pcap/PCAPNG desde el navegador con análisis local** en [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Estrai informazioni
 
