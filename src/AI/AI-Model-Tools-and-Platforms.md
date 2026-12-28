@@ -75,6 +75,10 @@ Use a token for your authorized Hub account; this is **not** a request for the S
 * **Models:** A repository of machine learning models contributed by the community which users can browse, try, and integrate models into their applications with minimal effort.
 * **API access:** APIs for invoking models from applications without operating the underlying inference infrastructure.
 
+## Self-hosted inference hardening
+
+For deploying an on-premise model server, see [self-hosted LLM inference hardening](AI-Self-Hosted-LLM-Inference-Hardening.md) for endpoint allowlists, rootless UNIX-socket containers, GPU device permissions and LSM confinement.
+
 ## Attacking exposed self-hosted AI services
 
 For black-box fingerprinting and testing of self-hosted model runners, agent builders, ML demo UIs, compute clusters and vector databases, check [Exposed Self-Hosted AI Services](AI-Exposed-Self-Hosted-AI-Services.md).

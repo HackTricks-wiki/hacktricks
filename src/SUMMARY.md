@@ -10,6 +10,7 @@
 # 🤩 Generic Methodologies & Resources
 
 - [Pentesting Methodology](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Threat Modeling](generic-methodologies-and-resources/threat-modeling.md)
 - [Post-Exploitation Collection Tools](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Third-Party Tools and Resources](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Source Code Review / SAST Tools](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Basic Python](generic-methodologies-and-resources/python/basic-python.md)
 - [E2EE Messenger Delivery-Receipt Timing Side Channels](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [WhatsApp Prekey-Bundle Refill Side Channel](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Threat Modeling](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua Sandbox Escape](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Digital Forensics
@@ -1166,6 +1166,7 @@
   - [AI Model Data Preparation](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [AI Model Tools and Platforms](AI/AI-Model-Tools-and-Platforms.md)
   - [Exposed Self-Hosted AI Services](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Self-Hosted LLM Inference Hardening](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [AI Models RCE](AI/AI-Models-RCE.md)
     - [Keras Model Deserialization RCE and Gadget Hunting](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [KYC Bypass Using AI](AI/KYC-Bypass-Using-AI.md)
