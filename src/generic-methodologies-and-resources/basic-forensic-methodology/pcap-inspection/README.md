@@ -11,6 +11,7 @@
 - [**PacketTotal**](https://packettotal.com)で、pcap内の**情報**を抽出し、**マルウェア**を検索します。<sup>[[16]](#references)</sup>
 - **悪意のある活動**を[**www.virustotal.com**](https://www.virustotal.com)で検索し、さらに [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com)。<sup>[[3]](#references)[[4]](#references)</sup>
 - **ブラウザーからpcapを完全に解析するには** [**https://apackets.com/**](https://apackets.com/)を利用します。<sup>[[5]](#references)</sup>
+- **ブラウザー上でのローカル解析による完全な pcap/PCAPNG 分析**（[**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/)）。
 
 ## <span class="translation-source-anchor" id="extract-information"></span>情報の抽出
 

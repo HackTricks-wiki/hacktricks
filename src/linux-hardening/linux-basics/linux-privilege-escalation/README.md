@@ -1545,6 +1545,7 @@ Defaults        env_keep += LD_PRELOAD
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void _init() {
     unsetenv("LD_PRELOAD");
@@ -2328,7 +2329,7 @@ DEVICE=eth0
 ../../main-system-information/escaping-from-limited-bash.md
 {{#endref}}
 
-### Cisco - vmanage
+### <span class="translation-source-anchor" id="cisco---vmanage"></span>シスコ - vManage
 
 
 {{#ref}}
