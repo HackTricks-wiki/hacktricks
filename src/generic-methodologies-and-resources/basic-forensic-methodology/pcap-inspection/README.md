@@ -11,6 +11,7 @@
 - Витягніть **інформацію** та шукайте **шкідливе програмне забезпечення** у файлі pcap за допомогою [**PacketTotal**](https://packettotal.com).<sup>[[16]](#references)</sup>
 - Шукайте **шкідливу активність** за допомогою [**www.virustotal.com**](https://www.virustotal.com) і [**www.hybrid-analysis.com**](https://www.hybrid-analysis.com).<sup>[[3]](#references)[[4]](#references)</sup>
 - **Повний аналіз pcap-файлу у браузері за допомогою** [**https://apackets.com/**](https://apackets.com/).<sup>[[5]](#references)</sup>
+- **Повний аналіз pcap/PCAPNG у браузері з локальним розбором** у [**https://pcapdecoder.com/**](https://pcapdecoder.com/online-pcap-analyzer/).
 
 ## <span class="translation-source-anchor" id="extract-information"></span>Витягування інформації
 
