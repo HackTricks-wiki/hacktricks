@@ -10,6 +10,7 @@
 # 🤩 Mbinu za Jumla na Rasilimali
 
 - [Mbinu za Upimaji wa Kupenya](generic-methodologies-and-resources/pentesting-methodology.md)
+- [Uundaji wa Modeli ya Vitisho](generic-methodologies-and-resources/threat-modeling.md)
 - [Zana za Ukusanyaji Baada ya Unyonyaji](generic-methodologies-and-resources/post-exploitation-collection-tools.md)
 - [Zana na Rasilimali za Watu Wengine](generic-methodologies-and-resources/third-party-tools-and-resources.md)
 - [Zana za Ukaguzi wa Msimbo Chanzo / SAST](generic-methodologies-and-resources/code-review-tools.md)
@@ -86,7 +87,6 @@
   - [Misingi ya Python](generic-methodologies-and-resources/python/basic-python.md)
 - [Njia za pembeni zinazotokana na muda wa risiti za uwasilishaji katika programu ya ujumbe ya E2EE](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
 - [Njia ya pembeni ya kujaza upya kifurushi cha funguo za awali za WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
-- [Uundaji wa Modeli ya Vitisho](generic-methodologies-and-resources/threat-modeling.md)
 - [Kutoroka kutoka Sandbox ya Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
 # 🔬 Uchunguzi wa Kidijitali
@@ -1166,6 +1166,7 @@
   - [Utayarishaji wa data ya modeli ya AI](AI/AI-Model-Data-Preparation-and-Evaluation.md)
   - [Zana na majukwaa ya modeli za AI](AI/AI-Model-Tools-and-Platforms.md)
   - [Huduma za AI zinazojipangisha zilizo wazi](AI/AI-Exposed-Self-Hosted-AI-Services.md)
+  - [Kuimarisha Uhitimishaji wa LLM Inayopangishwa kwenye Seva Binafsi](AI/AI-Self-Hosted-LLM-Inference-Hardening.md)
   - [RCE ya modeli za AI](AI/AI-Models-RCE.md)
     - [RCE kupitia udeserialishaji wa modeli ya Keras na uwindaji wa gadget](AI/keras-model-deserialization-rce-and-gadget-hunting.md)
   - [Kukwepa KYC kwa Kutumia AI](AI/KYC-Bypass-Using-AI.md)
