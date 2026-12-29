@@ -4,6 +4,8 @@
 
 ## <span class="translation-source-anchor" id="overview"></span>概要
 
+このページでは**修正前の動作**について説明します。MDSecは、RegPwnが**2026年3月のPatch Tuesday更新プログラム**で修正されたと報告しています。<sup>[[1]](#references)</sup>
+
 Windowsのアクセシビリティ機能は、ユーザー設定をHKCUに保存し、セッションごとのHKLMの場所に伝播します。**セキュアデスクトップ**への切り替え（ロック画面またはUACプロンプト）の際、**SYSTEM**コンポーネントがこれらの値を再コピーします。**セッションごとのHKLMキーがユーザーによって書き込み可能**な場合、特権書き込みの集中箇所となり、**レジストリ シンボリックリンク**でリダイレクトすることで、**任意のSYSTEMレジストリ書き込み**が可能になります。<sup>[[1]](#references)</sup>
 
 RegPwn手法は、この伝播チェーンを悪用し、`osk.exe`が使用するファイルに対する**オポチュニスティック ロック（oplock）** で短い競合ウィンドウを安定化させます。<sup>[[1]](#references)</sup>
@@ -18,8 +20,10 @@ RegPwn手法は、この伝播チェーンを悪用し、`osk.exe`が使用す�
   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **セッションごとのHKLM構成（`winlogon.exe`が作成、ユーザーが書き込み可能）**：
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- **セキュアデスクトップ／既定のユーザーハイブ（SYSTEMコンテキスト）**：
+- **LocalSystemプロファイルのハイブ（SYSTEMコンテキスト）**：
   - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+
+`HKU\.DEFAULT`は**LocalSystemプロファイルのハイブ**であり、新しいユーザープロファイルの作成に使用される既定のプロファイルテンプレート（`C:\Users\Default\NTUSER.DAT`）ではありません。<sup>[[3]](#references)[[4]](#references)</sup>
 
 セキュアデスクトップへの切り替え時の伝播（簡略図）：
 
@@ -69,6 +73,8 @@ oplockが発動すると、攻撃者はセッションごとのHKLMキーをレ�
 
 ## <span class="translation-source-anchor" id="related"></span>関連項目
 
+UAC の昇格プロンプトを制御するポリシーについては、[UAC - ユーザー アカウント制御](../authentication-credentials-uac-and-efs/uac-user-account-control.md#uac)を参照してください。
+
 その他のセキュアデスクトップ / UIAccessの動作については、次を参照してください。
 
 {{#ref}}
@@ -79,5 +85,7 @@ uiaccess-admin-protection-bypass.md
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [RegPwnの概念実証（PoC）](https://github.com/mdsecactivebreach/RegPwn)
+- [3] [.Default ユーザーは既定のユーザーではない - The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20070302-00/?p=27783)
+- [4] [CopyProfile を使用して既定のユーザー プロファイルをカスタマイズする - Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/customize-the-default-user-profile-by-using-copyprofile?view=windows-11)
 
 {{#include ../../banners/hacktricks-training.md}}
