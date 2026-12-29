@@ -19,6 +19,10 @@ Nei kernel interessati, l'apertura da parte di un utente non privilegiato di un 
 
 
 
+## <span class="translation-source-anchor" id="incident-response"></span>Risposta agli incidenti
+
+Per l’acquisizione di host attivi, le prove del file system e il triage delle tracce di chiamate di sistema, consulta [Analisi forense di Linux](../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#choose-by-evidence-or-task). La sezione [Telemetria eBPF e ricerca di rootkit](../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting) tratta i programmi e le mappe BPF. Per syslog, i journal, auditd, la cronologia dei comandi e la cronologia degli eventi USB, consulta [Analisi dei log di Linux](../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#system-and-authentication-log-files).
+
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [Avviso tecnico Qualys su CrackArmor](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)
