@@ -120,6 +120,8 @@ Tùy chọn `-r` của Suricata phát lại PCAP ở chế độ ngoại tuyến
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+Để thiết lập giao diện trực tiếp, cấu hình IPS nội tuyến và cú pháp chữ ký, hãy xem [Cài đặt Suricata và quy tắc](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata). Quy trình PCAP ngoại tuyến ở trên vẫn được giữ tại đây.
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) xử lý các luồng HTTP từ tệp PCAP, tùy chọn giải nén luồng gzip, quét các tệp đã trích xuất bằng YARA, ghi `report.txt` và có thể lưu các tệp khớp vào một thư mục.<sup>[[14]](#references)</sup>

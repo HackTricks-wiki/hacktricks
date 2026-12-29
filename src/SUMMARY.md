@@ -109,7 +109,6 @@
     - [Công cụ carving và khôi phục tệp/dữ liệu](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Kiểm tra Pcap](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [Phân tích pcap DNSCat](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Bảng mẹo Suricata & Iptables](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [Keystroke qua USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Phân tích Pcap Wifi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Mẹo Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - Thông tin mạng (trước đây là “Thông tin mạng”)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - Thu thập lưu lượng, tường lửa và rà soát lưu lượng ra](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Tường lửa Iptables và IDS/IPS Suricata.](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - Rà soát mạng cục bộ và socket](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - Chèn lệnh qua socket](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - Thông tin phần mềm (trước đây là “Thông tin phần mềm”)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
