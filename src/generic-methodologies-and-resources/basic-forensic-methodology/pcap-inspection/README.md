@@ -120,6 +120,8 @@ Suricata의 `-r` 옵션은 오프라인 모드에서 PCAP을 재생합니다. �
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+실시간 인터페이스 설정, 인라인 IPS 구성 및 시그니처 구문은 [Suricata 설치 및 규칙](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata)을 참조하세요. 위의 오프라인 PCAP 워크플로는 여기에 계속 남아 있습니다.
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap)은 PCAP 파일에서 HTTP 스트림을 처리하고, 선택적으로 gzip 스트림의 압축을 해제하며, 추출한 파일을 YARA로 검사하고, `report.txt`를 기록하며, 일치하는 파일을 디렉터리에 저장할 수 있습니다.<sup>[[14]](#references)</sup>

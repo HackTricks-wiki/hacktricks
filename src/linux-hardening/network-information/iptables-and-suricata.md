@@ -1,18 +1,20 @@
-# <span class="translation-source-anchor" id="suricata--iptables-cheatsheet"></span>Suricata & Iptables 요약표
+# <span class="translation-source-anchor" id="iptables-firewall-and-suricata-idsips"></span>Iptables 방화벽 및 Suricata IDS/IPS
 
-{{#include ../../../banners/hacktricks-training.md}}
+{{#include ../../banners/hacktricks-training.md}}
+
+Linux 패킷 필터링과 인라인 검사를 수행하려면 아래의 iptables 및 Suricata 섹션을 참조하세요. 호스트 연결 가능성을 확인하려면 먼저 [방화벽 및 송신 트래픽 점검](traffic-capture-and-firewall-egress.md#identify-firewall-layers)을 참조하고, 저장된 캡처 파일을 확인하려면 [오프라인 Suricata PCAP 검사](../../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md#suricata)를 사용하세요.
 
 ## Iptables
 
 ### <span class="translation-source-anchor" id="chains"></span>체인
 
-iptables에서 각 체인은 패킷 일치 규칙의 순차 목록입니다. 기본 `filter` 테이블에는 내장 `INPUT`, `FORWARD`, `OUTPUT` 체인이 있으며, 커널 구성과 로드된 모듈에 따라 `nat` 등의 다른 테이블을 사용할 수 있습니다.<sup>[[1]](#references)</sup>
+iptables에서 각 체인은 패킷 일치 규칙을 순차적으로 나열한 목록입니다. 기본 `filter` 테이블에는 내장 `INPUT`, `FORWARD`, `OUTPUT` 체인이 있습니다. `nat`와 같은 다른 테이블은 커널 구성 및 로드된 모듈에 따라 사용할 수 있습니다.<sup>[[1]](#references)</sup>
 
-- **입력 체인**: 들어오는 연결의 동작을 관리하는 데 사용됩니다.
-- **포워드 체인**: 로컬 시스템을 대상으로 하지 않는 들어오는 연결을 처리하는 데 사용됩니다. 이는 수신한 데이터가 다른 대상으로 전달되도록 하는 라우터 역할을 하는 장치에서 일반적입니다. 이 체인은 시스템이 라우팅, NAT 또는 이와 유사한 작업에 관여하는 경우에 주로 관련됩니다.
-- **출력 체인**: 나가는 연결을 규제하는 역할을 합니다.
+- **Input 체인**: 들어오는 연결의 동작을 관리하는 데 사용됩니다.
+- **Forward 체인**: 로컬 시스템을 대상으로 하지 않는 들어오는 연결을 처리하는 데 사용됩니다. 이는 수신한 데이터가 다른 대상으로 전달되는 라우터 역할 장치에서 흔히 볼 수 있습니다. 이 체인은 주로 시스템이 라우팅, NAT 또는 유사한 작업을 수행할 때 관련이 있습니다.
+- **Output 체인**: 나가는 연결을 제어하는 데 사용됩니다.
 
-이러한 체인은 네트워크 트래픽을 질서 있게 처리하며, 시스템으로 들어오고 시스템을 통과해 시스템 밖으로 나가는 데이터의 흐름을 제어하는 세부 규칙을 지정할 수 있도록 합니다.
+이러한 체인은 네트워크 트래픽을 질서 있게 처리하며, 시스템으로 들어오고 시스템을 통과하여 시스템에서 나가는 데이터 흐름을 제어하는 세부 규칙을 지정할 수 있게 합니다.
 
 문자열 일치 예제에서는 표준 `string` 일치를 사용합니다. `--icase`를 지정하지 않으면 대소문자를 구분하며, `--algo`는 BM 또는 KMP 검색 전략을 선택합니다.<sup>[[2]](#references)</sup>
 
@@ -53,11 +55,44 @@ ip6tables-save > /etc/sysconfig/ip6tables
 iptables-restore < /etc/sysconfig/iptables
 ```
 
+### <span class="translation-source-anchor" id="loopback-connection-state-and-default-policies"></span>루프백, 연결 상태 및 기본 정책
+
+```bash
+#Delete curent rules and chains
+iptables --flush
+iptables --delete-chain
+
+#allow loopback
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A OUTPUT -o lo -j ACCEPT
+
+#drop ICMP
+iptables -A INPUT -p icmp -m icmp --icmp-type any -j DROP
+iptables -A OUTPUT -p icmp -j DROP
+
+#allow established connections
+iptables -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
+
+#allow ssh, http, https, dns
+iptables -A INPUT -s 10.10.10.10/24 -p tcp -m tcp --dport 22 -j ACCEPT
+iptables -A INPUT -p tcp -m state --state NEW -m tcp --dport 80 -j ACCEPT
+iptables -A INPUT -p tcp -m state --state NEW -m tcp --dport 443 -j ACCEPT
+iptables -A INPUT -p udp -m udp --sport 53 -j ACCEPT
+iptables -A INPUT -p tcp -m tcp --sport 53 -j ACCEPT
+iptables -A OUTPUT -p udp -m udp --dport 53 -j ACCEPT
+iptables -A OUTPUT -p tcp -m tcp --dport 53 -j ACCEPT
+
+#default policies
+iptables -P INPUT DROP
+iptables -P FORWARD ACCEPT
+iptables -P OUTPUT ACCEPT
+```
+
 ## Suricata
 
-### <span class="translation-source-anchor" id="설치-및-설정"></span><span class="translation-source-anchor" id="install--config"></span>설치 및 구성
+### <span class="translation-source-anchor" id="install--config"></span>설치 및 구성
 
-아래 패키지 명령은 배포판 및 릴리스별로 다릅니다. 공식 설치 가이드에는 Ubuntu PPA, Debian 백포트, RPM 패키지 및 systemd 서비스 관리 방법이 안내되어 있습니다.<sup>[[3]](#references)</sup>
+아래 패키지 명령은 배포판과 릴리스에 따라 다릅니다. 공식 설치 가이드에는 Ubuntu PPA, Debian 백포트, RPM 패키지 및 systemd 서비스 관리 방법이 설명되어 있습니다.<sup>[[3]](#references)</sup>
 
 ```bash
 # Package installation details vary by distribution and release; see References.
@@ -122,63 +157,63 @@ Type=simple
 systemctl daemon-reload
 ```
 
-`suricata-update` 시퀀스는 규칙 소스를 가져오고, 나열하고, 활성화하고, 로드하기 위한 Suricata의 문서화된 워크플로를 따릅니다.<sup>[[4]](#references)</sup> 위의 `suricatasc` 명령은 문서화된 비차단 Unix 소켓 규칙 재로드 방식입니다.<sup>[[8]](#references)</sup> NFQUEUE 규칙은 로컬 입력/출력 트래픽을 Suricata로 보내며, `-q 0`은 인라인 처리를 위해 큐 0을 선택합니다.<sup>[[7]](#references)</sup>
+`suricata-update` 시퀀스는 규칙 소스를 가져오고, 나열하고, 활성화하는 Suricata의 문서화된 워크플로를 따릅니다. 규칙 소스를 로드합니다.<sup>[[4]](#references)</sup> 위의 `suricatasc` 명령은 문서화된 비차단 Unix 소켓 규칙 다시 로드 방법입니다.<sup>[[8]](#references)</sup> NFQUEUE 규칙은 로컬 입력/출력 트래픽을 Suricata로 보내며, `-q 0`은 인라인 처리를 위해 큐 0을 선택합니다.<sup>[[7]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="rules-definitions"></span>규칙 정의
 
 Suricata 규칙/시그니처는 세 부분으로 구성됩니다.<sup>[[5]](#references)</sup>
 
-- **동작**은 시그니처가 일치할 때 어떤 일이 발생하는지 지정합니다.
-- **헤더**는 프로토콜, IP 주소, 포트 및 방향을 선택합니다.
-- **규칙 옵션**은 일치 항목에 해당하는 세부 정보를 정의합니다.
+- **동작**은 시그니처가 일치할 때 수행할 작업을 지정합니다.
+- **헤더**는 프로토콜, IP 주소, 포트 및 방향을 지정합니다.
+- **규칙 옵션**은 일치 항목별 세부 정보를 정의합니다.
 
 ```bash
 alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"HTTP GET Request Containing Rule in URI"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"rule"; fast_pattern; classtype:bad-unknown; sid:123; rev:1;)
 ```
 
-#### <span class="translation-source-anchor" id="유효한-action은-다음과-같습니다"></span><span class="translation-source-anchor" id="valid-actions-are"></span>**유효한 동작은 다음과 같습니다**
+#### <span class="translation-source-anchor" id="valid-actions-are"></span>**유효한 작업**
 
 - alert - 경고 생성
-- pass - 패킷에 대한 추가 검사를 중지
+- pass - 패킷에 대한 추가 검사를 중단
 - **drop** - 패킷을 삭제하고 경고 생성
 - **reject** - 일치하는 패킷의 발신자에게 RST/ICMP 도달 불가 오류 전송.
 - rejectsrc - _reject_ 와 동일
 - rejectdst - 일치하는 패킷의 수신자에게 RST/ICMP 오류 패킷 전송.
-- rejectboth - 대화의 양쪽에 RST/ICMP 오류 패킷 전송.
+- rejectboth - 통신의 양쪽 모두에 RST/ICMP 오류 패킷 전송.
 
 #### <span class="translation-source-anchor" id="protocols"></span>**프로토콜**
 
-- tcp (tcp 트래픽용)
+- tcp (TCP 트래픽용)
 - udp
 - icmp
 - ip (ip는 ‘모두’ 또는 ‘임의’를 의미)
-- _layer7 프로토콜_: http, ftp, tls, smb, dns, ssh 등.<sup>[[5]](#references)</sup>
+- _레이어 7 프로토콜_: http, ftp, tls, smb, dns, ssh 등.<sup>[[5]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="source-및-destination-address"></span><span class="translation-source-anchor" id="source-and-destination-addresses"></span>소스 및 대상 주소
+#### <span class="translation-source-anchor" id="source-and-destination-addresses"></span>출발지 및 목적지 주소
 
-Suricata는 IP 범위, 부정, 그룹화된 주소 목록을 지원합니다.<sup>[[5]](#references)</sup>
+Suricata는 IP 범위, 부정 및 그룹화된 주소 목록을 지원합니다.<sup>[[5]](#references)</sup>
 
-| 예시                          | 의미                                    |
+| 예시                       | 의미                                  |
 | ----------------------------- | ---------------------------------------- |
 | ! 1.1.1.1                     | 1.1.1.1을 제외한 모든 IP 주소             |
 | !\[1.1.1.1, 1.1.1.2]          | 1.1.1.1과 1.1.1.2를 제외한 모든 IP 주소 |
-| $HOME_NET                     | yaml에서 설정한 HOME_NET                  |
-| \[$EXTERNAL\_NET, !$HOME_NET] | EXTERNAL_NET이며 HOME_NET은 아님          |
-| \[10.0.0.0/24, !10.0.0.5]     | 10.0.0.5를 제외한 10.0.0.0/24            |
+| $HOME_NET                     | yaml에서 설정한 HOME_NET 값         |
+| \[$EXTERNAL\_NET, !$HOME_NET] | EXTERNAL_NET 및 HOME_NET 제외            |
+| \[10.0.0.0/24, !10.0.0.5]     | 10.0.0.0/24, 단 10.0.0.5 제외          |
 
-#### <span class="translation-source-anchor" id="source-및-destination-port"></span><span class="translation-source-anchor" id="source-and-destination-ports"></span>소스 및 대상 포트
+#### <span class="translation-source-anchor" id="source-and-destination-ports"></span>출발지 및 목적지 포트
 
 Suricata는 포트 범위, 부정, 포트 목록을 지원합니다.<sup>[[5]](#references)</sup>
 
-| 예시            | 의미                                      |
-| --------------- | ---------------------------------------- |
-| any             | 임의의 주소                              |
-| \[80, 81, 82]   | 포트 80, 81 및 82                       |
-| \[80: 82]       | 80부터 82까지의 범위                     |
-| \[1024: ]       | 1024부터 가장 높은 포트 번호까지         |
-| !80             | 80을 제외한 모든 포트                    |
-| \[80:100,!99]   | 80부터 100까지의 범위에서 99는 제외      |
-| \[1:80,!\[2,4]] | 1부터 80까지의 범위에서 포트 2와 4는 제외 |
+| 예시         | 의미                                |
+| --------------- | -------------------------------------- |
+| 임의             | 임의 주소                            |
+| \[80, 81, 82]   | 포트 80, 81 및 82                     |
+| \[80: 82]       | 80부터 82까지의 범위                  |
+| \[1024: ]       | 1024부터 가장 높은 포트 번호까지 |
+| !80             | 80을 제외한 모든 포트                      |
+| \[80:100,!99]   | 80부터 100까지의 범위(99 제외) |
+| \[1:80,!\[2,4]] | 1~80 범위(포트 2와 4 제외)  |
 
 #### <span class="translation-source-anchor" id="direction"></span>방향
 
@@ -191,7 +226,7 @@ source <> destination  (both directions)
 
 #### <span class="translation-source-anchor" id="keywords"></span>키워드
 
-아래 예제에서는 메타데이터, IP, ICMP, 페이로드 및 애플리케이션 계층 옵션을 비롯한 Suricata의 규칙 키워드를 사용합니다. 공식 규칙 문서에는 이러한 키워드군과 해당 구문이 정리되어 있습니다.<sup>[[6]](#references)[[9]](#references)</sup>
+아래 예에서는 메타데이터, IP, ICMP, 페이로드 및 애플리케이션 계층 옵션을 비롯한 Suricata 규칙 키워드를 사용합니다. 공식 규칙 문서에는 이러한 분류와 구문이 정리되어 있습니다.<sup>[[6]](#references)[[9]](#references)</sup>
 
 ```bash
 # Meta Keywords
@@ -243,8 +278,8 @@ drop tcp any any -> any 8000 (msg:"8000 port"; sid:1000;)
 - [4] [9.1. Suricata-Update를 사용한 규칙 관리 — Suricata 8.0.1 문서](https://docs.suricata.io/en/suricata-8.0.1/rule-management/suricata-update.html)
 - [5] [8.1. 규칙 형식 — Suricata 8.0.3 문서](https://docs.suricata.io/en/suricata-8.0.3/rules/intro.html)
 - [6] [8.7. 페이로드 키워드 — Suricata 8.0.3 문서](https://docs.suricata.io/en/suricata-8.0.3/rules/payload-keywords.html)
-- [7] [15. Linux용 IPS/인라인 설정 — Suricata 7.0.15 문서](https://docs.suricata.io/en/suricata-7.0.15/setting-up-ipsinline-for-linux.html)
+- [7] [15. Linux에서 IPS/인라인 설정 — Suricata 7.0.15 문서](https://docs.suricata.io/en/suricata-7.0.15/setting-up-ipsinline-for-linux.html)
 - [8] [9.3. 규칙 다시 로드 — Suricata 7.0.14 문서](https://docs.suricata.io/en/suricata-7.0.14/rule-management/rule-reload.html)
 - [9] [8. Suricata 규칙 — Suricata 8.0.3 문서](https://docs.suricata.io/en/suricata-8.0.3/rules/index.html)
 
-{{#include ../../../banners/hacktricks-training.md}}
+{{#include ../../banners/hacktricks-training.md}}

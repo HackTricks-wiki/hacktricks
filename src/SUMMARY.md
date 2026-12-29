@@ -109,7 +109,6 @@
     - [파일/데이터 카빙 및 복구 도구](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Pcap 검사](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [DNSCat pcap 분석](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Suricata & Iptables 요약표](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [USB 키 입력](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Wifi Pcap 분석](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark 트릭](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - 네트워크 정보 (이전 명칭: “네트워크 정보”)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - 트래픽 캡처, 방화벽 및 외부 송신 분류](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Iptables 방화벽 및 Suricata IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - 로컬 네트워크 및 소켓 분류](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - 소켓 명령어 삽입](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - 소프트웨어 정보 (이전 명칭: “소프트웨어 정보”)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
