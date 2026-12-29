@@ -16,6 +16,8 @@
 | Zeek लॉग | [Zeek कनेक्शन और DNS लॉग विश्लेषण](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows फ़ाइल सिस्टम, एप्लिकेशन या रजिस्ट्री साक्ष्य | [Windows आर्टिफ़ैक्ट कैटलॉग](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows इवेंट लॉग (EVTX) | [लॉग के स्थान, व्यूअर और इवेंट विश्लेषण](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linux सिस्टम/प्रमाणीकरण लॉग और इतिहास | [Linux लॉग फ़ाइलें और इतिहास आर्टिफ़ैक्ट](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linux systemd जर्नल या ऑडिट रिकॉर्ड | [जर्नल संरक्षण, ऑफ़लाइन निरीक्षण और फ़िल्टरिंग](linux-log-analysis.md#systemd-journal-triage-journalctl); [auditd एट्रिब्यूशन और कुंजी-आधारित खोजें](linux-log-analysis.md#audit-framework-triage-auditd) |
 | फ़ाइल में बदलाव या बेसलाइन में विचलन | [फ़ाइल इंटेग्रिटी मॉनिटरिंग (FIM) और बेसलाइन की तुलना](file-integrity-monitoring.md#baseline) |
 | पुनर्प्राप्त एप्लिकेशन या फ़ाइल-फ़ॉर्मैट आर्टिफ़ैक्ट | [सॉफ़्टवेयर और फ़ाइल प्रकार के अनुसार विशिष्ट निरीक्षण](specific-software-file-type-tricks/README.md) |
 

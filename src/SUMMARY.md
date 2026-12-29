@@ -100,6 +100,7 @@
   - [iOS बैकअप फॉरेंसिक्स](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Android फॉरेंसिक्स](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Linux फॉरेंसिक्स](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Linux लॉग विश्लेषण (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [मालवेयर विश्लेषण](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Android मालवेयर शोषण-पश्चात](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [मेमोरी डंप विश्लेषण](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)
