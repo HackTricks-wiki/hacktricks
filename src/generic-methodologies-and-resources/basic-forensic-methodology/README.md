@@ -16,6 +16,8 @@ Use the **Digital Forensics** section in the book navigation, or choose an entry
 | Zeek logs | [Zeek connection and DNS log analysis](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows filesystem, application, or registry evidence | [Windows artifact catalog](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows event logs (EVTX) | [Log locations, viewers, and event analysis](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linux system/authentication logs and histories | [Linux log files and history artifacts](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linux systemd journals or audit records | [Journal preservation, offline inspection, and filtering](linux-log-analysis.md#systemd-journal-triage-journalctl); [auditd attribution and keyed searches](linux-log-analysis.md#audit-framework-triage-auditd) |
 | File changes or baseline drift | [File integrity monitoring (FIM) and baseline comparison](file-integrity-monitoring.md#baseline) |
 | Recovered application or file-format artifact | [Software- and file-type-specific inspection](specific-software-file-type-tricks/README.md) |
 

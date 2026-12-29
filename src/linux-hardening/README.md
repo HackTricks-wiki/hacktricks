@@ -19,6 +19,10 @@ On affected kernels, opening an AppArmor securityfs policy-control file as an un
 
 
 
+## Incident response
+
+For live-host acquisition, filesystem evidence, and syscall trace triage, use [Linux Forensics](../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#choose-by-evidence-or-task). Its [eBPF telemetry and rootkit hunting](../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting) section covers BPF programs and maps. For syslog, journals, auditd, command histories, and USB event history, use [Linux log analysis](../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#system-and-authentication-log-files).
+
 ## References
 
 - [1] [Qualys CrackArmor technical advisory](https://cdn2.qualys.com/advisory/2026/03/10/crack-armor.txt)

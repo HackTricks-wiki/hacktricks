@@ -100,6 +100,7 @@
   - [Ios Backup Forensics](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Android Forensics](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Linux Forensics](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Linux Log Analysis (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Malware Analysis](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Android Malware Post-Exploitation](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Memory dump analysis](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)
