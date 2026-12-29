@@ -120,6 +120,8 @@ Suricata'nın `-r` seçeneği, bir PCAP dosyasını çevrimdışı modda yeniden
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+Canlı arayüz kurulumu, satır içi IPS yapılandırması ve imza söz dizimi için [Suricata kurulumu ve kuralları](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata) sayfasına bakın. Çevrimdışı PCAP iş akışı yukarıda kalır.
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap), PCAP dosyalarındaki HTTP akışlarını işler, isteğe bağlı olarak gzip akışlarının sıkıştırmasını açar, çıkarılan dosyaları YARA ile tarar, `report.txt` dosyasını yazar ve eşleşen dosyaları bir dizine kaydedebilir.<sup>[[14]](#references)</sup>
