@@ -109,7 +109,6 @@
     - [Datei-/Daten-Carving- und Wiederherstellungstools](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Pcap-Inspektion](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [DNSCat-Pcap-Analyse](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Suricata- und Iptables-Spickzettel](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [USB-Tastatureingaben](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Wi-Fi-Pcap-Analyse](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark-Tricks](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux – SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux – Netzwerkinformationen (früher „Netzwerkinformationen“)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux – Analyse von Datenverkehr, Firewall und ausgehendem Datenverkehr](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Iptables-Firewall und Suricata-IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux – Analyse des lokalen Netzwerks und von Sockets](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux – Socket-Befehlsinjektion](linux-hardening/network-information/socket-command-injection.md)
 - [Linux – Softwareinformationen (ehemals „Softwareinformationen“)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
