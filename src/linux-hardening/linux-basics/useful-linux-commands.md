@@ -1,10 +1,17 @@
-# 유용한 Linux 명령어
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>유용한 Linux 명령어
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## 일반적인 Bash
+## <span class="translation-source-anchor" id="incident-triage"></span>인시던트 분류
 
-`lsof -i4`와 `lsof -i6`는 IP 패밀리를 선택합니다.<sup>[[8]](#references)</sup> `7z x`는 디렉터리 구조를 유지하면서 아카이브를 압축 해제합니다.<sup>[[9]](#references)</sup> `wc -c`는 문자가 아닌 바이트 수를 셉니다.<sup>[[13]](#references)</sup> 계정 예제에서는 `passwd`를 대화형으로 사용합니다. `useradd -p`는 미리 계산한 crypt 해시를 필요로 하며, 셸 명령어를 받지 않습니다. 또한 인수가 프로세스 목록에 노출됩니다.<sup>[[10]](#references)</sup>
+일반적인 셸 작업이 아닌 인시던트 대응 증거 수집에는 다음을 사용하세요:
+
+- [bpftool 및 eBPFmon을 사용한 eBPF 원격 측정과 루트킷 탐지](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting).
+- [systemd 저널 필터링, JSON 내보내기 및 저널 크기](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size).
+
+## <span class="translation-source-anchor" id="common-bash"></span>일반적인 Bash
+
+`lsof -i4` 및 `lsof -i6`은 IP 계열을 선택합니다.<sup>[[1]](#references)</sup> `7z x`는 디렉터리 구조를 유지하면서 아카이브를 추출합니다.<sup>[[2]](#references)</sup> `wc -c`는 바이트 수를 세며, 문자 수는 세지 않습니다.<sup>[[6]](#references)</sup> 계정 예시에서는 `passwd`를 대화형으로 사용합니다. `useradd -p`에는 셸 명령이 아니라 미리 계산한 crypt 해시가 필요하며, 인수는 프로세스 목록에 노출됩니다.<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Windows용 Bash
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Windows용 Bash
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Greps
+## <span class="translation-source-anchor" id="greps"></span>grep 명령
 
-`{n}` 수량자를 사용하는 확장 정규식에는 `grep -E`를, MD5 look-around에는 `grep -P`를 사용하세요. 비밀번호 해시를 추출할 때는 셸의 달러 기호를 따옴표로 감싸세요.<sup>[[11]](#references)</sup> 이러한 표현식은 **후보**를 찾을 뿐, 해시 유형을 증명하지는 않습니다. cracking 모드를 선택하기 전에 결과를 [해시 식별 및 cracking 워크플로](../../crypto/hashes/#password-hashing-and-cracking)와 비교하세요.<sup>[[12]](#references)</sup>
+`grep -E`는 `{n}` 수량자와 같은 확장 정규 표현식에 사용하고, MD5 전후방 탐색에는 `grep -P`를 사용합니다. 암호 해시를 추출할 때는 셸의 달러 기호를 따옴표로 감싸세요.<sup>[[4]](#references)</sup> 이러한 식은 해시 유형의 증명이 아니라 **후보**를 찾습니다. 크래킹 모드를 선택하기 전에 결과를 [해시 식별 및 크래킹 작업 흐름](../../crypto/hashes/#password-hashing-and-cracking)과 비교하세요.<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## Find
+## <span class="translation-source-anchor" id="find"></span>찾기
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Nmap 검색 도움말
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Nmap 검색 도움말
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## eBPF Telemetry & Rootkit Hunting
-
-Rootkit 연구에서는 TripleCross와 같은 eBPF 기반 implant와 BPFDoor 변종과 같은 BPF 기반 backdoor가 모두 확인되었습니다. 예상치 못한 BPF program, attachment 또는 map은 침해의 증거가 아니라 조사 단서로 취급하세요.<sup>[[3]](#references)[[4]](#references)</sup> `bpftool` 또는 `eBPFmon`을 사용해 승인된 시스템의 기준선을 수립하세요. `bpftool`은 program과 map을 열거하고, program 명령어를 덤프하며, 지원되는 기능을 조회할 수 있고, eBPFmon은 해당 정보를 TUI로 표시합니다.<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
-
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-`bpftool` 출력과 예상되는 NIC/cgroup attachment를 대조하세요. 승인되지 않은 PID가 소유한 갑작스러운 `xdp` 또는 `kprobe` 프로그램은 조사 단서이지, 삽입된 payload의 확정적 증거는 아닙니다.<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Journald 인시던트 초기 조사
-
-`journalctl`은 `systemd-journald`의 구조화된 항목을 읽고 부팅, 우선순위, unit, UID, 상대 시간을 기준으로 필터링할 수 있습니다. 증거를 보존하거나 비교해야 할 때는 이러한 필터와 JSON 출력을 함께 사용하세요. 필터링만으로 로그가 변조되지 않았음을 입증할 수는 없습니다.<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-더 엄격한 필터가 필요하면 `--grep 'Invalid user' --case-sensitive` 또는 `-k`(커널 메시지만)를 추가하고, `_PID`, `_SYSTEMD_UNIT`, `_HOSTNAME`, `_TRANSPORT` 선택자를 조합해 원하는 항목을 집중적으로 검색할 수 있습니다.<sup>[[7]](#references)</sup>
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
-- [1] [eBPFmon: eBPF 애플리케이션을 탐색하고 상호작용하기 위한 새로운 도구](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [Linux 로그를 확인하는 journalctl 명령 사용법](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs: 통신 네트워크의 BPFdoor](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [BPF 문서 — Linux 커널 문서](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [7-Zip x 명령](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Hashcat 예제 해시](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man1/wc.1.html)
+- [1] [lsof(8) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [7-Zip x 명령](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Hashcat 예제 해시](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — Linux 매뉴얼 페이지](https://man7.org/linux/man-pages/man1/wc.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

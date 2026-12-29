@@ -16,6 +16,8 @@
 | Zeek 로그 | [Zeek 연결 및 DNS 로그 분석](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows 파일 시스템, 애플리케이션 또는 레지스트리 증거 | [Windows 아티팩트 카탈로그](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows 이벤트 로그(EVTX) | [로그 위치, 뷰어 및 이벤트 분석](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linux 시스템/인증 로그 및 기록 | [Linux 로그 파일 및 기록 아티팩트](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linux systemd 저널 또는 감사 기록 | [저널 보존, 오프라인 검사 및 필터링](linux-log-analysis.md#systemd-journal-triage-journalctl); [auditd 귀속 및 키 기반 검색](linux-log-analysis.md#audit-framework-triage-auditd) |
 | 파일 변경 또는 기준선 편차 | [파일 무결성 모니터링(FIM) 및 기준선 비교](file-integrity-monitoring.md#baseline) |
 | 복구된 애플리케이션 또는 파일 형식 아티팩트 | [소프트웨어 및 파일 유형별 검사](specific-software-file-type-tricks/README.md) |
 

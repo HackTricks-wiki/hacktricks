@@ -100,6 +100,7 @@
   - [iOS 백업 포렌식](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Android 포렌식](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Linux 포렌식](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Linux 로그 분석 (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [악성코드 분석](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [안드로이드 악성코드 사후 침해](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Memory dump 분석](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)

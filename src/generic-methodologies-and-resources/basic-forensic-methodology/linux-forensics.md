@@ -2,6 +2,18 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## <span class="translation-source-anchor" id="choose-by-evidence-or-task"></span>증거 또는 작업에 따라 선택
+
+| 증거 또는 작업 | 여기서 시작 |
+| --- | --- |
+| 실행 중인 Linux 호스트 | [초기 정보 수집](#initial-information-gathering) |
+| 예상치 못한 BPF 프로그램 또는 맵 | [eBPF 원격 측정 및 루트킷 탐지](#ebpf-telemetry-and-rootkit-hunting) |
+| 시스템 또는 인증 로그 파일 | [Linux 로그 분석](linux-log-analysis.md#system-and-authentication-log-files) |
+| 시스템드 저널(실시간 또는 복사본) | [저널 보존 및 오프라인 검사](linux-log-analysis.md#systemd-journal-triage-journalctl) |
+| 감사 기록 | [auditd 귀속 분석 및 키 기반 검색](linux-log-analysis.md#audit-framework-triage-auditd) |
+| 프로세스 시스템 호출 추적 | [strace, SQLite 및 FTS5 분류](#syscall-trace-triage-with-sqlite-and-fts5) |
+| 디스크 이미지 | [디스크 이미지 사전 분석](#disk-image-pre-analysis) |
+
 ## <span class="translation-source-anchor" id="initial-information-gathering"></span>초기 정보 수집
 
 ### <span class="translation-source-anchor" id="basic-information"></span>기본 정보
@@ -151,6 +163,30 @@ Linux는 시스템 구성 요소의 무결성을 확인하는 도구를 제공�
 - **RedHat 기반 시스템**: 종합적인 검사를 위해 `rpm -Va`를 사용하세요.
 - **Debian 기반 시스템**: 먼저 `dpkg --verify`로 확인한 다음, 문제를 식별하기 위해 `debsums`를 `apt-get install debsums`로 설치한 후 `debsums | grep -v "OK$"`를 실행하세요.
 
+### <span class="translation-source-anchor" id="ebpf-telemetry-and-rootkit-hunting"></span>eBPF 텔레메트리 및 루트킷 추적
+
+루트킷 연구에서는 TripleCross와 같은 eBPF 기반 임플란트와 BPFDoor 변종과 같은 BPF 기반 백도어가 모두 확인되었습니다. 예상치 못한 BPF 프로그램, 연결 항목 또는 맵은 침해의 증거가 아니라 조사 단서로 취급하세요.<sup>[[8]](#references)[[9]](#references)</sup> `bpftool` 또는 `eBPFmon`을 사용해 권한이 있는 시스템의 기준 상태를 파악하세요: `bpftool`은 프로그램과 맵을 열거하고, 프로그램 명령어를 덤프하며, 지원되는 기능을 조회할 수 있습니다. eBPFmon은 해당 정보를 TUI로 표시합니다.<sup>[[7]](#references)[[10]](#references)[[11]](#references)</sup>
+
+```bash
+#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
+sudo bpftool prog
+
+#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
+sudo bpftool prog dump xlated id 835 | less
+
+#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
+sudo bpftool map show id 104
+sudo bpftool map dump id 104 | hexdump -C
+
+#Verify kernel feature support before loading/patching custom probes
+sudo bpftool feature probe | less
+
+#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
+sudo ebpfmon
+```
+
+`bpftool` 출력을 예상되는 NIC/cgroup 연결 항목과 대조하세요. 승인되지 않은 PID가 소유한 `xdp` 또는 `kprobe` 프로그램이 갑자기 나타나면, 삽입된 페이로드의 확증이 아니라 조사 단서로 보아야 합니다.<sup>[[10]](#references)[[11]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>악성코드/루트킷 탐지 도구
 
 악성코드를 찾는 데 유용한 도구에 대해 알아보려면 다음 페이지를 읽어보세요:
@@ -197,7 +233,7 @@ dd if=mem bs=1 skip=08048000 count=1000 of=/tmp/exec2 #Recorver it
 
 ## <span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>SQLite와 FTS5를 사용한 시스템 호출 추적 분석
 
-프로세스가 아직 실행 중이거나 실험 환경에서 다시 실행할 수 있다면, **`strace`** 를 사용해 커널 모듈이나 전체 EDR 원격 측정 데이터 없이도 빠르게 동작을 추적할 수 있습니다. 대규모 추적 데이터의 경우 원시 로그를 직접 읽거나 LLM에 붙여 넣지 말고, **SQLite** 데이터베이스에 저장한 다음 필요한 최소한의 데이터만 쿼리하세요.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+프로세스가 아직 실행 중이거나 실험 환경에서 다시 실행할 수 있다면, **`strace`** 를 사용해 커널 모듈이나 전체 EDR 원격 측정 데이터 없이도 빠르게 동작을 추적할 수 있습니다. 대용량 트레이스의 경우 원시 로그를 직접 읽거나 LLM에 붙여넣지 마세요. 로그를 **SQLite** 데이터베이스에 저장하고 필요한 최소한의 부분만 조회하세요.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 > [!WARNING]
 > 프로세스에 `strace`를 연결하면 타이밍이 달라져 경쟁 조건이나 기타 취약한 버그에 영향을 줄 수 있습니다. 가능하면 복제본이나 실험용 시스템에서 재현하세요.
@@ -312,7 +348,7 @@ ls -l /usr/lib/cron/tabs/ /Library/LaunchAgents/ /Library/LaunchDaemons/ ~/Libra
 ```
 
 #### <span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>탐지: 0anacron을 이용한 Cron/Anacron 악용 및 의심스러운 스텁
-공격자는 주기적인 실행을 보장하기 위해 각 /etc/cron.*/ 디렉터리에 있는 0anacron 스텁을 수정하는 경우가 많습니다.<sup>[[4]](#references)</sup>
+공격자는 주기적으로 실행되도록 각 /etc/cron.*/ 디렉터리에 있는 0anacron 스텁을 자주 수정합니다.<sup>[[3]](#references)</sup>
 
 ```bash
 # List 0anacron files and their timestamps/sizes
@@ -323,7 +359,7 @@ grep -R --line-number -E 'curl|wget|/bin/sh|python|bash -c' /etc/cron.*/* 2>/dev
 ```
 
 #### <span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>탐지: SSH 보안 설정 롤백 및 백도어 셸
-sshd_config와 시스템 계정 셸의 변경은 접근 권한을 유지하기 위한 익스플로잇 후 단계에서 흔히 발생합니다.<sup>[[4]](#references)</sup>
+sshd_config와 시스템 계정 셸을 변경하는 것은 접근 권한을 유지하기 위해 침해 후 흔히 이루어집니다.<sup>[[3]](#references)</sup>
 
 ```bash
 # Root login enablement (flag "yes" or lax values)
@@ -336,7 +372,7 @@ awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|
 #### <span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>탐지: 클라우드 C2 흔적(Dropbox/Cloudflare Tunnel)
 - Dropbox API 비콘은 일반적으로 HTTPS를 통해 api.dropboxapi.com 또는 content.dropboxapi.com을 사용하며, Authorization: Bearer 토큰을 포함합니다.
   - 프록시/Zeek/NetFlow에서 서버로부터 발생하는 예상치 못한 Dropbox 송신 트래픽을 찾아보세요.
-- Cloudflare Tunnel(`cloudflared`)은 아웃바운드 443을 통한 백업 C2를 제공합니다.<sup>[[4]](#references)</sup>
+- Cloudflare Tunnel(`cloudflared`)은 아웃바운드 443을 통한 백업 C2를 제공합니다.<sup>[[3]](#references)</sup>
 
 ```bash
 ps aux | grep -E '[c]loudflared|trycloudflare'
@@ -399,132 +435,7 @@ Linux에서는 사용자가 로그인할 때 프로그램을 자동으로 실행
 
 ## <span class="translation-source-anchor" id="examine-logs"></span>로그 조사
 
-Linux 시스템은 다양한 로그 파일을 통해 사용자 활동과 시스템 이벤트를 기록합니다. 이러한 로그는 무단 액세스, 악성코드 감염 및 기타 보안 사고를 식별하는 데 매우 중요합니다.<sup>[[2]](#references)</sup> 주요 로그 파일은 다음과 같습니다.
-
-- **/var/log/syslog** (Debian) 또는 **/var/log/messages** (RedHat): 시스템 전반의 메시지와 활동을 캡처합니다.
-- **/var/log/auth.log** (Debian) 또는 **/var/log/secure** (RedHat): 인증 시도와 성공 및 실패한 로그인을 기록합니다.
-  - `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log`를 사용해 관련 인증 이벤트를 필터링합니다.
-- **/var/log/boot.log**: 시스템 시작 메시지가 포함됩니다.
-- **/var/log/maillog** 또는 **/var/log/mail.log**: 이메일 서버 활동을 기록하며, 이메일 관련 서비스를 추적하는 데 유용합니다.
-- **/var/log/kern.log**: 오류와 경고를 포함한 커널 메시지를 저장합니다.
-- **/var/log/dmesg**: 장치 드라이버 메시지를 저장합니다.
-- **/var/log/faillog**: 실패한 로그인 시도를 기록하여 보안 침해 조사에 도움이 됩니다.
-- **/var/log/cron**: cron 작업 실행을 기록합니다.
-- **/var/log/daemon.log**: 백그라운드 서비스 활동을 추적합니다.
-- **/var/log/btmp**: 실패한 로그인 시도를 기록합니다.
-- **/var/log/httpd/**: Apache HTTPD 오류 및 액세스 로그가 포함됩니다.
-- **/var/log/mysqld.log** 또는 **/var/log/mysql.log**: MySQL 데이터베이스 활동을 기록합니다.
-- **/var/log/xferlog**: FTP 파일 전송을 기록합니다.
-- **/var/log/**: 이 디렉터리에 예상치 못한 로그가 있는지 항상 확인하세요.
-
-> [!TIP]
-> 침입 또는 악성코드 사고가 발생하면 Linux 시스템 로그 및 감사 하위 시스템이 비활성화되거나 삭제되었을 수 있습니다. Linux 시스템 로그에는 일반적으로 악의적인 활동에 관한 가장 유용한 정보가 포함되므로, 침입자는 이를 일상적으로 삭제합니다. 따라서 사용 가능한 로그 파일을 살펴볼 때는 삭제 또는 변조의 징후일 수 있는 공백이나 순서가 뒤바뀐 항목이 있는지 확인하는 것이 중요합니다.
-
-### <span class="translation-source-anchor" id="journald-triage-journalctl"></span>Journald 분류(`journalctl`)
-
-최신 Linux 호스트에서 **systemd 저널**은 일반적으로 **서비스 실행**, **인증 이벤트**, **패키지 작업**, **커널 및 사용자 공간 메시지**를 확인하는 데 가장 가치 있는 정보원입니다. 실시간 대응 중에는 **영구** 저널(`/var/log/journal/`)과 **런타임** 저널(`/run/log/journal/`)을 모두 보존하도록 합니다. 공격자의 활동이 짧게 지속된 경우 후자에만 기록되어 있을 수 있기 때문입니다.<sup>[[5]](#references)</sup>
-
-```bash
-# List available boots and pivot around the suspicious one
-journalctl --list-boots
-journalctl -b -1
-
-# Review a mounted image or copied journal directory offline
-journalctl --directory /mnt/image/var/log/journal --list-boots
-journalctl --directory /mnt/image/var/log/journal -b -1
-
-# Inspect a single journal file and check integrity/corruption
-journalctl --file system.journal --header
-journalctl --file system.journal --verify
-
-# High-signal filters
-journalctl -u ssh.service
-journalctl _SYSTEMD_UNIT=cron.service
-journalctl _UID=0
-journalctl _EXE=/usr/sbin/useradd
-```
-
-분류에 유용한 저널 필드에는 `_SYSTEMD_UNIT`, `_EXE`, `_COMM`, `_CMDLINE`, `_UID`, `_GID`, `_PID`, `_BOOT_ID`, `MESSAGE`가 있습니다. journald가 영구 저장소를 사용하지 않도록 구성되어 있었다면 `/run/log/journal/`에 최근 데이터만 있을 것으로 예상하세요.
-
-### <span class="translation-source-anchor" id="audit-framework-triage-auditd"></span>감사 프레임워크 분류(`auditd`)
-
-`auditd`가 활성화되어 있다면 파일 변경, 명령 실행, 로그인 활동 또는 패키지 설치에 대한 **프로세스 귀속 정보**가 필요할 때마다 이를 우선적으로 사용하세요.<sup>[[6]](#references)</sup>
-
-```bash
-# Fast summaries
-aureport --start today --summary -i
-aureport --start today --login --failed -i
-aureport --start today --executable -i
-
-# Search raw events
-ausearch --start today -m EXECVE -i
-ausearch --start today -ua 1000 -m USER_CMD,EXECVE -i
-ausearch --start today -m SERVICE_START,SERVICE_STOP -i
-
-# Software installation/update events (especially useful on RHEL-like systems)
-ausearch -m SOFTWARE_UPDATE -i
-```
-
-키를 사용해 규칙을 배포했다면 원시 로그를 grep하는 대신 해당 키를 기준으로 확인하세요:
-
-```bash
-ausearch --start this-week -k <rule_key> --raw | aureport --file --summary -i
-ausearch --start this-week -k <rule_key> --raw | aureport --user --summary -i
-```
-
-**Linux는 사용자별로 명령 기록을 유지하며**, 다음 위치에 저장됩니다:
-
-- \~/.bash_history
-- \~/.zsh_history
-- \~/.zsh_sessions/\*
-- \~/.python_history
-- \~/.\*\_기록
-
-또한 `last -Faiwx` 명령은 사용자 로그인 목록을 제공합니다. 알 수 없거나 예상치 못한 로그인이 있는지 확인하세요.
-
-추가 권한을 부여할 수 있는 파일을 확인하세요:
-
-- 예상치 못한 사용자 권한이 부여되었는지 `/etc/sudoers`를 검토하세요.
-- 예상치 못한 사용자 권한이 부여되었는지 `/etc/sudoers.d/`를 검토하세요.
-- 이상한 그룹 구성원 자격이나 권한이 있는지 `/etc/groups`를 조사하세요.
-- 이상한 그룹 구성원 자격이나 권한이 있는지 `/etc/passwd`를 조사하세요.
-
-또한 일부 앱은 자체 로그를 생성합니다:
-
-- **SSH**: 무단 원격 연결이 있는지 _\~/.ssh/authorized_keys_ 와 _\~/.ssh/known_hosts_ 를 조사하세요.
-- **Gnome 데스크톱**: Gnome 애플리케이션에서 최근에 액세스한 파일을 확인하려면 _\~/.recently-used.xbel_ 을 살펴보세요.
-- **Firefox/Chrome**: 의심스러운 활동이 있는지 _\~/.mozilla/firefox_ 또는 _\~/.config/google-chrome_ 에서 브라우저 기록과 다운로드를 확인하세요.
-- **VIM**: 액세스한 파일 경로와 검색 기록 등의 사용 세부 정보를 확인하려면 _\~/.viminfo_ 를 검토하세요.
-- **Open Office**: 파일이 손상되었을 가능성을 나타내는 최근 문서 액세스 기록이 있는지 확인하세요.
-- **FTP/SFTP**: 무단 파일 전송이 있는지 _\~/.ftp_history_ 또는 _\~/.sftp_history_ 의 로그를 검토하세요.
-- **MySQL**: 실행된 MySQL 쿼리를 확인하려면 _\~/.mysql_history_ 를 조사하세요. 이를 통해 무단 데이터베이스 활동이 드러날 수 있습니다.
-- **Less**: 열람한 파일과 실행한 명령을 포함한 사용 기록을 확인하려면 _\~/.lesshst_ 를 분석하세요.
-- **Git**: 저장소 변경 사항을 확인하려면 _\~/.gitconfig_ 와 프로젝트의 _.git/logs_ 를 조사하세요.
-
-### <span class="translation-source-anchor" id="usb-logs"></span>USB 로그
-
-[**usbrip**](https://github.com/snovvcrash/usbrip)는 순수 Python 3로 작성된 소형 소프트웨어로, Linux 로그 파일(`/var/log/syslog*` 또는 배포판에 따라 `/var/log/messages*`)을 분석해 USB 이벤트 기록 테이블을 생성합니다.
-
-**사용된 모든 USB를 파악하는 것**도 유용하며, "위반 이벤트"(목록에 없는 USB의 사용)를 찾기 위해 승인된 USB 목록이 있다면 더욱 유용합니다.
-
-### <span class="translation-source-anchor" id="installation"></span>설치
-
-```bash
-pip3 install usbrip
-usbrip ids download #Download USB ID database
-```
-
-### <span class="translation-source-anchor" id="examples"></span>예시
-
-```bash
-usbrip events history #Get USB history of your curent linux machine
-usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR user
-#Search for vid and/or pid
-usbrip ids download #Downlaod database
-usbrip ids search --pid 0002 --vid 0e0f #Search for pid AND vid
-```
-
-더 많은 예시와 정보는 GitHub에서 확인하세요: [https://github.com/snovvcrash/usbrip](https://github.com/snovvcrash/usbrip)
+시스템 및 인증 로그, journald, auditd, 명령 및 애플리케이션 기록, USB 이벤트 기록을 확인하려면 [Linux 로그 분석](linux-log-analysis.md#system-and-authentication-log-files)을 사용하세요.
 
 ## <span class="translation-source-anchor" id="review-user-accounts-and-logon-activities"></span>사용자 계정 및 로그인 활동 검토
 
@@ -613,7 +524,7 @@ ldd /bin/ls
 
 ### <span class="translation-source-anchor" id="filesystem-version-comparison-summary"></span>파일 시스템 버전 비교 요약
 
-파일 시스템 버전을 비교하고 변경 사항을 정확히 파악하기 위해 간소화된 `git diff` 명령을 사용합니다.<sup>[[3]](#references)</sup>
+파일 시스템 버전을 비교하고 변경 사항을 정확히 찾아내기 위해 간소화된 `git diff` 명령어를 사용합니다.<sup>[[2]](#references)</sup>
 
 - **새 파일을 찾으려면** 두 디렉터리를 비교합니다.
 
@@ -647,13 +558,15 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Linux 시스템을 위한 맬웨어 포렌식 현장 가이드: 디지털 포렌식 현장 가이드 – 3장](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
-- [2] [Linux 로그 이해하기](https://www.plesk.com/blog/featured/linux-logs-explained/)
-- [3] [git diff Documentation – --diff-filter option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
-- [4] [Red Canary – 지속성 확보를 위한 패치: DripDropper Linux 맬웨어가 클라우드 환경을 이동하는 방식](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
-- [5] [Linux 저널 포렌식 분석](https://stuxnet999.github.io/dfir/linux-journal-forensics/)
-- [6] [Red Hat Enterprise Linux 9 - 시스템 감사](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/auditing-the-system_security-hardening)
-- [7] [Pike에게 인사하기!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
-- [8] [strace](https://strace.io/)
-- [9] [SQLite FTS5 확장](https://www.sqlite.org/fts5.html)
+- [2] [git diff Documentation – --diff-filter option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
+- [3] [Red Canary – 지속성을 위한 패치: DripDropper Linux 악성코드의 클라우드 내 이동 방식](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
+- [4] [파이크에게 인사하기!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
+- [5] [strace](https://strace.io/)
+- [6] [SQLite FTS5 확장 프로그램](https://www.sqlite.org/fts5.html)
+- [7] [eBPFmon: eBPF 애플리케이션을 탐색하고 상호작용하기 위한 새로운 도구](https://redcanary.com/blog/linux-security/ebpfmon/)
+- [8] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
+- [9] [Rapid7 Labs: 통신 네트워크의 BPFdoor](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
+- [10] [BPF 문서 — Linux 커널 문서](https://docs.kernel.org/bpf/)
+- [11] [libbpf/bpftool](https://github.com/libbpf/bpftool)
 
 {{#include ../../banners/hacktricks-training.md}}
