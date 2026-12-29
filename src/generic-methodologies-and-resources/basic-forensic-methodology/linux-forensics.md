@@ -1,17 +1,32 @@
-# Linux Forensics
+# <span class="translation-source-anchor" id="linux-forensics"></span>Linux Adli Bilişim
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Initial Information Gathering
+## <span class="translation-source-anchor" id="choose-by-evidence-or-task"></span>Kanıta veya göreve göre seçin
 
-### <span class="translation-source-anchor" id="basic-information"></span>Temel bilgiler
+| Kanıt veya görev | Buradan başlayın |
+| --- | --- |
+| Çalışan Linux ana makinesi | [İlk bilgi toplama](#initial-information-gathering) |
+| Beklenmeyen BPF programları veya eşlemeleri | [eBPF telemetrisi ve rootkit avı](#ebpf-telemetry-and-rootkit-hunting) |
+| Sistem veya kimlik doğrulama günlük dosyaları | [Linux günlük analizi](linux-log-analysis.md#system-and-authentication-log-files) |
+| Canlı veya kopyalanmış systemd günlükleri | [Günlükleri koruma ve çevrimdışı inceleme](linux-log-analysis.md#systemd-journal-triage-journalctl) |
+| Denetim kayıtları | [auditd ilişkilendirmesi ve anahtarlı aramalar](linux-log-analysis.md#audit-framework-triage-auditd) |
+| İşlem sistem çağrısı izi | [strace, SQLite ve FTS5 ile triyaj](#syscall-trace-triage-with-sqlite-and-fts5) |
+| Disk imajı | [Disk imajı ön analizi](#disk-image-pre-analysis) |
 
-Her şeyden önce, üzerinde **bilinen güvenilir ikili dosyalar ve kütüphaneler** bulunan bir **USB** bulundurmanız önerilir (ubuntu alıp _/bin_, _/sbin_, _/lib,_ ve _/lib64_ klasörlerini kopyalayabilirsiniz); ardından USB'yi mount edin ve bu ikili dosyaları kullanmak için env değişkenlerini değiştirin:
+## <span class="translation-source-anchor" id="initial-information-gathering"></span>İlk Bilgi Toplama
+
+### <span class="translation-source-anchor" id="basic-information"></span>Temel Bilgiler
+
+Öncelikle, üzerinde **USB** bulunan, **güvenilir olduğu bilinen ikili dosyalar ve kitaplıklar içeren bir bellek kullanmanız önerilir** (Ubuntu'yu indirip _/bin_, _/sbin_, _/lib,_ ve _/lib64_ klasörlerini kopyalayabilirsiniz); ardından USB belleği bağlayın, ve bu ikili dosyaları kullanmak için ortam değişkenlerini düzenleyin:
+
 ```bash
 export PATH=/mnt/usb/bin:/mnt/usb/sbin
 export LD_LIBRARY_PATH=/mnt/usb/lib:/mnt/usb/lib64
 ```
-Sistemi iyi ve bilinen binary'leri kullanacak şekilde yapılandırdıktan sonra **bazı temel bilgileri çıkarmaya** başlayabilirsiniz:
+
+Sistemi güvenilir olduğu bilinen ikili dosyaları kullanacak şekilde yapılandırdıktan sonra **bazı temel bilgileri toplamaya** başlayabilirsiniz:
+
 ```bash
 date #Date and time (Clock may be skewed, Might be at a different timezone)
 uname -a #OS info
@@ -29,46 +44,50 @@ cat /etc/passwd #Unexpected data?
 cat /etc/shadow #Unexpected data?
 find /directory -type f -mtime -1 -print #Find modified files during the last minute in the directory
 ```
+
 #### <span class="translation-source-anchor" id="suspicious-information"></span>Şüpheli bilgiler
 
-Temel bilgileri elde ederken aşağıdakiler gibi tuhaf şeyleri kontrol etmelisiniz:
+Temel bilgileri toplarken şu tür gariplikleri kontrol etmelisiniz:
 
-- **Root process'leri** genellikle düşük PID'lerle çalışır; bu nedenle büyük bir PID'ye sahip bir root process'i bulursanız şüphelenebilirsiniz
-- `/etc/passwd` içinde shell'i olmayan kullanıcıların **kayıtlı login'lerini** kontrol edin
-- Shell'i olmayan kullanıcılar için `/etc/shadow` içinde **password hash'lerini** kontrol edin
+- **Root işlemleri** genellikle düşük PID'lerle çalışır; bu nedenle yüksek PID'li bir root işlemi bulursanız şüphelenebilirsiniz
+- Kabuğu olmayan kullanıcıların `/etc/passwd` dosyasındaki **kayıtlı oturum açma bilgilerini** kontrol edin
+- Kabuğu olmayan kullanıcıların `/etc/shadow` dosyasındaki **parola özetlerini** kontrol edin
 
 ### <span class="translation-source-anchor" id="memory-dump"></span>Bellek Dökümü
 
-Çalışan sistemin belleğini elde etmek için [**LiME**](https://github.com/504ensicsLabs/LiME) kullanmanız önerilir.\
-**Compile** etmek için victim machine'in kullandığı **aynı kernel'i** kullanmanız gerekir.
+Çalışan sistemin belleğini almak için [**LiME**](https://github.com/504ensicsLabs/LiME) kullanılması önerilir.\
+**Derlemek** için kurban makinenin kullandığı **aynı çekirdeği** kullanmanız gerekir.
 
 > [!TIP]
-> Victim machine'e **LiME veya başka herhangi bir şey kuramayacağınızı** unutmayın; bu, makinede çeşitli değişikliklere neden olur
+> Kurban makineye LiME veya başka bir şey **yükleyemeyeceğinizi** unutmayın; çünkü bu, makinede çeşitli değişikliklere neden olur.
 
 Bu nedenle, Ubuntu'nun aynı sürümüne sahipseniz `apt-get install lime-forensics-dkms` kullanabilirsiniz.\
-Diğer durumlarda [**LiME**](https://github.com/504ensicsLabs/LiME) dosyasını github'dan indirmeniz ve doğru kernel header'larıyla compile etmeniz gerekir. Victim machine'in **tam kernel header'larını elde etmek** için `/lib/modules/<kernel version>` dizinini makinenize **kopyalayabilir** ve ardından LiME'ı bunları kullanarak **compile** edebilirsiniz:
+Diğer durumlarda [**LiME**](https://github.com/504ensicsLabs/LiME)'ı GitHub'dan indirmeniz ve doğru çekirdek başlıklarıyla derlemeniz gerekir. Kurban makinenin **tam çekirdek başlıklarını edinmek** için `/lib/modules/<kernel version>` dizinini makinenize **kopyalamanız** ve ardından bu başlıkları kullanarak LiME'ı **derlemeniz** yeterlidir:
+
 ```bash
 make -C /lib/modules/<kernel version>/build M=$PWD
 sudo insmod lime.ko "path=/home/sansforensics/Desktop/mem_dump.bin format=lime"
 ```
-LiME 3 **formatı** destekler:
 
-- Raw (her segmentin birleştirilmesi)
-- Padded (Raw ile aynı, ancak sağ bitlerde sıfırlar bulunur)
-- Lime (metadata içeren önerilen format
+LiME 3 **biçimi** destekler:
 
-LiME, `path=tcp:4444` gibi bir yöntem kullanarak dump'ı sistemde depolamak yerine **network üzerinden göndermek** için de kullanılabilir.
+- Ham (tüm parçalar birleştirilir)
+- Doldurulmuş (ham biçimle aynı, ancak uygun bitlerde sıfırlarla)
+- Lime (meta veriler içeren önerilen biçim
 
-### <span class="translation-source-anchor" id="disk-imaging"></span>Disk İmajı
+LiME, `path=tcp:4444` gibi bir yöntem kullanarak dökümü sistemde depolamak yerine **ağ üzerinden göndermek** için de kullanılabilir.
+
+### <span class="translation-source-anchor" id="disk-imaging"></span>Disk Görüntüsü Alma
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Kapatma
 
-Her şeyden önce sistemi **kapatmanız** gerekir. Bu her zaman mümkün olmayabilir; çünkü bazen sistem, şirketin kapatmayı göze alamayacağı bir production server olabilir.\
-Sistemi kapatmanın **2 yolu** vardır: **normal kapatma** ve **"fişi çekerek" kapatma**. İlk yöntem, **process'lerin normal şekilde sonlanmasını** ve **filesystem'in** **senkronize edilmesini** sağlar; ancak olası **malware'in** **kanıtları yok etmesine** de olanak tanır. "Fişi çekme" yaklaşımı **bazı veri kayıplarına** yol açabilir (memory'nin imajını zaten aldığımız için bilgilerin çoğu kaybolmayacaktır) ve **zararlı yazılımın müdahale etme fırsatı olmayacaktır**. Bu nedenle, bir **malware** olabileceğinden **şüpheleniyorsanız**, sistemde yalnızca **`sync`** **command'ini** çalıştırın ve fişi çekin.
+Öncelikle **sistemi kapatmanız** gerekir. Bu her zaman mümkün olmayabilir; çünkü bazen sistem, şirketin kapatmayı göze alamayacağı bir üretim sunucusu olabilir.\
+Sistemi kapatmanın **2 yolu** vardır: **normal kapatma** ve **"fişi çekerek" kapatma**. İlk yöntem, **işlemlerin olağan şekilde sonlanmasını** ve **dosya sisteminin** **eşitlenmesini** sağlar; ancak olası **kötü amaçlı yazılımlara** **kanıtları yok etme** fırsatı da verir. "Fişi çekme" yöntemi **bazı bilgilerin kaybolmasına** yol açabilir (belleğin görüntüsünü zaten aldığımız için fazla bilgi kaybolmayacaktır) ve **kötü amaçlı yazılımın** herhangi bir şey yapma fırsatı olmaz. Bu nedenle, **kötü amaçlı yazılım** olabileceğinden **şüpheleniyorsanız** , sistemde **`sync`** **komutunu** çalıştırın ve fişi çekin.
 
-#### <span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>Diskin imajını alma
+#### <span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>Diskin görüntüsünü alma
 
-**Bilgisayarınızı vakayla ilgili herhangi bir şeye bağlamadan önce**, herhangi bir bilgiyi değiştirmemek için bunun **salt okunur olarak mount edileceğinden** emin olmanız önemlidir.
+Herhangi bir bilgiyi değiştirmemek için, **bilgisayarınızı vakayla ilgili herhangi bir şeye bağlamadan önce**, onun **salt okunur olarak bağlanacağından** emin olmanız önemlidir.
+
 ```bash
 #Create a raw copy of the disk
 dd if=<subject device> of=<image file> bs=512
@@ -77,9 +96,11 @@ dd if=<subject device> of=<image file> bs=512
 dcfldd if=<subject device> of=<image file> bs=512 hash=<algorithm> hashwindow=<chunk size> hashlog=<hash file>
 dcfldd if=/dev/sdc of=/media/usb/pc.image hash=sha256 hashwindow=1M hashlog=/media/usb/pc.hashes
 ```
-### <span class="translation-source-anchor" id="disk-image-pre-analysis"></span>Disk Image ön analizi
 
-Daha fazla veri içermeyen bir disk imajı oluşturma.
+### <span class="translation-source-anchor" id="disk-image-pre-analysis"></span>Disk imajı ön analizi
+
+Daha fazla veri içermeyen bir disk imajının görüntüsünü alma.
+
 ```bash
 #Find out if it's a disk image using "file" command
 file disk.img
@@ -132,32 +153,58 @@ r/r 16: secret.txt
 icat -i raw -f ext4 disk.img 16
 ThisisTheMasterSecret
 ```
-## <span class="translation-source-anchor" id="search-for-known-malware"></span>Bilinen Malware'leri Arama
 
-### <span class="translation-source-anchor" id="modified-system-files"></span>Değiştirilmiş Sistem Dosyaları
+## <span class="translation-source-anchor" id="search-for-known-malware"></span>Bilinen kötü amaçlı yazılımları ara
 
-Linux, potansiyel olarak sorunlu dosyaları tespit etmek için kritik önem taşıyan sistem bileşenlerinin bütünlüğünü doğrulamaya yönelik araçlar sunar.<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="modified-system-files"></span>Değiştirilmiş sistem dosyaları
 
-- **RedHat tabanlı sistemler**: Kapsamlı bir kontrol için `rpm -Va` kullanın.
-- **Debian tabanlı sistemler**: İlk doğrulama için `dpkg --verify` kullanın; ardından herhangi bir sorunu tespit etmek için `debsums | grep -v "OK$"` komutunu çalıştırın (`debsums` paketini `apt-get install debsums` ile yükledikten sonra).
+Linux, olası sorunlu dosyaları tespit etmek açısından kritik önem taşıyan sistem bileşenlerinin bütünlüğünü doğrulamaya yönelik araçlar sunar.<sup>[[1]](#references)</sup>
 
-### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>Malware/Rootkit Detector'leri
+- **RedHat tabanlı sistemler**: Kapsamlı bir denetim için `rpm -Va` komutunu kullanın.
+- **Debian tabanlı sistemler**: İlk doğrulama için `dpkg --verify` komutunu, ardından sorunları belirlemek için (`debsums` paketini `apt-get install debsums` komutuyla yükledikten sonra) `debsums | grep -v "OK$"` komutunu kullanın.
 
-Malware bulmak için yararlı olabilecek araçlar hakkında bilgi edinmek üzere aşağıdaki sayfayı okuyun:
+### <span class="translation-source-anchor" id="ebpf-telemetry-and-rootkit-hunting"></span>eBPF telemetrisi ve rootkit avı
+
+Rootkit araştırmaları, TripleCross gibi eBPF tabanlı implantların ve BPFDoor varyantları gibi BPF tabanlı arka kapıların varlığını ortaya koymuştur. Beklenmeyen BPF programlarını, eklerini veya eşlemelerini, sistemin ele geçirildiğinin kanıtı olarak değil, inceleme ipuçları olarak değerlendirin.<sup>[[8]](#references)[[9]](#references)</sup> Yetkili sistemlerde `bpftool` veya `eBPFmon` kullanarak temel durum kaydı alın: `bpftool`, programları ve eşlemeleri listeleyebilir, program talimatlarını dökebilir ve desteklenen özellikleri sorgulayabilir; eBPFmon ise bu bilgileri bir TUI'de sunar.<sup>[[7]](#references)[[10]](#references)[[11]](#references)</sup>
+
+```bash
+#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
+sudo bpftool prog
+
+#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
+sudo bpftool prog dump xlated id 835 | less
+
+#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
+sudo bpftool map show id 104
+sudo bpftool map dump id 104 | hexdump -C
+
+#Verify kernel feature support before loading/patching custom probes
+sudo bpftool feature probe | less
+
+#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
+sudo ebpfmon
+```
+
+`bpftool` çıktısını beklenen NIC/cgroup ekleriyle karşılaştırın; onaylanmamış bir PID'ye ait beklenmedik bir `xdp` veya `kprobe` programı, enjekte edilmiş bir yükün kesin kanıtı değil, inceleme ipucudur.<sup>[[10]](#references)[[11]](#references)</sup>
+
+### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>Kötü amaçlı yazılım/rootkit tespit araçları
+
+Kötü amaçlı yazılımları bulmaya yarayabilecek araçlar hakkında bilgi edinmek için aşağıdaki sayfayı okuyun:
 
 
 {{#ref}}
 malware-analysis.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="search-installed-programs"></span>Yüklü programları arama
+## <span class="translation-source-anchor" id="search-installed-programs"></span>Yüklü programları ara
 
-Hem Debian hem de RedHat sistemlerinde yüklü programları etkili bir şekilde aramak için, yaygın dizinlerdeki manuel kontrollerin yanı sıra sistem günlüklerinden ve veritabanlarından yararlanmayı değerlendirin.<sup>[[1]](#references)</sup>
+Hem Debian hem de RedHat sistemlerinde yüklü programları etkili bir şekilde aramak için yaygın dizinlerdeki manuel denetimlerin yanı sıra sistem günlüklerinden ve veritabanlarından da yararlanmayı düşünün.<sup>[[1]](#references)</sup>
 
-- Debian için, paket kurulumlarıyla ilgili ayrıntıları almak üzere _**`/var/lib/dpkg/status`**_ ve _**`/var/log/dpkg.log`**_ dosyalarını inceleyin; belirli bilgileri filtrelemek için `grep` kullanın.
+- Debian'da, paket yüklemeleriyle ilgili ayrıntıları almak için _**`/var/lib/dpkg/status`**_ ve _**`/var/log/dpkg.log`**_ dosyalarını inceleyin; belirli bilgileri filtrelemek için `grep` komutunu kullanın.
 - RedHat kullanıcıları, yüklü paketleri listelemek için RPM veritabanını `rpm -qa --root=/mntpath/var/lib/rpm` komutuyla sorgulayabilir.
 
-Bu paket yöneticileri kullanılarak manuel olarak veya bunların dışında yüklenen yazılımları ortaya çıkarmak için _**`/usr/local`**_, _**`/opt`**_, _**`/usr/sbin`**_, _**`/usr/bin`**_, _**`/bin`**_ ve _**`/sbin`**_ gibi dizinleri inceleyin. Bilinen paketlerle ilişkilendirilmemiş çalıştırılabilir dosyaları tespit etmek ve tüm yüklü programları arama sürecinizi geliştirmek için dizin listelemelerini sisteme özgü komutlarla birleştirin.
+Manuel olarak veya bu paket yöneticilerinin dışında yüklenmiş yazılımları bulmak için _**`/usr/local`**_, _**`/opt`**_, _**`/usr/sbin`**_, _**`/usr/bin`**_, _**`/bin`**_ ve _**`/sbin`**_ gibi dizinleri inceleyin. Bilinen paketlerle ilişkilendirilmemiş yürütülebilir dosyaları belirlemek ve yüklü tüm programları aramanızı kapsamlı hâle getirmek için dizin listelemelerini sisteme özgü komutlarla birleştirin.
+
 ```bash
 # Debian package and log details
 cat /var/lib/dpkg/status | grep -E "Package:|Status:"
@@ -173,41 +220,49 @@ find /sbin/ –exec rpm -qf {} \; | grep "is not"
 # Find exacuable files
 find / -type f -executable | grep <something>
 ```
-## <span class="translation-source-anchor" id="recover-deleted-running-binaries"></span>Silinmiş Çalışan Binary Dosyalarını Kurtarma
 
-/tmp/exec konumundan çalıştırılmış ve ardından silinmiş bir process düşünün. Bu process'i çıkarmak mümkündür.
+## <span class="translation-source-anchor" id="recover-deleted-running-binaries"></span>Silinmiş çalışan ikili dosyaları kurtarma
+
+/tmp/exec konumundan çalıştırılıp ardından silinen bir süreç düşünün. Onu çıkarmak mümkündür
+
 ```bash
 cd /proc/3746/ #PID with the exec file deleted
 head -1 maps #Get address of the file. It was 08048000-08049000
 dd if=mem bs=1 skip=08048000 count=1000 of=/tmp/exec2 #Recorver it
 ```
-## <span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>SQLite ve FTS5 ile Syscall Trace Triage
 
-Bir process hâlâ çalışıyorsa veya bir lab ortamında yeniden çalıştırılabiliyorsa, **`strace`**, kernel modüllerine veya eksiksiz EDR telemetry'sine ihtiyaç duymadan hızlı bir davranış trace'i sağlayabilir. Büyük trace'ler için raw log'u doğrudan okumaktan veya bir LLM'e yapıştırmaktan kaçının: Verileri bir **SQLite** database'inde saklayın ve yalnızca ihtiyacınız olan minimum alt kümeyi sorgulayın.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+## <span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>SQLite ve FTS5 ile Sistem Çağrısı İzlerini Önceliklendirme
+
+Bir süreç hâlâ çalışıyorsa veya bir laboratuvar ortamında yeniden çalıştırılabiliyorsa, **`strace`** çekirdek modüllerine ya da kapsamlı EDR telemetrisine ihtiyaç duymadan hızlı bir davranış izi sağlayabilir. Büyük izlerde ham günlüğü doğrudan okumaktan veya bir LLM'ye yapıştırmaktan kaçının: günlüğü bir **SQLite** veritabanında saklayın ve yalnızca ihtiyacınız olan en küçük alt kümeyi sorgulayın.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 > [!WARNING]
-> `strace` bağlamak process timing'ini değiştirir ve race condition'ları veya diğer hassas bug'ları etkileyebilir. Mümkün olduğunda yeniden üretmeyi bir kopya/lab sistemi üzerinde tercih edin.
+> İzlemeyi `strace` ile başlatmak süreç zamanlamasını değiştirir ve yarış koşullarını ya da diğer hassas hataları etkileyebilir. Mümkün olduğunda bir kopyada/laboratuvar sisteminde yeniden üretmeyi tercih edin.
 
-### Capture
+### <span class="translation-source-anchor" id="capture"></span>Yakalama
 
-Yeni bir process için:
+Yeni bir süreç için:
+
 ```bash
 strace -ff -ttt -yy -s 4096 -o /tmp/trace.log <command>
 ```
-Canlı bir işlem için:
+
+Çalışan bir süreç için:
+
 ```bash
 strace -ff -ttt -yy -s 4096 -o /tmp/trace.log -p <PID>
 ```
-Kullanışlı seçenekler:
 
-- `-ff`: fork/thread işlemlerini takip eder ve işlem başına çıktıları ayrı tutar
-- `-ttt`: kolay zaman çizelgesi korelasyonu için epoch zaman damgaları
-- `-yy`: mümkün olduğunda dosya tanımlayıcılarını destekleyen yollar/soketlerle çözümler
+Yararlı seçenekler:
+
+- `-ff`: fork/thread işlemlerini izler ve süreç başına ayrı çıktılar tutar
+- `-ttt`: zaman çizelgesinde kolay ilişkilendirme için epoch zaman damgaları
+- `-yy`: mümkün olduğunda dosya tanımlayıcılarını bağlı oldukları yollarla/soketlerle eşler
 - `-s 4096`: uzun yol ve arabellek bağımsız değişkenlerinin kesilmesini önler
 
-### <span class="translation-source-anchor" id="normalize"></span>Normalleştir
+### <span class="translation-source-anchor" id="normalize"></span>Normalleştirme
 
-Pratik bir şema, her syscall ve her bağımsız değişken için bir satırdır:
+Kullanışlı bir şema, her sistem çağrısı ve her bağımsız değişken için birer satır içerir:
+
 ```sql
 CREATE TABLE syscalls (
     id        INTEGER PRIMARY KEY,
@@ -226,11 +281,13 @@ CREATE TABLE syscall_args (
     type       INTEGER NOT NULL
 );
 ```
-Bu, heterojen syscall satırlarını tek ve geniş bir tabloya düzleştirmeye çalışmayı önler ve triage sırasında join işlemlerinin öngörülebilir kalmasını sağlar.
 
-### <span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>FTS5 ile metin ağırlıklı argümanları indeksleyin
+Bu yaklaşım, farklı sistem çağrısı satırlarını tek bir geniş tabloda düzleştirme gereğini ortadan kaldırır ve önceliklendirme sırasında birleştirmeleri öngörülebilir kılar.
 
-`LIKE "%...%"` ile yapılan naif path aramaları, büyük trace'lerde çok yavaşlar. Argüman metni için bir FTS5 index'i oluşturun ve bunun yerine onu arayın:
+### <span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>Metin ağırlıklı bağımsız değişkenleri FTS5 ile dizinleyin
+
+`LIKE "%...%"` ile gelişigüzel yol araması, büyük izlerde çok yavaşlar. Bağımsız değişken metni için bir FTS5 dizini oluşturup onun yerine bu dizinde arama yapın:
+
 ```sql
 CREATE VIRTUAL TABLE syscall_args_fts
 USING fts5(raw, content='syscall_args', content_rowid='id');
@@ -238,7 +295,9 @@ USING fts5(raw, content='syscall_args', content_rowid='id');
 INSERT INTO syscall_args_fts(rowid, raw)
 SELECT id, raw FROM syscall_args;
 ```
-Örnek: her satırı taramadan `/tmp` altındaki dosya etkinliğini kurtarma:
+
+Örnek: her satırı taramadan `/tmp` altındaki dosya etkinliğini bulma:
+
 ```sql
 SELECT s.timestamp, s.pid, s.name, a.position, a.raw
 FROM syscall_args_fts f
@@ -248,30 +307,32 @@ WHERE syscall_args_fts MATCH 'tmp'
   AND s.name IN ('openat', 'stat', 'lstat', 'rename', 'unlink', 'execve')
 ORDER BY s.timestamp;
 ```
+
 ### <span class="translation-source-anchor" id="high-signal-investigations"></span>Yüksek sinyalli incelemeler
 
-- **PATH hijacking / fake sudo**: `~/.local/bin/` altındaki yazma ve `chmod`/`rename` etkinliklerini arayın, ardından bunları `sudo` gibi ayrıcalıklı görünümlü adların sonraki `execve` çağrılarıyla ilişkilendirin.
-- **Geçici dosyalarda TOCTOU**: Denetim/kullanım arasındaki boşlukları belirlemek için aynı `/tmp/...` yolunu `stat`, `access`, `openat`, `rename`, `unlink`, `link`, `symlink` ve `execve` genelinde takip edin.
-- **Çökme kök nedeni**: Bir dosyanın `mmap` çağrısını, başka bir process tarafından aynı inode/yol üzerinde gerçekleştirilen yazma veya truncate işlemleriyle ilişkilendirin, ardından `SIGBUS` için signal/exit sequence'i inceleyin.
-- **Network hedefinin kurtarılması**: Eş IP'lerini ve portlarını çıkarmak için `connect`, `sendto`, `sendmsg`, `recvfrom` ve socket ile ilgili argümanları filtreleyin.
+- **PATH ele geçirme / sahte sudo**: `~/.local/bin/` altında yazma ve `chmod`/`rename` etkinliklerini arayın; ardından `sudo` gibi ayrıcalıklı görünen adlarla yapılan sonraki `execve` çağrılarıyla ilişkilendirin.
+- **Geçici dosyalarda TOCTOU**: denetleme/kullanma boşluklarını belirlemek için aynı `/tmp/...` yolunu `stat`, `access`, `openat`, `rename`, `unlink`, `link`, `symlink` ve `execve` genelinde izleyin.
+- **Çökme nedeninin kökünü bulma**: bir dosyanın `mmap` işlemini, başka bir süreç tarafından aynı inode/yola yapılan yazma veya kesme işlemleriyle ilişkilendirin; ardından `SIGBUS` için sinyal/çıkış sırasını inceleyin.
+- **Ağ hedefini kurtarma**: eş IP'lerini ve bağlantı noktalarını çıkarmak için `connect`, `sendto`, `sendmsg`, `recvfrom` çağrılarını ve soketle ilgili bağımsız değişkenleri filtreleyin.
 
-### <span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>LLM destekli trace analizi
+### <span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>LLM destekli iz analizi
 
-Bir LLM'nin yardımcı olmasını istiyorsanız, **read-only** bir SQLite handle'ı sunun ve tam schema'yı verin. Veritabanını dar helper function'ların arkasına sarmak yerine raw SQL çalıştırmasına izin verin. Bu yaklaşım genellikle join'ler, temporal correlation ve FTS lookup'ları için daha iyi sonuç verir.
+Bir LLM'den yardım almasını istiyorsanız, **salt okunur** bir SQLite bağlantısı sunun ve şemanın tamamını verin. Veritabanını dar kapsamlı yardımcı işlevlerin arkasına gizlemek yerine doğrudan SQL sorguları çalıştırmasına izin verin. Bu yaklaşım genellikle birleştirmeler, zamansal korelasyon ve FTS aramaları için daha iyi sonuç verir.
 
-Pratik kurallar:
+Uygulamaya dönük kurallar:
 
-- Veritabanını read-only tutun; örneğin `sqlite3 'file:trace.db?mode=ro'`.
-- Modele geçerli `JOIN` ve `FTS5 MATCH` query'leri için örnekler verin.
-- Birkaç GB boyutundaki ham `strace` günlüklerini isteme **yapıştırmayın**.
-- Aşağıdakiler gibi odaklanmış sorular sorun:
+- Örneğin `sqlite3 'file:trace.db?mode=ro'` kullanarak veritabanını salt okunur tutun.
+- Modele geçerli `JOIN` ve `FTS5 MATCH` sorgularına örnekler verin.
+- Ham, çok GB boyutundaki `strace` günlüklerini isteme **yapıştırmayın** .
+- Şu gibi odaklı sorular sorun:
   - "Bu programın yazdığı kalıcı dosyaları listele."
-  - "Kullanıcı tarafından kontrol edilen PATH dizinlerinde executable oluşturdu veya değiştirdi mi?"
-  - "Bu trace'in neden SIGBUS ile sona erdiğini açıkla."
+  - "Kullanıcının denetimindeki PATH dizinlerinde çalıştırılabilir dosyalar oluşturdu veya değiştirdi mi?"
+  - "Bu izin neden SIGBUS ile sona erdiğini açıkla."
 
-## <span class="translation-source-anchor" id="inspect-autostart-locations"></span>Autostart konumlarını inceleyin
+## <span class="translation-source-anchor" id="inspect-autostart-locations"></span>Otomatik başlatma konumlarını inceleyin
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Zamanlanmış görevler
+
 ```bash
 cat /var/spool/cron/crontabs/*  \
 /var/spool/cron/atjobs \
@@ -285,8 +346,10 @@ cat /var/spool/cron/crontabs/*  \
 #MacOS
 ls -l /usr/lib/cron/tabs/ /Library/LaunchAgents/ /Library/LaunchDaemons/ ~/Library/LaunchAgents/
 ```
-#### <span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>Hunt: 0anacron ve şüpheli stub'lar üzerinden Cron/Anacron abuse
-Saldırganlar, periyodik çalıştırmayı garanti altına almak için genellikle her bir /etc/cron.*/ dizininde bulunan 0anacron stub'ını düzenler.<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>Araştırın: 0anacron ve şüpheli yardımcı dosyalar üzerinden Cron/Anacron kötüye kullanımı
+Saldırganlar, düzenli çalıştırmayı güvence altına almak için genellikle her /etc/cron.*/ dizininin altındaki 0anacron yardımcı dosyasını düzenler.<sup>[[3]](#references)</sup>
+
 ```bash
 # List 0anacron files and their timestamps/sizes
 for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron"; done
@@ -294,8 +357,10 @@ for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron
 # Look for obvious execution of shells or downloaders embedded in cron stubs
 grep -R --line-number -E 'curl|wget|/bin/sh|python|bash -c' /etc/cron.*/* 2>/dev/null
 ```
-#### Hunt: SSH hardening rollback and backdoor shells
-sshd_config ve sistem hesaplarının kabuklarında yapılan değişiklikler, erişimi korumak için post-exploitation sonrasında yaygındır.<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>Araştırın: SSH güvenlik ayarlarının geri alınması ve arka kapı kabukları
+sshd_config dosyasında ve sistem hesaplarının kabuklarında yapılan değişiklikler, erişimi korumak amacıyla istismar sonrası sıkça görülür.<sup>[[3]](#references)</sup>
+
 ```bash
 # Root login enablement (flag "yes" or lax values)
 grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
@@ -303,31 +368,35 @@ grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
 # System accounts with interactive shells (e.g., games → /bin/sh)
 awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|operator)$/) {print}' /etc/passwd
 ```
-#### <span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>Hunt: Cloud C2 işaretleri (Dropbox/Cloudflare Tunnel)
-- Dropbox API beacon'ları genellikle HTTPS üzerinden Authorization: Bearer token'larıyla api.dropboxapi.com veya content.dropboxapi.com kullanır.
-  - Sunuculardan beklenmeyen Dropbox çıkış trafiğini proxy/Zeek/NetFlow üzerinde arayın.
-- Cloudflare Tunnel (`cloudflared`), giden 443 üzerinden yedek C2 sağlar.<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>Araştırın: Bulut C2 işaretleri (Dropbox/Cloudflare Tunnel)
+- Dropbox API işaret sinyalleri genellikle HTTPS üzerinden api.dropboxapi.com veya content.dropboxapi.com adreslerini ve Authorization: Bearer belirteçlerini kullanır.
+  - Sunuculardan beklenmeyen Dropbox çıkış trafiği için proxy/Zeek/NetFlow kayıtlarını araştırın.
+- Cloudflare Tunnel (`cloudflared`), dışarı giden 443 bağlantısı üzerinden yedek C2 sağlar.<sup>[[3]](#references)</sup>
+
 ```bash
 ps aux | grep -E '[c]loudflared|trycloudflare'
 systemctl list-units | grep -i cloudflared
 ```
-### Services
 
-Bir malware'ın service olarak kurulabileceği yollar:
+### <span class="translation-source-anchor" id="services"></span>Hizmetler
 
-- **/etc/inittab**: rc.sysinit gibi initialization script'lerini çağırır ve devamında startup script'lerine yönlendirir.
-- **/etc/rc.d/** ve **/etc/rc.boot/**: Service startup için script'ler içerir; ikincisi daha eski Linux sürümlerinde bulunur.
-- **/etc/init.d/**: Debian gibi bazı Linux sürümlerinde startup script'lerini depolamak için kullanılır.
-- Linux varyantına bağlı olarak services, **/etc/inetd.conf** veya **/etc/xinetd/** üzerinden de etkinleştirilebilir.
-- **/etc/systemd/system**: System ve service manager script'leri için bir dizindir.
-- **/etc/systemd/system/multi-user.target.wants/**: Multi-user runlevel'da başlatılması gereken services bağlantılarını içerir.
-- **/usr/local/etc/rc.d/**: Özel veya üçüncü taraf services için kullanılır.
-- **\~/.config/autostart/**: Kullanıcıya özel automatic startup application'ları içindir ve kullanıcıları hedefleyen malware için bir saklanma noktası olabilir.
-- **/lib/systemd/system/**: Kurulu paketler tarafından sağlanan system-wide varsayılan unit file'larını içerir.
+Kötü amaçlı yazılımın hizmet olarak yüklenebileceği yollar:
 
-#### Hunt: systemd timers and transient units
+- **/etc/inittab**: rc.sysinit gibi başlatma betiklerini çağırır ve ardından diğer başlangıç betiklerini çalıştırır.
+- **/etc/rc.d/** ve **/etc/rc.boot/**: Hizmet başlatma betiklerini içerir; ikincisi Linux'un eski sürümlerinde bulunur.
+- **/etc/init.d/**: Debian gibi bazı Linux sürümlerinde başlatma betiklerini depolamak için kullanılır.
+- Linux varyantına bağlı olarak hizmetler **/etc/inetd.conf** veya **/etc/xinetd/** aracılığıyla da etkinleştirilebilir.
+- **/etc/systemd/system**: Sistem ve hizmet yöneticisi betikleri için bir dizin.
+- **/etc/systemd/system/multi-user.target.wants/**: Çok kullanıcılı çalışma düzeyinde başlatılması gereken hizmetlere ait bağlantıları içerir.
+- **/usr/local/etc/rc.d/**: Özel veya üçüncü taraf hizmetleri için.
+- **\~/.config/autostart/**: Kullanıcıya özgü otomatik başlatma uygulamaları içindir; kullanıcıları hedef alan kötü amaçlı yazılımlar burayı saklanma yeri olarak kullanabilir.
+- **/lib/systemd/system/**: Yüklü paketlerin sağladığı, sistem genelinde kullanılan varsayılan birim dosyaları.
 
-Systemd persistence yalnızca `.service` file'larıyla sınırlı değildir. `.timer` unit'lerini, user-level unit'lerini ve runtime sırasında oluşturulan **transient units**'leri araştırın.
+#### <span class="translation-source-anchor" id="hunt-systemd-timers-and-transient-units"></span>Araştırın: systemd zamanlayıcıları ve geçici birimler
+
+Systemd kalıcılığı `.service` dosyalarıyla sınırlı değildir. `.timer` birimlerini, kullanıcı düzeyindeki birimleri ve çalışma sırasında oluşturulan **geçici birimleri** inceleyin.
+
 ```bash
 # Enumerate timers and inspect referenced services
 systemctl list-timers --all
@@ -345,165 +414,52 @@ find /run/systemd/transient -maxdepth 2 -type f -ls 2>/dev/null
 journalctl -u <name>.service
 journalctl _SYSTEMD_UNIT=<name>.service
 ```
-Transient unit'leri gözden kaçırmak kolaydır çünkü `/run/systemd/transient/` **kalıcı değildir**. Canlı bir imaj topluyorsanız, sistemi kapatmadan önce bu dizini alın.
 
-### Kernel Modules
+Geçici birimler kolayca gözden kaçabilir; çünkü `/run/systemd/transient/` **kalıcı değildir**. Canlı sistem imajı topluyorsanız kapatmadan önce bu dizinin kopyasını alın.
 
-Linux kernel modülleri, genellikle malware tarafından rootkit bileşenleri olarak kullanılır ve sistem açılışında yüklenir. Bu modüller için kritik dizin ve dosyalar şunlardır:
+### <span class="translation-source-anchor" id="kernel-modules"></span>Çekirdek Modülleri
 
-- **/lib/modules/$(uname -r)**: Çalışan kernel sürümüne ait modülleri içerir.
-- **/etc/modprobe.d**: Modül yüklemesini kontrol eden yapılandırma dosyalarını içerir.
-- **/etc/modprobe** ve **/etc/modprobe.conf**: Global modül ayarları için kullanılan dosyalardır.
+Kötü amaçlı yazılımlar tarafından rootkit bileşenleri olarak sıkça kullanılan Linux çekirdek modülleri, sistem açılışında yüklenir. Bu modüller için kritik önem taşıyan dizin ve dosyalar şunlardır:
 
-### Other Autostart Locations
+- **/lib/modules/$(uname -r)**: Çalışan çekirdek sürümüne ait modülleri barındırır.
+- **/etc/modprobe.d**: Modül yüklemesini denetleyen yapılandırma dosyalarını içerir.
+- **/etc/modprobe** ve **/etc/modprobe.conf**: Genel modül ayarlarına yönelik dosyalar.
 
-Linux, kullanıcı login olduğunda programları otomatik olarak çalıştırmak için çeşitli dosyalar kullanır; bu dosyalar malware barındırabilir:
+### <span class="translation-source-anchor" id="other-autostart-locations"></span>Diğer Otomatik Başlatma Konumları
 
-- **/etc/profile.d/**\*, **/etc/profile** ve **/etc/bash.bashrc**: Herhangi bir kullanıcının login işlemi için çalıştırılır.
-- **\~/.bashrc**, **\~/.bash_profile**, **\~/.profile** ve **\~/.config/autostart**: Kullanıcıya özel olup ilgili kullanıcı login olduğunda çalıştırılan dosyalardır.
-- **/etc/rc.local**: Tüm sistem servisleri başlatıldıktan sonra çalışır ve çok kullanıcılı ortama geçişin sonunu belirtir.
+Linux, kullanıcı oturum açtığında programları otomatik olarak çalıştırmak için çeşitli dosyalardan yararlanır; bu dosyalar kötü amaçlı yazılım barındırabilir:
 
-## Examine Logs
+- **/etc/profile.d/**\*, **/etc/profile** ve **/etc/bash.bashrc**: Herhangi bir kullanıcı oturum açtığında çalıştırılır.
+- **\~/.bashrc**, **\~/.bash_profile**, **\~/.profile** ve **\~/.config/autostart**: Kullanıcı oturum açtığında çalışan, kullanıcıya özgü dosyalardır.
+- **/etc/rc.local**: Tüm sistem hizmetleri başlatıldıktan sonra çalışır ve çok kullanıcılı ortama geçişin sonunu işaret eder.
 
-Linux sistemleri, çeşitli log dosyaları aracılığıyla kullanıcı etkinliklerini ve sistem olaylarını takip eder. Bu log'lar yetkisiz erişimleri, malware bulaşmalarını ve diğer güvenlik olaylarını belirlemek için kritik öneme sahiptir.<sup>[[2]](#references)</sup> Temel log dosyaları şunlardır:
+## <span class="translation-source-anchor" id="examine-logs"></span>Günlükleri İnceleyin
 
-- **/var/log/syslog** (Debian) veya **/var/log/messages** (RedHat): Sistem genelindeki mesajları ve etkinlikleri kaydeder.
-- **/var/log/auth.log** (Debian) veya **/var/log/secure** (RedHat): Authentication denemelerini, başarılı ve başarısız login işlemlerini kaydeder.
-  - İlgili authentication olaylarını filtrelemek için `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log` kullanın.
-- **/var/log/boot.log**: Sistem başlangıç mesajlarını içerir.
-- **/var/log/maillog** veya **/var/log/mail.log**: E-posta sunucusu etkinliklerini kaydeder ve e-postayla ilgili servisleri izlemek için kullanışlıdır.
-- **/var/log/kern.log**: Hatalar ve uyarılar dahil olmak üzere kernel mesajlarını depolar.
-- **/var/log/dmesg**: Device driver mesajlarını içerir.
-- **/var/log/faillog**: Başarısız login denemelerini kaydeder ve güvenlik ihlali soruşturmalarına yardımcı olur.
-- **/var/log/cron**: Cron job çalıştırmalarını kaydeder.
-- **/var/log/daemon.log**: Arka planda çalışan servislerin etkinliklerini takip eder.
-- **/var/log/btmp**: Başarısız login denemelerini belgeler.
-- **/var/log/httpd/**: Apache HTTPD hata ve erişim log'larını içerir.
-- **/var/log/mysqld.log** veya **/var/log/mysql.log**: MySQL veritabanı etkinliklerini kaydeder.
-- **/var/log/xferlog**: FTP dosya transferlerini kaydeder.
-- **/var/log/**: Beklenmeyen log'lar için bu dizini her zaman kontrol edin.
+Sistem ve kimlik doğrulama günlükleri, journald, auditd, komut ve uygulama geçmişleri ile USB olay geçmişi için [Linux günlük analizi](linux-log-analysis.md#system-and-authentication-log-files) sayfasına bakın.
 
-> [!TIP]
-> Linux sistem log'ları ve audit alt sistemleri, bir intrusion veya malware olayında devre dışı bırakılmış ya da silinmiş olabilir. Linux sistemlerindeki log'lar genellikle malicious etkinlikler hakkında en yararlı bilgilerin bir kısmını içerdiğinden, intruder'lar bunları rutin olarak siler. Bu nedenle, mevcut log dosyalarını incelerken silme veya tampering belirtisi olabilecek boşlukları ya da sırası bozulmuş girdileri aramak önemlidir.
+## <span class="translation-source-anchor" id="review-user-accounts-and-logon-activities"></span>Kullanıcı Hesaplarını ve Oturum Açma Etkinliklerini İnceleyin
 
-### Journald triage (`journalctl`)
-
-Modern Linux host'larında **systemd journal**, genellikle **servis çalıştırma**, **auth olayları**, **package işlemleri** ve **kernel/user-space mesajları** için en değerli kaynaktır. Live response sırasında hem **kalıcı** journal'ı (`/var/log/journal/`) hem de **runtime** journal'ı (`/run/log/journal/`) korumaya çalışın; çünkü kısa süreli attacker etkinlikleri yalnızca ikincisinde bulunabilir.<sup>[[5]](#references)</sup>
-```bash
-# List available boots and pivot around the suspicious one
-journalctl --list-boots
-journalctl -b -1
-
-# Review a mounted image or copied journal directory offline
-journalctl --directory /mnt/image/var/log/journal --list-boots
-journalctl --directory /mnt/image/var/log/journal -b -1
-
-# Inspect a single journal file and check integrity/corruption
-journalctl --file system.journal --header
-journalctl --file system.journal --verify
-
-# High-signal filters
-journalctl -u ssh.service
-journalctl _SYSTEMD_UNIT=cron.service
-journalctl _UID=0
-journalctl _EXE=/usr/sbin/useradd
-```
-Triage için yararlı journal alanları arasında `_SYSTEMD_UNIT`, `_EXE`, `_COMM`, `_CMDLINE`, `_UID`, `_GID`, `_PID`, `_BOOT_ID` ve `MESSAGE` bulunur. journald persistent storage olmadan yapılandırıldıysa, `/run/log/journal/` altında yalnızca yakın tarihli verileri bekleyin.
-
-### Audit framework triage (`auditd`)
-
-`auditd` etkinse, file changes, command execution, login activity veya package installation için **process attribution** gerektiğinde onu tercih edin.<sup>[[6]](#references)</sup>
-```bash
-# Fast summaries
-aureport --start today --summary -i
-aureport --start today --login --failed -i
-aureport --start today --executable -i
-
-# Search raw events
-ausearch --start today -m EXECVE -i
-ausearch --start today -ua 1000 -m USER_CMD,EXECVE -i
-ausearch --start today -m SERVICE_START,SERVICE_STOP -i
-
-# Software installation/update events (especially useful on RHEL-like systems)
-ausearch -m SOFTWARE_UPDATE -i
-```
-Kurallar anahtarlarla dağıtıldığında, ham loglarda grep yapmak yerine bunlardan pivot edin:
-```bash
-ausearch --start this-week -k <rule_key> --raw | aureport --file --summary -i
-ausearch --start this-week -k <rule_key> --raw | aureport --user --summary -i
-```
-**Linux her kullanıcı için bir komut geçmişi tutar**; bu geçmiş şuralarda saklanır:
-
-- \~/.bash_history
-- \~/.zsh_history
-- \~/.zsh_sessions/\*
-- \~/.python_history
-- \~/.\*\_history
-
-Ayrıca `last -Faiwx` komutu, kullanıcı oturum açmalarının bir listesini sağlar. Bilinmeyen veya beklenmeyen oturum açmaları tespit etmek için bu listeyi kontrol edin.
-
-Ek ayrıcalıklar sağlayabilecek dosyaları kontrol edin:
-
-- Beklenmedik şekilde verilmiş kullanıcı ayrıcalıklarını tespit etmek için `/etc/sudoers` dosyasını inceleyin.
-- Beklenmedik şekilde verilmiş kullanıcı ayrıcalıklarını tespit etmek için `/etc/sudoers.d/` dizinini inceleyin.
-- Olağandışı grup üyeliklerini veya izinlerini belirlemek için `/etc/groups` dosyasını inceleyin.
-- Olağandışı grup üyeliklerini veya izinlerini belirlemek için `/etc/passwd` dosyasını inceleyin.
-
-Bazı uygulamalar da kendi loglarını oluşturur:
-
-- **SSH**: Yetkisiz uzak bağlantıları tespit etmek için _\~/.ssh/authorized_keys_ ve _\~/.ssh/known_hosts_ dosyalarını inceleyin.
-- **Gnome Desktop**: Gnome uygulamaları aracılığıyla yakın zamanda erişilen dosyaları görmek için _\~/.recently-used.xbel_ dosyasını inceleyin.
-- **Firefox/Chrome**: Şüpheli etkinlikleri tespit etmek için _\~/.mozilla/firefox_ veya _\~/.config/google-chrome_ dizinlerindeki tarayıcı geçmişini ve indirilen dosyaları kontrol edin.
-- **VIM**: Erişilen dosya yolları ve arama geçmişi gibi kullanım ayrıntılarını görmek için _\~/.viminfo_ dosyasını inceleyin.
-- **Open Office**: Ele geçirilmiş dosyalara işaret edebilecek yakın zamanda erişilmiş belgeleri kontrol edin.
-- **FTP/SFTP**: Yetkisiz olabilecek dosya aktarımlarını tespit etmek için _\~/.ftp_history_ veya _\~/.sftp_history_ dosyalarındaki logları inceleyin.
-- **MySQL**: Yetkisiz veritabanı etkinliklerini ortaya çıkarabilecek çalıştırılmış MySQL sorgularını tespit etmek için _\~/.mysql_history_ dosyasını inceleyin.
-- **Less**: Görüntülenen dosyalar ve çalıştırılan komutlar dahil kullanım geçmişini analiz etmek için _\~/.lesshst_ dosyasını inceleyin.
-- **Git**: Depolardaki değişiklikleri tespit etmek için _\~/.gitconfig_ dosyasını ve proje içindeki _.git/logs_ dizinini inceleyin.
-
-### <span class="translation-source-anchor" id="usb-logs"></span>USB Logları
-
-[**usbrip**](https://github.com/snovvcrash/usbrip), USB olay geçmişi tabloları oluşturmak amacıyla Linux log dosyalarını (dağıtıma bağlı olarak `/var/log/syslog*` veya `/var/log/messages*`) ayrıştıran, saf Python 3 ile yazılmış küçük bir yazılımdır.
-
-**Kullanılmış tüm USB'leri bilmek** ilginçtir ve "ihlal olaylarını" (listede bulunmayan USB'lerin kullanılması) tespit etmek için yetkili USB'lerden oluşan bir listeniz varsa daha da yararlı olacaktır.
-
-### <span class="translation-source-anchor" id="installation"></span>Kurulum
-```bash
-pip3 install usbrip
-usbrip ids download #Download USB ID database
-```
-### <span class="translation-source-anchor" id="examples"></span>Örnekler
-```bash
-usbrip events history #Get USB history of your curent linux machine
-usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR user
-#Search for vid and/or pid
-usbrip ids download #Downlaod database
-usbrip ids search --pid 0002 --vid 0e0f #Search for pid AND vid
-```
-github içinde daha fazla örnek ve bilgi: [https://github.com/snovvcrash/usbrip](https://github.com/snovvcrash/usbrip)
-
-## <span class="translation-source-anchor" id="review-user-accounts-and-logon-activities"></span>Kullanıcı Hesaplarını ve Oturum Açma Etkinliklerini İnceleme
-
-Bilinen yetkisiz olaylara yakın zamanlarda oluşturulan veya kullanılan olağandışı adları ya da hesapları tespit etmek için _**/etc/passwd**_, _**/etc/shadow**_ ve **security logs** dosyalarını inceleyin. Ayrıca olası sudo brute-force saldırılarını kontrol edin.\
-Bununla birlikte, kullanıcılara beklenmedik ayrıcalıklar verilip verilmediğini görmek için _**/etc/sudoers**_ ve _**/etc/groups**_ gibi dosyaları kontrol edin.\
-Son olarak, **no passwords** veya **easily guessed** parolalara sahip hesapları arayın.<sup>[[1]](#references)</sup>
+Olağandışı adlar veya bilinen yetkisiz olaylarla yakın zamanlarda oluşturulmuş ve/veya kullanılmış hesaplar için _**/etc/passwd**_, _**/etc/shadow**_ ve **güvenlik günlüklerini** inceleyin. Ayrıca olası sudo kaba kuvvet saldırılarını kontrol edin.\
+Bunun yanı sıra, kullanıcılara beklenmedik ayrıcalıklar verilmiş olup olmadığını görmek için _**/etc/sudoers**_ ve _**/etc/groups**_ gibi dosyaları kontrol edin.\
+Son olarak, **parolası olmayan** veya **kolay tahmin edilebilen** parolalara sahip hesapları arayın.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="examine-file-system"></span>Dosya Sistemini İnceleme
 
-### <span class="translation-source-anchor" id="analyzing-file-system-structures-in-malware-investigation"></span>Malware Investigation Sırasında Dosya Sistemi Yapılarını Analiz Etme
+### <span class="translation-source-anchor" id="analyzing-file-system-structures-in-malware-investigation"></span>Kötü Amaçlı Yazılım Soruşturmasında Dosya Sistemi Yapılarını Analiz Etme
 
-Malware olaylarını araştırırken dosya sisteminin yapısı, hem olayların sırasını hem de malware'in içeriğini ortaya çıkaran kritik bir bilgi kaynağıdır. Ancak malware yazarları, dosya zaman damgalarını değiştirmek veya veri depolamak için dosya sistemini kullanmaktan kaçınmak gibi bu analizi zorlaştıran teknikler geliştiriyor.<sup>[[1]](#references)</sup>
+Kötü amaçlı yazılım olaylarını soruştururken dosya sisteminin yapısı, hem olayların sırasını hem de kötü amaçlı yazılımın içeriğini ortaya çıkaran önemli bir bilgi kaynağıdır. Ancak kötü amaçlı yazılım yazarları, dosya zaman damgalarını değiştirmek veya veri depolamak için dosya sistemini kullanmaktan kaçınmak gibi bu analizi zorlaştıran teknikler geliştiriyor.<sup>[[1]](#references)</sup>
 
-Bu anti-forensic yöntemlere karşı koymak için şunları yapmak önemlidir:
+Bu adli bilişim karşıtı yöntemlere karşı koymak için şunları yapmak gerekir:
 
-- Olay zaman çizelgelerini görselleştirmek için **Autopsy** veya ayrıntılı zaman çizelgesi verileri için **Sleuth Kit's** `mactime` gibi araçları kullanarak **kapsamlı bir zaman çizelgesi analizi gerçekleştirin**.
-- Saldırganlar tarafından kullanılan shell veya PHP scriptlerini içerebilecek sistemin $PATH'i içindeki **beklenmeyen scriptleri araştırın**.
-- Geleneksel olarak özel dosyalar içeren, ancak malware ile ilişkili dosyaları barındırabilen **`/dev` dizinindeki sıra dışı dosyaları inceleyin**.
-- Kötü amaçlı içeriği gizleyebilecek ".. " (dot dot space) veya "..^G" (dot dot control-G) gibi adlara sahip **gizli dosya veya dizinleri arayın**.
-- `find / -user root -perm -04000 -print` komutunu kullanarak **setuid root dosyalarını belirleyin**. Bu komut, saldırganlar tarafından kötüye kullanılabilecek yükseltilmiş izinlere sahip dosyaları bulur.
-- Muhtemelen rootkits veya trojans varlığına işaret eden toplu dosya silme işlemlerini tespit etmek için inode tablolarındaki **silinme zaman damgalarını inceleyin**.
-- Bir kötü amaçlı dosya belirledikten sonra yakındaki diğer kötü amaçlı dosyaları bulmak için **ardışık inode'ları inceleyin**; bu dosyalar birlikte yerleştirilmiş olabilir.
-- Malware tarafından değiştirilmiş olabileceklerinden, son zamanlarda değiştirilmiş dosyalar için yaygın binary dizinlerini (_/bin_, _/sbin_) **kontrol edin**.
+- Olay zaman çizelgelerini görselleştirmek için **Autopsy** veya ayrıntılı zaman çizelgesi verileri için **Sleuth Kit'in** `mactime` aracı gibi araçları kullanarak **kapsamlı bir zaman çizelgesi analizi yapın** .
+- Sistemin $PATH değişkenindeki, saldırganlar tarafından kullanılabilecek kabuk veya PHP betiklerini içerebilen **beklenmeyen betikleri araştırın** .
+- Geleneksel olarak özel dosyalar içerse de kötü amaçlı yazılımla ilgili dosyaları barındırabilecek `/dev` dizinindeki **alışılmadık dosyaları inceleyin**.
+- Kötü amaçlı içeriği gizleyebilecek ".. " (nokta nokta boşluk) veya "..^G" (nokta nokta kontrol-G) gibi adlara sahip **gizli dosya veya dizinleri arayın** .
+- Şu komutu kullanarak **setuid root dosyalarını belirleyin** : `find / -user root -perm -04000 -print` Bu komut, saldırganlar tarafından kötüye kullanılabilecek, yükseltilmiş izinlere sahip dosyaları bulur.
+- Olası rootkit veya truva atı varlığına işaret edebilecek toplu dosya silmelerini tespit etmek için inode tablolarındaki **silinme zaman damgalarını inceleyin** .
+- Şüpheli bir dosya belirledikten sonra, yakındaki kötü amaçlı dosyaların birlikte yerleştirilmiş olma ihtimaline karşı **ardışık inode'ları inceleyin** .
+- Kötü amaçlı yazılımlar tarafından değiştirilmiş olabileceklerinden, yeni değiştirilmiş dosyalar için **yaygın ikili dosya dizinlerini** (_/bin_, _/sbin_) kontrol edin.
+
 ````bash
 # List recent files in a directory:
 ls -laR --sort=time /bin```
@@ -511,12 +467,14 @@ ls -laR --sort=time /bin```
 # Sort files in a directory by inode:
 ls -lai /bin | sort -n```
 ````
+
 > [!TIP]
-> Bir **saldırganın**, **dosyaların** **meşru görünmesini** sağlamak için **zamanı** **değiştirebileceğini**, ancak **inode'u** **değiştiremeyeceğini** unutmayın. Bir **dosyanın**, aynı klasördeki diğer dosyalarla **aynı zamanda oluşturulduğunu ve değiştirildiğini** gösterdiğini, ancak **inode'un** **beklenmedik şekilde daha büyük** olduğunu fark ederseniz, bu **dosyanın zaman damgaları değiştirilmiştir**.
+> Bir **saldırganın** **zamanı** , **dosyaların görünmesini** sağlamak için **değiştirebileceğini** **meşru**, ancak **inode'u** **değiştiremez** . Bir **dosyanın** oluşturulma ve değiştirilme zamanının aynı klasördeki diğer dosyalarla **aynı** olduğunu, ancak **inode'unun** **beklenmedik ölçüde büyük** olduğunu görürseniz, o dosyanın **zaman damgaları değiştirilmiştir**.
 
-### <span class="translation-source-anchor" id="inode-focused-quick-triage"></span>Inode odaklı hızlı triage
+### <span class="translation-source-anchor" id="inode-focused-quick-triage"></span>Inode Odaklı Hızlı İlk İnceleme
 
-Anti-forensics'ten şüpheleniyorsanız, şu inode odaklı kontrolleri erkenden çalıştırın:
+Adli bilişim karşıtı yöntemlerden şüpheleniyorsanız, şu inode odaklı kontrolleri erken aşamada çalıştırın:
+
 ```bash
 # Filesystem inode pressure (possible inode exhaustion DoS)
 df -i
@@ -528,18 +486,22 @@ find / -xdev -inum <inode_number> 2>/dev/null
 lsof +L1
 lsof | grep '(deleted)'
 ```
-Şüpheli bir inode bir EXT dosya sistemi imajı/cihazı üzerindeyse, inode meta verilerini doğrudan inceleyin:
+
+Şüpheli bir inode EXT dosya sistemi imajında/aygıtındaysa inode meta verilerini doğrudan inceleyin:
+
 ```bash
 sudo debugfs -R "stat <inode_number>" /dev/sdX
 ```
-Kullanışlı alanlar:
-- **Links**: `0` ise inode'a şu anda hiçbir dizin girdisi başvurmuyor demektir.
-- **dtime**: inode unlink edildiğinde ayarlanan silinme zaman damgası.
-- **ctime/mtime**: metadata/içerik değişikliklerini olay zaman çizelgesiyle ilişkilendirmeye yardımcı olur.
 
-### <span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Capabilities, xattrs ve preload tabanlı userland rootkit'leri
+Yararlı alanlar:
+- **Bağlantılar**: `0` ise hiçbir dizin girdisi şu anda inode'a başvurmuyor demektir.
+- **dtime**: inode’un bağlantısı kaldırıldığında ayarlanan silinme zaman damgası.
+- **ctime/mtime**: meta veri/içerik değişikliklerini olay zaman çizelgesiyle ilişkilendirmeye yardımcı olur.
 
-Modern Linux persistence, genellikle bariz `setuid` ikili dosyalarından kaçınır ve bunun yerine **file capabilities**, **extended attributes** ve dynamic loader'ı kötüye kullanır.
+### <span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Capabilities, xattr’lar ve preload tabanlı kullanıcı alanı rootkit’leri
+
+Modern Linux kalıcılık yöntemleri genellikle bariz `setuid` ikililerinden kaçınır; bunun yerine **dosya yeteneklerini**, **genişletilmiş öznitelikleri** ve dinamik yükleyiciyi kötüye kullanır.
+
 ```bash
 # Enumerate file capabilities (think cap_setuid, cap_sys_admin, cap_dac_override)
 getcap -r / 2>/dev/null
@@ -555,47 +517,56 @@ stat /etc/ld.so.preload 2>/dev/null
 ls -lah /lib /lib64 /usr/lib /usr/lib64 /usr/local/lib 2>/dev/null | grep -E '\\.so(\\.|$)'
 ldd /bin/ls
 ```
-`/tmp`, `/dev/shm`, `/var/tmp` gibi **yazılabilir** yollardan veya `/usr/local/lib` altındaki alışılmadık konumlardan referans verilen kütüphanelere özellikle dikkat edin. Ayrıca normal paket sahipliği dışında kalan capability içeren binary'leri kontrol edin ve bunları paket doğrulama sonuçlarıyla (`rpm -Va`, `dpkg --verify`, `debsums`) ilişkilendirin.
 
-## <span class="translation-source-anchor" id="compare-files-of-different-filesystem-versions"></span>Farklı filesystem sürümlerindeki dosyaları karşılaştırma
+`/tmp`, `/dev/shm`, `/var/tmp` gibi **yazılabilir** yollardan veya `/usr/local/lib` altındaki olağandışı konumlardan başvurulan kitaplıklara özellikle dikkat edin. Ayrıca normal paket sahipliği dışında kalan, yetenek taşıyan ikilileri kontrol edin ve bunları paket doğrulama sonuçlarıyla ilişkilendirin (`rpm -Va`, `dpkg --verify`, `debsums`).
 
-### <span class="translation-source-anchor" id="filesystem-version-comparison-summary"></span>Filesystem Sürümü Karşılaştırma Özeti
+## <span class="translation-source-anchor" id="compare-files-of-different-filesystem-versions"></span>Farklı dosya sistemi sürümlerindeki dosyaları karşılaştırma
 
-Filesystem sürümlerini karşılaştırmak ve değişiklikleri belirlemek için basitleştirilmiş `git diff` komutlarını kullanırız:<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="filesystem-version-comparison-summary"></span>Dosya Sistemi Sürümü Karşılaştırma Özeti
+
+Dosya sistemi sürümlerini karşılaştırıp değişiklikleri belirlemek için basitleştirilmiş `git diff` komutlarını kullanıyoruz:<sup>[[2]](#references)</sup>
 
 - **Yeni dosyaları bulmak için** iki dizini karşılaştırın:
+
 ```bash
 git diff --no-index --diff-filter=A path/to/old_version/ path/to/new_version/
 ```
-- **Değiştirilmiş içerik için**, belirli satırları göz ardı ederek değişiklikleri listeleyin:
+
+- **Değiştirilmiş içerik için**, belirli satırları yok sayarak değişiklikleri listeleyin:
+
 ```bash
 git diff --no-index --diff-filter=M path/to/old_version/ path/to/new_version/ | grep -E "^\+" | grep -v "Installed-Time"
 ```
+
 - **Silinen dosyaları tespit etmek için**:
+
 ```bash
 git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 ```
-- **Filter options** (`--diff-filter`) belirli değişiklikleri, örneğin eklenen (`A`), silinen (`D`) veya değiştirilen (`M`) dosyaları daraltmaya yardımcı olur.
+
+- **Filtre seçenekleri** (`--diff-filter`), eklenen (`A`), silinen (`D`) veya değiştirilmiş (`M`) dosyalar gibi belirli değişikliklere odaklanmaya yardımcı olur.
   - `A`: Eklenen dosyalar
   - `C`: Kopyalanan dosyalar
   - `D`: Silinen dosyalar
   - `M`: Değiştirilen dosyalar
   - `R`: Yeniden adlandırılan dosyalar
-  - `T`: Tür değişiklikleri (ör. dosyadan symlink'e)
+  - `T`: Tür değişiklikleri (ör. dosyadan sembolik bağlantıya)
   - `U`: Birleştirilmemiş dosyalar
   - `X`: Bilinmeyen dosyalar
   - `B`: Bozuk dosyalar
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Linux Sistemleri için Malware Forensics Field Guide: Digital Forensics Field Guides – Bölüm 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
-- [2] [Linux Logları Açıklaması](https://www.plesk.com/blog/featured/linux-logs-explained/)
-- [3] [git diff Documentation – --diff-filter seçeneği](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
-- [4] [Red Canary – Persistence için patch uygulama: DripDropper Linux malware cloud içinde nasıl ilerliyor](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
-- [5] [Linux Journal'larının Forensic Analizi](https://stuxnet999.github.io/dfir/linux-journal-forensics/)
-- [6] [Red Hat Enterprise Linux 9 - Sistemin auditing işlemi](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/auditing-the-system_security-hardening)
-- [7] [Pike ile tanışın!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
-- [8] [strace](https://strace.io/)
-- [9] [SQLite FTS5 Extension](https://www.sqlite.org/fts5.html)
+- [1] [Linux Sistemleri için Zararlı Yazılım Adli Bilişim Saha Rehberi: Dijital Adli Bilişim Saha Rehberleri – 3. Bölüm](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
+- [2] [git diff Documentation – --diff-filter option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
+- [3] [Red Canary – Kalıcılık için yama uygulama: DripDropper Linux kötü amaçlı yazılımının bulutta yayılması](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
+- [4] [Pike’a merhaba deyin!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
+- [5] [strace](https://strace.io/)
+- [6] [SQLite FTS5 Eklentisi](https://www.sqlite.org/fts5.html)
+- [7] [eBPFmon: eBPF uygulamalarını keşfetmek ve onlarla etkileşim kurmak için yeni bir araç](https://redcanary.com/blog/linux-security/ebpfmon/)
+- [8] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
+- [9] [Rapid7 Labs: Telekom ağlarında BPFdoor](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
+- [10] [BPF Belgeleri — Linux Çekirdeği belgeleri](https://docs.kernel.org/bpf/)
+- [11] [libbpf/bpftool](https://github.com/libbpf/bpftool)
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -16,6 +16,8 @@ Kitap gezinmesindeki **Dijital Adli Bilişim** bölümünü kullanın veya elini
 | Zeek günlükleri | [Zeek bağlantı ve DNS günlük analizi](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows dosya sistemi, uygulama veya kayıt defteri kanıtları | [Windows bulgu kataloğu](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows olay günlükleri (EVTX) | [Günlük konumları, görüntüleyiciler ve olay analizi](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linux sistem/kimlik doğrulama günlükleri ve geçmiş kayıtları | [Linux günlük dosyaları ve geçmiş kalıntıları](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linux systemd günlükleri veya denetim kayıtları | [Günlüklerin korunması, çevrimdışı incelenmesi ve filtrelenmesi](linux-log-analysis.md#systemd-journal-triage-journalctl); [auditd ilişkilendirmesi ve anahtar sözcüklerle arama](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Dosya değişiklikleri veya temel çizgiden sapma | [Dosya bütünlüğü izleme (FIM) ve temel çizgi karşılaştırması](file-integrity-monitoring.md#baseline) |
 | Kurtarılmış uygulama veya dosya biçimi artefaktı | [Yazılıma ve dosya türüne özgü inceleme](specific-software-file-type-tricks/README.md) |
 

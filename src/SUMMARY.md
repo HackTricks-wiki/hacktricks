@@ -100,6 +100,7 @@
   - [iOS Yedekleme Adli İncelemesi](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Android Adli İncelemesi](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Linux Adli İncelemesi](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Linux Günlük Analizi (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Kötücül Yazılım Analizi](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Android Kötü Amaçlı Yazılımlarında İstismar Sonrası](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Bellek dökümü analizi](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)

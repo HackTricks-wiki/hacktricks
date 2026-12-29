@@ -1,10 +1,17 @@
-# Yararlı Linux Komutları
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>Kullanışlı Linux Komutları
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Yaygın Bash
+## <span class="translation-source-anchor" id="incident-triage"></span>Olay triyajı
 
-`lsof -i4` ve `lsof -i6` bir IP ailesi seçer.<sup>[[8]](#references)</sup> `7z x` bir arşivi dizin yapısını koruyarak çıkarır.<sup>[[9]](#references)</sup> `wc -c` karakterleri değil, baytları sayar.<sup>[[13]](#references)</sup> Hesap örneğinde `passwd` etkileşimli olarak kullanılır: `useradd -p` önceden hesaplanmış bir crypt hash bekler, bir shell komutu değil; ayrıca argümanını işlem listelerinde açığa çıkarır.<sup>[[10]](#references)</sup>
+Genel kabuk görevleri yerine olay müdahalesi kanıtları için şunları kullanın:
+
+- [bpftool ve eBPFmon ile eBPF telemetrisi ve rootkit avı](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting).
+- [Systemd günlüğünde filtreleme, JSON dışa aktarımı ve günlük boyutu](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size).
+
+## <span class="translation-source-anchor" id="common-bash"></span>Yaygın Bash komutları
+
+`lsof -i4` ve `lsof -i6` bir IP ailesi seçer.<sup>[[1]](#references)</sup> `7z x`, arşivi dizin yapısını koruyarak çıkarır.<sup>[[2]](#references)</sup> `wc -c` baytları sayar, karakterleri değil.<sup>[[6]](#references)</sup> Hesap örneğinde `passwd` etkileşimli olarak kullanılır: `useradd -p` önceden hesaplanmış bir crypt karması bekler; kabuk komutu değil. Ayrıca bağımsız değişkenini işlem listelerinde gösterir.<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Windows için Bash
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Windows için Bash
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Grep Komutları
+## <span class="translation-source-anchor" id="greps"></span>Grep'ler
 
-`grep -E`'yi `{n}` niceleyicileri gibi genişletilmiş düzenli ifadeler, `grep -P`'yi ise MD5 look-around ifadeleri için kullanın. Parola hash'lerini çıkarırken shell'deki dolar işaretlerini tırnak içinde tutun.<sup>[[11]](#references)</sup> Bu ifadeler hash türünün kanıtını değil, **adayları** bulur; bir cracking modu seçmeden önce sonucu [hash tanımlama ve cracking iş akışıyla](../../crypto/hashes/#password-hashing-and-cracking) karşılaştırın.<sup>[[12]](#references)</sup>
+`grep -E` komutunu `{n}` niceleyicileri gibi genişletilmiş düzenli ifadeler için, `grep -P` komutunu ise MD5 look-around ifadeleri için kullanın. Parola karmalarını çıkarırken kabukta dolar işaretlerini tırnak içine alın.<sup>[[4]](#references)</sup> Bu ifadeler karma türünün kanıtını değil, **adayları** bulur; Bir kırma modu seçmeden önce sonucu [karma tanımlama ve kırma iş akışı](../../crypto/hashes/#password-hashing-and-cracking) ile karşılaştırın.<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## Find
+## <span class="translation-source-anchor" id="find"></span>Bul
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Nmap arama yardımı
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Nmap arama yardımı
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## eBPF Telemetrisi ve Rootkit Avı
-
-Rootkit araştırmaları, TripleCross gibi eBPF tabanlı implantların ve BPFDoor varyantları gibi BPF tabanlı arka kapıların varlığını ortaya koymuştur. Beklenmedik BPF programlarını, eklerini veya map'lerini ihlal kanıtı olarak değil, araştırma ipuçları olarak değerlendirin.<sup>[[3]](#references)[[4]](#references)</sup> Yetkili sistemlerde `bpftool` veya `eBPFmon` ile temel durum kaydı oluşturun: `bpftool` programları ve map'leri listeleyebilir, program talimatlarını dökebilir ve desteklenen özellikleri sorgulayabilir; eBPFmon ise bu bilgileri bir TUI'de sunar.<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
-
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-`bpftool` çıktısını beklenen NIC/cgroup bağlantılarıyla karşılaştırın; onaylanmamış bir PID'ye ait aniden ortaya çıkan bir `xdp` veya `kprobe` programı, enjekte edilmiş bir payload'ın kesin kanıtı değil, araştırılması gereken bir ipucudur.<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Journald Olay Triyajı
-
-`journalctl`, yapılandırılmış girdileri `systemd-journald`'dan okur ve boot, öncelik, birim, UID ve göreli zamana göre filtrelemeyi destekler. Kanıtları korumanız veya karşılaştırmanız gerektiğinde bu filtreleri JSON çıktısıyla birleştirin; tek başına filtreleme, logların kurcalanmadığını kanıtlamaz.<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-Daha sıkı filtrelere ihtiyaç duyduğunuzda `--grep 'Invalid user' --case-sensitive` veya `-k` (yalnızca kernel mesajları) ekleyin ve hedefli aramalar için `_PID`, `_SYSTEMD_UNIT`, `_HOSTNAME` ve `_TRANSPORT` seçicilerinin birlikte kullanılabileceğini unutmayın.<sup>[[7]](#references)</sup>
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [eBPFmon: eBPF uygulamalarını keşfetmek ve onlarla etkileşim kurmak için yeni bir araç](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [Linux günlüklerini görüntülemek için journalctl komutu nasıl kullanılır](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs: Telekomünikasyon ağlarında BPFdoor](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [BPF Belgeleri — Linux Kernel belgeleri](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [7-Zip x komutu](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Hashcat örnek hash'leri](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man1/wc.1.html)
+- [1] [lsof(8) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [7-Zip x komutu](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Hashcat örnek hash'leri](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man1/wc.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}
