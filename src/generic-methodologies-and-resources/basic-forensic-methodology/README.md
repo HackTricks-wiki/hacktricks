@@ -16,6 +16,8 @@ Utilisez la section **Informatique légale** dans la navigation du livre, ou cho
 | Journaux Zeek | [Analyse des journaux de connexion et DNS de Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Système de fichiers, application ou éléments de preuve du Registre Windows | [Catalogue des artefacts Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Journaux des événements Windows (EVTX) | [Emplacements des journaux, visionneuses et analyse des événements](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Journaux et historiques du système et de l’authentification Linux | [Fichiers journaux et artefacts d’historique Linux](linux-log-analysis.md#system-and-authentication-log-files) |
+| Journaux systemd ou enregistrements d’audit Linux | [Conservation du journal, inspection hors ligne et filtrage](linux-log-analysis.md#systemd-journal-triage-journalctl) ; [attribution par auditd et recherches par clé](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Modifications de fichiers ou dérive de la référence | [Surveillance de l’intégrité des fichiers (FIM) et comparaison à la référence](file-integrity-monitoring.md#baseline) |
 | Artefact d’application récupéré ou de format de fichier | [Examen spécifique aux logiciels et aux types de fichiers](specific-software-file-type-tricks/README.md) |
 

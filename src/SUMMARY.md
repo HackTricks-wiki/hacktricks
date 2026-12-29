@@ -100,6 +100,7 @@
   - [Analyse forensique des sauvegardes iOS](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Analyse forensique d’Android](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Analyse forensique de Linux](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Analyse des journaux Linux (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Analyse des logiciels malveillants](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Post-exploitation des logiciels malveillants Android](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Analyse des vidages mémoire](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)
