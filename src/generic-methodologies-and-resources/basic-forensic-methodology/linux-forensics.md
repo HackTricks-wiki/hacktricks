@@ -2,18 +2,30 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="aanvanklike-insameling-van-inligting"></span><span class="translation-source-anchor" id="initial-information-gathering"></span>Aanvanklike inligtingsinsameling
+## <span class="translation-source-anchor" id="choose-by-evidence-or-task"></span>Kies volgens bewyse of taak
+
+| Bewyse of taak | Begin hier |
+| --- | --- |
+| Linux-gasheer wat loop | [Aanvanklike inligtinginsameling](#initial-information-gathering) |
+| Onverwagte BPF-programme of -kaarte | [eBPF-telemetrie en soektog na rootkits](#ebpf-telemetry-and-rootkit-hunting) |
+| Stelsel- of verifikasieloglêers | [Linux-logontleding](linux-log-analysis.md#system-and-authentication-log-files) |
+| Systemd-joernale, regstreeks of gekopieer | [Bewaring van joernale en vanlyn inspeksie](linux-log-analysis.md#systemd-journal-triage-journalctl) |
+| Ouditrekords | [auditd-toeskrywing en soektogte volgens sleutel](linux-log-analysis.md#audit-framework-triage-auditd) |
+| Proses se stelseloproepnasporing | [strace-, SQLite- en FTS5-triage](#syscall-trace-triage-with-sqlite-and-fts5) |
+| Skyfbeeld | [Voorontleding van skyfbeeld](#disk-image-pre-analysis) |
+
+## <span class="translation-source-anchor" id="initial-information-gathering"></span>Aanvanklike inligtinginsameling
 
 ### <span class="translation-source-anchor" id="basic-information"></span>Basiese inligting
 
-Eerstens word dit aanbeveel om ’n **USB-stokkie** met **bekende, betroubare binêre lêers en biblioteke daarop** te hê (jy kan eenvoudig Ubuntu kry en die vouers _/bin_, _/sbin_, _/lib,_ en _/lib64_ kopieer), dan die USB-stokkie monteer en die omgewingsveranderlikes wysig om daardie binêre lêers te gebruik:
+Eerstens word dit aanbeveel om ’n **USB** te hê met **betroubare, bekende programme en biblioteke daarop** (jy kan bloot Ubuntu kry en die vouers _/bin_, _/sbin_, _/lib,_ en _/lib64_ kopieer), en dan die USB te koppel, en die omgewingsveranderlikes aan te pas om daardie programme te gebruik:
 
 ```bash
 export PATH=/mnt/usb/bin:/mnt/usb/sbin
 export LD_LIBRARY_PATH=/mnt/usb/lib:/mnt/usb/lib64
 ```
 
-Sodra jy die stelsel opgestel het om goeie, bekende uitvoerbare lêers te gebruik, kan jy begin om **basiese inligting te onttrek**:
+Sodra jy die stelsel opgestel het om betroubare, bekende programme te gebruik, kan jy **begin om basiese inligting in te samel**:
 
 ```bash
 date #Date and time (Clock may be skewed, Might be at a different timezone)
@@ -33,24 +45,24 @@ cat /etc/shadow #Unexpected data?
 find /directory -type f -mtime -1 -print #Find modified files during the last minute in the directory
 ```
 
-#### <span class="translation-source-anchor" id="verdachte-inligting"></span><span class="translation-source-anchor" id="suspicious-information"></span>Verdagte inligting
+#### <span class="translation-source-anchor" id="suspicious-information"></span>Verdagte inligting
 
-Terwyl jy die basiese inligting insamel, moet jy op die uitkyk wees vir ongewone dinge soos:
+Terwyl jy die basiese inligting insamel, moet jy nagaan vir vreemde dinge soos:
 
-- **Root-prosesse** loop gewoonlik met lae PID's, so as jy 'n root-proses met 'n hoë PID kry, kan dit verdag wees
-- Gaan **geregistreerde aanmeldings** na van gebruikers sonder 'n shell in `/etc/passwd`
-- Gaan na vir **wagwoord-hashes** in `/etc/shadow` vir gebruikers sonder 'n shell
+- **Wortelprosesse** loop gewoonlik met lae PID’s, so as jy ’n wortelproses met ’n hoë PID vind, kan jy dit verdink
+- Gaan die **geregistreerde aanmeldings** na van gebruikers sonder ’n dop in `/etc/passwd`
+- Gaan na vir **wagwoord-hashes** in `/etc/shadow` vir gebruikers sonder ’n dop
 
 ### <span class="translation-source-anchor" id="memory-dump"></span>Geheuestorting
 
-Om die geheue van die lopende stelsel te verkry, word dit aanbeveel om [**LiME**](https://github.com/504ensicsLabs/LiME) te gebruik.\
-Om dit te **kompileer**, moet jy **dieselfde kern** gebruik as die een wat die slagoffermasjien gebruik.
+Om die geheue van die lopende stelsel te bekom, word dit aanbeveel om [**LiME**](https://github.com/504ensicsLabs/LiME) te gebruik.\
+Om dit te **bou** , moet jy dieselfde **kern** gebruik as die een waarop die slagoffermasjien loop.
 
 > [!TIP]
-> Onthou dat jy **nie LiME of enigiets anders op die slagoffermasjien kan installeer nie**, aangesien dit verskeie veranderinge daaraan sal aanbring
+> Onthou dat jy **nie LiME of enigiets anders** op die slagoffermasjien mag installeer nie, want dit sal verskeie veranderinge daaraan aanbring
 
-Dus, as jy ’n identiese weergawe van Ubuntu het, kan jy `apt-get install lime-forensics-dkms` gebruik.\
-In ander gevalle moet jy [**LiME**](https://github.com/504ensicsLabs/LiME) van GitHub aflaai en dit met die korrekte kernel-headers kompileer. Om die **presiese kernel-headers te bekom** van die slagoffermasjien, kan jy eenvoudig die gids `/lib/modules/<kernel version>` na jou masjien **kopieer**, en dan LiME daarmee **kompileer**:
+As jy dus ’n identiese weergawe van Ubuntu het, kan jy `apt-get install lime-forensics-dkms` gebruik\
+In ander gevalle moet jy [**LiME**](https://github.com/504ensicsLabs/LiME) van GitHub aflaai en dit met die korrekte kernopskrifte bou. Om die **presiese kernopskrifte** van die slagoffermasjien te bekom, kan jy eenvoudig die gids `/lib/modules/<kernel version>` na jou masjien **kopieer** en dan LiME daarmee **bou** :
 
 ```bash
 make -C /lib/modules/<kernel version>/build M=$PWD
@@ -59,22 +71,22 @@ sudo insmod lime.ko "path=/home/sansforensics/Desktop/mem_dump.bin format=lime"
 
 LiME ondersteun 3 **formate**:
 
-- Rou (elke segment word aanmekaar geheg)
-- Opgevul (dieselfde as rou, maar met nulle in die regterbisse)
+- Rou (elke segment aaneengeskakel)
+- Gepolster (soos rou, maar met nulle in die regte bisse)
 - Lime (aanbevole formaat met metadata
 
-LiME kan ook gebruik word om **die geheuestorting oor die netwerk te stuur** in plaas daarvan om dit op die stelsel te stoor, met iets soos: `path=tcp:4444`
+LiME kan ook gebruik word om die **storting oor die netwerk te stuur** in plaas daarvan om dit op die stelsel te stoor, deur iets soos: `path=tcp:4444` te gebruik
 
-### <span class="translation-source-anchor" id="skyfbeelding"></span><span class="translation-source-anchor" id="disk-imaging"></span>Skyfbeeldvaslegging
+### <span class="translation-source-anchor" id="disk-imaging"></span>Skyfbeeldskepping
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Afskakeling
 
-Eerstens sal jy **die stelsel moet afskakel**. Dit is nie altyd ’n opsie nie, aangesien die stelsel soms ’n produksiebediener sal wees wat die maatskappy nie kan bekostig om af te skakel nie.\
-Daar is **2 maniere** om die stelsel af te skakel: ’n **normale afskakeling** en ’n **“trek die prop uit”-afskakeling**. Die eerste een sal die **prosesse toelaat om soos gewoonlik te eindig** en die **lêerstelsel** toelaat om **gesinchroniseer te word**, maar dit sal ook moontlike **wanware** toelaat om **bewyse te vernietig**. Die “trek die prop uit”-benadering kan **’n mate van inligtingverlies** meebring (nie veel inligting sal verlore gaan nie, aangesien ons reeds ’n beeld van die geheue geneem het), en die **wanware sal geen geleentheid hê** om enigiets daaraan te doen nie. Daarom, as jy **vermoed** dat daar **wanware** kan wees, voer bloot die **`sync`**-**opdrag** op die stelsel uit en trek die prop uit.
+Eerstens moet jy die **stelsel afskakel**. Dit is nie altyd ’n opsie nie, aangesien die stelsel soms ’n produksiebediener is wat die maatskappy nie kan bekostig om af te skakel nie.\
+Daar is **2 maniere** om die stelsel af te skakel: ’n **normale afskakeling** en ’n **afskakeling deur die kragprop uit te trek**. Die eerste manier laat die **prosesse soos gewoonlik eindig** en die **lêerstelsel** **sinchroniseer**, maar gee moontlike **wanware** ook die geleentheid om **bewyse te vernietig**. Die benadering om die prop uit te trek, kan **’n bietjie inligtingverlies** veroorsaak (nie veel inligting sal verlore gaan nie, aangesien ons reeds ’n beeld van die geheue geneem het) en die **wanware sal geen kans hê** om enigiets daaraan te doen nie. As jy dus **vermoed** dat daar **wanware** kan wees, voer eenvoudig die **`sync`** -**opdrag** op die stelsel uit en trek die prop uit.
 
-#### <span class="translation-source-anchor" id="neem-n-beeld-van-die-skyf"></span><span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>Neem van ’n beeld van die skyf
+#### <span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>Neem ’n beeld van die skyf
 
-Dit is belangrik om daarop te let dat jy, **voordat jy jou rekenaar aan enigiets wat met die saak verband hou koppel**, seker moet maak dat dit **slegs vir lees gemonteer** sal word om te voorkom dat enige inligting gewysig word.
+Dit is belangrik om daarop te let dat **voordat jy jou rekenaar aan enigiets wat met die saak verband hou, koppel**, jy moet seker maak dat dit **as leesalleen gemonteer** gaan word om te voorkom dat enige inligting verander word.
 
 ```bash
 #Create a raw copy of the disk
@@ -85,9 +97,9 @@ dcfldd if=<subject device> of=<image file> bs=512 hash=<algorithm> hashwindow=<c
 dcfldd if=/dev/sdc of=/media/usb/pc.image hash=sha256 hashwindow=1M hashlog=/media/usb/pc.hashes
 ```
 
-### <span class="translation-source-anchor" id="vooraf-analise-van-skyfbeeld"></span><span class="translation-source-anchor" id="disk-image-pre-analysis"></span>Voorontleding van ’n skyfbeeld
+### <span class="translation-source-anchor" id="disk-image-pre-analysis"></span>Voorafontleding van skyfbeeld
 
-Die skep van ’n skyfbeeld sonder enige verdere data.
+Skep ’n skyfbeeld sonder verdere data.
 
 ```bash
 #Find out if it's a disk image using "file" command
@@ -142,32 +154,56 @@ icat -i raw -f ext4 disk.img 16
 ThisisTheMasterSecret
 ```
 
-## <span class="translation-source-anchor" id="soek-na-bekende-malware"></span><span class="translation-source-anchor" id="search-for-known-malware"></span>Soek na bekende wanware
+## <span class="translation-source-anchor" id="search-for-known-malware"></span>Soek na bekende wanware
 
 ### <span class="translation-source-anchor" id="modified-system-files"></span>Gewysigde stelsellêers
 
-Linux bied gereedskap om die integriteit van stelselkomponente te verifieer, wat noodsaaklik is om moontlik problematiese lêers raak te sien.<sup>[[1]](#references)</sup>
+Linux bied nutsmiddels om die integriteit van stelselkomponente te verseker, wat noodsaaklik is om moontlik problematiese lêers op te spoor.<sup>[[1]](#references)</sup>
 
 - **RedHat-gebaseerde stelsels**: Gebruik `rpm -Va` vir ’n omvattende kontrole.
 - **Debian-gebaseerde stelsels**: Gebruik `dpkg --verify` vir aanvanklike verifikasie, gevolg deur `debsums | grep -v "OK$"` (nadat `debsums` met `apt-get install debsums` geïnstalleer is) om enige probleme te identifiseer.
 
-### <span class="translation-source-anchor" id="malwarerootkit-verklikkers"></span><span class="translation-source-anchor" id="malwarerootkit-detectors"></span>Wanware-/rootkit-opspoorders
+### <span class="translation-source-anchor" id="ebpf-telemetry-and-rootkit-hunting"></span>eBPF-telemetrie en opsporing van rootkits
 
-Lees die volgende bladsy om meer te wete te kom oor gereedskap wat nuttig kan wees om wanware op te spoor:
+Rootkit-navorsing het sowel eBPF-gebaseerde inplantings soos TripleCross as BPF-gebaseerde agterdeure soos BPFDoor-variante aangetoon. Beskou onverwagte BPF-programme, aanhegsels of kaarte as leidrade vir ondersoek eerder as bewys van ’n inbraak.<sup>[[8]](#references)[[9]](#references)</sup> Stel ’n basislyn vir gemagtigde stelsels op met `bpftool` of `eBPFmon`: `bpftool` kan programme en kaarte lys, programinstruksies uitdump en ondersteunde kenmerke navraag doen, terwyl eBPFmon dié inligting in ’n TUI vertoon.<sup>[[7]](#references)[[10]](#references)[[11]](#references)</sup>
+
+```bash
+#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
+sudo bpftool prog
+
+#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
+sudo bpftool prog dump xlated id 835 | less
+
+#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
+sudo bpftool map show id 104
+sudo bpftool map dump id 104 | hexdump -C
+
+#Verify kernel feature support before loading/patching custom probes
+sudo bpftool feature probe | less
+
+#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
+sudo ebpfmon
+```
+
+Vergelyk die `bpftool`-uitset met verwagte NIC-/cgroup-aanhegsels; ’n skielike `xdp`- of `kprobe`-program wat deur ’n PID besit word wat nie goedgekeur is nie, is ’n leidraad vir ondersoek, nie afdoende bewys van ’n ingevoegde loonvrag nie.<sup>[[10]](#references)[[11]](#references)</sup>
+
+### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>Wanware-/rootkit-opsporingsnutsmiddels
+
+Lees die volgende bladsy om meer te wete te kom oor nutsmiddels wat nuttig kan wees om wanware op te spoor:
 
 
 {{#ref}}
 malware-analysis.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="soek-geïnstalleerde-programme"></span><span class="translation-source-anchor" id="search-installed-programs"></span>Soek na geïnstalleerde programme
+## <span class="translation-source-anchor" id="search-installed-programs"></span>Soek na geïnstalleerde programme
 
-Om doeltreffend na geïnstalleerde programme op Debian- en RedHat-stelsels te soek, oorweeg dit om stelsellogboeke en databasisse saam met handmatige kontroles in algemene gidse te gebruik.<sup>[[1]](#references)</sup>
+Om doeltreffend na geïnstalleerde programme op Debian- en RedHat-stelsels te soek, kan jy stelsellogboeke en databasisse saam met handmatige kontroles in algemene gidse gebruik.<sup>[[1]](#references)</sup>
 
-- Op Debian, ondersoek _**`/var/lib/dpkg/status`**_ en _**`/var/log/dpkg.log`**_ om besonderhede oor pakketinstallasies te verkry, en gebruik `grep` om vir spesifieke inligting te filtreer.
-- RedHat-gebruikers kan die RPM-databasis met `rpm -qa --root=/mntpath/var/lib/rpm` navraag doen om geïnstalleerde pakkette te lys.
+- Vir Debian, ondersoek _**`/var/lib/dpkg/status`**_ en _**`/var/log/dpkg.log`**_ om besonderhede oor pakket- installasies te bekom, deur `grep` te gebruik om vir spesifieke inligting te filtreer.
+- RedHat-gebruikers kan die RPM-databasis met `rpm -qa --root=/mntpath/var/lib/rpm` raadpleeg om geïnstalleerde pakkette te lys.
 
-Om sagteware op te spoor wat handmatig of buite hierdie pakketbestuurders geïnstalleer is, ondersoek gidse soos _**`/usr/local`**_, _**`/opt`**_, _**`/usr/sbin`**_, _**`/usr/bin`**_, _**`/bin`**_ en _**`/sbin`**_. Kombineer gidslyste met stelselspesifieke opdragte om uitvoerbare lêers te identifiseer wat nie met bekende pakkette geassosieer word nie, en maak so jou soektog na alle geïnstalleerde programme meer omvattend.
+Om sagteware op te spoor wat handmatig of buite hierdie pakketbestuurders geïnstalleer is, ondersoek gidse soos _**`/usr/local`**_, _**`/opt`**_, _**`/usr/sbin`**_, _**`/usr/bin`**_, _**`/bin`**_ en _**`/sbin`**_. Kombineer gidslyste met stelselspesifieke opdragte om uitvoerbare lêers te identifiseer wat nie met bekende pakkette geassosieer word nie, en brei so jou soektog na alle geïnstalleerde programme uit.
 
 ```bash
 # Debian package and log details
@@ -185,9 +221,9 @@ find /sbin/ –exec rpm -qf {} \; | grep "is not"
 find / -type f -executable | grep <something>
 ```
 
-## <span class="translation-source-anchor" id="herwinning-van-geskrapte-lopende-binaries"></span><span class="translation-source-anchor" id="recover-deleted-running-binaries"></span>Herwin geskrapte lopende binêre lêers
+## <span class="translation-source-anchor" id="recover-deleted-running-binaries"></span>Herstel geskrapte lopende binaries
 
-Stel jou ’n proses voor wat vanaf /tmp/exec uitgevoer en daarna geskrap is. Dit is moontlik om dit te onttrek
+Stel jou ’n proses voor wat vanaf /tmp/exec uitgevoer en daarna verwyder is. Dit is moontlik om dit te onttrek
 
 ```bash
 cd /proc/3746/ #PID with the exec file deleted
@@ -195,12 +231,12 @@ head -1 maps #Get address of the file. It was 08048000-08049000
 dd if=mem bs=1 skip=08048000 count=1000 of=/tmp/exec2 #Recorver it
 ```
 
-## <span class="translation-source-anchor" id="syscall-trace-triage-met-sqlite-en-fts5"></span><span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>Triëring van stelseloproepnasporings met SQLite en FTS5
+## <span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>Syscall-nasporingstriage met SQLite en FTS5
 
-Wanneer ’n proses nog loop of weer in ’n laboratorium uitgevoer kan word, kan **`strace`** vinnig ’n spoor van sy gedrag verskaf sonder dat kernmodules of volledige EDR-telemetrie nodig is. Vir groot nasporings moet jy vermy om die rou log direk te lees of dit in ’n LLM te plak: stoor dit in ’n **SQLite**-databasis en bevraagteken slegs die kleinste deelversameling wat jy nodig het.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+Wanneer ’n proses steeds loop of in ’n laboratorium heruitgevoer kan word, kan **`strace`** vinnig ’n gedragsnasporing verskaf sonder dat kernmodules of volledige EDR-telemetrie nodig is. Vir groot nasporings, moenie die rou log direk lees of in ’n LLM plak nie: stoor dit in ’n **SQLite** -databasis en doen navrae vir net die kleinste nodige deel.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 > [!WARNING]
-> Om `strace` aan ’n proses te koppel, verander die proses se tydsberekening en kan wedlooptoestande of ander sensitiewe foute beïnvloed. Verkies om dit waar moontlik op ’n kopie of laboratoriumstelsel te reproduseer.
+> As jy `strace` aanheg, verander dit die proses se tydsberekening en kan dit wedrenvoorwaardes of ander brose foute beïnvloed. Probeer waar moontlik die probleem op ’n kopie-/laboratoriumstelsel reproduseer.
 
 ### <span class="translation-source-anchor" id="capture"></span>Vaslegging
 
@@ -210,7 +246,7 @@ Vir ’n nuwe proses:
 strace -ff -ttt -yy -s 4096 -o /tmp/trace.log <command>
 ```
 
-Vir 'n lewendige proses:
+Vir ’n lewendige proses:
 
 ```bash
 strace -ff -ttt -yy -s 4096 -o /tmp/trace.log -p <PID>
@@ -218,14 +254,14 @@ strace -ff -ttt -yy -s 4096 -o /tmp/trace.log -p <PID>
 
 Nuttige opsies:
 
-- `-ff`: volg afsplitsings/drade en hou afsonderlike uitvoer per proses
-- `-ttt`: epoch-tydstempels vir maklike korrelasie op ’n tydlyn
-- `-yy`: herlei lêerbeskrywers waar moontlik na die onderliggende paaie/sokke
+- `-ff`: volg afsplitsings/drade en hou afsonderlike uitvoerlêers per proses
+- `-ttt`: tydstempels in epogformaat vir maklike tydlynkorrelasie
+- `-yy`: bepaal waar moontlik die lêers en sokkets waarheen lêerbeskrywers verwys
 - `-s 4096`: voorkom dat lang pad- en bufferargumente afgekap word
 
 ### <span class="translation-source-anchor" id="normalize"></span>Normaliseer
 
-’n Praktiese skema gebruik een ry per stelseloproep en een ry per argument:
+’n Praktiese skema is een ry per syscall en een ry per argument:
 
 ```sql
 CREATE TABLE syscalls (
@@ -246,11 +282,11 @@ CREATE TABLE syscall_args (
 );
 ```
 
-Dit voorkom dat uiteenlopende syscall-lyne in ’n enkele breë tabel platgeslaan word, en hou koppelings voorspelbaar tydens triage.
+Dit voorkom dat heterogene syscall-reëls in ’n enkele breë tabel platgeslaan moet word en maak aansluitings voorspelbaar tydens triage.
 
-### <span class="translation-source-anchor" id="indekseer-teks-swaar-argumente-met-fts5"></span><span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>Indekseer teksintensiewe argumente met FTS5
+### <span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>Indekseer teksryke argumente met FTS5
 
-Eenvoudige padsoektogte met `LIKE "%...%"` raak baie stadig op groot spore. Skep eerder ’n FTS5-indeks vir argumentteks en soek daarin:
+Eenvoudige padsoektogte met `LIKE "%...%"` raak baie stadig op groot nasporings. Skep ’n FTS5-indeks vir argumentteks en soek eerder daarin:
 
 ```sql
 CREATE VIRTUAL TABLE syscall_args_fts
@@ -260,7 +296,7 @@ INSERT INTO syscall_args_fts(rowid, raw)
 SELECT id, raw FROM syscall_args;
 ```
 
-Voorbeeld: herstel lêeraktiwiteit onder `/tmp` sonder om elke ry te deursoek:
+Voorbeeld: herwin lêeraktiwiteit onder `/tmp` sonder om elke ry te skandeer:
 
 ```sql
 SELECT s.timestamp, s.pid, s.name, a.position, a.raw
@@ -272,28 +308,28 @@ WHERE syscall_args_fts MATCH 'tmp'
 ORDER BY s.timestamp;
 ```
 
-### <span class="translation-source-anchor" id="hoësein-ondersoeke"></span><span class="translation-source-anchor" id="high-signal-investigations"></span>Ondersoeke met sterk aanwysings
+### <span class="translation-source-anchor" id="high-signal-investigations"></span>Ondersoeke met sterk aanduidings
 
-- **PATH-kaping / vals sudo**: soek na skryfaksies en `chmod`-/`rename`-aktiwiteit onder `~/.local/bin/`, en bring dit dan in verband met latere `execve`-aanroepe met name wat op bevoorregte programme dui, soos `sudo`.
-- **TOCTOU op tydelike lêers**: volg dieselfde `/tmp/...`-pad deur `stat`, `access`, `openat`, `rename`, `unlink`, `link`, `symlink` en `execve` om gapings tussen kontrolering en gebruik te identifiseer.
-- **Oorsaak van ’n programineenstorting**: bring `mmap` van ’n lêer in verband met skryfaksies na, of afkapping van, dieselfde inode/pad deur ’n ander proses, en ondersoek dan die sein- en afsluitvolgorde vir `SIGBUS`.
-- **Herwinning van netwerkbestemmings**: filtreer `connect`, `sendto`, `sendmsg`, `recvfrom` en sokverwante argumente om die IP-adresse en poorte van die ander eindpunte te onttrek.
+- **PATH-kaping / vals sudo**: soek na skryfaksies en `chmod`/`rename`-aktiwiteit onder `~/.local/bin/`, en korreleer dit dan met latere `execve` van name wat na bevoorregte opdragte lyk, soos `sudo`.
+- **TOCTOU met tydelike lêers**: volg dieselfde `/tmp/...`-pad deur `stat`, `access`, `openat`, `rename`, `unlink`, `link`, `symlink` en `execve` om gapings tussen kontrole en gebruik te identifiseer.
+- **Oorsaak van ineenstorting**: korreleer `mmap` van ’n lêer met skryfaksies na of afkapping van dieselfde inode/pad deur ’n ander proses, en ondersoek dan die sein-/uitgangsvolgorde vir `SIGBUS`.
+- **Herstel van netwerkbestemmings**: filtreer `connect`, `sendto`, `sendmsg`, `recvfrom` en sokketverwante argumente om eweknie-IP-adresse en poorte te onttrek.
 
-### <span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>LLM-gesteunde spooranalise
+### <span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>Spoorontleding met LLM-bystand
 
-As jy ’n LLM wil laat help, gee dit toegang tot ’n **leesalleen** SQLite-verbinding en voorsien die volledige skema. Laat dit rou SQL-navrae uitvoer in plaas daarvan om die databasis agter beperkte hulpfunksies te plaas. Dit werk gewoonlik beter vir koppeling van tabelle, tydsgebaseerde korrelasie en FTS-opsoeke.
+As jy ’n LLM wil laat help, gee dit ’n **leesalleen-** SQLite-handvatsel en die volledige skema. Laat dit rou SQL uitvoer eerder as om die databasis agter beperkte hulpfunksies weg te steek. Dit werk gewoonlik beter vir verbindings, temporele korrelasie en FTS-opsoeke.
 
 Praktiese reëls:
 
 - Hou die databasis leesalleen, byvoorbeeld met `sqlite3 'file:trace.db?mode=ro'`.
 - Gee die model voorbeelde van geldige `JOIN`- en `FTS5 MATCH`-navrae.
-- Moet **nie** rou `strace`-logboeke van verskeie GB in die prompt plak nie.
-- Vra gerigte vrae soos:
-  - "Lys persistente lêers waarna hierdie program geskryf het."
-  - "Het dit uitvoerbare lêers in gebruikergekontroleerde PATH-gidse geskep of vervang?"
-  - "Verduidelik waarom hierdie spoor op SIGBUS eindig."
+- **Moenie** rou `strace`-logboeke van verskeie GB in die prompt plak nie.
+- Stel doelgerigte vrae, soos:
+  - "Lys die volgehoue lêers wat deur hierdie program geskryf is."
+  - "Het dit uitvoerbare lêers in PATH-gidse geskep of vervang wat deur die gebruiker beheer word?"
+  - "Verduidelik waarom hierdie spoor met SIGBUS eindig."
 
-## <span class="translation-source-anchor" id="inspekteer-autostart-liggings"></span><span class="translation-source-anchor" id="inspect-autostart-locations"></span>Ondersoek outomatiese opstartliggings
+## <span class="translation-source-anchor" id="inspect-autostart-locations"></span>Ondersoek outomatiese beginliggings
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>Geskeduleerde take
 
@@ -311,8 +347,8 @@ cat /var/spool/cron/crontabs/*  \
 ls -l /usr/lib/cron/tabs/ /Library/LaunchAgents/ /Library/LaunchDaemons/ ~/Library/LaunchAgents/
 ```
 
-#### <span class="translation-source-anchor" id="soektog-cronanacron-misbruik-via-0anacron-en-verdagte-stubs"></span><span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>Soektog: Misbruik van Cron/Anacron via 0anacron en verdagte stomplêers
-Aanvallers wysig dikwels die 0anacron-stomplêer wat in elke /etc/cron.*/-gids voorkom om periodieke uitvoering te verseker.<sup>[[4]](#references)</sup>
+#### <span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>Soek: Misbruik van Cron/Anacron via 0anacron en verdagte stompe
+Aanvallers wysig dikwels die 0anacron-stomp in elke /etc/cron.*/-gids om periodieke uitvoering te verseker.<sup>[[3]](#references)</sup>
 
 ```bash
 # List 0anacron files and their timestamps/sizes
@@ -322,8 +358,8 @@ for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron
 grep -R --line-number -E 'curl|wget|/bin/sh|python|bash -c' /etc/cron.*/* 2>/dev/null
 ```
 
-#### <span class="translation-source-anchor" id="soektog-ssh-hardening-rollback-en-backdoor-shells"></span><span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>Soektog: Terugrol van SSH-verharding en agterdeur-shells
-Veranderinge aan sshd_config en die shells van stelselrekeninge is algemeen ná uitbuiting om toegang te behou.<sup>[[4]](#references)</sup>
+#### <span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>Soek: Terugdraai van SSH-verharding en agterdeur-doppe
+Veranderinge aan sshd_config en stelselnutsdoppies is algemene na-uitbuitingstegnieke om toegang te behou.<sup>[[3]](#references)</sup>
 
 ```bash
 # Root login enablement (flag "yes" or lax values)
@@ -333,10 +369,10 @@ grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
 awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|operator)$/) {print}' /etc/passwd
 ```
 
-#### <span class="translation-source-anchor" id="soektog-cloud-c2-merkers-dropboxcloudflare-tunnel"></span><span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>Soek na: Wolk-C2-merkers (Dropbox/Cloudflare Tunnel)
-- Dropbox-API-bakens gebruik gewoonlik api.dropboxapi.com of content.dropboxapi.com via HTTPS met Authorization: Bearer-tokens.
-  - Soek in proxy-/Zeek-/NetFlow-data na onverwagte uitgaande Dropbox-verkeer vanaf bedieners.
-- Cloudflare Tunnel (`cloudflared`) bied rugsteun-C2 via uitgaande poort 443.<sup>[[4]](#references)</sup>
+#### <span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>Soek: Wolk-C2-merkers (Dropbox/Cloudflare Tunnel)
+- Dropbox-API-seinboeie gebruik tipies api.dropboxapi.com of content.dropboxapi.com oor HTTPS met Authorization: Bearer-tokens.
+  - Soek in proxy-/Zeek-/NetFlow-data na onverwagte Dropbox-uitgaande verkeer vanaf bedieners.
+- Cloudflare Tunnel (`cloudflared`) bied rugsteun-C2 oor uitgaande 443.<sup>[[3]](#references)</sup>
 
 ```bash
 ps aux | grep -E '[c]loudflared|trycloudflare'
@@ -345,21 +381,21 @@ systemctl list-units | grep -i cloudflared
 
 ### <span class="translation-source-anchor" id="services"></span>Dienste
 
-Paaie waar malware as ’n diens geïnstalleer kan word:
+Paaie waar ’n wanwareprogram as ’n diens geïnstalleer kan word:
 
-- **/etc/inittab**: Roep inisialiseringskripte soos rc.sysinit aan, wat op hul beurt na opstartskripte verwys.
-- **/etc/rc.d/** en **/etc/rc.boot/**: Bevat skripte om dienste te begin; laasgenoemde kom in ouer Linux-weergawes voor.
-- **/etc/init.d/**: Word in sekere Linux-weergawes, soos Debian, gebruik om opstartskripte te stoor.
+- **/etc/inittab**: Roep inisialisering-skripte soos rc.sysinit aan, wat na verdere opstarts­kripte verwys.
+- **/etc/rc.d/** en **/etc/rc.boot/**: Bevat skrifte vir diensopstart; laasgenoemde kom in ouer Linux-weergawes voor.
+- **/etc/init.d/**: Word in sekere Linux-weergawes, soos Debian, gebruik om opstarts skrifte te stoor.
 - Dienste kan ook via **/etc/inetd.conf** of **/etc/xinetd/** geaktiveer word, afhangend van die Linux-variant.
-- **/etc/systemd/system**: ’n Gids vir stelsel- en diensbestuurderskripte.
-- **/etc/systemd/system/multi-user.target.wants/**: Bevat skakels na dienste wat in ’n multigebruiker-loopvlak begin moet word.
-- **/usr/local/etc/rc.d/**: Vir pasgemaakte of derdepartydienste.
-- **\~/.config/autostart/**: Vir gebruikerspesifieke toepassings wat outomaties begin, wat ’n wegkruipplek vir malware gerig op gebruikers kan wees.
+- **/etc/systemd/system**: ’n Gids vir stelsel- en diensbestuurderskrifte.
+- **/etc/systemd/system/multi-user.target.wants/**: Bevat skakels na dienste wat in ’n meergebruikervlak begin moet word.
+- **/usr/local/etc/rc.d/**: Vir pasgemaakte dienste of derdeparty-dienste.
+- **\~/.config/autostart/**: Vir outomatiese opstarttoepassings wat gebruikerspesifiek is; dit kan ’n wegsteekplek vir wanware wat op gebruikers gerig is, wees.
 - **/lib/systemd/system/**: Stelselwye verstek-eenheidlêers wat deur geïnstalleerde pakkette verskaf word.
 
-#### <span class="translation-source-anchor" id="ondersoek-systemd-timers-en-transient-units"></span><span class="translation-source-anchor" id="hunt-systemd-timers-and-transient-units"></span>Soektog: systemd-tydhouers en tydelike eenhede
+#### <span class="translation-source-anchor" id="hunt-systemd-timers-and-transient-units"></span>Soek: systemd-tydskakelaars en tydelike eenhede
 
-Volgehoue toegang via systemd is nie tot `.service`-lêers beperk nie. Ondersoek `.timer`-eenhede, gebruikervlak-eenhede en **tydelike eenhede** wat tydens looptyd geskep word.
+Systemd-volharding is nie beperk tot `.service`-lêers nie. Ondersoek `.timer`-eenhede, eenhede op gebruikersvlak en **tydelike eenhede** wat tydens looptyd geskep word.
 
 ```bash
 # Enumerate timers and inspect referenced services
@@ -379,175 +415,50 @@ journalctl -u <name>.service
 journalctl _SYSTEMD_UNIT=<name>.service
 ```
 
-Tydelike eenhede word maklik misgekyk omdat `/run/systemd/transient/` **nie-persistent** is. As jy ’n beeld van ’n aktiewe stelsel insamel, kry dit voor die stelsel afgeskakel word.
+Tydelike eenhede is maklik om mis te kyk omdat `/run/systemd/transient/` **nie-volhardend** is. As jy ’n lewendige beeld versamel, neem dit voor afskakeling af.
 
-### <span class="translation-source-anchor" id="kernel-modules"></span>Kernmodules
+### <span class="translation-source-anchor" id="kernel-modules"></span>Kernelnugte
 
-Linux-kernmodules, wat dikwels deur wanware as rootkit-komponente gebruik word, word tydens stelselselflaai gelaai. Die gidse en lêers wat vir hierdie modules van kritieke belang is, sluit die volgende in:
+Linux-kernelmodules, wat dikwels deur wanware as rootkit-komponente gebruik word, word tydens stelselselflaai gelaai. Die gidse en lêers wat vir hierdie modules noodsaaklik is, sluit in:
 
-- **/lib/modules/$(uname -r)**: Bevat modules vir die lopende kernweergawe.
+- **/lib/modules/$(uname -r)**: Bevat modules vir die weergawe van die kernel wat tans loop.
 - **/etc/modprobe.d**: Bevat konfigurasielêers om die laai van modules te beheer.
 - **/etc/modprobe** en **/etc/modprobe.conf**: Lêers vir globale module-instellings.
 
-### <span class="translation-source-anchor" id="other-autostart-locations"></span>Ander outomatiese beginliggings
+### <span class="translation-source-anchor" id="other-autostart-locations"></span>Ander outomatiese opstartliggings
 
-Linux gebruik verskeie lêers om programme outomaties uit te voer wanneer ’n gebruiker aanmeld; hierdie lêers kan moontlik wanware huisves:
+Linux gebruik verskeie lêers om programme outomaties uit te voer wanneer ’n gebruiker aanmeld; hierdie lêers kan moontlik wanware bevat:
 
-- **/etc/profile.d/**\*, **/etc/profile** en **/etc/bash.bashrc**: Word uitgevoer wanneer enige gebruiker aanmeld.
-- **\~/.bashrc**, **\~/.bash_profile**, **\~/.profile** en **\~/.config/autostart**: Gebruikerspesifieke lêers wat loop wanneer die betrokke gebruiker aanmeld.
-- **/etc/rc.local**: Loop nadat alle stelseldienste begin het en dui die einde van die oorgang na ’n multigebruikeromgewing aan.
+- **/etc/profile.d/**\*, **/etc/profile** en **/etc/bash.bashrc**: Word vir enige gebruiker se aanmelding uitgevoer.
+- **\~/.bashrc**, **\~/.bash_profile**, **\~/.profile** en **\~/.config/autostart**: Gebruikerspesifieke lêers wat uitgevoer word wanneer hulle aanmeld.
+- **/etc/rc.local**: Word uitgevoer nadat alle stelseldienste begin het en dui die einde van die oorgang na ’n meergebruikeromgewing aan.
 
-## <span class="translation-source-anchor" id="examine-logs"></span>Ondersoek loglêers
+## <span class="translation-source-anchor" id="examine-logs"></span>Ondersoek logs
 
-Linux-stelsels hou gebruikersaktiwiteite en stelselgebeure deur middel van verskeie loglêers dop. Hierdie loglêers is noodsaaklik om ongemagtigde toegang, wanware-infeksies en ander sekuriteitsinsidente te identifiseer.<sup>[[2]](#references)</sup> Belangrike loglêers sluit die volgende in:
+Vir stelsel- en stawingslogs, journald, auditd, opdrag- en toepassinggeskiedenisse, en USB-gebeurtenisgeskiedenis, gebruik [Linux-logontleding](linux-log-analysis.md#system-and-authentication-log-files).
 
-- **/var/log/syslog** (Debian) of **/var/log/messages** (RedHat): Teken stelselwye boodskappe en aktiwiteite aan.
-- **/var/log/auth.log** (Debian) of **/var/log/secure** (RedHat): Teken verifikasiepogings en geslaagde en mislukte aanmeldings aan.
-  - Gebruik `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log` om relevante verifikasiegebeure te filtreer.
-- **/var/log/boot.log**: Bevat boodskappe oor stelselselflaai.
-- **/var/log/maillog** of **/var/log/mail.log**: Teken e-posbedieneraktiwiteite aan en is nuttig om e-posverwante dienste na te spoor.
-- **/var/log/kern.log**: Stoor kernboodskappe, insluitend foute en waarskuwings.
-- **/var/log/dmesg**: Bevat toesteldrywerboodskappe.
-- **/var/log/faillog**: Teken mislukte aanmeldpogings aan en help met ondersoeke na sekuriteitsbreuke.
-- **/var/log/cron**: Teken die uitvoering van cron-take aan.
-- **/var/log/daemon.log**: Hou agtergronddiensaktiwiteite dop.
-- **/var/log/btmp**: Dokumenteer mislukte aanmeldpogings.
-- **/var/log/httpd/**: Bevat Apache HTTPD-fout- en toegangsloglêers.
-- **/var/log/mysqld.log** of **/var/log/mysql.log**: Teken MySQL-databasisaktiwiteite aan.
-- **/var/log/xferlog**: Teken FTP-lêeroordragte aan.
-- **/var/log/**: Gaan altyd hier na vir onverwagte loglêers.
+## <span class="translation-source-anchor" id="review-user-accounts-and-logon-activities"></span>Hersien gebruikersrekeninge en aanmeldaktiwiteite
 
-> [!TIP]
-> Linux-stelselloglêers en ouditsubstelsels kan tydens ’n indringings- of wanware-insident gedeaktiveer of uitgevee word. Omdat loglêers op Linux-stelsels oor die algemeen van die nuttigste inligting oor kwaadwillige aktiwiteite bevat, vee indringers dit gereeld uit. Wanneer beskikbare loglêers ondersoek word, is dit dus belangrik om na gapings of inskrywings wat nie in volgorde is nie, te soek, aangesien dit op uitwissing of peutery kan dui.
+Ondersoek die _**/etc/passwd**_, _**/etc/shadow**_ en **sekuriteitslogboeke** vir ongewone name of rekeninge wat geskep en/of gebruik is kort voor of ná bekende ongemagtigde gebeurtenisse. Kyk ook vir moontlike brute-force-aanvalle op sudo.\
+Gaan ook lêers soos _**/etc/sudoers**_ en _**/etc/groups**_ na vir onverwagte voorregte wat aan gebruikers toegeken is.\
+Soek laastens na rekeninge met **geen wagwoorde nie** of **maklik raaiende** wagwoorde.<sup>[[1]](#references)</sup>
 
-### <span class="translation-source-anchor" id="journald-triage-journalctl"></span>Journald-voorlopige ondersoek (`journalctl`)
+## <span class="translation-source-anchor" id="examine-file-system"></span>Ondersoek die lêerstelsel
 
-Op moderne Linux-gashere is die **systemd-joernaal** gewoonlik die waardevolste bron vir **diensuitvoering**, **verifikasiegebeure**, **pakketbewerkings** en **kern- en gebruikersruimteboodskappe**. Probeer tydens ’n ondersoek op ’n aktiewe stelsel om sowel die **persistente** joernaal (`/var/log/journal/`) as die **looptyd**-joernaal (`/run/log/journal/`) te bewaar, aangesien kortstondige aanvalleraktiwiteit moontlik net in laasgenoemde voorkom.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="analyzing-file-system-structures-in-malware-investigation"></span>Ontleding van lêerstelselstrukture in malware-ondersoeke
 
-```bash
-# List available boots and pivot around the suspicious one
-journalctl --list-boots
-journalctl -b -1
+Wanneer malware-voorvalle ondersoek word, is die lêerstelsel se struktuur ’n belangrike bron van inligting wat sowel die volgorde van gebeurtenisse as die malware se inhoud blootlê. Malware-outeurs ontwikkel egter tegnieke om hierdie ontleding te belemmer, soos om lêertydstempels te verander of die lêerstelsel vir databerging te vermy.<sup>[[1]](#references)</sup>
 
-# Review a mounted image or copied journal directory offline
-journalctl --directory /mnt/image/var/log/journal --list-boots
-journalctl --directory /mnt/image/var/log/journal -b -1
+Om hierdie anti-forensiese metodes teë te werk, is dit noodsaaklik om:
 
-# Inspect a single journal file and check integrity/corruption
-journalctl --file system.journal --header
-journalctl --file system.journal --verify
-
-# High-signal filters
-journalctl -u ssh.service
-journalctl _SYSTEMD_UNIT=cron.service
-journalctl _UID=0
-journalctl _EXE=/usr/sbin/useradd
-```
-
-Nuttige joernaalvelde vir triage sluit `_SYSTEMD_UNIT`, `_EXE`, `_COMM`, `_CMDLINE`, `_UID`, `_GID`, `_PID`, `_BOOT_ID` en `MESSAGE` in. As journald sonder volgehoue berging opgestel is, verwag slegs onlangse data onder `/run/log/journal/`.
-
-### <span class="translation-source-anchor" id="audit-framework-triage-auditd"></span>Ouditraamwerk-triage (`auditd`)
-
-As `auditd` geaktiveer is, gebruik dit by voorkeur wanneer jy **proses-toeskrywing** vir lêerveranderings, opdraguitvoering, aanmeldaktiwiteit of pakketinstallasie nodig het.<sup>[[6]](#references)</sup>
-
-```bash
-# Fast summaries
-aureport --start today --summary -i
-aureport --start today --login --failed -i
-aureport --start today --executable -i
-
-# Search raw events
-ausearch --start today -m EXECVE -i
-ausearch --start today -ua 1000 -m USER_CMD,EXECVE -i
-ausearch --start today -m SERVICE_START,SERVICE_STOP -i
-
-# Software installation/update events (especially useful on RHEL-like systems)
-ausearch -m SOFTWARE_UPDATE -i
-```
-
-Wanneer reëls met sleutels ontplooi is, gebruik die sleutels as vertrekpunt in plaas daarvan om rou loglêers met grep te deursoek:
-
-```bash
-ausearch --start this-week -k <rule_key> --raw | aureport --file --summary -i
-ausearch --start this-week -k <rule_key> --raw | aureport --user --summary -i
-```
-
-**Linux hou ’n opdraggeskiedenis vir elke gebruiker by**, wat gestoor word in:
-
-- \~/.bash_history
-- \~/.zsh_history
-- \~/.zsh_sessions/\*
-- \~/.python_history
-- \~/.\*\_history
-
-Verder verskaf die `last -Faiwx`-opdrag ’n lys van gebruikersaanmeldings. Gaan dit na vir onbekende of onverwagte aanmeldings.
-
-Gaan lêers na wat bykomende voorregte kan verleen:
-
-- Gaan `/etc/sudoers` na vir onverwagte gebruikersvoorregte wat moontlik verleen is.
-- Gaan `/etc/sudoers.d/` na vir onverwagte gebruikersvoorregte wat moontlik verleen is.
-- Ondersoek `/etc/groups` om enige ongewone groeplidmaatskappe of toestemmings te identifiseer.
-- Ondersoek `/etc/passwd` om enige ongewone groeplidmaatskappe of toestemmings te identifiseer.
-
-Sommige toepassings genereer ook hul eie logboeke:
-
-- **SSH**: Ondersoek _\~/.ssh/authorized_keys_ en _\~/.ssh/known_hosts_ vir ongemagtigde afgeleë verbindings.
-- **Gnome Desktop**: Kyk in _\~/.recently-used.xbel_ vir lêers wat onlangs deur Gnome-toepassings oopgemaak is.
-- **Firefox/Chrome**: Gaan blaaiergeskiedenis en aflaaie in _\~/.mozilla/firefox_ of _\~/.config/google-chrome_ na vir verdagte aktiwiteite.
-- **VIM**: Gaan _\~/.viminfo_ na vir gebruiksbesonderhede, soos lêerpaaie wat gebruik is en soekgeskiedenis.
-- **Open Office**: Gaan onlangse toegang tot dokumente na wat op gekompromitteerde lêers kan dui.
-- **FTP/SFTP**: Gaan logboeke in _\~/.ftp_history_ of _\~/.sftp_history_ na vir lêeroordragte wat moontlik ongemagtig was.
-- **MySQL**: Ondersoek _\~/.mysql_history_ vir MySQL-navrae wat uitgevoer is en moontlik ongemagtigde databasisaktiwiteite openbaar.
-- **Less**: Ontleed _\~/.lesshst_ vir gebruiksgeskiedenis, insluitend lêers wat bekyk is en opdragte wat uitgevoer is.
-- **Git**: Ondersoek _\~/.gitconfig_ en die projek se _.git/logs_ vir veranderinge aan bewaarplekke.
-
-### <span class="translation-source-anchor" id="usb-logs"></span>USB-logboeke
-
-[**usbrip**](https://github.com/snovvcrash/usbrip) is ’n klein sagtewareprogram wat volledig in Python 3 geskryf is en Linux-loglêers (`/var/log/syslog*` of `/var/log/messages*`, afhangend van die verspreiding) ontleed om tabelle van USB-gebeurtenisgeskiedenis saam te stel.
-
-Dit is nuttig om **te weet watter USB-toestelle almal gebruik is**, en dit sal nog nuttiger wees as jy ’n lys van gemagtigde USB-toestelle het om “oortredingsgebeurtenisse” te vind (die gebruik van USB-toestelle wat nie op daardie lys is nie).
-
-### <span class="translation-source-anchor" id="installation"></span>Installasie
-
-```bash
-pip3 install usbrip
-usbrip ids download #Download USB ID database
-```
-
-### <span class="translation-source-anchor" id="examples"></span>Voorbeelde
-
-```bash
-usbrip events history #Get USB history of your curent linux machine
-usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR user
-#Search for vid and/or pid
-usbrip ids download #Downlaod database
-usbrip ids search --pid 0002 --vid 0e0f #Search for pid AND vid
-```
-
-Meer voorbeelde en inligting in die GitHub-bewaarplek: [https://github.com/snovvcrash/usbrip](https://github.com/snovvcrash/usbrip)
-
-## <span class="translation-source-anchor" id="hersien-gebruikersrekeninge-en-aanmeldingsaktiwiteite"></span><span class="translation-source-anchor" id="review-user-accounts-and-logon-activities"></span>Hersien gebruikersrekeninge en aanmeldaktiwiteite
-
-Ondersoek _**/etc/passwd**_, _**/etc/shadow**_ en **sekuriteitslogboeke** vir ongewone name of rekeninge wat kort voor of ná bekende ongemagtigde gebeurtenisse geskep of gebruik is. Kontroleer ook vir moontlike brute-force-aanvalle op sudo.\
-Kontroleer verder lêers soos _**/etc/sudoers**_ en _**/etc/groups**_ vir onverwagte voorregte wat aan gebruikers toegeken is.\
-Soek laastens na rekeninge met **geen wagwoorde nie** of **maklik raaibare** wagwoorde.<sup>[[1]](#references)</sup>
-
-## <span class="translation-source-anchor" id="ondersoek-lêerstelsel"></span><span class="translation-source-anchor" id="examine-file-system"></span>Ondersoek die lêerstelsel
-
-### <span class="translation-source-anchor" id="ontleding-van-lêerstelselstrukture-in-malware-ondersoeke"></span><span class="translation-source-anchor" id="analyzing-file-system-structures-in-malware-investigation"></span>Ontleding van lêerstelselstrukture tydens wanware-ondersoeke
-
-Wanneer wanwarevoorvalle ondersoek word, is die struktuur van die lêerstelsel ’n belangrike bron van inligting: dit kan sowel die volgorde van gebeure as die inhoud van die wanware openbaar. Wanwareskrywers ontwikkel egter tegnieke om hierdie ontleding te bemoeilik, soos om lêertydstempels te wysig of die lêerstelsel nie vir databerging te gebruik nie.<sup>[[1]](#references)</sup>
-
-Om hierdie antiforensiese metodes teen te werk, is dit noodsaaklik om:
-
-- **’n Deeglike tydlynontleding uit te voer** met hulpmiddels soos **Autopsy** om gebeurtenistydlyne te visualiseer, of **Sleuth Kit se** `mactime` vir gedetailleerde tydlyndata.
-- **Onverwagte skripte te ondersoek** in die stelsel se $PATH, wat shell- of PHP-skripte kan insluit wat deur aanvallers gebruik word.
-- **`/dev` vir atipiese lêers te ondersoek**, aangesien dit tradisioneel spesiale lêers bevat, maar ook wanwareverwante lêers kan huisves.
-- **Na versteekte lêers of gidse te soek** met name soos ".. " (punt punt spasie) of "..^G" (punt punt beheer-G), wat kwaadwillige inhoud kan verberg.
-- **Setuid-root-lêers te identifiseer** met die opdrag: `find / -user root -perm -04000 -print` Dit vind lêers met verhoogde regte wat deur aanvallers misbruik kan word.
-- **Skraptydstempels na te gaan** in inode-tabelle om grootskaalse lêerskrapings op te spoor, wat moontlik op die teenwoordigheid van rootkits of trojane dui.
-- **Opeenvolgende inodes te ondersoek** vir nabygeleë kwaadwillige lêers nadat een geïdentifiseer is, aangesien hulle moontlik saam geplaas is.
-- **Algemene gidse vir uitvoerbare lêers na te gaan** (_/bin_, _/sbin_) vir lêers wat onlangs gewysig is, aangesien wanware hulle kon verander het.
+- **’n Deeglike tydlynontleding uit te voer** met nutsmiddels soos **Autopsy** om gebeurtenistydlyne te visualiseer, of **Sleuth Kit se** `mactime` vir gedetailleerde tydlyndata.
+- **Onverwagte skripte te ondersoek** in die stelsel se $PATH, wat dop- of PHP-skripte kan insluit wat deur aanvallers gebruik word.
+- **`/dev` vir atipiese lêers te ondersoek**, aangesien dit tradisioneel spesiale lêers bevat, maar ook malware-verwante lêers kan huisves.
+- **Na versteekte lêers of gidse te soek** met name soos ".. " (twee punte en ’n spasie) of "..^G" (twee punte en kontrole-G), wat kwaadwillige inhoud kan verberg.
+- **Setuid-root-lêers te identifiseer** met die opdrag: `find / -user root -perm -04000 -print` Dit vind lêers met verhoogde toestemmings, wat deur aanvallers misbruik kan word.
+- **Skraptydstempels** in inodetabelle na te gaan om massa-uitwissing van lêers op te spoor, wat moontlik op die teenwoordigheid van rootkits of trojane dui.
+- **Aangrensende inodes te inspekteer** vir nabygeleë kwaadwillige lêers nadat een geïdentifiseer is, aangesien hulle saam geplaas kon gewees het.
+- **Algemene binêre gidse na te gaan** (_/bin_, _/sbin_) vir onlangs gewysigde lêers, aangesien malware dit dalk verander het.
 
 ````bash
 # List recent files in a directory:
@@ -558,11 +469,11 @@ ls -lai /bin | sort -n```
 ````
 
 > [!TIP]
-> Let daarop dat ’n **aanvaller** die **tyd** kan **verander** om **lêers** **eg** te laat **lyk**, maar hy kan nie die **inode** verander nie. As jy vind dat ’n **lêer** aandui dat dit op **dieselfde tyd** as die res van die lêers in dieselfde vouer geskep en gewysig is, maar die **inode** is **onverwags groter**, dan is die **tydstempels van daardie lêer gewysig**.
+> Let daarop dat ’n **aanvaller** die **tyd** kan **verander** sodat **lêers** **wettig** voorkom, maar hy **kan nie** die **inode** verander nie. As jy vind dat ’n **lêer** aandui dat dit op **dieselfde tyd** as die ander lêers in dieselfde vouer geskep en gewysig is, maar die **inode** **onverwags groter** is, is die **tydstempels van daardie lêer gewysig**.
 
 ### <span class="translation-source-anchor" id="inode-focused-quick-triage"></span>Vinnige inode-gefokusde triage
 
-As jy anti-forensika vermoed, voer hierdie inode-gefokusde kontroles vroegtydig uit:
+As jy anti-forensiese metodes vermoed, voer hierdie inode-gefokusde kontroles vroeg uit:
 
 ```bash
 # Filesystem inode pressure (possible inode exhaustion DoS)
@@ -576,20 +487,20 @@ lsof +L1
 lsof | grep '(deleted)'
 ```
 
-Wanneer ’n verdagte inode op ’n EXT-lêerstelselbeeld of -toestel voorkom, ondersoek die inode-metagegewens direk:
+Wanneer ’n verdagte inode op ’n EXT-lêerstelselbeeld/-toestel is, inspekteer die inodemetadata direk:
 
 ```bash
 sudo debugfs -R "stat <inode_number>" /dev/sdX
 ```
 
 Nuttige velde:
-- **Skakels**: as dit `0` is, verwys geen gidsinskrywing tans na die inode nie.
-- **dtime**: tydstempel van skrapping wat gestel word wanneer die inode ontkoppel is.
+- **Skakels**: as `0`, verwys geen gidstoegang tans na die inode nie.
+- **dtime**: tydstempel vir verwydering wat gestel word wanneer die inode ontkoppel is.
 - **ctime/mtime**: help om veranderinge aan metadata en inhoud met die voorvaltydlyn te korreleer.
 
-### <span class="translation-source-anchor" id="capabilities-xattrs-en-preload-gebaseerde-userland-rootkits"></span><span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Vermoëns, xattrs en gebruikersruimte-rootkits wat op vooraflaai berus
+### <span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Capabilities, uitgebreide eienskappe en gebruikersland-rootkits wat op preload berus
 
-Moderne Linux-persistensie vermy dikwels opvallende `setuid`-uitvoerbare lêers en misbruik eerder **lêervermoëns**, **uitgebreide attribute** en die dinamiese laaier.
+Moderne Linux-volharding vermy dikwels ooglopende `setuid`-binêre lêers en misbruik eerder **lêervermoëns**, **uitgebreide eienskappe** en die dinamiese laaier.
 
 ```bash
 # Enumerate file capabilities (think cap_setuid, cap_sys_admin, cap_dac_override)
@@ -607,13 +518,13 @@ ls -lah /lib /lib64 /usr/lib /usr/lib64 /usr/local/lib 2>/dev/null | grep -E '\\
 ldd /bin/ls
 ```
 
-Let veral op biblioteke waarna verwys word vanaf **skryfbare** paaie soos `/tmp`, `/dev/shm`, `/var/tmp`, of ongewone liggings onder `/usr/local/lib`. Kyk ook vir uitvoerbare lêers met capabilities wat nie aan gewone pakkette behoort nie, en korreleer dit met die resultate van pakketverifikasie (`rpm -Va`, `dpkg --verify`, `debsums`).
+Gee spesiale aandag aan biblioteke waarna verwys word vanuit **skryfbare** paaie soos `/tmp`, `/dev/shm`, `/var/tmp` of vreemde liggings onder `/usr/local/lib`. Kyk ook vir binêre lêers met capabilities buite normale pakketbesit en korreleer dit met die resultate van pakketverifikasie (`rpm -Va`, `dpkg --verify`, `debsums`).
 
 ## <span class="translation-source-anchor" id="compare-files-of-different-filesystem-versions"></span>Vergelyk lêers van verskillende lêerstelselweergawes
 
-### <span class="translation-source-anchor" id="opsomming-van-lêerstelselweergawevergelyking"></span><span class="translation-source-anchor" id="filesystem-version-comparison-summary"></span>Opsomming van die vergelyking van lêerstelselweergawes
+### <span class="translation-source-anchor" id="filesystem-version-comparison-summary"></span>Opsomming van lêerstelselweergawevergelyking
 
-Om lêerstelselweergawes te vergelyk en veranderinge presies te bepaal, gebruik ons vereenvoudigde `git diff`-opdragte:<sup>[[3]](#references)</sup>
+Om lêerstelselweergawes te vergelyk en veranderinge vas te stel, gebruik ons vereenvoudigde `git diff`-opdragte:<sup>[[2]](#references)</sup>
 
 - **Om nuwe lêers te vind**, vergelyk twee gidse:
 
@@ -633,27 +544,29 @@ git diff --no-index --diff-filter=M path/to/old_version/ path/to/new_version/ | 
 git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 ```
 
-- **Filteropsies** (`--diff-filter`) help om die resultate tot spesifieke veranderinge te beperk, soos lêers wat bygevoeg (`A`), geskrap (`D`) of gewysig (`M`) is.
+- **Filteropsies** (`--diff-filter`) help om die soektog te beperk tot spesifieke veranderinge, soos bygevoegde (`A`), verwyderde (`D`) of gewysigde (`M`) lêers.
   - `A`: Bygevoegde lêers
   - `C`: Gekopieerde lêers
-  - `D`: Geskrapte lêers
+  - `D`: Verwyderde lêers
   - `M`: Gewysigde lêers
-  - `R`: Herbenoemde lêers
-  - `T`: Tipeveranderinge (bv. van lêer na simboliese skakel)
-  - `U`: Lêers met onopgeloste samevoegings
+  - `R`: Hernoemde lêers
+  - `T`: Tipeveranderinge (bv. lêer na simboliese skakel)
+  - `U`: Onsaamgevoegde lêers
   - `X`: Onbekende lêers
-  - `B`: Gebreekte lêers
+  - `B`: Beskadigde lêers
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [Veldgids vir forensiese ondersoek van malware op Linux-stelsels: Veldgidse vir digitale forensiese ondersoek – Hoofstuk 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
-- [2] [Linux-loglêers verduidelik](https://www.plesk.com/blog/featured/linux-logs-explained/)
-- [3] [git diff-dokumentasie – --diff-filter-opsie](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
-- [4] [Red Canary – Regstelling vir volgehoue toegang: Hoe DripDropper-Linux-malware deur die wolk beweeg](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
-- [5] [Forensiese ontleding van Linux-joernale](https://stuxnet999.github.io/dfir/linux-journal-forensics/)
-- [6] [Red Hat Enterprise Linux 9 - Oudit van die stelsel](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/auditing-the-system_security-hardening)
-- [7] [Sê hallo vir Pike!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
-- [8] [strace](https://strace.io/)
-- [9] [SQLite FTS5-uitbreiding](https://www.sqlite.org/fts5.html)
+- [1] [Veldgids vir malware-forensiese ondersoeke van Linux-stelsels: Digitale forensiese veldgidse – Hoofstuk 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
+- [2] [git diff Documentation – --diff-filter option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
+- [3] [Red Canary – Patching vir volharding: Hoe DripDropper Linux-wanware deur die wolk beweeg](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
+- [4] [Groet Pike!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
+- [5] [strace](https://strace.io/)
+- [6] [SQLite FTS5-uitbreiding](https://www.sqlite.org/fts5.html)
+- [7] [eBPFmon: ’n Nuwe hulpmiddel om eBPF-toepassings te verken en daarmee interaksie te hê](https://redcanary.com/blog/linux-security/ebpfmon/)
+- [8] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
+- [9] [Rapid7 Labs: BPFdoor in telekommunikasienetwerke](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
+- [10] [BPF-dokumentasie — Linux-kerneldokumentasie](https://docs.kernel.org/bpf/)
+- [11] [libbpf/bpftool](https://github.com/libbpf/bpftool)
 
 {{#include ../../banners/hacktricks-training.md}}

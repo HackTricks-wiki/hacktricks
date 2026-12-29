@@ -16,6 +16,8 @@ Gebruik die **Digitale Forensika** -afdeling in die boeknavigasie, of kies ’n 
 | Zeek-logboeke | [Ontleding van Zeek-verbindings- en DNS-logboeke](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows-lêerstelsel-, toepassings- of registerbewyse | [Windows-artefakkatalogus](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows-gebeurtenislogboeke (EVTX) | [Logboekliggings, kykers en gebeurtenisontleding](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linux-stelsel-/stawingslogboeke en -geskiedenisse | [Linux-loglêers en geskiedenisartefakte](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linux systemd-joernale of ouditrekords | [Bewaring van joernale, vanlyn inspeksie en filtering](linux-log-analysis.md#systemd-journal-triage-journalctl); [auditd-toeskrywing en soektogte volgens sleutel](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Lêerveranderinge of basislyn-afwyking | [Lêerintegriteitsmonitering (FIM) en basislynvergelyking](file-integrity-monitoring.md#baseline) |
 | Herwonne toepassing- of lêerformaatartefak | [Inspeksie volgens sagteware- en lêertipe](specific-software-file-type-tricks/README.md) |
 

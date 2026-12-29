@@ -100,6 +100,7 @@
   - [iOS-rugsteunforensika](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Android-forensika](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Linux-forensika](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Linux-logontleding (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Wanware-analise](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Android-wanware-na-uitbuiting](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Geheuestorting-analise](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)
