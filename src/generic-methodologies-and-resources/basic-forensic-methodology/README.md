@@ -16,6 +16,8 @@
 | Zeek 日志 | [Zeek 连接与 DNS 日志分析](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windows 文件系统、应用程序或注册表证据 | [Windows 工件目录](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows 事件日志 (EVTX) | [日志位置、查看器和事件分析](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linux 系统/身份验证日志和历史记录 | [Linux 日志文件和历史记录工件](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linux systemd 日志或审计记录 | [日志保留、离线检查和筛选](linux-log-analysis.md#systemd-journal-triage-journalctl)；[auditd 归因和键值搜索](linux-log-analysis.md#audit-framework-triage-auditd) |
 | 文件更改或基线偏移 | [文件完整性监控 (FIM) 和基线比较](file-integrity-monitoring.md#baseline) |
 | 恢复的应用程序或文件格式工件 | [针对特定软件和文件类型的检查](specific-software-file-type-tricks/README.md) |
 

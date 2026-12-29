@@ -100,6 +100,7 @@
   - [iOS 备份取证](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Android 取证](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Linux 取证](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Linux 日志分析（syslog、journalctl、auditd）](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [恶意软件分析](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Android 恶意软件后渗透](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [内存转储分析](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)

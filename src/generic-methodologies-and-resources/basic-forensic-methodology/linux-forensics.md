@@ -1,17 +1,32 @@
-# Linux Forensics
+# <span class="translation-source-anchor" id="linux-forensics"></span>Linux 取证
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Initial Information Gathering
+## <span class="translation-source-anchor" id="choose-by-evidence-or-task"></span>按证据或任务选择
+
+| 证据或任务 | 从这里开始 |
+| --- | --- |
+| 正在运行的 Linux 主机 | [初步信息收集](#initial-information-gathering) |
+| 异常的 BPF 程序或映射 | [eBPF 遥测与 Rootkit 搜寻](#ebpf-telemetry-and-rootkit-hunting) |
+| 系统或身份验证日志文件 | [Linux 日志分析](linux-log-analysis.md#system-and-authentication-log-files) |
+| 实时或已复制的 systemd 日志 | [日志保全与离线检查](linux-log-analysis.md#systemd-journal-triage-journalctl) |
+| 审计记录 | [auditd 归因与键控搜索](linux-log-analysis.md#audit-framework-triage-auditd) |
+| 进程系统调用跟踪 | [strace、SQLite 与 FTS5 分诊](#syscall-trace-triage-with-sqlite-and-fts5) |
+| 磁盘映像 | [磁盘映像预分析](#disk-image-pre-analysis) |
+
+## <span class="translation-source-anchor" id="initial-information-gathering"></span>初步信息收集
 
 ### <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
-首先，建议准备一个 **USB**，其中存有 **已知良好的二进制文件和库**（可以直接获取 Ubuntu，并复制文件夹 _/bin_、_/sbin_、_/lib,_ 和 _/lib64_），然后挂载 USB，并修改环境变量以使用这些二进制文件：
+首先，建议准备一个装有**已知良好的二进制文件和库**的 **USB 盘**（你可以直接获取 Ubuntu，并复制 _/bin_、_/sbin_、_/lib,_ 和 _/lib64_ 目录），然后挂载 USB 盘， 并修改环境变量以使用这些二进制文件：
+
 ```bash
 export PATH=/mnt/usb/bin:/mnt/usb/sbin
 export LD_LIBRARY_PATH=/mnt/usb/lib:/mnt/usb/lib64
 ```
-配置系统以使用可靠且已知的 binaries 后，就可以开始**提取一些基本信息**：
+
+将系统配置为使用已知且可靠的二进制文件后，就可以开始**提取一些基本信息**：
+
 ```bash
 date #Date and time (Clock may be skewed, Might be at a different timezone)
 uname -a #OS info
@@ -29,46 +44,50 @@ cat /etc/passwd #Unexpected data?
 cat /etc/shadow #Unexpected data?
 find /directory -type f -mtime -1 -print #Find modified files during the last minute in the directory
 ```
+
 #### <span class="translation-source-anchor" id="suspicious-information"></span>可疑信息
 
-在获取基本信息时，应检查以下异常情况：
+在获取基本信息时，应检查一些异常情况，例如：
 
-- **Root 进程**通常使用较低的 PID，因此如果发现某个 Root 进程的 PID 很大，可能需要怀疑
-- 检查 `/etc/passwd` 中没有 shell 的用户是否存在**已注册的登录信息**
-- 检查 `/etc/shadow` 中没有 shell 的用户是否存在**密码哈希**
+- **Root 进程**通常使用较低的 PID，因此如果发现某个 root 进程的 PID 很大，就可以对此产生怀疑
+- 检查没有 shell 的用户在 `/etc/passwd` 中的**已注册登录项**
+- 检查没有 shell 的用户在 `/etc/shadow` 中是否有**密码哈希**
 
-### Memory Dump
+### <span class="translation-source-anchor" id="memory-dump"></span>内存转储
 
-要获取运行中系统的内存，建议使用 [**LiME**](https://github.com/504ensicsLabs/LiME)。\
-要对其进行 **compile**，必须使用与受害机器相同的 **kernel**。
+要获取正在运行的系统的内存，建议使用 [**LiME**](https://github.com/504ensicsLabs/LiME)。\
+要**编译**它，需要使用受害机器正在运行的**相同内核**。
 
 > [!TIP]
 > 请记住，**不能在受害机器上安装 LiME 或任何其他东西**，因为这会对其进行多项更改
 
-因此，如果你拥有相同版本的 Ubuntu，可以使用 `apt-get install lime-forensics-dkms`\
-在其他情况下，需要从 github 下载 [**LiME**](https://github.com/504ensicsLabs/LiME)，并使用正确的 kernel headers 对其进行 compile。要**获取受害机器的精确 kernel headers**，只需将 `/lib/modules/<kernel version>` **目录复制**到你的机器，然后使用它们 **compile** LiME：
+因此，如果你有一个版本完全相同的 Ubuntu，可以使用 `apt-get install lime-forensics-dkms`\
+在其他情况下，你需要从 GitHub 下载 [**LiME**](https://github.com/504ensicsLabs/LiME)，并使用正确的内核头文件进行编译。要获取受害机器的**准确内核头文件**，只需将`/lib/modules/<kernel version>` **该目录复制**到你的机器上，然后使用它们**编译** LiME：
+
 ```bash
 make -C /lib/modules/<kernel version>/build M=$PWD
 sudo insmod lime.ko "path=/home/sansforensics/Desktop/mem_dump.bin format=lime"
 ```
-LiME 支持 3 种 **formats**：
 
-- Raw（将每个段连接在一起）
-- Padded（与 raw 相同，但右侧位使用零填充）
-- Lime（推荐的带有元数据的格式）
+LiME 支持 3 种**格式**：
 
-LiME 也可以用于通过 **network** 发送 dump，而不是将其存储在系统上，例如：`path=tcp:4444`
+- Raw（将每个片段拼接在一起）
+- Padded（与 Raw 相同，但在右侧位补零）
+- Lime（推荐格式，包含元数据
 
-### <span class="translation-source-anchor" id="disk-imaging"></span>磁盘镜像
+LiME 也可以用于**通过网络发送转储文件**，而不是将其存储在系统上，例如使用：`path=tcp:4444`
+
+### <span class="translation-source-anchor" id="disk-imaging"></span>磁盘映像
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>关机
 
-首先，你需要 **关闭系统**。这并不总是可行，因为有时系统可能是公司无法承担停机损失的生产服务器。\
-关闭系统有 **2 种方式**：**正常关机**和**拔掉电源关机**。第一种方式会允许 **processes 按正常方式终止**，并使 **filesystem** 得到 **synchronized**，但也会让可能存在的 **malware** 有机会 **destroy evidence**。拔掉电源的方式可能会造成 **一些信息丢失**（由于我们已经获取了内存镜像，因此不会丢失太多信息），并且 **malware 不会有任何机会** 对系统采取行动。因此，如果你 **怀疑** 可能存在 **malware**，只需在系统上执行 **`sync`** **command**，然后拔掉电源。
+首先，你需要**关闭系统**。但这并非总是可行，因为有时系统是公司无力关停的生产服务器。\
+关闭系统有**两种方式**：**正常关机**和 **“拔掉电源插头”式关机**。第一种方式可以让**进程正常终止**，并使**文件系统**得到**同步**，但也会让可能存在的**恶意软件**有机会**销毁证据**。“拔掉电源插头”的方式可能会造成**一些信息丢失**（由于我们已经获取了内存映像，实际不会丢失太多信息），而且**恶意软件将没有任何机会**采取行动。因此，如果你**怀疑**存在**恶意软件**，只需在系统上执行 **`sync`** **命令**，然后拔掉电源插头。
 
-#### <span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>获取磁盘镜像
+#### <span class="translation-source-anchor" id="taking-an-image-of-the-disk"></span>制作磁盘映像
 
-需要注意的是，**在将计算机连接到任何与案件相关的设备之前**，你必须确认它将以 **只读方式挂载**，以避免修改任何信息。
+请注意，**在将计算机连接到任何与此案件相关的设备之前**，务必确认它将以**只读方式挂载**，以免修改任何信息。
+
 ```bash
 #Create a raw copy of the disk
 dd if=<subject device> of=<image file> bs=512
@@ -77,9 +96,11 @@ dd if=<subject device> of=<image file> bs=512
 dcfldd if=<subject device> of=<image file> bs=512 hash=<algorithm> hashwindow=<chunk size> hashlog=<hash file>
 dcfldd if=/dev/sdc of=/media/usb/pc.image hash=sha256 hashwindow=1M hashlog=/media/usb/pc.hashes
 ```
+
 ### <span class="translation-source-anchor" id="disk-image-pre-analysis"></span>磁盘映像预分析
 
-对不再包含更多数据的磁盘映像进行成像。
+对不含更多数据的磁盘映像进行成像。
+
 ```bash
 #Find out if it's a disk image using "file" command
 file disk.img
@@ -132,18 +153,43 @@ r/r 16: secret.txt
 icat -i raw -f ext4 disk.img 16
 ThisisTheMasterSecret
 ```
-## <span class="translation-source-anchor" id="search-for-known-malware"></span>搜索已知 Malware
 
-### <span class="translation-source-anchor" id="modified-system-files"></span>修改过的系统文件
+## <span class="translation-source-anchor" id="search-for-known-malware"></span>搜索已知恶意软件
+
+### <span class="translation-source-anchor" id="modified-system-files"></span>已修改的系统文件
 
 Linux 提供了用于确保系统组件完整性的工具，这对于发现可能存在问题的文件至关重要。<sup>[[1]](#references)</sup>
 
 - **基于 RedHat 的系统**：使用 `rpm -Va` 进行全面检查。
-- **基于 Debian 的系统**：使用 `dpkg --verify` 进行初步验证，然后使用 `debsums | grep -v "OK$"` 识别问题（先通过 `apt-get install debsums` 安装 `debsums`）。
+- **基于 Debian 的系统**：先使用 `dpkg --verify` 进行初步验证，然后运行 `debsums | grep -v "OK$"`（先通过 `apt-get install debsums` 安装 `debsums`），以查找问题。
 
-### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>Malware/Rootkit 检测器
+### <span class="translation-source-anchor" id="ebpf-telemetry-and-rootkit-hunting"></span>eBPF 遥测与 rootkit 搜寻
 
-阅读以下页面，了解可用于查找 Malware 的工具：
+Rootkit 研究已发现基于 eBPF 的植入程序（如 TripleCross），以及基于 BPF 的后门（如 BPFDoor 变体）。将意外出现的 BPF 程序、挂载点或映射视为调查线索，而非遭到入侵的证据。<sup>[[8]](#references)[[9]](#references)</sup>使用 `bpftool` 或 `eBPFmon` 为授权系统建立基线：`bpftool` 可以枚举程序和映射、转储程序指令并查询支持的功能，而 eBPFmon 则通过 TUI 显示这些信息。<sup>[[7]](#references)[[10]](#references)[[11]](#references)</sup>
+
+```bash
+#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
+sudo bpftool prog
+
+#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
+sudo bpftool prog dump xlated id 835 | less
+
+#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
+sudo bpftool map show id 104
+sudo bpftool map dump id 104 | hexdump -C
+
+#Verify kernel feature support before loading/patching custom probes
+sudo bpftool feature probe | less
+
+#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
+sudo ebpfmon
+```
+
+将 `bpftool` 的输出与预期的 NIC/cgroup 挂载点进行关联；由未获批准的 PID 持有的 `xdp` 或 `kprobe` 程序突然出现，是一条调查线索，但并不能确证存在注入的有效载荷。<sup>[[10]](#references)[[11]](#references)</sup>
+
+### <span class="translation-source-anchor" id="malwarerootkit-detectors"></span>恶意软件/rootkit 检测工具
+
+阅读以下页面，了解有助于查找恶意软件的工具：
 
 
 {{#ref}}
@@ -152,12 +198,13 @@ malware-analysis.md
 
 ## <span class="translation-source-anchor" id="search-installed-programs"></span>搜索已安装的程序
 
-要有效搜索 Debian 和 RedHat 系统上已安装的程序，可以结合使用系统日志、数据库以及对常见目录的手动检查。<sup>[[1]](#references)</sup>
+要在 Debian 和 RedHat 系统上有效搜索已安装的程序，可以结合检查系统日志和数据库，并手动检查常见目录。<sup>[[1]](#references)</sup>
 
-- 对于 Debian，检查 _**`/var/lib/dpkg/status`**_ 和 _**`/var/log/dpkg.log`**_，使用 `grep` 筛选特定信息，以获取软件包安装的详细信息。
-- RedHat 用户可以使用 `rpm -qa --root=/mntpath/var/lib/rpm` 查询 RPM 数据库，以列出已安装的软件包。
+- 对于 Debian，检查 _**`/var/lib/dpkg/status`**_ 和 _**`/var/log/dpkg.log`**_，以获取软件包安装详情， 并使用 `grep` 筛选特定信息。
+- RedHat 用户可以使用 `rpm -qa --root=/mntpath/var/lib/rpm` 查询 RPM 数据库，列出已安装的软件包。
 
-要发现手动安装或通过这些软件包管理器之外的方式安装的软件，可以检查 _**`/usr/local`**_、_**`/opt`**_、_**`/usr/sbin`**_、_**`/usr/bin`**_、_**`/bin`**_ 和 _**`/sbin`**_ 等目录。将目录列表与特定于系统的命令结合使用，可以识别未关联已知软件包的可执行文件，从而更全面地搜索所有已安装的程序。
+若要查找手动安装或通过这些软件包管理器以外的方式安装的软件，可检查 _**`/usr/local`**_、_**`/opt`**_、_**`/usr/sbin`**_、_**`/usr/bin`**_、_**`/bin`**_ 和 _**`/sbin`**_ 等目录。结合目录列表和特定于系统的命令，找出未关联到已知软件包的可执行文件，从而更全面地搜索所有已安装的程序。
+
 ```bash
 # Debian package and log details
 cat /var/lib/dpkg/status | grep -E "Package:|Status:"
@@ -173,41 +220,49 @@ find /sbin/ –exec rpm -qf {} \; | grep "is not"
 # Find exacuable files
 find / -type f -executable | grep <something>
 ```
+
 ## <span class="translation-source-anchor" id="recover-deleted-running-binaries"></span>恢复已删除的运行中二进制文件
 
-假设某个进程从 /tmp/exec 执行，随后该文件被删除。仍然可以将其提取出来
+想象一个进程从 /tmp/exec 执行后又被删除。仍有可能将其提取出来
+
 ```bash
 cd /proc/3746/ #PID with the exec file deleted
 head -1 maps #Get address of the file. It was 08048000-08049000
 dd if=mem bs=1 skip=08048000 count=1000 of=/tmp/exec2 #Recorver it
 ```
-## <span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>使用 SQLite 和 FTS5 进行 Syscall Trace 分流分析
 
-当进程仍在运行，或可以在 lab 中重新执行时，**`strace`** 可以在无需 kernel modules 或完整 EDR telemetry 的情况下，快速提供行为 trace。对于大型 trace，避免直接读取原始日志或将其粘贴到 LLM 中：将其存储在 **SQLite** 数据库中，并且只查询所需的最小子集。<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+## <span class="translation-source-anchor" id="syscall-trace-triage-with-sqlite-and-fts5"></span>使用 SQLite 和 FTS5 对系统调用跟踪进行分类
+
+如果进程仍在运行，或可以在实验环境中重新执行，**`strace`** 可以快速提供行为跟踪，而无需内核模块或完整的 EDR 遥测数据。对于大型跟踪记录，不要直接读取原始日志，也不要将其粘贴到 LLM 中：将其存储在 **SQLite** 数据库中，并且只查询所需的最小子集。<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 > [!WARNING]
-> 附加 `strace` 会改变进程 timing，并可能影响 race conditions 或其他脆弱的 bugs。尽可能优先在副本或 lab 系统上进行复现。
+> 附加到进程运行 `strace` 会改变进程的时序，可能影响竞态条件或其他脆弱的错误。尽可能在副本/实验系统上复现。
 
-### <span class="translation-source-anchor" id="capture"></span>捕获
+### <span class="translation-source-anchor" id="capture"></span>采集
 
-对于新进程：
+启动新进程：
+
 ```bash
 strace -ff -ttt -yy -s 4096 -o /tmp/trace.log <command>
 ```
-对于正在运行的进程：
+
+针对正在运行的进程：
+
 ```bash
 strace -ff -ttt -yy -s 4096 -o /tmp/trace.log -p <PID>
 ```
+
 实用选项：
 
-- `-ff`：跟踪 fork/线程，并保留每个进程的输出
-- `-ttt`：使用 epoch 时间戳，便于时间线关联
-- `-yy`：在可能的情况下，将文件描述符解析为其对应的路径/套接字
+- `-ff`：跟踪 fork/线程，并为每个进程保留单独的输出
+- `-ttt`：使用纪元时间戳，便于关联时间线
+- `-yy`：尽可能将文件描述符解析为对应的路径/套接字
 - `-s 4096`：避免长路径和缓冲区参数被截断
 
-### <span class="translation-source-anchor" id="normalize"></span>标准化
+### <span class="translation-source-anchor" id="normalize"></span>规范化
 
-一种实用的 schema 是每个 syscall 一行、每个参数一行：
+一种实用的架构是每个系统调用一行、每个参数一行：
+
 ```sql
 CREATE TABLE syscalls (
     id        INTEGER PRIMARY KEY,
@@ -226,11 +281,13 @@ CREATE TABLE syscall_args (
     type       INTEGER NOT NULL
 );
 ```
-这样可以避免将异构的 syscall 行强行压平成一个宽表，并在 triage 期间保持 join 行为可预测。
 
-### <span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>使用 FTS5 为文本密集型参数建立索引
+这样就不必尝试将结构各异的系统调用行摊平到一个宽表中，也能让分类调查期间的联接操作更可预测。
 
-在大型 trace 上，使用 `LIKE "%...%"` 进行朴素的路径搜索会变得非常缓慢。为参数文本创建 FTS5 索引，然后改用该索引进行搜索：
+### <span class="translation-source-anchor" id="index-text-heavy-arguments-with-fts5"></span>使用 FTS5 为文本量较大的参数建立索引
+
+在大型跟踪记录中，使用 `LIKE "%...%"` 进行简单的路径搜索会非常慢。为参数文本创建 FTS5 索引，然后改用该索引搜索：
+
 ```sql
 CREATE VIRTUAL TABLE syscall_args_fts
 USING fts5(raw, content='syscall_args', content_rowid='id');
@@ -238,7 +295,9 @@ USING fts5(raw, content='syscall_args', content_rowid='id');
 INSERT INTO syscall_args_fts(rowid, raw)
 SELECT id, raw FROM syscall_args;
 ```
-示例：无需扫描每一行即可恢复 `/tmp` 下的文件活动：
+
+示例：无需扫描每一行，即可找回 `/tmp` 下的文件活动：
+
 ```sql
 SELECT s.timestamp, s.pid, s.name, a.position, a.raw
 FROM syscall_args_fts f
@@ -248,30 +307,32 @@ WHERE syscall_args_fts MATCH 'tmp'
   AND s.name IN ('openat', 'stat', 'lstat', 'rename', 'unlink', 'execve')
 ORDER BY s.timestamp;
 ```
-### <span class="translation-source-anchor" id="high-signal-investigations"></span>高信号量调查
 
-- **PATH hijacking / fake sudo**：搜索 `~/.local/bin/` 下的写入以及 `chmod`/`rename` 活动，然后与之后对 `sudo` 等看起来具有特权的名称执行 `execve` 的行为进行关联。
-- **临时文件上的 TOCTOU**：围绕同一个 `/tmp/...` 路径，关联 `stat`、`access`、`openat`、`rename`、`unlink`、`link`、`symlink` 和 `execve`，以识别检查与使用之间的时间间隔。
-- **崩溃根因**：将某进程对文件的 `mmap` 与另一个进程对同一 inode/路径的写入或截断操作进行关联，然后检查信号/退出序列中是否存在 `SIGBUS`。
-- **恢复网络目标**：过滤 `connect`、`sendto`、`sendmsg`、`recvfrom` 以及与 socket 相关的参数，以提取对端 IP 和端口。
+### <span class="translation-source-anchor" id="high-signal-investigations"></span>高价值调查方向
 
-### <span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>LLM 辅助的 trace 分析
+- **PATH 劫持 / 假 sudo**：搜索 `~/.local/bin/` 下的写入以及 `chmod`/`rename` 活动，然后将其与之后看起来具有特权的名称（如 `sudo`）对应的 `execve` 关联起来。
+- **临时文件上的 TOCTOU**：围绕同一个 `/tmp/...` 路径，关联 `stat`、`access`、`openat`、`rename`、`unlink`、`link`， `symlink` 和 `execve`，以识别检查与使用之间的时间差。
+- **崩溃根因**：将文件的 `mmap` 与另一个进程对同一 inode/路径的写入或截断操作关联起来，然后检查信号/退出序列中是否出现 `SIGBUS`。
+- **网络目的地恢复**：筛选 `connect`、`sendto`、`sendmsg`、`recvfrom` 以及与套接字相关的参数，以提取对端 IP 和端口。
 
-如果你希望 LLM 提供辅助，请提供一个**只读**的 SQLite handle，并将完整 schema 提供给它。让它直接执行原始 SQL，而不是将数据库封装在范围狭窄的 helper functions 后面。对于 joins、时间关联和 FTS 查询，这通常效果更好。
+### <span class="translation-source-anchor" id="llm-assisted-trace-analysis"></span>借助 LLM 分析跟踪记录
+
+如果希望 LLM 协助分析，请提供一个**只读** SQLite 句柄，并向它提供完整的架构。让它直接执行原始 SQL，而不是通过功能有限的辅助函数访问数据库。对于联接、时间关联和 FTS 查询，这种方式通常效果更好。
 
 实用规则：
 
-- 保持数据库只读，例如使用 `sqlite3 'file:trace.db?mode=ro'`。
-- 为模型提供有效的 `JOIN` 和 `FTS5 MATCH` 查询示例。
-- **不要**将原始的多 GB `strace` 日志粘贴到 prompt 中。
-- 提出聚焦的问题，例如：
+- 将数据库设为只读，例如使用 `sqlite3 'file:trace.db?mode=ro'`。
+- 向模型提供有效的 `JOIN` 和 `FTS5 MATCH` 查询示例。
+- **不要**将原始的数 GB `strace` 日志粘贴到提示中。
+- 提出有针对性的问题，例如：
   - “列出此程序写入的持久化文件。”
   - “它是否在用户可控的 PATH 目录中创建或替换了可执行文件？”
-  - “解释此 trace 为何以 SIGBUS 结束。”
+  - “解释为什么此跟踪记录以 SIGBUS 结束。”
 
-## <span class="translation-source-anchor" id="inspect-autostart-locations"></span>检查 Autostart 位置
+## <span class="translation-source-anchor" id="inspect-autostart-locations"></span>检查自动启动位置
 
 ### <span class="translation-source-anchor" id="scheduled-tasks"></span>计划任务
+
 ```bash
 cat /var/spool/cron/crontabs/*  \
 /var/spool/cron/atjobs \
@@ -285,8 +346,10 @@ cat /var/spool/cron/crontabs/*  \
 #MacOS
 ls -l /usr/lib/cron/tabs/ /Library/LaunchAgents/ /Library/LaunchDaemons/ ~/Library/LaunchAgents/
 ```
-#### <span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>Hunt: 通过 0anacron 和可疑存根滥用 Cron/Anacron
-攻击者经常编辑每个 /etc/cron.*/ 目录下的 0anacron 存根，以确保定期执行。<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="hunt-cronanacron-abuse-via-0anacron-and-suspicious-stubs"></span>排查：通过 0anacron 和可疑存根滥用 Cron/Anacron
+攻击者经常编辑每个 /etc/cron.*/ 目录下的 0anacron 存根，以确保定期执行。<sup>[[3]](#references)</sup>
+
 ```bash
 # List 0anacron files and their timestamps/sizes
 for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron"; done
@@ -294,8 +357,10 @@ for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron
 # Look for obvious execution of shells or downloaders embedded in cron stubs
 grep -R --line-number -E 'curl|wget|/bin/sh|python|bash -c' /etc/cron.*/* 2>/dev/null
 ```
-#### <span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>Hunt：SSH hardening 回滚和后门 shell
-对 sshd_config 和系统账户 shell 的修改是常见的 post-exploitation 手段，用于维持访问权限。<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="hunt-ssh-hardening-rollback-and-backdoor-shells"></span>排查：回滚 SSH 加固设置与后门 shell
+漏洞利用后的常见操作包括修改 sshd_config 和系统账户的 shell，以维持访问权限。<sup>[[3]](#references)</sup>
+
 ```bash
 # Root login enablement (flag "yes" or lax values)
 grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
@@ -303,31 +368,35 @@ grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
 # System accounts with interactive shells (e.g., games → /bin/sh)
 awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|operator)$/) {print}' /etc/passwd
 ```
-#### <span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>Hunt：Cloud C2 markers（Dropbox/Cloudflare Tunnel）
-- Dropbox API beacons 通常通过 HTTPS 使用 api.dropboxapi.com 或 content.dropboxapi.com，并携带 Authorization: Bearer tokens。
-  - 在 proxy/Zeek/NetFlow 中 Hunt 服务器发起的异常 Dropbox 出站流量。
-- Cloudflare Tunnel（`cloudflared`）通过出站 443 提供备用 C2。<sup>[[4]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="hunt-cloud-c2-markers-dropboxcloudflare-tunnel"></span>排查：云端 C2 标记（Dropbox/Cloudflare Tunnel）
+- Dropbox API 信标通常通过 HTTPS 使用 api.dropboxapi.com 或 content.dropboxapi.com，并携带 Authorization: Bearer 令牌。
+  - 在代理、Zeek 或 NetFlow 中排查服务器意外向 Dropbox 发起的出站连接。
+- Cloudflare Tunnel（`cloudflared`）可通过出站 443 端口提供备用 C2 通道。<sup>[[3]](#references)</sup>
+
 ```bash
 ps aux | grep -E '[c]loudflared|trycloudflare'
 systemctl list-units | grep -i cloudflared
 ```
+
 ### <span class="translation-source-anchor" id="services"></span>服务
 
-恶意软件可能作为服务安装在以下路径：
+可将恶意软件安装为服务的路径：
 
-- **/etc/inittab**：调用 rc.sysinit 等初始化脚本，并进一步指向启动脚本。
-- **/etc/rc.d/** 和 **/etc/rc.boot/**：包含服务启动脚本，后者存在于较旧版本的 Linux 中。
-- **/etc/init.d/**：某些 Linux 版本（如 Debian）使用此目录存储启动脚本。
-- 根据 Linux 变体的不同，服务也可能通过 **/etc/inetd.conf** 或 **/etc/xinetd/** 激活。
-- **/etc/systemd/system**：用于存放 system 和 service manager 脚本的目录。
-- **/etc/systemd/system/multi-user.target.wants/**：包含应在 multi-user runlevel 中启动的服务链接。
+- **/etc/inittab**：调用 rc.sysinit 等初始化脚本，进而指向其他启动脚本。
+- **/etc/rc.d/** 和 **/etc/rc.boot/**：包含用于启动服务的脚本，后者存在于较旧版本的 Linux 中。
+- **/etc/init.d/**：在 Debian 等某些 Linux 版本中用于存放启动脚本。
+- 根据 Linux 变体的不同，也可以通过 **/etc/inetd.conf** 或 **/etc/xinetd/** 激活服务。
+- **/etc/systemd/system**：用于存放系统和服务管理器脚本的目录。
+- **/etc/systemd/system/multi-user.target.wants/**：包含应在多用户运行级别启动的服务链接。
 - **/usr/local/etc/rc.d/**：用于存放自定义服务或第三方服务。
-- **\~/.config/autostart/**：用于存放用户特定的自动启动应用程序，也可能成为针对用户的恶意软件的隐藏位置。
-- **/lib/systemd/system/**：由已安装软件包提供的系统范围默认 unit 文件。
+- **\~/.config/autostart/**：用于存放用户专属的自动启动应用程序，也可能成为针对用户的恶意软件藏匿处。
+- **/lib/systemd/system/**：存放已安装软件包提供的系统级默认单元文件。
 
-#### <span class="translation-source-anchor" id="hunt-systemd-timers-and-transient-units"></span>排查：systemd timers 和 transient units
+#### <span class="translation-source-anchor" id="hunt-systemd-timers-and-transient-units"></span>排查：systemd 定时器和瞬态单元
 
-systemd persistence 不仅限于 `.service` 文件。还应检查 `.timer` units、用户级 units，以及运行时创建的 **transient units**。
+systemd 持久化机制不仅限于 `.service` 文件。还应检查 `.timer` 单元、用户级单元，以及运行时创建的**瞬态单元**。
+
 ```bash
 # Enumerate timers and inspect referenced services
 systemctl list-timers --all
@@ -345,165 +414,52 @@ find /run/systemd/transient -maxdepth 2 -type f -ls 2>/dev/null
 journalctl -u <name>.service
 journalctl _SYSTEMD_UNIT=<name>.service
 ```
-Transient units 很容易被遗漏，因为 `/run/systemd/transient/` 是**非持久性的**。如果你正在收集 live image，请在关机前获取它。
 
-### Kernel Modules
+瞬态单元很容易被忽略，因为 `/run/systemd/transient/` 中的内容**不会持久保存**。如果要采集实时镜像，请在关机前先获取它。
 
-Linux kernel modules 通常被 malware 用作 rootkit 组件，并在系统启动时加载。与这些模块相关的重要目录和文件包括：
+### <span class="translation-source-anchor" id="kernel-modules"></span>内核模块
 
-- **/lib/modules/$(uname -r)**：存放当前运行的 kernel 版本对应的模块。
+Linux 内核模块通常被恶意软件用作 rootkit 组件，并在系统启动时加载。与这些模块密切相关的目录和文件包括：
+
+- **/lib/modules/$(uname -r)**：存放当前运行的内核版本对应的模块。
 - **/etc/modprobe.d**：包含用于控制模块加载的配置文件。
-- **/etc/modprobe** 和 **/etc/modprobe.conf**：用于全局模块设置的文件。
+- **/etc/modprobe** 和 **/etc/modprobe.conf**：用于设置全局模块配置的文件。
 
-### Other Autostart Locations
+### <span class="translation-source-anchor" id="other-autostart-locations"></span>其他自动启动位置
 
-Linux 使用各种文件在用户登录时自动执行程序，这些位置可能藏有 malware：
+Linux 使用各种文件在用户登录时自动执行程序，这些文件可能藏有恶意软件：
 
-- **/etc/profile.d/**\*、**/etc/profile** 和 **/etc/bash.bashrc**：任何用户登录时执行。
-- **\~/.bashrc**、**\~/.bash_profile**、**\~/.profile** 和 **\~/.config/autostart**：用户专属文件，在该用户登录时运行。
-- **/etc/rc.local**：在所有系统服务启动后运行，标志着向多用户环境过渡的结束。
+- **/etc/profile.d/**\*、**/etc/profile** 和 **/etc/bash.bashrc**：在任何用户登录时执行。
+- **\~/.bashrc**、**\~/.bash_profile**、**\~/.profile** 和 **\~/.config/autostart**：用户专属文件，会在相应用户登录时运行。
+- **/etc/rc.local**：在所有系统服务启动后运行，标志着向多用户环境的转换完成。
 
-## Examine Logs
+## <span class="translation-source-anchor" id="examine-logs"></span>检查日志
 
-Linux 系统通过各种日志文件记录用户活动和系统事件。这些日志对于识别未授权访问、malware 感染和其他安全事件至关重要。<sup>[[2]](#references)</sup> 重要的日志文件包括：
+有关系统和身份验证日志、journald、auditd、命令和应用程序历史记录，以及 USB 事件历史记录，请参阅 [Linux 日志分析](linux-log-analysis.md#system-and-authentication-log-files)。
 
-- **/var/log/syslog**（Debian）或 **/var/log/messages**（RedHat）：记录系统范围的消息和活动。
-- **/var/log/auth.log**（Debian）或 **/var/log/secure**（RedHat）：记录身份验证尝试以及成功和失败的登录。
-  - 使用 `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log` 筛选相关的身份验证事件。
-- **/var/log/boot.log**：包含系统启动消息。
-- **/var/log/maillog** 或 **/var/log/mail.log**：记录邮件服务器活动，有助于追踪与电子邮件相关的服务。
-- **/var/log/kern.log**：存储 kernel 消息，包括错误和警告。
-- **/var/log/dmesg**：保存设备驱动程序消息。
-- **/var/log/faillog**：记录失败的登录尝试，有助于调查安全漏洞。
-- **/var/log/cron**：记录 cron 任务执行情况。
-- **/var/log/daemon.log**：追踪后台服务活动。
-- **/var/log/btmp**：记录失败的登录尝试。
-- **/var/log/httpd/**：包含 Apache HTTPD 错误和访问日志。
-- **/var/log/mysqld.log** 或 **/var/log/mysql.log**：记录 MySQL 数据库活动。
-- **/var/log/xferlog**：记录 FTP 文件传输。
-- **/var/log/**：始终检查此处是否存在异常日志。
+## <span class="translation-source-anchor" id="review-user-accounts-and-logon-activities"></span>检查用户帐户和登录活动
 
-> [!TIP]
-> Linux 系统日志和审计子系统可能在入侵或 malware 事件中被禁用或删除。由于 Linux 系统上的日志通常包含有关恶意活动的最有价值的信息之一，入侵者会定期删除这些日志。因此，在检查可用日志文件时，应注意查找缺失记录或顺序异常的条目，这可能表明日志已被删除或篡改。
+检查 _**/etc/passwd**_、_**/etc/shadow**_ 和 **安全日志**，查看是否存在异常名称，或是否有账户在已知未授权事件发生前后创建或使用。另外，检查是否存在可疑的 sudo 暴力破解攻击。\
+此外，检查 _**/etc/sudoers**_ 和 _**/etc/groups**_ 等文件，查看是否向用户授予了意外权限。\
+最后，查找**没有密码**或密码**容易猜到**的账户。<sup>[[1]](#references)</sup>
 
-### Journald triage (`journalctl`)
+## <span class="translation-source-anchor" id="examine-file-system"></span>检查文件系统
 
-在现代 Linux 主机上，**systemd journal** 通常是获取**服务执行情况**、**身份验证事件**、**软件包操作**以及 **kernel/用户空间消息**的最高价值来源。在 live response 期间，尝试同时保留**持久化** journal（`/var/log/journal/`）和**运行时** journal（`/run/log/journal/`），因为攻击者的短暂活动可能只存在于后者中。<sup>[[5]](#references)</sup>
-```bash
-# List available boots and pivot around the suspicious one
-journalctl --list-boots
-journalctl -b -1
+### <span class="translation-source-anchor" id="analyzing-file-system-structures-in-malware-investigation"></span>恶意软件调查中的文件系统结构分析
 
-# Review a mounted image or copied journal directory offline
-journalctl --directory /mnt/image/var/log/journal --list-boots
-journalctl --directory /mnt/image/var/log/journal -b -1
+调查恶意软件事件时，文件系统的结构是至关重要的信息来源，既能揭示事件发生的先后顺序，也能揭示恶意软件的内容。然而，恶意软件作者不断开发阻碍此类分析的技术，例如修改文件时间戳或绕过文件系统存储数据。<sup>[[1]](#references)</sup>
 
-# Inspect a single journal file and check integrity/corruption
-journalctl --file system.journal --header
-journalctl --file system.journal --verify
+要应对这些反取证方法，必须：
 
-# High-signal filters
-journalctl -u ssh.service
-journalctl _SYSTEMD_UNIT=cron.service
-journalctl _UID=0
-journalctl _EXE=/usr/sbin/useradd
-```
-用于 triage 的实用 journal 字段包括 `_SYSTEMD_UNIT`、`_EXE`、`_COMM`、`_CMDLINE`、`_UID`、`_GID`、`_PID`、`_BOOT_ID` 和 `MESSAGE`。如果 journald 配置为不使用持久化存储，则只能在 `/run/log/journal/` 下找到近期数据。
+- 使用 **Autopsy** 可视化事件时间线，或使用 **Sleuth Kit 的** `mactime` 获取详细时间线数据，**进行全面的时间线分析**。
+- **调查系统 $PATH 中意外出现的脚本**，其中可能包括攻击者使用的 shell 或 PHP 脚本。
+- **检查 `/dev` 中是否存在异常文件**；该目录通常包含特殊文件，但也可能藏有与恶意软件相关的文件。
+- **搜索隐藏文件或目录**，其名称可能类似于“.. ”（两个点后跟一个空格）或“..^G”（两个点后跟控制字符 G），这些文件或目录可能藏有恶意内容。
+- 使用以下命令**查找 setuid root 文件**：`find / -user root -perm -04000 -print` 此命令会查找具有提升权限的文件，攻击者可能会滥用这些文件。
+- **检查 inode 表中的删除时间戳**，以发现大量文件删除的情况，这可能表明存在 rootkit 或木马。
+- 发现一个恶意文件后，**检查相邻的 inode**，查看附近是否有其他恶意文件，因为它们可能是一起放置的。
+- **检查常见的二进制文件目录**（_/bin_、_/sbin_）中是否有最近修改过的文件，因为这些文件可能已被恶意软件篡改。
 
-### <span class="translation-source-anchor" id="audit-framework-triage-auditd"></span>Audit framework triage（`auditd`）
-
-如果启用了 `auditd`，当你需要对文件更改、命令执行、登录活动或软件包安装进行**进程归因**时，应优先使用它。<sup>[[6]](#references)</sup>
-```bash
-# Fast summaries
-aureport --start today --summary -i
-aureport --start today --login --failed -i
-aureport --start today --executable -i
-
-# Search raw events
-ausearch --start today -m EXECVE -i
-ausearch --start today -ua 1000 -m USER_CMD,EXECVE -i
-ausearch --start today -m SERVICE_START,SERVICE_STOP -i
-
-# Software installation/update events (especially useful on RHEL-like systems)
-ausearch -m SOFTWARE_UPDATE -i
-```
-当规则与密钥一起部署时，应从这些密钥进行 pivot，而不是 grep 原始日志：
-```bash
-ausearch --start this-week -k <rule_key> --raw | aureport --file --summary -i
-ausearch --start this-week -k <rule_key> --raw | aureport --user --summary -i
-```
-**Linux 会为每个用户维护命令历史记录**，存储于：
-
-- \~/.bash_history
-- \~/.zsh_history
-- \~/.zsh_sessions/\*
-- \~/.python_history
-- \~/.\*\_history
-
-此外，`last -Faiwx` 命令会提供用户登录列表。检查该列表，查找未知或异常的登录记录。
-
-检查可能授予额外权限的文件：
-
-- 检查 `/etc/sudoers`，查找意外授予的用户权限。
-- 检查 `/etc/sudoers.d/`，查找意外授予的用户权限。
-- 检查 `/etc/groups`，识别异常的组成员关系或权限。
-- 检查 `/etc/passwd`，识别异常的组成员关系或权限。
-
-一些应用也会生成自己的日志：
-
-- **SSH**：检查 _\~/.ssh/authorized_keys_ 和 _\~/.ssh/known_hosts_，查找未经授权的远程连接。
-- **Gnome Desktop**：查看 _\~/.recently-used.xbel_，查找通过 Gnome 应用最近访问的文件。
-- **Firefox/Chrome**：检查 _\~/.mozilla/firefox_ 或 _\~/.config/google-chrome_ 中的浏览器历史记录和下载记录，查找可疑活动。
-- **VIM**：检查 _\~/.viminfo_，了解使用详情，例如访问过的文件路径和搜索历史。
-- **Open Office**：检查最近访问的文档，以确定是否存在遭到入侵的文件。
-- **FTP/SFTP**：检查 _\~/.ftp_history_ 或 _\~/.sftp_history_ 中的日志，查找可能未经授权的文件传输。
-- **MySQL**：调查 _\~/.mysql_history_ 中执行过的 MySQL 查询，这些查询可能暴露未经授权的数据库活动。
-- **Less**：分析 _\~/.lesshst_ 中的使用历史，包括查看过的文件和执行过的命令。
-- **Git**：检查 _\~/.gitconfig_ 和项目中的 _.git/logs_，了解仓库的变更。
-
-### <span class="translation-source-anchor" id="usb-logs"></span>USB 日志
-
-[**usbrip**](https://github.com/snovvcrash/usbrip) 是一款使用纯 Python 3 编写的小型软件，可解析 Linux 日志文件（具体取决于发行版，通常为 `/var/log/syslog*` 或 `/var/log/messages*`），用于构建 USB 事件历史表。
-
-了解**所有曾使用过的 USB 设备**很有意义。如果你拥有一份经过授权的 USB 设备列表，那么查找“违规事件”（使用不在该列表中的 USB 设备）将更加有用。
-
-### <span class="translation-source-anchor" id="installation"></span>安装
-```bash
-pip3 install usbrip
-usbrip ids download #Download USB ID database
-```
-### <span class="translation-source-anchor" id="examples"></span>示例
-```bash
-usbrip events history #Get USB history of your curent linux machine
-usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR user
-#Search for vid and/or pid
-usbrip ids download #Downlaod database
-usbrip ids search --pid 0002 --vid 0e0f #Search for pid AND vid
-```
-github 中有更多示例和信息：[https://github.com/snovvcrash/usbrip](https://github.com/snovvcrash/usbrip)
-
-## Review User Accounts and Logon Activities
-
-检查 _**/etc/passwd**_、_**/etc/shadow**_ 和 **security logs**，查找在已知未授权事件发生前后不久创建或使用的异常名称或账户。同时，检查可能存在的 sudo brute-force attacks。\
-此外，检查 _**/etc/sudoers**_ 和 _**/etc/groups**_ 等文件，查找授予用户的意外权限。\
-最后，查找**没有密码**或密码**容易猜测**的账户。<sup>[[1]](#references)</sup>
-
-## Examine File System
-
-### Analyzing File System Structures in Malware Investigation
-
-调查 malware 事件时，文件系统结构是重要的信息来源，可以揭示事件的发生顺序以及 malware 的内容。但是，malware 作者正在开发阻碍此类分析的技术，例如修改文件时间戳，或避免使用文件系统存储数据。<sup>[[1]](#references)</sup>
-
-为了应对这些 anti-forensic 方法，必须：
-
-- **使用时间线分析**进行全面调查，例如使用 **Autopsy** 可视化事件时间线，或使用 **Sleuth Kit** 的 `mactime` 获取详细的时间线数据。
-- **调查系统 $PATH 中的异常脚本**，其中可能包含攻击者使用的 shell 或 PHP 脚本。
-- **检查 `/dev` 中的非典型文件**，因为该目录通常包含特殊文件，但其中也可能存在与 malware 相关的文件。
-- **搜索隐藏文件或目录**，例如名称为 ".. "（点、点、空格）或 "..^G"（点、点、control-G）的文件或目录，它们可能隐藏恶意内容。
-- **使用以下命令识别 setuid root 文件**：`find / -user root -perm -04000 -print`。该命令会查找具有提升权限的文件，这些文件可能被攻击者滥用。
-- **检查 inode 表中的删除时间戳**，以发现大量文件删除，这可能表明存在 rootkits 或 trojans。
-- **在识别出一个恶意文件后检查相邻的 inode**，因为其他恶意文件可能与其一起放置。
-- **检查常见的二进制目录**（_/bin_、_/sbin_）中最近修改的文件，因为这些文件可能已被 malware 修改。
 ````bash
 # List recent files in a directory:
 ls -laR --sort=time /bin```
@@ -511,12 +467,14 @@ ls -laR --sort=time /bin```
 # Sort files in a directory by inode:
 ls -lai /bin | sort -n```
 ````
+
 > [!TIP]
-> 请注意，**attacker** 可以**修改** **time**，使**文件看起来** **legitimate**，但他**无法**修改 **inode**。如果你发现某个**文件**显示其创建和修改时间与同一文件夹中的其他文件**相同**，但其 **inode** 却**异常更大**，那么该文件的**时间戳已被修改**。
+> 请注意，**攻击者**可以**修改** **时间**，让**文件看起来** **合法**，但**无法**修改 **inode**。如果发现某个**文件**显示其创建和修改时间与同一文件夹中的其他文件**相同**，但其 **inode** **异常偏大**，那么该**文件的时间戳就被修改过**。
 
-### <span class="translation-source-anchor" id="inode-focused-quick-triage"></span>以 inode 为重点的快速分诊
+### <span class="translation-source-anchor" id="inode-focused-quick-triage"></span>快速检查 inode
 
-如果你怀疑存在反取证行为，请尽早执行以下以 inode 为重点的检查：
+如果怀疑存在反取证行为，请尽早运行以下针对 inode 的检查：
+
 ```bash
 # Filesystem inode pressure (possible inode exhaustion DoS)
 df -i
@@ -528,18 +486,22 @@ find / -xdev -inum <inode_number> 2>/dev/null
 lsof +L1
 lsof | grep '(deleted)'
 ```
-当可疑 inode 位于 EXT 文件系统映像/设备上时，直接检查 inode 元数据：
+
+当可疑 inode 位于 EXT 文件系统映像或设备上时，直接检查 inode 元数据：
+
 ```bash
 sudo debugfs -R "stat <inode_number>" /dev/sdX
 ```
-Useful fields:
-- **Links**: 如果为 `0`，当前没有目录项引用该 inode。
-- **dtime**：inode 被解除链接时设置的删除时间戳。
-- **ctime/mtime**：帮助将元数据或内容变更与事件时间线相关联。
 
-### <span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Capabilities、xattrs 和基于 preload 的 userland rootkits
+有用字段：
+- **链接数**：如果为 `0`，则当前没有目录项引用该 inode。
+- **dtime**：inode 取消链接时设置的删除时间戳。
+- **ctime/mtime**：有助于将元数据/内容变更与事件时间线关联起来。
 
-现代 Linux persistence 通常会避免明显的 `setuid` 二进制文件，转而滥用 **file capabilities**、**extended attributes** 和 dynamic loader。
+### <span class="translation-source-anchor" id="capabilities-xattrs-and-preload-based-userland-rootkits"></span>Capabilities、扩展属性和基于 preload 的用户态 rootkit
+
+现代 Linux 持久化机制通常会避开显眼的 `setuid` 二进制文件，转而滥用**文件 capabilities**、**扩展属性**和动态加载器。
+
 ```bash
 # Enumerate file capabilities (think cap_setuid, cap_sys_admin, cap_dac_override)
 getcap -r / 2>/dev/null
@@ -555,47 +517,56 @@ stat /etc/ld.so.preload 2>/dev/null
 ls -lah /lib /lib64 /usr/lib /usr/lib64 /usr/local/lib 2>/dev/null | grep -E '\\.so(\\.|$)'
 ldd /bin/ls
 ```
-特别注意从 **可写** 路径加载的 libraries，例如 `/tmp`、`/dev/shm`、`/var/tmp`，或 `/usr/local/lib` 下位置异常的 libraries。同时检查不属于正常 package ownership 的、带有 capabilities 的 binaries，并将其与 package verification 结果（`rpm -Va`、`dpkg --verify`、`debsums`）进行关联。
 
-## Compare files of different filesystem versions
+特别留意从 **可写**路径引用的库，例如 `/tmp`、`/dev/shm`、`/var/tmp`，或 `/usr/local/lib` 下不寻常的位置。此外，还要检查正常软件包所有权范围之外带有 capability 的二进制文件，并将它们与软件包验证结果（`rpm -Va`、`dpkg --verify`、`debsums`）进行关联。
 
-### Filesystem Version Comparison Summary
+## <span class="translation-source-anchor" id="compare-files-of-different-filesystem-versions"></span>比较不同版本的文件系统
 
-要比较不同版本的 filesystem 并定位更改，我们使用简化的 `git diff` 命令：<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="filesystem-version-comparison-summary"></span>文件系统版本比较摘要
 
-- **查找新文件**，比较两个目录：
+要比较文件系统版本并找出具体变更，我们使用简化的 `git diff` 命令：<sup>[[2]](#references)</sup>
+
+- **查找新增文件**，比较两个目录：
+
 ```bash
 git diff --no-index --diff-filter=A path/to/old_version/ path/to/new_version/
 ```
-- **对于已修改的内容**，列出更改，同时忽略特定行：
+
+- **查找内容变更**，列出变更并忽略特定行：
+
 ```bash
 git diff --no-index --diff-filter=M path/to/old_version/ path/to/new_version/ | grep -E "^\+" | grep -v "Installed-Time"
 ```
-- **检测已删除的文件**:
+
+- **检测已删除的文件**：
+
 ```bash
 git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 ```
-- **Filter options** (`--diff-filter`) 可帮助缩小范围，仅查看特定类型的更改，例如新增 (`A`)、删除 (`D`) 或修改 (`M`) 的文件。
+
+- **筛选选项**（`--diff-filter`）有助于缩小范围，找到新增（`A`）、已删除（`D`）或已修改（`M`）等特定变更。
   - `A`：新增文件
   - `C`：复制的文件
-  - `D`：删除的文件
-  - `M`：修改的文件
-  - `R`：重命名的文件
-  - `T`：类型更改（例如文件变为 symlink）
+  - `D`：已删除的文件
+  - `M`：已修改的文件
+  - `R`：已重命名的文件
+  - `T`：类型变更（例如，从文件变为符号链接）
   - `U`：未合并的文件
   - `X`：未知文件
   - `B`：损坏的文件
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [Linux 系统 Malware Forensics Field Guide：Digital Forensics Field Guides – 第 3 章](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
-- [2] [Linux 日志解析](https://www.plesk.com/blog/featured/linux-logs-explained/)
-- [3] [git diff 文档 – --diff-filter 选项](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
-- [4] [Red Canary – 为持久化进行修补：DripDropper Linux malware 如何在 cloud 中移动](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
-- [5] [Linux Journals 的取证分析](https://stuxnet999.github.io/dfir/linux-journal-forensics/)
-- [6] [Red Hat Enterprise Linux 9 - 审计系统](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/auditing-the-system_security-hardening)
-- [7] [向 Pike 问好！](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
-- [8] [strace](https://strace.io/)
-- [9] [SQLite FTS5 Extension](https://www.sqlite.org/fts5.html)
+- [1] [Linux 系统恶意软件取证实地指南：数字取证实地指南 – 第 3 章](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
+- [2] [git diff Documentation – --diff-filter option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
+- [3] [Red Canary——为持久化打补丁：DripDropper Linux 恶意软件如何在云环境中传播](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
+- [4] [向 Pike 问好!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
+- [5] [strace](https://strace.io/)
+- [6] [SQLite FTS5 扩展](https://www.sqlite.org/fts5.html)
+- [7] [eBPFmon：用于探索和交互 eBPF 应用的新工具](https://redcanary.com/blog/linux-security/ebpfmon/)
+- [8] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
+- [9] [Rapid7 实验室：电信网络中的 BPFdoor](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
+- [10] [BPF 文档 — Linux 内核文档](https://docs.kernel.org/bpf/)
+- [11] [libbpf/bpftool](https://github.com/libbpf/bpftool)
 
 {{#include ../../banners/hacktricks-training.md}}

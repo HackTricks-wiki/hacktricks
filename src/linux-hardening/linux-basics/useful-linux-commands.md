@@ -1,10 +1,17 @@
-# 有用的 Linux 命令
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>实用 Linux 命令
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## 常用 Bash
+## <span class="translation-source-anchor" id="incident-triage"></span>事件分诊
 
-`lsof -i4` 和 `lsof -i6` 用于选择 IP 地址族。<sup>[[8]](#references)</sup> `7z x` 解压归档文件并保留其目录结构。<sup>[[9]](#references)</sup> `wc -c` 统计字节数，而非字符数。<sup>[[13]](#references)</sup> 账户示例使用 `passwd` 进行交互式操作：`useradd -p` 需要预先计算好的 crypt 哈希，而不是 shell 命令；其参数还会暴露在进程列表中。<sup>[[10]](#references)</sup>
+对于事件响应取证，而非一般 shell 任务，请使用：
+
+- [使用 bpftool 和 eBPFmon 进行 eBPF 遥测与 rootkit 搜寻](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting)。
+- [Systemd 日志筛选、JSON 导出和日志大小](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size)。
+
+## <span class="translation-source-anchor" id="common-bash"></span>常用 Bash
+
+`lsof -i4` 和 `lsof -i6` 用于选择 IP 地址族。<sup>[[1]](#references)</sup> `7z x` 可在解压归档时保留其目录结构。<sup>[[2]](#references)</sup> `wc -c` 统计字节数， 而非字符数。<sup>[[6]](#references)</sup> 账户示例通过交互方式使用 `passwd`：`useradd -p` 需要预先计算好的 crypt 哈希，而不是 shell 命令，并且其参数会出现在进程列表中。<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Windows 版 Bash
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Windows 版 Bash
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Grep
+## <span class="translation-source-anchor" id="greps"></span>grep 命令
 
-使用 `grep -E` 处理扩展正则表达式，例如 `{n}` 量词；使用 `grep -P` 处理 MD5 的环视。提取密码 hash 时，请将 shell 中的美元符号放在引号内。<sup>[[11]](#references)</sup> 这些表达式只能找到**候选项**，不能证明 hash 类型；选择 cracking mode 前，请将结果与 [hash 识别和破解流程](../../crypto/hashes/#password-hashing-and-cracking)进行比较。<sup>[[12]](#references)</sup>
+使用 `grep -E` 处理扩展正则表达式（例如 `{n}` 量词），使用 `grep -P` 处理 MD5 的环视表达式。提取密码哈希时，请将 shell 美元符号用引号括起来。<sup>[[4]](#references)</sup> 这些表达式只能找到**候选项**，不能证明哈希类型；在选择破解模式之前，请将结果与[哈希识别和破解工作流](../../crypto/hashes/#password-hashing-and-cracking)进行比较。<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## 查找
+## <span class="translation-source-anchor" id="find"></span>查找
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Nmap 搜索帮助
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Nmap 搜索帮助
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## eBPF 遥测与 Rootkit 搜寻
-
-Rootkit 研究已证实存在基于 eBPF 的植入程序，例如 TripleCross，以及基于 BPF 的后门，例如 BPFDoor 变种。将意外出现的 BPF 程序、附加项或映射视为调查线索，而非入侵已发生的证据。<sup>[[3]](#references)[[4]](#references)</sup> 使用 `bpftool` 或 `eBPFmon` 为已授权系统建立基线：`bpftool` 可以枚举程序和映射、转储程序指令，并查询受支持的功能；而 eBPFmon 则通过 TUI 展示这些信息。<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
-
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-将 `bpftool` 输出与预期的 NIC/cgroup 挂载情况进行关联；由未获批准的 PID 所属的 `xdp` 或 `kprobe` 程序突然出现，是调查线索，而非 payload 已被注入的确凿证据。<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Journald 事件分诊
-
-`journalctl` 从 `systemd-journald` 读取结构化条目，并支持按启动、优先级、unit、UID 和相对时间进行筛选。需要保留或比较证据时，可将这些筛选条件与 JSON 输出结合使用；仅靠筛选无法证明日志未遭篡改。<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-添加 `--grep 'Invalid user' --case-sensitive` 或 `-k`（仅显示 kernel 消息）以使用更精确的筛选条件；需要针对性搜寻时，记得可以组合使用 `_PID`、`_SYSTEMD_UNIT`、`_HOSTNAME` 和 `_TRANSPORT` 选择器。<sup>[[7]](#references)</sup>
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [eBPFmon：用于探索和交互 eBPF 应用程序的新工具](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [如何使用 journalctl 命令查看 Linux 日志](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs：电信网络中的 BPFdoor](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [BPF 文档 — Linux 内核文档](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — Linux 手册页](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [7-Zip x 命令](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — Linux 手册页](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Hashcat 示例哈希](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — Linux 手册页](https://man7.org/linux/man-pages/man1/wc.1.html)
+- [1] [lsof(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [7-Zip x 命令](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — Linux 手册页](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — Linux 手册页](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Hashcat 示例哈希](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — Linux 手册页](https://man7.org/linux/man-pages/man1/wc.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}
