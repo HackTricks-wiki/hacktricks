@@ -1,10 +1,17 @@
-# 便利なLinuxコマンド
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>便利なLinuxコマンド
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## よく使うBash
+## <span class="translation-source-anchor" id="incident-triage"></span>インシデントのトリアージ
 
-`lsof -i4` と `lsof -i6` はIPファミリーを選択します。<sup>[[8]](#references)</sup> `7z x` はアーカイブをディレクトリ構造を保ったまま展開します。<sup>[[9]](#references)</sup> `wc -c` は文字数ではなくバイト数をカウントします。<sup>[[13]](#references)</sup> アカウントの例では `passwd` を対話形式で使用します。`useradd -p` が受け取るのは事前に計算されたcryptハッシュであり、シェルコマンドではありません。また、その引数はプロセス一覧に表示されます。<sup>[[10]](#references)</sup>
+一般的なシェル操作ではなく、インシデント対応の証拠収集には、次を使用します。
+
+- [bpftoolとeBPFmonによるeBPFテレメトリーとルートキットの検出](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting)。
+- [systemdジャーナルのフィルタリング、JSONエクスポート、ジャーナルサイズ](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size)。
+
+## <span class="translation-source-anchor" id="common-bash"></span>Bashの基本
+
+`lsof -i4`と`lsof -i6`はIPファミリーを選択します。<sup>[[1]](#references)</sup> `7z x`はディレクトリ構造を保ったままアーカイブを展開します。<sup>[[2]](#references)</sup> `wc -c`はバイト数を数えます。文字数ではありません。<sup>[[6]](#references)</sup>アカウントの例では、`passwd`を対話的に使用します。`useradd -p`が求めるのは、あらかじめ計算されたcryptハッシュであり、シェルコマンドではありません。また、その引数はプロセス一覧に表示されます。<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Windows向けBash
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Windows上のBash
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Greps
+## <span class="translation-source-anchor" id="greps"></span>grep
 
-`{n}` 量指定子などの拡張正規表現には `grep -E` を、MD5 の look-around には `grep -P` を使用します。パスワードハッシュを抽出するときは、シェルのドル記号を引用符で囲んでください。<sup>[[11]](#references)</sup> これらの式で見つかるのは**候補**であり、ハッシュ形式の証明ではありません。cracking mode を選択する前に、結果を[ハッシュの識別とcrackingのワークフロー](../../crypto/hashes/#password-hashing-and-cracking)と照合してください。<sup>[[12]](#references)</sup>
+`grep -E`は`{n}`量指定子などの拡張正規表現に、`grep -P`はMD5の先読み・後読みアサーションに使用します。パスワードハッシュを抽出するときは、シェルのドル記号を引用符で囲んでください。<sup>[[4]](#references)</sup>これらの式で見つかるのは**候補**であり、ハッシュの種類を証明するものではありません。クラックモードを選ぶ前に、結果を[ハッシュの識別とクラックのワークフロー](../../crypto/hashes/#password-hashing-and-cracking)と照合してください。<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## 検索
+## <span class="translation-source-anchor" id="find"></span>検索
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Nmap検索ヘルプ
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Nmapの検索ヘルプ
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## eBPF Telemetry & Rootkit Hunting
-
-Rootkitの調査では、TripleCrossのようなeBPFベースのimplantと、BPFDoorの亜種のようなBPFベースのbackdoorの両方が実証されています。予期しないBPFプログラム、アタッチメント、またはマップは、侵害の証拠ではなく調査の手掛かりとして扱ってください。<sup>[[3]](#references)[[4]](#references)</sup> `bpftool`または`eBPFmon`を使って、許可されたシステムのベースラインを作成しましょう。`bpftool`はプログラムとマップの列挙、プログラム命令のダンプ、サポートされている機能の照会ができ、eBPFmonはそれらの情報をTUIで表示します。<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
-
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-`bpftool` の出力を、想定される NIC/cgroup へのアタッチメントと照合します。未承認の PID が所有する `xdp` または `kprobe` プログラムが突然現れた場合、調査の手掛かりにはなりますが、ペイロードが注入された決定的な証拠ではありません。<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Journald インシデントのトリアージ
-
-`journalctl` は `systemd-journald` から構造化されたエントリを読み込み、起動、優先度、ユニット、UID、相対時刻でのフィルタリングをサポートします。証拠を保持または比較する必要がある場合は、これらのフィルターと JSON 出力を組み合わせてください。フィルタリングだけでは、ログが改ざんされていないことの証明にはなりません。<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-より絞り込むには、`--grep 'Invalid user' --case-sensitive` または `-k`（kernel messages only）を追加してください。また、`_PID`、`_SYSTEMD_UNIT`、`_HOSTNAME`、`_TRANSPORT` のセレクターは組み合わせて、対象を絞った調査に利用できます。<sup>[[7]](#references)</sup>
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [eBPFmon: eBPFアプリケーションを調査・操作するための新しいツール](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [journalctlコマンドでLinuxログを表示する方法](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs: 通信ネットワークにおけるBPFdoor](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [BPFドキュメント — Linuxカーネルのドキュメント](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [7-Zipのxコマンド](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Hashcatのサンプルハッシュ](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man1/wc.1.html)
+- [1] [lsof(8) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [7-Zipのxコマンド](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Hashcat のハッシュ例](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — Linuxマニュアルページ](https://man7.org/linux/man-pages/man1/wc.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

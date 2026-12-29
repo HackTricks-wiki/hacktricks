@@ -100,6 +100,7 @@
   - [iOSバックアップのフォレンジック](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Androidフォレンジック](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Linuxフォレンジック](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Linuxログ分析（syslog、journalctl、auditd）](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [マルウェア解析](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Androidマルウェアの侵入後活動](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [メモリダンプ解析](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)

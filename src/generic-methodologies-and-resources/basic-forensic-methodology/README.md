@@ -16,6 +16,8 @@
 | Zeekログ | [Zeekの接続ログとDNSログの解析](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Windowsのファイルシステム、アプリケーション、またはレジストリの証拠 | [Windowsアーティファクトカタログ](windows-forensics/README.md#choose-by-evidence-type) |
 | Windowsイベントログ（EVTX） | [ログの保存場所、ビューアー、イベント分析](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linuxのシステム／認証ログと履歴 | [Linuxのログファイルと履歴アーティファクト](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linuxのsystemdジャーナルまたは監査記録 | [ジャーナルの保存、オフラインでの検査、フィルタリング](linux-log-analysis.md#systemd-journal-triage-journalctl)；[auditdによる帰属確認とキー指定検索](linux-log-analysis.md#audit-framework-triage-auditd) |
 | ファイルの変更またはベースラインの逸脱 | [ファイル整合性監視（FIM）とベースラインの比較](file-integrity-monitoring.md#baseline) |
 | 復元したアプリケーションまたはファイル形式のアーティファクト | [ソフトウェアやファイル形式に特化した調査](specific-software-file-type-tricks/README.md) |
 
