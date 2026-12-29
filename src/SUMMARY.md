@@ -100,6 +100,7 @@
   - [Perícia forense de backups do iOS](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Perícia forense no Android](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Perícia forense no Linux](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Análise de logs do Linux (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Análise de malware](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Pós-exploração de malware no Android](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Análise de despejos de memória](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)

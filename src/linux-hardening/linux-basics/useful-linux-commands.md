@@ -1,10 +1,17 @@
-# Comandos úteis do Linux
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>Comandos úteis do Linux
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Bash comum
+## <span class="translation-source-anchor" id="incident-triage"></span>Triagem de incidentes
 
-`lsof -i4` e `lsof -i6` selecionam uma família de IP.<sup>[[8]](#references)</sup> `7z x` extrai um arquivo mantendo a estrutura de diretórios.<sup>[[9]](#references)</sup> `wc -c` conta bytes, não caracteres.<sup>[[13]](#references)</sup> O exemplo de conta usa `passwd` interativamente: `useradd -p` espera um hash crypt pré-calculado, não um comando de shell, e expõe seu argumento nas listagens de processos.<sup>[[10]](#references)</sup>
+Para obter evidências de resposta a incidentes, em vez de realizar tarefas gerais no shell, use:
+
+- [Telemetria eBPF e busca por rootkits com bpftool e eBPFmon](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting).
+- [Filtragem do diário do Systemd, exportação JSON e tamanho do diário](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size).
+
+## <span class="translation-source-anchor" id="common-bash"></span>Bash comum
+
+`lsof -i4` e `lsof -i6` selecionam uma família de IP.<sup>[[1]](#references)</sup> `7z x` extrai um arquivo preservando a estrutura de diretórios.<sup>[[2]](#references)</sup> `wc -c` conta bytes, não caracteres.<sup>[[6]](#references)</sup> O exemplo de conta usa `passwd` interativamente: `useradd -p` espera um hash crypt pré-calculado, não um comando de shell, e expõe o argumento nas listagens de processos.<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Bash para Windows
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Bash para Windows
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Comandos grep
+## <span class="translation-source-anchor" id="greps"></span>Grep
 
-Use `grep -E` para expressões regulares estendidas, como quantificadores `{n}`, e `grep -P` para os look-arounds de MD5. Mantenha os cifrões do shell entre aspas ao extrair hashes de senhas.<sup>[[11]](#references)</sup> Essas expressões encontram **candidatos**, não comprovam o tipo de hash; compare o resultado com o [fluxo de identificação e quebra de hashes](../../crypto/hashes/#password-hashing-and-cracking) antes de selecionar um modo de quebra.<sup>[[12]](#references)</sup>
+Use `grep -E` para expressões regulares estendidas, como quantificadores `{n}`, e `grep -P` para as asserções de look-around do MD5. Mantenha entre aspas os cifrões do shell ao extrair hashes de senhas.<sup>[[4]](#references)</sup> Essas expressões encontram **possíveis candidatos**, não comprovam o tipo de hash; compare o resultado com o [fluxo de trabalho de identificação e quebra de hashes](../../crypto/hashes/#password-hashing-and-cracking) antes de selecionar um modo de quebra.<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## Find
+## <span class="translation-source-anchor" id="find"></span>Encontrar
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Ajuda de pesquisa do Nmap
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Ajuda de pesquisa do Nmap
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## Telemetria e caça a rootkits
-
-Pesquisas sobre rootkits demonstraram tanto implantes baseados em eBPF, como o TripleCross, quanto backdoors baseados em BPF, como variantes do BPFDoor. Trate programas, vínculos ou maps BPF inesperados como pistas para investigação, não como prova de comprometimento.<sup>[[3]](#references)[[4]](#references)</sup> Estabeleça uma baseline dos sistemas autorizados com `bpftool` ou `eBPFmon`: `bpftool` pode enumerar programas e maps, despejar instruções de programas e consultar recursos compatíveis, enquanto o eBPFmon apresenta essas informações em uma TUI.<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
-
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-Correlacione a saída de `bpftool` com os anexos esperados de NIC/cgroup; um programa `xdp` ou `kprobe` inesperado, pertencente a um PID não aprovado, é uma pista para investigação, não uma prova conclusiva de um payload injetado.<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Triagem de incidentes do Journald
-
-`journalctl` lê entradas estruturadas do `systemd-journald` e permite filtrar por inicialização, prioridade, unidade, UID e tempo relativo. Combine esses filtros com a saída JSON quando precisar preservar ou comparar evidências; filtrar, por si só, não prova que os logs não foram adulterados.<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-Adicione `--grep 'Invalid user' --case-sensitive` ou `-k` (somente mensagens do kernel) quando precisar de filtros mais específicos e lembre-se de que os seletores `_PID`, `_SYSTEMD_UNIT`, `_HOSTNAME` e `_TRANSPORT` podem ser combinados para buscas direcionadas.<sup>[[7]](#references)</sup>
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
-- [1] [eBPFmon: Uma nova ferramenta para explorar e interagir com aplicações eBPF](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [Como usar o comando journalctl para visualizar logs do Linux](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs: BPFdoor em redes de telecomunicações](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [Documentação do BPF — Documentação do kernel Linux](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — página do manual do Linux](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — página do manual do Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [Comando x do 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — página do manual do Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — página do manual do Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Hashes de exemplo do Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — página do manual do Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
+- [1] [lsof(8) — página de manual do Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [Comando x do 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — página de manual do Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — página de manual do Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Hashes de exemplo do Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — página de manual do Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}
