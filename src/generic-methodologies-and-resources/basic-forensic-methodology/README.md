@@ -16,6 +16,8 @@ Koristite odeljak **Digitalna forenzika** u navigaciji knjige ili izaberite poč
 | Zeek dnevnici | [Analiza Zeek dnevnika veza i DNS-a](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Dokazi iz Windows sistema datoteka, aplikacija ili registra | [Katalog Windows artefakata](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows dnevnici događaja (EVTX) | [Lokacije dnevnika, pregledači i analiza događaja](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linux sistemski/evidencioni dnevnici i istorija | [Linux datoteke dnevnika i artefakti istorije](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linux systemd dnevnici ili zapisi revizije | [Čuvanje dnevnika, pregledanje van mreže i filtriranje](linux-log-analysis.md#systemd-journal-triage-journalctl); [pripisivanje događaja u auditd-u i pretrage po ključu](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Promene datoteka ili odstupanje od osnovne vrednosti | [Praćenje integriteta datoteka (FIM) i poređenje sa osnovnom vrednošću](file-integrity-monitoring.md#baseline) |
 | Oporavljeni artefakt aplikacije ili formata datoteke | [Pregled specifičan za softver i tip datoteke](specific-software-file-type-tricks/README.md) |
 

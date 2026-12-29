@@ -100,6 +100,7 @@
   - [Forenzika iOS rezervnih kopija](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Forenzika Android uređaja](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Forenzika Linux sistema](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Analiza Linux logova (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Analiza zlonamernog softvera](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Posteksploatacija zlonamernog softvera za Android](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Analiza ispisa memorije](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)

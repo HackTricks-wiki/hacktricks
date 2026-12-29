@@ -1,10 +1,17 @@
-# Korisne Linux komande
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>Korisne Linux komande
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Uobičajene Bash komande
+## <span class="translation-source-anchor" id="incident-triage"></span>Trijaža incidenta
 
-`lsof -i4` i `lsof -i6` biraju IP porodicu.<sup>[[8]](#references)</sup> `7z x` raspakuje arhivu uz očuvanje strukture direktorijuma.<sup>[[9]](#references)</sup> `wc -c` broji bajtove, a ne znakove.<sup>[[13]](#references)</sup> Primer sa nalogom koristi `passwd` u interaktivnom režimu: `useradd -p` očekuje unapred izračunat crypt hash, a ne shell komandu, i njegov argument se prikazuje u listama procesa.<sup>[[10]](#references)</sup>
+Za dokaze u odgovoru na incidente, a ne za opšte zadatke u ljusci, koristite:
+
+- [Telemetrija eBPF-a i potraga za rootkit-ovima pomoću alata bpftool i eBPFmon](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting).
+- [Filtriranje Systemd dnevnika, izvoz u JSON i veličina dnevnika](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size).
+
+## <span class="translation-source-anchor" id="common-bash"></span>Uobičajeni Bash
+
+`lsof -i4` i `lsof -i6` biraju IP porodicu.<sup>[[1]](#references)</sup> `7z x` raspakuje arhivu i zadržava njenu strukturu direktorijuma.<sup>[[2]](#references)</sup> `wc -c` broji bajtove, a ne znakove.<sup>[[6]](#references)</sup> Primer za nalog koristi `passwd` interaktivno: `useradd -p` očekuje unapred izračunat kriptografski heš, a ne komandu ljuske, i izlaže svoj argument u listama procesa.<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Bash za Windows
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Bash za Windows
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Grep komande
+## <span class="translation-source-anchor" id="greps"></span>Grepovi
 
-Koristite `grep -E` za proširene regularne izraze, kao što su kvantifikatori `{n}`, a `grep -P` za MD5 look-around izraze. Pri izdvajanju hash vrednosti lozinki, stavite znakove dolara u shell-u pod navodnike.<sup>[[11]](#references)</sup> Ovi izrazi pronalaze **potencijalne rezultate**, a ne dokazuju tip hash-a; uporedite rezultat sa [tokom rada za identifikaciju i razbijanje hash vrednosti](../../crypto/hashes/#password-hashing-and-cracking) pre nego što izaberete režim za razbijanje.<sup>[[12]](#references)</sup>
+Koristite `grep -E` za proširene regularne izraze, kao što su kvantifikatori `{n}`, a `grep -P` za MD5 lookaround izraze. Prilikom izdvajanja heševa lozinki, dolarske znakove ljuske držite pod navodnicima.<sup>[[4]](#references)</sup> Ovi izrazi pronalaze **kandidate**, ali ne dokazuju tip heša; uporedite rezultat sa [postupkom identifikacije heša i razbijanja](../../crypto/hashes/#password-hashing-and-cracking) pre nego što izaberete režim razbijanja.<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## Find
+## <span class="translation-source-anchor" id="find"></span>Pronađi
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Pretraga pomoći za Nmap
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Pomoć za pretragu Nmap-a
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## eBPF telemetrija i potraga za rootkit-ovima
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-Istraživanja rootkit-ova pokazala su i implantate zasnovane na eBPF-u, kao što je TripleCross, i backdoor-e zasnovane na BPF-u, kao što su varijante BPFDoor-a. Neočekivane BPF programe, priključke ili mape posmatrajte kao povod za istragu, a ne kao dokaz kompromitacije.<sup>[[3]](#references)[[4]](#references)</sup> Napravite osnovni profil ovlašćenih sistema pomoću alata `bpftool` ili `eBPFmon`: `bpftool` može da izlista programe i mape, prikaže instrukcije programa i upita podržane funkcije, dok eBPFmon te informacije prikazuje u TUI-ju.<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
+- [1] [lsof(8) — stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [Komanda x u programu 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — stranica priručnika za Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — stranica priručnika za Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Primeri heševa za Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — stranica priručnika za Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
 
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-Uporedite izlaz alata `bpftool` sa očekivanim priključenjima NIC/cgroup; iznenadna `xdp` ili `kprobe` programa u vlasništvu PID-a koji nije odobren predstavlja trag za istragu, a ne konačan dokaz ubrizganog payload-a.<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Trijaža incidenata u Journald-u
-
-`journalctl` čita strukturirane unose iz `systemd-journald` i podržava filtriranje prema pokretanju sistema, prioritetu, jedinici, UID-u i relativnom vremenu. Kombinujte te filtere sa JSON izlazom kada treba da sačuvate ili uporedite dokaze; samo filtriranje ne dokazuje da evidencije nisu izmenjene.<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-Dodajte `--grep 'Invalid user' --case-sensitive` ili `-k` (samo poruke kernela) kada su vam potrebni precizniji filteri i imajte na umu da se selektori `_PID`, `_SYSTEMD_UNIT`, `_HOSTNAME` i `_TRANSPORT` mogu kombinovati za ciljane pretrage.<sup>[[7]](#references)</sup>
-
-
-
-## <span class="translation-source-anchor" id="references"></span>Литература
-
-- [1] [eBPFmon: Novi alat za istraživanje eBPF aplikacija i interakciju s njima](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [Kako koristiti komandu journalctl za pregled Linux logova](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs: BPFdoor u telekomunikacionim mrežama](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [BPF dokumentacija — dokumentacija Linux kernela](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — stranica Linux priručnika](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — stranica Linux priručnika](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [Komanda x u 7-Zip-u](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — stranica Linux priručnika](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — stranica Linux priručnika](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Primeri hash vrednosti za Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — stranica Linux priručnika](https://man7.org/linux/man-pages/man1/wc.1.html)
 {{#include ../../banners/hacktricks-training.md}}
