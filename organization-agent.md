@@ -9,8 +9,8 @@ Paths omit `src/`; shorthand is topic-relative. Prefixes: `Network/` = `network-
 ## Boundaries
 
 - Forensics: top-level SUMMARY; stable `generic-methodologies-and-resources/basic-forensic-methodology/` paths. Route by evidence; acquisition, artifacts and Stego stay distinct.
-- Linux logs/journals/audit/history/usbrip → Forensics `linux-log-analysis.md`; acquisition/filesystems/traces/eBPF hunting → `linux-forensics.md#choose-by-evidence-or-task`. Log inputs warrant an independent chapter; Linux hubs/commands link in. Keep journal filter/offline examples and caveats distinct.
-- Forensics EVTX/event IDs → `windows-forensics/windows-event-logs.md`; disk/app/hives → `windows-forensics/README.md`. Split by evidence, not size; thumbnails/registry peer Emails.
+- Linux logs/journals/audit/history/usbrip → Forensics `linux-log-analysis.md`; acquisition/filesystems/traces/eBPF → `linux-forensics.md#choose-by-evidence-or-task`. Separate log-input chapter; Linux hubs/commands link in. Preserve journal filter/offline differences.
+- Forensics: EVTX/event IDs → `windows-forensics/windows-event-logs.md`; disk/app/hives → `windows-forensics/README.md`. Evidence-based split; thumbnails/registry peer Emails.
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
 - ADB TCP/5555 → `Network/5555-android-debug-bridge.md`; Android `adb-commands.md`: tool reference; mDNS links to service tests.
@@ -67,6 +67,7 @@ Paths omit `src/`; shorthand is topic-relative. Prefixes: `Network/` = `network-
 - SQLMap flags/`--eval`/tamper → `Web/sql-injection/sqlmap.md`; stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
 - Disk/media analysis → Forensics; hidden-data triage → `stego/workflow/README.md`; audio extraction → `stego/audio/README.md`.
 - Forensics Zeek/RITA logs → `network-log-analysis.md`; captures → `pcap-inspection/README.md`. SUMMARY peers by evidence; keep log examples together.
+- Live iptables/Suricata → `linux-hardening/network-information/iptables-and-suricata.md`; offline PCAP stays Forensics. Keep NFQUEUE/signatures together; Linux commands link to the baseline rule set.
 - Forensics `file-integrity-monitoring.md`: live FIM/baselines; Docker: snapshots. Link, don't merge.
 - Unsorted-bin `global_max_fast` → `binary-exploitation/libc-heap/unsorted-bin-attack.md`; fastbin `__free_hook` PoCs → `binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md`. Distinct cases.
 - UDP RPC/Anno 1404 file transfer → `Network/custom-udp-rpc-file-transfer.md`; not HTTP. Asset relocation stays Binary.
