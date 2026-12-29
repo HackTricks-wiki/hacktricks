@@ -19,6 +19,8 @@ so it also never drops a file that another job just pushed.
 Only network steps (ls-remote, fetch, push) are retried, and each one gets
 a timeout that ends at the deadline, so a hung connection cannot keep the
 job running. Local errors, such as a missing index file, stop at once.
+Automatically created work repositories are removed when publishing finishes,
+including on failure; caller-provided work directories are kept.
 """
 
 from __future__ import annotations
@@ -30,6 +32,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import nullcontext
 
 BRANCH = "master"
 
@@ -102,42 +105,45 @@ def publish(url: str, files: list[tuple[str, str]], message: str, *, reset_histo
     for source, _ in files:
         if not os.path.isfile(source):
             raise SystemExit(f"Missing search index file: {source}")
-    repo = workdir or tempfile.mkdtemp(prefix="searchindex-publish-")
-    git(repo, "init", "--quiet")
-    git(repo, "config", "user.name", "GitHub Actions")
-    git(repo, "config", "user.email", "github-actions@github.com")
-    git(repo, "remote", "add", "origin", url, check=False)
+    # Only the automatically allocated repository is ours to remove.
+    repo_context = (nullcontext(workdir) if workdir else
+                    tempfile.TemporaryDirectory(prefix="searchindex-publish-"))
+    with repo_context as repo:
+        git(repo, "init", "--quiet")
+        git(repo, "config", "user.name", "GitHub Actions")
+        git(repo, "config", "user.email", "github-actions@github.com")
+        git(repo, "remote", "add", "origin", url, check=False)
 
-    names = ", ".join(dest for _, dest in files)
-    deadline = time.monotonic() + deadline_seconds
-    attempt = 0
-    while True:
-        attempt += 1
-        try:
-            base = remote_master(repo, deadline)
+        names = ", ".join(dest for _, dest in files)
+        deadline = time.monotonic() + deadline_seconds
+        attempt = 0
+        while True:
+            attempt += 1
             try:
-                commit = build_commit(repo, base, files, message, reset_history)
-            except subprocess.CalledProcessError as error:
-                # A local step failed; retrying would fail the same way.
-                lines = (error.stderr or b"").decode(errors="replace").strip().splitlines()
-                raise SystemExit(f"{names}: {lines[-1] if lines else error}") from None
-            if commit is None:
-                print(f"{names}: already published")
-                return "unchanged"
-            lease = f"--force-with-lease=refs/heads/{BRANCH}:{base or ''}"
-            network(repo, deadline, "push", "--quiet", lease, "origin", f"{commit}:refs/heads/{BRANCH}")
-            print(f"{names}: published on attempt {attempt}")
-            return commit
-        except NetworkError as error:
-            reason = str(error)
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            raise SystemExit(f"{names}: could not publish after {attempt} attempts: {reason}")
-        # Random delays spread out writers that failed at the same moment.
-        delay = min(max_delay, 2 ** min(attempt, 10)) * random.uniform(0.5, 1.0)
-        delay = min(delay, remaining)
-        print(f"{names}: attempt {attempt} failed ({reason}); retrying in {delay:.0f}s")
-        sleep(delay)
+                base = remote_master(repo, deadline)
+                try:
+                    commit = build_commit(repo, base, files, message, reset_history)
+                except subprocess.CalledProcessError as error:
+                    # A local step failed; retrying would fail the same way.
+                    lines = (error.stderr or b"").decode(errors="replace").strip().splitlines()
+                    raise SystemExit(f"{names}: {lines[-1] if lines else error}") from None
+                if commit is None:
+                    print(f"{names}: already published")
+                    return "unchanged"
+                lease = f"--force-with-lease=refs/heads/{BRANCH}:{base or ''}"
+                network(repo, deadline, "push", "--quiet", lease, "origin", f"{commit}:refs/heads/{BRANCH}")
+                print(f"{names}: published on attempt {attempt}")
+                return commit
+            except NetworkError as error:
+                reason = str(error)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise SystemExit(f"{names}: could not publish after {attempt} attempts: {reason}")
+            # Random delays spread out writers that failed at the same moment.
+            delay = min(max_delay, 2 ** min(attempt, 10)) * random.uniform(0.5, 1.0)
+            delay = min(delay, remaining)
+            print(f"{names}: attempt {attempt} failed ({reason}); retrying in {delay:.0f}s")
+            sleep(delay)
 
 
 def main() -> None:
