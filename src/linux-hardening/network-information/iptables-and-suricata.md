@@ -1,6 +1,8 @@
-# Suricata & Iptables cheatsheet
+# Iptables Firewall and Suricata IDS/IPS
 
-{{#include ../../../banners/hacktricks-training.md}}
+{{#include ../../banners/hacktricks-training.md}}
+
+For Linux packet filtering and inline inspection, use the iptables and Suricata sections below. For host reachability, start with [firewall and egress triage](traffic-capture-and-firewall-egress.md#identify-firewall-layers); for stored captures, use [offline Suricata PCAP inspection](../../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md#suricata).
 
 ## Iptables
 
@@ -51,6 +53,39 @@ iptables-restore < /etc/iptables/rules.v4
 iptables-save > /etc/sysconfig/iptables
 ip6tables-save > /etc/sysconfig/ip6tables
 iptables-restore < /etc/sysconfig/iptables
+```
+
+### Loopback, connection state, and default policies
+
+```bash
+#Delete curent rules and chains
+iptables --flush
+iptables --delete-chain
+
+#allow loopback
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A OUTPUT -o lo -j ACCEPT
+
+#drop ICMP
+iptables -A INPUT -p icmp -m icmp --icmp-type any -j DROP
+iptables -A OUTPUT -p icmp -j DROP
+
+#allow established connections
+iptables -A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
+
+#allow ssh, http, https, dns
+iptables -A INPUT -s 10.10.10.10/24 -p tcp -m tcp --dport 22 -j ACCEPT
+iptables -A INPUT -p tcp -m state --state NEW -m tcp --dport 80 -j ACCEPT
+iptables -A INPUT -p tcp -m state --state NEW -m tcp --dport 443 -j ACCEPT
+iptables -A INPUT -p udp -m udp --sport 53 -j ACCEPT
+iptables -A INPUT -p tcp -m tcp --sport 53 -j ACCEPT
+iptables -A OUTPUT -p udp -m udp --dport 53 -j ACCEPT
+iptables -A OUTPUT -p tcp -m tcp --dport 53 -j ACCEPT
+
+#default policies
+iptables -P INPUT DROP
+iptables -P FORWARD ACCEPT
+iptables -P OUTPUT ACCEPT
 ```
 
 ## Suricata
@@ -247,4 +282,4 @@ drop tcp any any -> any 8000 (msg:"8000 port"; sid:1000;)
 - [8] [9.3. Rule Reloads — Suricata 7.0.14 documentation](https://docs.suricata.io/en/suricata-7.0.14/rule-management/rule-reload.html)
 - [9] [8. Suricata Rules — Suricata 8.0.3 documentation](https://docs.suricata.io/en/suricata-8.0.3/rules/index.html)
 
-{{#include ../../../banners/hacktricks-training.md}}
+{{#include ../../banners/hacktricks-training.md}}
