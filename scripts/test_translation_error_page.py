@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -36,6 +37,42 @@ class ErrorPageTests(unittest.TestCase):
                 self.assertIn(f"[{label}](/{branch}/)", page)
                 if branch != "en":
                     self.assertNotIn(ERROR_TEXT["en"][0], page)
+
+    def run_cli(self, root, *args):
+        script = Path(__file__).with_name("render_localized_error.py").resolve()
+        return subprocess.run(
+            [sys.executable, str(script), *args], cwd=root, capture_output=True, text=True,
+        )
+
+    def test_cli_generates_markdown_and_localizes_rendered_html(self):
+        # Exercise the actual CLI invocations used by the build workflows,
+        # without requiring mdBook or copying the theme assets.
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "src").mkdir()
+            (root / "book").mkdir()
+            result = self.run_cli(root, "--language", "fr")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((root / "src/404.md").read_text(encoding="utf-8"),
+                             localized_error_markdown("fr"))
+            page = root / "book/404.html"
+            page.write_text('<html lang="en"><head><title>Page not found - Guide</title></head></html>',
+                            encoding="utf-8")
+            result = self.run_cli(root, "--language", "fr", "--rendered")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            text = page.read_text(encoding="utf-8")
+            self.assertIn('<html lang="fr">', text)
+            self.assertIn('<title>Page introuvable - Guide</title>', text)
+
+    def test_cli_rejects_rendered_without_a_language(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for args in (("--rendered",), ("--publish-dir", str(root / "release"), "--rendered")):
+                with self.subTest(args=args):
+                    result = self.run_cli(root, *args)
+                    self.assertEqual(result.returncode, 2, result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+            self.assertFalse((root / "release").exists())
 
     @unittest.skipUnless(shutil.which("mdbook"), "mdBook is required to verify the error-page release files")
     def test_error_only_release_contains_only_the_expected_html_files(self):
