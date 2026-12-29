@@ -1,73 +1,81 @@
-# Secure Desktop Accessibility Registry Propagation LPE (RegPwn)
+# <span class="translation-source-anchor" id="secure-desktop-accessibility-registry-propagation-lpe-regpwn"></span>Propagação do Registro de Acessibilidade da Área de Trabalho Segura (LPE) (RegPwn)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Visão geral
+## <span class="translation-source-anchor" id="overview"></span>Visão geral
 
-Os recursos de Accessibility do Windows persistem a configuração do usuário em HKCU e a propagam para locais HKLM por sessão. Durante uma transição para o **Secure Desktop** (tela de bloqueio ou prompt do UAC), componentes do **SYSTEM** copiam esses valores novamente. Se a **chave HKLM por sessão for gravável pelo usuário**, ela se torna um ponto privilegiado de escrita que pode ser redirecionado com **registry symbolic links**, resultando em uma **arbitrary SYSTEM registry write**.<sup>[[1]](#references)</sup>
+Esta página descreve o **comportamento antes da correção**: a MDSec informou que o RegPwn foi corrigido nas **atualizações da Patch Tuesday de março de 2026**.<sup>[[1]](#references)</sup>
 
-A técnica RegPwn abusa dessa cadeia de propagação com uma pequena janela de race estabilizada por um **opportunistic lock (oplock)** em um arquivo usado pelo `osk.exe`.<sup>[[1]](#references)</sup>
+Os recursos de acessibilidade do Windows armazenam a configuração do usuário em HKCU e a propagam para locais HKLM por sessão. Durante uma transição para a **Área de Trabalho Segura** (tela de bloqueio ou solicitação do UAC), componentes do **SYSTEM** copiam esses valores novamente. Se a **chave HKLM por sessão puder ser gravada pelo usuário**, ela se torna um ponto privilegiado de gravação que pode ser redirecionado com **links simbólicos do Registro**, permitindo uma **gravação arbitrária no Registro como SYSTEM**.<sup>[[1]](#references)</sup>
 
-## Cadeia de propagação do Registry (Accessibility -> Secure Desktop)
+A técnica RegPwn explora essa cadeia de propagação com uma pequena janela de corrida, estabilizada por meio de um **bloqueio oportunista (oplock)** em um arquivo usado pelo `osk.exe`.<sup>[[1]](#references)</sup>
 
-Exemplo de recurso: **On-Screen Keyboard** (`osk`). Os locais relevantes são:
+## <span class="translation-source-anchor" id="registry-propagation-chain-accessibility---secure-desktop"></span>Cadeia de Propagação do Registro (Acessibilidade -> Área de Trabalho Segura)
 
-- **Lista de recursos em todo o sistema**:
+Exemplo de recurso: **Teclado Virtual** (`osk`). Os locais relevantes são:
+
+- **Lista de recursos do sistema**:
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
 - **Configuração por usuário (gravável pelo usuário)**:
   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
-- **Configuração HKLM por sessão (criada pelo `winlogon.exe`, gravável pelo usuário)**:
+- **Configuração HKLM por sessão (criada por `winlogon.exe`, gravável pelo usuário)**:
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- **Secure desktop/default user hive (contexto SYSTEM)**:
+- **Hive do perfil LocalSystem (contexto SYSTEM)**:
   - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
-Propagação durante uma transição para o secure desktop (simplificada):
+`HKU\.DEFAULT` é a **hive do perfil LocalSystem**, não o modelo de perfil padrão usado para criar novos perfis de usuário (`C:\Users\Default\NTUSER.DAT`).<sup>[[3]](#references)[[4]](#references)</sup>
 
-1. O `atbroker.exe` do **usuário** copia `HKCU\...\ATConfig\osk` para `HKLM\...\Session<session id>\ATConfig\osk`.
-2. O `atbroker.exe` do **SYSTEM** copia `HKLM\...\Session<session id>\ATConfig\osk` para `HKU\.DEFAULT\...\ATConfig\osk`.
-3. O `osk.exe` do **SYSTEM** copia `HKU\.DEFAULT\...\ATConfig\osk` de volta para `HKLM\...\Session<session id>\ATConfig\osk`.
+Propagação durante uma transição para a área de trabalho segura (simplificada):
 
-Se a subtree HKLM da sessão for gravável pelo usuário, as etapas 2/3 fornecem uma escrita do SYSTEM por meio de um local que o usuário pode substituir.<sup>[[1]](#references)</sup>
+1. **O usuário `atbroker.exe`** copia `HKCU\...\ATConfig\osk` para `HKLM\...\Session<session id>\ATConfig\osk`.
+2. **SYSTEM `atbroker.exe`** copia `HKLM\...\Session<session id>\ATConfig\osk` para `HKU\.DEFAULT\...\ATConfig\osk`.
+3. **SYSTEM `osk.exe`** copia `HKU\.DEFAULT\...\ATConfig\osk` de volta para `HKLM\...\Session<session id>\ATConfig\osk`.
 
-## Primitive: Arbitrary SYSTEM Registry Write via Registry Links
+Se a subárvore HKLM da sessão puder ser gravada pelo usuário, as etapas 2/3 permitem uma gravação como SYSTEM por meio de um local que o usuário pode substituir.<sup>[[1]](#references)</sup>
 
-Substitua a chave por sessão gravável pelo usuário por um **registry symbolic link** que aponte para um destino escolhido pelo atacante. Quando a cópia do SYSTEM ocorrer, ela seguirá o link e gravará valores controlados pelo atacante na chave de destino arbitrária.
+## <span class="translation-source-anchor" id="primitive-arbitrary-system-registry-write-via-registry-links"></span>Primitiva: gravação arbitrária no Registro como SYSTEM por meio de links do Registro
+
+Substitua a chave por sessão gravável pelo usuário por um **link simbólico do Registro** que aponte para um destino escolhido pelo invasor. Quando a cópia do SYSTEM ocorrer, ela seguirá o link e gravará valores controlados pelo invasor na chave de destino arbitrária.
 
 Ideia principal:
 
-- Destino da escrita da vítima (gravável pelo usuário):
+- Destino da gravação da vítima (gravável pelo usuário):
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- O atacante substitui essa chave por um **registry link** para qualquer outra chave.
-- O SYSTEM executa a cópia e grava na chave escolhida pelo atacante com permissões do SYSTEM.
+- O invasor substitui essa chave por um **link do Registro** para qualquer outra chave.
+- O SYSTEM realiza a cópia e grava na chave escolhida pelo invasor com permissões de SYSTEM.
 
-Isso fornece uma primitive de **arbitrary SYSTEM registry write**.<sup>[[1]](#references)</sup>
+Isso resulta em uma primitiva de **gravação arbitrária no Registro como SYSTEM** .<sup>[[1]](#references)</sup>
 
-## Vencendo a Race Window com Oplocks
+## <span class="translation-source-anchor" id="winning-the-race-window-with-oplocks"></span>Vencendo a janela de corrida com oplocks
 
-Há uma pequena janela de timing entre o início do **SYSTEM `osk.exe`** e a escrita da chave por sessão. Para torná-la confiável, o exploit coloca um **oplock** em:
+Há uma breve janela de tempo entre a inicialização de **`osk.exe` como SYSTEM** e a gravação da chave por sessão. Para tornar o processo confiável, o exploit configura um **oplock** em:
+
 ```
 C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml
 ```
-Quando o oplock é acionado, o atacante troca a chave HKLM por sessão por um registry link, permite que a gravação do SYSTEM seja concluída e então remove o link.<sup>[[1]](#references)</sup>
 
-## Fluxo de Exploitation de Exemplo (Alto Nível)
+Quando o oplock é acionado, o invasor substitui a chave HKLM por sessão por um link do Registro, permite que a gravação do SYSTEM seja concluída e, em seguida, remove o link.<sup>[[1]](#references)</sup>
 
-1. Obtenha o **ID da sessão** atual a partir do access token.
+## <span class="translation-source-anchor" id="example-exploitation-flow-high-level"></span>Fluxo de exploração de exemplo (visão geral)
+
+1. Obtenha o **ID da sessão** atual do token de acesso.
 2. Inicie uma instância oculta de `osk.exe` e aguarde brevemente (para garantir que o oplock seja acionado).
-3. Grave valores controlados pelo atacante em:
+3. Grave valores controlados pelo invasor em:
    - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
-4. Defina um **oplock** em `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
-5. Acione o **Secure Desktop** (`LockWorkstation()`), fazendo com que `atbroker.exe` / `osk.exe` sejam iniciados pelo SYSTEM.
-6. Quando o oplock for acionado, substitua `HKLM\...\Session<session id>\ATConfig\osk` por um **registry link** para um destino arbitrário.
-7. Aguarde brevemente a conclusão da cópia pelo SYSTEM e remova o link.<sup>[[1]](#references)</sup>
+4. Configure um **oplock** em `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
+5. Acione a **Área de Trabalho Segura** (`LockWorkstation()`), fazendo com que `atbroker.exe` / `osk.exe` sejam iniciados pelo SYSTEM.
+6. Quando o oplock for acionado, substitua `HKLM\...\Session<session id>\ATConfig\osk` por um **link do Registro** para um destino arbitrário.
+7. Aguarde brevemente até que a cópia do SYSTEM seja concluída e, em seguida, remova o link.<sup>[[1]](#references)</sup>
 
-## Convertendo o Primitive em Execução como SYSTEM
+## <span class="translation-source-anchor" id="converting-the-primitive-to-system-execution"></span>Convertendo a primitiva em execução como SYSTEM
 
-Uma cadeia simples consiste em sobrescrever um valor de **configuração de serviço** (por exemplo, `ImagePath`) e iniciar o serviço. O RegPwn PoC sobrescreve o `ImagePath` de **`msiserver`** e o aciona instanciando o **objeto COM do MSI**, resultando em execução de código como **SYSTEM**.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
+Uma cadeia direta é substituir um valor de **configuração de serviço** (por exemplo, `ImagePath`) e, em seguida, iniciar o serviço. O PoC do RegPwn substitui o `ImagePath` de **`msiserver`** e o aciona instanciando o **objeto COM do MSI**, resultando na execução de código como **SYSTEM** .<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
 
-## Relacionado
+## <span class="translation-source-anchor" id="related"></span>Relacionado
 
-Para outros comportamentos de Secure Desktop / UIAccess, consulte:
+Para ver as políticas que controlam os avisos de elevação do UAC, consulte [UAC - Controle de Conta de Usuário](../authentication-credentials-uac-and-efs/uac-user-account-control.md#uac).
+
+Para outros comportamentos da Área de Trabalho Segura / UIAccess, consulte:
 
 {{#ref}}
 uiaccess-admin-protection-bypass.md
@@ -75,7 +83,9 @@ uiaccess-admin-protection-bypass.md
 
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
-- [1] [Adeus, RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
-- [2] [RegPwn PoC](https://github.com/mdsecactivebreach/RegPwn)
+- [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
+- [2] [PoC do RegPwn](https://github.com/mdsecactivebreach/RegPwn)
+- [3] [O usuário .Default não é o usuário padrão - The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20070302-00/?p=27783)
+- [4] [Personalizar o perfil de usuário padrão usando CopyProfile - Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/customize-the-default-user-profile-by-using-copyprofile?view=windows-11)
 
 {{#include ../../banners/hacktricks-training.md}}
