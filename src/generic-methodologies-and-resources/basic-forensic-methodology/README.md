@@ -16,6 +16,8 @@
 | Журнали Zeek | [Аналіз журналів з’єднань і DNS у Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Дані файлової системи Windows, застосунків або реєстру | [Каталог артефактів Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Журнали подій Windows (EVTX) | [Розташування журналів, засоби перегляду та аналіз подій](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Системні журнали та історія автентифікації Linux | [Файли журналів і артефакти історії Linux](linux-log-analysis.md#system-and-authentication-log-files) |
+| Журнали systemd або записи аудиту Linux | [Збереження журналу, офлайн-перевірка та фільтрування](linux-log-analysis.md#systemd-journal-triage-journalctl); [атрибуція в auditd і пошук за ключами](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Зміни файлів або відхилення від базового стану | [Моніторинг цілісності файлів (FIM) і порівняння з базовим станом](file-integrity-monitoring.md#baseline) |
 | Відновлений артефакт програми або формату файлу | [Дослідження з урахуванням програмного забезпечення та типу файлу](specific-software-file-type-tricks/README.md) |
 

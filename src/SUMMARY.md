@@ -100,6 +100,7 @@
   - [Комп’ютерна криміналістика резервних копій iOS](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Комп’ютерна криміналістика Android](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Комп’ютерна криміналістика Linux](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Аналіз журналів Linux (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Аналіз шкідливого програмного забезпечення](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Постексплуатація шкідливого програмного забезпечення Android](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Аналіз дампа пам’яті](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)
