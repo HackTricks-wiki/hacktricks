@@ -120,6 +120,8 @@ oinkmaster -C /etc/oinkmaster.conf -o /etc/suricata/rules
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+Για τη ρύθμιση της ζωντανής διεπαφής, τη διαμόρφωση inline IPS και τη σύνταξη υπογραφών, ανατρέξτε στην ενότητα [Εγκατάσταση και κανόνες του Suricata](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata). Η παραπάνω ροή εργασιών με offline PCAP παραμένει εδώ.
+
 ### YaraPcap
 
 Το [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) επεξεργάζεται ροές HTTP από αρχεία PCAP, αποσυμπιέζει προαιρετικά ροές gzip, ελέγχει τα εξαγόμενα αρχεία με το YARA, γράφει το `report.txt` και μπορεί να αποθηκεύσει τα αρχεία που ταιριάζουν σε έναν κατάλογο.<sup>[[14]](#references)</sup>

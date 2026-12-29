@@ -109,7 +109,6 @@
     - [Εργαλεία ανάκτησης αρχείων/δεδομένων από ακατέργαστα δεδομένα](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Επιθεώρηση Pcap](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [Ανάλυση Pcap του DNSCat](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Συνοπτικός οδηγός για τα Suricata και Iptables](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [Πληκτρολογήσεις μέσω USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Ανάλυση Pcap Wi-Fi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Κόλπα με το Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - Πληροφορίες δικτύου (πρώην «Πληροφορίες δικτύου»)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - Διαλογή κίνησης δικτύου, τείχους προστασίας και εξερχόμενης κίνησης](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Τείχος προστασίας Iptables και Suricata IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - Διαλογή τοπικού δικτύου και υποδοχών](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - Έγχυση εντολών μέσω socket](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - Πληροφορίες λογισμικού (παλαιότερα «Πληροφορίες λογισμικού»)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
