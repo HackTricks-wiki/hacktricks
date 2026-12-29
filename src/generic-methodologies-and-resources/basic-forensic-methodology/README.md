@@ -16,6 +16,8 @@ Verwenden Sie den Abschnitt **Digitale Forensik** in der Buchnavigation oder wä
 | Zeek-Protokolle | [Analyse von Zeek-Verbindungs- und DNS-Protokollen](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Belege aus dem Windows-Dateisystem, aus Anwendungen oder der Registrierung | [Katalog der Windows-Artefakte](windows-forensics/README.md#choose-by-evidence-type) |
 | Windows-Ereignisprotokolle (EVTX) | [Protokollspeicherorte, Viewer und Ereignisanalyse](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Linux-System-/Authentifizierungsprotokolle und -verläufe | [Linux-Protokolldateien und Verlaufsartefakte](linux-log-analysis.md#system-and-authentication-log-files) |
+| Linux-systemd-Journale oder Audit-Datensätze | [Journal-Aufbewahrung, Offline-Prüfung und Filterung](linux-log-analysis.md#systemd-journal-triage-journalctl); [auditd-Zuordnung und schlüsselbasierte Suchvorgänge](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Dateiänderungen oder Abweichungen von der Baseline | [Dateiintegritätsüberwachung (FIM) und Baseline-Vergleich](file-integrity-monitoring.md#baseline) |
 | Wiederhergestelltes Artefakt einer Anwendung oder eines Dateiformats | [Anwendungsspezifische und dateitypspezifische Untersuchung](specific-software-file-type-tricks/README.md) |
 
