@@ -120,6 +120,8 @@ Chaguo la `-r` la Suricata hucheza upya PCAP katika hali ya nje ya mtandao; kati
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+Kwa usanidi wa kiolesura cha moja kwa moja, usanidi wa IPS ndani ya mstari, na sintaksia ya sahihi, angalia [Usakinishaji wa Suricata na kanuni](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata). Mchakato wa PCAP ya nje ya mtandao ulio hapo juu unabaki hapa.
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) huchakata mitiririko ya HTTP kutoka faili za PCAP, inaweza kufungua mitiririko ya gzip, huchanganua faili zilizotolewa kwa YARA, huandika `report.txt`, na inaweza kuhifadhi faili zinazolingana kwenye saraka.<sup>[[14]](#references)</sup>

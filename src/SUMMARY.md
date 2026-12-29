@@ -109,7 +109,6 @@
     - [Zana za uchongaji na urejeshaji wa faili/data](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Ukaguzi wa Pcap](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [Uchambuzi wa Pcap ya DNSCat](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Karatasi ya rejea ya Suricata na Iptables](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [Mibonyezo ya vitufe kupitia USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Uchambuzi wa Pcap ya Wifi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Mbinu za Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - Taarifa za Mtandao (zamani “Taarifa za Mtandao”)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - Uchunguzi wa Awali wa Kunasa Trafiki, Ngome ya Mtandao, na Trafiki Inayotoka](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Ngome ya Iptables na IDS/IPS ya Suricata](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - Uchunguzi wa Awali wa Mtandao wa Ndani na Soketi](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - Uingizaji wa Amri kupitia Soketi](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - Taarifa za Programu (zamani “Taarifa za Programu”)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->

@@ -1,10 +1,10 @@
-# Uchunguzi wa Trafiki, Firewall, na Egress
+# <span class="translation-source-anchor" id="traffic-capture-firewall-and-egress-triage"></span>Ukamataji wa Trafiki, Firewall na Uchunguzi wa Awali wa Trafiki Inayotoka
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Baada ya kupata [listeners za ndani na Unix sockets](local-network-and-socket-triage.md), kagua ni interfaces zipi zinazosafirisha trafiki yake na ni sheria zipi za firewall au proxy zinazoathiri ufikikaji. Huduma inayotumia loopback pekee inaweza kusafirisha HTTP headers nyeti hata kama haifikiki kutoka host nyingine.
+Baada ya kupata [wasikilizaji wa ndani na soketi za Unix](local-network-and-socket-triage.md), kagua ni violesura vipi vinavyobeba trafiki yao na ni sheria zipi za firewall au proksi zinazoathiri ufikikaji. Huduma inayopatikana kupitia loopback pekee inaweza kubeba vichwa vya HTTP nyeti hata kama haiwezi kufikiwa kutoka kwa seva pangishi nyingine.
 
-## Kagua ruhusa za kunasa trafiki na uchague interface
+## <span class="translation-source-anchor" id="check-capture-permissions-and-choose-an-interface"></span>Angalia ruhusa za kunasa trafiki na uchague kiolesura
 
 ```bash
 ip -br addr
@@ -13,7 +13,7 @@ getcap "$(command -v dumpcap)" 2>/dev/null
 tcpdump -D 2>/dev/null
 ```
 
-`dumpcap` inaweza kuwa na uwezo wa kunasa pakiti hata kama mtumiaji wa sasa hana ufikiaji wa sudo. Angalia uwezo halisi wa faili inayotekelezeka na ruhusa za kikundi. Nasa kiolesura, muda na kichujio vilivyo vidogo zaidi vinavyofaa; kunasa kunaweza kujumuisha vitambulisho vya kuingia au data binafsi.
+`dumpcap` inaweza kuwa na uwezo wa kunasa paketi hata kama mtumiaji wa sasa hana ufikiaji wa sudo. Kagua uwezo halisi wa kitekelezi na ruhusa za kikundi. Nasa trafiki kutoka kiolesura, kwa muda na kwa kichujio vinavyotosha tu; kunasa kunaweza kujumuisha vitambulisho vya kuingia au data binafsi.
 
 ```bash
 sudo tcpdump -i lo -s 0 -w /tmp/loopback.pcap 'tcp port 8080'
@@ -21,11 +21,11 @@ tshark -r /tmp/loopback.pcap -Y 'http.request' -T fields -e ip.src -e http.host 
 tcpflow -r /tmp/loopback.pcap 2>/dev/null
 ```
 
-`tcpflow` huunda upya mikondo ya TCP ya plaintext; `tshark` inaweza kuchuja na kutoa sehemu kutoka kwenye capture. Kwa trafiki ya TLS, usimbuaji unahitaji funguo za endpoint au client inayoungwa mkono iliyosanidiwa kutumia `SSLKEYLOGFILE` kabla ya muunganisho. [Ukurasa wa uchunguzi wa awali wa mtandao wa ndani](local-network-and-socket-triage.md#tls-key-logging) unaonyesha utaratibu huo. Usichukulie capture iliyosimbwa kuwa plaintext inayosomeka.
+`tcpflow` huunda upya mitiririko ya TCP ya maandishi wazi; `tshark` inaweza kuchuja na kutoa sehemu kutoka kwenye kunasa. Kwa trafiki ya TLS, usimbuaji fiche kuondolewa huhitaji funguo za kifaa cha mwisho au mteja anayetumika aliyesanidiwa kwa `SSLKEYLOGFILE` kabla ya muunganisho. [Ukurasa wa uchunguzi wa awali wa mtandao wa ndani](local-network-and-socket-triage.md#tls-key-logging) unaonyesha utaratibu huo. Usichukulie kunasa kwa njia fiche kuwa maandishi wazi yanayosomeka.
 
-Artifacts za tukio zilizohifadhiwa zinaweza kubadili tathmini hiyo. [Core dump ya Linux ni picha ya kumbukumbu ya mchakato](https://man7.org/linux/man-pages/man5/core.5.html), ambayo inaweza kuhifadhi session key; ikiwa dump inayosomeka na packet capture zilitoka kwa mchakato na session ileile, mchambuzi anaweza kuweza kusimbua trafiki hiyo. Kwanza orodhesha njia za artifacts na ruhusa zake, kisha uthibitishe kando utambulisho wa mchakato, muda wa capture, itifaki na umbizo la key. Trafiki iliyosimbuliwa au archive iliyorejeshwa ni kidokezo cha ufichuzi, si uthibitisho wa ufikiaji wa akaunti nyingine: nyenzo yoyote ya SSH key isiyokamilika bado inahitaji kuunganishwa upya, kulinganishwa na public key husika, na kukubaliwa na sera ya SSH ya akaunti hiyo. Epuka kuonyesha maudhui ya core au payload za capture katika matokeo mapana ya uorodheshaji.
+Vibaki vya tukio vilivyohifadhiwa vinaweza kubadili tathmini hiyo. [Faili msingi ya Linux ni taswira ya kumbukumbu ya mchakato](https://man7.org/linux/man-pages/man5/core.5.html), ambayo inaweza kuhifadhi ufunguo wa kipindi; ikiwa faili ya kumbukumbu inayosomeka na kunasa paketi vilitoka kwa mchakato na kipindi kilekile, mchambuzi anaweza kuweza kuondoa usimbuaji fiche wa trafiki hiyo. Kwanza orodhesha njia za vibaki na ruhusa zake, kisha thibitisha kando utambulisho wa mchakato, muda wa kunasa, itifaki na umbizo la ufunguo. Trafiki iliyofichuliwa usimbuaji fiche au kumbukumbu iliyorejeshwa ni kidokezo cha uwezekano wa kufichuliwa, si uthibitisho wa ufikiaji wa akaunti nyingine: sehemu yoyote ya nyenzo za ufunguo wa SSH bado inahitaji kuunganishwa upya, kulinganishwa na ufunguo wa umma unaolingana, na kukubaliwa na sera ya SSH ya akaunti hiyo. Epuka kutoa maudhui ya faili za kumbukumbu au mizigo ya kunasa katika matokeo ya uorodheshaji mpana.
 
-## Tambua tabaka za firewall
+## <span class="translation-source-anchor" id="identify-firewall-layers"></span>Tambua tabaka za firewall
 
 ```bash
 sudo nft list ruleset 2>/dev/null
@@ -34,9 +34,11 @@ sudo ufw status verbose 2>/dev/null
 sudo firewall-cmd --list-all 2>/dev/null
 ```
 
-`nftables` na `iptables` zinaweza kufikiwa kupitia zana za usambazaji kama UFW au firewalld. Soma sheria zinazotumika na usanidi uliohifadhiwa wa zana hiyo; sheria inayoonekana katika uwakilishi mmoja huenda ilitengenezwa na zana nyingine. Kagua kiolesura, mwelekeo, chanzo, lengwa, itifaki, port na hali ya muunganisho kabla ya kuhusisha huduma iliyozuiwa na sheria fulani. Tazama [ukaguzi wa sheria za nftables](local-network-and-socket-triage.md#nftables-review-and-authorized-rule-changes) kwa mfano maalum.
+`nftables` na `iptables` zinaweza kuonekana kupitia vifungashio vya usambazaji kama vile UFW au firewalld. Soma sheria zinazotumika na usanidi endelevu wa kifungashio; sheria inayoonekana katika uwakilishaji mmoja inaweza kuwa ilitengenezwa na zana nyingine. Kagua kiolesura, mwelekeo, chanzo, lengwa, itifaki, lango na hali ya muunganisho kabla ya kuhusisha huduma iliyozuiwa na sheria fulani. Tazama [ukaguzi wa sheria za nftables](local-network-and-socket-triage.md#nftables-review-and-authorized-rule-changes) kwa mfano mahususi.
 
-## Jaribu trafiki ya kutoka na tabia ya proxy
+Kwa marejeo ya sheria, tazama [minyororo ya iptables, uchujaji na uhifadhi wa usanidi](iptables-and-suricata.md#iptables). Kwa usakinishaji wa IDS/IPS, usanidi wa ndani ya mtiririko na sahihi, tazama [usanidi na sheria za Suricata](iptables-and-suricata.md#suricata).
+
+## <span class="translation-source-anchor" id="test-egress-and-proxy-behavior"></span>Jaribu trafiki inayotoka na tabia ya proksi
 
 ```bash
 ip route get 1.1.1.1
@@ -45,5 +47,5 @@ curl -I --connect-timeout 3 https://example.com/
 printenv http_proxy https_proxy all_proxy no_proxy 2>/dev/null
 ```
 
-Tenganisha hitilafu ya DNS na hitilafu ya TCP, TLS au proxy. Jaribu lengwa na itifaki mahususi inayohusika na tathmini; kufikika kwa ICMP hakumaanishi kuwa TCP au UDP inaruhusiwa. Ikiwa proxy imesanidiwa, linganisha ombi linalopaswa kupitia proxy na ombi lilelile kwa lengwa hilo hilo chini ya sheria husika za `no_proxy`. Usambazaji wa port wa ndani unaweza pia kufanya huduma ya loopback ipatikane kutoka mahali pengine, kwa hivyo kagua wasikilizaji wanaotumika na SSH tunnels wakati mwonekano wa firewall na ufichuzi unaoonekana havilingani.
+Tenganisha hitilafu ya DNS na hitilafu za TCP, TLS au proksi. Jaribu lengwa na itifaki mahususi zinazohusika na tathmini; kufikika kwa ICMP hakumaanishi kuwa TCP au UDP zimeruhusiwa. Ikiwa proksi imesanidiwa, linganisha ombi lililokusudiwa kupitia proksi na ombi lilelile kwa lengwa hilo chini ya sheria zinazotumika za `no_proxy`. Usambazaji wa lango la ndani pia unaweza kufanya huduma ya loopback ipatikane mahali pengine, kwa hiyo kagua wasikilizaji wanaotumika na vichuguu vya SSH pale mwonekano wa firewall na ufichuaji ulioonekana vinapokinzana.
 {{#include ../../banners/hacktricks-training.md}}
