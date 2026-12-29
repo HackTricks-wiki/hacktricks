@@ -9,6 +9,7 @@ Given a ListObjectsV2 manifest, this script compares local MD5 digests with
 single-part S3 ETags. Byte-identical files are assigned an old mtime so the
 following `aws s3 sync --delete` skips them. New, changed, multipart, and
 otherwise unverifiable objects are left untouched and therefore upload normally.
+Symlinks are left to the normal sync behavior without changing target mtimes.
 """
 
 from __future__ import annotations
@@ -69,6 +70,11 @@ def mark_unchanged_files(source: Path, remote: dict[str, dict[str, Any]]) -> dic
         if not path.is_file():
             continue
         stats["local_files"] += 1
+        # A symlink can refer to a file outside the generated book, or share
+        # a target with another local path. Leave its target metadata alone.
+        if path.is_symlink():
+            stats["upload_candidates"] += 1
+            continue
         relative_key = path.relative_to(source).as_posix()
         item = remote.get(relative_key)
         if not item:
@@ -85,7 +91,7 @@ def mark_unchanged_files(source: Path, remote: dict[str, dict[str, Any]]) -> dic
         # A dashed ETag is normally multipart and is not the object's MD5.
         verifiable = len(etag) == 32 and "-" not in etag and all(c in "0123456789abcdef" for c in etag)
         if verifiable and remote_size == path.stat().st_size and file_md5(path) == etag:
-            os.utime(path, (OLD_MTIME_SECONDS, OLD_MTIME_SECONDS), follow_symlinks=True)
+            os.utime(path, (OLD_MTIME_SECONDS, OLD_MTIME_SECONDS), follow_symlinks=False)
             stats["unchanged"] += 1
         else:
             stats["upload_candidates"] += 1

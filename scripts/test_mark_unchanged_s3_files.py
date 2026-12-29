@@ -57,6 +57,22 @@ class MarkUnchangedS3FilesTest(unittest.TestCase):
         self.assertEqual(stats, {"local_files": 4, "unchanged": 1, "upload_candidates": 3})
         self.assertNotIn("ignored.txt", remote)
 
+    def test_does_not_change_mtime_of_symlink_targets(self) -> None:
+        target = self.root / "outside.txt"
+        target.write_bytes(b"same")
+        os.utime(target, (1000, 1000))
+        alias = self.source / "alias.txt"
+        try:
+            alias.symlink_to(target)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks are unavailable")
+        remote = {"alias.txt": {"Size": 4, "ETag": self._etag(b"same")}}
+
+        stats = mark_unchanged_files(self.source, remote)
+
+        self.assertEqual(int(target.stat().st_mtime), 1000)
+        self.assertEqual(stats, {"local_files": 1, "unchanged": 0, "upload_candidates": 1})
+
     def test_rejects_absolute_remote_prefix(self) -> None:
         manifest = self._write_manifest([])
         with self.assertRaises(ValueError):
