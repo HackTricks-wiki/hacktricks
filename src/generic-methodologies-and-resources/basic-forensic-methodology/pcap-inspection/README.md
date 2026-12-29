@@ -120,6 +120,8 @@ Suricataの`-r`オプションは、オフラインモードでPCAPを再生し�
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+ライブインターフェースの設定、インラインIPSの設定、シグネチャ構文については、[Suricataのインストールとルール](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata)を参照してください。上記のオフラインPCAPワークフローはここに引き続き記載されています。
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap)はPCAPファイル内のHTTPストリームを処理し、オプションでgzipストリームを解凍して、抽出したファイルをYARAでスキャンします。また、`report.txt`を書き出し、一致したファイルをディレクトリに保存することもできます。<sup>[[14]](#references)</sup>

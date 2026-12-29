@@ -109,7 +109,6 @@
     - [ファイル/データのカービングと復元ツール](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [PCAP検査](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [DNSCatのPCAP解析](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [SuricataとIptablesのチートシート](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [USBキーストローク](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Wi-Fi PCAP解析](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wiresharkの裏技](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - ネットワーク情報（旧「ネットワーク情報」）](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - トラフィックキャプチャ、ファイアウォール、外向き通信のトリアージ](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Iptables ファイアウォールと Suricata IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - ローカルネットワークとソケットのトリアージ](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - ソケットコマンドインジェクション](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - ソフトウェア情報（以前は「ソフトウェア情報」）](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
