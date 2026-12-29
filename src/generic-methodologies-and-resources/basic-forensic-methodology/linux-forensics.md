@@ -2,6 +2,18 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
+## Choose by evidence or task
+
+| Evidence or task | Start here |
+| --- | --- |
+| Running Linux host | [Initial information gathering](#initial-information-gathering) |
+| Unexpected BPF programs or maps | [eBPF telemetry and rootkit hunting](#ebpf-telemetry-and-rootkit-hunting) |
+| System or authentication log files | [Linux log analysis](linux-log-analysis.md#system-and-authentication-log-files) |
+| Systemd journals, live or copied | [Journal preservation and offline inspection](linux-log-analysis.md#systemd-journal-triage-journalctl) |
+| Audit records | [auditd attribution and keyed searches](linux-log-analysis.md#audit-framework-triage-auditd) |
+| Process syscall trace | [strace, SQLite, and FTS5 triage](#syscall-trace-triage-with-sqlite-and-fts5) |
+| Disk image | [Disk image pre-analysis](#disk-image-pre-analysis) |
+
 ## Initial Information Gathering
 
 ### Basic Information
@@ -151,6 +163,30 @@ Linux offers tools for ensuring the integrity of system components, crucial for 
 - **RedHat-based systems**: Use `rpm -Va` for a comprehensive check.
 - **Debian-based systems**: `dpkg --verify` for initial verification, followed by `debsums | grep -v "OK$"` (after installing `debsums` with `apt-get install debsums`) to identify any issues.
 
+### eBPF telemetry and rootkit hunting
+
+Rootkit research has demonstrated both eBPF-based implants such as TripleCross and BPF-based backdoors such as BPFDoor variants. Treat unexpected BPF programs, attachments, or maps as investigation leads rather than proof of compromise.<sup>[[8]](#references)[[9]](#references)</sup> Baseline authorized systems with `bpftool` or `eBPFmon`: `bpftool` can enumerate programs and maps, dump program instructions, and query supported features, while eBPFmon presents that information in a TUI.<sup>[[7]](#references)[[10]](#references)[[11]](#references)</sup>
+
+```bash
+#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
+sudo bpftool prog
+
+#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
+sudo bpftool prog dump xlated id 835 | less
+
+#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
+sudo bpftool map show id 104
+sudo bpftool map dump id 104 | hexdump -C
+
+#Verify kernel feature support before loading/patching custom probes
+sudo bpftool feature probe | less
+
+#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
+sudo ebpfmon
+```
+
+Correlate the `bpftool` output with expected NIC/cgroup attachments; a sudden `xdp` or `kprobe` program owned by an unapproved PID is an investigation lead, not conclusive proof of an injected payload.<sup>[[10]](#references)[[11]](#references)</sup>
+
 ### Malware/Rootkit Detectors
 
 Read the following page to learn about tools that can be useful to find malware:
@@ -197,7 +233,7 @@ dd if=mem bs=1 skip=08048000 count=1000 of=/tmp/exec2 #Recorver it
 
 ## Syscall Trace Triage with SQLite and FTS5
 
-When a process is still running or can be re-executed in a lab, **`strace`** can provide a fast behavioral trace without needing kernel modules or full EDR telemetry. For large traces, avoid reading the raw log directly or pasting it into an LLM: store it in a **SQLite** database and query only the minimal subset you need.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+When a process is still running or can be re-executed in a lab, **`strace`** can provide a fast behavioral trace without needing kernel modules or full EDR telemetry. For large traces, avoid reading the raw log directly or pasting it into an LLM: store it in a **SQLite** database and query only the minimal subset you need.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 > [!WARNING]
 > Attaching `strace` changes process timing and may affect race conditions or other fragile bugs. Prefer reproducing on a copy/lab system when possible.
@@ -312,7 +348,7 @@ ls -l /usr/lib/cron/tabs/ /Library/LaunchAgents/ /Library/LaunchDaemons/ ~/Libra
 ```
 
 #### Hunt: Cron/Anacron abuse via 0anacron and suspicious stubs
-Attackers often edit the 0anacron stub present under each /etc/cron.*/ directory to ensure periodic execution.<sup>[[4]](#references)</sup>
+Attackers often edit the 0anacron stub present under each /etc/cron.*/ directory to ensure periodic execution.<sup>[[3]](#references)</sup>
 
 ```bash
 # List 0anacron files and their timestamps/sizes
@@ -323,7 +359,7 @@ grep -R --line-number -E 'curl|wget|/bin/sh|python|bash -c' /etc/cron.*/* 2>/dev
 ```
 
 #### Hunt: SSH hardening rollback and backdoor shells
-Changes to sshd_config and system account shells are common post‑exploitation to preserve access.<sup>[[4]](#references)</sup>
+Changes to sshd_config and system account shells are common post‑exploitation to preserve access.<sup>[[3]](#references)</sup>
 
 ```bash
 # Root login enablement (flag "yes" or lax values)
@@ -336,7 +372,7 @@ awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|
 #### Hunt: Cloud C2 markers (Dropbox/Cloudflare Tunnel)
 - Dropbox API beacons typically use api.dropboxapi.com or content.dropboxapi.com over HTTPS with Authorization: Bearer tokens.
   - Hunt in proxy/Zeek/NetFlow for unexpected Dropbox egress from servers.
-- Cloudflare Tunnel (`cloudflared`) provides backup C2 over outbound 443.<sup>[[4]](#references)</sup>
+- Cloudflare Tunnel (`cloudflared`) provides backup C2 over outbound 443.<sup>[[3]](#references)</sup>
 
 ```bash
 ps aux | grep -E '[c]loudflared|trycloudflare'
@@ -399,132 +435,7 @@ Linux employs various files for automatically executing programs upon user login
 
 ## Examine Logs
 
-Linux systems track user activities and system events through various log files. These logs are pivotal for identifying unauthorized access, malware infections, and other security incidents.<sup>[[2]](#references)</sup> Key log files include:
-
-- **/var/log/syslog** (Debian) or **/var/log/messages** (RedHat): Capture system-wide messages and activities.
-- **/var/log/auth.log** (Debian) or **/var/log/secure** (RedHat): Record authentication attempts, successful and failed logins.
-  - Use `grep -iE "session opened for|accepted password|new session|not in sudoers" /var/log/auth.log` to filter relevant authentication events.
-- **/var/log/boot.log**: Contains system startup messages.
-- **/var/log/maillog** or **/var/log/mail.log**: Logs email server activities, useful for tracking email-related services.
-- **/var/log/kern.log**: Stores kernel messages, including errors and warnings.
-- **/var/log/dmesg**: Holds device driver messages.
-- **/var/log/faillog**: Records failed login attempts, aiding in security breach investigations.
-- **/var/log/cron**: Logs cron job executions.
-- **/var/log/daemon.log**: Tracks background service activities.
-- **/var/log/btmp**: Documents failed login attempts.
-- **/var/log/httpd/**: Contains Apache HTTPD error and access logs.
-- **/var/log/mysqld.log** or **/var/log/mysql.log**: Logs MySQL database activities.
-- **/var/log/xferlog**: Records FTP file transfers.
-- **/var/log/**: Always check for unexpected logs here.
-
-> [!TIP]
-> Linux system logs and audit subsystems may be disabled or deleted in an intrusion or malware incident. Because logs on Linux systems generally contain some of the most useful information about malicious activities, intruders routinely delete them. Therefore, when examining available log files, it is important to look for gaps or out of order entries that might be an indication of deletion or tampering.
-
-### Journald triage (`journalctl`)
-
-On modern Linux hosts, the **systemd journal** is usually the highest-value source for **service execution**, **auth events**, **package operations**, and **kernel/user-space messages**. During live response, try to preserve both the **persistent** journal (`/var/log/journal/`) and the **runtime** journal (`/run/log/journal/`) because short-lived attacker activity may only exist in the latter.<sup>[[5]](#references)</sup>
-
-```bash
-# List available boots and pivot around the suspicious one
-journalctl --list-boots
-journalctl -b -1
-
-# Review a mounted image or copied journal directory offline
-journalctl --directory /mnt/image/var/log/journal --list-boots
-journalctl --directory /mnt/image/var/log/journal -b -1
-
-# Inspect a single journal file and check integrity/corruption
-journalctl --file system.journal --header
-journalctl --file system.journal --verify
-
-# High-signal filters
-journalctl -u ssh.service
-journalctl _SYSTEMD_UNIT=cron.service
-journalctl _UID=0
-journalctl _EXE=/usr/sbin/useradd
-```
-
-Useful journal fields for triage include `_SYSTEMD_UNIT`, `_EXE`, `_COMM`, `_CMDLINE`, `_UID`, `_GID`, `_PID`, `_BOOT_ID`, and `MESSAGE`. If journald was configured without persistent storage, expect only recent data under `/run/log/journal/`.
-
-### Audit framework triage (`auditd`)
-
-If `auditd` is enabled, prefer it whenever you need **process attribution** for file changes, command execution, login activity, or package installation.<sup>[[6]](#references)</sup>
-
-```bash
-# Fast summaries
-aureport --start today --summary -i
-aureport --start today --login --failed -i
-aureport --start today --executable -i
-
-# Search raw events
-ausearch --start today -m EXECVE -i
-ausearch --start today -ua 1000 -m USER_CMD,EXECVE -i
-ausearch --start today -m SERVICE_START,SERVICE_STOP -i
-
-# Software installation/update events (especially useful on RHEL-like systems)
-ausearch -m SOFTWARE_UPDATE -i
-```
-
-When rules were deployed with keys, pivot from them instead of grepping raw logs:
-
-```bash
-ausearch --start this-week -k <rule_key> --raw | aureport --file --summary -i
-ausearch --start this-week -k <rule_key> --raw | aureport --user --summary -i
-```
-
-**Linux maintains a command history for each user**, stored in:
-
-- \~/.bash_history
-- \~/.zsh_history
-- \~/.zsh_sessions/\*
-- \~/.python_history
-- \~/.\*\_history
-
-Moreover, the `last -Faiwx` command provides a list of user logins. Check it for unknown or unexpected logins.
-
-Check files that can grant extra rprivileges:
-
-- Review `/etc/sudoers` for unanticipated user privileges that may have been granted.
-- Review `/etc/sudoers.d/` for unanticipated user privileges that may have been granted.
-- Examine `/etc/groups` to identify any unusual group memberships or permissions.
-- Examine `/etc/passwd` to identify any unusual group memberships or permissions.
-
-Some apps alse generates its own logs:
-
-- **SSH**: Examine _\~/.ssh/authorized_keys_ and _\~/.ssh/known_hosts_ for unauthorized remote connections.
-- **Gnome Desktop**: Look into _\~/.recently-used.xbel_ for recently accessed files via Gnome applications.
-- **Firefox/Chrome**: Check browser history and downloads in _\~/.mozilla/firefox_ or _\~/.config/google-chrome_ for suspicious activities.
-- **VIM**: Review _\~/.viminfo_ for usage details, such as accessed file paths and search history.
-- **Open Office**: Check for recent document access that may indicate compromised files.
-- **FTP/SFTP**: Review logs in _\~/.ftp_history_ or _\~/.sftp_history_ for file transfers that might be unauthorized.
-- **MySQL**: Investigate _\~/.mysql_history_ for executed MySQL queries, potentially revealing unauthorized database activities.
-- **Less**: Analyze _\~/.lesshst_ for usage history, including viewed files and commands executed.
-- **Git**: Examine _\~/.gitconfig_ and project _.git/logs_ for changes to repositories.
-
-### USB Logs
-
-[**usbrip**](https://github.com/snovvcrash/usbrip) is a small piece of software written in pure Python 3 which parses Linux log files (`/var/log/syslog*` or `/var/log/messages*` depending on the distro) for constructing USB event history tables.
-
-It is interesting to **know all the USBs that have been used** and it will be more useful if you have an authorized list of USBs to find "violation events" (the use of USBs that aren't inside that list).
-
-### Installation
-
-```bash
-pip3 install usbrip
-usbrip ids download #Download USB ID database
-```
-
-### Examples
-
-```bash
-usbrip events history #Get USB history of your curent linux machine
-usbrip events history --pid 0002 --vid 0e0f --user kali #Search by pid OR vid OR user
-#Search for vid and/or pid
-usbrip ids download #Downlaod database
-usbrip ids search --pid 0002 --vid 0e0f #Search for pid AND vid
-```
-
-More examples and info inside the github: [https://github.com/snovvcrash/usbrip](https://github.com/snovvcrash/usbrip)
+For system and authentication logs, journald, auditd, command and application histories, and USB event history, use [Linux log analysis](linux-log-analysis.md#system-and-authentication-log-files).
 
 ## Review User Accounts and Logon Activities
 
@@ -613,7 +524,7 @@ Pay special attention to libraries referenced from **writable** paths such as `/
 
 ### Filesystem Version Comparison Summary
 
-To compare filesystem versions and pinpoint changes, we use simplified `git diff` commands:<sup>[[3]](#references)</sup>
+To compare filesystem versions and pinpoint changes, we use simplified `git diff` commands:<sup>[[2]](#references)</sup>
 
 - **To find new files**, compare two directories:
 
@@ -647,13 +558,15 @@ git diff --no-index --diff-filter=D path/to/old_version/ path/to/new_version/
 ## References
 
 - [1] [Malware Forensics Field Guide for Linux Systems: Digital Forensics Field Guides – Chapter 3](https://cdn.ttgtmedia.com/rms/security/Malware%20Forensics%20Field%20Guide%20for%20Linux%20Systems_Ch3.pdf)
-- [2] [Linux Logs Explained](https://www.plesk.com/blog/featured/linux-logs-explained/)
-- [3] [git diff Documentation – --diff-filter option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
-- [4] [Red Canary – Patching for persistence: How DripDropper Linux malware moves through the cloud](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
-- [5] [Forensic Analysis of Linux Journals](https://stuxnet999.github.io/dfir/linux-journal-forensics/)
-- [6] [Red Hat Enterprise Linux 9 - Auditing the system](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/auditing-the-system_security-hardening)
-- [7] [Say hi to Pike!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
-- [8] [strace](https://strace.io/)
-- [9] [SQLite FTS5 Extension](https://www.sqlite.org/fts5.html)
+- [2] [git diff Documentation – --diff-filter option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---diff-filterACDMRTUXB82308203)
+- [3] [Red Canary – Patching for persistence: How DripDropper Linux malware moves through the cloud](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
+- [4] [Say hi to Pike!](https://www.synacktiv.com/en/publications/say-hi-to-pike.html)
+- [5] [strace](https://strace.io/)
+- [6] [SQLite FTS5 Extension](https://www.sqlite.org/fts5.html)
+- [7] [eBPFmon: A new tool for exploring and interacting with eBPF applications](https://redcanary.com/blog/linux-security/ebpfmon/)
+- [8] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
+- [9] [Rapid7 Labs: BPFdoor in Telecom Networks](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
+- [10] [BPF Documentation — The Linux Kernel documentation](https://docs.kernel.org/bpf/)
+- [11] [libbpf/bpftool](https://github.com/libbpf/bpftool)
 
 {{#include ../../banners/hacktricks-training.md}}
