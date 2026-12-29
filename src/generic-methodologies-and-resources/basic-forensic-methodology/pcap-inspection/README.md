@@ -120,6 +120,8 @@ L'opzione `-r` di Suricata riproduce un PCAP in modalità offline; in questo ese
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+Per la configurazione dell’interfaccia live, la configurazione IPS inline e la sintassi delle firme, consulta [Installazione di Suricata e regole](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata). Il flusso di lavoro PCAP offline descritto sopra rimane disponibile qui.
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) elabora flussi HTTP da file PCAP, decomprime opzionalmente i flussi gzip, analizza i file estratti con YARA, scrive `report.txt` e può salvare i file corrispondenti in una directory.<sup>[[14]](#references)</sup>

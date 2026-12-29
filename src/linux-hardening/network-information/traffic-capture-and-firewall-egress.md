@@ -36,6 +36,8 @@ sudo firewall-cmd --list-all 2>/dev/null
 
 `nftables` e `iptables` possono essere esposti tramite wrapper della distribuzione, come UFW o firewalld. Leggi le regole attive e la configurazione persistente del wrapper; una regola visibile in una rappresentazione potrebbe essere stata generata da un altro strumento. Prima di attribuire il blocco di un servizio a una determinata regola, controlla l'interfaccia, la direzione, l'origine, la destinazione, il protocollo, la porta e lo stato della connessione. Per un esempio mirato, consulta [l'analisi delle regole nftables](local-network-and-socket-triage.md#nftables-review-and-authorized-rule-changes).
 
+Per un riferimento alle regole, consulta [catene, filtraggio e persistenza di iptables](iptables-and-suricata.md#iptables). Per l’installazione di IDS/IPS, la configurazione inline e le firme, consulta [configurazione e regole di Suricata](iptables-and-suricata.md#suricata).
+
 ## <span class="translation-source-anchor" id="test-egress-and-proxy-behavior"></span>Verifica il traffico in uscita e il comportamento del proxy
 
 ```bash
