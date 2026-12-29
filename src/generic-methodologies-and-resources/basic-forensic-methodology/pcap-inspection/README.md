@@ -120,6 +120,8 @@ Suricata का `-r` विकल्प PCAP को ऑफ़लाइन मो
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+लाइव-इंटरफ़ेस सेटअप, इनलाइन IPS कॉन्फ़िगरेशन और सिग्नेचर सिंटैक्स के लिए, [Suricata इंस्टॉलेशन और नियम](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata) देखें। ऑफ़लाइन PCAP वर्कफ़्लो ऊपर यथावत है।
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) PCAP फ़ाइलों से HTTP स्ट्रीम संसाधित करता है, वैकल्पिक रूप से gzip स्ट्रीम को डीकंप्रेस करता है, निकाली गई फ़ाइलों को YARA से स्कैन करता है, `report.txt` लिखता है और मेल खाने वाली फ़ाइलों को किसी डायरेक्टरी में सहेज सकता है।<sup>[[14]](#references)</sup>

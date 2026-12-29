@@ -31,6 +31,7 @@ default-theme = "hacktricks-light"
 hash-files = false
 
 [output.html.redirect]
+"/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.html" = "../../../linux-hardening/network-information/iptables-and-suricata.html"
 "/generic-methodologies-and-resources/pentesting-network/dds-rtps-security.html" = "../../network-services-pentesting/dds-rtps-security.html"
 "/network-services-pentesting/584-pentesting-afp.html" = "548-pentesting-afp.html"
 "/network-services-pentesting/1026-pentesting-rusersd.html" = "pentesting-rusersd.html"

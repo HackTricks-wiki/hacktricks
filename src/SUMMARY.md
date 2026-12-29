@@ -109,7 +109,6 @@
     - [फ़ाइल/डेटा कार्विंग और रिकवरी टूल](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Pcap निरीक्षण](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [DNSCat pcap विश्लेषण](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Suricata और Iptables त्वरित संदर्भ-पत्र](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [USB कीस्ट्रोक](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [वाई-फ़ाई Pcap विश्लेषण](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark की तरकीबें](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - नेटवर्क जानकारी (पूर्व नाम “नेटवर्क जानकारी”)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - ट्रैफ़िक कैप्चर, फ़ायरवॉल और आउटबाउंड ट्रैफ़िक की प्रारंभिक जाँच](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Iptables फ़ायरवॉल और Suricata IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - स्थानीय नेटवर्क और सॉकेट की प्रारंभिक जाँच](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - सॉकेट कमांड इंजेक्शन](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - सॉफ़्टवेयर जानकारी (पूर्व में “सॉफ़्टवेयर जानकारी”)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
