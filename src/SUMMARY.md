@@ -100,6 +100,7 @@
   - [Uchunguzi wa Kidijitali wa Nakala za Hifadhi za iOS](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Uchunguzi wa Kidijitali wa Android](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Uchunguzi wa Kidijitali wa Linux](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Uchambuzi wa Kumbukumbu za Linux (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Uchambuzi wa programu hasidi](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Unyonyaji wa baada ya uvamizi wa programu hasidi za Android](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Uchambuzi wa dampo la kumbukumbu](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)

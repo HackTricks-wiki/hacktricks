@@ -16,6 +16,8 @@ Tumia sehemu ya **Uchunguzi wa Kidijitali** katika urambazaji wa kitabu, au chag
 | Kumbukumbu za Zeek | [Uchanganuzi wa kumbukumbu za miunganisho na DNS za Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Ushahidi wa mfumo wa faili, programu, au sajili ya Windows | [Katalogi ya mabaki ya Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Kumbukumbu za matukio za Windows (EVTX) | [Mahali pa kumbukumbu, vitazamaji, na uchanganuzi wa matukio](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Kumbukumbu za mfumo/uthibitishaji na historia za Linux | [Faili za kumbukumbu za Linux na data za historia](linux-log-analysis.md#system-and-authentication-log-files) |
+| Jalada za systemd za Linux au rekodi za ukaguzi | [Uhifadhi wa jarida, ukaguzi bila mtandao na uchujaji](linux-log-analysis.md#systemd-journal-triage-journalctl); [uhusishaji wa auditd na utafutaji kwa kutumia funguo](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Mabadiliko ya faili au tofauti na hali ya msingi | [Ufuatiliaji wa uadilifu wa faili (FIM) na ulinganishaji na hali ya msingi](file-integrity-monitoring.md#baseline) |
 | Mabaki yaliyorejeshwa ya programu au umbizo la faili | [Ukaguzi mahususi wa programu na aina ya faili](specific-software-file-type-tricks/README.md) |
 

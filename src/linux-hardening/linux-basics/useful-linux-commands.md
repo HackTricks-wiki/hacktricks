@@ -1,10 +1,17 @@
-# Useful Linux Commands
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>Amri Muhimu za Linux
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Bash ya Kawaida
+## <span class="translation-source-anchor" id="incident-triage"></span>Uchunguzi wa awali wa tukio
 
-`lsof -i4` na `lsof -i6` huchagua familia ya IP.<sup>[[8]](#references)</sup> `7z x` hufungua archive huku ikihifadhi mpangilio wa saraka zake.<sup>[[9]](#references)</sup> `wc -c` huhesabu bytes, si herufi.<sup>[[13]](#references)</sup> Mfano wa akaunti hutumia `passwd` kwa njia ya mwingiliano: `useradd -p` huhitaji crypt hash iliyokokotolewa awali, si amri ya shell, na hufichua hoja yake kwenye orodha za michakato.<sup>[[10]](#references)</sup>
+Kwa ushahidi wa kukabiliana na matukio badala ya kazi za jumla za shell, tumia:
+
+- [Ufuatiliaji wa eBPF na utafutaji wa rootkit kwa kutumia bpftool na eBPFmon](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting).
+- [Kuchuja jarida la Systemd, kuhamisha data katika JSON na ukubwa wa jarida](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size).
+
+## <span class="translation-source-anchor" id="common-bash"></span>Bash ya Kawaida
+
+`lsof -i4` na `lsof -i6` huchagua familia ya IP.<sup>[[1]](#references)</sup> `7z x` hufungua kumbukumbu huku ikihifadhi mpangilio wa saraka zake.<sup>[[2]](#references)</sup> `wc -c` huhesabu baiti, si herufi.<sup>[[6]](#references)</sup> Mfano wa akaunti hutumia `passwd` kwa njia shirikishi: `useradd -p` huhitaji heshi ya crypt iliyokokotolewa mapema, si amri ya shell, na huonyesha hoja yake katika orodha za michakato.<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Bash kwa Windows
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Bash kwa Windows
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Greps
+## <span class="translation-source-anchor" id="greps"></span>Grep
 
-Tumia `grep -E` kwa regular expressions zilizopanuliwa kama quantifiers za `{n}`, na `grep -P` kwa look-arounds za MD5. Weka alama za dola za shell ndani ya nukuu unapotoa password hashes.<sup>[[11]](#references)</sup> Expressions hizi hupata **vitu vinavyoweza kufaa**, lakini hazithibitishi aina ya hash; linganisha matokeo na [mchakato wa kutambua na kuvunja hash](../../crypto/hashes/#password-hashing-and-cracking) kabla ya kuchagua cracking mode.<sup>[[12]](#references)</sup>
+Tumia `grep -E` kwa misemo ya kawaida iliyopanuliwa kama vile vikadiriaji vya `{n}`, na `grep -P` kwa look-around za MD5. Weka alama za dola za shell ndani ya nukuu unapotoa heshi za nywila.<sup>[[4]](#references)</sup> Misemo hii hupata **vinavyoweza kuwa sahihi**, lakini haithibitishi aina ya heshi; linganisha matokeo na [utaratibu wa kutambua na kuvunja heshi](../../crypto/hashes/#password-hashing-and-cracking) kabla ya kuchagua modi ya kuvunja.<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## Tafuta
+## <span class="translation-source-anchor" id="find"></span>Tafuta
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Kutafuta msaada wa Nmap
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Msaada wa utafutaji wa Nmap
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## Ufuatiliaji wa eBPF na Uchunguzi wa Rootkit
-
-Utafiti wa Rootkit umeonyesha uwepo wa implant zinazotumia eBPF kama TripleCross na backdoor zinazotumia BPF kama matoleo ya BPFDoor. Chukulia programu, viambatisho au ramani za BPF zisizotarajiwa kuwa vidokezo vya uchunguzi, si uthibitisho wa uvamizi.<sup>[[3]](#references)[[4]](#references)</sup> Weka msingi wa mifumo iliyoidhinishwa kwa kutumia `bpftool` au `eBPFmon`: `bpftool` inaweza kuorodhesha programu na ramani, kutupa maagizo ya programu, na kuuliza kuhusu vipengele vinavyotumika, huku eBPFmon ikiwasilisha taarifa hizo katika TUI.<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
-
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-Correlate matokeo ya `bpftool` na attachments za NIC/cgroup zinazotarajiwa; programu ya `xdp` au `kprobe` inayotokea ghafla na inayomilikiwa na PID isiyoidhinishwa ni kidokezo cha uchunguzi, si uthibitisho kamili wa payload iliyoingizwa.<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Uchunguzi wa Awali wa Tukio la Journald
-
-`journalctl` husoma maingizo yaliyopangwa kutoka `systemd-journald` na inaruhusu kuchuja kwa boot, kipaumbele, unit, UID, na muda wa nyuma. Changanya vichujio hivyo na matokeo ya JSON unapohitaji kuhifadhi au kulinganisha ushahidi; kuchuja pekee hakuthibitishi kwamba logi hazikubadilishwa.<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-Ongeza `--grep 'Invalid user' --case-sensitive` au `-k` (ujumbe wa kernel pekee) unapohitaji vichujio mahususi zaidi, na kumbuka kuwa viteuzi `_PID`, `_SYSTEMD_UNIT`, `_HOSTNAME`, na `_TRANSPORT` vinaweza kuunganishwa kwa utafutaji lengwa.<sup>[[7]](#references)</sup>
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [eBPFmon: Zana mpya ya kuchunguza na kuingiliana na programu za eBPF](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [Jinsi ya kutumia amri ya journalctl kutazama logi za Linux](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs: BPFdoor katika mitandao ya mawasiliano ya simu](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [Nyaraka za BPF — Nyaraka za Linux Kernel](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [Amri ya x ya 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Hashi za mfano za Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — Ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
+- [1] [lsof(8) — ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [Amri ya x ya 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Mifano ya heshi za Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — ukurasa wa mwongozo wa Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}
