@@ -1,10 +1,17 @@
-# Χρήσιμες εντολές Linux
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>Χρήσιμες εντολές Linux
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Συνήθεις εντολές Bash
+## <span class="translation-source-anchor" id="incident-triage"></span>Διαλογή συμβάντων
 
-Τα `lsof -i4` και `lsof -i6` επιλέγουν μια οικογένεια IP.<sup>[[8]](#references)</sup> Το `7z x` εξάγει ένα αρχείο διατηρώντας τη δομή των καταλόγων του.<sup>[[9]](#references)</sup> Το `wc -c` μετρά byte, όχι χαρακτήρες.<sup>[[13]](#references)</sup> Το παράδειγμα λογαριασμού χρησιμοποιεί διαδραστικά την εντολή `passwd`: το `useradd -p` αναμένει ένα προϋπολογισμένο crypt hash, όχι μια εντολή κελύφους, και εκθέτει το όρισμά του στις λίστες διεργασιών.<sup>[[10]](#references)</sup>
+Για τεκμήρια απόκρισης σε συμβάντα και όχι για γενικές εργασίες κελύφους, χρησιμοποιήστε:
+
+- [Τηλεμετρία eBPF και αναζήτηση rootkit με τα bpftool και eBPFmon](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting).
+- [Φιλτράρισμα ημερολογίου systemd, εξαγωγή JSON και μέγεθος ημερολογίου](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size).
+
+## <span class="translation-source-anchor" id="common-bash"></span>Συνήθεις εντολές Bash
+
+Τα `lsof -i4` και `lsof -i6` επιλέγουν μια οικογένεια IP.<sup>[[1]](#references)</sup> Το `7z x` αποσυμπιέζει ένα αρχείο διατηρώντας τη διάταξη των καταλόγων του.<sup>[[2]](#references)</sup> Το `wc -c` μετρά byte, όχι χαρακτήρες.<sup>[[6]](#references)</sup> Το παράδειγμα λογαριασμού χρησιμοποιεί διαδραστικά την εντολή `passwd`: η `useradd -p` αναμένει έναν προϋπολογισμένο κατακερματισμό crypt, όχι μια εντολή κελύφους, και εκθέτει το όρισμά της στις λίστες διεργασιών.<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Bash για Windows
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Bash για Windows
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Greps
+## <span class="translation-source-anchor" id="greps"></span>Grep
 
-Χρησιμοποιήστε `grep -E` για εκτεταμένες κανονικές εκφράσεις, όπως τους ποσοδείκτες `{n}`, και `grep -P` για τα look-arounds του MD5. Διατηρήστε τα σύμβολα δολαρίου του shell μέσα σε εισαγωγικά κατά την εξαγωγή password hashes.<sup>[[11]](#references)</sup> Αυτές οι εκφράσεις εντοπίζουν **υποψήφιες περιπτώσεις**, όχι αποδείξεις για τον τύπο του hash· συγκρίνετε το αποτέλεσμα με τη [διαδικασία αναγνώρισης και cracking hashes](../../crypto/hashes/#password-hashing-and-cracking) πριν επιλέξετε λειτουργία cracking.<sup>[[12]](#references)</sup>
+Χρησιμοποιήστε το `grep -E` για εκτεταμένες κανονικές εκφράσεις, όπως τους ποσοδείκτες `{n}`, και το `grep -P` για τις αναζητήσεις MD5 προς τα πίσω. Διατηρήστε σε εισαγωγικά τα σύμβολα δολαρίου του κελύφους κατά την εξαγωγή κατακερματισμών κωδικών πρόσβασης.<sup>[[4]](#references)</sup> Αυτές οι εκφράσεις εντοπίζουν **πιθανά αποτελέσματα**, όχι αποδείξεις για τον τύπο κατακερματισμού· συγκρίνετε το αποτέλεσμα με τη [διαδικασία αναγνώρισης και παραβίασης κατακερματισμών](../../crypto/hashes/#password-hashing-and-cracking) πριν επιλέξετε λειτουργία παραβίασης.<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## Find
+## <span class="translation-source-anchor" id="find"></span>Εύρεση
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Βοήθεια αναζήτησης Nmap
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Βοήθεια αναζήτησης Nmap
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## Τηλεμετρία eBPF και εντοπισμός Rootkit
-
-Η έρευνα για Rootkit έχει τεκμηριώσει τόσο εμφυτεύματα βασισμένα σε eBPF, όπως το TripleCross, όσο και backdoors βασισμένα σε BPF, όπως παραλλαγές του BPFDoor. Αντιμετωπίστε μη αναμενόμενα προγράμματα BPF, προσαρτήσεις ή maps ως ενδείξεις προς διερεύνηση και όχι ως απόδειξη παραβίασης.<sup>[[3]](#references)[[4]](#references)</sup> Καταγράψτε τη βασική κατάσταση των εξουσιοδοτημένων συστημάτων με τα `bpftool` ή `eBPFmon`: το `bpftool` μπορεί να απαριθμήσει προγράμματα και maps, να εξαγάγει τις εντολές προγραμμάτων και να αναζητήσει τις υποστηριζόμενες δυνατότητες, ενώ το eBPFmon παρουσιάζει αυτές τις πληροφορίες σε ένα TUI.<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
-
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-Συσχέτισε την έξοδο του `bpftool` με τις αναμενόμενες προσαρτήσεις NIC/cgroup· ένα ξαφνικό πρόγραμμα `xdp` ή `kprobe` που ανήκει σε μη εγκεκριμένο PID αποτελεί ένδειξη προς διερεύνηση, όχι αδιάσειστη απόδειξη για injected payload.<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Διαλογή περιστατικών Journald
-
-Το `journalctl` διαβάζει δομημένες εγγραφές από το `systemd-journald` και υποστηρίζει φιλτράρισμα βάσει εκκίνησης, προτεραιότητας, μονάδας, UID και σχετικού χρόνου. Συνδύασε αυτά τα φίλτρα με έξοδο JSON όταν χρειάζεται να διατηρήσεις ή να συγκρίνεις αποδεικτικά στοιχεία· το φιλτράρισμα από μόνο του δεν αποδεικνύει ότι τα logs δεν έχουν παραποιηθεί.<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-Προσθέστε `--grep 'Invalid user' --case-sensitive` ή `-k` (μόνο μηνύματα kernel) όταν χρειάζεστε πιο αυστηρά φίλτρα και θυμηθείτε ότι οι επιλογείς `_PID`, `_SYSTEMD_UNIT`, `_HOSTNAME` και `_TRANSPORT` μπορούν να συνδυαστούν για στοχευμένες αναζητήσεις.<sup>[[7]](#references)</sup>
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [eBPFmon: Ένα νέο εργαλείο για την εξερεύνηση και την αλληλεπίδραση με εφαρμογές eBPF](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [Πώς να χρησιμοποιήσετε την εντολή journalctl για να προβάλετε τα αρχεία καταγραφής Linux](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs: BPFdoor σε τηλεπικοινωνιακά δίκτυα](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [Τεκμηρίωση BPF — Τεκμηρίωση του Linux Kernel](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [Εντολή x του 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Παραδείγματα hash του Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — Σελίδα εγχειριδίου Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
+- [1] [lsof(8) — εγχειρίδιο Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [Εντολή x του 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — εγχειρίδιο Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — εγχειρίδιο Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Παραδείγματα κατακερματισμών Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — εγχειρίδιο Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

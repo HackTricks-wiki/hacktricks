@@ -16,6 +16,8 @@
 | Αρχεία καταγραφής Zeek | [Ανάλυση αρχείων καταγραφής συνδέσεων και DNS του Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Στοιχεία από το σύστημα αρχείων, τις εφαρμογές ή το μητρώο των Windows | [Κατάλογος τεκμηρίων των Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Αρχεία καταγραφής συμβάντων των Windows (EVTX) | [Θέσεις αρχείων καταγραφής, προγράμματα προβολής και ανάλυση συμβάντων](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Αρχεία καταγραφής συστήματος/ελέγχου ταυτότητας και ιστορικά Linux | [Αρχεία καταγραφής Linux και τεχνουργήματα ιστορικού](linux-log-analysis.md#system-and-authentication-log-files) |
+| Ημερολόγια systemd ή αρχεία ελέγχου του Linux | [Διατήρηση ημερολογίου, επιθεώρηση εκτός σύνδεσης και φιλτράρισμα](linux-log-analysis.md#systemd-journal-triage-journalctl)· [απόδοση συμβάντων στο auditd και αναζητήσεις με κλειδιά](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Αλλαγές αρχείων ή απόκλιση από τη γραμμή βάσης | [Παρακολούθηση ακεραιότητας αρχείων (FIM) και σύγκριση με τη γραμμή βάσης](file-integrity-monitoring.md#baseline) |
 | Ανακτημένο τεχνούργημα εφαρμογής ή μορφότυπου αρχείου | [Εξέταση ειδική για λογισμικό και τύπο αρχείου](specific-software-file-type-tricks/README.md) |
 

@@ -100,6 +100,7 @@
   - [Ψηφιακή εγκληματολογική ανάλυση αντιγράφων ασφαλείας iOS](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Ψηφιακή εγκληματολογική ανάλυση Android](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Ψηφιακή εγκληματολογική ανάλυση Linux](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Ανάλυση αρχείων καταγραφής Linux (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Ανάλυση κακόβουλου λογισμικού](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Μετα-εκμετάλλευση κακόβουλου λογισμικού Android](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Ανάλυση αποτυπώματος μνήμης](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)
