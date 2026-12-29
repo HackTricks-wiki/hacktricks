@@ -109,7 +109,6 @@
     - [Narzędzia do odzyskiwania plików i danych na podstawie sygnatur](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Inspekcja plików PCAP](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [Analiza plików PCAP z DNSCat](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Ściągawka dotycząca Suricata i iptables](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [Naciśnięcia klawiszy przez USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Analiza plików PCAP z Wi-Fi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Sztuczki z Wiresharkiem](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - Informacje o sieci (dawniej „Informacje o sieci”)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - Przechwytywanie ruchu, zapora sieciowa i analiza ruchu wychodzącego](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Zapora sieciowa Iptables i Suricata IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - Analiza sieci lokalnej i gniazd](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - Wstrzykiwanie poleceń przez gniazdo](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - Informacje o oprogramowaniu (wcześniej „Informacje o oprogramowaniu”)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
