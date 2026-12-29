@@ -120,6 +120,8 @@ oinkmaster -C /etc/oinkmaster.conf -o /etc/suricata/rules
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+Za podešavanje interfejsa uživo, konfiguraciju ugrađenog IPS-a i sintaksu potpisa pogledajte [Instalacija i pravila za Suricatu](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata). Postupak za rad sa PCAP datotekama van mreže naveden iznad ostaje ovde.
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) обрађује HTTP токове из PCAP датотека, по избору декомпресује gzip токове, скенира издвојене датотеке помоћу YARA алата, уписује резултате у `report.txt` и може да сачува подударне датотеке у директоријум.<sup>[[14]](#references)</sup>

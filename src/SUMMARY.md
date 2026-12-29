@@ -109,7 +109,6 @@
     - [Alati za izdvajanje i oporavak datoteka/podataka](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Pregledanje PCAP datoteka](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [Analiza DNSCat PCAP datoteka](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Podsetnik za Suricata i Iptables](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [Pritisci na tastere preko USB-a](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Analiza Wi-Fi PCAP datoteka](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Trikovi za Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - Informacije o mreži (ranije „Informacije o mreži“)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - Snimanje saobraćaja, zaštitni zid i analiza izlaznog saobraćaja](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Iptables zaštitni zid i Suricata IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - Analiza lokalne mreže i utičnica](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - Ubacivanje komandi preko soketa](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - Informacije o softveru (ranije „Informacije o softveru”)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
