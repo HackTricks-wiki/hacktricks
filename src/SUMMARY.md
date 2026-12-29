@@ -109,7 +109,6 @@
     - [Lêer-/datakarving- en herstelhulpmiddels](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Pcap-inspeksie](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [DNSCat-pcap-analise](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Suricata- en Iptables-naslaanblad](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [USB-toetsaanslae](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [WiFi-pcap-analise](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark-truuks](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - Netwerkinligting (voorheen “Netwerkinligting”)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - Verkeersvaslegging, brandmuur en triage van uitgaande verkeer](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Iptables-brandmuur en Suricata-IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - Triage van plaaslike netwerke en sokke](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - Sokket-opdraginspuiting](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - Sagteware-inligting (voorheen “Sagteware-inligting”)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->

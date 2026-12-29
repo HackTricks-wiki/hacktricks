@@ -120,6 +120,8 @@ Suricata se `-r`-opsie speel ’n PCAP in vanlynmodus af; in hierdie voorbeeld s
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+Vir opstelling van die lewendige koppelvlak, inline IPS-konfigurasie en handtekeningsintaksis, sien [Suricata-installasie en -reëls](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata). Die bogenoemde vanlyn PCAP-werkvloei bly hier.
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) verwerk HTTP-strome uit PCAP-lêers, dekomprimeer opsioneel gzip-strome, skandeer onttrekte lêers met YARA, skryf `report.txt` en kan ooreenstemmende lêers in ’n gids stoor.<sup>[[14]](#references)</sup>
