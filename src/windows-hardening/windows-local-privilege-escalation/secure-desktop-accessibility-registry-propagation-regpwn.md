@@ -1,81 +1,91 @@
-# Secure Desktop Accessibility Registry Propagation LPE (RegPwn)
+# <span class="translation-source-anchor" id="secure-desktop-accessibility-registry-propagation-lpe-regpwn"></span>LPE preko propagacije registra pristupačnosti na bezbednoj radnoj površini (RegPwn)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Pregled
+## <span class="translation-source-anchor" id="overview"></span>Pregled
 
-Windows Accessibility funkcije čuvaju korisničku konfiguraciju u HKCU i propagiraju je na HKLM lokacije po sesijama. Tokom prelaska na **Secure Desktop** (zaključani ekran ili UAC prompt), **SYSTEM** komponente ponovo kopiraju ove vrednosti. Ako korisnik može da upisuje u **per-session HKLM ključ**, on postaje privilegovana tačka za upis koja može biti preusmerena pomoću **registry symbolic links**, što omogućava **arbitrary SYSTEM registry write**.<sup>[[1]](#references)</sup>
+Ova stranica opisuje **ponašanje pre ispravke**: MDSec je izvestio da je RegPwn ispravljen u **martovskim ažuriranjima za Patch Tuesday 2026.**<sup>[[1]](#references)</sup>
 
-RegPwn tehnika zloupotrebljava ovaj lanac propagacije pomoću malog race prozora koji se stabilizuje putem **opportunistic lock (oplock)** mehanizma nad datotekom koju koristi `osk.exe`.<sup>[[1]](#references)</sup>
+Funkcije pristupačnosti operativnog sistema Windows čuvaju korisničku konfiguraciju u HKCU i prenose je na HKLM lokacije specifične za sesiju. Tokom prelaska na **bezbednu radnu površinu** (zaključani ekran ili UAC upit), komponente **SYSTEM** ponovo kopiraju ove vrednosti. Ako korisnik može da upisuje u **HKLM ključ specifičan za sesiju**, on postaje tačka za privilegovano upisivanje koja se može preusmeriti pomoću **sistemskih veza registra**, čime se omogućava **proizvoljno upisivanje u registar kao SYSTEM**.<sup>[[1]](#references)</sup>
 
-## Lanac propagacije registra (Accessibility -> Secure Desktop)
+Tehnika RegPwn zloupotrebljava taj lanac propagacije pomoću kratkog prozora trke koji se stabilizuje preko **oportunističke brave (oplock)** na datoteci koju koristi `osk.exe`.<sup>[[1]](#references)</sup>
 
-Primer funkcije: **On-Screen Keyboard** (`osk`). Relevantne lokacije su:
+## <span class="translation-source-anchor" id="registry-propagation-chain-accessibility---secure-desktop"></span>Lanac propagacije registra (pristupačnost -> bezbedna radna površina)
 
-- **Lista funkcija na nivou sistema**:
+Primer funkcije: **tastatura na ekranu** (`osk`). Relevantne lokacije su:
+
+- **Lista funkcija za ceo sistem**:
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
-- **Konfiguracija po korisniku (user-writable)**:
+- **Konfiguracija po korisniku (korisnik može da je menja)**:
   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
-- **HKLM konfiguracija po sesiji (kreira je `winlogon.exe`, user-writable)**:
+- **HKLM konfiguracija po sesiji (kreira je `winlogon.exe`, korisnik može da je menja)**:
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- **Secure desktop/default user hive (SYSTEM context)**:
+- **Profilna košnica LocalSystem (kontekst SYSTEM)**:
   - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
-Propagacija tokom prelaska na secure desktop (pojednostavljeno):
+`HKU\.DEFAULT` je **profilna košnica LocalSystem**, a ne predložak podrazumevanog profila koji se koristi za kreiranje novih korisničkih profila (`C:\Users\Default\NTUSER.DAT`).<sup>[[3]](#references)[[4]](#references)</sup>
+
+Propagacija tokom prelaska na bezbednu radnu površinu (pojednostavljeno):
 
 1. **Korisnički `atbroker.exe`** kopira `HKCU\...\ATConfig\osk` u `HKLM\...\Session<session id>\ATConfig\osk`.
-2. **SYSTEM `atbroker.exe`** kopira `HKLM\...\Session<session id>\ATConfig\osk` u `HKU\.DEFAULT\...\ATConfig\osk`.
-3. **SYSTEM `osk.exe`** kopira `HKU\.DEFAULT\...\ATConfig\osk` nazad u `HKLM\...\Session<session id>\ATConfig\osk`.
+2. **`atbroker.exe` u kontekstu SYSTEM** kopira `HKLM\...\Session<session id>\ATConfig\osk` u `HKU\.DEFAULT\...\ATConfig\osk`.
+3. **`osk.exe` u kontekstu SYSTEM** kopira `HKU\.DEFAULT\...\ATConfig\osk` nazad u `HKLM\...\Session<session id>\ATConfig\osk`.
 
-Ako korisnik može da upisuje u HKLM podstablo sesije, koraci 2/3 omogućavaju SYSTEM upis preko lokacije koju korisnik može da zameni.<sup>[[1]](#references)</sup>
+Ako korisnik može da upisuje u podstablo HKLM-a za sesiju, koraci 2/3 omogućavaju SYSTEM-u da upisuje na lokaciju koju korisnik može da zameni.<sup>[[1]](#references)</sup>
 
-## Primitive: Arbitrary SYSTEM Registry Write putem Registry Links
+## <span class="translation-source-anchor" id="primitive-arbitrary-system-registry-write-via-registry-links"></span>Primitiv: proizvoljno upisivanje u registar kao SYSTEM putem veza registra
 
-Zamenite per-session ključ u koji korisnik može da upisuje pomoću **registry symbolic link**-a koji pokazuje na odredište koje odabere attacker. Kada se izvrši SYSTEM kopiranje, ono prati link i upisuje vrednosti pod kontrolom attackera u proizvoljni ciljni ključ.
+Zamenite ključ specifičan za sesiju, u koji korisnik može da upisuje, **simboličkom vezom registra** koja pokazuje na odredište po izboru napadača. Kada SYSTEM izvrši kopiranje, prati vezu i upisuje vrednosti pod kontrolom napadača u proizvoljni ciljni ključ.
 
-Ključna ideja:
+Кључна идеја:
 
-- Cilj upisa žrtve (user-writable):
+- Cilj upisivanja žrtve (korisnik može da upisuje):
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- Attacker zamenjuje taj ključ pomoću **registry link**-a koji pokazuje na bilo koji drugi ključ.
-- SYSTEM izvršava kopiranje i upisuje u ključ koji je odabrao attacker, sa SYSTEM permissions.
+- Napadač zamenjuje taj ključ **vezom registra** ka bilo kom drugom ključu.
+- SYSTEM obavlja kopiranje i upisuje u ključ koji je izabrao napadač, sa SYSTEM dozvolama.
 
-Ovo omogućava **arbitrary SYSTEM registry write** primitive.<sup>[[1]](#references)</sup>
+Time se dobija mogućnost **proizvoljnog upisa u SYSTEM registar** .<sup>[[1]](#references)</sup>
 
-## Dobijanje race prozora pomoću Oplocks
+## <span class="translation-source-anchor" id="winning-the-race-window-with-oplocks"></span>Dobijanje trke u vremenskom prozoru pomoću oplock mehanizma
 
-Postoji kratak timing prozor između pokretanja **SYSTEM `osk.exe`** i upisa u per-session ključ. Da bi exploit bio pouzdan, postavlja **oplock** nad:
+Postoji kratak vremenski prozor između pokretanja procesa **SYSTEM `osk.exe`** i upisa ključa za sesiju. Da bi eksploatacija bila pouzdana, napadač postavlja **oplock** na:
+
 ```
 C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml
 ```
-Kada se oplock aktivira, napadač zamenjuje HKLM ključ po sesiji registry linkom, omogućava da se upis SYSTEM-a izvrši, a zatim uklanja link.<sup>[[1]](#references)</sup>
 
-## Primer toka eksploatacije (visok nivo)
+Kada se oplock aktivira, napadač zamenjuje HKLM ključ za sesiju vezom registra, dopušta da se upis koji obavlja SYSTEM izvrši, a zatim uklanja vezu.<sup>[[1]](#references)</sup>
 
-1. Preuzmite trenutni **ID sesije** iz access tokena.
-2. Pokrenite skrivenu instancu `osk.exe` i kratko sačekajte (kako biste osigurali da se oplock aktivira).
-3. Upišite vrednosti pod kontrolom napadača u:
+## <span class="translation-source-anchor" id="example-exploitation-flow-high-level"></span>Primer toka eksploatacije (na visokom nivou)
+
+1. Preuzmi trenutni **ID sesije** iz pristupnog tokena.
+2. Pokreni skrivenu instancu procesa `osk.exe` i kratko sačekaj (da bi se osiguralo aktiviranje oplock mehanizma).
+3. Upiši vrednosti pod kontrolom napadača u:
    - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
-4. Postavite **oplock** na `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
-5. Aktivirajte **Secure Desktop** (`LockWorkstation()`), čime se pokreću SYSTEM `atbroker.exe` / `osk.exe`.
-6. Kada se oplock aktivira, zamenite `HKLM\...\Session<session id>\ATConfig\osk` **registry linkom** ka proizvoljnoj meti.
-7. Kratko sačekajte da se SYSTEM kopiranje završi, a zatim uklonite link.<sup>[[1]](#references)</sup>
+4. Postavi **oplock** na `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
+5. Pokreni **bezbednu radnu površinu** (`LockWorkstation()`), čime se pokreće SYSTEM `atbroker.exe` / `osk.exe`.
+6. Kada se oplock aktivira, zameni `HKLM\...\Session<session id>\ATConfig\osk` **vezom registra** ka proizvoljnom cilju.
+7. Kratko sačekaj da se SYSTEM kopiranje dovrši, a zatim ukloni vezu.<sup>[[1]](#references)</sup>
 
-## Pretvaranje primitive u SYSTEM izvršavanje
+## <span class="translation-source-anchor" id="converting-the-primitive-to-system-execution"></span>Pretvaranje mogućnosti u SYSTEM izvršavanje koda
 
-Jedan jednostavan lanac je prepisivanje vrednosti **service configuration** (npr. `ImagePath`), a zatim pokretanje servisa. RegPwn PoC prepisuje `ImagePath` servisa **`msiserver`** i aktivira ga instanciranjem **MSI COM object**-a, što dovodi do izvršavanja koda kao **SYSTEM**.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
+Jedan jednostavan lanac je prepisivanje vrednosti **konfiguracije usluge** (npr. `ImagePath`), a zatim pokretanje usluge. RegPwn PoC prepisuje `ImagePath` usluge **`msiserver`** i pokreće je instanciranjem **MSI COM objekta**, čime se postiže izvršavanje koda sa **SYSTEM** privilegijama.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
 
-## Povezano
+## <span class="translation-source-anchor" id="related"></span>Повезано
 
-Za druga ponašanja Secure Desktop / UIAccess pogledajte:
+Više informacija o smernicama koje kontrolišu UAC upite za podizanje privilegija potražite u članku [UAC - Kontrola korisničkog naloga](../authentication-credentials-uac-and-efs/uac-user-account-control.md#uac).
+
+Više informacija o drugim ponašanjima funkcija Secure Desktop / UIAccess potražite u:
 
 {{#ref}}
 uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [RegPwn PoC](https://github.com/mdsecactivebreach/RegPwn)
+- [3] [Korisnik .Default nije podrazumevani korisnik - The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20070302-00/?p=27783)
+- [4] [Prilagođavanje podrazumevanog korisničkog profila pomoću opcije CopyProfile - Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/customize-the-default-user-profile-by-using-copyprofile?view=windows-11)
 
 {{#include ../../banners/hacktricks-training.md}}
