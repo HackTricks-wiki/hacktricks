@@ -120,6 +120,8 @@ Suricata 的 `-r` 选项可在离线模式下重放 PCAP；在此示例中，`-k
 suricata -r packets.pcap -c /etc/suricata/suricata.yaml -k none -v -l log
 ```
 
+有关实时接口设置、内联 IPS 配置和签名语法，请参阅[Suricata 安装与规则](../../../linux-hardening/network-information/iptables-and-suricata.md#suricata)。上面的离线 PCAP 工作流仍保留在此处。
+
 ### YaraPcap
 
 [**YaraPCAP**](https://github.com/kevthehermit/YaraPcap) 可处理 PCAP 文件中的 HTTP 流，可选地解压 gzip 流，使用 YARA 扫描提取的文件，将结果写入 `report.txt`，并可将匹配的文件保存到目录中。<sup>[[14]](#references)</sup>

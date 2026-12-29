@@ -109,7 +109,6 @@
     - [文件/数据雕刻与恢复工具](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [PCAP 检查](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [DNSCat PCAP 分析](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Suricata 与 Iptables 速查表](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [USB 击键记录](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Wi-Fi PCAP 分析](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Wireshark 技巧](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux - SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux - 网络信息（原名“网络信息”）](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux - 流量捕获、防火墙与出口流量排查](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Iptables 防火墙和 Suricata IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux - 本地网络与套接字排查](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - 套接字命令注入](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - 软件信息（原名“软件信息”）](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
