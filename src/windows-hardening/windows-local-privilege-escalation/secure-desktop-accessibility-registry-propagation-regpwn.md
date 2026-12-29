@@ -4,6 +4,8 @@
 
 ## Overview
 
+This page describes **pre-fix behavior**: MDSec reported that RegPwn was fixed in the **March 2026 Patch Tuesday updates**.<sup>[[1]](#references)</sup>
+
 Windows Accessibility features persist user configuration under HKCU and propagate it into per-session HKLM locations. During a **Secure Desktop** transition (lock screen or UAC prompt), **SYSTEM** components re-copy these values. If the **per-session HKLM key is writable by the user**, it becomes a privileged write choke point that can be redirected with **registry symbolic links**, yielding an **arbitrary SYSTEM registry write**.<sup>[[1]](#references)</sup>
 
 The RegPwn technique abuses that propagation chain with a small race window stabilized via an **opportunistic lock (oplock)** on a file used by `osk.exe`.<sup>[[1]](#references)</sup>
@@ -18,8 +20,10 @@ Example feature: **On-Screen Keyboard** (`osk`). The relevant locations are:
   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **Per-session HKLM config (created by `winlogon.exe`, user-writable)**:
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- **Secure desktop/default user hive (SYSTEM context)**:
+- **LocalSystem profile hive (SYSTEM context)**:
   - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+
+`HKU\.DEFAULT` is the **LocalSystem profile hive**, not the default profile template used to create new user profiles (`C:\Users\Default\NTUSER.DAT`).<sup>[[3]](#references)[[4]](#references)</sup>
 
 Propagation during a secure desktop transition (simplified):
 
@@ -69,6 +73,8 @@ One straightforward chain is to overwrite a **service configuration** value (e.g
 
 ## Related
 
+For the policies controlling UAC elevation prompts, see [UAC - User Account Control](../authentication-credentials-uac-and-efs/uac-user-account-control.md#uac).
+
 For other Secure Desktop / UIAccess behaviors, see:
 
 {{#ref}}
@@ -79,5 +85,7 @@ uiaccess-admin-protection-bypass.md
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [RegPwn PoC](https://github.com/mdsecactivebreach/RegPwn)
+- [3] [The .Default user is not the default user - The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20070302-00/?p=27783)
+- [4] [Customize the default user profile by using CopyProfile - Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/customize-the-default-user-profile-by-using-copyprofile?view=windows-11)
 
 {{#include ../../banners/hacktricks-training.md}}
