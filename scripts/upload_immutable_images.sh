@@ -11,25 +11,33 @@ prefix="${2#/}"
 prefix="${prefix%/}"
 cache_control="public,max-age=31536000,immutable"
 
-for image in \
-  hacktricks-summer-discount-2026-v1.webp \
-  hacktricks-black-friday-2026-v1.webp \
-  arte-badge-v1.webp \
-  grte-badge-v1.webp \
-  azrte-badge-v1.webp \
-  krte-badge-v1.webp \
-  lhe-badge-v1.webp \
-  lee-badge-v1.webp \
-  lee-sponsor-v1.webp \
-  azrte-sponsor-v1.webp \
-  grte-sponsor-v1.webp \
-  lhe-sponsor-v1.webp \
-  arte-sponsor-v1.webp; do
+images=(
+  hacktricks-summer-discount-2026-v1.webp
+  hacktricks-black-friday-2026-v1.webp
+  arte-badge-v1.webp
+  grte-badge-v1.webp
+  azrte-badge-v1.webp
+  krte-badge-v1.webp
+  lhe-badge-v1.webp
+  lee-badge-v1.webp
+  lee-sponsor-v1.webp
+  azrte-sponsor-v1.webp
+  grte-sponsor-v1.webp
+  lhe-sponsor-v1.webp
+  arte-sponsor-v1.webp
+)
+
+# Validate the complete local set before publishing any remote copies.
+for image in "${images[@]}"; do
   source_path="./book/images/${image}"
-  if [ ! -f "$source_path" ]; then
-    echo "Missing immutable image: $source_path" >&2
+  if [ ! -f "$source_path" ] || [ ! -s "$source_path" ]; then
+    echo "Missing or empty immutable image: $source_path" >&2
     exit 1
   fi
+done
+
+for image in "${images[@]}"; do
+  source_path="./book/images/${image}"
   local_etag="\"$(md5sum "$source_path" | cut -d' ' -f1)\""
   # Deep chapter banners can resolve to the root /images/ path.
   for key in "${prefix}/images/${image}" "images/${image}"; do
