@@ -109,7 +109,6 @@
     - [Інструменти для карвінгу та відновлення файлів і даних](generic-methodologies-and-resources/basic-forensic-methodology/partitions-file-systems-carving/file-data-carving-recovery-tools.md)
   - [Перегляд pcap-файлів](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md)
     - [Аналіз pcap-файлів DNSCat](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/dnscat-exfiltration.md)
-    - [Шпаргалка з Suricata та Iptables](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.md)
     - [Натискання клавіш через USB](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/usb-keystrokes.md)
     - [Аналіз pcap-файлів Wi-Fi](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wifi-pcap-analysis.md)
     - [Хитрощі з Wireshark](generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/wireshark-tricks.md)
@@ -216,6 +215,7 @@
   - [Linux — SELinux](linux-hardening/interesting-files-permissions/selinux.md)
 - [Linux — Відомості про мережу (раніше «Відомості про мережу»)](linux-hardening/network-information/README.md) <!-- Original navigation label: [Network Information]() -->
   - [Linux — Аналіз перехоплення трафіку, брандмауера та вихідних з’єднань](linux-hardening/network-information/traffic-capture-and-firewall-egress.md)
+  - [Брандмауер Iptables та Suricata IDS/IPS](linux-hardening/network-information/iptables-and-suricata.md)
   - [Linux — Аналіз локальної мережі та сокетів](linux-hardening/network-information/local-network-and-socket-triage.md)
   - [Linux - Ін’єкція команд через сокет](linux-hardening/network-information/socket-command-injection.md)
 - [Linux - Інформація про програмне забезпечення (раніше «Інформація про програмне забезпечення»)](linux-hardening/software-information/README.md) <!-- Original navigation label: [Software Information]() -->
