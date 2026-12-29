@@ -16,6 +16,8 @@ Skorzystaj z sekcji **Informatyka śledcza** w nawigacji książki albo wybierz 
 | Logi Zeek | [Analiza logów połączeń i DNS w Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Ślady w systemie plików Windows, aplikacjach lub rejestrze | [Katalog artefaktów systemu Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Dzienniki zdarzeń systemu Windows (EVTX) | [Lokalizacje dzienników, przeglądarki i analiza zdarzeń](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Dzienniki systemowe i uwierzytelniania oraz historia systemu Linux | [Pliki dzienników i artefakty historii systemu Linux](linux-log-analysis.md#system-and-authentication-log-files) |
+| Dzienniki systemd lub rejestry audytu systemu Linux | [Zachowywanie dziennika, inspekcja w trybie offline i filtrowanie](linux-log-analysis.md#systemd-journal-triage-journalctl); [przypisywanie zdarzeń przez auditd i wyszukiwanie według kluczy](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Zmiany plików lub odchylenia od stanu bazowego | [Monitorowanie integralności plików (FIM) i porównywanie ze stanem bazowym](file-integrity-monitoring.md#baseline) |
 | Odzyskany artefakt aplikacji lub formatu pliku | [Analiza specyficzna dla oprogramowania i typu pliku](specific-software-file-type-tricks/README.md) |
 

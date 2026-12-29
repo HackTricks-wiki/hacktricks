@@ -100,6 +100,7 @@
   - [Informatyka śledcza kopii zapasowych iOS](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Informatyka śledcza w systemie Android](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Informatyka śledcza w systemie Linux](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Analiza logów systemu Linux (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Analiza złośliwego oprogramowania](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Działania po eksploatacji złośliwego oprogramowania na Androidzie](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Analiza zrzutów pamięci](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)
