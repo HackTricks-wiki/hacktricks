@@ -585,6 +585,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/msi-wrapper.md": "3ed0807429627f429b9b482da30f4364dedda469",
     "src/windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md": "b81ed89db158ff49dcfe3ebbc1c2cff6b1e12865",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "96d712842f3f1b5d2944cf2cb1c1fac846ecd331",
+    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "29f1e3426bf1be3b8c22250ef696844ab0cdb8d0",
     "src/windows-hardening/windows-local-privilege-escalation/semanagevolume-perform-volume-maintenance-tasks.md": "2dbf5db6f21658e18e09843e2ae1b80437fe416a",
     "src/windows-hardening/windows-local-privilege-escalation/windows-kernel-rootkits-and-dkom.md": "e4be6ce9b174ec3f37939f46a3f808cc9af7445e"
   },
@@ -1736,7 +1737,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "3e6626abdf621276285e3e6a27cbb4ff99b5bc9e",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md": "fc549a4a4e0879833962bb43ba6dc064352147a3",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
-    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
+    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "8e425650e1b4b04bc5e5491485ac7cf6e222fe0f",
     "src/windows-hardening/windows-local-privilege-escalation/sedebug-+-seimpersonate-copy-token.md": "c37d76199cceee169d4ccb161e90edfb37aa5747",
     "src/windows-hardening/windows-local-privilege-escalation/seimpersonate-from-high-to-system.md": "39449c341f5b67f6597df783f3e46e240e3306f6",
     "src/windows-hardening/windows-local-privilege-escalation/semanagevolume-perform-volume-maintenance-tasks.md": "ffc9c06465c4cd926b4c0c9faf2e5c878aee3660",

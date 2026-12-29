@@ -4,6 +4,8 @@
 
 ## <span class="translation-source-anchor" id="overview"></span>Panoramica
 
+Questa pagina descrive il **comportamento precedente alla correzione**: MDSec ha segnalato che RegPwn è stato corretto negli **aggiornamenti del Patch Tuesday di marzo 2026**.<sup>[[1]](#references)</sup>
+
 Le funzionalità di Accessibilità di Windows memorizzano la configurazione dell’utente in HKCU e la propagano in posizioni HKLM specifiche della sessione. Durante una transizione al **desktop protetto** (schermata di blocco o richiesta UAC), i componenti **SYSTEM** ricopiano questi valori. Se la **chiave HKLM specifica della sessione è scrivibile dall’utente**, diventa un punto di scrittura privilegiato che può essere reindirizzato tramite **collegamenti simbolici del Registro di sistema**, consentendo una **scrittura arbitraria nel Registro di sistema come SYSTEM**.<sup>[[1]](#references)</sup>
 
 La tecnica RegPwn sfrutta questa catena di propagazione con una breve finestra di competizione, stabilizzata mediante un **blocco opportunistico (oplock)** su un file utilizzato da `osk.exe`.<sup>[[1]](#references)</sup>
@@ -18,8 +20,10 @@ Funzionalità di esempio: **Tastiera su schermo** (`osk`). Le posizioni rilevant
   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **Configurazione HKLM per sessione (creata da `winlogon.exe`, scrivibile dall’utente)**:
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- **Desktop protetto/hive utente predefinito (contesto SYSTEM)**:
+- **Hive del profilo LocalSystem (contesto SYSTEM)**:
   - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+
+`HKU\.DEFAULT` è l'**hive del profilo LocalSystem**, non il modello del profilo predefinito usato per creare nuovi profili utente (`C:\Users\Default\NTUSER.DAT`).<sup>[[3]](#references)[[4]](#references)</sup>
 
 Propagazione durante una transizione al desktop protetto (semplificata):
 
@@ -69,6 +73,8 @@ Una catena semplice consiste nel sovrascrivere un valore di **configurazione del
 
 ## <span class="translation-source-anchor" id="related"></span>Correlati
 
+Per i criteri che controllano le richieste di elevazione UAC, vedere [UAC - Controllo dell'account utente](../authentication-credentials-uac-and-efs/uac-user-account-control.md#uac).
+
 Per altri comportamenti del Desktop protetto / UIAccess, vedere:
 
 {{#ref}}
@@ -79,5 +85,7 @@ uiaccess-admin-protection-bypass.md
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [PoC RegPwn](https://github.com/mdsecactivebreach/RegPwn)
+- [3] [L'utente .Default non è l'utente predefinito - The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20070302-00/?p=27783)
+- [4] [Personalizzare il profilo utente predefinito usando CopyProfile - Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/customize-the-default-user-profile-by-using-copyprofile?view=windows-11)
 
 {{#include ../../banners/hacktricks-training.md}}
