@@ -4,6 +4,8 @@
 
 ## <span class="translation-source-anchor" id="overview"></span>Επισκόπηση
 
+Αυτή η σελίδα περιγράφει τη **συμπεριφορά πριν από τη διόρθωση**: η MDSec ανέφερε ότι το RegPwn διορθώθηκε στις **ενημερώσεις της Τρίτης ενημερώσεων ασφαλείας του Μαρτίου 2026**.<sup>[[1]](#references)</sup>
+
 Οι δυνατότητες προσβασιμότητας των Windows αποθηκεύουν τη διαμόρφωση χρήστη στο HKCU και τη μεταφέρουν σε θέσεις HKLM ανά περίοδο λειτουργίας. Κατά τη μετάβαση στην **Ασφαλή επιφάνεια εργασίας** (οθόνη κλειδώματος ή προτροπή UAC), τα στοιχεία **SYSTEM** αντιγράφουν ξανά αυτές τις τιμές. Αν το **κλειδί HKLM ανά περίοδο λειτουργίας είναι εγγράψιμο από τον χρήστη**, γίνεται ένα προνομιακό σημείο εγγραφής που μπορεί να ανακατευθυνθεί με **συμβολικούς συνδέσμους μητρώου**, επιτρέποντας **αυθαίρετη εγγραφή στο μητρώο ως SYSTEM**.<sup>[[1]](#references)</sup>
 
 Η τεχνική RegPwn εκμεταλλεύεται αυτήν την αλυσίδα διάδοσης με ένα μικρό χρονικό παράθυρο αγώνα, το οποίο σταθεροποιείται μέσω ενός **opportunistic lock (oplock)** σε ένα αρχείο που χρησιμοποιείται από το `osk.exe`.<sup>[[1]](#references)</sup>
@@ -18,8 +20,10 @@
   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 - **Διαμόρφωση HKLM ανά περίοδο λειτουργίας (δημιουργείται από το `winlogon.exe`, εγγράψιμη από τον χρήστη)**:
   - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- **Κυψέλη μητρώου ασφαλούς επιφάνειας εργασίας/προεπιλεγμένου χρήστη (πλαίσιο SYSTEM)**:
+- **Κυψέλη προφίλ LocalSystem (πλαίσιο SYSTEM)**:
   - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+
+Το `HKU\.DEFAULT` είναι η **κυψέλη προφίλ LocalSystem**, όχι το πρότυπο προεπιλεγμένου προφίλ που χρησιμοποιείται για τη δημιουργία νέων προφίλ χρηστών (`C:\Users\Default\NTUSER.DAT`).<sup>[[3]](#references)[[4]](#references)</sup>
 
 Διάδοση κατά τη μετάβαση σε ασφαλή επιφάνεια εργασίας (απλοποιημένα):
 
@@ -69,6 +73,8 @@ C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml
 
 ## <span class="translation-source-anchor" id="related"></span>Σχετικά
 
+Για τις πολιτικές που ελέγχουν τα μηνύματα προτροπής ανύψωσης UAC, ανατρέξτε στο [UAC - Έλεγχος λογαριασμού χρήστη](../authentication-credentials-uac-and-efs/uac-user-account-control.md#uac).
+
 Για άλλες συμπεριφορές της Ασφαλούς επιφάνειας εργασίας / του UIAccess, δείτε:
 
 {{#ref}}
@@ -79,5 +85,7 @@ uiaccess-admin-protection-bypass.md
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [2] [PoC του RegPwn](https://github.com/mdsecactivebreach/RegPwn)
+- [3] [Ο χρήστης .Default δεν είναι ο προεπιλεγμένος χρήστης - The Old New Thing](https://devblogs.microsoft.com/oldnewthing/20070302-00/?p=27783)
+- [4] [Προσαρμογή του προεπιλεγμένου προφίλ χρήστη με χρήση του CopyProfile - Microsoft Learn](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/customize-the-default-user-profile-by-using-copyprofile?view=windows-11)
 
 {{#include ../../banners/hacktricks-training.md}}

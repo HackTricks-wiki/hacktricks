@@ -215,7 +215,8 @@
     "src/windows-hardening/windows-local-privilege-escalation/README.md": "9775adae24054cd82e0bda0e55e9c5456d4b200e",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/README.md": "d4e75a609eb4ed92604244eb12f3852f42777e03",
     "src/windows-hardening/windows-local-privilege-escalation/juicypotato.md": "e94ab36122f5ab13f90f34800cc96cd2895b62ab",
-    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "6a0dca8a1f07fefefdfa7abbd066a42c0b55ccce"
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "6a0dca8a1f07fefefdfa7abbd066a42c0b55ccce",
+    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "513927370965fec2c84df4b18348d404b838cc2f"
   },
   "sources": {
     "src/AI/AI-Assisted-Source-Review-and-Vulnerability-Validation.md": "f96907e61e0a2d9bf686b4a43e7e7c6e29f65fda",
@@ -984,7 +985,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md": "2aa045610adfb76bf618e89addb59db6bf5b93e3",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "3e6626abdf621276285e3e6a27cbb4ff99b5bc9e",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
-    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
+    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "8e425650e1b4b04bc5e5491485ac7cf6e222fe0f",
     "src/windows-hardening/windows-local-privilege-escalation/sedebug-+-seimpersonate-copy-token.md": "c37d76199cceee169d4ccb161e90edfb37aa5747",
     "src/windows-hardening/windows-local-privilege-escalation/seimpersonate-from-high-to-system.md": "39449c341f5b67f6597df783f3e46e240e3306f6",
     "src/windows-hardening/windows-local-privilege-escalation/service-triggers.md": "0001dcdc24a35a2acf5d81fa8bf64680072046f7",
