@@ -1,10 +1,17 @@
-# Các lệnh Linux hữu ích
+# <span class="translation-source-anchor" id="useful-linux-commands"></span>Các lệnh Linux hữu ích
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Bash phổ biến
+## <span class="translation-source-anchor" id="incident-triage"></span>Phân loại sự cố
 
-`lsof -i4` và `lsof -i6` chọn một họ IP.<sup>[[8]](#references)</sup> `7z x` giải nén một kho lưu trữ và giữ nguyên cấu trúc thư mục.<sup>[[9]](#references)</sup> `wc -c` đếm byte, không phải ký tự.<sup>[[13]](#references)</sup> Ví dụ về tài khoản sử dụng `passwd` theo cách tương tác: `useradd -p` yêu cầu một giá trị hash crypt được tính trước, không phải một lệnh shell, và làm lộ đối số này trong danh sách tiến trình.<sup>[[10]](#references)</sup>
+Để thu thập bằng chứng ứng phó sự cố thay vì thực hiện các tác vụ shell thông thường, hãy dùng:
+
+- [Đo từ xa eBPF và săn tìm rootkit bằng bpftool và eBPFmon](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md#ebpf-telemetry-and-rootkit-hunting).
+- [Lọc nhật ký Systemd, xuất JSON và quản lý kích thước nhật ký](../../generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md#filtering-json-export-and-journal-size).
+
+## <span class="translation-source-anchor" id="common-bash"></span>Bash thường dùng
+
+`lsof -i4` và `lsof -i6` chọn họ IP.<sup>[[1]](#references)</sup> `7z x` giải nén kho lưu trữ và giữ nguyên cấu trúc thư mục.<sup>[[2]](#references)</sup> `wc -c` đếm byte, không phải ký tự.<sup>[[6]](#references)</sup> Ví dụ về tài khoản dùng `passwd` theo cách tương tác: `useradd -p` cần một giá trị băm crypt được tính trước, không phải lệnh shell, và làm lộ đối số trong danh sách tiến trình.<sup>[[3]](#references)</sup>
 
 ```bash
 #Exfiltration using Base64
@@ -134,7 +141,7 @@ sudo chattr -i file.txt #Remove the bit so you can delete it
 7z l file.zip
 ```
 
-## Bash trên Windows
+## <span class="translation-source-anchor" id="bash-for-windows"></span>Bash trên Windows
 
 ```bash
 #Base64 for Windows
@@ -156,9 +163,9 @@ python pyinstaller.py --onefile exploit.py
 i686-mingw32msvc-gcc -o executable useradd.c
 ```
 
-## Các lệnh grep
+## <span class="translation-source-anchor" id="greps"></span>Grep
 
-Dùng `grep -E` cho biểu thức chính quy mở rộng, chẳng hạn bộ định lượng `{n}`, và `grep -P` cho các look-around MD5. Hãy đặt dấu đô la của shell trong dấu nháy khi trích xuất password hash.<sup>[[11]](#references)</sup> Các biểu thức này tìm **ứng viên**, chứ không chứng minh loại hash; hãy so sánh kết quả với [quy trình nhận diện và bẻ khóa hash](../../crypto/hashes/#password-hashing-and-cracking) trước khi chọn chế độ bẻ khóa.<sup>[[12]](#references)</sup>
+Dùng `grep -E` cho biểu thức chính quy mở rộng, chẳng hạn bộ định lượng `{n}`, và `grep -P` cho các phép kiểm tra nhìn trước/nhìn sau của MD5. Hãy đặt dấu đô la của shell trong dấu nháy khi trích xuất giá trị băm mật khẩu.<sup>[[4]](#references)</sup> Các biểu thức này tìm ra **ứng viên**, chứ không chứng minh được loại giá trị băm; hãy so sánh kết quả với [quy trình nhận diện và bẻ khóa giá trị băm](../../crypto/hashes/#password-hashing-and-cracking) trước khi chọn chế độ bẻ khóa.<sup>[[5]](#references)</sup>
 
 ```bash
 #Extract emails from file
@@ -234,7 +241,7 @@ grep -Po 'd{3}[s-_]?d{3}[s-_]?d{4}' *.txt > us-phones.txt
 egrep -a -o "\bISBN(?:-1[03])?:? (?=[0-9X]{10}$|(?=(?:[0-9]+[- ]){3})[- 0-9X]{13}$|97[89][0-9]{10}$|(?=(?:[0-9]+[- ]){4})[- 0-9]{17}$)(?:97[89][- ]?)?[0-9]{1,5}[- ]?[0-9]+[- ]?[0-9]+[- ]?[0-9X]\b" *.txt > isbn.txt
 ```
 
-## Find
+## <span class="translation-source-anchor" id="find"></span>Tìm
 
 ```bash
 # Find SUID set files.
@@ -265,7 +272,7 @@ find / -maxdepth 5 -type f -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /p
 find / -maxdepth 5 -type d -printf "%T@ %Tc | %p \n" 2>/dev/null | grep -v "| /proc" | grep -v "| /dev" | grep -v "| /run" | grep -v "| /var/log" | grep -v "| /boot"  | grep -v "| /sys/" | sort -n -r | less
 ```
 
-## Trợ giúp tìm kiếm Nmap
+## <span class="translation-source-anchor" id="nmap-search-help"></span>Trợ giúp tìm kiếm Nmap
 
 ```bash
 #Nmap scripts ((default or version) and smb))
@@ -314,62 +321,13 @@ iptables -P FORWARD ACCEPT
 iptables -P OUTPUT ACCEPT
 ```
 
-## eBPF Telemetry & Rootkit Hunting
-
-Nghiên cứu rootkit đã ghi nhận cả implant dựa trên eBPF như TripleCross và backdoor dựa trên BPF như các biến thể BPFDoor. Hãy xem các chương trình, attachment hoặc map BPF bất ngờ là manh mối cần điều tra, chứ không phải bằng chứng hệ thống đã bị xâm nhập.<sup>[[3]](#references)[[4]](#references)</sup> Thiết lập baseline cho các hệ thống được ủy quyền bằng `bpftool` hoặc `eBPFmon`: `bpftool` có thể liệt kê chương trình và map, dump lệnh của chương trình, cũng như truy vấn các tính năng được hỗ trợ; trong khi đó, eBPFmon hiển thị thông tin này trong TUI.<sup>[[1]](#references)[[5]](#references)[[6]](#references)</sup>
-
-```bash
-#Enumerate all eBPF programs, attach points, owning PIDs and map IDs
-sudo bpftool prog
-
-#Inspect suspicious bytecode + helper calls (replace 835 with the target program id)
-sudo bpftool prog dump xlated id 835 | less
-
-#List and dump program maps to reveal covert sockets/credentials (replace 104 accordingly)
-sudo bpftool map show id 104
-sudo bpftool map dump id 104 | hexdump -C
-
-#Verify kernel feature support before loading/patching custom probes
-sudo bpftool feature probe | less
-
-#TUI wrapper that tracks program/map diffs in real time (wraps bpftool perf/net output)
-sudo ebpfmon
-```
-
-Tương quan đầu ra của `bpftool` với các điểm gắn NIC/cgroup dự kiến; một chương trình `xdp` hoặc `kprobe` bất ngờ thuộc sở hữu của PID chưa được phê duyệt là manh mối cần điều tra, không phải bằng chứng kết luận về payload bị chèn.<sup>[[5]](#references)[[6]](#references)</sup>
-
-## Phân loại sự cố Journald
-
-`journalctl` đọc các mục có cấu trúc từ `systemd-journald` và hỗ trợ lọc theo lần khởi động, mức độ ưu tiên, unit, UID và thời gian tương đối. Kết hợp các bộ lọc này với đầu ra JSON khi cần bảo toàn hoặc so sánh bằng chứng; chỉ lọc thôi không chứng minh được rằng nhật ký chưa bị giả mạo.<sup>[[2]](#references)[[7]](#references)</sup>
-
-```bash
-journalctl --list-boots                                #Enumerate boot IDs with timestamps
-journalctl -b -1 -p err -o short-iso                   #Previous boot only, severity >= err
-journalctl -u nginx.service --since="2025-06-01 01:00" --until="2025-06-01 02:00"
-journalctl -u ssh.service -f | grep "Failed password"  #Live brute-force monitoring
-journalctl _UID=0 --output=json-pretty --since "1 hour ago"
-journalctl --disk-usage                               #Quickly show journal size
-sudo journalctl --vacuum-size=1G --vacuum-time=7days   #Trim only after taking evidence
-journalctl --no-pager --since="2025-06-01" --until="2025-06-10" > system_logs_2025-06-01_to_06-10.log
-```
-
-Thêm `--grep 'Invalid user' --case-sensitive` hoặc `-k` (chỉ thông báo kernel) khi cần bộ lọc chặt hơn, và hãy nhớ có thể kết hợp các selector `_PID`, `_SYSTEMD_UNIT`, `_HOSTNAME` và `_TRANSPORT` để truy tìm có mục tiêu.<sup>[[7]](#references)</sup>
-
-
-
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [eBPFmon: Công cụ mới để khám phá và tương tác với các ứng dụng eBPF](https://redcanary.com/blog/linux-security/ebpfmon/)
-- [2] [Cách sử dụng lệnh journalctl để xem log Linux](https://www.hostinger.com/tutorials/journalctl-command)
-- [3] [h3xduck/TripleCross](https://github.com/h3xduck/TripleCross)
-- [4] [Rapid7 Labs: BPFdoor trong các mạng viễn thông](https://www.rapid7.com/blog/post/tr-bpfdoor-telecom-networks-sleeper-cells-threat-research-report/)
-- [5] [Tài liệu BPF — Tài liệu Linux Kernel](https://docs.kernel.org/bpf/)
-- [6] [libbpf/bpftool](https://github.com/libbpf/bpftool)
-- [7] [journalctl(1) — Trang hướng dẫn sử dụng Linux](https://man7.org/linux/man-pages/man1/journalctl.1.html)
-- [8] [lsof(8) — Trang hướng dẫn sử dụng Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
-- [9] [Lệnh x của 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
-- [10] [useradd(8) — Trang hướng dẫn sử dụng Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
-- [11] [grep(1) — Trang hướng dẫn sử dụng Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
-- [12] [Các hash mẫu của Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
-- [13] [wc(1) — Trang hướng dẫn sử dụng Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
+- [1] [lsof(8) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/lsof.8.html)
+- [2] [Lệnh x của 7-Zip](https://documentation.help/7-Zip-18.0/extract_full.htm)
+- [3] [useradd(8) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man8/useradd.8.html)
+- [4] [grep(1) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man1/grep.1.html)
+- [5] [Ví dụ giá trị băm của Hashcat](https://github.com/hashcat/hashcat/blob/master/docs/hashcat-example-hashes.md)
+- [6] [wc(1) — trang hướng dẫn Linux](https://man7.org/linux/man-pages/man1/wc.1.html)
+
 {{#include ../../banners/hacktricks-training.md}}

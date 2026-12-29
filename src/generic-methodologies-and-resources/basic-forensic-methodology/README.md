@@ -16,6 +16,8 @@ Sử dụng mục **Điều tra số** trong điều hướng sách hoặc chọ
 | Nhật ký Zeek | [Phân tích nhật ký kết nối và DNS của Zeek](network-log-analysis.md#connection-durations-counts-and-beacons) |
 | Bằng chứng về hệ thống tệp, ứng dụng hoặc sổ đăng ký Windows | [Danh mục hiện vật Windows](windows-forensics/README.md#choose-by-evidence-type) |
 | Nhật ký sự kiện Windows (EVTX) | [Vị trí nhật ký, trình xem và phân tích sự kiện](windows-forensics/windows-event-logs.md#log-locations-and-viewers) |
+| Nhật ký và lịch sử hệ thống/xác thực Linux | [Tệp nhật ký Linux và dấu vết lịch sử](linux-log-analysis.md#system-and-authentication-log-files) |
+| Nhật ký systemd hoặc bản ghi kiểm tra của Linux | [Bảo toàn nhật ký, kiểm tra ngoại tuyến và lọc](linux-log-analysis.md#systemd-journal-triage-journalctl); [truy nguyên bằng auditd và tìm kiếm theo khóa](linux-log-analysis.md#audit-framework-triage-auditd) |
 | Thay đổi tệp hoặc sai lệch so với đường cơ sở | [Giám sát tính toàn vẹn tệp (FIM) và so sánh với đường cơ sở](file-integrity-monitoring.md#baseline) |
 | Ứng dụng hoặc hiện vật định dạng tệp được khôi phục | [Kiểm tra theo phần mềm và loại tệp](specific-software-file-type-tricks/README.md) |
 

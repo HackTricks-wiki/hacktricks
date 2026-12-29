@@ -100,6 +100,7 @@
   - [Pháp chứng bản sao lưu iOS](generic-methodologies-and-resources/basic-forensic-methodology/ios-backup-forensics.md)
   - [Điều tra pháp chứng Android](generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md)
   - [Điều tra pháp chứng Linux](generic-methodologies-and-resources/basic-forensic-methodology/linux-forensics.md)
+  - [Phân tích nhật ký Linux (syslog, journalctl, auditd)](generic-methodologies-and-resources/basic-forensic-methodology/linux-log-analysis.md)
   - [Phân tích mã độc](generic-methodologies-and-resources/basic-forensic-methodology/malware-analysis.md)
   - [Khai thác sau xâm nhập bằng mã độc Android](generic-methodologies-and-resources/basic-forensic-methodology/android-malware-post-exploitation.md)
   - [Phân tích memory dump](generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md)
