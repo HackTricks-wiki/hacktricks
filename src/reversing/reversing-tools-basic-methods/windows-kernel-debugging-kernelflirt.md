@@ -1,8 +1,8 @@
-# Windows-Kernel-Debugging mit KernelFlirt
+# <span class="translation-source-anchor" id="windows-kernel-debugging-with-kernelflirt"></span>Windows-Kernel-Debugging mit KernelFlirt
 
 {{#include ../../banners/hacktricks-training.md}}
 
-KernelFlirt ist ein Windows-x64-Debugger für kontrollierte Reverse-Engineering-Labs. Eine hostseitige WPF-UI oder `KfConsole.exe` sendet Befehle an `KfRelay.exe` in einer test-signierten Windows-VM. Das Relay übersetzt sie in `DeviceIoControl`-Anfragen an `KernelFlirt.sys`, das Speicher-, Register-, Breakpoint-, Ausführungskontroll- und Kernelmodul-Operationen bereitstellt. Der Treiber modifiziert außerdem den Kernel-Debugging-Pfad mit einem `KdpStub`/`KdTrap`-Inline-Hook. Verwende ihn daher nur in einer entbehrlichen VM.<sup>[[1]](#references)</sup>
+KernelFlirt ist ein Windows-x64-Debugger für kontrollierte Reverse-Engineering-Labs. Eine WPF-Oberfläche auf dem Host oder `KfConsole.exe` sendet Befehle an `KfRelay.exe` in einer testsignierten Windows-VM. Das Relay wandelt sie in `DeviceIoControl`-Anforderungen für `KernelFlirt.sys` um. Dieser Treiber stellt Funktionen für Speicher, Register, Breakpoints, Ausführungssteuerung und Kernelmodule bereit. Der Treiber verändert außerdem den Kernel-Debugging-Pfad mithilfe eines Inline-Hooks für `KdpStub`/`KdTrap`. Verwenden Sie ihn daher nur in einer entbehrlichen VM.<sup>[[1]](#references)</sup>
 
 ```text
 Host UI / KfConsole
@@ -15,21 +15,21 @@ KfRelay.exe -- DeviceIoControl/IOCTL --> KernelFlirt.sys
 KfLoader.exe -- SCM load/unload/status
 ```
 
-Der Relay ist eine privilegierte Debugging-Grenze und kein gewöhnlicher Remote-Dienst. Betreibe TCP `31337` in einem isolierten Host-only-Netzwerk und setze den test-signierten Treiber oder Relay niemals einem nicht vertrauenswürdigen Netzwerk aus.<sup>[[1]](#references)</sup>
+Das Relay ist eine privilegierte Debugging-Grenze und kein gewöhnlicher Remotedienst. Belassen Sie TCP `31337` in einem isolierten Host-only-Netzwerk und machen Sie den testsignierten Treiber oder das Relay niemals in einem nicht vertrauenswürdigen Netzwerk zugänglich.<sup>[[1]](#references)</sup>
 
-Verwandte Windows-Exploitationstechniken:
+Wählen Sie im [Index zur Windows-Kernel-Forschung](../../binary-exploitation/windows-kernel-exploitation/README.md) eine Aufgabe zur Treiberforschung aus. Verwandte Techniken zur Windows-Exploitation:
 
 {{#ref}}
 ../../binary-exploitation/windows-exploiting-basic-guide-oscp-lvl.md
 {{#endref}}
 
 {{#ref}}
-../../windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
-## Laboreinrichtung und erster Halt
+## <span class="translation-source-anchor" id="lab-setup-and-first-stop"></span>Lab einrichten und erster Halt
 
-Für Builds sind Windows 10/11 x64, Visual Studio 2022 mit C++, WDK 10.0.26100.0 oder höher und .NET 9 erforderlich. Lade den Treiber und Relay innerhalb der VM und stelle dann vom Host aus eine Verbindung her. Die UI kann eine Remote-EXE oder -SYS öffnen, und die Ansicht **Kernel Modules** kann Breakpoints in bereits geladenen Treibern setzen.<sup>[[1]](#references)</sup>
+Für den Build werden Windows 10/11 x64, Visual Studio 2022 mit C++, WDK 10.0.26100.0 oder höher und .NET 9 benötigt. Laden Sie den Treiber und das Relay in der VM und stellen Sie dann vom Host aus eine Verbindung her. Über die Benutzeroberfläche kann eine EXE- oder SYS-Datei auf dem Remotecomputer geöffnet werden; in der Ansicht **Kernelmodule** lassen sich Breakpoints in bereits geladene Treiber setzen.<sup>[[1]](#references)</sup>
 
 ```bat
 :: VM
@@ -42,7 +42,7 @@ KernelFlirt.exe
 :: Connect -> <VM-IP>
 ```
 
-Verwende `KfLoader.exe unload`, wenn das Lab beendet ist. Die Konsole unterstützt eine unverbundene REPL, direkten Zugriff auf lokale Geräte und Relay-Zugriff; nur der Relay-Modus implementiert den unten beschriebenen deterministischen `open`-Workflow.<sup>[[2]](#references)</sup>
+Verwenden Sie nach Abschluss des Labs `KfLoader.exe unload`. Die Konsole unterstützt eine nicht verbundene REPL, den direkten Zugriff auf ein lokales Gerät und den Relay-Zugriff. Nur im Relay-Modus wird der unten beschriebene deterministische `open`-Workflow unterstützt.<sup>[[2]](#references)</sup>
 
 ```bat
 KfConsole.exe
@@ -51,7 +51,7 @@ KfConsole.exe 10.100.102.6
 KfConsole.exe 10.100.102.6:31337
 ```
 
-Ein minimaler Konsolen-Workflow ist:<sup>[[2]](#references)</sup>
+Ein minimaler Konsolen-Workflow sieht so aus:<sup>[[2]](#references)</sup>
 
 ```text
 connect 10.100.102.6:31337
@@ -64,45 +64,45 @@ r
 detach
 ```
 
-Adressen sind Ausdrücke. Reine Zahlen sind hexadezimal, und Ausdrücke können Register, Arithmetik, Dereferenzierungen wie `[rsp]` und Symbole wie `ntdll!NtCreateFile` verwenden. Symbol-Breakpoints sollten erst hinzugefügt werden, nachdem `open` oder `attach` die Module aufgelistet und ihre PDBs geladen hat.<sup>[[2]](#references)</sup>
+Adressen sind Ausdrücke. Zahlen ohne Präfix sind hexadezimal. Ausdrücke können Register, arithmetische Operationen, Dereferenzierungen wie `[rsp]` und Symbole wie `ntdll!NtCreateFile` enthalten. Symbol-Breakpoints sollten erst nach `open` oder `attach` gesetzt werden, wenn die Module ermittelt und ihre PDBs geladen wurden.<sup>[[2]](#references)</sup>
 
-## Deterministisches Abfangen des Einstiegspunkts mit `EB FE`
+## <span class="translation-source-anchor" id="deterministic-entry-point-trapping-with-eb-fe"></span>Deterministisches Abfangen am Einstiegspunkt mit `EB FE`
 
-Relay-seitiges `open` erstellt das Ziel im angehaltenen Zustand, speichert die ersten Bytes des Einstiegspunkts, schreibt `EB FE`, setzt den Ausführungsthread fort und fragt wiederholt ab, bis sein Instruction Pointer diese Adresse erreicht. `EB FE` ist ein Zwei-Byte-Kurzbefehl, der zu sich selbst zurückspringt. Dadurch wird die Ausführung abgefangen, ohne auf die Zustellung einer User-Mode-Debug-Ausnahme angewiesen zu sein. Anschließend stellt das Relay die Originalbytes wieder her und hält das Ziel an seinem Einstiegspunkt an.<sup>[[2]](#references)</sup>
+Beim Relay-seitigen Aufruf von `open` wird das Ziel angehalten erstellt, die ursprünglichen Bytes am Einstiegspunkt werden gespeichert und `EB FE` wird geschrieben. Anschließend wird der Einstiegsthread fortgesetzt und so lange geprüft, bis sein Instruktionszeiger diese Adresse erreicht. `EB FE` ist ein zwei Byte langer relativer Sprung zurück zu sich selbst, sodass die Ausführung abgefangen wird, ohne auf die Zustellung einer Debug-Ausnahme im Benutzermodus angewiesen zu sein. Anschließend stellt das Relay die ursprünglichen Bytes wieder her und lässt das Ziel am Einstiegspunkt angehalten.<sup>[[2]](#references)</sup>
 
 Dieses Muster ist auch nützlich, wenn ein früher Loader-Pfad beobachtet werden muss, bevor die normale Debugger-Einrichtung abgeschlossen ist.<sup>[[2]](#references)</sup>
 
-1. Erstelle den Prozess im angehaltenen Zustand und ermittle nach dem Mapping des Images seinen tatsächlichen Einstiegspunkt.
-2. Speichere die Originalbytes des Einstiegspunkts und ersetze sie durch die Zwei-Byte-Endlosschleife.
-3. Setze den Ausführungsthread fort und frage seinen Instruction Pointer wiederholt ab, bis er die gepatchte Adresse erreicht.
-4. Halte das Ziel an und stelle die exakten Originalbytes wieder her, bevor die Analyse fortgesetzt wird.
+1. Erstellen Sie den Prozess angehalten und ermitteln Sie nach dem Abbilden des Images dessen tatsächlichen Einstiegspunkt.
+2. Speichern Sie die ursprünglichen Bytes am Einstiegspunkt und ersetzen Sie sie durch die zweibyte Selbstschleife.
+3. Setzen Sie den Einstiegsthread fort und prüfen Sie seinen Instruktionszeiger so lange, bis er die gepatchte Adresse erreicht.
+4. Halten Sie das Ziel an und stellen Sie die exakt ursprünglichen Bytes wieder her, bevor Sie mit der Analyse fortfahren.
 
-Die Technik ist bewusst invasiv. Wenn der Debugger oder das Relay vor der Wiederherstellung beendet wird, kann das Ziel in einer Endlosschleife hängen bleiben. Der lokale Modus von KernelFlirt bietet kein relay-seitiges Patching des Einstiegspunkts. Starte den Prozess manuell und verwende stattdessen `attach <pid>`.<sup>[[2]](#references)</sup>
+Diese Technik greift bewusst stark in den Prozess ein. Wird der Debugger oder das Relay vor der Wiederherstellung beendet, kann das Ziel in einer Endlosschleife hängen bleiben. Der lokale Modus von KernelFlirt unterstützt kein Relay-seitiges Patchen des Einstiegspunkts. Starten Sie den Prozess manuell und verwenden Sie stattdessen `attach <pid>`.<sup>[[2]](#references)</sup>
 
-## Die passende Breakpoint-Methode auswählen
+## <span class="translation-source-anchor" id="choose-the-breakpoint-primitive"></span>Breakpoint-Mechanismus auswählen
 
-KernelFlirt bietet mehrere Breakpoint-Mechanismen mit unterschiedlichen Nebenwirkungen. Mit den folgenden Befehlen kann ein Analyst zwischen den Methoden wechseln, wenn gepackter Code sich selbst umschreibt, ausführbare Seiten schreibgeschützt sind oder Software-Breakpoint-Bytes auf Integrität geprüft werden.<sup>[[1]](#references)[[2]](#references)</sup>
+KernelFlirt stellt mehrere Breakpoint-Mechanismen mit unterschiedlichen Nebenwirkungen bereit. Mit den folgenden Befehlen kann ein Analyst zwischen den Mechanismen wechseln, wenn gepackter Code sich selbst umschreibt, ausführbare Seiten schreibgeschützt sind oder Software-Breakpoint-Bytes auf Integrität geprüft werden.<sup>[[1]](#references)[[2]](#references)</sup>
 
-| Methode | Befehl | Mechanismus und Einsatz |
+| Primitiv | Befehl | Mechanismus und Verwendung |
 | --- | --- | --- |
-| Software | `bp <expr>` | MDL-gestütztes `INT3`; kann RX-`.text`-Seiten instrumentieren |
-| Bedingte Software | `bp <expr> if <condition>` | Wird bei jedem Treffer ausgewertet und setzt die Ausführung bei falschem Ergebnis still fort |
-| Hardware-Ausführung | `ba e1 <expr>` | Verwendet eines der Register DR0-DR3, ohne Codebytes zu ändern |
-| Hardware-Daten | `ba w4 <expr>` / `ba r8 <expr>` | Überwacht Schreibzugriffe oder Lese-/Schreibzugriffe auf 1, 2, 4 oder 8 Bytes |
-| Guard Page | `bm <expr> [size]` | Verwendet `PAGE_GUARD` für einen Breakpoint auf einem Speicherbereich |
-| Temporär | `g <expr>`, `p` oder `o` | Hilfs-Breakpoint für „Run to Address“, Step Over und Step Out |
+| Software | `bp <expr>` | Durch MDL abgesichertes `INT3`; kann RX-`.text`-Seiten instrumentieren |
+| Bedingte Software | `bp <expr> if <condition>` | Wird bei jedem Treffer ausgewertet und setzt die Ausführung bei „false“ unbemerkt fort |
+| Hardwareausführung | `ba e1 <expr>` | Verwendet eines der Register DR0–DR3, ohne Codebytes zu ändern |
+| Hardwaredaten | `ba w4 <expr>` / `ba r8 <expr>` | Überwacht Schreib- oder Lese-/Schreibzugriffe auf 1, 2, 4 oder 8 Bytes |
+| Guard-Seite | `bm <expr> [size]` | Verwendet `PAGE_GUARD` für einen Haltepunkt auf einem Speicherbereich |
+| Temporär | `g <expr>`, `p` oder `o` | Hilfshaltepunkt für „Run to Address“, „Step Over“ und „Step Out“ |
 
-Mit `bl` kannst du Software-, Hardware-, Speicher- und temporäre Einträge unterscheiden und mit `bc <address|handle|all>` entfernen. Hardware-Slots sind knapp und gelten über den Zustand der Debug-Register. Guard Pages decken einen größeren Bereich ab, lösen aber auch bei nicht zusammenhängenden Zugriffen auf dieselbe Seite aus.
+Verwende `bl`, um Software-, Hardware-, Speicher- und temporäre Einträge zu unterscheiden, und `bc <address|handle|all>`, um sie zu entfernen. Hardware-Slots sind knapp und gelten über den Zustand der Debug-Register, während Guard-Seiten einen größeren Bereich abdecken, aber auch bei nicht zusammenhängenden Zugriffen auf dieselbe Seite ausgelöst werden.
 
-## Single-Step bei nativem x64 und WoW64
+## <span class="translation-source-anchor" id="native-x64-versus-wow64-stepping"></span>Einzelschritt bei nativem x64 und WoW64
 
-Native x64-Single-Steps setzen über `IOCTL_KF_SINGLE_STEP` das Trap-Flag des Prozessors. Step Over dekodiert die aktuelle Instruktion und setzt temporäre Breakpoints an ihren möglichen Folgeadressen. Step Out liest die Rücksprungadresse vom Anfang des aktuellen Stacks. Bei einem Funktionsprolog kann diese Stack-Annahme falsch sein; verwende daher vorzugsweise einen bekannten internen Breakpoint.<sup>[[2]](#references)</sup>
+Beim nativen x64-Einzelschritt wird das Trap-Flag des Prozessors über `IOCTL_KF_SINGLE_STEP` gesetzt. „Step Over“ dekodiert die aktuelle Anweisung und setzt temporäre Haltepunkte an ihren möglichen Folgeadressen. „Step Out“ liest die Rücksprungadresse von der Spitze des aktuellen Stacks. Am Prolog einer Funktion kann diese Stack-Annahme falsch sein; bevorzuge daher einen bekannten internen Haltepunkt.<sup>[[2]](#references)</sup>
 
-Der `KdTrap`-Hook fängt 32-Bit-Ausnahmen nicht auf dieselbe Weise ab. Bei WoW64-Zielen dekodiert der Debugger die Instruktion mit Iced, schreibt `EB FE` an die berechnete nächste `EIP` und fragt die Instruction Pointer der Threads wiederholt ab. Daher ist `g <address>` für WoW64 nicht verfügbar, und ein einfaches `g` blockiert die Konsole, bis ein Breakpoint erreicht wird. Setze zuerst einen erreichbaren Breakpoint und vermeide eine unbegrenzte Ausführung, da `Ctrl+C` die Konsole beendet, statt die Abfrage abzubrechen.<sup>[[2]](#references)</sup>
+Der Hook `KdTrap` fängt 32-Bit-Ausnahmen nicht auf dieselbe Weise ab. Bei WoW64-Zielen dekodiert der Debugger die Anweisung mit Iced, schreibt `EB FE` an die berechnete nächste `EIP`-Adresse und fragt die Befehlszeiger der Threads wiederholt ab. Folglich ist `g <address>` für WoW64 nicht verfügbar, und ein einfaches `g` blockiert die Konsole, bis ein Haltepunkt erreicht wird. Setzen Sie zuerst einen erreichbaren Haltepunkt und vermeiden Sie einen unbegrenzten Lauf, da `Ctrl+C` die Konsole beendet, anstatt die Abfrage abzubrechen.<sup>[[2]](#references)</sup>
 
-## Analyse mit Unterstützung von Speicher, Registern und Symbolen
+## <span class="translation-source-anchor" id="memory-register-and-symbol-assisted-analysis"></span>Analyse mit Speicher-, Register- und Symbolunterstützung
 
-Die Konsole kann einen symbolischen Halt mit Speicherinspektion und einem kontrollierten Patch kombinieren. Suchaufrufe akzeptieren Byte-Wildcards, ASCII oder UTF-16 und sind auf 4 MB sowie höchstens 256 gemeldete Treffer begrenzt. Die Befehle für Allokierung und Schutzattribute werden den Allocate-, Free- und Protect-IOCTLs des Treibers zugeordnet.<sup>[[2]](#references)</sup>
+Die Konsole kann einen symbolischen Stopp mit einer Speicherprüfung und einem kontrollierten Patch kombinieren. Suchaufrufe unterstützen Byte-Platzhalter, ASCII oder UTF-16 und sind auf 4 MB sowie höchstens 256 gemeldete Treffer begrenzt. Die Zuweisungs- und Schutzbefehle entsprechen den Allocate-, Free- und Protect-IOCTLs des Treibers.<sup>[[2]](#references)</sup>
 
 ```text
 s 7ff700000000 100000 48 8b ?? c3
@@ -116,11 +116,11 @@ e rip 90 90
 .free <addr>
 ```
 
-Das Laden von PDBs liest das PE-Debugverzeichnis jedes Remote-Moduls aus, extrahiert dessen RSDS-Kennung, sucht über DbgHelp/SymSrv nach der passenden PDB und überprüft, ob sie als PDB geladen wurde. Lege private PDBs neben dem Ziel auf der Relay-Maschine ab oder füge ihr Verzeichnis auf dem Host zu `_NT_SYMBOL_PATH` hinzu.<sup>[[2]](#references)</sup>
+Beim Laden von PDB-Dateien wird das PE-Debugverzeichnis jedes Remote-Moduls ausgelesen, dessen RSDS-Kennung extrahiert, die passende PDB-Datei über DbgHelp/SymSrv gefunden und überprüft, ob sie als PDB geladen wurde. Legen Sie private PDB-Dateien neben dem Ziel auf dem Relay-Rechner ab oder fügen Sie ihr Verzeichnis auf dem Host zu `_NT_SYMBOL_PATH` hinzu.<sup>[[2]](#references)</sup>
 
-## Kernel-gestützte Änderungen am Anti-Debug-Status
+## <span class="translation-source-anchor" id="kernel-backed-anti-debug-state-changes"></span>Kernelgestützte Änderungen am Anti-Debug-Status
 
-Der Kernel-Zugriff ermöglicht es dem Debugger, Indikatoren zu entfernen, die ein User-Mode-Debugger nicht zuverlässig verbergen kann. Nimm jeweils nur eine Änderung vor, überprüfe den entsprechenden Ziel-Check und setze den zugehörigen Hook zurück, bevor du die Sitzung beendest.<sup>[[2]](#references)</sup>
+Der Kernelzugriff ermöglicht dem Debugger, Indikatoren zu entfernen, die ein Debugger im Benutzermodus nicht zuverlässig verbergen kann. Nehmen Sie jeweils nur eine Änderung vor, überprüfen Sie die Zielabfrage und setzen Sie den entsprechenden Hook zurück, bevor Sie die Sitzung beenden.<sup>[[2]](#references)</sup>
 
 ```text
 !peb
@@ -134,16 +134,16 @@ ad ntqsi off
 ```
 
 - `clr_debug_port` löscht `EPROCESS.DebugPort`.
-- `clr_thread_hide` entfernt `HideFromDebugger` aus den Ziel-Threads.
-- `ntqsi on` fälscht die Klasse `0x23` (`SystemKernelDebuggerInformation`) von `NtQuerySystemInformation`.
-- `spoof on` sorgt dafür, dass Lesezugriffe im User-Mode auf `KUSER_SHARED_DATA.KdDebuggerEnabled` den Wert false sehen, während der für den Trap-Mechanismus erforderliche Kernelzustand erhalten bleibt.
-- `stats` überprüft die Hook-Zähler und den aufgezeichneten Zustand von `KiDebugRoutine`, `KdpStub` und `KdTrap`.
+- `clr_thread_hide` entfernt `HideFromDebugger` aus den Zielthreads.
+- `ntqsi on` täuscht die Klasse `0x23` (`SystemKernelDebuggerInformation`) von `NtQuerySystemInformation` vor.
+- `spoof on` sorgt dafür, dass Lesezugriffe im Benutzermodus auf `KUSER_SHARED_DATA.KdDebuggerEnabled` den Wert „false“ sehen, während der für den Trap-Mechanismus erforderliche Kernelstatus erhalten bleibt.
+- `stats` überprüft Hook-Zähler und den aufgezeichneten Status von `KiDebugRoutine`, `KdpStub` und `KdTrap`.
 
-Diese Vorgänge verändern Prozess- und Kernelzustände. Ein Absturz, ein veralteter Inline-Hook, ein falscher Struktur-Offset oder eine nicht abgeschlossene Wiederherstellung von Patches können die VM destabilisieren. Deshalb sind Snapshots und eine isolierte Test-Signing-Umgebung zwingend erforderlich.<sup>[[1]](#references)</sup>
+Diese Vorgänge ändern den Prozess- und Kernelstatus. Ein Absturz, ein veralteter Inline-Hook, ein falscher Struktur-Offset oder eine nicht abgeschlossene Wiederherstellung des Patches kann die VM destabilisieren. Daher sind Snapshots und eine isolierte Umgebung mit aktiviertem Testmodus zwingend erforderlich.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [KernelFlirt-Repository und Hauptdokumentation](https://github.com/AkaTorich/KernelFlirt)
-- [2] [KernelFlirt-Konsolenreferenz](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+- [2] [Referenz zur KernelFlirt-Konsole](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
 
 {{#include ../../banners/hacktricks-training.md}}

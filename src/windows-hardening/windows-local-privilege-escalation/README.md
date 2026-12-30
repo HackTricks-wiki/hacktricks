@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Treiber
 
+Für Primitive zur Speicherkorruption in Treibern und deren Verwendung nach der Ausnutzung empfiehlt sich als Einstieg der [Windows-Kernel-Rechercheindex](../../binary-exploitation/windows-kernel-exploitation/README.md). Dateizugriffsrennen und Fehler bei Zugriffsprüfungen sind unten verlinkt.
+
 Suchen Sie nach möglichen **seltsamen oder anfälligen Treibern von Drittanbietern** .
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Wenn ein Treiber eine primitive Funktion für beliebige Kernel-Lese- und Schreibzugriffe bereitstellt (häufig bei schlecht entworfenen IOCTL-Handlern), können Sie Ihre Rechte ausweiten, indem Sie direkt aus dem Kernel-Speicher ein SYSTEM-Token stehlen.<sup>[[13]](#references)</sup> Die Schritt-für-Schritt-Anleitung finden Sie hier:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Weiterführendes Material zur Windows-Kernel-Ausnutzung:
 Ein Beispiel für einen Ringpuffer im Kernelmodus mit benutzerbeschreibbaren Lese-/Schreibregistern finden Sie in der [USB-MIDI-Variante mit schleifenförmigem Streaming](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Bei Race-Condition-Schwachstellen, bei denen der anfällige Aufruf einen vom Angreifer kontrollierten Object-Manager-Pfad öffnet, kann eine gezielte Verzögerung der Suche (mit Komponenten maximaler Länge oder tief verschachtelten Verzeichnissen) das Zeitfenster von Mikrosekunden auf mehrere zehn Mikrosekunden vergrößern:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Sobald du durch den beschädigten I/O-Ring beliebige Kernel-Lese-/Schreibzugriffe erlangt hast, stiehlst du mit dem üblichen Verfahren nach Erlangung der Primitive ein SYSTEM-Token:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Primitive zur Beschädigung des Speichers von Registrierungsstrukturen
