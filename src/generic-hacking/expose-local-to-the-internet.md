@@ -170,6 +170,20 @@ ssh -p 443 -R0:localhost:3000 qr@free.pinggy.io
 
 You can request custom domains and persistent tunnels on Pro.<sup>[[22]](#references)</sup> You can recycle temporary tunnels automatically by wrapping the command in a loop.
 
+## ProxVN
+
+[ProxVN](https://proxvn.io.vn/) provides free HTTP/TCP/UDP tunnels to expose localhost and game servers behind CGNAT without port forwarding; single Go binary, self-hostable. It can be used anonymously, or with a free account/API key for fixed subdomains (current account limits: 10 tunnels, 3 fixed subdomains).
+
+```bash
+# Install
+curl -fsSL https://proxvn.io.vn/install.sh | sh
+# Expose a local web service on port 3000
+proxvn http 3000
+# Expose a local TCP service (e.g. SSH on port 22)
+proxvn tcp 22
+# Expose a local UDP service (e.g. Minecraft Bedrock on port 19132)
+proxvn udp 19132
+```
 ## Threat intel & OPSEC notes
 
 Adversaries have abused ephemeral tunneling, including Cloudflare's unauthenticated `trycloudflare.com` endpoints, to deliver Remote Access Trojans through temporary infrastructure. Proofpoint reported activity first observed in February 2024 involving Xworm, AsyncRAT, VenomRAT, GuLoader, and Remcos, and noted that temporary tunnels complicate defenses relying on static blocklists.<sup>[[23]](#references)</sup> Consider rotating tunnels and domains proactively, and monitor for telltale external DNS lookups to the tunneler you are using so you can spot blue-team detection or infrastructure blocking attempts early.
@@ -202,3 +216,4 @@ Adversaries have abused ephemeral tunneling, including Cloudflare's unauthentica
 - [24] [Cloudflare Docs - Tunnel routing and supported protocols](https://developers.cloudflare.com/tunnel/concepts/routing/)
 
 {{#include ../banners/hacktricks-training.md}}
+
