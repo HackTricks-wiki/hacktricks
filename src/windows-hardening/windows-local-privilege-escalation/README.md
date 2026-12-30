@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Trình điều khiển
 
+Đối với các primitive gây hỏng bộ nhớ trong trình điều khiển và cách sử dụng sau khi khai thác primitive, hãy bắt đầu với [chỉ mục nghiên cứu kernel Windows](../../binary-exploitation/windows-kernel-exploitation/README.md). Các cuộc đua trong thao tác tệp và lỗi kiểm tra quyền truy cập vẫn được liên kết bên dưới.
+
 Tìm các trình điều khiển **bên thứ ba đáng ngờ/có lỗ hổng**
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Nếu trình điều khiển cung cấp primitive đọc/ghi kernel tùy ý (thường gặp trong các trình xử lý IOCTL được thiết kế kém), bạn có thể leo thang đặc quyền bằng cách đánh cắp trực tiếp token SYSTEM từ bộ nhớ kernel.<sup>[[13]](#references)</sup> Xem kỹ thuật từng bước tại đây:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Tài liệu liên quan về khai thác kernel Windows:
 Đối với trường hợp ring buffer ở chế độ kernel có các thanh ghi đọc/ghi được phép ghi từ user mode, hãy xem [biến thể truyền luồng lặp USB MIDI](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Đối với lỗi điều kiện tranh chấp mà lời gọi dễ bị tấn công mở một đường dẫn Object Manager do kẻ tấn công kiểm soát, việc cố ý làm chậm quá trình tra cứu (bằng cách dùng các thành phần có độ dài tối đa hoặc chuỗi thư mục sâu) có thể kéo dài khoảng thời gian từ vài micro giây lên hàng chục micro giây:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Sau khi có được khả năng đọc/ghi kernel tùy ý từ I/O ring bị làm hỏng, hãy đánh cắp token SYSTEM theo quy trình hậu khai thác tiêu chuẩn:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Các primitive làm hỏng bộ nhớ hive Registry
