@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Pilotes
 
+Pour les primitives de corruption de mémoire dans les pilotes et leurs usages après la primitive, commencez par l’[index de recherche sur le noyau Windows](../../binary-exploitation/windows-kernel-exploitation/README.md). Les courses dans les opérations sur les fichiers et les bogues de vérification d’accès restent répertoriés ci-dessous.
+
 Recherchez des pilotes **tiers suspects ou vulnérables**
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Si un pilote expose une primitive de lecture/écriture arbitraire dans le noyau (fréquente dans les gestionnaires IOCTL mal conçus), vous pouvez élever vos privilèges en dérobant directement un jeton SYSTEM dans la mémoire du noyau.<sup>[[13]](#references)</sup> Voir la technique détaillée étape par étape ici :
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Ressources connexes sur l’exploitation du noyau Windows :
 Pour un cas de tampon circulaire en mode noyau avec des registres de lecture/écriture accessibles en écriture par l’utilisateur, voir la [variante USB MIDI à flux en boucle](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Pour les bogues de condition de concurrence où l’appel vulnérable ouvre un chemin Object Manager contrôlé par l’attaquant, ralentir délibérément la recherche (à l’aide de composants de longueur maximale ou de chaînes de répertoires profondes) peut prolonger la fenêtre de quelques microsecondes à plusieurs dizaines de microsecondes :
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Une fois que la corruption de l’I/O ring vous donne des capacités de lecture/écriture arbitraires dans le noyau, dérobez un jeton SYSTEM en suivant la procédure habituelle après l’obtention de cette primitive :
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Primitives de corruption de mémoire des ruches du Registre
