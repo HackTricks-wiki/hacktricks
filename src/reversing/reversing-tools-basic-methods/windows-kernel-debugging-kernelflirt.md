@@ -17,14 +17,14 @@ KfLoader.exe -- SCM load/unload/status
 
 The relay is a privileged debugging boundary rather than a normal remote service. Keep TCP `31337` on an isolated host-only network and never expose the test-signed driver or relay to an untrusted network.<sup>[[1]](#references)</sup>
 
-Related Windows exploitation techniques:
+Choose a driver-research task in the [Windows kernel research index](../../binary-exploitation/windows-kernel-exploitation/README.md). Related Windows exploitation techniques:
 
 {{#ref}}
 ../../binary-exploitation/windows-exploiting-basic-guide-oscp-lvl.md
 {{#endref}}
 
 {{#ref}}
-../../windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 ## Lab setup and first stop
