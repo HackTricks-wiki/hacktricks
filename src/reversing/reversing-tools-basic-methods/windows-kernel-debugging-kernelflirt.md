@@ -17,14 +17,14 @@ KfLoader.exe -- SCM load/unload/status
 
 Il relay è un confine privilegiato per il debugging, non un normale servizio remoto. Mantieni TCP `31337` su una rete isolata solo host e non esporre mai il driver con firma di test o il relay a una rete non attendibile.<sup>[[1]](#references)</sup>
 
-Tecniche correlate di exploit per Windows:
+Scegli un’attività di ricerca sui driver nell’[indice di ricerca sul kernel di Windows](../../binary-exploitation/windows-kernel-exploitation/README.md). Tecniche di exploit correlate per Windows:
 
 {{#ref}}
 ../../binary-exploitation/windows-exploiting-basic-guide-oscp-lvl.md
 {{#endref}}
 
 {{#ref}}
-../../windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 ## <span class="translation-source-anchor" id="lab-setup-and-first-stop"></span>Configurazione del laboratorio e primo arresto

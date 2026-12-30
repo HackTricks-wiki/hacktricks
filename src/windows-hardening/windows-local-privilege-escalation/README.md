@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Driver
 
+Per le primitive di corruzione della memoria nei driver e gli utilizzi successivi alla primitiva, consulta l’[indice delle ricerche sul kernel di Windows](../../binary-exploitation/windows-kernel-exploitation/README.md). Le race condition nelle operazioni sui file e i bug nei controlli di accesso sono elencati qui sotto.
+
 Cerca driver **di terze parti insoliti/vulnerabili**
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Se un driver espone una primitiva arbitraria di lettura/scrittura nel kernel (frequente nei gestori IOCTL progettati male), puoi elevare i privilegi sottraendo direttamente un token SYSTEM dalla memoria del kernel.<sup>[[13]](#references)</sup> Consulta qui la tecnica passo passo:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Materiale correlato sullo sfruttamento del kernel di Windows:
 Per un caso di ring buffer in modalità kernel con registri di lettura/scrittura modificabili dall’utente, consulta la [variante USB MIDI con flusso in loop](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Per i bug di race condition in cui la chiamata vulnerabile apre un percorso Object Manager controllato dall’aggressore, rallentare deliberatamente la ricerca (usando componenti di lunghezza massima o catene di directory profonde) può estendere la finestra da microsecondi a decine di microsecondi:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Una volta ottenute lettura/scrittura arbitrarie nel kernel tramite l'I/O ring corrotto, sottraete un token SYSTEM usando la procedura standard successiva all'ottenimento della primitiva:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Primitive di corruzione della memoria degli hive del Registro
@@ -2687,7 +2689,7 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [37] [blog.ropnop.com - Estrazione delle chiavi private SSH dall'agente SSH di Windows 10](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent)
 - [38] [SpecterOps – Trasformare i server di aggiornamento aziendali in fabbriche di backdoor (0_o) – Parte 1](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-1/)
 - [39] [SpecterOps – Trasformare i server di aggiornamento aziendali in fabbriche di backdoor (0_o) – Parte 2](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-2/)
-- [40] [bagelByt3s – NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious)
+- [40] [bagelByt3s – NonWSUPSospetto](https://github.com/bagelByt3s/NotWSUSPicious)
 - [41] [Exodus Intelligence - Escalation dei privilegi tramite eliminazione della cartella di Windows Installer di Microsoft](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Centro di risposta di sicurezza Microsoft - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall: ripercorrere i propri passi fino a NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
