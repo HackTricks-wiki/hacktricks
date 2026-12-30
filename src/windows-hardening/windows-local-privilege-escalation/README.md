@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Drywers
 
+Vir primitiewe vir geheuekorrupsie in drywers en gebruike ná primitiewe, begin by die [Windows-kernelnavorsingsindeks](../../binary-exploitation/windows-kernel-exploitation/README.md). Rasse in lêerbewerkings en foute in toegangskontroles bly hieronder geskakel.
+
 Soek na moontlike **vreemde/kwesbare derdeparty-** drywers
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 As ’n drywer ’n primitief vir arbitrêre kernlees/-skryf blootstel (algemeen in swak ontwerpte IOCTL-hanteerders), kan jy voorregte verhoog deur ’n SYSTEM-token direk uit kerngeheue te steel.<sup>[[13]](#references)</sup> Sien die stap-vir-stap-tegniek hier:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Verwante materiaal oor Windows-kernuitbuiting:
 Vir ’n geval met ’n kernmodus-ringbuffer en lees-/skryfregisters wat deur die gebruiker geskryf kan word, sien die [USB MIDI-lusgestroomde variant](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Vir wedlooptoestandfoute waar die kwesbare oproep ’n aanvallerbeheerde Object Manager-pad oopmaak, kan die doelbewuste vertraging van die opsoekproses (met komponente van maksimumlengte of diep gidskettings) die tydvenster van mikrosekondes tot tientalle mikrosekondes verleng:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Sodra jy arbitrêre kernlees/-skryfwerk uit die beskadigde I/O-ring verkry, steel ’n SYSTEM-token deur die standaardwerkvloei ná die primitief te volg:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Geheuekorrupsieprimitiewe vir registerkorwe

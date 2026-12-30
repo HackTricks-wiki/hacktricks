@@ -1,8 +1,8 @@
-# Kernel-debugging in Windows met KernelFlirt
+# <span class="translation-source-anchor" id="windows-kernel-debugging-with-kernelflirt"></span>Windows-kernelfoutopsporing met KernelFlirt
 
 {{#include ../../banners/hacktricks-training.md}}
 
-KernelFlirt is ’n Windows x64-debugger vir beheerde reverse-engineering-laboratoriums. ’n Gasheerkant-WPF-UI of `KfConsole.exe` stuur opdragte na `KfRelay.exe` in ’n toetsondertekende Windows-VM. Die relay vertaal dit in `DeviceIoControl`-versoeke vir `KernelFlirt.sys`, wat geheue-, register-, breekpunt-, uitvoeringsbeheer- en kernelmodulebewerkings verskaf. Die driver wysig ook die kernel-debugging-pad met ’n `KdpStub`/`KdTrap`-inline hook, dus moet jy dit slegs in ’n weggooibare VM gebruik.<sup>[[1]](#references)</sup>
+KernelFlirt is ’n Windows x64-foutopsporer vir beheerde laboratoriums vir omgekeerde ingenieurswese. ’n Gasheerkant-WPF-koppelvlak of `KfConsole.exe` stuur opdragte na `KfRelay.exe` in ’n Windows-VM wat met ’n toetshandtekening onderteken is. Die aflosdiens vertaal dit in `DeviceIoControl`-versoeke vir `KernelFlirt.sys`, wat bewerkings vir geheue, registers, breekpunte, uitvoeringsbeheer en kernmodules verskaf. Die drywer wysig ook die kernfoutopsporingspad met ’n `KdpStub`/`KdTrap`-inlynhaak, dus moet jy dit slegs in ’n weggooibare VM gebruik.<sup>[[1]](#references)</sup>
 
 ```text
 Host UI / KfConsole
@@ -15,21 +15,21 @@ KfRelay.exe -- DeviceIoControl/IOCTL --> KernelFlirt.sys
 KfLoader.exe -- SCM load/unload/status
 ```
 
-Die relay is ’n bevoorregte debugging-grens eerder as ’n gewone remote diens. Hou TCP `31337` op ’n geïsoleerde host-only-netwerk en stel nooit die toetsondertekende driver of relay aan ’n onbetroubare netwerk bloot nie.<sup>[[1]](#references)</sup>
+Die aflosdiens is ’n bevoorregte grens vir foutopsporing, nie ’n gewone afstanddiens nie. Hou TCP `31337` op ’n geïsoleerde gasheerslegsnetwerk en stel nooit die toetshandtekening-ondertekende drywer of aflosdiens aan ’n onbetroubare netwerk bloot nie.<sup>[[1]](#references)</sup>
 
-Verwante Windows-exploitation-tegnieke:
+Kies ’n drywernavorsingstaak in die [indeks vir Windows-kernnavorsing](../../binary-exploitation/windows-kernel-exploitation/README.md). Verwante Windows-uitbuitingstegnieke:
 
 {{#ref}}
 ../../binary-exploitation/windows-exploiting-basic-guide-oscp-lvl.md
 {{#endref}}
 
 {{#ref}}
-../../windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
-## Lab-opstelling en eerste stop
+## <span class="translation-source-anchor" id="lab-setup-and-first-stop"></span>Laboratoriumopstelling en eerste stop
 
-Bouwerk vereis Windows 10/11 x64, Visual Studio 2022 met C++, WDK 10.0.26100.0 of later, en .NET 9. Laai die driver en relay binne die VM, en koppel dan vanaf die host. Die UI kan ’n remote EXE of SYS oopmaak, en die **Kernel Modules**-aansig kan breakpoints in reeds gelaaide drivers plaas.<sup>[[1]](#references)</sup>
+Bousessies vereis Windows 10/11 x64, Visual Studio 2022 met C++, WDK 10.0.26100.0 of later, en .NET 9. Laai die drywer en aflosdiens binne die VM, en koppel dan vanaf die gasheer. Die koppelvlak kan ’n afgeleë EXE- of SYS-lêer oopmaak, en die **Kernmodules** -aansig kan breekpunte in reeds gelaaide drywers plaas.<sup>[[1]](#references)</sup>
 
 ```bat
 :: VM
@@ -42,7 +42,7 @@ KernelFlirt.exe
 :: Connect -> <VM-IP>
 ```
 
-Gebruik `KfLoader.exe unload` wanneer die lab afgehandel is. Die konsole ondersteun ’n REPL sonder verbinding, direkte toegang tot plaaslike toestelle en relay-toegang; slegs relay-modus implementeer die deterministiese `open`-werkvloei wat hieronder beskryf word.<sup>[[2]](#references)</sup>
+Gebruik `KfLoader.exe unload` wanneer die laboratoriumwerk afgehandel is. Die konsole ondersteun ’n REPL sonder verbinding, direkte toegang tot ’n plaaslike toestel en toegang via die aflosdiens; slegs aflosmodus implementeer die deterministiese `open`-werkvloei wat hieronder beskryf word.<sup>[[2]](#references)</sup>
 
 ```bat
 KfConsole.exe
@@ -51,7 +51,7 @@ KfConsole.exe 10.100.102.6
 KfConsole.exe 10.100.102.6:31337
 ```
 
-’n Minimale konsole-werkvloei is:<sup>[[2]](#references)</sup>
+’n Minimale konsolewerkvloei is:<sup>[[2]](#references)</sup>
 
 ```text
 connect 10.100.102.6:31337
@@ -64,45 +64,45 @@ r
 detach
 ```
 
-Addresses is uitdrukkings. Los getalle is heksadesimaal, en uitdrukkings kan registers, rekenkundige bewerkings, dereferensies soos `[rsp]` en simbole soos `ntdll!NtCreateFile` gebruik. Simboolbreekpunte moet eers bygevoeg word nadat `open` of `attach` modules opgespoor en hul PDB's gelaai het.<sup>[[2]](#references)</sup>
+Adresse is uitdrukkings. Onversierde getalle is heksadesimaal, en uitdrukkings kan registers, rekenkunde, dereferensies soos `[rsp]` en simbole soos `ntdll!NtCreateFile` gebruik. Simboolbreekpunte moet eers bygevoeg word nadat `open` of `attach` modules opgespoor en hul PDB’s gelaai het.<sup>[[2]](#references)</sup>
 
-## Deterministiese vasvang by die toegangspunt met `EB FE`
+## <span class="translation-source-anchor" id="deterministic-entry-point-trapping-with-eb-fe"></span>Deterministiese vasvang van die toegangspunt met `EB FE`
 
-`open` aan die relay-kant skep die teiken as gesuspendeer, stoor sy eerste toegangspuntgrepe, skryf `EB FE`, hervat die toegangsdraad en kontroleer herhaaldelik totdat die instruksiewyser daardie adres bereik. `EB FE` is 'n kort sprong van twee grepe terug na homself, dus vang dit uitvoering vas sonder om op die aflewering van 'n gebruikermodus-debuguitsondering staat te maak. Die relay herstel dan die oorspronklike grepe en laat die teiken by sy toegangspunt gestop.<sup>[[2]](#references)</sup>
+Die aflosdiens se `open` skep die teiken opgeskort, stoor die eerste grepe van sy toegangspunt, skryf `EB FE`, hervat die toegangsdraad en peil totdat die instruksiewyser daardie adres bereik. `EB FE` is ’n tweegrepe-kort sprong terug na homself, dus vang dit uitvoering vas sonder om op die aflewering van ’n gebruikersmodus-foutopsporingsuitsondering staat te maak. Die aflosdiens herstel dan die oorspronklike grepe en laat die teiken by sy toegangspunt gestop.<sup>[[2]](#references)</sup>
 
-Hierdie patroon is ook nuttig wanneer 'n vroeë laaierpad waargeneem moet word voordat normale debugger-opstelling voltooi is.<sup>[[2]](#references)</sup>
+Hierdie patroon is ook nuttig wanneer ’n vroeë laaierpad waargeneem moet word voordat die gewone foutopsporingsopstelling voltooi is.<sup>[[2]](#references)</sup>
 
-1. Skep die proses as gesuspendeer en bepaal sy werklike toegangspunt nadat die image gekarteer is.
-2. Stoor die oorspronklike toegangspuntgrepe en vervang hulle met die tweegrepe-selflus.
-3. Hervat die toegangsdraad en kontroleer die instruksiewyser herhaaldelik totdat dit die gelapte adres bereik.
-4. Suspendeer die teiken en herstel die presiese oorspronklike grepe voordat ontleding voortgaan.
+1. Skep die proses opgeskort en bepaal sy werklike toegangspunt nadat die beeld gekarteer is.
+2. Stoor die oorspronklike grepe van die toegangspunt en vervang hulle met die tweegrepe-selflus.
+3. Hervat die toegangsdraad en peil die instruksiewyser totdat dit die gelapte adres bereik.
+4. Skort die teiken op en herstel die presiese oorspronklike grepe voordat die ontleding voortgaan.
 
-Die tegniek is doelbewus indringend. As die debugger of relay afsluit voordat herstel plaasvind, kan die teiken aanhou vasdraai. KernelFlirt se plaaslike modus bied nie toegangspunt-lapping aan die relay-kant nie; begin die proses handmatig en gebruik eerder `attach <pid>`.<sup>[[2]](#references)</sup>
+Die tegniek is doelbewus indringend. As die foutopspoorder of aflosdiens voor herstel afsluit, kan die teiken bly tol. KernelFlirt se plaaslike modus bied nie toegangspuntlapwerk aan die aflosdiens nie; begin die proses handmatig en gebruik `attach <pid>` eerder.<sup>[[2]](#references)</sup>
 
-## Kies die breekpuntmeganisme
+## <span class="translation-source-anchor" id="choose-the-breakpoint-primitive"></span>Kies die breekpuntprimitief
 
-KernelFlirt bied verskeie breekpuntmeganismes met verskillende newe-effekte. Met die volgende opdragte kan 'n ontleder tussen meganismes wissel wanneer gepakte kode homself herskryf, uitvoerbare bladsye leesalleen is, of sagtewarebreekpuntgrepe se integriteit nagegaan word.<sup>[[1]](#references)[[2]](#references)</sup>
+KernelFlirt stel verskeie breekpuntmeganismes met verskillende newe-effekte beskikbaar. Die volgende opdragte laat ’n ontleder tussen primitiewe wissel wanneer verpakte kode homself herskryf, uitvoerbare bladsye leesalleen is, of sagtewarebreekpuntgrepe se integriteit nagegaan word.<sup>[[1]](#references)[[2]](#references)</sup>
 
-| Meganisme | Opdrag | Werking en gebruik |
+| Primitief | Opdrag | Meganisme en gebruik |
 | --- | --- | --- |
-| Sagteware | `bp <expr>` | MDL-gesteunde `INT3`; kan RX `.text`-bladsye instrumenteer |
-| Voorwaardelike sagteware | `bp <expr> if <condition>` | Evalueer by elke treffer en hervat stilweg wanneer vals |
+| Sagteware | `bp <expr>` | `INT3` word deur MDL ondersteun; kan RX-`.text`-bladsye instrumenteer |
+| Voorwaardelike sagteware | `bp <expr> if <condition>` | Word by elke treffer geëvalueer en hervat stilweg wanneer dit onwaar is |
 | Hardeware-uitvoering | `ba e1 <expr>` | Gebruik een van DR0-DR3 sonder om kodegrepe te verander |
-| Hardewaredata | `ba w4 <expr>` / `ba r8 <expr>` | Hou skryf- of lees-/skryfbewerkings van 1, 2, 4 of 8 grepe dop |
-| Guard page | `bm <expr> [size]` | Gebruik `PAGE_GUARD` vir 'n geheuegebiedbreekpunt |
-| Tydelik | `g <expr>`, `p` of `o` | Hulpbreekpunt vir loop-tot-adres, stap-oor en stap-uit |
+| Hardewaredata | `ba w4 <expr>` / `ba r8 <expr>` | Hou skryf- of lees/skryf-bewerkings van 1, 2, 4 of 8 grepe dop |
+| Beskermingsbladsy | `bm <expr> [size]` | Gebruik `PAGE_GUARD` vir ’n breekpunt op ’n geheuegebied |
+| Tydelik | `g <expr>`, `p` of `o` | Hulpbreekpunt vir hardloop-na-adres, stap-oor en stap-uit |
 
-Gebruik `bl` om sagteware-, hardeware-, geheue- en tydelike inskrywings te onderskei, en `bc <address|handle|all>` om hulle te verwyder. Hardewaregleuwe is skaars en werk via die toestand van debugregisters, terwyl guard pages 'n groter gebied dek, maar ook aktiveer vir onverwante toegang tot dieselfde bladsy.
+Gebruik `bl` om sagteware-, hardeware-, geheue- en tydelike inskrywings te onderskei, en `bc <address|handle|all>` om hulle te verwyder. Hardewaregleuwe is skaars en werk via die toestand van die ontfoutingsregisters, terwyl beskermingsbladsye ’n groter gebied dek, maar deur onverwante toegange tot dieselfde bladsy geaktiveer word.
 
-## Native x64- teenoor WoW64-stapuitvoering
+## <span class="translation-source-anchor" id="native-x64-versus-wow64-stepping"></span>Enkelstap vir oorspronklike x64 teenoor WoW64
 
-Native x64-enkelstap stel die verwerker se trapvlag via `IOCTL_KF_SINGLE_STEP`. Step Over dekodeer die huidige instruksie en plaas tydelike breekpunte by die moontlike volgende adresse. Step Out lees die terugkeeradres bo-aan die huidige stapel. By 'n funksieproloog kan daardie stapelaanname verkeerd wees; verkies dus 'n bekende interne breekpunt.<sup>[[2]](#references)</sup>
+Oorspronklike x64-enkelstap stel die verwerker se lokvlag via `IOCTL_KF_SINGLE_STEP`. Stap-oor dekodeer die huidige instruksie en plaas tydelike breekpunte by die moontlike volgende adresse. Stap-uit lees die terugkeeradres vanaf die bokant van die huidige stapel. By ’n funksieproloog kan dié stapelaanname verkeerd wees; verkies dus ’n bekende interne breekpunt.<sup>[[2]](#references)</sup>
 
-Die `KdTrap`-haak vang nie 32-bis-uitsonderings op dieselfde manier vas nie. Vir WoW64-teikens dekodeer die debugger die instruksie met Iced, skryf `EB FE` by die berekende volgende `EIP`, en kontroleer die draadinstruksiewysers herhaaldelik. Gevolglik is `g <address>` nie vir WoW64 beskikbaar nie, en blokkeer 'n gewone `g` die konsole totdat 'n breekpunt bereik word. Stel eers 'n bereikbare breekpunt en vermy 'n onbepaalde uitvoering, want `Ctrl+C` beëindig die konsole eerder as om die kontrole te kanselleer.<sup>[[2]](#references)</sup>
+Die `KdTrap`-haak vang nie 32-bis-uitsonderings op dieselfde manier op nie. Vir WoW64-teikens dekodeer die ontfouter die instruksie met Iced, skryf `EB FE` by die berekende volgende `EIP` en peil die instruksiewysers van die drade. Gevolglik is `g <address>` nie vir WoW64 beskikbaar nie, en ’n gewone `g` blokkeer die konsole totdat ’n breekpunt bereik word. Stel eers ’n bereikbare breekpunt en vermy ’n onbeperkte lopie, want `Ctrl+C` beëindig die konsole eerder as om die peiling te kanselleer.<sup>[[2]](#references)</sup>
 
-## Ontleding met hulp van geheue, registers en simbole
+## <span class="translation-source-anchor" id="memory-register-and-symbol-assisted-analysis"></span>Geheue-, register- en simboolondersteunde ontleding
 
-Die konsole kan 'n simboliese stop kombineer met geheue-inspeksie en 'n beheerde pleister. Soektogte aanvaar grepe-wildcards, ASCII of UTF-16 en is beperk tot 4 MB, met hoogstens 256 gerapporteerde treffers. Toekenning- en beskermingsopdragte roep die bestuurder se toeken-, vrymaak- en beskerm-IOCTL's aan.<sup>[[2]](#references)</sup>
+Die konsole kan ’n simboliese stop kombineer met geheue-inspeksie en ’n beheerde pleister. Soekoproepe aanvaar grepe-wildcards, ASCII of UTF-16 en is beperk tot 4 MB, met hoogstens 256 gerapporteerde treffers. Toekennings- en beskermingsopdragte word aan die bestuurder se allocate-, free- en protect-IOCTL’s gekoppel.<sup>[[2]](#references)</sup>
 
 ```text
 s 7ff700000000 100000 48 8b ?? c3
@@ -116,11 +116,11 @@ e rip 90 90
 .free <addr>
 ```
 
-PDB-laai lees elke afgeleë module se PE-ontfoutingsgids, onttrek sy RSDS-identifiseerder, vind die ooreenstemmende PDB deur DbgHelp/SymSrv, en verifieer dat dit as ’n PDB gelaai is. Plaas private PDB’s langs die teiken op die relay-masjien, of voeg hul gids by `_NT_SYMBOL_PATH` op die gasheer.<sup>[[2]](#references)</sup>
+PDB-laai lees elke afgeleë module se PE-ontfoutingsgids, onttrek sy RSDS-identifiseerder, vind die ooreenstemmende PDB via DbgHelp/SymSrv en bevestig dat dit as ’n PDB gelaai is. Plaas private PDB’s langs die teiken op die aflosmasjien of voeg hul gids by `_NT_SYMBOL_PATH` op die gasheer.<sup>[[2]](#references)</sup>
 
-## Kernel-gesteunde anti-debug-toestandveranderinge
+## <span class="translation-source-anchor" id="kernel-backed-anti-debug-state-changes"></span>Veranderinge aan kerngesteunde anti-ontfoutingstoestand
 
-Kernel-toegang laat die debugger toe om aanwysers te verwyder wat ’n user-mode debugger nie betroubaar kan versteek nie. Pas een verandering op ’n slag toe, bevestig die teikenkontrole en herstel die ooreenstemmende hook voordat jy die sessie beëindig.<sup>[[2]](#references)</sup>
+Kerntoegang stel die ontfouter in staat om aanduiders te verwyder wat ’n gebruikersmodusontfouter nie betroubaar kan verberg nie. Pas een verandering op ’n slag toe, bevestig die teikentoets en herstel die ooreenstemmende hook voordat jy die sessie beëindig.<sup>[[2]](#references)</sup>
 
 ```text
 !peb
@@ -134,12 +134,12 @@ ad ntqsi off
 ```
 
 - `clr_debug_port` maak `EPROCESS.DebugPort` skoon.
-- `clr_thread_hide` verwyder `HideFromDebugger` van teikendrade.
-- `ntqsi on` bedrieg `NtQuerySystemInformation`-klas `0x23` (`SystemKernelDebuggerInformation`).
-- `spoof on` laat user-mode-leesaksies van `KUSER_SHARED_DATA.KdDebuggerEnabled` vals sien, terwyl die kerneltoestand wat vir die trap-meganisme nodig is, behoue bly.
-- `stats` kontroleer hook-tellers en die aangetekende `KiDebugRoutine`-, `KdpStub`- en `KdTrap`-toestand.
+- `clr_thread_hide` verwyder `HideFromDebugger` uit teikendrade.
+- `ntqsi on` vervals klas `0x23` (`SystemKernelDebuggerInformation`) van `NtQuerySystemInformation`.
+- `spoof on` laat gebruikersmodusskanderings van `KUSER_SHARED_DATA.KdDebuggerEnabled` as vals voorkom, terwyl die kerntoestand wat vir die trapmeganisme nodig is, behoue bly.
+- `stats` kontroleer hook-tellers en die aangetekende toestand van `KiDebugRoutine`, `KdpStub` en `KdTrap`.
 
-Hierdie bewerkings verander proses- en kerneltoestand. ’n Omval, ’n verouderde inline hook, ’n verkeerde struktuur-offset of onvoltooide patch-herstel kan die VM destabiliseer. Daarom is snapshots en ’n geïsoleerde toetsondertekeningsomgewing verpligtend.<sup>[[1]](#references)</sup>
+Hierdie bewerkings verander proses- en kerntoestand. ’n Ineenstorting, verouderde inline-hook, verkeerde struktuurverskuiwing of onvoltooide herstel van ’n pleister kan die VM destabiliseer; daarom is momentopnames en ’n geïsoleerde toetsondertekeningsomgewing verpligtend.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
