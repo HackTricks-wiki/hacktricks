@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Sürücüler
 
+Sürücü bellek bozulması ilkel işlemleri ve ilkel işlem sonrası kullanımlar için [Windows çekirdeği araştırma dizini](../../binary-exploitation/windows-kernel-exploitation/README.md) ile başlayın. Dosya işlemi yarışları ve erişim denetimi hataları aşağıda bağlantılı olmaya devam ediyor.
+
 Olası **üçüncü taraf, şüpheli/savunmasız** sürücüleri arayın
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Bir sürücü, çekirdekte keyfi okuma/yazma olanağı (kötü tasarlanmış IOCTL işleyicilerinde sık görülür) sunuyorsa, doğrudan çekirdek belleğinden bir SYSTEM belirtecini çalarak ayrıcalıklarınızı yükseltebilirsiniz.<sup>[[13]](#references)</sup> Adım adım tekniği burada görebilirsiniz:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Windows çekirdeğinden yararlanmayla ilgili materyaller:
 Kullanıcı tarafından yazılabilir okuma/yazma kayıtlarına sahip çekirdek modu halka arabellek örneği için [USB MIDI döngülü akış varyantına](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming) bakın.
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Savunmasız çağrının saldırganın denetimindeki bir Object Manager yolunu açtığı yarış durumu hatalarında, aramayı bilerek yavaşlatmak (maksimum uzunlukta bileşenler veya derin dizin zincirleri kullanarak) bu süreyi mikrosaniyelerden onlarca mikrosaniyeye çıkarabilir:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Bozulmuş I/O ring üzerinden rastgele çekirdek okuma/yazma elde ettiğinizde, standart ilkel sonrası iş akışını kullanarak SYSTEM belirtecini çalın:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Kayıt defteri kovanı belleği bozulması ilkelleri
@@ -2422,7 +2424,7 @@ Microsoft, yeni özellik geçidi etkin olduğunda `CMsiTransaction::SetEEUIDirec
     - Bu, **geri almanın başlamasına** neden olur.
 
 - 13\. adım: SYSTEM DLL'inizi yükler
-    - Windows Installer:
+    - Windows Yükleyicisi:
         - Kötü amaçlı `.rbs` dosyanızı okur.
         - `.rbf` DLL'inizi hedef konuma kopyalar.
     - Artık **SYSTEM tarafından yüklenen bir yoldaki kötü amaçlı DLL'iniz** var.

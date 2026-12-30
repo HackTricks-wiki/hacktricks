@@ -1,8 +1,8 @@
-# KernelFlirt ile Windows Kernel Debugging
+# <span class="translation-source-anchor" id="windows-kernel-debugging-with-kernelflirt"></span>KernelFlirt ile Windows Çekirdeği Hata Ayıklama
 
 {{#include ../../banners/hacktricks-training.md}}
 
-KernelFlirt, kontrollü tersine mühendislik laboratuvarları için kullanılan bir Windows x64 debugger'ıdır. Host tarafındaki WPF UI veya `KfConsole.exe`, test imzalı bir Windows VM'de çalışan `KfRelay.exe`'ye komut gönderir. Relay, bu komutları `KernelFlirt.sys` için `DeviceIoControl` isteklerine dönüştürür; sürücü bellek, register, breakpoint, yürütme denetimi ve kernel modülü işlemlerini sağlar. Sürücü ayrıca `KdpStub`/`KdTrap` inline hook'u ile kernel debugging yolunu değiştirir; bu nedenle yalnızca geçici bir VM'de kullanın.<sup>[[1]](#references)</sup>
+KernelFlirt, kontrollü tersine mühendislik laboratuvarları için bir Windows x64 hata ayıklayıcısıdır. Ana makine tarafındaki bir WPF kullanıcı arayüzü veya `KfConsole.exe`, test imzalı bir Windows sanal makinesindeki `KfRelay.exe`'ye komut gönderir. Aktarıcı bunları `KernelFlirt.sys` için `DeviceIoControl` isteklerine dönüştürür. Sürücü; bellek, yazmaç, kesme noktası, yürütme denetimi ve çekirdek modülü işlemlerini sağlar. Sürücü ayrıca `KdpStub`/`KdTrap` satır içi kancasıyla çekirdek hata ayıklama yolunu değiştirir; bu nedenle yalnızca geçici bir sanal makinede kullanın.<sup>[[1]](#references)</sup>
 
 ```text
 Host UI / KfConsole
@@ -15,21 +15,21 @@ KfRelay.exe -- DeviceIoControl/IOCTL --> KernelFlirt.sys
 KfLoader.exe -- SCM load/unload/status
 ```
 
-Relay, normal bir uzak hizmetten ziyade ayrıcalıklı bir hata ayıklama sınırıdır. TCP `31337` portunu yalıtılmış bir host-only ağda tutun ve test imzalı driver'ı veya relay'i asla güvenilmeyen bir ağa açmayın.<sup>[[1]](#references)</sup>
+Aktarıcı, sıradan bir uzak hizmet değil, ayrıcalıklı bir hata ayıklama sınırıdır. TCP `31337` bağlantı noktasını yalıtılmış, yalnızca ana makineye açık bir ağda tutun ve test imzalı sürücüyü ya da aktarıcıyı güvenilmeyen bir ağa asla açmayın.<sup>[[1]](#references)</sup>
 
-İlgili Windows exploitation teknikleri:
+[Windows çekirdek araştırmaları dizininde](../../binary-exploitation/windows-kernel-exploitation/README.md) bir sürücü araştırma görevi seçin. İlgili Windows istismar teknikleri:
 
 {{#ref}}
 ../../binary-exploitation/windows-exploiting-basic-guide-oscp-lvl.md
 {{#endref}}
 
 {{#ref}}
-../../windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
-## Lab kurulumu ve ilk durak
+## <span class="translation-source-anchor" id="lab-setup-and-first-stop"></span>Laboratuvar kurulumu ve ilk duraklama
 
-Derlemeler için Windows 10/11 x64, C++ içeren Visual Studio 2022, WDK 10.0.26100.0 veya üzeri ve .NET 9 gerekir. Driver'ı ve relay'i VM içinde yükleyin, ardından host'tan bağlanın. UI, uzak bir EXE veya SYS dosyasını açabilir; **Kernel Modules** görünümü ise önceden yüklenmiş driver'lara breakpoint koyabilir.<sup>[[1]](#references)</sup>
+Derleme için Windows 10/11 x64, C++ bileşeniyle Visual Studio 2022, WDK 10.0.26100.0 veya üstü ve .NET 9 gerekir. Sürücüyü ve aktarıcıyı sanal makinenin içine yükleyin, ardından ana makineden bağlanın. Kullanıcı arayüzü uzak bir EXE veya SYS dosyası açabilir; **Kernel Modülleri** görünümü ise önceden yüklenmiş sürücülere kesme noktaları koyabilir.<sup>[[1]](#references)</sup>
 
 ```bat
 :: VM
@@ -42,7 +42,7 @@ KernelFlirt.exe
 :: Connect -> <VM-IP>
 ```
 
-Laboratuvar tamamlandığında `KfLoader.exe unload` komutunu kullanın. Konsol; bağlantısız bir REPL’i, doğrudan yerel cihaz erişimini ve relay erişimini destekler; aşağıda açıklanan deterministik `open` iş akışını yalnızca relay modu uygular.<sup>[[2]](#references)</sup>
+Laboratuvar bittiğinde `KfLoader.exe unload` komutunu kullanın. Konsol; bağlantısız REPL'yi, doğrudan yerel aygıta erişimi ve aktarıcı erişimini destekler. Aşağıda açıklanan belirleyici `open` iş akışını yalnızca aktarıcı modu uygular.<sup>[[2]](#references)</sup>
 
 ```bat
 KfConsole.exe
@@ -51,7 +51,7 @@ KfConsole.exe 10.100.102.6
 KfConsole.exe 10.100.102.6:31337
 ```
 
-Minimal bir konsol iş akışı şöyledir:<sup>[[2]](#references)</sup>
+Asgari bir konsol iş akışı:<sup>[[2]](#references)</sup>
 
 ```text
 connect 10.100.102.6:31337
@@ -64,45 +64,45 @@ r
 detach
 ```
 
-Adresler ifadelerdir. Tek başına yazılan sayılar hexadecimal’dir; ifadelerde register’lar, aritmetik işlemler, `[rsp]` gibi dereference işlemleri ve `ntdll!NtCreateFile` gibi semboller kullanılabilir. Sembol breakpoint’leri yalnızca `open` veya `attach` modülleri listeleyip PDB’lerini yükledikten sonra eklenmelidir.<sup>[[2]](#references)</sup>
+Adresler ifade olarak girilir. Yalın sayılar onaltılıktır; ifadelerde yazmaçlar, aritmetik işlemler, `[rsp]` gibi başvurudan değer alma işlemleri ve `ntdll!NtCreateFile` gibi simgeler kullanılabilir. Simgeli kesme noktaları yalnızca modüller numaralandırılıp PDB'leri yüklendikten sonra, yani `open` veya `attach` işleminden sonra eklenmelidir.<sup>[[2]](#references)</sup>
 
-## `EB FE` ile deterministik giriş noktası yakalama
+## <span class="translation-source-anchor" id="deterministic-entry-point-trapping-with-eb-fe"></span>`EB FE` ile belirleyici giriş noktası yakalama
 
-Relay tarafındaki `open`, hedefi askıya alınmış durumda oluşturur, ilk giriş noktası byte’larını kaydeder, `EB FE` yazar, giriş thread’ini devam ettirir ve instruction pointer bu adrese ulaşana kadar yoklama yapar. `EB FE`, kendisine geri atlayan iki byte’lık kısa bir jump’tır; bu nedenle user-mode debug exception’ın iletilmesine bağlı kalmadan yürütmeyi yakalar. Ardından relay, özgün byte’ları geri yükler ve hedefi giriş noktasında durmuş halde bırakır.<sup>[[2]](#references)</sup>
+Aktarıcı tarafındaki `open`, hedefi askıya alınmış durumda oluşturur, giriş noktasındaki ilk baytları kaydeder, `EB FE` yazar, giriş iş parçacığını sürdürür ve komut işaretçisi o adrese ulaşana kadar yoklama yapar. `EB FE`, kendisine geri dönen iki baytlık kısa bir atlamadır; bu nedenle kullanıcı modu hata ayıklama özel durumunun iletilmesine bel bağlamadan yürütmeyi yakalar. Ardından aktarıcı özgün baytları geri yükler ve hedefi giriş noktasında durmuş halde bırakır.<sup>[[2]](#references)</sup>
 
-Bu yöntem, normal debugger kurulumu tamamlanmadan önce erken bir loader yolunun gözlemlenmesi gerektiğinde de kullanışlıdır.<sup>[[2]](#references)</sup>
+Bu yöntem, normal hata ayıklayıcı kurulumu tamamlanmadan önce erken bir yükleyici yolunun gözlemlenmesi gerektiğinde de kullanışlıdır.<sup>[[2]](#references)</sup>
 
-1. Süreci askıya alınmış durumda oluşturun ve image map edildikten sonra gerçek giriş noktasını bulun.
-2. Giriş noktasındaki özgün byte’ları kaydedin ve yerine iki byte’lık self-loop yazın.
-3. Giriş thread’ini devam ettirin ve instruction pointer yamalanmış adrese ulaşana kadar yoklama yapın.
-4. Hedefi askıya alın ve analiz devam etmeden önce özgün byte’ların tam halini geri yükleyin.
+1. Süreci askıya alınmış durumda oluşturun ve görüntü eşlemesinden sonra gerçek giriş noktasını belirleyin.
+2. Giriş noktasındaki özgün baytları kaydedin ve bunları iki baytlık kendine döngüyle değiştirin.
+3. Giriş iş parçacığını sürdürün ve komut işaretçisi yamalanan adrese ulaşana kadar yoklama yapın.
+4. Hedefi askıya alın ve analiz devam etmeden önce özgün baytları aynen geri yükleyin.
 
-Bu yöntem bilinçli olarak müdahalecidir. Geri yükleme yapılmadan önce debugger veya relay kapanırsa hedef dönüp durabilir. KernelFlirt local mode, relay tarafında giriş noktası yamalama özelliği sunmaz; bunun yerine süreci elle başlatıp `attach <pid>` kullanın.<sup>[[2]](#references)</sup>
+Bu teknik bilerek müdahalecidir. Geri yükleme gerçekleşmeden hata ayıklayıcı veya aktarıcı kapanırsa hedef dönüp durabilir. KernelFlirt'in yerel modu, aktarıcı tarafındaki giriş noktası yamalama özelliğini sağlamaz; süreci elle başlatın ve bunun yerine `attach <pid>` kullanın.<sup>[[2]](#references)</sup>
 
-## Breakpoint mekanizmasını seçin
+## <span class="translation-source-anchor" id="choose-the-breakpoint-primitive"></span>Kesme noktası ilkelini seçin
 
-KernelFlirt, farklı yan etkileri olan çeşitli breakpoint mekanizmaları sunar. Aşağıdaki komutlar, paketlenmiş kod kendini yeniden yazdığında, executable sayfalar salt okunur olduğunda veya software breakpoint byte’larının bütünlüğü denetlendiğinde analistin mekanizmalar arasında geçiş yapmasını sağlar.<sup>[[1]](#references)[[2]](#references)</sup>
+KernelFlirt, yan etkileri farklı olan çeşitli kesme noktası mekanizmaları sunar. Paketlenmiş kod kendi kendini yeniden yazdığında, yürütülebilir sayfalar salt okunur olduğunda veya yazılım kesme noktası baytlarının bütünlüğü denetlendiğinde, aşağıdaki komutlarla ilkeller arasında geçiş yapabilirsiniz.<sup>[[1]](#references)[[2]](#references)</sup>
 
-| Mekanizma | Komut | İşleyiş ve kullanım |
+| İlkel | Komut | Mekanizma ve kullanım |
 | --- | --- | --- |
-| Software | `bp <expr>` | MDL destekli `INT3`; RX `.text` sayfalarını instrument edebilir |
-| Koşullu software | `bp <expr> if <condition>` | Her isabette değerlendirilir; koşul false olduğunda sessizce devam eder |
-| Hardware execute | `ba e1 <expr>` | Kod byte’larını değiştirmeden DR0-DR3’ten birini kullanır |
-| Hardware data | `ba w4 <expr>` / `ba r8 <expr>` | 1, 2, 4 veya 8 byte’lık yazma ya da okuma/yazma işlemlerini izler |
-| Guard page | `bm <expr> [size]` | Bellek aralığı breakpoint’i için `PAGE_GUARD` kullanır |
-| Geçici | `g <expr>`, `p` veya `o` | Adrese kadar çalıştırma, step-over ve step-out yardımcı breakpoint’i |
+| Yazılım | `bp <expr>` | MDL destekli `INT3`; RX `.text` sayfalarına araç ekleyebilir |
+| Koşullu yazılım | `bp <expr> if <condition>` | Her tetiklenmede değerlendirilir ve sonuç false olduğunda sessizce devam eder |
+| Donanım yürütmesi | `ba e1 <expr>` | Kod baytlarını değiştirmeden DR0-DR3 yuvalarından birini kullanır |
+| Donanım verisi | `ba w4 <expr>` / `ba r8 <expr>` | 1, 2, 4 veya 8 baytlık yazmaları ya da okuma/yazmaları izler |
+| Koruma sayfası | `bm <expr> [size]` | Bellek aralığı kesme noktası için `PAGE_GUARD` kullanır |
+| Geçici | `g <expr>`, `p` veya `o` | Adrese çalıştırma, adım atlayarak ilerleme ve adım dışarı çıkma yardımcı kesme noktası |
 
-Software, hardware, memory ve temporary girdileri ayırt etmek için `bl`, bunları kaldırmak için `bc <address|handle|all>` kullanın. Hardware slot’ları sınırlıdır ve debug-register durumu üzerinden uygulanır; guard page’ler ise daha geniş bir aralığı kapsar ancak aynı sayfaya yapılan ilgisiz erişimlerde de tetiklenir.
+Yazılım, donanım, bellek ve geçici girdileri ayırt etmek için `bl`, bunları kaldırmak için `bc <address|handle|all>` kullanın. Donanım yuvaları sınırlıdır ve hata ayıklama yazmaçlarının durumu üzerinden uygulanır; koruma sayfaları ise daha geniş bir aralığı kapsar ancak aynı sayfaya yapılan ilgisiz erişimlerde de tetiklenir.
 
-## Native x64 ile WoW64 üzerinde adımlama
+## <span class="translation-source-anchor" id="native-x64-versus-wow64-stepping"></span>Yerel x64 ile WoW64 adımlama
 
-Native x64’te single-step, `IOCTL_KF_SINGLE_STEP` aracılığıyla işlemci trap flag’ini ayarlar. Step Over, geçerli instruction’ı çözümler ve olası sonraki adreslerine geçici breakpoint’ler koyar. Step Out, geçerli stack’in en üstünden dönüş adresini okur. Function prologue’da bu stack varsayımı yanlış olabilir; bu nedenle bilinen bir dahili breakpoint’i tercih edin.<sup>[[2]](#references)</sup>
+Yerel x64 tek adımlı yürütme, işlemcinin tuzak bayrağını `IOCTL_KF_SINGLE_STEP` aracılığıyla ayarlar. Adım Atlayarak İlerle, geçerli komutu çözümler ve olası sonraki adreslerine geçici kesme noktaları yerleştirir. Adım Dışarı Çık, dönüş adresini geçerli yığının en üstünden okur. Bir işlev önsözünde bu yığın varsayımı yanlış olabilir; bu nedenle bilinen bir dahili kesme noktasını tercih edin.<sup>[[2]](#references)</sup>
 
-`KdTrap` hook’u 32-bit exception’ları aynı şekilde yakalamaz. WoW64 hedeflerinde debugger, Iced ile instruction’ı çözümler, hesaplanan sonraki `EIP` adresine `EB FE` yazar ve thread instruction pointer’larını yoklar. Bu nedenle `g <address>` WoW64 için kullanılamaz ve yalın `g` komutu breakpoint’e ulaşılana kadar konsolu bloke eder. Önce erişilebilir bir breakpoint ayarlayın ve süresiz çalıştırmadan kaçının; çünkü `Ctrl+C` yoklamayı iptal etmek yerine konsolu sonlandırır.<sup>[[2]](#references)</sup>
+`KdTrap` kancası, 32 bitlik istisnaları aynı şekilde yakalamaz. WoW64 hedeflerinde hata ayıklayıcı, Iced ile komutu çözümler, hesaplanan sonraki `EIP` adresine `EB FE` yazar ve iş parçacıklarının komut işaretçilerini yoklar. Sonuç olarak, `g <address>` WoW64 için kullanılamaz ve tek başına `g`, bir kesme noktasına ulaşılana kadar konsolu bloke eder. Önce erişilebilir bir kesme noktası ayarlayın ve süresiz çalıştırmaktan kaçının; çünkü `Ctrl+C` yoklamayı iptal etmek yerine konsolu sonlandırır.<sup>[[2]](#references)</sup>
 
-## Bellek, register ve sembol destekli analiz
+## <span class="translation-source-anchor" id="memory-register-and-symbol-assisted-analysis"></span>Bellek, yazmaç ve sembol destekli analiz
 
-Konsol, sembolik bir durdurmayı bellek incelemesi ve kontrollü bir yamayla bir arada kullanabilir. Arama çağrıları byte wildcard’larını, ASCII’yi veya UTF-16’yı kabul eder; 4 MB ile sınırlıdır ve en fazla 256 eşleşme bildirir. Allocation ve protection komutları sürücünün allocate, free ve protect IOCTL’lerine karşılık gelir.<sup>[[2]](#references)</sup>
+Konsol; sembolik bir durdurma noktasını bellek incelemesi ve kontrollü bir yamayla birleştirebilir. Arama çağrıları bayt joker karakterlerini, ASCII'yi veya UTF-16'yı kabul eder; arama 4 MB ile ve bildirilen eşleşme sayısı en fazla 256 ile sınırlıdır. Ayırma ve koruma komutları, sürücünün ayırma, serbest bırakma ve koruma IOCTL'lerine karşılık gelir.<sup>[[2]](#references)</sup>
 
 ```text
 s 7ff700000000 100000 48 8b ?? c3
@@ -116,11 +116,11 @@ e rip 90 90
 .free <addr>
 ```
 
-PDB yükleme, her uzak modülün PE debug dizinini okur, RSDS tanımlayıcısını çıkarır, DbgHelp/SymSrv aracılığıyla eşleşen PDB'yi bulur ve PDB olarak yüklendiğini doğrular. Özel PDB'leri relay makinesinde hedefin yanına yerleştirin veya dizinlerini host üzerindeki `_NT_SYMBOL_PATH`'e ekleyin.<sup>[[2]](#references)</sup>
+PDB yükleme işlemi, her uzak modülün PE hata ayıklama dizinini okur, RSDS tanımlayıcısını çıkarır, DbgHelp/SymSrv aracılığıyla eşleşen PDB'yi bulur ve PDB olarak yüklendiğini doğrular. Özel PDB dosyalarını geçiş makinesinde hedefin yanına koyun veya dizinlerini ana makinedeki `_NT_SYMBOL_PATH` değişkenine ekleyin.<sup>[[2]](#references)</sup>
 
-## Kernel destekli anti-debug durum değişiklikleri
+## <span class="translation-source-anchor" id="kernel-backed-anti-debug-state-changes"></span>Çekirdek destekli hata ayıklama karşıtı durum değişiklikleri
 
-Kernel erişimi, debugger'ın kullanıcı modu debugger'ının güvenilir biçimde gizleyemediği göstergeleri kaldırmasını sağlar. Her seferinde tek bir değişiklik uygulayın, hedefin kontrolünü doğrulayın ve oturumu bitirmeden önce ilgili hook'u geri alın.<sup>[[2]](#references)</sup>
+Çekirdek erişimi, hata ayıklayıcının kullanıcı kipindeki bir hata ayıklayıcının güvenilir biçimde gizleyemeyeceği göstergeleri kaldırmasını sağlar. Her seferinde tek bir değişiklik uygulayın, hedef denetimini doğrulayın ve oturumu sonlandırmadan önce ilgili kancayı geri alın.<sup>[[2]](#references)</sup>
 
 ```text
 !peb
@@ -134,16 +134,16 @@ ad ntqsi off
 ```
 
 - `clr_debug_port`, `EPROCESS.DebugPort` değerini temizler.
-- `clr_thread_hide`, hedef thread’lerden `HideFromDebugger` değerini kaldırır.
-- `ntqsi on`, `NtQuerySystemInformation` sınıfı `0x23`’ü (`SystemKernelDebuggerInformation`) taklit eder.
-- `spoof on`, trap mekanizmasının gerektirdiği kernel durumunu korurken kullanıcı modundaki `KUSER_SHARED_DATA.KdDebuggerEnabled` okumalarının false görmesini sağlar.
-- `stats`, hook sayaçlarını ve kaydedilen `KiDebugRoutine`, `KdpStub` ve `KdTrap` durumunu denetler.
+- `clr_thread_hide`, hedef iş parçacıklarındaki `HideFromDebugger` değerini kaldırır.
+- `ntqsi on`, `NtQuerySystemInformation` sınıfı `0x23`'ü (`SystemKernelDebuggerInformation`) taklit eder.
+- `spoof on`, tuzak mekanizması için gereken çekirdek durumunu korurken kullanıcı kipindeki `KUSER_SHARED_DATA.KdDebuggerEnabled` okumalarının false görmesini sağlar.
+- `stats`, kanca sayaçlarını ve kaydedilen `KiDebugRoutine`, `KdpStub` ve `KdTrap` durumlarını denetler.
 
-Bu işlemler process ve kernel durumunu değiştirir. Bir çökme, eski bir inline hook, yanlış bir yapı ofseti veya tamamlanmamış bir yama geri yüklemesi VM’yi kararsız hâle getirebilir; bu nedenle snapshot’lar ve yalıtılmış bir test-signing ortamı zorunludur.<sup>[[1]](#references)</sup>
+Bu işlemler süreç ve çekirdek durumunu değiştirir. Çökme, eski kalmış satır içi kanca, yanlış yapı ofseti veya tamamlanmamış yama geri yüklemesi sanal makineyi kararsızlaştırabilir; bu nedenle anlık görüntüler ve yalıtılmış bir test imzalama ortamı zorunludur.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [KernelFlirt deposu ve ana belgeleri](https://github.com/AkaTorich/KernelFlirt)
-- [2] [KernelFlirt konsol başvuru belgesi](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+- [2] [KernelFlirt konsol başvurusu](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
 
 {{#include ../../banners/hacktricks-training.md}}
