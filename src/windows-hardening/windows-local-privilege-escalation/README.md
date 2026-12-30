@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Драйвери
 
+Щодо примітивів пошкодження пам’яті в драйверах і способів їх використання після експлуатації примітива почніть з [індексу досліджень ядра Windows](../../binary-exploitation/windows-kernel-exploitation/README.md). Нижче наведено посилання на гонки під час операцій із файлами та помилки перевірки доступу.
+
 Шукайте можливі **дивні/вразливі драйвери сторонніх виробників**
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Якщо драйвер надає примітив довільного читання/запису в ядрі (що часто трапляється в погано спроєктованих обробниках IOCTL), можна підвищити привілеї, безпосередньо викравши токен SYSTEM із пам’яті ядра.<sup>[[13]](#references)</sup> Покрокова інструкція тут:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ kernel-mode-file-access-check-bypass.md
 Приклад кільцевого буфера в режимі ядра з доступними для запису з користувацького режиму регістрами читання/запису наведено у [варіанті з циклічним потоковим передаванням USB MIDI](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Для помилок типу «гонитва», коли вразливий виклик відкриває шлях Object Manager, контрольований зловмисником, навмисне сповільнення пошуку (за допомогою компонентів максимальної довжини або глибоких ланцюжків каталогів) може збільшити вікно з мікросекунд до десятків мікросекунд:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Отримавши довільне читання/запис у ядрі через пошкоджений I/O ring, викрадіть токен SYSTEM, скориставшись стандартною процедурою після отримання примітива:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Примітиви пошкодження пам’яті куща реєстру
