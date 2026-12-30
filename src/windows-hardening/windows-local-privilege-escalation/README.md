@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>ドライバー
 
+ドライバーのメモリ破損プリミティブと、プリミティブ実行後の活用方法については、[Windows カーネル研究インデックス](../../binary-exploitation/windows-kernel-exploitation/README.md)から始めてください。ファイル操作の競合やアクセスチェックのバグについては、以下に引き続きリンクしています。
+
 **不審なサードパーティ製ドライバーや脆弱なドライバー**がないか探します。
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 ドライバーが任意のカーネル読み取り／書き込みプリミティブ（設計の不十分なIOCTLハンドラーでよく見られます）を公開している場合、カーネルメモリからSYSTEMトークンを直接奪取して権限を昇格できます。<sup>[[13]](#references)</sup>手順を追った手法はこちらをご覧ください。
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Windowsカーネルの悪用に関する関連資料：
 ユーザーが書き込み可能な読み取り／書き込みレジスターを持つカーネルモードのリングバッファー事例については、[USB MIDIのループ・ストリーミング版](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming)をご覧ください。
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 脆弱な呼び出しが攻撃者の制御下にあるObject Managerパスを開く競合状態のバグでは、検索を意図的に遅らせる（最大長のコンポーネントや深いディレクトリ階層を使う）ことで、時間枠をマイクロ秒単位から数十マイクロ秒に延ばせます。
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 破損したI/O ringからカーネルの任意読み書きを得たら、標準的なプリミティブ取得後の手順でSYSTEMトークンを窃取します：
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>レジストリハイブのメモリ破損プリミティブ
