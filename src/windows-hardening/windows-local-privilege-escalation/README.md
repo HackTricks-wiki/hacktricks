@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Upravljački programi
 
+Za primitivne operacije oštećenja memorije u upravljačkim programima i njihovu upotrebu nakon primitivne operacije, počnite od [indeksa istraživanja Windows jezgra](../../binary-exploitation/windows-kernel-exploitation/README.md). Trke pri operacijama nad datotekama i greške u proverama pristupa ostaju povezane ispod.
+
 Potražite moguće **sumnjive/ranjive upravljačke programe nezavisnih proizvođača** .
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Ako upravljački program omogućava proizvoljno čitanje/upisivanje u jezgro (što je čest slučaj kod loše projektovanih IOCTL rukovalaca), možete da eskalirate privilegije direktnim preuzimanjem SYSTEM tokena iz memorije jezgra.<sup>[[13]](#references)</sup> Pogledajte tehniku korak po korak ovde:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Povezani materijali o iskorišćavanju ranjivosti Windows jezgra:
 Za slučaj bafera u kružnom toku u režimu jezgra sa registrima za čitanje/upis koje može da menja korisnik, pogledajte [varijantu sa USB MIDI petljanjem strimovanog toka](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Kod grešaka usled trke u kojima ranjivi poziv otvara putanju Object Manager-a pod kontrolom napadača, namerno usporavanje pretrage (pomoću komponenti maksimalne dužine ili dubokih lanaca direktorijuma) može da produži vremenski prozor sa mikrosekundi na desetine mikrosekundi:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Kada oštećeni I/O ring omogući proizvoljno čitanje/pisanje u kernelu, preuzmite SYSTEM token standardnim postupkom nakon dobijanja primitiva:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Primitivi za oštećenje memorije košnice registra
