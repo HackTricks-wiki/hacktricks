@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Controladores
 
+Para primitivas de corrupção de memória em drivers e usos pós-primitiva, comece pelo [índice de pesquisa do kernel do Windows](../../binary-exploitation/windows-kernel-exploitation/README.md). Condições de corrida em operações de arquivo e bugs de verificação de acesso continuam vinculados abaixo.
+
 Procure drivers **de terceiros suspeitos/vulneráveis**
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Se um driver expuser uma primitiva arbitrária de leitura/gravação no kernel (comum em manipuladores de IOCTL mal projetados), você poderá escalar privilégios roubando diretamente um token SYSTEM da memória do kernel.<sup>[[13]](#references)</sup> Veja a técnica passo a passo aqui:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Material relacionado à exploração do kernel do Windows:
 Para um caso de buffer circular em modo kernel com registradores de leitura/gravação acessíveis ao usuário, consulte a [variante de transmissão em loop de MIDI USB](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Em bugs de condição de corrida nos quais a chamada vulnerável abre um caminho do Object Manager controlado pelo invasor, desacelerar deliberadamente a pesquisa (usando componentes com comprimento máximo ou cadeias profundas de diretórios) pode ampliar a janela de microssegundos para dezenas de microssegundos:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Depois de obter leitura/gravação arbitrária no kernel por meio do I/O ring corrompido, roube um token SYSTEM usando o fluxo de trabalho padrão pós-primordiais:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Primitivas de corrupção de memória de hive do Registro
