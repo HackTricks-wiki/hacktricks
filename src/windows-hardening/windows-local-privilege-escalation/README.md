@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### Drivers
 
+For driver memory-corruption primitives and post-primitive uses, start with the [Windows kernel research index](../../binary-exploitation/windows-kernel-exploitation/README.md). File-operation races and access-check bugs remain linked below.
+
 Look for possible **third party weird/vulnerable** drivers
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 If a driver exposes an arbitrary kernel read/write primitive (common in poorly designed IOCTL handlers), you can escalate by stealing a SYSTEM token directly from kernel memory.<sup>[[13]](#references)</sup> See the step‑by‑step technique here:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Related Windows kernel-exploitation material:
 For a kernel-mode ring-buffer case with user-writable read/write registers, see the [USB MIDI looped-streaming variant](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 For race-condition bugs where the vulnerable call opens an attacker-controlled Object Manager path, deliberately slowing the lookup (using max-length components or deep directory chains) can stretch the window from microseconds to tens of microseconds:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Once you obtain arbitrary kernel read/write from the corrupted I/O ring, steal a SYSTEM token using the standard post-primitive workflow:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### Registry hive memory corruption primitives
