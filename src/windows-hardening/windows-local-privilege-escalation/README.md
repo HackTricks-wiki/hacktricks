@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Προγράμματα οδήγησης
 
+Για primitives αλλοίωσης μνήμης σε προγράμματα οδήγησης και χρήσεις μετά το primitive, ξεκινήστε από το [ευρετήριο έρευνας για τον πυρήνα των Windows](../../binary-exploitation/windows-kernel-exploitation/README.md). Οι συνθήκες ανταγωνισμού σε λειτουργίες αρχείων και τα σφάλματα ελέγχου πρόσβασης παραμένουν συνδεδεμένα παρακάτω.
+
 Αναζητήστε πιθανά **περίεργα/ευάλωτα προγράμματα οδήγησης τρίτων**
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Αν ένα πρόγραμμα οδήγησης παρέχει μια αυθαίρετη δυνατότητα ανάγνωσης/εγγραφής στον πυρήνα (συχνή σε κακοσχεδιασμένους χειριστές IOCTL), μπορείτε να κλιμακώσετε τα προνόμιά σας κλέβοντας απευθείας ένα διακριτικό SYSTEM από τη μνήμη του πυρήνα.<sup>[[13]](#references)</sup> Δείτε εδώ την τεχνική βήμα προς βήμα:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ kernel-mode-file-access-check-bypass.md
 Για περίπτωση κυκλικού buffer σε λειτουργία πυρήνα με καταχωρητές ανάγνωσης/εγγραφής που μπορούν να τροποποιηθούν από τον χρήστη, δείτε την [παραλλαγή USB MIDI με κυκλική ροή](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Για σφάλματα συνθηκών ανταγωνισμού, όπου η ευάλωτη κλήση ανοίγει μια διαδρομή του Object Manager που ελέγχεται από τον εισβολέα, η σκόπιμη επιβράδυνση της αναζήτησης (με στοιχεία μέγιστου μήκους ή βαθιές αλυσίδες καταλόγων) μπορεί να διευρύνει το χρονικό περιθώριο από μικροδευτερόλεπτα σε δεκάδες μικροδευτερόλεπτα:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Μόλις αποκτήσετε αυθαίρετη ανάγνωση/εγγραφή στον πυρήνα μέσω του αλλοιωμένου I/O ring, υποκλέψτε ένα διακριτικό SYSTEM ακολουθώντας την τυπική διαδικασία μετά την απόκτηση της πρωταρχικής δυνατότητας:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Πρωταρχικές δυνατότητες αλλοίωσης μνήμης κυψέλης μητρώου
