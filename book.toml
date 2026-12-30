@@ -31,6 +31,10 @@ default-theme = "hacktricks-light"
 hash-files = false
 
 [output.html.redirect]
+"/windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.html" = "../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.html"
+"/windows-hardening/windows-local-privilege-escalation/cloud-files-placeholder-name-toctou.html" = "../../binary-exploitation/windows-kernel-exploitation/cloud-files-placeholder-name-toctou.html"
+"/windows-hardening/windows-local-privilege-escalation/windows-kernel-rootkits-and-dkom.html" = "../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.html"
+"/binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.html" = "windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.html"
 "/generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/suricata-and-iptables-cheatsheet.html" = "../../../linux-hardening/network-information/iptables-and-suricata.html"
 "/generic-methodologies-and-resources/pentesting-network/dds-rtps-security.html" = "../../network-services-pentesting/dds-rtps-security.html"
 "/network-services-pentesting/584-pentesting-afp.html" = "548-pentesting-afp.html"

@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>驱动程序
 
+有关驱动程序内存损坏原语和原语后的利用，请从[Windows 内核研究索引](../../binary-exploitation/windows-kernel-exploitation/README.md)开始。文件操作竞态和访问检查错误仍链接在下方。
+
 查找可能存在的**第三方异常/易受攻击**驱动程序
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 如果驱动程序暴露了任意内核读/写原语（这在设计不佳的 IOCTL 处理程序中很常见），就可以直接从内核内存中窃取 SYSTEM 令牌来提升权限。<sup>[[13]](#references)</sup>分步操作方法见此处：
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ kernel-mode-file-access-check-bypass.md
 对于用户可写读/写寄存器的内核模式环形缓冲区案例，请参阅[USB MIDI 循环流变体](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming)。
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 对于易受攻击的调用会打开攻击者控制的 Object Manager 路径的竞态条件漏洞，可以通过刻意拖慢查找过程（使用最大长度的路径组件或深层目录链）将时间窗口从几微秒延长到几十微秒：
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 从受损的 I/O 环获得任意内核读写后，按照标准的原语后续流程窃取 SYSTEM 令牌：
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>注册表配置单元内存破坏原语
