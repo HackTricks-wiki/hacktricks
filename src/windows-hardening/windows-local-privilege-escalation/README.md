@@ -101,7 +101,7 @@ Get-Hotfix -description "Security update" #List only "Security Update" patches
 
 - _post/windows/gather/enum_patches_
 - _post/multi/recon/local_exploit_suggester_
-- [_watson_](https://github.com/rasta-mouse/Watson)
+- [_왓슨_](https://github.com/rasta-mouse/Watson)
 - [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) _(Winpeas에는 watson이 포함되어 있습니다)_
 - [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) — OS 빌드, 설치된 업데이트 및 해당 가능성이 있는 권고 항목을 조사합니다. 결과가 적용되는 것으로 판단하기 전에 정확한 제품과 이를 대체하는 업데이트를 확인하세요.
 
@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>드라이버
 
+드라이버 메모리 손상 프리미티브와 프리미티브 실행 후 활용 사례는 [Windows 커널 연구 색인](../../binary-exploitation/windows-kernel-exploitation/README.md)부터 살펴보세요. 파일 작업 경쟁 상태와 접근 검사 버그는 아래에 계속 연결되어 있습니다.
+
 **이상하거나 취약한 서드파티** 드라이버가 있는지 확인하세요.
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 드라이버가 임의의 커널 읽기/쓰기 기능을 노출한다면(설계가 부실한 IOCTL 처리기에서 흔함), 커널 메모리에서 SYSTEM 토큰을 직접 탈취해 권한을 상승시킬 수 있습니다.<sup>[[13]](#references)</sup> 단계별 기법은 여기에서 확인하세요:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ kernel-mode-file-access-check-bypass.md
 사용자가 쓸 수 있는 읽기/쓰기 레지스터를 사용하는 커널 모드 링 버퍼 사례는 [USB MIDI 루프 스트리밍 변형](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming)을 참조하세요.
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 취약한 호출이 공격자가 제어하는 Object Manager 경로를 여는 경쟁 조건 버그의 경우, 조회를 의도적으로 지연시키면(최대 길이 구성 요소나 깊은 디렉터리 체인을 사용) 경쟁 가능 구간을 마이크로초 단위에서 수십 마이크로초 단위로 늘릴 수 있습니다:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 손상된 I/O 링에서 임의의 커널 읽기/쓰기를 확보한 후, 일반적인 익스플로잇 후속 절차에 따라 SYSTEM 토큰을 탈취합니다:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>레지스트리 하이브 메모리 손상 기법
