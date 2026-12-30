@@ -1,8 +1,8 @@
-# KernelFlirt के साथ Windows Kernel Debugging
+# <span class="translation-source-anchor" id="windows-kernel-debugging-with-kernelflirt"></span>KernelFlirt के साथ Windows कर्नेल डिबगिंग
 
 {{#include ../../banners/hacktricks-training.md}}
 
-KernelFlirt नियंत्रित reverse-engineering labs के लिए Windows x64 debugger है। Host-side WPF UI या `KfConsole.exe`, test-signed Windows VM में `KfRelay.exe` को commands भेजता है। Relay इन्हें `KernelFlirt.sys` के लिए `DeviceIoControl` requests में बदलता है। यह driver memory, registers, breakpoints, execution control और kernel-module operations उपलब्ध कराता है। Driver `KdpStub`/`KdTrap` inline hook के ज़रिए kernel debugging path को भी modify करता है, इसलिए इसका उपयोग केवल disposable VM में करें।<sup>[[1]](#references)</sup>
+KernelFlirt नियंत्रित रिवर्स-इंजीनियरिंग लैब के लिए Windows x64 डीबगर है। होस्ट-साइड WPF UI या `KfConsole.exe`, टेस्ट-साइन किए गए Windows VM में मौजूद `KfRelay.exe` को कमांड भेजता है। रिले उन्हें `DeviceIoControl` अनुरोधों में बदलता है, जिन्हें `KernelFlirt.sys` संभालता है। यह मेमोरी, रजिस्टर, ब्रेकपॉइंट, निष्पादन-नियंत्रण और कर्नेल-मॉड्यूल ऑपरेशन उपलब्ध कराता है। ड्राइवर `KdpStub`/`KdTrap` इनलाइन हुक के साथ कर्नेल डिबगिंग पथ को भी संशोधित करता है, इसलिए इसका उपयोग केवल ऐसे VM में करें जिसे छोड़ देने में कोई समस्या न हो।<sup>[[1]](#references)</sup>
 
 ```text
 Host UI / KfConsole
@@ -15,21 +15,21 @@ KfRelay.exe -- DeviceIoControl/IOCTL --> KernelFlirt.sys
 KfLoader.exe -- SCM load/unload/status
 ```
 
-Relay सामान्य remote service के बजाय एक privileged debugging boundary है। TCP `31337` को isolated host-only network पर रखें और test-signed driver या relay को कभी भी untrusted network पर expose न करें।<sup>[[1]](#references)</sup>
+रिले सामान्य रिमोट सेवा के बजाय एक विशेषाधिकार-प्राप्त डिबगिंग सीमा है। TCP `31337` को अलग-थलग होस्ट-ओनली नेटवर्क पर रखें और टेस्ट-साइन किए गए ड्राइवर या रिले को कभी भी अविश्वसनीय नेटवर्क के सामने न रखें।<sup>[[1]](#references)</sup>
 
-संबंधित Windows exploitation techniques:
+[Windows कर्नेल अनुसंधान अनुक्रमणिका](../../binary-exploitation/windows-kernel-exploitation/README.md) में ड्राइवर-अनुसंधान का कोई कार्य चुनें। Windows एक्सप्लॉइटेशन की संबंधित तकनीकें:
 
 {{#ref}}
 ../../binary-exploitation/windows-exploiting-basic-guide-oscp-lvl.md
 {{#endref}}
 
 {{#ref}}
-../../windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
-## Lab setup और पहला पड़ाव
+## <span class="translation-source-anchor" id="lab-setup-and-first-stop"></span>लैब सेटअप और पहला स्टॉप
 
-Build के लिए Windows 10/11 x64, C++ के साथ Visual Studio 2022, WDK 10.0.26100.0 या बाद का संस्करण, और .NET 9 आवश्यक हैं। Driver और relay को VM के अंदर load करें, फिर host से connect करें। UI किसी remote EXE या SYS को खोल सकता है, और **Kernel Modules** view पहले से loaded drivers में breakpoints सेट कर सकता है।<sup>[[1]](#references)</sup>
+बिल्ड के लिए Windows 10/11 x64, C++ के साथ Visual Studio 2022, WDK 10.0.26100.0 या बाद का संस्करण, और .NET 9 आवश्यक हैं। VM के भीतर ड्राइवर और रिले लोड करें, फिर होस्ट से कनेक्ट करें। UI किसी रिमोट EXE या SYS को खोल सकता है और **कर्नेल मॉड्यूल** दृश्य में पहले से लोड किए गए ड्राइवरों पर ब्रेकपॉइंट लगाए जा सकते हैं।<sup>[[1]](#references)</sup>
 
 ```bat
 :: VM
@@ -42,7 +42,7 @@ KernelFlirt.exe
 :: Connect -> <VM-IP>
 ```
 
-Lab पूरा होने पर `KfLoader.exe unload` का उपयोग करें। Console unconnected REPL, direct local-device access और relay access को support करता है; नीचे बताए गए deterministic `open` workflow को केवल relay mode लागू करता है।<sup>[[2]](#references)</sup>
+लैब पूरा होने पर `KfLoader.exe unload` का उपयोग करें। कंसोल में बिना कनेक्शन वाला REPL, सीधे स्थानीय डिवाइस तक पहुँच और रिले तक पहुँच उपलब्ध है; नीचे बताई गई नियतात्मक `open` कार्यप्रणाली केवल रिले मोड में लागू होती है।<sup>[[2]](#references)</sup>
 
 ```bat
 KfConsole.exe
@@ -51,7 +51,7 @@ KfConsole.exe 10.100.102.6
 KfConsole.exe 10.100.102.6:31337
 ```
 
-एक न्यूनतम कंसोल वर्कफ़्लो है:<sup>[[2]](#references)</sup>
+कंसोल की एक न्यूनतम कार्यप्रणाली:<sup>[[2]](#references)</sup>
 
 ```text
 connect 10.100.102.6:31337
@@ -64,45 +64,45 @@ r
 detach
 ```
 
-Addresses expressions होते हैं। Bare numbers hexadecimal होते हैं, और expressions में registers, arithmetic, `[rsp]` जैसे dereferences और `ntdll!NtCreateFile` जैसे symbols हो सकते हैं। Symbol breakpoints केवल `open` या `attach` के modules enumerate करने और उनके PDBs load करने के बाद ही जोड़ने चाहिए।<sup>[[2]](#references)</sup>
+पते एक्सप्रेशन होते हैं। बिना उपसर्ग वाली संख्याएँ हेक्साडेसिमल होती हैं और एक्सप्रेशन में रजिस्टर, अंकगणित, `[rsp]` जैसे डिरेफ़रेंस और `ntdll!NtCreateFile` जैसे प्रतीक इस्तेमाल किए जा सकते हैं। प्रतीक ब्रेकपॉइंट केवल तब जोड़ें, जब `open` या `attach` मॉड्यूलों की गणना कर चुका हो और उनके PDB लोड हो चुके हों।<sup>[[2]](#references)</sup>
 
-## `EB FE` से deterministic entry-point trapping
+## <span class="translation-source-anchor" id="deterministic-entry-point-trapping-with-eb-fe"></span>`EB FE` के साथ नियतात्मक एंट्री-पॉइंट ट्रैपिंग
 
-Relay-side `open` target को suspended अवस्था में बनाता है, उसके पहले entry-point bytes save करता है, `EB FE` लिखता है, entry thread को resume करता है और तब तक poll करता है, जब तक उसका instruction pointer उस address तक न पहुँच जाए। `EB FE` खुद पर वापस जाने वाला two-byte short jump है, इसलिए यह user-mode debug exception के delivery पर निर्भर हुए बिना execution को trap करता है। फिर relay original bytes restore करता है और target को उसके entry point पर रुका हुआ छोड़ता है।<sup>[[2]](#references)</sup>
+रिले-साइड `open` लक्ष्य को निलंबित अवस्था में बनाता है, उसके शुरुआती एंट्री-पॉइंट बाइट सहेजता है, `EB FE` लिखता है, एंट्री थ्रेड को फिर से शुरू करता है और तब तक जाँच करता है जब तक उसका निर्देश-पॉइंटर उस पते तक न पहुँच जाए। `EB FE` स्वयं पर वापस जाने वाला दो-बाइट का शॉर्ट जंप है, इसलिए यह यूज़र-मोड डिबग अपवाद डिलीवर होने पर निर्भर हुए बिना निष्पादन को ट्रैप करता है। इसके बाद रिले मूल बाइट बहाल करता है और लक्ष्य को उसके एंट्री-पॉइंट पर रुका हुआ छोड़ देता है।<sup>[[2]](#references)</sup>
 
-यह pattern तब भी उपयोगी है, जब normal debugger setup पूरा होने से पहले किसी शुरुआती loader path को observe करना हो।<sup>[[2]](#references)</sup>
+यह तरीका तब भी उपयोगी है, जब सामान्य डीबगर सेटअप पूरा होने से पहले किसी शुरुआती लोडर पथ को देखना हो।<sup>[[2]](#references)</sup>
 
-1. Process को suspended अवस्था में बनाएँ और image mapping के बाद उसका वास्तविक entry point resolve करें।
-2. Original entry-point bytes save करें और उन्हें two-byte self-loop से बदलें।
-3. Entry thread को resume करें और उसके instruction pointer को तब तक poll करें, जब तक वह patched address तक न पहुँच जाए।
-4. Target को suspend करें और analysis जारी रखने से पहले बिल्कुल वही original bytes restore करें।
+1. प्रोसेस को निलंबित अवस्था में बनाएँ और इमेज मैप होने के बाद उसका वास्तविक एंट्री-पॉइंट पता करें।
+2. मूल एंट्री-पॉइंट बाइट सहेजें और उनकी जगह दो-बाइट का सेल्फ-लूप लिखें।
+3. एंट्री थ्रेड को फिर से शुरू करें और उसके निर्देश-पॉइंटर को तब तक जाँचें, जब तक वह पैच किए गए पते तक न पहुँच जाए।
+4. लक्ष्य को निलंबित करें और विश्लेषण आगे बढ़ने से पहले ठीक वही मूल बाइट बहाल करें।
 
-यह technique जानबूझकर intrusive है। यदि restoration से पहले debugger या relay बंद हो जाए, तो target लगातार loop करता रह सकता है। KernelFlirt local mode relay-side entry patching उपलब्ध नहीं कराता; इसके बजाय process को manually start करें और `attach <pid>` का उपयोग करें।<sup>[[2]](#references)</sup>
+यह तरीका जानबूझकर दखल देने वाला है। यदि बहाली से पहले डीबगर या रिले बंद हो जाए, तो लक्ष्य लगातार लूप में घूमता रह सकता है। KernelFlirt का लोकल मोड रिले-साइड एंट्री पैचिंग उपलब्ध नहीं कराता; प्रोसेस को मैन्युअल रूप से शुरू करें और इसके बजाय `attach <pid>` का उपयोग करें।<sup>[[2]](#references)</sup>
 
-## Breakpoint primitive चुनें
+## <span class="translation-source-anchor" id="choose-the-breakpoint-primitive"></span>ब्रेकपॉइंट प्रिमिटिव चुनें
 
-KernelFlirt कई breakpoint mechanisms उपलब्ध कराता है, जिनके side effects अलग-अलग होते हैं। Packed code के खुद को rewrite करने पर, executable pages के read-only होने पर या software breakpoint bytes के integrity-checked होने पर analyst primitives बदलने के लिए नीचे दिए गए commands का उपयोग कर सकता है।<sup>[[1]](#references)[[2]](#references)</sup>
+KernelFlirt कई तरह के ब्रेकपॉइंट तंत्र उपलब्ध कराता है, जिनके दुष्प्रभाव अलग-अलग हैं। नीचे दिए गए कमांड विश्लेषक को प्रिमिटिव बदलने देते हैं, जब पैक किया गया कोड खुद को फिर से लिखता हो, एक्ज़ीक्यूटेबल पेज केवल-पढ़ने योग्य हों, या सॉफ़्टवेयर ब्रेकपॉइंट बाइट की इंटेग्रिटी जाँची जाती हो।<sup>[[1]](#references)[[2]](#references)</sup>
 
-| Primitive | Command | Mechanism और उपयोग |
+| प्रिमिटिव | कमांड | तंत्र और उपयोग |
 | --- | --- | --- |
-| Software | `bp <expr>` | MDL-backed `INT3`; RX `.text` pages को instrument कर सकता है |
-| Conditional software | `bp <expr> if <condition>` | हर hit पर evaluate करता है और condition false होने पर चुपचाप resume करता है |
-| Hardware execute | `ba e1 <expr>` | Code bytes बदले बिना DR0-DR3 में से एक का उपयोग करता है |
-| Hardware data | `ba w4 <expr>` / `ba r8 <expr>` | 1, 2, 4 या 8 bytes के writes या reads/writes को watch करता है |
-| Guard page | `bm <expr> [size]` | Memory-range breakpoint के लिए `PAGE_GUARD` का उपयोग करता है |
-| Temporary | `g <expr>`, `p`, or `o` | Run-to-address, step-over और step-out helper breakpoint |
+| सॉफ़्टवेयर | `bp <expr>` | MDL-समर्थित `INT3`; RX `.text` पेजों को इंस्ट्रूमेंट कर सकता है |
+| सशर्त सॉफ़्टवेयर | `bp <expr> if <condition>` | हर हिट पर मूल्यांकन करता है और false होने पर बिना कोई संकेत दिए आगे चलता है |
+| हार्डवेयर एक्ज़ीक्यूट | `ba e1 <expr>` | कोड बाइट बदले बिना DR0-DR3 में से एक का उपयोग करता है |
+| हार्डवेयर डेटा | `ba w4 <expr>` / `ba r8 <expr>` | 1, 2, 4 या 8 बाइट के लेखन या पढ़ने/लिखने पर नज़र रखता है |
+| गार्ड पेज | `bm <expr> [size]` | मेमोरी-रेंज ब्रेकपॉइंट के लिए `PAGE_GUARD` का उपयोग करता है |
+| अस्थायी | `g <expr>`, `p` या `o` | रन-टू-एड्रेस, स्टेप-ओवर और स्टेप-आउट हेल्पर ब्रेकपॉइंट |
 
-Software, hardware, memory और temporary entries में अंतर जानने के लिए `bl` का उपयोग करें, और उन्हें हटाने के लिए `bc <address|handle|all>` का। Hardware slots सीमित होते हैं और debug-register state के ज़रिए लागू होते हैं, जबकि guard pages बड़ा range cover करते हैं, लेकिन उसी page पर होने वाले असंबंधित accesses पर भी trigger होते हैं।
+सॉफ़्टवेयर, हार्डवेयर, मेमोरी और अस्थायी प्रविष्टियों में अंतर करने के लिए `bl` का उपयोग करें, और उन्हें हटाने के लिए `bc <address|handle|all>` का। हार्डवेयर स्लॉट सीमित होते हैं और डिबग-रजिस्टर की स्थिति के ज़रिए लागू होते हैं, जबकि गार्ड पेज बड़े रेंज को कवर करते हैं, लेकिन उसी पेज पर होने वाले असंबंधित एक्सेस पर भी ट्रिगर होते हैं।
 
-## Native x64 बनाम WoW64 stepping
+## <span class="translation-source-anchor" id="native-x64-versus-wow64-stepping"></span>नेटिव x64 बनाम WoW64 स्टेपिंग
 
-Native x64 single-step, `IOCTL_KF_SINGLE_STEP` के ज़रिए processor trap flag सेट करता है। Step Over मौजूदा instruction को decode करता है और उसके संभावित अगले addresses पर temporary breakpoints लगाता है। Step Out मौजूदा stack के top से return address पढ़ता है। Function prologue पर stack की यह धारणा गलत हो सकती है, इसलिए किसी ज्ञात internal breakpoint को प्राथमिकता दें।<sup>[[2]](#references)</sup>
+नेटिव x64 सिंगल-स्टेप, `IOCTL_KF_SINGLE_STEP` के ज़रिए प्रोसेसर का ट्रैप फ़्लैग सेट करता है। स्टेप ओवर, मौजूदा निर्देश को डिकोड करता है और उसके संभावित अगले पतों पर अस्थायी ब्रेकपॉइंट लगाता है। स्टेप आउट, मौजूदा स्टैक के शीर्ष से रिटर्न पता पढ़ता है। फ़ंक्शन प्रोलॉग पर स्टैक संबंधी यह मान्यता गलत हो सकती है, इसलिए किसी ज्ञात आंतरिक ब्रेकपॉइंट को प्राथमिकता दें।<sup>[[2]](#references)</sup>
 
-`KdTrap` hook 32-bit exceptions को उसी तरह नहीं पकड़ता। WoW64 targets के लिए debugger Iced से instruction को decode करता है, गणना किए गए अगले `EIP` पर `EB FE` लिखता है और thread instruction pointers को poll करता है। इसलिए WoW64 के लिए `g <address>` उपलब्ध नहीं है, और सादा `g` breakpoint आने तक console को block करता है। पहले ऐसा breakpoint सेट करें, जहाँ पहुँचना संभव हो, और अनिश्चित अवधि तक run करने से बचें—क्योंकि `Ctrl+C` poll रद्द करने के बजाय console को terminate करता है।<sup>[[2]](#references)</sup>
+`KdTrap` हुक 32-बिट अपवादों को उसी तरह नहीं पकड़ता। WoW64 टार्गेट के लिए, डिबगर Iced से निर्देश को डिकोड करता है, गणना किए गए अगले `EIP` पर `EB FE` लिखता है और थ्रेड के निर्देश-पॉइंटर पोल करता है। परिणामस्वरूप, `g <address>` WoW64 के लिए उपलब्ध नहीं है, और साधारण `g` ब्रेकपॉइंट आने तक कंसोल को रोक देता है। पहले ऐसा ब्रेकपॉइंट सेट करें जहाँ पहुँचना संभव हो और अनिश्चित समय तक चलाने से बचें, क्योंकि `Ctrl+C` पोल रद्द करने के बजाय कंसोल को समाप्त कर देता है।<sup>[[2]](#references)</sup>
 
-## Memory, register और symbol-assisted analysis
+## <span class="translation-source-anchor" id="memory-register-and-symbol-assisted-analysis"></span>मेमोरी, रजिस्टर और सिंबल-सहायित विश्लेषण
 
-Console symbolic stop को memory inspection और नियंत्रित patch के साथ जोड़ सकता है। Search calls byte wildcards, ASCII या UTF-16 स्वीकार करते हैं और 4 MB तक सीमित हैं; अधिकतम 256 matches report किए जाते हैं। Allocation और protection commands driver के allocate, free और protect IOCTLs से map होते हैं।<sup>[[2]](#references)</sup>
+कंसोल किसी सिंबॉलिक स्टॉप को मेमोरी निरीक्षण और नियंत्रित पैच के साथ जोड़ सकता है। खोज कॉल बाइट वाइल्डकार्ड, ASCII या UTF-16 स्वीकार करती हैं और अधिकतम 4 MB तक सीमित हैं; इनमें अधिकतम 256 मिलान रिपोर्ट किए जाते हैं। आवंटन और सुरक्षा कमांड ड्राइवर के allocate, free और protect IOCTL से जुड़ते हैं।<sup>[[2]](#references)</sup>
 
 ```text
 s 7ff700000000 100000 48 8b ?? c3
@@ -116,11 +116,11 @@ e rip 90 90
 .free <addr>
 ```
 
-PDB loading हर remote module की PE debug directory पढ़ता है, उसका RSDS identifier निकालता है, DbgHelp/SymSrv के ज़रिए matching PDB ढूँढता है, और पुष्टि करता है कि वह PDB के रूप में लोड हुआ है। Private PDBs को relay machine पर target के पास रखें या host पर उनकी directory को `_NT_SYMBOL_PATH` में जोड़ें।<sup>[[2]](#references)</sup>
+PDB लोडिंग प्रत्येक रिमोट मॉड्यूल की PE डीबग डायरेक्टरी पढ़ती है, उसका RSDS पहचानकर्ता निकालती है, DbgHelp/SymSrv के ज़रिए मेल खाता PDB ढूँढ़ती है और सत्यापित करती है कि वह PDB के रूप में लोड हुआ है। निजी PDB को रिले मशीन पर लक्ष्य के पास रखें या होस्ट पर उनकी डायरेक्टरी `_NT_SYMBOL_PATH` में जोड़ें।<sup>[[2]](#references)</sup>
 
-## Kernel-backed anti-debug state changes
+## <span class="translation-source-anchor" id="kernel-backed-anti-debug-state-changes"></span>कर्नेल-आधारित एंटी-डीबग स्थिति में बदलाव
 
-Kernel access से debugger उन indicators को हटा सकता है जिन्हें user-mode debugger विश्वसनीय रूप से छिपा नहीं सकता। एक बार में एक बदलाव लागू करें, target check की पुष्टि करें, और session समाप्त करने से पहले संबंधित hook को revert करें।<sup>[[2]](#references)</sup>
+कर्नेल एक्सेस से डीबगर ऐसे संकेतक हटा सकता है जिन्हें यूज़र-मोड डीबगर विश्वसनीय रूप से छिपा नहीं सकता। एक समय में एक बदलाव लागू करें, लक्ष्य की जाँच की पुष्टि करें और सत्र समाप्त करने से पहले संबंधित हुक को पहले जैसी स्थिति में लौटाएँ।<sup>[[2]](#references)</sup>
 
 ```text
 !peb
@@ -133,17 +133,17 @@ ad spoof off
 ad ntqsi off
 ```
 
-- `clr_debug_port` `EPROCESS.DebugPort` को साफ़ करता है।
-- `clr_thread_hide` target threads से `HideFromDebugger` हटाता है।
-- `ntqsi on` `NtQuerySystemInformation` class `0x23` (`SystemKernelDebuggerInformation`) को spoof करता है।
-- `spoof on` user-mode reads में `KUSER_SHARED_DATA.KdDebuggerEnabled` का मान false दिखाता है, जबकि trap mechanism के लिए आवश्यक kernel state बनी रहती है।
-- `stats` hook counters और दर्ज की गई `KiDebugRoutine`, `KdpStub` तथा `KdTrap` state की जाँच करता है।
+- `clr_debug_port`, `EPROCESS.DebugPort` को साफ़ करता है।
+- `clr_thread_hide`, लक्ष्य थ्रेड्स से `HideFromDebugger` हटाता है।
+- `ntqsi on`, `NtQuerySystemInformation` क्लास `0x23` (`SystemKernelDebuggerInformation`) को स्पूफ़ करता है।
+- `spoof on` के कारण यूज़र-मोड से `KUSER_SHARED_DATA.KdDebuggerEnabled` पढ़ने पर मान false दिखता है, जबकि ट्रैप तंत्र के लिए आवश्यक कर्नेल स्थिति बनी रहती है।
+- `stats` हुक काउंटर और रिकॉर्ड की गई `KiDebugRoutine`, `KdpStub` तथा `KdTrap` स्थिति की जाँच करता है।
 
-ये operations process और kernel state में बदलाव करते हैं। Crash, stale inline hook, गलत structure offset या patch restoration अधूरा रहने से VM अस्थिर हो सकती है। इसी कारण snapshots और isolated test-signing environment अनिवार्य हैं।<sup>[[1]](#references)</sup>
+इन कार्रवाइयों से प्रक्रिया और कर्नेल की स्थिति बदलती है। क्रैश, पुराना इनलाइन हुक, संरचना का गलत ऑफ़सेट या पैच को पूरी तरह बहाल न करना VM को अस्थिर कर सकता है; इसीलिए स्नैपशॉट और पृथक टेस्ट-साइनिंग परिवेश अनिवार्य हैं।<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [KernelFlirt repository और मुख्य दस्तावेज़](https://github.com/AkaTorich/KernelFlirt)
-- [2] [KernelFlirt console संदर्भ](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
+- [1] [KernelFlirt रिपॉज़िटरी और मुख्य दस्तावेज़](https://github.com/AkaTorich/KernelFlirt)
+- [2] [KernelFlirt कंसोल संदर्भ](https://github.com/AkaTorich/KernelFlirt/blob/main/docs/cli.md)
 
 {{#include ../../banners/hacktricks-training.md}}

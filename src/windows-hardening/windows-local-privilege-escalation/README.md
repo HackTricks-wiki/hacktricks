@@ -101,7 +101,7 @@ Get-Hotfix -description "Security update" #List only "Security Update" patches
 
 - _post/windows/gather/enum_patches_
 - _post/multi/recon/local_exploit_suggester_
-- [_watson_](https://github.com/rasta-mouse/Watson)
+- [_वॉटसन_](https://github.com/rasta-mouse/Watson)
 - [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) _(Winpeas में watson शामिल है)_
 - [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) — OS बिल्ड, इंस्टॉल किए गए अपडेट और संभावित सलाहकार सूचनाओं की सूची बनाता है; किसी परिणाम को लागू मानने से पहले सटीक उत्पाद और उसके बाद जारी अपडेट की पुष्टि करें।
 
@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>ड्राइवर
 
+ड्राइवर में मेमोरी करप्शन की मूलभूत तकनीकों और उनके बाद के उपयोगों के लिए, [विंडोज़ कर्नेल अनुसंधान सूचकांक](../../binary-exploitation/windows-kernel-exploitation/README.md) से शुरुआत करें। फ़ाइल ऑपरेशन की रेस और एक्सेस-जाँच संबंधी बग नीचे लिंक किए गए हैं।
+
 संभावित **तृतीय-पक्ष के अजीब/कमज़ोर** ड्राइवर खोजें
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 यदि कोई ड्राइवर मनमाने कर्नेल रीड/राइट प्रिमिटिव को उजागर करता है (जो खराब ढंग से डिज़ाइन किए गए IOCTL हैंडलरों में आम है), तो आप सीधे कर्नेल मेमोरी से SYSTEM टोकन चुराकर विशेषाधिकार बढ़ा सकते हैं।<sup>[[13]](#references)</sup> चरण-दर-चरण तकनीक यहाँ देखें:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Windows कर्नेल-एक्सप्लॉइटेशन से सं
 उपयोगकर्ता द्वारा लिखे जा सकने वाले रीड/राइट रजिस्टरों वाले कर्नेल-मोड रिंग-बफ़र मामले के लिए, [USB MIDI लूप्ड-स्ट्रीमिंग वैरिएंट](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming) देखें।
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 ऐसे रेस-कंडीशन बगों के लिए जहाँ असुरक्षित कॉल हमलावर-नियंत्रित Object Manager पथ खोलती है, लुकअप को जानबूझकर धीमा करने से (अधिकतम-लंबाई वाले घटकों या गहरी डायरेक्टरी शृंखलाओं का उपयोग करके) समय-अंतराल माइक्रोसेकंड से बढ़कर दसियों माइक्रोसेकंड तक हो सकता है:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 दूषित I/O ring से मनमाना कर्नेल रीड/राइट प्राप्त करने के बाद, मानक पोस्ट-प्रिमिटिव कार्यप्रवाह का उपयोग करके SYSTEM टोकन चुराएँ:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>रजिस्ट्री हाइव मेमोरी करप्शन प्रिमिटिव
@@ -2614,7 +2616,7 @@ High Integrity प्रक्रिया से आप **AlwaysInstallElevated
 [~~**Sherlock**~~](https://github.com/rasta-mouse/Sherlock) **~~**~~ -- खोजें ज्ञात विशेषाधिकार-वृद्धि कमजोरियों के लिए (Watson के लिए अप्रचलित)\
 [~~**WINspect**~~](https://github.com/A-mIn3/WINspect) -- स्थानीय जाँचें **(एडमिन अधिकार आवश्यक)**
 
-**Exe**
+**एक्ज़ीक्यूटेबल**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- ज्ञात विशेषाधिकार-वृद्धि कमजोरियों को खोजता है (VisualStudio का उपयोग करके संकलित करना होगा) ([**पहले से संकलित**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
 [**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- गलत कॉन्फ़िगरेशन खोजने के लिए होस्ट की जाँच करता है (विशेषाधिकार बढ़ाने वाले टूल से ज़्यादा जानकारी इकट्ठा करने का टूल) (इसे कंपाइल करना ज़रूरी है) ([**पहले से कंपाइल किया हुआ**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
@@ -2623,7 +2625,7 @@ High Integrity प्रक्रिया से आप **AlwaysInstallElevated
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- गलत कॉन्फ़िगरेशन की जाँच करें (GitHub पर पहले से संकलित executable)। Win10 में यह ठीक से काम नहीं करता। इसकी अनुशंसा नहीं की जाती।\
 [~~**Windows-Privesc-Check**~~](https://github.com/pentestmonkey/windows-privesc-check) -- संभावित गलत कॉन्फ़िगरेशन की जाँच करें (Python से exe)। इसकी अनुशंसा नहीं की जाती। Win10 में यह ठीक से काम नहीं करता।
 
-**Bat**
+**बैच फ़ाइल**
 
 [**winPEASbat** ](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)-- इस पोस्ट के आधार पर बनाया गया टूल (इसे ठीक से काम करने के लिए accesschk की आवश्यकता नहीं है, लेकिन यह उसका उपयोग कर सकता है)।
 
