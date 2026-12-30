@@ -1072,6 +1072,8 @@ privilege-escalation-with-autorun-binaries.md
 
 ### <span class="translation-source-anchor" id="drivers"></span>Viendeshi
 
+Kwa taarifa kuhusu mbinu za kusababisha uharibifu wa kumbukumbu kwenye viendeshi na matumizi baada ya mbinu hizo, anza na [faharasa ya utafiti wa kernel ya Windows](../../binary-exploitation/windows-kernel-exploitation/README.md). Mashindano ya shughuli za faili na hitilafu za ukaguzi wa ufikiaji bado zimeunganishwa hapa chini.
+
 Tafuta viendeshi vya **wahusika wengine vilivyo vya ajabu/vilivyo hatarini**
 
 ```bash
@@ -1083,11 +1085,11 @@ driverquery /SI
 Ikiwa kiendeshi kinatoa uwezo wa kusoma/kuandika kiholela kwenye kernel (jambo la kawaida katika vidhibiti vya IOCTL vilivyoundwa vibaya), unaweza kuinua haki kwa kuiba tokeni ya SYSTEM moja kwa moja kutoka kwenye kumbukumbu ya kernel.<sup>[[13]](#references)</sup> Tazama mbinu ya hatua kwa hatua hapa:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 {{#ref}}
-windows-kernel-rootkits-and-dkom.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-rootkits-and-dkom.md
 {{#endref}}
 
 {{#ref}}
@@ -1099,7 +1101,7 @@ Nyenzo zinazohusiana na unyonyaji wa kernel ya Windows:
 Kwa kisa cha bafa ya mzunguko ya hali ya kernel yenye rejista za kusoma/kuandika zinazoweza kuandikwa na mtumiaji, tazama [lahaja ya utiririshaji wa MIDI ya USB uliofungwa kwenye mzunguko](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming).
 
 {{#ref}}
-../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
+../../binary-exploitation/windows-kernel-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
 Kwa hitilafu za hali ya mashindano ambapo mwito ulio hatarini hufungua njia ya Object Manager inayodhibitiwa na mshambuliaji, kuchelewesha kimakusudi utafutaji (kwa kutumia vipengele vya urefu wa juu au minyororo mirefu ya saraka) kunaweza kupanua muda kutoka mikrosekunde hadi makumi ya mikrosekunde:
@@ -1140,7 +1142,7 @@ ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arra
 Baada ya kupata usomaji/uandikaji holela wa kernel kupitia I/O ring iliyoharibiwa, iba tokeni ya SYSTEM kwa kutumia utaratibu wa kawaida wa baada ya kupata primitive:
 
 {{#ref}}
-arbitrary-kernel-rw-token-theft.md
+../../binary-exploitation/windows-kernel-exploitation/arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
 #### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Primitive za uharibifu wa kumbukumbu ya hive ya Registry
