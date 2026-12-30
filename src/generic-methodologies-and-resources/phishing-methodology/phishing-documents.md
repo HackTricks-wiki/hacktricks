@@ -294,6 +294,8 @@ A useful staging layout to recognize is:
 - `C:\Users\Public\<malicious>.cpl` or `.dll`
 - `C:\Windows\Tasks\<blob>.dat`
 
+For direct remote applet loading instead of local CPL side-loading, see [Control Panel applets over WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
+
 ### Why the second stage is stealthy
 
 In the Rapid7 case study, the scheduled task repeatedly launched **`Fondue.exe`** from `C:\Users\Public\`. Because **`APPWIZ.cpl`** was staged next to it and exported **`RunFODW`**, the trusted Microsoft binary side-loaded the attacker CPL instead of the legitimate system copy.
@@ -454,3 +456,4 @@ Check the page about **places to steal NTLM creds**:
 - [16] [Microsoft Learn - Custom Action Return Processing Options](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Orcs at the border (white paper)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Gorbag: Orcs at the border harvesting intelligence from Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+{{#include ../../banners/hacktricks-training.md}}
