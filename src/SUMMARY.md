@@ -988,7 +988,7 @@
   - [부채널 분석](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [무선 통신](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [JTAG 및 SWD 디버그 인터페이스](hardware-physical-access/hardware-hacking/jtag.md)
   - [SWO를 통한 ARM CoreSight 명령어 추적](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [무선 통신 해킹](hardware-physical-access/radio-hacking/README.md)
