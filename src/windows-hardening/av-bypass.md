@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **現在のDefenderは、プロセスを非常に速く終了させます。**
 
+インラインでコンパイルするのではなく、コンパイル済みの .NET DLL から読み込む MSBuild タスクについては、[MSBuild のコンパイル済み .NET タスク](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks)を参照してください。
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>独自のリバースシェルをコンパイルする
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
