@@ -988,7 +988,7 @@
   - [Uchambuzi wa Chaneli ya Pembeni](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [Redio](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [Violesura vya Utatuzi vya JTAG na SWD](hardware-physical-access/hardware-hacking/jtag.md)
   - [Ufuatiliaji wa Maelekezo wa ARM CoreSight kupitia SWO](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [Udukuzi wa Redio](hardware-physical-access/radio-hacking/README.md)
