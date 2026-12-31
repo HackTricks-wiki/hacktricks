@@ -205,8 +205,8 @@ Es gibt mehrere Möglichkeiten, die **NTLM-Authentifizierung „remote“ zu erz
 
 Denken Sie daran: Sie können nicht nur den Hash oder die Authentifizierung stehlen, sondern auch **NTLM-Relay-Angriffe durchführen**:
 
-- [**NTLM-Relay-Angriffe**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (NTLM-Relay zu Zertifikaten)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLM-Relay-Angriffe**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (NTLM-Relay zu Zertifikaten)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>LNK zu `ftp.exe`: lokale Befehle bereitstellen
 
@@ -322,6 +322,8 @@ Praktische Ansatzpunkte für die Suche:
 - Geplante Aufgaben mit unauffälligen Namen wie `GoogleErrorReport`, die aus **benutzerschreibbaren Verzeichnissen** ausgeführt werden.
 - Vertrauenswürdige Binärdateien, die **`.cpl` / `.dll`** -Dateien aus demselben Verzeichnis außerhalb des Systempfads laden.
 - Base64-Textblöcke, die unter **`C:\Windows\Tasks\`** gespeichert und anschließend vom per Side-Loading geladenen Modul ausgelesen werden.
+
+Informationen zum direkten Laden von Applets aus der Ferne anstelle des lokalen CPL-Sideloadings finden Sie unter [Systemsteuerungs-Applets über WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Mit Steganografie abgegrenzte Payloads in Bildern (PowerShell-Stager)
 
@@ -454,3 +456,5 @@ Lesen Sie die Seite über **Orte zum Stehlen von NTLM-Anmeldedaten**:
 - [16] [Microsoft Learn – Optionen zur Verarbeitung der Rückgabe von benutzerdefinierten Aktionen](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin – Gorbag: Orks an der Grenze (Whitepaper)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research – Gorbag: Orks an der Grenze sammeln Informationen aus der Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
