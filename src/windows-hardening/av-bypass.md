@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Поточний захисник дуже швидко завершить процес.**
 
+Про завдання MSBuild, завантажені з попередньо скомпільованої бібліотеки DLL .NET, а не скомпільовані вбудовано, див. [Попередньо скомпільовані завдання .NET для MSBuild](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Компілюємо власну зворотну оболонку
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
