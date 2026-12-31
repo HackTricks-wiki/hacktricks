@@ -205,8 +205,8 @@ HTML-лист може імітувати вбудовану картку поп
 
 Не забувайте: можна не лише викрасти хеш або облікові дані автентифікації, а й **виконувати атаки з ретрансляцією NTLM**:
 
-- [**Атаки з ретрансляцією NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (ретрансляція NTLM для отримання сертифікатів)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Атаки з ретрансляцією NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (ретрансляція NTLM для отримання сертифікатів)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>Локальне виконання команд через LNK і `ftp.exe`
 
@@ -322,6 +322,8 @@ r''e''n
 - Заплановані завдання з непомітними назвами, як-от `GoogleErrorReport`, що виконуються з **каталогів, доступних для запису користувачеві**.
 - Довірені виконувані файли завантажують файли **`.cpl` / `.dll`** з того самого несистемного каталогу.
 - Текстові блоки Base64 записуються в **`C:\Windows\Tasks\`** , а потім зчитуються модулем, підвантаженим збоку.
+
+Щоб завантажувати аплети безпосередньо віддалено, а не встановлювати CPL-файли збоку локально, див. [Аплети панелі керування через WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Корисні навантаження, розділені стеганографічними маркерами, у зображеннях (стейджер PowerShell)
 
@@ -454,3 +456,5 @@ zbarimg --quiet image-*.png page-*.png
 - [16] [Microsoft Learn — Параметри обробки результатів користувацьких дій](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin — Горбаг: орки на кордоні (технічний звіт)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [Дослідження ESET — Горбаг: орки на кордоні збирають розвіддані в Україні](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
