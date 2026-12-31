@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Windows Defender hiện tại sẽ chấm dứt tiến trình rất nhanh.**
 
+Đối với các tác vụ MSBuild được tải từ DLL .NET biên dịch sẵn thay vì được biên dịch nội tuyến, hãy xem [Các tác vụ .NET biên dịch sẵn của MSBuild](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Biên dịch reverse shell của riêng chúng ta
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
