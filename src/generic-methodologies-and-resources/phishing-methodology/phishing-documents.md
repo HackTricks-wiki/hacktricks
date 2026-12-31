@@ -205,8 +205,8 @@ HTML 이메일에는 실제 첨부 파일을 넣는 대신 서비스 제공업�
 
 해시나 인증 정보를 훔치는 것뿐 아니라 **NTLM 릴레이 공격을 수행할 수도** 있다는 점을 잊지 마세요:
 
-- [**NTLM 릴레이 공격**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8(NTLM 릴레이를 이용한 인증서 공격)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLM 릴레이 공격**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8(NTLM 릴레이를 이용한 인증서 공격)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>LNK를 이용한 `ftp.exe` 로컬 명령 스테이징
 
@@ -322,6 +322,8 @@ Rapid7 사례 연구에서 예약 작업은 `C:\Users\Public\`에 있는 **`Fond
 - `GoogleErrorReport` 같은 평범한 이름의 예약 작업이 **사용자가 쓰기 가능한 디렉터리**에서 실행됩니다.
 - 신뢰할 수 있는 바이너리가 동일한 비시스템 디렉터리에서 **`.cpl` / `.dll`** 파일을 로드합니다.
 - **`C:\Windows\Tasks\`** 아래에 Base64 텍스트 blob을 기록한 다음, 사이드로드된 모듈이 이를 읽습니다.
+
+로컬 CPL 사이드로딩 대신 애플릿을 직접 원격으로 로드하려면 [WebDAV를 통한 제어판 애플릿](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav)을 참조하세요.
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>이미지에 스테가노그래피 구분자로 숨긴 페이로드(PowerShell 스테이저)
 
@@ -454,3 +456,5 @@ zbarimg --quiet image-*.png page-*.png
 - [16] [Microsoft Learn - 사용자 지정 작업 반환 처리 옵션](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: 국경의 오크(백서)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Gorbag: 우크라이나에서 정보를 수집하는 국경의 오크](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
