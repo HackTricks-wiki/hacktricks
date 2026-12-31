@@ -988,7 +988,7 @@
   - [साइड-चैनल विश्लेषण](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [रेडियो](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [JTAG और SWD डिबग इंटरफ़ेस](hardware-physical-access/hardware-hacking/jtag.md)
   - [SWO के माध्यम से ARM CoreSight निर्देश ट्रेसिंग](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [रेडियो हैकिंग](hardware-physical-access/radio-hacking/README.md)
