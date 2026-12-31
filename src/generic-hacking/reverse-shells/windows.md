@@ -424,9 +424,9 @@ A malicious C# project can also run an [MSBuild design-time target when opened i
 
 ### Precompiled .NET tasks
 
-Instead of embedding inline C# in the project, register a **precompiled task DLL** with `UsingTask`. The task class must implement `Microsoft.Build.Framework.ITask`, commonly by deriving from `Microsoft.Build.Utilities.Task` and overriding `Execute()`; an arbitrary .NET DLL is not sufficient.<sup>[[30]](#references)</sup>
+Instead of embedding inline C# in the project, register a **precompiled task DLL** with `UsingTask`.<sup>[[29]](#references)</sup> The referenced class must implement `Microsoft.Build.Framework.ITask`, commonly by deriving from `Microsoft.Build.Utilities.Task` and overriding `Execute()`. An arbitrary .NET DLL is not sufficient.<sup>[[30]](#references)</sup>
 
-The following bootstrap was documented with a renamed Microsoft-signed .NET Framework MSBuild executable (`NovosUpdater.exe`), the project (`NovosUpdater.csproj`) and its task DLL in a user-writable directory. The target invokes the DLL-backed task without an inline `CodeTaskFactory` body.<sup>[[31]](#references)</sup>
+Netskope documented the following project file (`NovosUpdater.csproj`) alongside a renamed Microsoft-signed .NET Framework MSBuild executable (`NovosUpdater.exe`) and its task DLL in a user-writable directory. The target invokes the DLL-backed task without an inline `CodeTaskFactory` body.<sup>[[31]](#references)</sup>
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -438,11 +438,15 @@ The following bootstrap was documented with a renamed Microsoft-signed .NET Fram
 </Project>
 ```
 
+The documented invocation uses the renamed MSBuild executable:<sup>[[31]](#references)</sup>
+
 ```cmd
 NovosUpdater.exe /nologo NovosUpdater.csproj /nodereuse:false
 ```
 
-**Path and runtime constraints:** a relative `AssemblyFile` is resolved against the directory of the project or targets file declaring `UsingTask`, **not the shell's current directory**. Registration alone does not load the assembly; MSBuild loads it when the task is first used. `Runtime="CLR4"` requires .NET Framework MSBuild, not `dotnet build`. If the running engine does not meet the requested runtime or architecture, MSBuild can use a separate task-host process rather than execute the task in-process.<sup>[[29]](#references)</sup>
+**Assembly loading:** a relative `AssemblyFile` is resolved against the directory of the project or targets file declaring `UsingTask`, **not the shell's current directory**. Registration alone does not load the assembly. MSBuild loads it when the task is first used.<sup>[[29]](#references)</sup>
+
+**Runtime and architecture:** `Runtime="CLR4"` requires .NET Framework MSBuild. The .NET version of MSBuild used by `dotnet build` cannot run `CLR4` tasks. If the running engine does not meet the requested runtime or architecture, MSBuild can use a separate task-host process rather than execute the task in-process.<sup>[[29]](#references)</sup>
 
 ## **CSC**
 

@@ -818,7 +818,7 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Current defender will terminate the process very fast.**
 
-For DLL-backed execution instead of an inline task, see [MSBuild precompiled .NET tasks](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+For MSBuild tasks loaded from a precompiled .NET DLL rather than compiled inline, see [MSBuild precompiled .NET tasks](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
 
 ### Compiling our own reverse shell
 
