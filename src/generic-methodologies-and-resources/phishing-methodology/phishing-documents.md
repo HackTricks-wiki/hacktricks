@@ -205,8 +205,8 @@ Daar is verskeie maniere om NTLM-verifikasie **op afstand af te dwing**; jy kan 
 
 Moenie vergeet nie: jy kan nie net die hash of die verifikasie steel nie, maar ook **NTLM-relay-aanvalle uitvoer**:
 
-- [**NTLM-relay-aanvalle**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (NTLM-relay na sertifikate)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLM-relay-aanvalle**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (NTLM-relay na sertifikate)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>LNK na `ftp.exe`-plaaslike-opdrag-stadiëring
 
@@ -322,6 +322,8 @@ Praktiese soekpunte:
 - Geskeduleerde take met onopvallende name soos `GoogleErrorReport` wat vanaf **gidse skryfbaar deur gebruikers** uitgevoer word.
 - Vertroude binêre lêers wat **`.cpl` / `.dll`** -lêers vanaf dieselfde nie-stelselgids laai.
 - Base64-teksblobs wat in **`C:\Windows\Tasks\`** geskryf en daarna deur die sy-gelaaide module gelees word.
+
+Vir direkte afstands-appletlaai in plaas van plaaslike CPL-sylaai, sien [Beheerpaneel-applette oor WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Steganografie-afgebakende loonvragte in beelde (PowerShell-tussenlaaier)
 
@@ -454,3 +456,5 @@ Gaan die bladsy oor **plekke waar NTLM-aanmeldbesonderhede gesteel word** na:
 - [16] [Microsoft Learn - Pasgemaakte aksie se terugkeer-verwerkingsopsies](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Orke by die grens (witskrif)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Gorbag: Orke by die grens oes intelligensie uit Oekraïne](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
