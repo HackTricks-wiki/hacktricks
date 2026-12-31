@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Το τρέχον πρόγραμμα προστασίας θα τερματίσει τη διεργασία πολύ γρήγορα.**
 
+Για εργασίες MSBuild που φορτώνονται από προμεταγλωττισμένο DLL .NET αντί να μεταγλωττίζονται ενσωματωμένα, ανατρέξτε στις [προμεταγλωττισμένες εργασίες .NET του MSBuild](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Μεταγλώττιση του δικού μας αντίστροφου κελύφους
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
