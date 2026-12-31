@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Güncel Defender işlemi çok hızlı bir şekilde sonlandıracaktır.**
 
+Satır içinde derlenmek yerine önceden derlenmiş bir .NET DLL dosyasından yüklenen MSBuild görevleri için [Önceden derlenmiş MSBuild .NET görevleri](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks) konusuna bakın.
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Kendi ters kabuğumuzu derleme
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
