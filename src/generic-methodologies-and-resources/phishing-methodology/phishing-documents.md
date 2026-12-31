@@ -205,8 +205,8 @@ HTMLメールでは、実際の添付ファイルを含めずに、メールプ�
 
 ハッシュや認証情報を盗めるだけでなく、**NTLMリレー攻撃を実行する**こともできる点を忘れないでください。
 
-- [**NTLMリレー攻撃**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8（NTLMリレーによる証明書取得）**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLMリレー攻撃**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8（NTLMリレーによる証明書取得）**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>`ftp.exe`へのLNKによるローカルコマンドのステージング
 
@@ -322,6 +322,8 @@ Rapid7のケーススタディでは、スケジュールタスクが`C:\Users\P
 - `GoogleErrorReport`のような目立たない名前のスケジュールタスクが、**ユーザーが書き込み可能なディレクトリ**から実行される。
 - 信頼されたバイナリが、同じ非システムディレクトリから **`.cpl` / `.dll`** ファイルを読み込む。
 - **`C:\Windows\Tasks\`** 配下に書き込まれたBase64テキストのデータが、その後サイドロードされたモジュールによって読み取られる。
+
+ローカルでCPLをサイドロードする代わりに、アプレットを直接リモートから読み込む方法については、[WebDAV経由でのコントロール パネル アプレット](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav)を参照してください。
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>画像内のステガノグラフィー区切りペイロード（PowerShellステージャー）
 
@@ -454,3 +456,5 @@ zbarimg --quiet image-*.png page-*.png
 - [16] [Microsoft Learn - カスタム アクションの戻り値の処理オプション](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - ゴルバッグ：国境にいるオーク（ホワイトペーパー）](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - ゴルバッグ：ウクライナから情報を収集する国境のオーク](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
