@@ -205,8 +205,8 @@ Il existe plusieurs façons de **« forcer à distance » l’authentification N
 
 N’oubliez pas qu’il est possible non seulement de voler le hachage ou les données d’authentification, mais aussi de **mener des attaques par relais NTLM** :
 
-- [**Attaques par relais NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (relais NTLM vers des certificats)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Attaques par relais NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (relais NTLM vers des certificats)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>Raccourci LNK vers `ftp.exe` pour exécuter des commandes locales
 
@@ -322,6 +322,8 @@ Pistes de détection concrètes :
 - Des tâches planifiées aux noms anodins, tels que `GoogleErrorReport`, exécutées depuis des **répertoires accessibles en écriture par l’utilisateur**.
 - Des binaires de confiance qui chargent des fichiers **`.cpl` / `.dll`** depuis le même répertoire non système.
 - Des blocs de texte Base64 écrits sous **`C:\Windows\Tasks\`** , puis lus par le module chargé latéralement.
+
+Pour le chargement direct d’applets à distance au lieu du chargement latéral local de CPL, consultez [Applets du Panneau de configuration via WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Charges utiles délimitées par stéganographie dans des images (script PowerShell de premier étage)
 
@@ -454,3 +456,5 @@ Consultez la page sur les **emplacements permettant de voler des identifiants NT
 - [16] [Microsoft Learn - Options de traitement des valeurs de retour des actions personnalisées](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag : des orcs à la frontière (livre blanc)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Gorbag : des orcs à la frontière, collecte de renseignements en Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
