@@ -205,8 +205,8 @@ Có một số cách để **"ép buộc từ xa" quá trình xác thực NTLM**
 
 Đừng quên rằng bạn không chỉ có thể đánh cắp hàm băm hoặc thông tin xác thực mà còn có thể **thực hiện các cuộc tấn công chuyển tiếp NTLM**:
 
-- [**Các cuộc tấn công chuyển tiếp NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (chuyển tiếp NTLM đến chứng chỉ)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Các cuộc tấn công chuyển tiếp NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (chuyển tiếp NTLM đến chứng chỉ)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>Tạo giai đoạn lệnh cục bộ bằng LNK tới `ftp.exe`
 
@@ -322,6 +322,8 @@ Các hướng săn tìm thực tiễn:
 - Các tác vụ đã lên lịch có tên chung chung như `GoogleErrorReport`, chạy từ **thư mục mà người dùng có quyền ghi**.
 - Các tệp nhị phân đáng tin cậy nạp các tệp **`.cpl` / `.dll`** từ cùng một thư mục không thuộc hệ thống.
 - Các khối văn bản Base64 được ghi vào **`C:\Windows\Tasks\`** , rồi được mô-đun nạp lén đọc.
+
+Để tải applet từ xa trực tiếp thay vì cài phụ CPL cục bộ, hãy xem [Các applet trong Bảng điều khiển qua WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Payload được phân định bằng kỹ thuật giấu dữ liệu trong hình ảnh (trình tải PowerShell)
 
@@ -454,3 +456,5 @@ Xem trang về **các cách đánh cắp thông tin đăng nhập NTLM**:
 - [16] [Microsoft Learn - Các tùy chọn xử lý giá trị trả về của hành động tùy chỉnh](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Orcs at the border (báo cáo chuyên đề)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [Nghiên cứu của ESET - Gorbag: Orcs at the border thu thập thông tin tình báo từ Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
