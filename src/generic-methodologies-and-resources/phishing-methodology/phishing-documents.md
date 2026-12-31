@@ -205,8 +205,8 @@ HTML е-пошта може да опонаша изворну картицу з
 
 Не заборавите да не можете само да украдете хеш или податке за аутентификацију, већ и да **изведете NTLM релеј нападе**:
 
-- [**NTLM релеј напади**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (NTLM релеј до сертификата)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLM релеј напади**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (NTLM релеј до сертификата)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>LNK до `ftp.exe` за припрему локалних команди
 
@@ -322,6 +322,8 @@ Praktične polazne tačke za lov na pretnje:
 - Zakazani zadaci sa bezazlenim imenima, kao što je `GoogleErrorReport`, koji se izvršavaju iz **direktorijuma u koje korisnik može da upisuje**.
 - Pouzdane binarne datoteke učitavaju datoteke **`.cpl` / `.dll`** iz istog direktorijuma koji nije sistemski.
 - Tekstualni blobovi u Base64 formatu zapisani u direktorijum **`C:\Windows\Tasks\`** , koje zatim čita modul učitan bočnim putem.
+
+Za direktno udaljeno učitavanje apleta umesto bočnog učitavanja lokalnog CPL-a, pogledajte [aplete kontrolne table preko WebDAV-a](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Payloadi omeđeni steganografskim oznakama u slikama (PowerShell pokretač)
 
@@ -454,3 +456,5 @@ Pogledajte stranicu o **mestima za krađu NTLM akreditiva**:
 - [16] [Microsoft Learn - Опције обраде повратне вредности прилагођене радње](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Горбаг: Орци на граници (бели документ)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Горбаг: Орци на граници прикупљају обавештајне податке из Украјине](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
