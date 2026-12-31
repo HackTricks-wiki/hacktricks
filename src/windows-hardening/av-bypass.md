@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Trenutni Defender će veoma brzo prekinuti proces.**
 
+Za MSBuild zadatke učitane iz unapred kompajlirane .NET DLL datoteke umesto kompajliranja u samom projektu, pogledajte [Unapred kompajlirani .NET zadaci za MSBuild](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Kompajliranje sopstvene obrnute ljuske
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
