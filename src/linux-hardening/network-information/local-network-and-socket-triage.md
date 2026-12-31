@@ -4,7 +4,7 @@
 
 After getting a shell on a Linux host, the most useful network targets are often not exposed externally. Loopback-only services, veth networks, Unix sockets, temporary listeners, packet captures, and local firewall rules can expose credentials or local-only attack surfaces.
 
-This page focuses on practical local post-exploitation techniques, not general remote network pentesting.
+This page focuses on practical local post-exploitation techniques, not general remote network pentesting. See [Network Information](./) for the related workflows.
 
 ## Loopback and Local Service Enumeration
 
@@ -44,6 +44,46 @@ Use `nmap` locally when available.<sup>[[8]](#references)[[9]](#references)[[10]
 nmap -sT -Pn -p- 127.0.0.1
 nmap -sT -Pn --open 127.0.0.1
 ```
+
+## Socket-activated services and inherited network access
+
+A listener owned by systemd can start a currently inactive service on the first connection. Do not discard an endpoint just because its daemon is absent from `ps`.<sup>[[29]](#references)</sup>
+
+Map socket addresses to the units they activate. `--all` includes inactive socket units, so correlate the listing with `ActiveState` and live listeners. The user-manager command covers the current user's manager, not every user's sockets.<sup>[[30]](#references)[[1]](#references)</sup>
+
+```bash
+ss -lntup
+ss -lnxp
+systemctl list-sockets --all --no-pager
+systemctl --user list-sockets --all --no-pager
+systemctl show app.socket -p ActiveState -p Listen -p Accept -p Triggers
+systemctl cat app.socket
+```
+
+Replace `app.socket` with a discovered unit and follow its `ACTIVATES`/`Triggers` target. With `Accept=yes`, inspect the matching `app@.service` template and any active instance instead of assuming `app.service`.<sup>[[29]](#references)</sup> Read both unit files and drop-ins with `cat`, then compare loaded properties with `show`: files edited without a manager reload may differ from the loaded configuration.<sup>[[30]](#references)</sup>
+
+```bash
+systemctl cat app.service
+systemctl show app.service -p User -p Group -p ExecStart -p MainPID
+systemctl show app.service -p PrivateNetwork -p NetworkNamespacePath -p RestrictAddressFamilies
+systemctl show app.service app.socket -p Id -p IPAddressAllow -p IPAddressDeny -p Slice
+```
+
+Look for controls applied to the wrong boundary:
+
+- **`PrivateNetwork=yes` on the service:** activation sockets normally originate in the host network namespace and remain usable by the isolated service. Test from the socket's namespace, not the service's private loopback; check whether the socket unit itself selects another namespace.<sup>[[29]](#references)[[31]](#references)</sup>
+- **`RestrictAddressFamilies=AF_UNIX` on the service:** this does not prohibit an inherited TCP socket. It restricts socket creation rather than use of socket-activation descriptors.<sup>[[31]](#references)[[34]](#references)</sup>
+- **`IPAddressDeny=any` only on the service:** its IP access list does not filter descriptors received through socket activation. Inspect the socket unit's own allow/deny lists and its parent slices before concluding the endpoint is blocked. These IP filters do not cover Unix sockets.<sup>[[32]](#references)</sup>
+
+After identifying an HTTP listener, test its reachability as the foothold account without changing units or firewall rules. The request can activate the service.<sup>[[29]](#references)</sup> Disable proxy use for this direct test and bound its duration.<sup>[[14]](#references)</sup>
+
+```bash
+curl --noproxy '*' --max-time 3 -i http://127.0.0.1:8080/
+```
+
+A response establishes reachability, not permission to perform privileged API operations. Continue with [Unix socket interaction](#unix-socket-interaction-and-command-injection) or [socket command injection](socket-command-injection.md) as appropriate. [Writable service/socket units](../interesting-files-permissions/write-to-root.md#service--socket-files) are a separate escalation path.
+
+Ubuntu 24.04 LTS is a practical example of generated listener configuration: its SSH socket generator derives port/address settings from the SSH daemon configuration. Inspect socket drop-ins and loaded listeners rather than relying only on the daemon's config file.<sup>[[33]](#references)</sup>
 
 ## Hidden veth and Container Subnets
 
@@ -248,6 +288,8 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Prioritize services that are local-only, run as a more privileged user, expose admin/debug functions, or trust loopback/container-network clients.
 
+
+
 ## References
 
 - [1] [ss(8) — Linux manual page](https://man7.org/linux/man-pages/man8/ss.8.html)
@@ -278,5 +320,10 @@ Prioritize services that are local-only, run as a more privileged user, expose a
 - [26] [CWE-78: Improper Neutralization of Special Elements used in an OS Command](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [aiohttp maintainer advisory: static route traversal with follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — Jupyter token exposed through systemd and process arguments](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
-
+- [29] [systemd.socket — Socket unit configuration](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html)
+- [30] [systemctl — Introspect units, sockets, and loaded properties](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)
+- [31] [systemd.exec — Network namespaces and address-family restrictions](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)
+- [32] [systemd.resource-control — Socket and service IP access lists](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html)
+- [33] [Ubuntu: SSHd now uses socket-based activation](https://discourse.ubuntu.com/t/sshd-now-uses-socket-based-activation-ubuntu-22-10-and-later/30189)
+- [34] [Linux Audit: RestrictAddressFamilies setting](https://linux-audit.com/systemd/settings/units/restrictaddressfamilies/)
 {{#include ../../banners/hacktricks-training.md}}
