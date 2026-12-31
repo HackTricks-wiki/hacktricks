@@ -988,7 +988,7 @@
   - [Phân tích kênh kề](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [Vô tuyến](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [Giao diện gỡ lỗi JTAG và SWD](hardware-physical-access/hardware-hacking/jtag.md)
   - [Tracing lệnh ARM CoreSight qua SWO](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [Tấn công vô tuyến](hardware-physical-access/radio-hacking/README.md)
