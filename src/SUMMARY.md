@@ -988,7 +988,7 @@
   - [Analiza bočnih kanala](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [Radio](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [JTAG i SWD interfejsi za otklanjanje grešaka](hardware-physical-access/hardware-hacking/jtag.md)
   - [Praćenje ARM CoreSight instrukcija preko SWO-a](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [Hakovanje radija](hardware-physical-access/radio-hacking/README.md)
