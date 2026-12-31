@@ -205,8 +205,8 @@ HTML ईमेल में वास्तविक अटैचमेंट �
 
 यह न भूलें कि आप केवल हैश या प्रमाणीकरण चुरा ही नहीं सकते, बल्कि **NTLM रिले हमले भी कर सकते हैं**:
 
-- [**NTLM रिले हमले**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (प्रमाणपत्रों के लिए NTLM रिले)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLM रिले हमले**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (प्रमाणपत्रों के लिए NTLM रिले)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>`ftp.exe` के लिए LNK द्वारा स्थानीय कमांड स्टेजिंग
 
@@ -322,6 +322,8 @@ Rapid7 के केस स्टडी में, शेड्यूल्ड �
 - **उपयोगकर्ता द्वारा लिखे जा सकने वाले डायरेक्टरी** से एक्ज़ीक्यूट होने वाले, `GoogleErrorReport` जैसे साधारण नाम वाले शेड्यूल्ड टास्क।
 - विश्वसनीय बाइनरी द्वारा उसी गैर-सिस्टम डायरेक्टरी से **`.cpl` / `.dll`** फ़ाइलें लोड करना।
 - **`C:\Windows\Tasks\`** के अंतर्गत लिखे गए Base64 टेक्स्ट ब्लॉब, जिन्हें बाद में साइड-लोड किया गया मॉड्यूल पढ़ता है।
+
+स्थानीय CPL साइड-लोडिंग के बजाय सीधे रिमोट एप्लेट लोड करने के लिए, [WebDAV पर कंट्रोल पैनल एप्लेट](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav) देखें।
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>छवियों में स्टेगैनोग्राफ़ी से सीमांकित पेलोड (PowerShell स्टेजर)
 
@@ -454,3 +456,5 @@ zbarimg --quiet image-*.png page-*.png
 - [16] [Microsoft Learn - कस्टम एक्शन रिटर्न प्रोसेसिंग विकल्प](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - गोरबाग: सीमा पर ऑर्क (श्वेत पत्र)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - गोरबाग: सीमा पर ऑर्क्स, यूक्रेन से खुफिया जानकारी जुटाते हुए](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
