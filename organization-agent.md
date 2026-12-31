@@ -9,25 +9,26 @@ Paths omit src/; shorthand is topic-relative. Prefixes: Network/ = network-servi
 ## Boundaries
 
 - Forensics: top-level SUMMARY; stable generic-methodologies-and-resources/basic-forensic-methodology/ paths. Route by evidence; acquisition, artifacts and Stego stay distinct.
-- Linux logs/journals/audit/history/usbrip → Forensics linux-log-analysis.md; acquisition/filesystems/traces/eBPF → linux-forensics.md#choose-by-evidence-or-task. Linux hubs/commands link in; keep journal filter/offline differences.
-- Forensics: EVTX/event IDs → windows-forensics/windows-event-logs.md; disk/app/hives → windows-forensics/README.md. Evidence-based split; thumbnails/registry peer Emails.
+- Linux logs/journals/audit/history/usbrip → Forensics linux-log-analysis.md; acquisition/filesystems/traces/eBPF → linux-forensics.md#choose-by-evidence-or-task. Linux links in; keep journal filter/offline variants.
+- Forensics EVTX/event IDs → windows-forensics/windows-event-logs.md; disk/app/hives → windows-forensics/README.md; thumbnails/registry peer Emails.
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
-- ADB TCP/5555 → Network/5555-android-debug-bridge.md; Android adb-commands.md: tool reference; mDNS links to service tests.
+- JTAG/TAP/boundary scan/SWD → Hardware hardware-hacking/jtag.md; its README is interface-only. SWO/ETM stays arm-coresight-instruction-tracing.md: a separate trace-capture task.
+- ADB TCP/5555 → Network/5555-android-debug-bridge.md; Android adb-commands.md: tool reference; mDNS links in.
 - DNSCat: tunnel → Generic Hacking; PCAP → Forensics.
 - Messenger receipt timing and WhatsApp prekey refills → Generic Methodologies; Privacy links there.
 - SSDP/UPnP/IGD/EvilSSDP → Network/1900-udp-ssdp-upnp-spoofing.md; methodology/AD link there.
 - Rlogin/Rsh trusted-host → Network/pentesting-rlogin.md; Rexec distinct.
-- rusersd RPC 100002 (not port 1026) → Network/pentesting-rusersd.md under rpcbind; AFP TCP/548 → Network/548-pentesting-afp.md. Old routes redirect.
+- rusersd RPC 100002 (not 1026) → Network/pentesting-rusersd.md under rpcbind; AFP TCP/548 → Network/548-pentesting-afp.md. Old routes redirect.
 - SCMR PsExec/WinExec/SMBExec/SharpMove SCMExec → windows-hardening/lateral-movement/psexec-and-winexec.md; scheduler/DCOM/WMI/WinRM/RDP separate.
 - Task Scheduler atexec/SMB \\pipe\\atsvc → windows-hardening/lateral-movement/atexec.md#impacket-atexec-via-smb; silver-ticket variants stay with AD.
-- Windows kernel memory primitives/token theft/MDL double-fetch/DKOM/NPFS → binary-exploitation/windows-kernel-exploitation/README.md and siblings. Pathname races/access-check logic stay Windows LPE; userland labs separate.
+- Windows kernel primitives/token theft/MDL double-fetch/DKOM/NPFS → binary-exploitation/windows-kernel-exploitation/README.md + siblings; pathname races/access checks → Windows LPE; userland labs separate.
 - POSIX CPU timer TOCTOU/ptrace → binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md; Linux links to Binary.
 - AI catalog → AI/AI-Model-Tools-and-Platforms.md; hardening → AI/AI-Self-Hosted-LLM-Inference-Hardening.md (deployment ≠ taxonomy/testing). Burp MCP → Web; MCP tests → AI.
 - WebRTC DTLS/ICE race DoS → Network/webrtc-media-server-dtls-race-dos.md; TURN relay distinct.
 - OT safety/protocol entry → industrial-control-systems/README.md; refrigeration case → industrial-control-systems/supervisory-refrigeration-controller-abuse.md; protocol tests → Network; DDS/RTPS → Network/dds-rtps-security.md.
 - Android imaging/LiME → Forensics android-forensics.md; Mobile owns app tests; malware separate.
-- Firmware acquisition/decryption/updates/boot → hardware-physical-access/firmware-analysis/README.md; XFlash Carbonara and Synology PAT/SPK stay.
+- Firmware acquisition/decryption/updates/boot → hardware-physical-access/firmware-analysis/README.md; retain XFlash Carbonara/Synology PAT/SPK.
 - Referer leakage/Referrer-Policy → Web/referer-header-and-referrer-policy.md; OAuth links there.
 - UTF-16 script/ICO sniffing → Web/xs-search/README.md#content-sniffing-leaks-utf-16-scripts-and-ico-image-widths; XSSI/headers/exfiltration link there.
 - XSS exfiltration script → Web/xss-cross-site-scripting/xss-information-exfiltration-payload.md.
@@ -85,4 +86,4 @@ Paths omit src/; shorthand is topic-relative. Prefixes: Network/ = network-servi
 ## Deferred
 
 - Audit Network 80/443, SMB WMI/DCOM, macOS auto-start before splitting.
-- Windows Security Controls copies diverge on AppLocker/EFS/gMSA/LAPS/CLM and citations; verify their full union before deletion, not a simple replacement.
+- Windows Security Controls copies diverge on AppLocker/EFS/gMSA/LAPS/CLM/citations; verify their union before deletion.
