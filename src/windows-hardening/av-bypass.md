@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **현재 Defender는 프로세스를 매우 빠르게 종료합니다.**
 
+인라인으로 컴파일하는 대신 미리 컴파일된 .NET DLL에서 로드하는 MSBuild 작업은 [MSBuild 미리 컴파일된 .NET 작업](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks)을 참조하세요.
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>직접 역방향 셸 컴파일하기
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
