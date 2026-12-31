@@ -8,5 +8,13 @@ Lokalni procesi koji osluškuju, Unix soketi i softver dostupan preko mreže mog
 - [Iptables zaštitni zid i Suricata IDS/IPS](iptables-and-suricata.md) obrađuje primere pravila, trajnost, potpise i inspekciju u liniji.
 - [Trijaža lokalne mreže i soketa](local-network-and-socket-triage.md) obuhvata loopback servise, Unix sokete i mreže kontejnera.
 - [Ubrizgavanje komandi preko soketa](socket-command-injection.md) obuhvata komande koje se prihvataju preko izloženih lokalnih soketa.
-- Kada je reč o pristupu uređaju Cisco SD-WAN Manager, pogledajte [lokalnu eskalaciju privilegija u vManage-u](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md); njegov ConfD CLI, REST API i putanje za uvoz u vlasništvu root korisnika razlikuju se od opšte trijaže soketa.
+- Za uporišta na Cisco SD-WAN Manager uređajima pogledajte [eskalaciju lokalnih privilegija u vManage-u](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md); njegov ConfD CLI, REST API i putanje za uvoz u vlasništvu root-a razlikuju se od opšte trijaže utičnica.
+
+Mapirajte i [usluge aktivirane preko utičnica](local-network-and-socket-triage.md#socket-activated-services-and-inherited-network-access): neaktivni demon i dalje može biti dostupan preko slušaoca koji drži systemd.<sup>[[1]](#references)</sup>
+
+
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [systemd.socket — konfiguracija socket jedinice](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html)
 {{#include ../../banners/hacktricks-training.md}}
