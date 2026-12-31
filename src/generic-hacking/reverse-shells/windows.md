@@ -422,6 +422,32 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe MSBuildShell.csproj
 
 A malicious C# project can also run an [MSBuild design-time target when opened in Visual Studio](../../desktop-application-security/visual-studio-project-msbuild-execution.md), before anyone explicitly invokes `MSBuild.exe` or builds the project.<sup>[[28]](#references)</sup>
 
+### Precompiled .NET tasks
+
+Instead of embedding inline C# in the project, register a **precompiled task DLL** with `UsingTask`.<sup>[[29]](#references)</sup> The referenced class must implement `Microsoft.Build.Framework.ITask`, commonly by deriving from `Microsoft.Build.Utilities.Task` and overriding `Execute()`. An arbitrary .NET DLL is not sufficient.<sup>[[30]](#references)</sup>
+
+Netskope documented the following project file (`NovosUpdater.csproj`) alongside a renamed Microsoft-signed .NET Framework MSBuild executable (`NovosUpdater.exe`) and its task DLL in a user-writable directory. The target invokes the DLL-backed task without an inline `CodeTaskFactory` body.<sup>[[31]](#references)</sup>
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Default" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <UsingTask TaskName="PhoneNumbers.Internal.DelegatingHandler" AssemblyFile="PhoneNumbers.dll" Runtime="CLR4" Architecture="*" />
+  <Target Name="Default">
+    <DelegatingHandler />
+  </Target>
+</Project>
+```
+
+The documented invocation uses the renamed MSBuild executable:<sup>[[31]](#references)</sup>
+
+```cmd
+NovosUpdater.exe /nologo NovosUpdater.csproj /nodereuse:false
+```
+
+**Assembly loading:** a relative `AssemblyFile` is resolved against the directory of the project or targets file declaring `UsingTask`, **not the shell's current directory**. Registration alone does not load the assembly. MSBuild loads it when the task is first used.<sup>[[29]](#references)</sup>
+
+**Runtime and architecture:** `Runtime="CLR4"` requires .NET Framework MSBuild. The .NET version of MSBuild used by `dotnet build` cannot run `CLR4` tasks. If the running engine does not meet the requested runtime or architecture, MSBuild can use a separate task-host process rather than execute the task in-process.<sup>[[29]](#references)</sup>
+
 ## **CSC**
 
 Compile C# code in the victim machine.<sup>[[17]](#references)[[18]](#references)</sup>
@@ -585,5 +611,8 @@ WinPWN](https://github.com/SecureThisShit/WinPwn) PS console with some offensive
 - [26] [Empire Wiki](https://bc-security.gitbook.io/empire-wiki/)
 - [27] [multi_generate_agent | Empire Wiki](https://bc-security.gitbook.io/empire-wiki/stagers/multi_generate_agent)
 - [28] [Unit 42 - Blinder Tunnel Campaign Targets Iraqi Infrastructure](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
+- [29] [Microsoft Learn - UsingTask element (MSBuild)](https://learn.microsoft.com/en-us/visualstudio/msbuild/usingtask-element-msbuild?view=visualstudio)
+- [30] [Microsoft Learn - Write tasks for MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/task-writing?view=visualstudio)
+- [31] [Netskope Threat Labs - Inside PavinLoader's New Chain](https://threatlabs.netskope.com/blog/2026/11/inside-pavinloader)
 
 {{#include ../../banners/hacktricks-training.md}}
