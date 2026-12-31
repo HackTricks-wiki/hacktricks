@@ -205,8 +205,8 @@ Esistono diversi modi per **forzare l’autenticazione NTLM «da remoto»**; per
 
 Ricorda che non puoi solo rubare l’hash o l’autenticazione, ma anche **eseguire attacchi NTLM relay**:
 
-- [**Attacchi NTLM Relay**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (NTLM relay verso i certificati)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Attacchi NTLM Relay**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (NTLM relay verso i certificati)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>LNK a `ftp.exe` per predisporre comandi locali
 
@@ -322,6 +322,8 @@ Punti di analisi pratici:
 - Attività pianificate con nomi anonimi, come `GoogleErrorReport`, eseguite da **directory scrivibili dall'utente**.
 - Binari attendibili che caricano file **`.cpl` / `.dll`** dalla stessa directory non di sistema.
 - Blob di testo Base64 scritti in **`C:\Windows\Tasks\`** e poi letti dal modulo caricato lateralmente.
+
+Per caricare direttamente applet remote invece di eseguire il sideload di CPL locali, consulta [Applet del Pannello di controllo tramite WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Payload delimitati tramite steganografia nelle immagini (stager PowerShell)
 
@@ -454,3 +456,5 @@ Consulta la pagina sui **luoghi in cui sottrarre credenziali NTLM**:
 - [16] [Microsoft Learn - Opzioni di elaborazione dei valori restituiti delle azioni personalizzate](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: gli orchi al confine (white paper)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [Ricerca ESET - Gorbag: gli orchi al confine raccolgono informazioni di intelligence dall'Ucraina](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
