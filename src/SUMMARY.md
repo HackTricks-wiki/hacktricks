@@ -1120,6 +1120,7 @@
   - [Android Binder Transaction Cleanup UAF Exploitation](binary-exploitation/linux-kernel-exploitation/android-binder-transaction-cleanup-uaf.md)
 - [Arm64 Static Linear Map Kaslr Bypass](binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md)
 - [Linux USB Audio Descriptor OOB Reads to KASLR Leaks](binary-exploitation/linux-kernel-exploitation/usb-audio-descriptor-oob-kaslr-leak.md)
+- [USB Descriptor Heap Corruption and Crash Triggers](binary-exploitation/linux-kernel-exploitation/usb-descriptor-heap-corruption.md)
 - [Futex PI UAF to Pipe Physical R/W and Workqueue Execution](binary-exploitation/linux-kernel-exploitation/futex-pi-uaf-pipe-buffer-workqueue-usermodehelper.md)
 - [Ksmbd Streams Xattr Oob Write Cve 2025 37947](binary-exploitation/linux-kernel-exploitation/ksmbd-streams_xattr-oob-write-cve-2025-37947.md)
 - [nftables Catchall Rollback UAF](binary-exploitation/linux-kernel-exploitation/nftables-catchall-rollback-uaf.md)

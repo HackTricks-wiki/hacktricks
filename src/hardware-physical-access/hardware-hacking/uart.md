@@ -223,6 +223,12 @@ AAA Hi Dreg! AAA
 waiting a few secs to repeat....
 ```
 
+## Pre-login Rockchip FIQ debugger
+
+A login prompt does not necessarily protect every consumer of a UART's input. On Rockchip devices where the **FIQ Debugger owns the console UART**, type `fiq` in the serial terminal before authenticating and check whether the kernel debugger takes over. Praetorian demonstrated this on the Unitree Go2 v1.1.15: the authenticated console remained locked, but the debugger accepted the sequence independently. This provides a debugger entry point, **not an automatic root shell**.<sup>[[9]](#references)</sup>
+
+The discovery came from an accidental TX/RX bridge that replayed boot output containing `fiq` back into the device. Replay the token deliberately through a correctly wired adapter instead of shorting the target's pins. Inspect what the debugger actually exposes before treating it as an address leak: the tested kernel configuration prevented useful kernel-memory/base-address disclosures despite allowing debugger entry.<sup>[[9]](#references)</sup>
+
 ## Dumping Firmware with UART Console
 
 A UART console provides runtime access to boot logs and, sometimes, a bootloader or operating-system shell. A read-only console still reveals memory maps, flash drivers, boot arguments, partition layouts, and firmware versions. Firmware may live in SPI NOR/NAND, eMMC, or another device; it is not generally executed from an EEPROM, and files written to a mounted persistent filesystem do not necessarily disappear on reboot.
@@ -265,5 +271,6 @@ U-Boot may disable interruption, require a vendor-specific key sequence, or lock
 - [6] [Rigol MSO5000 Programming Guide](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
 - [7] [PyVISA — Configuring the backend](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
 - [8] [VoidStar Security — Brushing Up on Hardware Hacking Part 2](https://voidstarsec.com/blog/brushing-up-part-2)
+- [9] [Praetorian — Breaking Free: A New Jailbreak for the Unitree Go2](https://www.praetorian.com/blog/breaking-free-a-new-jailbreak-for-the-unitree-go2/)
 
 {{#include ../../banners/hacktricks-training.md}}
