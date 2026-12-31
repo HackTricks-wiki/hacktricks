@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Die huidige verdediger sal die proses baie vinnig beëindig.**
 
+Vir MSBuild-take wat vanaf ’n vooraf saamgestelde .NET-DLL eerder as inlyn saamgestel word, sien [MSBuild-vooraf saamgestelde .NET-take](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Ons eie omgekeerde dop saamstel
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
