@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Obecny program Defender bardzo szybko zakończy proces.**
 
+Informacje o zadaniach MSBuild ładowanych ze wstępnie skompilowanej biblioteki DLL .NET zamiast kompilowanych w tekście znajdziesz w artykule [Wstępnie skompilowane zadania .NET MSBuild](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Kompilowanie własnej powłoki zwrotnej
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
