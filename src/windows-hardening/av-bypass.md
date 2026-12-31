@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **El Defender actual terminará el proceso muy rápido.**
 
+Para las tareas de MSBuild cargadas desde una DLL de .NET precompilada en lugar de compiladas en línea, consulta [Tareas de .NET precompiladas de MSBuild](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Compilar nuestra propia shell inversa
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
