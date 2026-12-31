@@ -1,11 +1,42 @@
-# JTAG
+# <span class="translation-source-anchor" id="jtag-and-swd"></span>JTAG ve SWD
 
 {{#include ../../banners/hacktricks-training.md}}
 
 
-{{#ref}}
-README.md
-{{#endref}}
+## <span class="translation-source-anchor" id="jtag-and-boundary-scan"></span>JTAG ve sınır tarama
+
+JTAG (IEEE 1149.1), bir aygıtın G/Ç pinlerinin çevresine yerleştirilen hücreler aracılığıyla sınır tarama testini destekler. Birçok işlemci, aynı Test Erişim Bağlantı Noktası (TAP) üzerinden üreticiye özgü hata ayıklama işlevleri de sunar; sınır tarama ve CPU hata ayıklama, JTAG’in birbiriyle ilişkili kullanımlarıdır, eş anlamlıları değildir.<sup>[[7]](#references)</sup>
+
+JTAG standardı, aşağıdakiler de dahil olmak üzere **sınır taraması gerçekleştirmek için belirli komutları** tanımlar:
+
+- **BYPASS** , tarama zincirindeki diğer cihazlara en az ek yükle erişilebilmesi için tek bitlik bir baypas kaydını seçer.
+- **SAMPLE/PRELOAD** , normal çalışma sırasında pin değerlerini yakalar ve başka bir talimattan önce sınır tarama kaydına önceden değer yükleyebilir.
+- **EXTEST** , pin durumlarını ayarlar ve okur.
+
+Şu gibi başka komutları da destekleyebilir:
+
+- Bir cihazı tanımlamak için **IDCODE**
+- Cihazın dahili testi için **INTEST**
+
+JTAGulator gibi bir araç kullandığınızda bu talimatlarla karşılaşabilirsiniz.
+
+### <span class="translation-source-anchor" id="the-test-access-port"></span>Test Erişim Bağlantı Noktası
+
+**Test Erişim Bağlantı Noktası (TAP)** , bir bileşenin JTAG test mantığına erişim sağlar. Dört sinyal gereklidir; `TRST` isteğe bağlıdır:<sup>[[7]](#references)</sup>
+
+- Test saat girişi (**TCK**) TCK, TAP denetleyicisinin tek bir eylemi ne sıklıkta gerçekleştireceğini (başka bir deyişle, durum makinesindeki bir sonraki duruma geçeceğini) belirleyen **saat sinyalidir** .
+- Test modu seçme (**TMS**) girişi TMS, **sonlu durum makinesini** denetler. Her saat darbesinde cihazın JTAG TAP denetleyicisi TMS pinindeki gerilimi kontrol eder. Gerilim belirli bir eşiğin altındaysa sinyal düşük kabul edilir ve 0 olarak yorumlanır; belirli bir eşiğin üzerindeyse yüksek kabul edilir ve 1 olarak yorumlanır.
+- Test veri girişi (**TDI**), seri talimatları veya test verilerini seçili TAP kaydına kaydırarak aktarır. IEEE 1149.1, TAP aktarım davranışını tanımlarken isteğe bağlı talimatları ve hata ayıklama kayıtlarını üreticiler tanımlar.
+- Test veri çıkışı (**TDO**) TDO, **yongadan veri gönderen** pindir.
+- Test sıfırlama (**TRST**) girişi İsteğe bağlı TRST, sonlu durum makinesini **bilinen ve düzgün bir duruma** sıfırlar. Alternatif olarak, TMS beş ardışık saat döngüsü boyunca 1'de tutulursa sıfırlama gerçekleşir; bu, TRST pininin yaptığı işlemin aynısıdır ve bu nedenle TRST isteğe bağlıdır.
+
+Bazen bu pinlerin PCB üzerinde işaretlendiğini görebilirsiniz. Diğer durumlarda onları **bulmanız** gerekebilir.
+
+## <span class="translation-source-anchor" id="serial-wire-debug-swd"></span>Seri Tel Hata Ayıklama (SWD)
+
+SWD, Arm'ın iki pinli, paket tabanlı hata ayıklama arabirimidir.<sup>[[10]](#references)</sup>
+
+Arabirim, veri için çift yönlü **SWDIO** ve saat için **SWCLK** kullanır. Birçok aygıtta, ortak pinlerde SWD ile JTAG arasında seçim yapılmasına olanak tanıyan bir **Seri Tel/JTAG Hata Ayıklama Bağlantı Noktası (SWJ-DP)** bulunur.<sup>[[10]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="safer-pin-hunting-and-hardware-setup"></span>Daha güvenli pin bulma ve donanım kurulumu
 
@@ -15,7 +46,19 @@ README.md
 
 Belgelenmemiş bir başlıkta, bilinen bir toprak düzlemine süreklilik ölçümü yaparak GND'yi belirleyin**hedefe güç verilmemişken**. Gerilim moduna geçip hedefe güç verdikten sonra, yüksek seviyedeki her pini Vtref olarak sınıflandırmayın: yüksek dijital girişler multimetrede benzer görünebilir. Aday güç hatlarını yakındaki dekuplaj kapasitörlerine kadar izleyin ve osiloskopta açılış/kapanış dalga biçimlerini karşılaştırın. Kapasitörlere özgü daha yavaş bir yükseliş veya düşüş, bunun bir güç/referans hattı olduğuna dair kanıttır; ancak seviye dönüştürülmüş bir prob bağlamadan önce gerilimi ve kablolamayı doğrulayın. PiFex’te, varsayılan 3.3 V ayarı yerine `VCCA_IN` üzerinden harici ve daha düşük gerilimli bir hedef referansı seçilebilir.<sup>[[4]](#references)</sup>
 
-## JTAGenum
+## <span class="translation-source-anchor" id="identifying-jtag-pins"></span>JTAG pinlerini belirleme
+
+JTAG portlarını tespit etmek için hızlı ve bu amaca özel olarak tasarlanmış, ancak görece pahalı bir seçenek olan **JTAGulator**, UART pin dizilimlerini de belirleyebilir.<sup>[[8]](#references)</sup>
+
+Kart üzerindeki test noktalarına bağlanabilen **24 kanalı** vardır. **IDCODE** ve **BYPASS** taramalarını kullanarak olası pin kombinasyonlarını sıralar ve algılanan JTAG sinyallerine karşılık gelen kanalları bildirir.
+
+JTAG pin dizilimlerini belirlemenin daha ucuz ama çok daha yavaş bir yolu, Arduino uyumlu bir mikrodenetleyiciye yüklenen [**JTAGenum**](https://github.com/cyphunk/JTAGenum/) aracını kullanmaktır.
+
+**JTAGenum** ile önce tarama için kullanılacak mikrodenetleyici pinlerini belirleyin. Pin dizilimine bakın, ardından bu pinleri hedef karttaki olası test noktalarına bağlayın.<sup>[[9]](#references)</sup>
+
+JTAG pinlerini belirlemenin **üçüncü bir yolu** , bilinen bir ayak izini bulmak için **PCB'yi incelemektir** . Bazı kartlarda **Tag-Connect** ayak izi bulunur. Ancak Tag-Connect, JTAG, SWD, UART veya başka bir arayüz taşıyabilen bir konektör sistemidir; tek başına pinlerin JTAG olduğunu kanıtlamaz. Ardından bileşen veri sayfaları ve süreklilik ölçümleri gerçek sinyalleri belirlemeye yardımcı olabilir.<sup>[[11]](#references)</sup>
+
+### JTAGenum
 
 **JTAGenum** , bilinmeyen JTAG pin dizilimlerini kaba kuvvetle taramak ve komut yazmaçlarını numaralandırmak için Arduino uyumlu bir MCU’ya veya deneysel olarak Raspberry Pi’ye yükleyebileceğiniz bir araçtır.<sup>[[3]](#references)</sup>
 
@@ -40,12 +83,12 @@ Yazılımı yükledikten sonra 115200 baud hızında seri monitörü açın ve y
 
 Geçerli bir TAP bulunursa, bulunan pinleri belirten ve `FOUND!` ile başlayan satırlar görürsünüz.
 
-### <span class="translation-source-anchor" id="jtagenum-safety-tips"></span>JTAGenum güvenlik ipuçları
+#### <span class="translation-source-anchor" id="jtagenum-safety-tips"></span>JTAGenum güvenlik ipuçları
 
 - Toprak bağlantısını her zaman ortak kullanın ve bilinmeyen pinlere hedef Vtref değerinin üzerinde gerilim uygulamayın. Emin değilseniz aday pinlere seri olarak 100–470 Ω direnç ekleyin.
 - Cihaz 4 telli JTAG yerine SWD/SWJ kullanıyorsa JTAGenum bunu algılayamayabilir; SWD araçlarını veya SWJ-DP destekleyen bir adaptörü deneyin.
 
-## <span class="translation-source-anchor" id="gpio-pin-discovery-with-go-jtagenum"></span>go-jtagenum ile GPIO pini keşfi
+### <span class="translation-source-anchor" id="gpio-pin-discovery-with-go-jtagenum"></span>go-jtagenum ile GPIO pini keşfi
 
 Beslemesi açık, ortak toprak bağlantısı doğrulanmış ve G/Ç gerilimi uyumlu bir hedefte `go-jtagenum`, Raspberry Pi GPIO pinlerinden olası JTAG sinyallerini sıralayabilir. `-pins` JSON'u etiketleri **GPIO numaralarına** eşler; fiziksel başlık konumlarına değil.<sup>[[5]](#references)</sup> SSD örneğinde, ilk IDCODE taraması ayrıca değerleri sürekli değişen ve gerçekçi olmayan uzunlukta bir zincir bildirdi: TDO için aday bir hattaki değişim tek başına geçerli bir TAP olduğunu kanıtlamaz. Olası sonucu, bilinen bir bit desenini TDI'dan tek bitlik BYPASS yazmacı üzerinden TDO'ya kaydıran BYPASS taramasıyla yeniden doğrulayın.<sup>[[4]](#references)</sup>
 
@@ -177,6 +220,8 @@ Sınır yazmacındaki bit sıralamasını öğrenmek için aygıtın BSDL dosyas
 - Kolay erişilebilir test pedlerini yönlendirmeyin; test via’larını kartın içine gömün, TAP’ı yalıtmak için dirençleri sökün/takın, anahtarlı konektörler veya pogo pinli fikstürler kullanın.
 - Açılışta hata ayıklama kilidi: TAP’ı güvenli önyüklemeyi zorunlu kılan erken ROM aşamasının arkasında tutun.
 
+Diğer kart arayüzleri ve sinyal analizi görevleri için [Donanım Hackleme genel bakışına](README.md) göz atın.
+
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [OpenOCD Kullanım Kılavuzu – JTAG komutları ve yapılandırma](https://openocd.org/doc-release/html/JTAG-Commands.html)
@@ -185,5 +230,10 @@ Sınır yazmacındaki bit sıralamasını öğrenmek için aygıtın BSDL dosyas
 - [4] [VoidStar Security — Raspberry Pi ile JTAG korsanlığı](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — GPIO JTAG numaralandırma](https://github.com/gremwell/go-jtagenum)
 - [6] [OpenOCD Kullanım Kılavuzu — Hata Ayıklama Adaptörü Yapılandırması](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+- [7] [IEEE 1149.1 çalışma grubu — JTAG ve sınır taraması](https://sagroups.ieee.org/1149/1/)
+- [8] [JTAGulator belgeleri](https://github.com/grandideastudio/jtagulator/wiki)
+- [9] [JTAGenum — Arduino JTAG pinlerinin numaralandırılması](https://github.com/cyphunk/JTAGenum/)
+- [10] [Arm — Çok aygıtlı sistemler için düşük pin sayılı hata ayıklama arayüzleri](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
+- [11] [Tag-Connect — Hata ayıklama ve programlama kablosu ayak izleri](https://www.tag-connect.com/info/)
 
 {{#include ../../banners/hacktricks-training.md}}
