@@ -205,8 +205,8 @@ HTML 邮件可以仿照服务提供商原生的附件预览卡片，而不实际
 
 请别忘了，你不仅可以窃取哈希或身份验证信息，还可以**实施 NTLM 中继攻击**：
 
-- [**NTLM 中继攻击**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8（NTLM 中继到证书）**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLM 中继攻击**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8（NTLM 中继到证书）**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>指向 `ftp.exe` 的 LNK 本地命令暂存
 
@@ -322,6 +322,8 @@ r''e''n
 - 名称平淡（如`GoogleErrorReport`）且从**用户可写目录**执行的计划任务。
 - 受信任的二进制文件从同一非系统目录加载 **`.cpl` / `.dll`** 文件。
 - 写入 **`C:\Windows\Tasks\`** 目录下、随后由侧载模块读取的 Base64 文本数据块。
+
+有关通过 WebDAV 直接远程加载小程序（而非从本地侧载 CPL），请参阅[通过 WebDAV 访问控制面板小程序](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav)。
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>图像中以隐写术分隔符标记的载荷（PowerShell 暂存器）
 
@@ -454,3 +456,5 @@ zbarimg --quiet image-*.png page-*.png
 - [16] [Microsoft Learn - 自定义操作返回处理选项](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag：边境上的兽人（白皮书）](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Gorbag：边境上的兽人从乌克兰收集情报](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
