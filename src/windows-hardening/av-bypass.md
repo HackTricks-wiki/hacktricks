@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Defender ya sasa itasitisha mchakato haraka sana.**
 
+Kwa kazi za MSBuild zinazopakiwa kutoka kwenye DLL ya .NET iliyokusanywa mapema badala ya kukusanywa moja kwa moja, angalia [Kazi za MSBuild za .NET zilizokusanywa mapema](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks).
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Kukusanya reverse shell yetu wenyewe
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
