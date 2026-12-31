@@ -1,11 +1,42 @@
-# JTAG
+# JTAG and SWD
 
 {{#include ../../banners/hacktricks-training.md}}
 
 
-{{#ref}}
-README.md
-{{#endref}}
+## JTAG and boundary scan
+
+JTAG (IEEE 1149.1) supports boundary-scan testing through cells placed around a device's I/O pins. Many processors also expose vendor-specific debug functions through the same Test Access Port (TAP); boundary scan and CPU debugging are related uses of JTAG, not synonyms.<sup>[[7]](#references)</sup>
+
+The JTAG standard defines **specific commands for conducting boundary scans**, including the following:
+
+- **BYPASS** selects a one-bit bypass register so other devices in a scan chain can be reached with minimal overhead.
+- **SAMPLE/PRELOAD** captures pin values during normal operation and can preload the boundary-scan register before another instruction.
+- **EXTEST** sets and reads pin states.
+
+It can also support other commands such as:
+
+- **IDCODE** for identifying a device
+- **INTEST** for the internal testing of the device
+
+You might come across these instructions when you use a tool like the JTAGulator.
+
+### The Test Access Port
+
+The **Test Access Port (TAP)** provides access to a component's JTAG test logic. Four signals are required and `TRST` is optional:<sup>[[7]](#references)</sup>
+
+- Test clock input (**TCK**) The TCK is the **clock** that defines how often the TAP controller will take a single action (in other words, jump to the next state in the state machine).
+- Test mode select (**TMS**) input TMS controls the **finite state machine**. On each beat of the clock, the device’s JTAG TAP controller checks the voltage on the TMS pin. If the voltage is below a certain threshold, the signal is considered low and interpreted as 0, whereas if the voltage is above a certain threshold, the signal is considered high and interpreted as 1.
+- Test data input (**TDI**) shifts serial instruction or test data into the selected TAP register. IEEE 1149.1 defines the TAP transfer behavior, while vendors define optional instructions and debug registers.
+- Test data output (**TDO**) TDO is the pin that sends **data out of the chip**.
+- Test reset (**TRST**) input The optional TRST resets the finite state machine **to a known good state**. Alternatively, if the TMS is held at 1 for five consecutive clock cycles, it invokes a reset, the same way the TRST pin would, which is why TRST is optional.
+
+Sometimes you will be able to find those pins marked in the PCB. In other occasions you might need to **find them**.
+
+## Serial Wire Debug (SWD)
+
+SWD is Arm's two-pin, packet-based debug interface.<sup>[[10]](#references)</sup>
+
+The interface uses bidirectional **SWDIO** for data and **SWCLK** for the clock. Many devices implement a **Serial Wire/JTAG Debug Port (SWJ-DP)** that permits selection between SWD and JTAG on shared pins.<sup>[[10]](#references)</sup>
 
 ## Safer pin hunting and hardware setup
 
@@ -15,7 +46,19 @@ README.md
 
 For an undocumented header, identify GND by continuity to a known ground plane **while the target is unpowered**. After switching to voltage mode and powering it, do not classify every high pin as Vtref: high digital inputs can look similar on a meter. Trace candidate rails to nearby decoupling capacitors and compare their power-up/power-down waveforms on an oscilloscope. A slower capacitor-shaped rise or fall is evidence for a supply/reference net, but verify the voltage and wiring before connecting a level-shifted probe. On PiFex, an external lower-voltage target reference can be selected through `VCCA_IN` instead of its default 3.3 V setting.<sup>[[4]](#references)</sup>
 
-## JTAGenum
+## Identifying JTAG pins
+
+A fast, purpose-built—but comparatively expensive—option for detecting JTAG ports is the **JTAGulator**, which can also identify UART pinouts.<sup>[[8]](#references)</sup>
+
+It has **24 channels** that can be connected to board test points. It enumerates candidate pin combinations using **IDCODE** and **BYPASS** scans and reports the channels corresponding to the detected JTAG signals.
+
+A cheaper but much slower way of identifying JTAG pinouts is by using the [**JTAGenum**](https://github.com/cyphunk/JTAGenum/) loaded on an Arduino-compatible microcontroller.
+
+With **JTAGenum**, first define the probing microcontroller pins used for enumeration. Consult its pinout, then connect those pins to candidate test points on the target board.<sup>[[9]](#references)</sup>
+
+A **third way** to identify JTAG pins is by **inspecting the PCB** for a known footprint. Some boards expose a **Tag-Connect** footprint, although Tag-Connect is a connector system that can carry JTAG, SWD, UART, or another interface—it is not proof by itself that the pins are JTAG. Component datasheets and continuity measurements can then identify the actual signals.<sup>[[11]](#references)</sup>
+
+### JTAGenum
 
 **JTAGenum** is a tool you can load on an Arduino-compatible MCU or, experimentally, a Raspberry Pi to brute-force unknown JTAG pinouts and enumerate instruction registers.<sup>[[3]](#references)</sup>
 
@@ -40,12 +83,12 @@ Once flashed, open the serial monitor at 115200 baud and send `h` for help. Typi
 
 If a valid TAP is found you will see lines starting with `FOUND!` indicating discovered pins.
 
-### JTAGenum Safety Tips
+#### JTAGenum Safety Tips
 
 - Always share ground, and never drive unknown pins above target Vtref. If in doubt, add 100–470 Ω series resistors on candidate pins.
 - If the device uses SWD/SWJ instead of 4‑wire JTAG, JTAGenum may not detect it; try SWD tools or an adapter that supports SWJ‑DP.
 
-## GPIO pin discovery with go-jtagenum
+### GPIO pin discovery with go-jtagenum
 
 On a powered target with a verified common ground and compatible I/O voltage, `go-jtagenum` can enumerate candidate JTAG signals from Raspberry Pi GPIOs. The `-pins` JSON maps labels to **GPIO numbers**, not physical header positions.<sup>[[5]](#references)</sup> In the SSD example, the first IDCODE scan also reported an implausibly long chain of changing values: a changing candidate TDO line alone is not proof of a valid TAP. Recheck a plausible result with a BYPASS scan, which shifts a known bit pattern from TDI through the one-bit bypass register to TDO.<sup>[[4]](#references)</sup>
 
@@ -177,6 +220,8 @@ You need the device BSDL to know boundary register bit ordering. Beware that som
 - Don’t route easy test pads; bury test vias, remove/populate resistors to isolate TAP, use connectors with keying or pogo‑pin fixtures.
 - Power‑on debug lock: gate the TAP behind early ROM enforcing secure boot.
 
+For other board interfaces and signal-analysis tasks, use the [Hardware Hacking overview](README.md).
+
 ## References
 
 - [1] [OpenOCD User’s Guide – JTAG Commands and configuration](https://openocd.org/doc-release/html/JTAG-Commands.html)
@@ -185,5 +230,10 @@ You need the device BSDL to know boundary register bit ordering. Beware that som
 - [4] [VoidStar Security — JTAG Hacking with a Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — GPIO JTAG enumeration](https://github.com/gremwell/go-jtagenum)
 - [6] [OpenOCD User’s Guide — Debug Adapter Configuration](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+- [7] [IEEE 1149.1 working group — JTAG and boundary scan](https://sagroups.ieee.org/1149/1/)
+- [8] [JTAGulator documentation](https://github.com/grandideastudio/jtagulator/wiki)
+- [9] [JTAGenum — Arduino JTAG pin enumeration](https://github.com/cyphunk/JTAGenum/)
+- [10] [Arm — Low Pin-count Debug Interfaces for Multi-device Systems](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
+- [11] [Tag-Connect — Debug and programming cable footprints](https://www.tag-connect.com/info/)
 
 {{#include ../../banners/hacktricks-training.md}}
