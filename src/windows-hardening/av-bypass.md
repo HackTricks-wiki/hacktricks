@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **当前的 Defender 会很快终止该进程。**
 
+有关从预编译的 .NET DLL 加载而非内联编译的 MSBuild 任务，请参阅 [MSBuild 预编译 .NET 任务](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks)。
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>编译我们自己的反向 Shell
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
