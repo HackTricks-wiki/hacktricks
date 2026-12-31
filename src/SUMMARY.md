@@ -988,7 +988,7 @@
   - [Аналіз побічних каналів](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [Радіо](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [Інтерфейси налагодження JTAG і SWD](hardware-physical-access/hardware-hacking/jtag.md)
   - [Трасування інструкцій ARM CoreSight через SWO](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [Злам радіосистем](hardware-physical-access/radio-hacking/README.md)
