@@ -205,8 +205,8 @@ Há várias maneiras de **forçar a autenticação NTLM "remotamente"**; por exe
 
 Não se esqueça de que você não pode apenas roubar o hash ou a autenticação, mas também **realizar ataques de relay NTLM**:
 
-- [**Ataques de relay NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (relay NTLM para certificados)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Ataques de relay NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (relay NTLM para certificados)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>Atalho para `ftp.exe` para preparar comandos locais
 
@@ -322,6 +322,8 @@ Pontos de partida práticos para a investigação:
 - Tarefas agendadas com nomes genéricos, como `GoogleErrorReport`, executadas a partir de **diretórios graváveis pelo usuário**.
 - Binários confiáveis carregando arquivos **`.cpl` / `.dll`** do mesmo diretório que não seja do sistema.
 - Blobs de texto em Base64 gravados em **`C:\Windows\Tasks\`** e depois lidos pelo módulo carregado lateralmente.
+
+Para carregar applets remotamente de forma direta, em vez de fazer o carregamento lateral de CPLs locais, consulte [Applets do Painel de Controle via WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Cargas delimitadas por esteganografia em imagens (stager do PowerShell)
 
@@ -454,3 +456,5 @@ Consulte a página sobre **locais para roubar credenciais NTLM**:
 - [16] [Microsoft Learn - Opções de processamento de retorno de ações personalizadas](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Orcs na fronteira (documento técnico)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [Pesquisa da ESET - Gorbag: Orcs na fronteira coletando informações da Ucrânia](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
