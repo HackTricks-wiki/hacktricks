@@ -205,8 +205,8 @@ Istnieje kilka sposobów, aby **zdalnie wymusić uwierzytelnianie NTLM**, na prz
 
 Pamiętaj, że możesz nie tylko wykraść skrót lub dane uwierzytelniające, ale także **przeprowadzać ataki przekaźnikowe NTLM**:
 
-- [**Ataki przekaźnikowe NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (przekaźnik NTLM do certyfikatów)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Ataki przekaźnikowe NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (przekaźnik NTLM do certyfikatów)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>Skrót LNK do lokalnego etapowania poleceń za pomocą `ftp.exe`
 
@@ -322,6 +322,8 @@ Praktyczne punkty wyjścia do wykrywania:
 - Zaplanowane zadania o mało wyróżniających się nazwach, takich jak `GoogleErrorReport`, uruchamiane z **katalogów, w których użytkownik może zapisywać pliki**.
 - Zaufane pliki binarne ładujące pliki **`.cpl` / `.dll`** z tego samego katalogu spoza lokalizacji systemowych.
 - Bloki tekstu Base64 zapisywane w **`C:\Windows\Tasks\`** , a następnie odczytywane przez moduł załadowany bocznie.
+
+Informacje o bezpośrednim zdalnym ładowaniu apletów zamiast ich lokalnego ładowania bocznego do CPL znajdziesz w artykule [Aplety Panelu sterowania przez WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Ładunki ukryte w obrazach i wyodrębniane na podstawie znaczników steganograficznych (skrypt inicjujący PowerShell)
 
@@ -454,3 +456,5 @@ Zobacz stronę o **miejscach służących do wykradania danych logowania NTLM**:
 - [16] [Microsoft Learn — opcje przetwarzania zwracanych wartości akcji niestandardowych](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin — Gorbag: Orkowie na granicy (opracowanie)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research — Gorbag: Orkowie na granicy pozyskujący informacje wywiadowcze z Ukrainy](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
