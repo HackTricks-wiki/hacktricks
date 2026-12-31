@@ -205,8 +205,8 @@ Zarf/başlık gönderen sahteciliği ve DMARC hizalama testleri için [SMTP post
 
 Yalnızca karmayı veya kimlik doğrulamayı çalmakla kalmayıp **NTLM relay saldırıları** da gerçekleştirebileceğinizi unutmayın:
 
-- [**NTLM Relay saldırıları**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (sertifikalara NTLM relay)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLM Relay saldırıları**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (sertifikalara NTLM relay)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>`ftp.exe` ile LNK üzerinden yerel komut hazırlama
 
@@ -322,6 +322,8 @@ Pratik avlanma noktaları:
 - **Kullanıcı tarafından yazılabilir dizinlerden** çalışan ve `GoogleErrorReport` gibi sıradan adlara sahip zamanlanmış görevler.
 - Aynı sistem dışı dizinden **`.cpl` / `.dll`** dosyalarını yükleyen güvenilir ikililer.
 - **`C:\Windows\Tasks\`** altına yazılan ve ardından yan yüklenmiş modül tarafından okunan Base64 metin blob'ları.
+
+Doğrudan uzak uygulama yükleme için, yerel CPL yan yüklemesi yerine [WebDAV üzerinden Denetim Masası uygulamaları](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav) konusuna bakın.
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Görüntülere yerleştirilmiş, steganografi sınırlayıcılarıyla ayrılmış yükler (PowerShell hazırlayıcısı)
 
@@ -454,3 +456,5 @@ Kodunu çözülmüş hedefleri ve yönlendirmeleri, kimlik doğrulaması yapmada
 - [16] [Microsoft Learn - Özel Eylem Döndürme İşleme Seçenekleri](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Sınırdaki Orklar (teknik inceleme)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Gorbag: Sınırdaki Orklar Ukrayna'dan istihbarat topluyor](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
