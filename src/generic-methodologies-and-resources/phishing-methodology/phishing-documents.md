@@ -205,8 +205,8 @@ Hay varias formas de **forzar la autenticación NTLM «remotamente»**; por ejem
 
 Recuerda que no solo puedes robar el hash o la autenticación, sino también **realizar ataques de retransmisión NTLM**:
 
-- [**Ataques de retransmisión NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (retransmisión NTLM a certificados)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Ataques de retransmisión NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (retransmisión NTLM a certificados)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>Acceso directo a `ftp.exe` para preparar comandos locales
 
@@ -322,6 +322,8 @@ Pistas prácticas para la búsqueda:
 - Tareas programadas con nombres anodinos como `GoogleErrorReport` que se ejecutan desde **directorios en los que el usuario puede escribir**.
 - Binarios de confianza que cargan archivos **`.cpl` / `.dll`** desde el mismo directorio ajeno al sistema.
 - Bloques de texto Base64 escritos en **`C:\Windows\Tasks\`** y luego leídos por el módulo cargado lateralmente.
+
+Para cargar applets de forma remota directamente en lugar de instalarlos localmente mediante carga lateral de CPL, consulta [Applets del Panel de control mediante WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Cargas útiles delimitadas mediante esteganografía en imágenes (stager de PowerShell)
 
@@ -454,3 +456,5 @@ Consulta la página sobre **lugares desde los que robar credenciales NTLM**:
 - [16] [Microsoft Learn - Opciones de procesamiento de retorno de acciones personalizadas](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Orcos en la frontera (documento técnico)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [Investigación de ESET - Gorbag: Orcos en la frontera recopilan información de inteligencia de Ucrania](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
