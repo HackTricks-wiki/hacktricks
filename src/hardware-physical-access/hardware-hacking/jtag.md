@@ -1,11 +1,42 @@
-# JTAG
+# <span class="translation-source-anchor" id="jtag-and-swd"></span>JTAG en SWD
 
 {{#include ../../banners/hacktricks-training.md}}
 
 
-{{#ref}}
-README.md
-{{#endref}}
+## <span class="translation-source-anchor" id="jtag-and-boundary-scan"></span>JTAG en grensskandering
+
+JTAG (IEEE 1149.1) ondersteun grensskanderingstoetsing deur selle wat rondom ’n toestel se I/O-penne geplaas is. Baie verwerkers stel ook vervaardigerspesifieke ontfoutingsfunksies via dieselfde Test Access Port (TAP) beskikbaar; grensskandering en SVE-ontfouting is verwante gebruike van JTAG, nie sinonieme nie.<sup>[[7]](#references)</sup>
+
+Die JTAG-standaard definieer **spesifieke opdragte vir die uitvoer van grensskanderings**, waaronder die volgende:
+
+- **BYPASS** kies ’n eenbis-omleidingregister sodat ander toestelle in ’n skanderingketting met minimale oorhoofse koste bereik kan word.
+- **SAMPLE/PRELOAD** vang penwaardes tydens normale werking vas en kan die grensskanderingregister vooraf laai voordat ’n ander instruksie uitgevoer word.
+- **EXTEST** stel penstatusse in en lees dit.
+
+Dit kan ook ander opdragte ondersteun, soos:
+
+- **IDCODE** om ’n toestel te identifiseer
+- **INTEST** vir die interne toetsing van die toestel
+
+Jy kan hierdie instruksies teëkom wanneer jy ’n hulpmiddel soos die JTAGulator gebruik.
+
+### <span class="translation-source-anchor" id="the-test-access-port"></span>Die Test Access Port
+
+Die **Test Access Port (TAP)** bied toegang tot ’n komponent se JTAG-toetslogika. Vier seine word vereis, en `TRST` is opsioneel:<sup>[[7]](#references)</sup>
+
+- Toetsklokinvoer (**TCK**) TCK is die **klok** wat bepaal hoe dikwels die TAP-beheerder ’n enkele handeling uitvoer (met ander woorde, na die volgende toestand in die toestandsmasjien spring).
+- Toetsmodusseleksie-invoer (**TMS**) TMS beheer die **eindige toestandsmasjien**. Met elke klokpuls kontroleer die toestel se JTAG-TAP-beheerder die spanning op die TMS-pen. As die spanning onder ’n sekere drempel is, word die sein as laag beskou en as 0 geïnterpreteer; as die spanning bo ’n sekere drempel is, word die sein as hoog beskou en as 1 geïnterpreteer.
+- Toetsdatainvoer (**TDI**) skuif seriële instruksies of toetsdata na die gekose TAP-register. IEEE 1149.1 definieer die TAP-oordraggedrag, terwyl vervaardigers opsionele instruksies en ontfoutingsregisters definieer.
+- Toetsdata-uitvoer (**TDO**) TDO is die pen wat **data uit die skyfie stuur**.
+- Toetsterugstelling-invoer (**TRST**) Die opsionele TRST stel die eindige toestandsmasjien **terug na ’n bekende, geldige toestand**. As TMS daarenteen vir vyf opeenvolgende kloksiklusse op 1 gehou word, veroorsaak dit ’n terugstelling, net soos die TRST-pen sou doen. Daarom is TRST opsioneel.
+
+Soms sal jy hierdie penne gemerk op die PCB aantref. Ander kere sal jy hulle dalk moet **opspoor**.
+
+## <span class="translation-source-anchor" id="serial-wire-debug-swd"></span>Seriële draadontfouting (SWD)
+
+SWD is Arm se tweepen-, pakkiegebaseerde ontfoutingskoppelvlak.<sup>[[10]](#references)</sup>
+
+Die koppelvlak gebruik die tweerigtingsein **SWDIO** vir data en **SWCLK** vir die klok. Baie toestelle implementeer ’n **Serial Wire/JTAG Debug Port (SWJ-DP)** wat keuse tussen SWD en JTAG op gedeelde penne moontlik maak.<sup>[[10]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="safer-pin-hunting-and-hardware-setup"></span>Veiliger penjag en hardeware-opstelling
 
@@ -15,7 +46,19 @@ README.md
 
 Identifiseer vir ’n ongedokumenteerde kopstuk GND deur kontinuïteit met ’n bekende grondvlak te toets **terwyl die teiken afgeskakel is**. Nadat jy na spanningsmodus oorgeskakel en dit aangeskakel het, moet jy nie elke hoë pen as Vtref klassifiseer nie: hoë digitale insette kan op ’n meter soortgelyk lyk. Volg potensiële toevoerlyne na nabygeleë ontkoppelkapasitors en vergelyk hul aanskakel-/afskakel-golfvorms op ’n ossilloskoop. ’n Stadiger, kapasitorvormige styging of daling dui op ’n toevoer-/verwysingsnet, maar verifieer die spanning en bedrading voordat jy ’n vlakverskuifde sonde koppel. Op PiFex kan ’n eksterne teikenverwysingspanning wat laer is, via `VCCA_IN` gekies word in plaas van die verstekinstelling van 3.3 V.<sup>[[4]](#references)</sup>
 
-## JTAGenum
+## <span class="translation-source-anchor" id="identifying-jtag-pins"></span>Identifisering van JTAG-penne
+
+’n Vinnige, doelgemaakte—maar relatief duur—opsie om JTAG-poorte op te spoor, is die **JTAGulator**, wat ook UART-penuitlegte kan identifiseer.<sup>[[8]](#references)</sup>
+
+Dit het **24 kanale** wat aan toetskontakte op ’n stroombaanbord gekoppel kan word. Dit lys kandidaatpenkombinasies deur **IDCODE** - en **BYPASS** -skanderings te gebruik, en rapporteer die kanale wat met die bespeurde JTAG-seine ooreenstem.
+
+’n Goedkoper, maar baie stadiger manier om JTAG-penuitlegte te identifiseer, is om [**JTAGenum**](https://github.com/cyphunk/JTAGenum/) te gebruik wat op ’n Arduino-versoenbare mikrobeheerder gelaai is.
+
+Met **JTAGenum** definieer jy eers die penne van die mikrobeheerder wat vir die ondersoek gebruik word. Raadpleeg die penuitleg en koppel dan dié penne aan kandidaat-toetskontakte op die teikenstroombaanbord.<sup>[[9]](#references)</sup>
+
+’n **Derde manier** om JTAG-penne te identifiseer, is om die PCB vir ’n bekende voetspoor **te inspekteer** . Sommige stroombaanborde het ’n **Tag-Connect** -voetspoor, hoewel Tag-Connect ’n koppelstelsel is wat JTAG, SWD, UART of ’n ander koppelvlak kan dra—dit bewys op sigself nie dat die penne JTAG is nie. Komponentdatablaaie en kontinuïteitsmetings kan dan die werklike seine identifiseer.<sup>[[11]](#references)</sup>
+
+### JTAGenum
 
 **JTAGenum** is ’n hulpmiddel wat jy op ’n Arduino-versoenbare MCU of, eksperimenteel, ’n Raspberry Pi kan laai om onbekende JTAG-penuitlegte met brute force te toets en instruksieregisters op te som.<sup>[[3]](#references)</sup>
 
@@ -40,12 +83,12 @@ Sodra dit geflits is, maak die seriële monitor teen 115200 baud oop en stuur `h
 
 As ’n geldige TAP gevind word, sal jy reëls sien wat met `FOUND!` begin en die ontdekte penne aandui.
 
-### <span class="translation-source-anchor" id="jtagenum-safety-tips"></span>Veiligheidswenke vir JTAGenum
+#### <span class="translation-source-anchor" id="jtagenum-safety-tips"></span>Veiligheidswenke vir JTAGenum
 
 - Verbind altyd die aardings en moenie onbekende penne ooit bo die teiken se Vtref dryf nie. Voeg by twyfel 100–470 Ω-serieweerstande by kandidaatpenne in.
 - As die toestel SWD/SWJ in plaas van 4-draads-JTAG gebruik, sal JTAGenum dit moontlik nie opspoor nie; probeer SWD-nutsgoed of ’n adapter wat SWJ‑DP ondersteun.
 
-## <span class="translation-source-anchor" id="gpio-pin-discovery-with-go-jtagenum"></span>GPIO-penopsporing met go-jtagenum
+### <span class="translation-source-anchor" id="gpio-pin-discovery-with-go-jtagenum"></span>GPIO-penopsporing met go-jtagenum
 
 Op ’n aangedrewe teiken met ’n geverifieerde gemeenskaplike aardverbinding en versoenbare I/O-spanning kan `go-jtagenum` kandidaat-JTAG-seine vanaf Raspberry Pi-GPIO’s opspoor. Die `-pins`-JSON koppel etikette aan **GPIO-nommers**, nie aan fisiese penposisies nie.<sup>[[5]](#references)</sup> In die SSD-voorbeeld het die eerste IDCODE-skandering ook ’n onwaarskynlik lang ketting van veranderende waardes opgelewer: ’n kandidaat-TDO-lyn wat verander, is op sigself nie bewys van ’n geldige TAP nie. Kontroleer ’n geloofwaardige resultaat weer met ’n BYPASS-skandering, wat ’n bekende bispatroon vanaf TDI deur die eenbis-omleidingsregister na TDO verskuif.<sup>[[4]](#references)</sup>
 
@@ -177,6 +220,8 @@ Jy benodig die toestel se BSDL om die bitvolgorde van die grensregister te ken. 
 - Moenie maklik bereikbare toetspads aanlê nie; versteek toetsvia’s, verwyder of plaas weerstande om die TAP te isoleer, en gebruik verbindings met ’n sleutelgleuf of pogo-pen-toebehore.
 - Ontfoutingslot tydens aanskakeling: plaas die TAP agter vroeë ROM wat veilige selflaai afdwing.
 
+Vir ander bordkoppelvlakke en seinontledingstake, gebruik die [Hardware Hacking-oorsig](README.md).
+
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [OpenOCD-gebruikersgids – JTAG-opdragte en -konfigurasie](https://openocd.org/doc-release/html/JTAG-Commands.html)
@@ -185,5 +230,10 @@ Jy benodig die toestel se BSDL om die bitvolgorde van die grensregister te ken. 
 - [4] [VoidStar Security — JTAG-inbraak met ’n Raspberry Pi](https://voidstarsec.com/blog/jtag-pifex)
 - [5] [gremwell/go-jtagenum — GPIO JTAG-opsporing](https://github.com/gremwell/go-jtagenum)
 - [6] [OpenOCD-gebruikersgids — Konfigurasie van ontfoutingsadapter](https://openocd.org/doc-release/html/Debug-Adapter-Configuration.html)
+- [7] [IEEE 1149.1-werkgroep — JTAG en grensskandering](https://sagroups.ieee.org/1149/1/)
+- [8] [JTAGulator-dokumentasie](https://github.com/grandideastudio/jtagulator/wiki)
+- [9] [JTAGenum — Arduino JTAG-penne-enumerasie](https://github.com/cyphunk/JTAGenum/)
+- [10] [Arm — Ontfoutkoppelvlakke met min penne vir stelsels met veelvuldige toestelle](https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Low_Pin-Count_Debug_Interfaces_for_Multi-device_Systems.pdf)
+- [11] [Tag-Connect — Voetspore vir ontfoutings- en programmeringskabels](https://www.tag-connect.com/info/)
 
 {{#include ../../banners/hacktricks-training.md}}
