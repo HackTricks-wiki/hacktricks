@@ -4,7 +4,7 @@
 
 Dopo aver ottenuto una shell su un host Linux, i bersagli di rete più utili spesso non sono esposti all’esterno. Servizi accessibili solo tramite loopback, reti veth, socket Unix, listener temporanei, acquisizioni di pacchetti e regole del firewall locale possono esporre credenziali o superfici di attacco accessibili solo localmente.
 
-Questa pagina si concentra su tecniche pratiche di post-sfruttamento locale, non sul pentesting generale di reti remote.
+Questa pagina si concentra su tecniche pratiche di post-exploitation locale, non sui test di penetrazione generali delle reti remote. Consulta [Informazioni di rete](./) per i flussi di lavoro correlati.
 
 ## <span class="translation-source-anchor" id="loopback-and-local-service-enumeration"></span>Enumerazione di loopback e servizi locali
 
@@ -44,6 +44,46 @@ Usa `nmap` localmente, se disponibile.<sup>[[8]](#references)[[9]](#references)[
 nmap -sT -Pn -p- 127.0.0.1
 nmap -sT -Pn --open 127.0.0.1
 ```
+
+## <span class="translation-source-anchor" id="socket-activated-services-and-inherited-network-access"></span>Servizi attivati tramite socket e accesso di rete ereditato
+
+Un listener gestito da systemd può avviare un servizio attualmente inattivo alla prima connessione. Non scartare un endpoint solo perché il relativo demone non compare in `ps`.<sup>[[29]](#references)</sup>
+
+Mappa gli indirizzi dei socket alle unità che attivano. `--all` include le unità socket inattive, quindi confronta l'elenco con `ActiveState` e i listener attivi. Il comando del gestore utente riguarda il gestore dell'utente corrente, non i socket di tutti gli utenti.<sup>[[30]](#references)[[1]](#references)</sup>
+
+```bash
+ss -lntup
+ss -lnxp
+systemctl list-sockets --all --no-pager
+systemctl --user list-sockets --all --no-pager
+systemctl show app.socket -p ActiveState -p Listen -p Accept -p Triggers
+systemctl cat app.socket
+```
+
+Sostituisci `app.socket` con un'unità individuata e segui la destinazione `ACTIVATES`/`Triggers`. Con `Accept=yes`, esamina il modello `app@.service` corrispondente e qualsiasi istanza attiva invece di dare per scontato `app.service`.<sup>[[29]](#references)</sup> Leggi entrambi i file di unità e i drop-in con `cat`, poi confronta le proprietà caricate con `show`: i file modificati senza ricaricare il gestore potrebbero differire dalla configurazione caricata.<sup>[[30]](#references)</sup>
+
+```bash
+systemctl cat app.service
+systemctl show app.service -p User -p Group -p ExecStart -p MainPID
+systemctl show app.service -p PrivateNetwork -p NetworkNamespacePath -p RestrictAddressFamilies
+systemctl show app.service app.socket -p Id -p IPAddressAllow -p IPAddressDeny -p Slice
+```
+
+Cerca controlli applicati al confine sbagliato:
+
+- **`PrivateNetwork=yes` sul servizio:** i socket di attivazione provengono normalmente dallo spazio dei nomi di rete dell'host e restano utilizzabili dal servizio isolato. Esegui il test dallo spazio dei nomi del socket, non dal loopback privato del servizio; verifica se l'unità socket stessa seleziona un altro spazio dei nomi.<sup>[[29]](#references)[[31]](#references)</sup>
+- **`RestrictAddressFamilies=AF_UNIX` sul servizio:** non vieta l'uso di un socket TCP ereditato. Limita la creazione dei socket, non l'uso dei descrittori di attivazione tramite socket.<sup>[[31]](#references)[[34]](#references)</sup>
+- **`IPAddressDeny=any` solo sul servizio:** il relativo elenco di accesso IP non filtra i descrittori ricevuti tramite l'attivazione dei socket. Esamina gli elenchi di autorizzazione e di negazione dell'unità socket stessa e delle slice padre prima di concludere che l'endpoint è bloccato. Questi filtri IP non si applicano ai socket Unix.<sup>[[32]](#references)</sup>
+
+Dopo aver individuato un listener HTTP, verifica la raggiungibilità come account di accesso iniziale, senza modificare unità o regole del firewall. La richiesta può attivare il servizio.<sup>[[29]](#references)</sup> Disabilita l'uso dei proxy per questo test diretto e imposta un limite di durata.<sup>[[14]](#references)</sup>
+
+```bash
+curl --noproxy '*' --max-time 3 -i http://127.0.0.1:8080/
+```
+
+Una risposta dimostra la raggiungibilità, non l'autorizzazione a eseguire operazioni API privilegiate. Prosegui con [Interazione con socket Unix](#unix-socket-interaction-and-command-injection) o [iniezione di comandi tramite socket](socket-command-injection.md), a seconda dei casi. Le [unità di servizio/socket scrivibili](../interesting-files-permissions/write-to-root.md#service--socket-files) costituiscono un percorso di escalation separato.
+
+Ubuntu 24.04 LTS è un esempio concreto di configurazione dei listener generata: il generatore di socket SSH ricava le impostazioni di porta e indirizzo dalla configurazione del demone SSH. Esamina i drop-in dei socket e i listener caricati, anziché basarti solo sul file di configurazione del demone.<sup>[[33]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="hidden-veth-and-container-subnets"></span>Reti veth e subnet dei container nascoste
 
@@ -248,6 +288,8 @@ sudo nft list ruleset 2>/dev/null | head -n 80
 
 Dai la priorità ai servizi accessibili solo localmente, eseguiti con un utente più privilegiato, che espongono funzioni di amministrazione/debug o si fidano dei client loopback o della rete dei container.
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [ss(8) — pagina del manuale di Linux](https://man7.org/linux/man-pages/man8/ss.8.html)
@@ -278,5 +320,10 @@ Dai la priorità ai servizi accessibili solo localmente, eseguiti con un utente 
 - [26] [CWE-78: neutralizzazione impropria degli elementi speciali usati in un comando del sistema operativo](https://cwe.mitre.org/data/definitions/78.html)
 - [27] [Avviso dei manutentori di aiohttp: attraversamento dei percorsi statici con follow_symlinks](https://github.com/aio-libs/aiohttp/security/advisories/GHSA-5h86-8mv2-jq9f)
 - [28] [HTB: DevHub — token Jupyter esposto tramite systemd e argomenti dei processi](https://0xdf.gitlab.io/2026/10/10/htb-devhub.html)
-
+- [29] [systemd.socket — Configurazione delle unità socket](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html)
+- [30] [systemctl — Esamina le unità, i socket e le proprietà caricate](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)
+- [31] [systemd.exec — Namespace di rete e restrizioni delle famiglie di indirizzi](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)
+- [32] [systemd.resource-control — Elenchi di accesso IP per socket e servizi](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html)
+- [33] [Ubuntu: SSHd ora usa l’attivazione basata su socket](https://discourse.ubuntu.com/t/sshd-now-uses-socket-based-activation-ubuntu-22-10-and-later/30189)
+- [34] [Linux Audit: impostazione RestrictAddressFamilies](https://linux-audit.com/systemd/settings/units/restrictaddressfamilies/)
 {{#include ../../banners/hacktricks-training.md}}
