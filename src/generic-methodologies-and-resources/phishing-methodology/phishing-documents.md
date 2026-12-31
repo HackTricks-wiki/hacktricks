@@ -205,8 +205,8 @@ End Sub
 
 Μην ξεχνάτε ότι μπορείτε όχι μόνο να κλέψετε το hash ή τα διαπιστευτήρια ελέγχου ταυτότητας, αλλά και να **εκτελέσετε επιθέσεις αναμετάδοσης NTLM**:
 
-- [**Επιθέσεις αναμετάδοσης NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (αναμετάδοση NTLM σε πιστοποιητικά)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Επιθέσεις αναμετάδοσης NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (αναμετάδοση NTLM σε πιστοποιητικά)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>Στάδιο τοπικών εντολών μέσω LNK προς `ftp.exe`
 
@@ -322,6 +322,8 @@ r''e''n
 - Προγραμματισμένες εργασίες με αδιάφορα ονόματα, όπως `GoogleErrorReport`, που εκτελούνται από **καταλόγους εγγράψιμους από τον χρήστη**.
 - Έμπιστα δυαδικά αρχεία φορτώνουν αρχεία **`.cpl` / `.dll`** από τον ίδιο κατάλογο εκτός συστήματος.
 - Blob κειμένου Base64 που εγγράφονται στο **`C:\Windows\Tasks\`** και στη συνέχεια διαβάζονται από τη μονάδα που φορτώθηκε μέσω πλευρικής φόρτωσης.
+
+Για απευθείας απομακρυσμένη φόρτωση μικροεφαρμογών αντί για τοπική πλευρική φόρτωση CPL, ανατρέξτε στην ενότητα [Μικροεφαρμογές του Πίνακα Ελέγχου μέσω WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Payloads οριοθετημένα με στεγανογραφικούς δείκτες σε εικόνες (stager PowerShell)
 
@@ -454,3 +456,5 @@ zbarimg --quiet image-*.png page-*.png
 - [16] [Microsoft Learn - Επιλογές επεξεργασίας επιστροφής προσαρμοσμένης ενέργειας](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Ορκ στα σύνορα (λευκή βίβλος)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [Έρευνα της ESET - Gorbag: Ορκ στα σύνορα συλλέγουν πληροφορίες από την Ουκρανία](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
