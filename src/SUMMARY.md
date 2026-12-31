@@ -988,7 +988,7 @@
   - [Análise de canal lateral](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [Rádio](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [Interfaces de depuração JTAG e SWD](hardware-physical-access/hardware-hacking/jtag.md)
   - [Rastreamento de instruções ARM CoreSight via SWO](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [Hacking de rádio](hardware-physical-access/radio-hacking/README.md)
