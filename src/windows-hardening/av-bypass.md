@@ -818,6 +818,8 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **मौजूदा डिफेंडर प्रक्रिया को बहुत जल्दी समाप्त कर देगा।**
 
+इनलाइन कंपाइल किए जाने के बजाय पहले से कंपाइल की गई .NET DLL से लोड किए गए MSBuild टास्क के लिए, [MSBuild के प्रीकंपाइल किए गए .NET टास्क](../generic-hacking/reverse-shells/windows.md#precompiled-net-tasks) देखें।
+
 ### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>अपना रिवर्स शेल कंपाइल करना
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
