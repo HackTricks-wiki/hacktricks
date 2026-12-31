@@ -8,5 +8,13 @@ Lokale Listener, Unix-Sockets und netzwerkseitig erreichbare Software können Pf
 - [Iptables-Firewall und Suricata-IDS/IPS](iptables-and-suricata.md) behandelt Regelbeispiele, Persistenz, Signaturen und Inline-Inspektion.
 - [Analyse lokaler Netzwerke und Sockets](local-network-and-socket-triage.md) behandelt Loopback-Dienste, Unix-Sockets und Containernetzwerke.
 - [Befehlsinjektion über Sockets](socket-command-injection.md) behandelt Befehle, die über exponierte lokale Sockets angenommen werden.
-- Informationen zu Angriffspunkten auf Cisco-SD-WAN-Manager-Appliances finden Sie unter [lokale Rechteausweitung in vManage](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md); die ConfD-CLI, die REST-API und die root-eigenen Importpfade unterscheiden sich von der allgemeinen Socket-Analyse.
+- Für Angriffswege über Cisco-SD-WAN-Manager-Appliances siehe [vManage: lokale Rechteausweitung](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md); die ConfD-CLI, die REST-API und root-eigene Importpfade unterscheiden sich von der allgemeinen Socket-Analyse.
+
+Ordne auch [socket-aktivierte Dienste](local-network-and-socket-triage.md#socket-activated-services-and-inherited-network-access) ein: Ein inaktiver Daemon kann weiterhin über einen von systemd gehaltenen Listener erreichbar sein.<sup>[[1]](#references)</sup>
+
+
+
+## <span class="translation-source-anchor" id="references"></span>Quellen
+
+- [1] [systemd.socket – Konfiguration der Socket-Unit](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html)
 {{#include ../../banners/hacktricks-training.md}}
