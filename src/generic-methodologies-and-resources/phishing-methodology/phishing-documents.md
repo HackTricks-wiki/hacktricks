@@ -205,8 +205,8 @@ Kuna njia kadhaa za **kulazimisha uthibitishaji wa NTLM “ukiwa mbali”**; kwa
 
 Usisahau kwamba unaweza si tu kuiba heshi au uthibitishaji, bali pia **kufanya mashambulizi ya uelekezaji upya wa NTLM**:
 
-- [**Mashambulizi ya uelekezaji upya wa NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (uelekezaji upya wa NTLM kwenye vyeti)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**Mashambulizi ya uelekezaji upya wa NTLM**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (uelekezaji upya wa NTLM kwenye vyeti)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## <span class="translation-source-anchor" id="lnk-to-ftpexe-local-command-staging"></span>Njia ya mkato ya LNK kwenda `ftp.exe` kwa ajili ya kupanga amri za ndani
 
@@ -322,6 +322,8 @@ Njia za vitendo za kuanza uchunguzi:
 - Kazi zilizoratibiwa zenye majina ya kawaida kama `GoogleErrorReport` zinazoendeshwa kutoka **saraka zinazoweza kuandikwa na mtumiaji**.
 - Programu zinazoaminika zinazopakia faili za **`.cpl` / `.dll`** kutoka saraka ileile isiyo ya mfumo.
 - Vipande vya maandishi vya Base64 vilivyoandikwa chini ya **`C:\Windows\Tasks\`** na kisha kusomwa na moduli iliyopakiwa pembeni.
+
+Kwa upakiaji wa moja kwa moja wa applet ya mbali badala ya kuweka CPL kando ndani ya kifaa, angalia [Applet za Paneli Dhibiti kupitia WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## <span class="translation-source-anchor" id="steganography-delimited-payloads-in-images-powershell-stager"></span>Payload zilizofichwa kwa steganografia ndani ya picha na kutenganishwa kwa alama (PowerShell stager)
 
@@ -454,3 +456,5 @@ Angalia ukurasa kuhusu **maeneo ya kuiba vitambulisho vya NTLM**:
 - [16] [Microsoft Learn - Chaguo za Usindikaji wa Urejeshaji wa Kitendo Maalum](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Orcs kwenye mpaka (waraka mweupe)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [Utafiti wa ESET - Gorbag: Orcs kwenye mpaka wakikusanya taarifa za kijasusi kutoka Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
