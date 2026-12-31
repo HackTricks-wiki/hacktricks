@@ -205,8 +205,8 @@ There are several ways to **force NTLM authentication "remotely"**, for example,
 
 Don't forget that you cannot only steal the hash or the authentication but also **perform NTLM relay attacks**:
 
-- [**NTLM Relay attacks**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntml-relay-attack)
-- [**AD CS ESC8 (NTLM relay to certificates)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints-esc8)
+- [**NTLM Relay attacks**](../pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#ntlm-relay-attack)
+- [**AD CS ESC8 (NTLM relay to certificates)**](../../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8)
 
 ## LNK to `ftp.exe` local-command staging
 
@@ -322,6 +322,8 @@ Practical hunting pivots:
 - Scheduled tasks with bland names such as `GoogleErrorReport` executing from **user-writable directories**.
 - Trusted binaries loading **`.cpl` / `.dll`** files from the same non-system directory.
 - Base64 text blobs written under **`C:\Windows\Tasks\`** and then read by the side-loaded module.
+
+For direct remote applet loading instead of local CPL side-loading, see [Control Panel applets over WebDAV](../../network-services-pentesting/pentesting-web/put-method-webdav.md#remote-control-panel-applets-over-webdav).
 
 ## Steganography-delimited payloads in images (PowerShell stager)
 
@@ -454,3 +456,5 @@ Check the page about **places to steal NTLM creds**:
 - [16] [Microsoft Learn - Custom Action Return Processing Options](https://learn.microsoft.com/en-us/windows/win32/msi/custom-action-return-processing-options)
 - [17] [Virus Bulletin - Gorbag: Orcs at the border (white paper)](https://virusbulletin.com/uploads/pdf/conference/vb2026/papers/Gorbag-Orcs-at-the-border.pdf)
 - [18] [ESET Research - Gorbag: Orcs at the border harvesting intelligence from Ukraine](https://welivesecurity.com/en/eset-research/gorbag-orcs-border-harvesting-intelligence-ukraine)
+
+{{#include ../../banners/hacktricks-training.md}}
