@@ -988,7 +988,7 @@
   - [サイドチャネル解析](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [無線通信](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [JTAGおよびSWDデバッグインターフェース](hardware-physical-access/hardware-hacking/jtag.md)
   - [SWO 経由の ARM CoreSight 命令トレース](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [無線ハッキング](hardware-physical-access/radio-hacking/README.md)
