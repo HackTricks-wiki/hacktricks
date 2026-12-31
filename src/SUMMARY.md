@@ -988,7 +988,7 @@
   - [侧信道分析](hardware-physical-access/hardware-hacking/side_channel_analysis.md)
   - [UART](hardware-physical-access/hardware-hacking/uart.md)
   - [无线电](hardware-physical-access/hardware-hacking/radio.md)
-  - [JTAG](hardware-physical-access/hardware-hacking/jtag.md)
+  - [JTAG 和 SWD 调试接口](hardware-physical-access/hardware-hacking/jtag.md)
   - [通过 SWO 进行 ARM CoreSight 指令跟踪](hardware-physical-access/hardware-hacking/arm-coresight-instruction-tracing.md)
   - [SPI](hardware-physical-access/hardware-hacking/spi.md)
 - [无线电黑客技术](hardware-physical-access/radio-hacking/README.md)
