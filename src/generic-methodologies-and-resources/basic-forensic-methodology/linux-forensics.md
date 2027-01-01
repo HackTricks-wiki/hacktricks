@@ -77,6 +77,8 @@ LiME hỗ trợ 3 **định dạng**:
 
 LiME cũng có thể được dùng để **gửi bản kết xuất qua mạng** thay vì lưu trên hệ thống, bằng cách dùng tùy chọn như: `path=tcp:4444`
 
+Để phân tích ảnh bộ nhớ hệ thống đã thu thập, hãy tiếp tục với [các ký hiệu và hồ sơ hệ điều hành của Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Tạo ảnh đĩa
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Tắt máy

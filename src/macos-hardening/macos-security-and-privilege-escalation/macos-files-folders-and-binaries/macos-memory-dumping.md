@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Đối với ảnh bộ nhớ hệ thống đã thu thập hoặc bản kết xuất sự cố nhỏ, hãy dùng [chỉ mục phân tích bộ nhớ đa nền tảng](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Trang này tập hợp việc thu thập dữ liệu trên macOS cùng với kiểm tra tiến trình/heap.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Hiện vật bộ nhớ
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Tệp hoán đổi

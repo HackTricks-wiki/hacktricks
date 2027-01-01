@@ -10,6 +10,7 @@ Sử dụng mục **Điều tra số** trong điều hướng sách hoặc chọ
 | --- | --- |
 | Thiết bị hoặc ảnh đĩa cần thu thập | [Thu thập và xác minh ảnh](image-acquisition-and-mount.md#acquisition) |
 | Ảnh cần gắn để kiểm tra | [Gắn ảnh và xử lý hệ thống tệp không đáng tin cậy](image-acquisition-and-mount.md#mount) |
+| Thu thập bộ nhớ hệ thống đang chạy | [Các điểm bắt đầu thu thập bộ nhớ theo nền tảng](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Ảnh bộ nhớ | [Phân tích bản kết xuất bộ nhớ và Volatility](memory-dump-analysis/README.md#volatility) |
 | Bản kết xuất sự cố nhỏ | [Kiểm tra báo cáo sự cố Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Bản ghi lưu lượng mạng | [Kiểm tra PCAP và trích xuất thông tin](pcap-inspection/README.md#extract-information) |
