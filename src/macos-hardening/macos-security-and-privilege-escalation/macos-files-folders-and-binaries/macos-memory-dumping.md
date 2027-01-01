@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Для отриманих образів системної пам’яті або невеликих дампів аварійного завершення скористайтеся [кросплатформним покажчиком аналізу пам’яті](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). На цій сторінці зібрано матеріали про отримання даних у macOS та перевірку процесів і купи.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Артефакти пам’яті
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Файли підкачки

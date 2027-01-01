@@ -10,6 +10,7 @@
 | --- | --- |
 | Пристрій або образ диска для отримання | [Отримання та перевірка образу](image-acquisition-and-mount.md#acquisition) |
 | Образ для монтування й дослідження | [Монтування образів і робота з ворожими файловими системами](image-acquisition-and-mount.md#mount) |
+| Отримання пам’яті з активної системи | [Точки входу для отримання пам’яті залежно від платформи](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Образ пам’яті | [Аналіз дампа пам’яті та Volatility](memory-dump-analysis/README.md#volatility) |
 | Невеликий дамп аварійного завершення | [Перегляд звітів про збої в minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Мережеве захоплення трафіку | [Перегляд PCAP і вилучення даних](pcap-inspection/README.md#extract-information) |

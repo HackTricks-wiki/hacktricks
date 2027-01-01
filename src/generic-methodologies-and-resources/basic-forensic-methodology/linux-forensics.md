@@ -77,6 +77,8 @@ LiME підтримує 3 **формати**:
 
 LiME також можна використовувати, щоб **надсилати дамп через мережу** , а не зберігати його в системі, наприклад, так: `path=tcp:4444`
 
+Для аналізу отриманого образу системної пам’яті перейдіть до [символів і профілів ОС у Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Створення образу диска
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Завершення роботи
