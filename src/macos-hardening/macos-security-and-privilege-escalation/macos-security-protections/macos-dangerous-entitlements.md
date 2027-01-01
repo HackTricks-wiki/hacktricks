@@ -1,50 +1,59 @@
-# Opasna macOS prava i TCC dozvole
+# <span class="translation-source-anchor" id="macos-dangerous-entitlements--tcc-perms"></span>Opasna prava i TCC dozvole u macOS-u
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Entitlements definišu mogućnosti i bezbednosne izuzetke koje operativni sistem dodeljuje potpisanom kodu. Stavke u nastavku usmerene su na one koje su naročito korisne tokom ofanzivnog pregleda.<sup>[[13]](#references)</sup>
+Prava (entitlements) definišu mogućnosti i bezbednosne izuzetke koje operativni sistem dodeljuje potpisanom kodu. Stavke u nastavku izdvajaju ona prava koja su naročito korisna tokom ofanzivne analize.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> Imajte na umu da entitlements koji počinju sa **`com.apple`** nisu dostupni third-party aplikacijama; samo Apple može da ih dodeli... Međutim, ako koristite enterprise sertifikat, zapravo možete kreirati sopstvene entitlements koji počinju sa **`com.apple`** i na taj način zaobići zaštite zasnovane na tome.
+> **`com.apple.*` nije prostor imena rezervisan samo za Apple.** U macOS-u se javna prava App Sandbox-a i Hardened Runtime-a, uključujući `com.apple.security.get-task-allow`, mogu zatražiti bez profila za provisioning. Ograničena prava moraju biti odobrena listom dozvoljenih prava u profilu. Potpisivanje za preduzeća samo po sebi ne odobrava proizvoljna ograničena prava. Razlikujte prava navedena u potpisu od onih odobrenih provisioning profilom.<sup>[[15]](#references)</sup>
 
-## Visok
+Za pregled profila pogledajte [AMFI provisioning profile](macos-amfi-applemobilefileintegrity.md#provisioning-profiles).
+
+## <span class="translation-source-anchor" id="high"></span>Висока
 
 ### `com.apple.rootless.install.heritable`
 
-Entitlement **`com.apple.rootless.install.heritable`** omogućava procesu da **zaobiđe SIP**. Pogledajte [ovde za više informacija](macos-sip.md#com.apple.rootless.install.heritable).
+Pravo **`com.apple.rootless.install.heritable`** omogućava procesu da **zaobiđe SIP**. Više informacija potražite [ovde](macos-sip.md#com.apple.rootless.install.heritable).
 
 ### **`com.apple.rootless.install`**
 
-Entitlement **`com.apple.rootless.install`** omogućava procesu da **zaobiđe SIP**. Pogledajte [ovde za više informacija](macos-sip.md#com.apple.rootless.install).
+Pravo **`com.apple.rootless.install`** omogućava procesu da **zaobiđe SIP**. Više informacija potražite [ovde](macos-sip.md#com.apple.rootless.install).
 
-### **`com.apple.system-task-ports` (prethodno nazivan `task_for_pid-allow`)**
+### <span class="translation-source-anchor" id="comapplesystem-task-ports-previously-called-task_for_pid-allow"></span>**`com.apple.system-task-ports` (ranije nazvano `task_for_pid-allow`)**
 
-Ovaj entitlement omogućava procesu da dobije **task port bilo kog** procesa, osim kernela. Pogledajte [**ovde za više informacija**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Ovo pravo omogućava procesu da dobije **priključak za zadatak bilo kog** procesa osim kernela. Više informacija potražite [**ovde**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
 
 ### `com.apple.security.get-task-allow`
 
-Ovaj entitlement omogućava drugim procesima sa entitlementom **`com.apple.security.cs.debugger`** da dobiju task port procesa koji izvršava binary sa ovim entitlementom i da **ubace kod u njega**. Pogledajte [**ovde za više informacija**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Ovo je **odobrenje za otklanjanje grešaka na strani ciljnog procesa**. Ovlašćenom alatkom za otklanjanje grešaka omogućava da dobije priključak za zadatak procesa, čak i kada bi Hardened Runtime inače blokirao povezivanje. Uspešno povezivanje omogućava pristup memoriji i ubacivanje koda u bezbednosnom kontekstu ciljnog procesa. Ovlašćenja pozivaoca i ograničenja sandbox-a i dalje su važna; ovo pravo ne daje bezuslovnu dozvolu za pristup svakom procesu.<sup>[[16]](#references)</sup>
+
+Pogledajte [pronalaženje procesa za otklanjanje grešaka i ubacivanje preko priključka zadatka](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow) i [Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/).
 
 ### `com.apple.security.cs.debugger`
 
-Aplikacije sa Debugging Tool Entitlement mogu pozvati `task_for_pid()` da bi preuzele validan task port za unsigned i third-party aplikacije kod kojih je entitlement `Get Task Allow` postavljen na `true`. Međutim, čak i uz debugging tool entitlement, debugger **ne može da dobije task portove** procesa koji **nemaju entitlement `Get Task Allow`** i koji su zato zaštićeni funkcijom System Integrity Protection. Pogledajte [**ovde za više informacija**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
+Ovo je **pravo na strani alatke za otklanjanje grešaka**, a ne dozvola za otklanjanje grešaka u svakom procesu. Omogućava poziv `task_for_pid()` za odgovarajuće ciljeve, kao što su nepotpisani kod i aplikacije trećih strana sa pravom `get-task-allow`. Apple navodi da se za alatke za otklanjanje grešaka koje nisu pokrenute kao root prikazuje zahtev za ovlašćenje Developer Tools-a, kao i da sesija ovlašćenja traje 10 sati.<sup>[[3]](#references)</sup>
+
+Istraživanja takođe pokazuju povezivanje sa nezaštićenim ciljevima i povezivanje bez prikaza zahteva sa ciljevima koji imaju `get-task-allow`, u testiranoj konfiguraciji. **Odsustvo prava `get-task-allow` ne znači da je cilj zaštićen SIP-om**: pri dijagnostikovanju neuspeha razlučite Hardened Runtime, SIP i ovlašćenje alatke za otklanjanje grešaka.<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
-Ovaj entitlement omogućava aplikaciji da **učita frameworks, plug-ins ili libraries bez zahteva da ih potpiše Apple ili da imaju isti Team ID** kao glavni executable, pa bi attacker mogao da zloupotrebi proizvoljno učitavanje library-ja za ubacivanje koda. Pogledajte [**ovde za više informacija**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation).<sup>[[4]](#references)</sup>
+Ovo pravo omogućava aplikaciji da **učitava okvire, dodatke ili biblioteke bez zahteva da ih potpiše Apple ili da budu potpisani istim Team ID-jem** kao glavni izvršni fajl, pa bi napadač mogao da zloupotrebi učitavanje proizvoljne biblioteke za ubacivanje koda. Više informacija potražite [**ovde**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation).<sup>[[4]](#references)</sup>
 
 ### `com.apple.private.security.clear-library-validation`
 
-Ovaj entitlement je veoma sličan entitilementu **`com.apple.security.cs.disable-library-validation`**, ali **umesto** **direktnog onemogućavanja** library validation-a, omogućava procesu da **pozove `csops` system call kako bi ga onemogućio** tokom izvršavanja.
+Ovo pravo je veoma slično pravu **`com.apple.security.cs.disable-library-validation`** , ali umesto da **direktno** **isključuje** proveru biblioteka, ono omogućava procesu da **u toku izvršavanja pozove sistemski poziv `csops` i isključi je** .
 
-Naziv entitlements je hardkodovan u XNU-u, pored `csops` operacije koja ga koristi:<sup>[[1]](#references)</sup>
+Naziv prava je tvrdo kodiran u XNU-u, pored operacije `csops` koja ga koristi:<sup>[[1]](#references)</sup>
+
 ```c
 /* bsd/sys/codesign.h */
 #define CLEAR_LV_ENTITLEMENT "com.apple.private.security.clear-library-validation"
 ...
 #define CS_OPS_CLEAR_LV     15  /* clear the library validation flag */
 ```
-Kernel handler za `CS_OPS_CLEAR_LV` (`bsd/kern/kern_proc.c`) pokazuje koliko je ovaj primitive ograničen:<sup>[[2]](#references)</sup>
+
+Обрађивач језгра за `CS_OPS_CLEAR_LV` (`bsd/kern/kern_proc.c`) тачно показује колико је ова примитивна операција ограничена:<sup>[[2]](#references)</sup>
+
 ```c
 case CS_OPS_CLEAR_LV: {
 #if !defined(XNU_TARGET_OS_OSX)
@@ -57,58 +66,62 @@ case CS_OPS_CLEAR_LV: {
                         proc_csflags_clear(pt, CS_REQUIRE_LV | CS_FORCED_LV);
                         error = 0;
 ```
-Dakle, operacija:
 
-- Radi **isključivo na macOS-u** (`ENOTSUP` na svim drugim platformama).
-- Radi samo nad **samim sobom** (`forself == 1`) — pomoću nje ne možete ukloniti library validation iz drugog procesa.
-- Zahteva da proces zaista **poseduje entitlement** i odbija rad ako je proces označen sa `CS_INSTALLER` ili se izvršava iz root putanje podsistema.
-- Uklanja **`CS_REQUIRE_LV | CS_FORCED_LV`** iz code-signing oznaka procesa.
+Дакле, ова операција:
 
-XNU komentar objašnjava predviđeni slučaj upotrebe, kao i razlog zbog kog je ovo zanimljivo napadaču:
+- Ради **само на macOS-у** (`ENOTSUP` на свим осталим платформама).
+- Ради само над **самим процесом** (`forself == 1`) — њоме не можете уклонити проверу библиотека из другог процеса.
+- Захтева да процес заиста **поседује ентитлмент** и одбија захтев ако је процес означен са `CS_INSTALLER` или ради под путањом основног директоријума подсистема.
+- Уклања **`CS_REQUIRE_LV | CS_FORCED_LV`** из заставица за потписивање кода процеса.
 
-> Ova opcija se koristi za uklanjanje library validation-a iz procesa koji se izvršava. Koristi se u plugin arhitekturama kada program mora da učita nepouzdane biblioteke. [...] Kada proces učita nepouzdanu biblioteku, oslanjanje na library validation ubuduće više neće biti efikasno.
+Коментар у XNU-у објашњава предвиђену употребу, али и зашто је занимљива нападачу:
 
-Drugim rečima, **svaki binary koji poseduje ovaj entitlement predstavlja dylib-injection target**: pokrenite code unutar njega (ili ga navedite da učita vaš plug-in) nakon što ukloni `CS_REQUIRE_LV`, i nasleđujete sve za šta je host proces trusted.
+> Ова опција се користи за уклањање провере библиотека из процеса који је у току. Користи се у архитектурама заснованим на додацима, када програм мора да учита непоуздане библиотеке. [...] Када процес учита непоуздану библиотеку, убудуће се више не може делотворно ослањати на проверу библиотека.
+
+Другим речима, **сваки бинарни фајл који има овај ентитлмент мета је за убацивање dylib библиотеке**: покрените код у њему (или га убедите да учита ваш додатак) након што уклони `CS_REQUIRE_LV` и добићете сва овлашћења која има процес домаћин.
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-Ovaj entitlement omogućava **korišćenje DYLD environment variables**, koje se mogu upotrebiti za injection biblioteka i code-a. Pogledajte [**ovde za više informacija**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+Овај изузетак у Hardened Runtime-у омогућава `dyld`-у да чита променљиве окружења `DYLD_*`. Он **не искључује проверу библиотека**: за убацивање библиотеке без очекиваног идентитета потписивања такође је потребно искључити проверу библиотека. Разматрајте га заједно са `com.apple.security.cs.disable-library-validation`, а не као самосталну примитивну операцију за убацивање произвољних библиотека.<sup>[[5]](#references)</sup>
 
-### `com.apple.private.tcc.manager` ili `com.apple.rootless.storage`.`TCC`
+Погледајте [поступак убацивања помоћу комбинованих ентитлмента](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) и [ограничења за DYLD убацивање](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries).
 
-[**Prema ovom blogu**](https://objective-see.org/blog/blog_0x4C.html) **i** [**ovom blogu**](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/), ovi entitlements omogućavaju procesu da **menja** **TCC** bazu podataka.<sup>[[6]](#references)[[7]](#references)</sup>
+### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` или `com.apple.rootless.storage`.`TCC`
 
-### Authorization rights **`system.install.apple-software`** i **`system.install.apple-software.standard-user`**
+[**Према овом блогу**](https://objective-see.org/blog/blog_0x4C.html) **и** [**овом блогу**](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/), ови ентитлменти омогућавају процесу да **измени** базу података **TCC-а** .<sup>[[6]](#references)[[7]](#references)</sup>
 
-Ova Authorization Services prava upravljaju instalacijom software-a koji obezbeđuje Apple. Proces koji ima pravo da ih dobije može zaobići uobičajeni authorization tok, što može biti korisno za **privilege escalation**.<sup>[[14]](#references)</sup>
+### <span class="translation-source-anchor" id="authorization-rights-systeminstallapple-software-and-systeminstallapple-softwarestandard-user"></span>Права за ауторизацију **`system.install.apple-software`** и **`system.install.apple-software.standard-user`**
+
+Ова права Authorization Services управљају инсталацијом софтвера који обезбеђује Apple. Процес овлашћен да их добије може да заобиђе уобичајени ток ауторизације, што може бити корисно за **ескалацију привилегија**.<sup>[[14]](#references)</sup>
 
 ### `com.apple.private.security.kext-management`
 
-Entitlement potreban za zahtev kernelu da **učita kernel extension**.
+Ентитлмент потребан да би се од **језгра затражило учитавање екстензије језгра**.
 
 ### **`com.apple.private.icloud-account-access`**
 
-Entitlement **`com.apple.private.icloud-account-access`** omogućava komunikaciju sa **`com.apple.iCloudHelper`** XPC service-om, koji će **obezbediti iCloud tokene**.
+Ентитлмент **`com.apple.private.icloud-account-access`** омогућава комуникацију са XPC сервисом **`com.apple.iCloudHelper`** , који ће **обезбедити iCloud токене**.
 
-**iMovie** i **Garageband** su imali ovaj entitlement.
+Овај ентитлмент су имали **iMovie** и **Garageband** .
 
-Za više **informacija** o exploitu za **dobavljanje icloud tokena** pomoću ovog entitlement-a pogledajte predavanje: [**#OBTS v5.0: "What Happens on your Mac, Stays on Apple's iCloud?!" - Wojciech Regula**](https://www.youtube.com/watch?v=_6e2LhmxVc0)<sup>[[8]](#references)</sup>
+За више **информација** о експлоиту за **добијање iCloud токена** помоћу тог ентитлмента погледајте предавање: [**#OBTS v5.0: „What Happens on your Mac, Stays on Apple's iCloud?!“ - Wojciech Regula**](https://www.youtube.com/watch?v=_6e2LhmxVc0)<sup>[[8]](#references)</sup>
 
 ### `com.apple.private.tcc.manager.check-by-audit-token`
 
-TODO: Ne znam šta ovo omogućava
+TODO: Не знам шта ово омогућава
 
 ### `com.apple.private.apfs.revert-to-snapshot`
 
-TODO: [**Ovaj izveštaj**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) navodi da bi ovaj entitlement mogao da se koristi za ažuriranje sadržaja zaštićenog pomoću SSV-a nakon reboot-a. Ako znate kako, pošaljite PR!<sup>[[9]](#references)</sup>
+TODO: [**У овом извештају**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) се помиње да би се овај ентитлмент могао користити за ажурирање садржаја заштићеног помоћу SSV-а након поновног покретања. Ако знате како, пошаљите PR!<sup>[[9]](#references)</sup>
 
 ### `com.apple.private.apfs.create-sealed-snapshot`
 
-TODO: [**Isti izveštaj**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) navodi da bi kreiranje sealed snapshot-a moglo da se koristi za ažuriranje sadržaja zaštićenog pomoću SSV-a nakon reboot-a. Ako znate kako, pošaljite PR!<sup>[[9]](#references)</sup>
+TODO: [**Isti izveštaj**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) navodi da bi kreiranje zapečaćenog snimka moglo da se koristi za ažuriranje sadržaja zaštićenog SSV-om nakon ponovnog pokretanja. Ako znate kako, pošaljite PR!<sup>[[9]](#references)</sup>
 
 ### `keychain-access-groups`
 
-Ovaj entitlement navodi **keychain** grupe kojima aplikacija ima pristup:
+Ova lista ovlašćenja **grupa keychain-a** kojima aplikacija ima pristup:
+
 ```xml
 <key>keychain-access-groups</key>
 <array>
@@ -119,63 +132,66 @@ Ovaj entitlement navodi **keychain** grupe kojima aplikacija ima pristup:
         <string>IMCore</string>
 </array>
 ```
+
 ### **`kTCCServiceSystemPolicyAllFiles`**
 
-Daje dozvole **Full Disk Access**, jedne od najviših TCC dozvola koje možete imati.
+Omogućava dozvole za **potpun pristup disku** , jedne od najviših dozvola koje TCC može da dodeli.
 
 ### **`kTCCServiceAppleEvents`**
 
-Omogućava aplikaciji da šalje događaje drugim aplikacijama koje se obično koriste za **automatizaciju zadataka**. Kontrolisanjem drugih aplikacija može zloupotrebiti dozvole dodeljene tim aplikacijama.
+Omogućava aplikaciji da šalje događaje drugim aplikacijama koje se često koriste za **automatizaciju zadataka**. Kontrolisanjem drugih aplikacija, može da zloupotrebi dozvole dodeljene tim aplikacijama.
 
-Na primer, može ih naterati da zatraže lozinku korisnika:
+Na primer, može da ih navede da zatraže korisničku lozinku:
+
 ```bash
 osascript -e 'tell app "App Store" to activate' -e 'tell app "App Store" to activate' -e 'tell app "App Store" to display dialog "App Store requires your password to continue." & return & return default answer "" with icon 1 with hidden answer with title "App Store Alert"'
 ```
-Ili da izvršavaju **proizvoljne radnje**.
+
+Ili da ih navede da izvrše **proizvoljne radnje**.
 
 ### **`kTCCServiceEndpointSecurityClient`**
 
-Omogućava, između ostalih dozvola, **upisivanje u TCC bazu podataka korisnika**.
+Između ostalog, omogućava **upisivanje u TCC bazu podataka korisnika**.
 
 ### **`kTCCServiceSystemPolicySysAdminFiles`**
 
-Omogućava **promenu** atributa **`NFSHomeDirectory`** korisnika, čime se menja putanja njegove matične fascikle i samim tim omogućava **zaobilaženje TCC-a**.
+Omogućava **promenu** atributa **`NFSHomeDirectory`** korisnika, čime se menja putanja njegove matične fascikle i time omogućava **zaobilaženje TCC-a**.
 
 ### **`kTCCServiceSystemPolicyAppBundles`**
 
-Omogućava izmenu datoteka unutar app bundle-ova (unutar app.app), što je **podrazumevano onemogućeno**.
+Omogućava menjanje datoteka unutar paketa aplikacije (unutar app.app), što je **podrazumevano zabranjeno**.
 
 <figure><img src="../../../images/image (31).png" alt=""><figcaption></figcaption></figure>
 
-Moguće je proveriti ko ima ovaj pristup u _System Settings_ > _Privacy & Security_ > _App Management._
+Možete proveriti ko ima ovaj pristup u _Podešavanjima sistema_ > _Privatnost i bezbednost_ > _Upravljanje aplikacijama._
 
 ### `kTCCServiceAccessibility`
 
-Proces će moći da **zloupotrebi macOS funkcije pristupačnosti**, što, na primer, znači da će moći da emulira pritiske tastera. Na taj način može da zatraži pristup za kontrolu aplikacije kao što je Finder i odobri dijalog uz ovu dozvolu.
+Proces će moći da **zloupotrebi funkcije pristupačnosti macOS-a**, što znači da će, na primer, moći da pritiska tastere. Dakle, mogao bi da zatraži pristup za kontrolisanje aplikacije kao što je Finder i da odobri dijalog koristeći ovu dozvolu.
 
-## Entitlements povezani sa Trustcache/CDhash-om
+## <span class="translation-source-anchor" id="trustcachecdhash-related-entitlements"></span>Ovlašćenja povezana sa Trustcache/CDhash-om
 
-Postoje neki entitlements koji bi mogli da se koriste za zaobilaženje Trustcache/CDhash zaštita, koje sprečavaju izvršavanje starijih verzija Apple binarnih datoteka.
+Neka ovlašćenja mogu da se iskoriste za zaobilaženje zaštita Trustcache/CDhash, koje sprečavaju izvršavanje starijih verzija Apple binarnih datoteka.
 
-## Srednji nivo
+## <span class="translation-source-anchor" id="medium"></span>Средња
 
 ### `com.apple.security.cs.allow-jit`
 
-Ovaj entitlement omogućava procesu da **kreira memoriju koja je i upisiva i izvršna** prosleđivanjem zastavice `MAP_JIT` sistemskoj funkciji `mmap()`. Pogledajte [**ovo za više informacija**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit).<sup>[[10]](#references)</sup>
+Ovo ovlašćenje omogućava procesu da **kreira memoriju koja može i da se upisuje i da se izvršava** prosleđivanjem oznake `MAP_JIT` sistemskoj funkciji `mmap()`. Za više informacija pogledajte [**ovo**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit).<sup>[[10]](#references)</sup>
 
 ### `com.apple.security.cs.allow-unsigned-executable-memory`
 
-Ovaj entitlement omogućava **zaobilaženje ili izmenu C koda**, korišćenje odavno zastarele funkcije **`NSCreateObjectFileImageFromMemory`** (koja je suštinski nesigurna) ili korišćenje framework-a **DVDPlayback**. Pogledajte [**ovo za više informacija**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory).<sup>[[11]](#references)</sup>
+Ovo ovlašćenje omogućava da se **zameni ili zakrpi C kod**, koristi odavno zastareli **`NSCreateObjectFileImageFromMemory`** (koji je u osnovi nesiguran) ili koristi okvir **DVDPlayback** . Za više informacija pogledajte [**ovo**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory).<sup>[[11]](#references)</sup>
 
 > [!CAUTION]
-> Uključivanje ovog entitlement-a izlaže vašu aplikaciju uobičajenim ranjivostima u memory-unsafe programskim jezicima. Pažljivo razmotrite da li je vašoj aplikaciji potreban ovaj izuzetak.
+> Uključivanje ovog ovlašćenja izlaže vašu aplikaciju uobičajenim ranjivostima jezika za programiranje koji ne obezbeđuju bezbednost memorije. Pažljivo razmotrite da li je aplikaciji potreban ovaj izuzetak.
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-Ovaj entitlement omogućava **izmenu odeljaka sopstvenih izvršnih datoteka** na disku radi prisilnog izlaska. Pogledajte [**ovo za više informacija**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection).<sup>[[12]](#references)</sup>
+Ovo ovlašćenje isključuje zaštite potpisivanja koda za izvršnu memoriju, omogućavajući izmene izvršnih datoteka aplikacije na disku **bez uobičajenog prinudnog prekidanja rada**. Obuhvata i `allow-unsigned-executable-memory`, ali **ne isključuje validaciju biblioteka**. Izmenu izvršnog koda i učitavanje spoljne dylib biblioteke posmatrajte kao zasebne provere.<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
-> Entitlement Disable Executable Memory Protection je ekstremni entitlement koji uklanja osnovnu bezbednosnu zaštitu iz vaše aplikacije, čime napadaču omogućava da neprimećeno ponovo upiše izvršni kod vaše aplikacije. Ako je moguće, prednost dajte užim entitlement-ima.
+> Ovlašćenje za onemogućavanje zaštite izvršne memorije predstavlja izuzetno široko ovlašćenje koje uklanja osnovnu bezbednosnu zaštitu aplikacije i omogućava napadaču da neprimećeno prepiše njen izvršni kod. Ako je moguće, dajte prednost užim ovlašćenjima.
 
 ### `com.apple.security.cs.allow-relative-library-loads`
 
@@ -183,34 +199,38 @@ TODO
 
 ### `com.apple.private.nullfs_allow`
 
-Ovaj entitlement omogućava montiranje nullfs file system-a (podrazumevano zabranjeno). Alat: [**mount_nullfs**](https://github.com/JamaicanMoose/mount_nullfs/tree/master).
+Ово овлашћење омогућава монтирање система датотека nullfs (подразумевано забрањено). Алатка: [**mount_nullfs**](https://github.com/JamaicanMoose/mount_nullfs/tree/master).
 
 ### `kTCCServiceAll`
 
-Prema ovom blogpostu, ova TCC dozvola se obično nalazi u obliku:
+Према овој блог-објави, ова TCC дозвола се обично налази у облику:
+
 ```
 [Key] com.apple.private.tcc.allow-prompting
 	[Value]
 		[Array]
 			[String] kTCCServiceAll
 ```
-Dozvoljava procesu da **zatraži sve TCC dozvole**.
+
+Омогућава процесу да **затражи све TCC дозволе**.
 
 ### **`kTCCServicePostEvent`**
 
-Dozvoljava **ubacivanje sintetičkih događaja tastature i miša** širom sistema putem `CGEventPost()`. Proces sa ovom dozvolom može da simulira pritiske tastera, klikove mišem i događaje pomeranja u bilo kojoj aplikaciji — čime praktično dobija **daljinsku kontrolu** nad radnom površinom.
+Омогућава **убацивање синтетичких догађаја тастатуре и миша** на нивоу целог система путем `CGEventPost()`. Процес са овом дозволом може да симулира притиске тастера, кликове мишем и померање точкића у било којој апликацији — чиме практично омогућава **даљинско управљање** радном површином.
 
-Ovo je naročito opasno u kombinaciji sa `kTCCServiceAccessibility` ili `kTCCServiceListenEvent`, jer omogućava i čitanje I ubacivanje ulaznih događaja.
+Ово је нарочито опасно у комбинацији са `kTCCServiceAccessibility` или `kTCCServiceListenEvent`, јер омогућава и читање И убацивање улазних података.
+
 ```objc
 // Inject a keystroke (Enter key)
 CGEventRef keyDown = CGEventCreateKeyboardEvent(NULL, kVK_Return, true);
 CGEventPost(kCGSessionEventTap, keyDown);
 ```
+
 ### **`kTCCServiceListenEvent`**
 
-Omogućava **presretanje svih događaja sa tastature i miša** na nivou celog sistema (input monitoring / keylogging). Proces može da registruje `CGEventTap` kako bi uhvatio svaki pritisnuti taster u bilo kojoj aplikaciji, uključujući lozinke, brojeve kreditnih kartica i privatne poruke.
+Омогућава **пресретање свих догађаја тастатуре и миша** на нивоу целог система (надгледање уноса / бележење притисака тастера). Процес може да региструје `CGEventTap` и забележи сваки притисак тастера у било којој апликацији, укључујући лозинке, бројеве кредитних картица и приватне поруке.
 
-Za detaljne tehnike eksploatacije pogledajte:
+Детаљне технике експлоатације потражите овде:
 
 {{#ref}}
 macos-input-monitoring-screen-capture-accessibility.md
@@ -218,38 +238,39 @@ macos-input-monitoring-screen-capture-accessibility.md
 
 ### **`kTCCServiceScreenCapture`**
 
-Omogućava **čitanje bafera ekrana** — pravljenje screenshotova i snimanje videozapisa ekrana bilo koje aplikacije, uključujući bezbedna tekstualna polja. U kombinaciji sa OCR-om, ovo može automatski da izdvoji lozinke i osetljive podatke sa ekrana.
+Омогућава **читање бафера екрана** — прављење снимака екрана и снимање видео-снимка екрана било које апликације, укључујући безбедна текстуална поља. У комбинацији са OCR-ом, ово може аутоматски да издвоји лозинке и осетљиве податке са екрана.
 
 > [!WARNING]
-> Počev od macOS Sonoma, screen capture prikazuje trajni indikator u menu baru. U starijim verzijama, screen recording može biti potpuno neprimetan.
+> Од macOS Sonoma, снимање екрана приказује трајни индикатор у траци менија. У старијим верзијама, снимање екрана може бити потпуно неприметно.
 
 ### **`kTCCServiceCamera`**
 
-Omogućava **snimanje fotografija i videozapisa** pomoću ugrađene kamere ili povezanih USB kamera. Code injection u binarni fajl sa ovlašćenjem za kameru omogućava neprimetan vizuelni nadzor.
+Омогућава **снимање фотографија и видео-записа** уграђеном камером или повезаним USB камерама. Убацивање кода у бинарну датотеку која има овлашћење за приступ камери омогућава неприметно визуелно надгледање.
 
 ### **`kTCCServiceMicrophone`**
 
-Omogućava **snimanje zvuka** sa svih ulaznih uređaja. Background daemoni sa pristupom mikrofonu omogućavaju trajni nadzor ambijentalnog zvuka bez vidljivog prozora aplikacije.
+Омогућава **снимање звука** са свих улазних уређаја. Позадински демони са приступом микрофону омогућавају трајно надгледање амбијенталног звука без видљивог прозора апликације.
 
 ### **`kTCCServiceLocation`**
 
-Omogućava upite za **fizičku lokaciju** uređaja putem Wi-Fi triangulacije ili Bluetooth beacon-a. Kontinuirano praćenje otkriva adrese stanovanja i rada, obrasce putovanja i svakodnevne rutine.
+Омогућава утврђивање **физичке локације** уређаја помоћу триангулације Wi-Fi сигнала или Bluetooth светионика. Стално надгледање открива кућну и пословну адресу, обрасце путовања и дневне рутине.
 
 ### **`kTCCServiceAddressBook`** / **`kTCCServiceCalendar`** / **`kTCCServicePhotos`**
 
-Pristup **Contacts** (imena, imejl adrese, brojevi telefona — korisno za spear-phishing), **Calendar** (rasporedi sastanaka, spiskovi učesnika) i **Photos** (lične fotografije, screenshotovi koji mogu sadržati kredencijale, metapodaci o lokaciji).
+Приступ **контактима** (имена, адресе е-поште, телефони — корисно за циљани фишинг), **календару** (распореди састанака, спискови учесника) и **фотографијама** (личне фотографије, снимци екрана који могу садржати акредитиве, метаподаци о локацији).
 
-Za kompletne tehnike eksploatacije krađe kredencijala putem TCC dozvola pogledajte:
+Комплетне технике експлоатације за крађу акредитива путем TCC дозвола потражите овде:
 
 {{#ref}}
 macos-tcc/macos-tcc-credential-and-data-theft.md
 {{#endref}}
 
-## Entitlements za Sandbox i potpisivanje koda
+## <span class="translation-source-anchor" id="sandbox--code-signing-entitlements"></span>Овлашћења за sandbox и потписивање кода
 
 ### `com.apple.security.temporary-exception.mach-lookup.global-name`
 
-**Privremeni izuzeci za Sandbox** slabe App Sandbox tako što omogućavaju komunikaciju sa Mach/XPC servisima na nivou celog sistema, koje Sandbox obično blokira. Ovo je **primarni primitive za bekstvo iz Sandbox-a** — kompromitovana aplikacija u Sandbox-u može da koristi mach-lookup izuzetke za pristup privilegovanim daemonima i iskorišćavanje njihovih XPC interfejsa.
+**Привремени изузеци sandbox-а** слабе App Sandbox тако што омогућавају комуникацију са системским Mach/XPC сервисима које sandbox обично блокира. Ово је **главни примитив за излазак из sandbox-а** — компромитована апликација у sandbox-у може да користи изузетке mach-lookup да би дошла до привилегованих демона и искористила њихове XPC интерфејсе.
+
 ```bash
 # Find apps with mach-lookup exceptions
 find /Applications -name "*.app" -exec sh -c '
@@ -257,7 +278,8 @@ find /Applications -name "*.app" -exec sh -c '
   [ -f "$binary" ] && codesign -d --entitlements - "$binary" 2>&1 | grep -q "mach-lookup" && echo "$(basename "$1")"
 ' _ {} \; 2>/dev/null
 ```
-Za detaljan lanac eksploatacije: sandboxed app → mach-lookup exception → vulnerable daemon → sandbox escape, pogledajte:
+
+Детаљан ланац експлоатације: апликација у sandbox-у → изузетак mach-lookup → рањиви демон → излазак из sandbox-а, потражите овде:
 
 {{#ref}}
 macos-code-signing-weaknesses-and-sandbox-escapes.md
@@ -265,38 +287,46 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKit entitlements** omogućavaju user-space driver binarima da direktno komuniciraju sa kernelom putem IOKit interfejsa. DriverKit binari upravljaju hardverom: USB, Thunderbolt, PCIe, HID uređajima, audio uređajima i mrežnim interfejsima.
+Ово овлашћење које је одобрио Apple дозвољава проширењу да **ради као управљачки програм у корисничком простору**; не даје општи приступ језгру или хардверу.<sup>[[17]](#references)</sup>
 
-Kompromitovanje DriverKit binara omogućava:
-- **Kernel attack surface** putem neispravnih `IOConnectCallMethod` poziva
-- **USB device spoofing** (emulacija tastature za HID injection)
-- **DMA attacks** putem PCIe/Thunderbolt interfejsa
+Пре него што закључите да постоји приступ одређеном хардверу, проверите засебна овлашћења за USB и PCI транспорт и њихове речнике за подударање уређаја.<sup>[[18]](#references)[[19]](#references)</sup>
+
+При прегледу површине напада разликујте **управљачки програм** од његове **клијентске апликације**. `com.apple.developer.driverkit.userclient-access` наводи управљачке програме са којима клијент може да се повеже. Управљачки програм са овлашћењем `com.apple.developer.driverkit.allow-any-userclient-access` дозвољава било којој апликацији да се повеже као кориснички клијент. Сама могућност приступа не значи и експлоатацију: проверите изложене селекторе и валидацију броја скаларних вредности, величина структура и повратних позива у имплементацији корисничког клијента управљачког програма. `IOConnectCallMethod` може да досегне управљачки програм DriverKit-а у корисничком простору, па само његово присуство не доказује да позив циља код језгра.<sup>[[20]](#references)</sup>
+
 ```bash
 # Find DriverKit binaries
 find / -name "*.dext" -type d 2>/dev/null
 systemextensionsctl list
 ```
-Za detaljnu eksploataciju IOKit/DriverKit-a pogledajte:
+
+Za detaljnu analizu eksploatacije IOKit/DriverKit-a pogledajte:
 
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [XNU — `bsd/sys/codesign.h` (operacije `CS_OPS_*` i `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
-- [2] [XNU — `bsd/kern/kern_proc.c` (rukovalac za `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
-- [3] [Apple Developer — Entitlement za debugging alate (`com.apple.security.cs.debugger`)](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)
-- [4] [Apple Developer — Entitlement za onemogućavanje validacije biblioteka](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation)
-- [5] [Apple Developer — Entitlement za dozvolu DYLD environment variables](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
-- [6] [Objective-See — CVE-2020-9934: Zaobilaženje TCC-a](https://objective-see.org/blog/blog_0x4C.html)
-- [7] [Wojciech Reguła — Reprodukcija muzike i zaobilaženje TCC-a, poznato kao CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
-- [8] [#OBTS v5.0: „Šta se desi na vašem Mac-u, ostaje na Apple-ovom iCloud-u?!“ - Wojciech Regula (YouTube)](https://www.youtube.com/watch?v=_6e2LhmxVc0)
-- [9] [Noćna mora Apple-ovog OTA ažuriranja: Zaobilaženje provere potpisa i Pwning kernela](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
-- [10] [Apple Developer — Entitlement za dozvolu izvršavanja JIT-kompajliranog koda (`com.apple.security.cs.allow-jit`)](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit)
-- [11] [Apple Developer — Entitlement za dozvolu nepotpisane izvršne memorije](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory)
-- [12] [Apple Developer — Entitlement za onemogućavanje zaštite izvršnih memorijskih stranica](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
-- [13] [Apple Developer — Entitlements](https://developer.apple.com/documentation/bundleresources/entitlements)
-- [14] [Apple Developer Archive — Vodič za programiranje Authorization Services](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [2] [XNU — `bsd/kern/kern_proc.c` (obrađivač za `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
+- [3] [Apple Developer — pravo za alatku za otklanjanje grešaka (`com.apple.security.cs.debugger`)](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)
+- [4] [Apple Developer — pravo za onemogućavanje validacije biblioteka](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation)
+- [5] [Apple Developer — pravo za dozvolu promenljivih okruženja DYLD](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
+- [6] [Objective-See — CVE-2020-9934: zaobilaženje TCC-a](https://objective-see.org/blog/blog_0x4C.html)
+- [7] [Wojciech Reguła — Pustite muziku i zaobiđite TCC, odnosno CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
+- [8] [#OBTS v5.0: „Šta se desi na vašem Mac-u, ostaje u Apple-ovom iCloud-u?!“ – Wojciech Regula (YouTube)](https://www.youtube.com/watch?v=_6e2LhmxVc0)
+- [9] [Noćna mora Apple-ovog OTA ažuriranja: zaobilaženje provere potpisa i preuzimanje kontrole nad jezgrom](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
+- [10] [Apple Developer — pravo za dozvolu izvršavanja JIT-kompiliranog koda (`com.apple.security.cs.allow-jit`)](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit)
+- [11] [Apple Developer — pravo za dozvolu nepotpisane izvršne memorije](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory)
+- [12] [Apple Developer — pravo za onemogućavanje zaštite izvršne memorije](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
+- [13] [Apple Developer — prava](https://developer.apple.com/documentation/bundleresources/entitlements)
+- [14] [Arhiva Apple Developer — Vodič za programiranje servisa za autorizaciju](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
+- [15] [Apple Developer — TN3125: Unutar potpisivanja koda: profili za obezbeđivanje](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — Dozvoliti ili ne dozvoliti get-task-allow: analiza bezbednosti macOS-a](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — pravo za DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — pravo za USB transport DriverKit-a](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — pravo za PCI transport DriverKit-a](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — Komunikacija između DriverKit ekstenzije i klijentske aplikacije](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}

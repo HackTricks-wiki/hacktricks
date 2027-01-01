@@ -292,9 +292,11 @@ Ovo je **tehnika za zakrpljene verzije**: koristite je da biste razumeli granicu
 
 ## <span class="translation-source-anchor" id="private-apple-entitlements"></span>Privatna Apple ovlašćenja
 
-### <span class="translation-source-anchor" id="what-they-are"></span>Šta su
+### <span class="translation-source-anchor" id="what-they-are"></span>Шта су они
 
-Ovlašćenja sa prefiksom `com.apple.private.*` omogućavaju pristup **Apple-ovim internim API-jima** koji nisu dokumentovani niti dostupni nezavisnim programerima. Binarne datoteke trećih strana sa privatnim ovlašćenjima pribavile su ih putem poslovnog sertifikata, MDM-a ili distribucije van App Store-a.
+Entitlements prefiksirani sa `com.apple.private.*` označavaju privatne mogućnosti. **Nemojte zaključivati da ih odobravaju potpisivanje za preduzeća, MDM ili distribucija van App Store-a.** Na macOS-u, ograničeni entitlements zahtevaju odobrenje u profilu za obezbeđivanje; neki javni entitlements za App Sandbox i Hardened Runtime nisu ograničeni. Ključ koji ispiše `codesign` predstavlja tvrdnju, a ne dokaz da ga profil za obezbeđivanje odobrava niti da će zaštićena operacija uspeti.<sup>[[8]](#references)</sup>
+
+Pogledajte [katalog opasnih entitlements](macos-dangerous-entitlements.md) za preduslove specifične za mogućnosti i razliku između entitlements na strani programa za otklanjanje grešaka i onih na strani cilja.
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>Opasna privatna ovlašćenja
 
@@ -331,7 +333,7 @@ ORDER BY privileged DESC;"
 
 ## <span class="translation-source-anchor" id="custom-sandbox-profiles-sbpl"></span>Prilagođeni sandbox profili (SBPL)
 
-### <span class="translation-source-anchor" id="what-they-are-1"></span>Šta su
+### <span class="translation-source-anchor" id="what-they-are-1"></span>Шта су они
 
 Binarne datoteke mogu da sadrže **prilagođene sandbox profile** napisane u SBPL-u (Seatbelt Profile Language). Ovi profili mogu biti restriktivniji ILI **permisivniji** od podrazumevanog App Sandbox-a.
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Apple Developer — Водич за потписивање кода](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h` (операције `CS_OPS_*` и `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (обрађивач `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [Нова ера заобилажења macOS песковника: истраживање занемарене површине за напад и откривање више од 10 нових рањивости](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [Анализа рањивости CVE-2025-31191: заобилажење macOS песковника засновано на обележивачима са ограниченим приступом](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [Analiza CVE-2025-31191: Izlazak iz macOS sandboxa pomoću bezbednosno ograničenih bookmarkova](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125: Uvid u potpisivanje koda: profili za obezbeđivanje](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
