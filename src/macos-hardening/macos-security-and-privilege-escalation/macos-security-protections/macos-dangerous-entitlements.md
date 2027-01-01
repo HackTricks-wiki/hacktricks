@@ -5,7 +5,9 @@
 Entitlement khai báo các khả năng và ngoại lệ bảo mật mà hệ điều hành cấp cho mã đã ký. Các mục dưới đây tập trung vào những entitlement đặc biệt hữu ích trong quá trình đánh giá bảo mật chủ động.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> Lưu ý rằng các entitlement bắt đầu bằng **`com.apple`** không dành cho bên thứ ba; chỉ Apple mới có thể cấp chúng... Hoặc nếu dùng chứng chỉ doanh nghiệp, bạn thực ra có thể tự tạo entitlement bắt đầu bằng **`com.apple`** và vượt qua các biện pháp bảo vệ dựa trên điều này.
+> **`com.apple.*` không phải là không gian tên chỉ dành riêng cho Apple.** Trên macOS, có thể khai báo các quyền App Sandbox và Hardened Runtime công khai, bao gồm `com.apple.security.get-task-allow`, mà không cần hồ sơ cấp phép. Các quyền bị hạn chế phải được cho phép trong danh sách quyền được phép của hồ sơ. Việc ký bằng chứng thư doanh nghiệp tự nó không cho phép sử dụng tùy ý các quyền bị hạn chế. Hãy phân biệt các quyền được khai báo trong chữ ký với những quyền được hồ sơ cấp phép cho phép.<sup>[[15]](#references)</sup>
+
+Để kiểm tra hồ sơ, xem [Hồ sơ cấp phép AMFI](macos-amfi-applemobilefileintegrity.md#provisioning-profiles).
 
 ## <span class="translation-source-anchor" id="high"></span>Cao
 
@@ -23,11 +25,15 @@ Entitlement này cho phép một tiến trình lấy được **cổng tác vụ
 
 ### `com.apple.security.get-task-allow`
 
-Entitlement này cho phép các tiến trình khác có entitlement **`com.apple.security.cs.debugger`** lấy được cổng tác vụ của tiến trình do tệp nhị phân có entitlement này chạy và **tiêm mã vào đó**. Xem [**thông tin thêm tại đây**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Đây là **tùy chọn cho phép gỡ lỗi ở phía tiến trình đích**. Tùy chọn này cho phép trình gỡ lỗi được ủy quyền lấy cổng tác vụ của tiến trình, ngay cả khi Hardened Runtime bình thường sẽ chặn việc đính kèm. Đính kèm thành công cho phép truy cập bộ nhớ và chèn mã trong ngữ cảnh bảo mật của tiến trình đích. Việc ủy quyền cho bên gọi và các hạn chế của sandbox vẫn có hiệu lực; quyền này không cấp quyền vô điều kiện cho mọi tiến trình.<sup>[[16]](#references)</sup>
+
+Xem [khám phá tiến trình có thể gỡ lỗi và chèn mã qua cổng tác vụ](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow) và [Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/).
 
 ### `com.apple.security.cs.debugger`
 
-Các ứng dụng có Entitlement Công cụ gỡ lỗi có thể gọi `task_for_pid()` để lấy cổng tác vụ hợp lệ cho các ứng dụng chưa ký và ứng dụng bên thứ ba có entitlement `Get Task Allow` được đặt thành `true`. Tuy nhiên, ngay cả khi có entitlement công cụ gỡ lỗi, trình gỡ lỗi **không thể lấy cổng tác vụ** của các tiến trình **không có entitlement `Get Task Allow`**, do đó được System Integrity Protection bảo vệ. Xem [**thông tin thêm tại đây**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
+Đây là **quyền ở phía trình gỡ lỗi**, không phải quyền gỡ lỗi mọi tiến trình. Quyền này cho phép gọi `task_for_pid()` với các mục tiêu đủ điều kiện, chẳng hạn như mã chưa ký và ứng dụng bên thứ ba có `get-task-allow`. Apple ghi nhận lời nhắc cấp quyền Developer Tools cho trình gỡ lỗi không chạy với quyền root và phiên cấp quyền kéo dài 10 giờ.<sup>[[3]](#references)</sup>
+
+Nghiên cứu cũng chứng minh khả năng đính kèm vào các mục tiêu không bật Hardened Runtime và đính kèm không cần lời nhắc vào các mục tiêu có `get-task-allow` trong cấu hình được thử nghiệm. **Thiếu `get-task-allow` không đồng nghĩa với việc được SIP bảo vệ**: khi chẩn đoán lỗi, hãy phân biệt Hardened Runtime, SIP và quyền của trình gỡ lỗi.<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ Nói cách khác, **bất kỳ tệp nhị phân nào mang quyền này đều l
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-Quyền này cho phép **sử dụng các biến môi trường DYLD** , vốn có thể được dùng để chèn thư viện và mã. Hãy xem [**thông tin thêm tại đây**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+Ngoại lệ Hardened Runtime này cho phép `dyld` đọc các biến môi trường `DYLD_*`. Ngoại lệ này **không vô hiệu hóa xác thực thư viện**: để chèn một thư viện không có danh tính ký dự kiến, cũng cần vô hiệu hóa xác thực thư viện. Hãy đánh giá tùy chọn này cùng với `com.apple.security.cs.disable-library-validation`, không dùng riêng lẻ như một cơ chế tùy ý để chèn thư viện.<sup>[[5]](#references)</sup>
+
+Xem [quy trình chèn kết hợp các entitlement](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) và [các hạn chế về chèn DYLD](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries).
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` hoặc `com.apple.rootless.storage`.`TCC`
 
@@ -180,7 +188,7 @@ Quyền entitlement này cho phép **ghi đè hoặc vá mã C**, sử dụng **
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-Quyền entitlement này cho phép **sửa đổi các phần trong chính tệp thực thi của nó** trên đĩa để buộc thoát. Xem [**tại đây để biết thêm thông tin**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection).<sup>[[12]](#references)</sup>
+Quyền này vô hiệu hóa các cơ chế bảo vệ ký mã đối với bộ nhớ thực thi, cho phép thay đổi các tệp thực thi của ứng dụng trên đĩa **mà không bị buộc chấm dứt như thông thường**. Quyền này cũng bao gồm `allow-unsigned-executable-memory`, nhưng **không vô hiệu hóa việc xác thực thư viện**. Hãy xem việc sửa đổi mã thực thi và tải dylib bên ngoài là hai bước kiểm tra riêng biệt.<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > Quyền entitlement Tắt bảo vệ bộ nhớ thực thi là một quyền entitlement cực đoan, loại bỏ một lớp bảo vệ bảo mật căn bản khỏi ứng dụng của bạn, khiến kẻ tấn công có thể viết lại mã thực thi của ứng dụng mà không bị phát hiện. Nếu có thể, hãy ưu tiên các quyền entitlement có phạm vi hẹp hơn.
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**Quyền entitlement DriverKit** cho phép các tệp nhị phân trình điều khiển chạy trong không gian người dùng giao tiếp trực tiếp với kernel thông qua giao diện IOKit. Các tệp nhị phân DriverKit quản lý phần cứng: USB, Thunderbolt, PCIe, thiết bị HID, âm thanh và mạng.
+Quyền được Apple phê duyệt này cho phép tiện ích mở rộng **chạy dưới dạng trình điều khiển trong không gian người dùng**; đây không phải là quyền truy cập toàn diện vào kernel hoặc phần cứng.<sup>[[17]](#references)</sup>
 
-Việc xâm phạm một tệp nhị phân DriverKit cho phép:
-- **Bề mặt tấn công kernel** thông qua các lệnh gọi `IOConnectCallMethod` sai định dạng
-- **Giả mạo thiết bị USB** (mô phỏng bàn phím để chèn đầu vào HID)
-- **Tấn công DMA** qua giao diện PCIe/Thunderbolt
+Hãy kiểm tra riêng các quyền USB và PCI cùng các từ điển khớp thiết bị của chúng trước khi suy luận về quyền truy cập vào phần cứng cụ thể.<sup>[[18]](#references)[[19]](#references)</sup>
+
+Khi rà soát bề mặt tấn công, hãy phân biệt **trình điều khiển** với **ứng dụng khách**. `com.apple.developer.driverkit.userclient-access` liệt kê các trình điều khiển mà ứng dụng khách có thể kết nối. Trình điều khiển có `com.apple.developer.driverkit.allow-any-userclient-access` cho phép mọi ứng dụng kết nối với tư cách ứng dụng khách người dùng. Chỉ có thể tiếp cận không đồng nghĩa với khai thác được: hãy kiểm tra các selector được cung cấp và việc xác thực số lượng scalar, kích thước cấu trúc cũng như callback trong phần triển khai user-client của trình điều khiển. `IOConnectCallMethod` có thể tiếp cận một trình điều khiển DriverKit chạy trong không gian người dùng, vì vậy việc xuất hiện của nó không chứng minh rằng một lời gọi nhắm đến mã kernel.<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ systemextensionsctl list
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
@@ -314,5 +323,10 @@ systemextensionsctl list
 - [12] [Apple Developer — Quyền entitlement Tắt tính năng bảo vệ bộ nhớ thực thi](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Nhà phát triển Apple — Quyền](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Lưu trữ Nhà phát triển Apple — Hướng dẫn lập trình Dịch vụ ủy quyền](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125: Bên trong việc ký mã: Hồ sơ cấp phép](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — Có nên cho phép get-task-allow hay không: Phân tích bảo mật macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — Quyền DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — Quyền truyền tải USB của DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — Quyền truyền tải PCI của DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — Giao tiếp giữa tiện ích mở rộng DriverKit và ứng dụng máy khách](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}

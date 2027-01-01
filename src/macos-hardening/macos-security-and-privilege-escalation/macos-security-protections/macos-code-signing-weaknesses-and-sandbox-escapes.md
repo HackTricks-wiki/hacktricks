@@ -1,22 +1,22 @@
-# Điểm yếu của Code Signing trên macOS & Sandbox Escape
+# <span class="translation-source-anchor" id="macos-code-signing-weaknesses--sandbox-escapes"></span>Các điểm yếu của ký mã macOS & thoát khỏi Sandbox
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Binary được ký Ad-Hoc
+## <span class="translation-source-anchor" id="ad-hoc-signed-binaries"></span>Tệp nhị phân ký ad-hoc
 
-### Thông tin cơ bản
+### <span class="translation-source-anchor" id="basic-information"></span>Thông tin cơ bản
 
-**Ad-hoc signing** (`CS_ADHOC`) tạo chữ ký mã **không có chuỗi chứng chỉ**. Chữ ký vẫn băm mã đã ký, nên quá trình xác thực có thể phát hiện việc sửa đổi, nhưng không cung cấp danh tính nhà phát triển để thành phần khác xác thực. Thay thế và ký lại executable sẽ tạo ra CodeDirectory/CDHash khác.<sup>[[1]](#references)[[4]](#references)</sup>
+**Ký ad-hoc** (`CS_ADHOC`) tạo chữ ký mã **không có chuỗi chứng chỉ**. Cách này vẫn băm mã đã ký, nên quá trình xác thực có thể phát hiện sửa đổi, nhưng không cung cấp danh tính nhà phát triển để thành phần khác xác thực. Thay thế rồi ký lại tệp thực thi sẽ tạo ra CodeDirectory/CDHash khác.<sup>[[1]](#references)[[4]](#references)</sup>
 
-Trên máy Mac dùng Apple Silicon, mọi executable đều cần ít nhất chữ ký ad-hoc. Vì vậy, bạn sẽ thấy chữ ký ad-hoc trên nhiều công cụ phát triển, gói Homebrew và tiện ích của bên thứ ba.
+Trên máy Mac dùng Apple Silicon, mọi tệp thực thi đều cần ít nhất chữ ký ad-hoc. Vì vậy, bạn sẽ thấy chữ ký ad-hoc trên nhiều công cụ phát triển, gói Homebrew và tiện ích của bên thứ ba.
 
-### Vì sao điều này quan trọng
+### <span class="translation-source-anchor" id="why-this-matters"></span>Vì sao điều này quan trọng
 
-- **Không có danh tính người ký có thể xác minh** — các kiểm tra chỉ chấp nhận đường dẫn, trạng thái ad-hoc hoặc identifier chưa được ghim sẽ không thể xác định ai tạo ra binary.
-- Binary ad-hoc của bên thứ ba nằm ở **vị trí đặc quyền** (FDA, daemon, helper) là mục tiêu ưu tiên cao nếu có thể ghi vào file hoặc thư mục cha.
-- Kiểm tra TCC dựa trên CDHash, designated-requirement hoặc requirement **sẽ phát hiện việc thay thế**. Chính sách dựa trên đường dẫn có thể không phát hiện; hãy kiểm tra requirement thực tế và kiểm tra lại quyền được cấp thay vì cho rằng quyền đó vẫn còn sau khi ký lại.
+- **Không có danh tính người ký xác minh được** — các bước kiểm tra chỉ chấp nhận đường dẫn, trạng thái ad-hoc hoặc mã định danh không được ghim sẽ không thể xác định ai đã tạo tệp nhị phân.
+- Các tệp nhị phân ad-hoc của bên thứ ba ở **vị trí có đặc quyền** (FDA, daemon, helper) là mục tiêu ưu tiên cao nếu tệp hoặc thư mục cha có quyền ghi.
+- Kiểm tra CDHash, designated-requirement hoặc TCC dựa trên requirement **sẽ** phát hiện việc thay thế. Chính sách dựa trên đường dẫn có thể không phát hiện; hãy kiểm tra requirement thực tế và thử lại quyền cấp thay vì cho rằng quyền đó vẫn có hiệu lực sau khi ký lại.
 
-### Khám phá
+### <span class="translation-source-anchor" id="discovery"></span>Phát hiện
 
 ```bash
 # Find ad-hoc signed binaries
@@ -30,7 +30,7 @@ codesign -dv --verbose=4 /path/to/binary 2>&1 | grep -E "Signature|flags|Authori
 # Ad-hoc shows: "Signature=adhoc" and no Authority lines
 ```
 
-### Tấn công: Binary Replacement
+### <span class="translation-source-anchor" id="attack-binary-replacement"></span>Tấn công: Thay thế tệp nhị phân
 
 ```bash
 # If an ad-hoc signed daemon binary is in a writable location:
@@ -53,18 +53,18 @@ codesign -s - /path/to/target
 
 ---
 
-## Tiến trình có thể debug (get-task-allow)
+## <span class="translation-source-anchor" id="debuggable-processes-get-task-allow"></span>Tiến trình có thể gỡ lỗi (get-task-allow)
 
-### Thông tin cơ bản
+### <span class="translation-source-anchor" id="basic-information-1"></span>Thông tin cơ bản
 
-Entitlement **`com.apple.security.get-task-allow`** (hoặc flag `CS_GET_TASK_ALLOW`) cho phép debugger được ủy quyền lấy task port của tiến trình, ngay cả khi Hardened Runtime thường ngăn việc này. Debugger thành công có thể đọc bộ nhớ, sửa đổi các thanh ghi, inject code và điều khiển quá trình thực thi.<sup>[[3]](#references)</sup>
+Entitlement **`com.apple.security.get-task-allow`** (hoặc cờ `CS_GET_TASK_ALLOW`) cho phép trình gỡ lỗi được ủy quyền lấy cổng task của tiến trình, ngay cả khi Hardened Runtime thông thường sẽ ngăn việc này. Trình gỡ lỗi thành công có thể đọc bộ nhớ, sửa đổi thanh ghi, chèn mã và kiểm soát quá trình thực thi.<sup>[[3]](#references)</sup>
 
-Entitlement này **chỉ dành cho các bản build phát triển**. Tuy nhiên, một số binary của bên thứ ba vẫn được phân phối kèm entitlement này trong môi trường production.
+Tính năng này **chỉ dành cho các bản dựng phát triển**. Tuy nhiên, một số tệp nhị phân của bên thứ ba được phát hành kèm entitlement này trong bản production.
 
 > [!CAUTION]
-> Binary production có `get-task-allow` là một primitive khai thác mạnh. `taskgated`, danh tính của bên gọi, sandboxing, entitlement của debugger và quyền Developer Tools vẫn ảnh hưởng đến việc một client cụ thể có thể lấy task port hay không; hãy thử với cả `lldb`/`debugserver` và injector dự định sử dụng. Khi attach thành công, code được inject sẽ chạy với các entitlement, quyền TCC và ngữ cảnh bảo mật của mục tiêu.
+> Tệp nhị phân production có `get-task-allow` là một phương tiện khai thác mạnh. `taskgated`, danh tính bên gọi, sandbox, entitlement của trình gỡ lỗi và quyền sử dụng Developer Tools vẫn ảnh hưởng đến việc một ứng dụng khách cụ thể có lấy được cổng task hay không; hãy thử nghiệm với cả `lldb`/`debugserver` và công cụ chèn mã dự định sử dụng. Khi việc gắn vào tiến trình thành công, mã được chèn sẽ chạy với các entitlement, quyền cấp TCC và ngữ cảnh bảo mật của mục tiêu.
 
-### Phát hiện
+### <span class="translation-source-anchor" id="discovery-1"></span>Phát hiện
 
 ```bash
 # Find debuggable binaries
@@ -81,7 +81,7 @@ WHERE c.name = 'get_task_allow_signature'
 ORDER BY e.privileged DESC;"
 ```
 
-### Tấn công: Task Port Injection
+### <span class="translation-source-anchor" id="attack-task-port-injection"></span>Tấn công: Chèn mã qua cổng Task
 
 ```c
 #include <mach/mach.h>
@@ -110,21 +110,21 @@ if (kr == KERN_SUCCESS) {
 
 ---
 
-## Không xác thực thư viện + môi trường DYLD
+## <span class="translation-source-anchor" id="no-library-validation--dyld-environment"></span>Không có Library Validation + môi trường DYLD
 
-### Xóa kiểm tra thư viện lúc runtime
+### <span class="translation-source-anchor" id="runtime-library-validation-clearing"></span>Vô hiệu hóa kiểm tra thư viện trong thời gian chạy
 
-Entitlement riêng **`com.apple.private.security.clear-library-validation`** không vô hiệu hóa kiểm tra thư viện khi process khởi chạy. Thay vào đó, entitlement này cho phép process gọi `csops(..., CS_OPS_CLEAR_LV, ...)` trên chính nó trong lúc chạy. Sau đó, XNU xóa `CS_REQUIRE_LV | CS_FORCED_LV`, với điều kiện caller có entitlement và đáp ứng các kiểm tra bổ sung của handler. Do đó, process chỉ có thể trở thành mục tiêu khả thi để library injection sau khi đi đến code path xóa kiểm tra thư viện.<sup>[[4]](#references)[[5]](#references)</sup>
+Entitlement riêng tư **`com.apple.private.security.clear-library-validation`** không vô hiệu hóa việc kiểm tra thư viện khi tiến trình khởi chạy. Thay vào đó, entitlement này cho phép tiến trình gọi `csops(..., CS_OPS_CLEAR_LV, ...)` trên chính nó trong thời gian chạy. Sau đó, XNU xóa `CS_REQUIRE_LV | CS_FORCED_LV`, với điều kiện bên gọi có entitlement và đáp ứng các kiểm tra bổ sung của trình xử lý. Do đó, tiến trình có thể trở thành mục tiêu khả thi để chèn thư viện chỉ sau khi đi đến đường dẫn mã xóa việc kiểm tra thư viện.<sup>[[4]](#references)[[5]](#references)</sup>
 
-### Tổ hợp nguy hiểm
+### <span class="translation-source-anchor" id="the-deadly-combination"></span>Sự kết hợp nguy hiểm
 
-Khi một binary có **cả hai** entitlement sau:<sup>[[3]](#references)</sup>
-- `com.apple.security.cs.disable-library-validation` (tải bất kỳ dylib nào)
-- `com.apple.security.cs.allow-dyld-environment-variables` (chấp nhận các biến môi trường DYLD)
+Khi một tệp nhị phân có **cả hai**:<sup>[[3]](#references)</sup>
+- `com.apple.security.cs.disable-library-validation` (tải mọi dylib)
+- `com.apple.security.cs.allow-dyld-environment-variables` (chấp nhận biến môi trường DYLD)
 
-Đây là tổ hợp có giá trị cao để code injection vì Hardened Runtime cho phép cả thư viện không đáng tin cậy lẫn biến môi trường DYLD. Tuy vậy, ngữ cảnh khởi chạy vẫn có thể loại bỏ các biến DYLD (ví dụ: trong các đường dẫn thực thi được bảo vệ hoặc có đặc quyền), vì vậy hãy xác minh chính xác cách gọi thay vì xem cặp entitlement này là điều kiện luôn được đáp ứng.
+Đây là sự kết hợp có giá trị cao để chèn mã vì Hardened Runtime cho phép cả thư viện không đáng tin cậy lẫn biến môi trường DYLD. Ngữ cảnh khởi chạy vẫn có thể xóa các biến DYLD (ví dụ: trong các đường dẫn thực thi được bảo vệ hoặc có đặc quyền), vì vậy hãy xác minh chính xác cách gọi thay vì xem cặp entitlement này là vô điều kiện.
 
-### Khám phá
+### <span class="translation-source-anchor" id="discovery-2"></span>Phát hiện
 
 ```bash
 # Find binaries with the deadly combo
@@ -142,7 +142,7 @@ WHERE noLibVal = 1 AND allowDyldEnv = 1
 ORDER BY privileged DESC;"
 ```
 
-### Tấn công: DYLD_INSERT_LIBRARIES Injection
+### <span class="translation-source-anchor" id="attack-dyld_insert_libraries-injection"></span>Tấn công: Chèn DYLD_INSERT_LIBRARIES
 
 ```bash
 # 1. Create the injection dylib
@@ -181,23 +181,23 @@ cat /tmp/injected_proof.txt
 
 ---
 
-## Các ngoại lệ tạm thời của Sandbox
+## <span class="translation-source-anchor" id="sandbox-temporary-exceptions"></span>Ngoại lệ tạm thời của Sandbox
 
-### Chúng làm suy yếu Sandbox như thế nào
+### <span class="translation-source-anchor" id="how-they-weaken-the-sandbox"></span>Chúng làm suy yếu Sandbox như thế nào
 
-Các ngoại lệ tạm thời của Sandbox (`com.apple.security.temporary-exception.*`) tạo lỗ hổng trong App Sandbox:<sup>[[2]](#references)</sup>
+Các ngoại lệ tạm thời của Sandbox (`com.apple.security.temporary-exception.*`) tạo ra những lỗ hổng trong App Sandbox:<sup>[[2]](#references)</sup>
 
 | Ngoại lệ | Cho phép làm gì |
 |---|---|
 | `temporary-exception.mach-lookup.global-name` | Kết nối với các dịch vụ XPC/Mach trên toàn hệ thống |
-| `temporary-exception.files.absolute-path.read-write` | Đọc/ghi tệp bên ngoài vùng chứa của ứng dụng |
-| `temporary-exception.iokit-user-client-class` | Mở kết nối IOKit user-client |
+| `temporary-exception.files.absolute-path.read-write` | Đọc/ghi tệp bên ngoài vùng chứa ứng dụng |
+| `temporary-exception.iokit-user-client-class` | Mở kết nối với IOKit user-client |
 | `temporary-exception.shared-preference.read-only` | Đọc tùy chọn của các ứng dụng khác |
 | `temporary-exception.files.home-relative-path.read-write` | Truy cập các đường dẫn tương đối với `~` |
 
-### Ngoại lệ Mach-Lookup = Primitive thoát Sandbox
+### <span class="translation-source-anchor" id="mach-lookup-exceptions--sandbox-escape-primitive"></span>Ngoại lệ Mach-Lookup = Phương thức thoát Sandbox
 
-Ngoại lệ nguy hiểm nhất là **mach-lookup** — nó cho phép ứng dụng bị sandbox giới hạn giao tiếp với các daemon có đặc quyền:
+Ngoại lệ nguy hiểm nhất là **mach-lookup** — cơ chế này cho phép ứng dụng trong sandbox giao tiếp với các daemon có đặc quyền:
 
 ```bash
 # Find apps with mach-lookup exceptions
@@ -213,7 +213,7 @@ find /Applications -name "*.app" -exec sh -c '
 ' _ {} \; 2>/dev/null | sort -rn
 ```
 
-### Tấn công: Sandbox Escape qua Mach-Lookup
+### <span class="translation-source-anchor" id="attack-sandbox-escape-via-mach-lookup"></span>Tấn công: Thoát sandbox qua Mach-Lookup
 
 ```
 1. Compromise sandboxed app (renderer exploit, malicious document, etc.)
@@ -228,16 +228,16 @@ find /Applications -name "*.app" -exec sh -c '
 
 ---
 
-## Kiểm tra Code-Signing không đồng nghĩa với tính toàn vẹn của XPC Client
+## <span class="translation-source-anchor" id="code-signing-checks-are-not-xpc-client-integrity"></span>Kiểm tra chữ ký mã không đồng nghĩa với tính toàn vẹn của ứng dụng khách XPC
 
-Một XPC service có thể xác thực kết nối bằng cách trích xuất trạng thái code-signing từ audit token và chấp nhận **platform binary** của Apple hoặc client có `CS_REQUIRE_LV`/`CS_FORCED_LV`. Các kiểm tra này mô tả executable và một số process flag được chọn; chúng không chứng minh rằng address space hiện tại chỉ chứa code đáng tin cậy. Nghiên cứu trên các ImageCapture service cho thấy một Apple binary có thể bị inject, chẳng hạn `/bin/ls`, có thể tải dylib của attacker thông qua `DYLD_INSERT_LIBRARIES`, rồi kết nối với tư cách platform client. Một bước kiểm tra tiếp theo đối với library-validation flag cũng bị bypass trước khi Apple sửa service để yêu cầu private authorization entitlement trong macOS 15.<sup>[[6]](#references)</sup>
+Dịch vụ XPC có thể xác thực kết nối bằng cách trích xuất trạng thái ký mã từ mã thông báo kiểm tra và chấp nhận một **tệp nhị phân nền tảng** của Apple hoặc ứng dụng khách có `CS_REQUIRE_LV`/`CS_FORCED_LV`. Các phép kiểm tra này mô tả tệp thực thi và một số cờ tiến trình được chọn; chúng không chứng minh rằng không gian địa chỉ hiện tại chỉ chứa mã đáng tin cậy. Nghiên cứu về các dịch vụ ImageCapture cho thấy một tệp nhị phân của Apple có thể bị chèn mã, chẳng hạn `/bin/ls`, có thể tải dylib của kẻ tấn công thông qua `DYLD_INSERT_LIBRARIES` rồi kết nối với tư cách ứng dụng khách nền tảng. Kiểm tra bổ sung các cờ xác thực thư viện cũng bị vượt qua trước khi Apple thay đổi dịch vụ để yêu cầu quyền ủy quyền riêng tư của hãng trong macOS 15.<sup>[[6]](#references)</sup>
 
-### Quy trình Audit Offensive
+### <span class="translation-source-anchor" id="offensive-audit-workflow"></span>Quy trình kiểm tra bảo mật tấn công
 
-1. Reverse `listener:shouldAcceptNewConnection:` (hoặc XPC handler cấp thấp tương đương) và xác định các quyết định chỉ dựa trên `isPlatformBinary`, `kSecCodeInfoFlags`, `CS_PLATFORM_BINARY`, `CS_REQUIRE_LV` hoặc `CS_FORCED_LV`.
-2. Liệt kê các client được Apple ký có thể giao tiếp qua protocol, sau đó kiểm tra Hardened Runtime và entitlements. Chữ ký platform tự nó không chứng minh rằng DYLD injection bị chặn.
-3. Kiểm tra ứng viên trên **bản dựng macOS mục tiêu**. Nếu constructor dylib được tải, hãy tạo kết nối tới service từ constructor đó để audit token thuộc về process platform được chấp nhận.
-4. Kiểm tra lại mọi bản vá của vendor: thêm một mutable process-status flag khác vào cùng quyết định authorization có thể không loại bỏ được confused-deputy primitive.
+1. Đảo ngược `listener:shouldAcceptNewConnection:` (hoặc trình xử lý XPC cấp thấp tương đương) và xác định các quyết định chỉ dựa trên `isPlatformBinary`, `kSecCodeInfoFlags`, `CS_PLATFORM_BINARY`, `CS_REQUIRE_LV` hoặc `CS_FORCED_LV`.
+2. Liệt kê các ứng dụng khách có chữ ký Apple có thể giao tiếp bằng giao thức, sau đó kiểm tra Hardened Runtime và các quyền. Chữ ký nền tảng tự nó không chứng minh rằng việc chèn DYLD bị chặn.
+3. Kiểm tra ứng viên trên **bản dựng macOS mục tiêu**. Nếu dylib hàm khởi tạo được tải, hãy tạo kết nối dịch vụ ngay trong hàm khởi tạo đó để mã thông báo kiểm tra thuộc về tiến trình nền tảng được chấp nhận.
+4. Kiểm tra lại mọi bản vá của nhà cung cấp: việc thêm một cờ trạng thái tiến trình có thể thay đổi khác vào cùng quyết định ủy quyền có thể không loại bỏ được lỗ hổng confused-deputy.
 
 ```bash
 # Static triage of the intended client
@@ -249,17 +249,17 @@ DYLD_PRINT_LIBRARIES=1 DYLD_INSERT_LIBRARIES=/tmp/inject.dylib /bin/ls
 ```
 
 > [!NOTE]
-> Hành vi của DYLD, chính sách AMFI và các bước kiểm tra phía dịch vụ thay đổi giữa các bản phát hành macOS. Việc thất bại trên máy đã cài đầy đủ bản vá không chứng minh rằng cùng chuỗi khai thác cũng thất bại trên bản phát hành dễ bị tấn công.
+> Hành vi DYLD, chính sách AMFI và các kiểm tra phía dịch vụ thay đổi giữa các phiên bản macOS. Việc tấn công thất bại trên máy chủ đã được vá đầy đủ không chứng minh rằng cùng chuỗi khai thác cũng thất bại trên phiên bản dễ bị tấn công.
 
 ---
 
-## Security-Scoped Bookmark Forgery (CVE-2025-31191)
+## <span class="translation-source-anchor" id="security-scoped-bookmark-forgery-cve-2025-31191"></span>Giả mạo dấu trang có phạm vi bảo mật (CVE-2025-31191)
 
-Bookmark có phạm vi bảo mật lưu lại lựa chọn tệp của người dùng qua các lần khởi chạy. Sandbox extension gắn với lần khởi động, vì vậy `ScopedBookmarkAgent` xác thực extension này và tạo bookmark dài hạn được xác thực bằng HMAC; khi ứng dụng xuất trình bookmark đó sau này, agent xác thực nó và cấp sandbox extension mới. Bí mật ký được lưu trong login keychain và một khóa riêng cho từng ứng dụng được tạo dựa trên bundle identifier.<sup>[[7]](#references)</sup>
+Dấu trang có phạm vi bảo mật lưu lại lựa chọn tệp của người dùng qua các lần khởi chạy. Tiện ích mở rộng sandbox gắn với lần khởi động, vì vậy `ScopedBookmarkAgent` xác thực tiện ích này rồi tạo dấu trang dài hạn được xác thực bằng HMAC; khi ứng dụng xuất trình dấu trang đó sau này, agent xác thực nó và cấp một tiện ích mở rộng sandbox mới. Khóa bí mật dùng để ký được lưu trong chuỗi khóa đăng nhập và khóa riêng cho từng ứng dụng được suy ra từ mã định danh gói.<sup>[[7]](#references)</sup>
 
-Trên các hệ thống bị ảnh hưởng, ACL của keychain ngăn tiến trình không đáng tin **đọc** bí mật `com.apple.scopedbookmarksagent.xpc`, nhưng không ngăn việc xóa mục này. Ứng dụng bị xâm nhập trong sandbox có thể thay mục đó bằng một bí mật đã biết và ACL do kẻ tấn công kiểm soát, suy ra khóa HMAC riêng cho ứng dụng, giả mạo các mục trong bookmark plist có thể ghi của container, rồi yêu cầu `ScopedBookmarkAgent` đổi chúng thành các extension cấp quyền truy cập tệp. Điều này biến mọi ứng dụng trong sandbox sử dụng bookmark có phạm vi bảo mật thành một nguy cơ sandbox escape cho phép truy cập tệp tùy ý mà không cần thêm lần tương tác nào với trình chọn tệp. Apple đã khắc phục sự cố trong các bản cập nhật bảo mật ngày 31 tháng 3 năm 2025.<sup>[[7]](#references)</sup>
+Trên các hệ thống bị ảnh hưởng, ACL của chuỗi khóa ngăn tiến trình không đáng tin **đọc** bí mật `com.apple.scopedbookmarksagent.xpc` nhưng không ngăn được việc xóa. Ứng dụng bị xâm nhập trong sandbox có thể thay thế mục đó bằng một bí mật đã biết cùng ACL do kẻ tấn công kiểm soát, suy ra khóa HMAC dành riêng cho ứng dụng, giả mạo các mục trong tệp plist dấu trang của vùng chứa có thể ghi, rồi yêu cầu `ScopedBookmarkAgent` đổi chúng lấy các tiện ích mở rộng cấp quyền truy cập tệp. Điều này biến bất kỳ ứng dụng nào trong sandbox sử dụng dấu trang có phạm vi bảo mật thành một nguy cơ thoát sandbox để truy cập tệp tùy ý mà không cần thêm thao tác chọn tệp nào. Apple đã khắc phục sự cố trong các bản cập nhật bảo mật ngày 31 tháng 3 năm 2025.<sup>[[7]](#references)</sup>
 
-### Phân loại và Chuỗi tấn công
+### <span class="translation-source-anchor" id="triage-and-attack-chain"></span>Phân loại và chuỗi tấn công
 
 ```bash
 APP=/Applications/Target.app
@@ -278,37 +278,39 @@ find "$HOME/Library/Containers" -type f \
 security find-generic-password -s com.apple.scopedbookmarksagent.xpc
 ```
 
-Trình tự khai thác trên một host dễ bị tấn công là:
+Trình tự khai thác trên máy chủ dễ bị tấn công là:
 
-1. Có được khả năng thực thi mã bên trong một app bị sandbox có sử dụng persistent scoped bookmarks.
-2. Thay signing item trong keychain của agent bằng một secret đã biết và ACL rộng quyền.
-3. Tính `HMAC-SHA256(key=known_secret, data=bundle_id)` và giả mạo một bookmark trỏ đến đường dẫn hữu ích trong bookmark store có quyền ghi của app.
-4. Kích hoạt luồng xử lý bookmark thông thường của ứng dụng để `ScopedBookmarkAgent` trả về một sandbox extension.
-5. Dùng quyền truy cập file mới để ghi đè một mục tiêu thực thi hoặc dữ liệu ngoài sandbox có sẵn cho người dùng đó.
+1. Thực thi mã bên trong một ứng dụng trong sandbox có sử dụng dấu trang phạm vi bảo mật lâu dài.
+2. Thay thế mục ký trong chuỗi khóa của tác tử bằng một bí mật đã biết và ACL cho phép rộng rãi.
+3. Tính `HMAC-SHA256(key=known_secret, data=bundle_id)` và tạo giả dấu trang cho một đường dẫn hữu ích trong kho dấu trang có thể ghi của ứng dụng.
+4. Kích hoạt quy trình phân giải dấu trang thông thường của ứng dụng để `ScopedBookmarkAgent` trả về tiện ích mở rộng sandbox.
+5. Dùng quyền truy cập tệp mới để ghi đè một mục tiêu thực thi hoặc dữ liệu nằm ngoài sandbox mà người dùng đó có thể truy cập.
 
-Đây là **kỹ thuật dành cho phiên bản đã được vá**: hãy dùng nó để hiểu ranh giới tin cậy và đánh giá các hệ thống chưa được vá, không nên mặc định rằng nó áp dụng cho các bản phát hành hiện tại. Khi kiểm thử hiện nay, hãy tập trung vào việc phân tích bookmark, liên kết danh tính, vòng đời của keychain item và hành vi confused-deputy quanh agent.
+Đây là **kỹ thuật dành cho phiên bản đã được vá**: hãy dùng nó để hiểu ranh giới tin cậy và đánh giá các hệ thống chưa được vá, chứ không nên xem đây là giả định về các bản phát hành hiện tại. Khi kiểm thử hiện nay, hãy tập trung vào việc phân tích dấu trang, liên kết danh tính, vòng đời của mục trong chuỗi khóa và hành vi bị lợi dụng làm trung gian của tác tử.
 
 ---
 
-## Private Apple Entitlements
+## <span class="translation-source-anchor" id="private-apple-entitlements"></span>Các quyền được Apple cấp riêng tư
 
-### Chúng là gì
+### <span class="translation-source-anchor" id="what-they-are"></span>Chúng là gì
 
-Các entitlement có tiền tố `com.apple.private.*` cung cấp quyền truy cập vào **API nội bộ của Apple**, không được tài liệu hóa hoặc cung cấp cho nhà phát triển bên thứ ba. Binary của bên thứ ba có private entitlement thông qua enterprise cert, MDM hoặc hình thức phân phối ngoài App Store.
+Các quyền có tiền tố `com.apple.private.*` xác định những khả năng riêng tư. **Đừng cho rằng việc ký ứng dụng theo hình thức doanh nghiệp, dùng MDM hoặc phân phối ngoài App Store sẽ cấp quyền sử dụng chúng.** Trên macOS, các quyền bị hạn chế cần được cho phép trong hồ sơ cấp phép; một số quyền công khai của App Sandbox và Hardened Runtime không bị hạn chế. Một khóa được `codesign` in ra là một tuyên bố, không phải bằng chứng rằng hồ sơ cấp phép cho phép khóa đó hoặc thao tác được bảo vệ sẽ thành công.<sup>[[8]](#references)</sup>
 
-### Private Entitlement nguy hiểm
+Xem [danh mục quyền nguy hiểm](macos-dangerous-entitlements.md) để biết các điều kiện tiên quyết cho từng khả năng và sự khác biệt giữa quyền của phía trình gỡ lỗi với quyền của phía mục tiêu.
 
-| Entitlement | Khả năng |
+### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>Các quyền riêng tư nguy hiểm
+
+| Quyền được cấp | Chức năng |
 |---|---|
 | `com.apple.private.tcc.manager` | Đọc/ghi toàn bộ cơ sở dữ liệu TCC |
 | `com.apple.private.tcc.allow` | Truy cập các dịch vụ TCC cụ thể |
-| `com.apple.private.security.no-sandbox` | Chạy không bị sandbox |
-| `com.apple.private.iokit` | Truy cập trực tiếp driver IOKit |
-| `com.apple.private.kernel.\*` | Truy cập giao diện kernel |
-| `com.apple.private.xpc.launchd.job-label` | Đăng ký/quản lý các launchd job |
+| `com.apple.private.security.no-sandbox` | Chạy mà không có sandbox |
+| `com.apple.private.iokit` | Truy cập trực tiếp trình điều khiển IOKit |
+| `com.apple.private.kernel.\*` | Truy cập giao diện nhân hệ điều hành |
+| `com.apple.private.xpc.launchd.job-label` | Đăng ký/quản lý tác vụ launchd |
 | `com.apple.rootless.install` | Ghi vào các đường dẫn được SIP bảo vệ |
 
-### Khám phá
+### <span class="translation-source-anchor" id="discovery-3"></span>Phát hiện
 
 ```bash
 # Find third-party binaries with private entitlements
@@ -329,13 +331,13 @@ ORDER BY privileged DESC;"
 
 ---
 
-## Các profile sandbox tùy chỉnh (SBPL)
+## <span class="translation-source-anchor" id="custom-sandbox-profiles-sbpl"></span>Hồ sơ Sandbox tùy chỉnh (SBPL)
 
-### Chúng là gì
+### <span class="translation-source-anchor" id="what-they-are-1"></span>Chúng là gì
 
-Các binary có thể đi kèm **profile sandbox tùy chỉnh** được viết bằng SBPL (Seatbelt Profile Language). Các profile này có thể hạn chế hơn HOẶC **ít hạn chế hơn** App Sandbox mặc định.
+Các tệp nhị phân có thể được phân phối cùng **các hồ sơ sandbox tùy chỉnh** viết bằng SBPL (Ngôn ngữ hồ sơ Seatbelt). Các hồ sơ này có thể hạn chế hơn HOẶC **ít hạn chế hơn** so với App Sandbox mặc định.
 
-### Kiểm tra các profile tùy chỉnh
+### <span class="translation-source-anchor" id="auditing-custom-profiles"></span>Kiểm tra hồ sơ tùy chỉnh
 
 ```bash
 # Find custom sandbox profiles
@@ -355,13 +357,13 @@ cat /path/to/custom.sb | grep "(allow" | sort -u
 
 ---
 
-## Đường dẫn thư viện có thể ghi
+## <span class="translation-source-anchor" id="writable-library-paths"></span>Các đường dẫn thư viện có quyền ghi
 
-### Chúng là gì
+### <span class="translation-source-anchor" id="what-they-are-2"></span>Chúng là gì
 
-Khi một binary tải thư viện động từ đường dẫn mà người dùng hiện tại có thể **ghi vào**, thư viện đó có thể bị thay thế bằng mã độc.
+Khi một tệp nhị phân tải thư viện động từ một đường dẫn mà người dùng hiện tại có thể **ghi vào**, thư viện đó có thể bị thay thế bằng mã độc.
 
-### Phát hiện
+### <span class="translation-source-anchor" id="discovery-4"></span>Phát hiện
 
 ```bash
 # Using the scanner — find privileged binaries loading from writable paths
@@ -380,7 +382,7 @@ otool -L /path/to/binary | awk '{print $1}' | while read lib; do
 done
 ```
 
-### Tấn công: Thay thế Dylib
+### <span class="translation-source-anchor" id="attack-dylib-replacement"></span>Tấn công: Thay thế dylib
 
 ```bash
 # 1. Find the writable library
@@ -408,13 +410,16 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Apple Developer — Hướng dẫn Code Signing](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
-- [2] [Apple Developer — App Sandbox](https://developer.apple.com/library/archive/documentation/Security/Conceptual/AppSandboxDesignGuide/AboutAppSandbox/AboutAppSandbox.html)
-- [3] [Apple Developer — Entitlements](https://developer.apple.com/documentation/bundleresources/entitlements)
+- [1] [Apple Developer — Hướng dẫn ký mã](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
+- [2] [Apple Developer — Hộp cát ứng dụng](https://developer.apple.com/library/archive/documentation/Security/Conceptual/AppSandboxDesignGuide/AboutAppSandbox/AboutAppSandbox.html)
+- [3] [Apple Developer — Quyền hạn](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [4] [XNU — `bsd/sys/codesign.h` (các thao tác `CS_OPS_*` và `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
-- [5] [XNU — `bsd/kern/kern_proc.c` (trình xử lý `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
-- [6] [Kỷ nguyên mới của macOS Sandbox Escape: Khám phá bề mặt tấn công bị bỏ qua và tìm ra hơn 10 lỗ hổng mới](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [Phân tích CVE-2025-31191: macOS sandbox escape dựa trên security-scoped bookmarks](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [5] [XNU — `bsd/kern/kern_proc.c` (bộ xử lý `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
+- [6] [Kỷ nguyên mới của các vụ thoát khỏi sandbox macOS: Tìm hiểu sâu về một bề mặt tấn công bị bỏ qua và phát hiện hơn 10 lỗ hổng mới](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
+- [7] [Phân tích CVE-2025-31191: Vụ thoát sandbox macOS dựa trên dấu trang có phạm vi bảo mật](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125: Bên trong quy trình ký mã: Hồ sơ cấp phép](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
