@@ -294,7 +294,9 @@ This is a **patched-version technique**: use it to understand the trust boundary
 
 ### What They Are
 
-Entitlements prefixed with `com.apple.private.*` provide access to **Apple-internal APIs** not documented or available to third-party developers. Third-party binaries with private entitlements obtained them through enterprise cert, MDM, or non-App-Store distribution.
+Entitlements prefixed with `com.apple.private.*` identify private capabilities. **Do not infer that enterprise signing, MDM or non-App-Store distribution authorizes them.** On macOS, restricted entitlements require authorization in a provisioning profile; some public App Sandbox and Hardened Runtime entitlements are unrestricted. A key printed by `codesign` is a claim, not evidence that provisioning authorizes it or that a protected operation will succeed.<sup>[[8]](#references)</sup>
+
+See the [dangerous-entitlement catalog](macos-dangerous-entitlements.md) for capability-specific prerequisites and the distinction between debugger-side and target-side entitlements.
 
 ### Dangerous Private Entitlements
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## References
 
 - [1] [Apple Developer — Code Signing Guide](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -417,4 +421,5 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [5] [XNU — `bsd/kern/kern_proc.c` (`csops` / `CS_OPS_CLEAR_LV` handler)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [A New Era of macOS Sandbox Escapes: Diving into an Overlooked Attack Surface and Uncovering 10+ New Vulnerabilities](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [7] [Analyzing CVE-2025-31191: A macOS security-scoped bookmarks-based sandbox escape](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125: Inside Code Signing: Provisioning Profiles](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
