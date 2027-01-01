@@ -292,9 +292,11 @@ Hii ni **mbinu ya toleo lililowekwa viraka**: itumie kuelewa mpaka wa uaminifu n
 
 ## <span class="translation-source-anchor" id="private-apple-entitlements"></span>Entitlements za Apple za Faragha
 
-### <span class="translation-source-anchor" id="what-they-are"></span>Ni Nini
+### <span class="translation-source-anchor" id="what-they-are"></span>Wanavyokuwa
 
-Entitlements zinazoanza na `com.apple.private.*` hutoa ufikiaji wa **API za ndani za Apple** ambazo hazijaandikwa kwenye nyaraka wala hazipatikani kwa wasanidi programu wengine. Baina za wahusika wengine zilizo na entitlements za faragha zilizipata kupitia cheti cha biashara, MDM, au usambazaji usio wa App Store.
+Entitlements zinazoanza na `com.apple.private.*` hutambulisha uwezo wa faragha. **Usihitimishe kwamba kusaini kwa ajili ya biashara, MDM au usambazaji nje ya App Store kunaruhusu matumizi yake.** Kwenye macOS, entitlements zilizozuiwa zinahitaji idhini katika wasifu wa utoaji; baadhi ya entitlements za umma za App Sandbox na Hardened Runtime hazina vizuizi. Ufunguo unaochapishwa na `codesign` ni dai, si ushahidi kwamba wasifu wa utoaji umeidhinisha matumizi yake au kwamba operesheni iliyolindwa itafaulu.<sup>[[8]](#references)</sup>
+
+Tazama [katalogi ya entitlements hatari](macos-dangerous-entitlements.md) kwa masharti ya awali mahususi kwa kila uwezo na tofauti kati ya entitlements za upande wa kitatuzi na zile za upande wa lengwa.
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>Entitlements Hatari za Faragha
 
@@ -331,7 +333,7 @@ ORDER BY privileged DESC;"
 
 ## <span class="translation-source-anchor" id="custom-sandbox-profiles-sbpl"></span>Wasifu Maalum wa Sandbox (SBPL)
 
-### <span class="translation-source-anchor" id="what-they-are-1"></span>Ni Nini
+### <span class="translation-source-anchor" id="what-they-are-1"></span>Wanavyokuwa
 
 Baina zinaweza kusambazwa zikiwa na **wasifu maalum wa sandbox** ulioandikwa kwa SBPL (Lugha ya Wasifu wa Seatbelt). Wasifu huu unaweza kuwa na vizuizi vingi ZAIDI au **ruhusa nyingi zaidi** kuliko Sandbox ya Programu chaguomsingi.
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Apple Developer — Mwongozo wa Kutia Sahihi Msimbo](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h` (operesheni za `CS_OPS_*` na `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (kishughulikiaji cha `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [Enzi Mpya ya Kutoroka kwenye Sanduku la Mchanga la macOS: Kuchunguza Eneo la Mashambulizi Lililopuuzwa na Kugundua Athari Zaidi ya 10](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [Kuchanganua CVE-2025-31191: Kutoroka kwenye sanduku la mchanga la macOS kwa kutumia vialamisho vya upeo wa usalama](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [Uchambuzi wa CVE-2025-31191: Kukwepa sandbox ya macOS kwa kutumia alamisho zenye upeo wa usalama](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125: Ndani ya Uwekaji Saini wa Msimbo: Wasifu wa Utoaji](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
