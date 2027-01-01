@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Per le immagini acquisite della memoria di sistema o i piccoli dump di arresto anomalo, usa l’[indice multipiattaforma per l’analisi della memoria](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Questa pagina raccoglie in un unico posto l’acquisizione su macOS e l’ispezione di processi e heap.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Artefatti della memoria
 
 ### <span class="translation-source-anchor" id="swap-files"></span>File di swap

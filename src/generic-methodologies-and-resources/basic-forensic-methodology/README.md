@@ -10,6 +10,7 @@ Usa la sezione **Digital Forensics** nella navigazione del libro oppure scegli u
 | --- | --- |
 | Dispositivo o immagine disco da acquisire | [Acquisizione e verifica delle immagini](image-acquisition-and-mount.md#acquisition) |
 | Immagine da montare per l’esame | [Montaggio delle immagini e gestione di file system non affidabili](image-acquisition-and-mount.md#mount) |
+| Acquisizione della memoria del sistema live | [Punti di ingresso per l'acquisizione della memoria per piattaforma](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Immagine della memoria | [Analisi dei dump di memoria e Volatility](memory-dump-analysis/README.md#volatility) |
 | Piccolo dump di arresto anomalo | [Esame dei report di arresto anomalo in formato minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Acquisizione di rete | [Esame dei file PCAP ed estrazione di informazioni](pcap-inspection/README.md#extract-information) |

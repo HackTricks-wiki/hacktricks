@@ -77,6 +77,8 @@ LiME supporta 3 **formati**:
 
 LiME può anche essere usato per **inviare il dump tramite rete** invece di salvarlo sul sistema, usando qualcosa come: `path=tcp:4444`
 
+Per analizzare l’immagine acquisita della memoria di sistema, continua con [Simboli e profili del sistema operativo in Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Acquisizione dell'immagine del disco
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Arresto del sistema

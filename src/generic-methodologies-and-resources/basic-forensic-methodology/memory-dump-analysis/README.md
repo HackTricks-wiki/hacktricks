@@ -2,9 +2,19 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="start"></span>Inizio
+## <span class="translation-source-anchor" id="choose-by-evidence-or-task"></span>Scegli in base alle prove o all’attività
 
-Inizia a **cercare** **malware** nel pcap. Usa gli **strumenti** menzionati in [**Analisi dei malware**](../malware-analysis.md).
+Scegli un percorso di analisi per le prove già disponibili oppure segui i link di acquisizione specifici per piattaforma. I prerequisiti e le limitazioni della raccolta sono indicati in ciascun flusso di lavoro.
+
+| Evidenza o attività | Inizia qui |
+| --- | --- |
+| Immagine della memoria di sistema acquisita | [Panoramica di Volatility](#volatility) e [simboli e profili del sistema operativo](volatility-cheatsheet.md#os-profiles) |
+| Piccolo dump di arresto anomalo | [Esame dei report di arresto anomalo in formato minidump](#mini-dump-crash-report) |
+| Acquisire la memoria da un sistema Linux in esecuzione | [Acquisizione con LiME, header del kernel corrispondenti e formati di output](../linux-forensics.md#memory-dump) |
+| Acquisire la memoria fisica di Android | [Acquisizione con LiME e prerequisiti del dispositivo e del kernel](../android-forensics.md#memory) |
+| Acquisire la memoria fisica da un Mac Intel legacy supportato | [Flusso di lavoro di osxpmem e limitazioni delle versioni moderne di macOS](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#dumping-memory-with-osxpmem) |
+| Acquisire il core di un processo macOS | [Dump dei processi con LLDB e prerequisiti per il collegamento](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#live-process-dumping-with-lldb) |
+| Acquisire o esaminare uno snapshot dell'heap/VM di macOS | [Acquisizione di `.memgraph`, ispezione offline e triage differenziale](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#heap--vm-snapshots-with-memgraph) |
 
 ## [Volatility](volatility-cheatsheet.md)
 
@@ -31,6 +41,10 @@ Puoi anche esaminare l'eccezione e visualizzare il disassemblato del modulo.<sup
 In ogni caso, Visual Studio non è lo strumento migliore per analizzare a fondo il dump.
 
 Dovresti **aprirlo** con **IDA** o **Radare** per esaminarlo **in profondità**.
+
+## <span class="translation-source-anchor" id="related-pcap-evidence"></span>Prove PCAP correlate
+
+Inizia a **cercare** **malware** nel pcap. Usa gli **strumenti** menzionati in [**Analisi dei malware**](../malware-analysis.md).
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 

@@ -63,6 +63,8 @@ nc localhost 4444 > ram.lime
 
 In alternativa, LiME può scrivere nella memoria del dispositivo con `path=/sdcard/ram.lime`, ma questo modifica la memoria del dispositivo e richiede spazio libero sufficiente. Registra questo effetto collaterale e calcola l'hash dell'immagine acquisita.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
+Per l’analisi delle immagini di memoria del libro e i punti di ingresso ai dump di arresto anomalo, consulta [Analisi dei dump di memoria](memory-dump-analysis/README.md#choose-by-evidence-or-task).
+
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
 - [1] [NIST SP 800-101 Rev. 1 - Linee guida per l'analisi forense dei dispositivi mobili](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
