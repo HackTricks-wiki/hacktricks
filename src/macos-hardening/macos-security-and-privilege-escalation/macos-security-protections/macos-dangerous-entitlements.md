@@ -5,7 +5,9 @@
 Entitlements deklarują możliwości i wyjątki bezpieczeństwa przyznawane przez system operacyjny podpisanemu kodowi. Poniższe wpisy skupiają się na tych, które są szczególnie przydatne podczas analizy ofensywnej.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> Pamiętaj, że entitlements zaczynające się od **`com.apple`** nie są dostępne dla podmiotów zewnętrznych — może je przyznawać tylko Apple... A właściwie, jeśli używasz certyfikatu korporacyjnego, możesz utworzyć własne entitlements zaczynające się od **`com.apple`** i w ten sposób ominąć zabezpieczenia.
+> **`com.apple.*` nie jest przestrzenią nazw zarezerwowaną wyłącznie dla Apple.** W systemie macOS uprawnienia App Sandbox i Hardened Runtime dostępne publicznie, w tym `com.apple.security.get-task-allow`, można zadeklarować bez profilu provisioningowego. Ograniczone uprawnienia muszą być autoryzowane przez listę dozwolonych uprawnień w profilu. Podpis korporacyjny sam w sobie nie autoryzuje dowolnych ograniczonych uprawnień. Rozróżniaj uprawnienia zadeklarowane w podpisie od tych autoryzowanych przez provisioning.<sup>[[15]](#references)</sup>
+
+Informacje o inspekcji profili znajdziesz w sekcji [Profile provisioningowe AMFI](macos-amfi-applemobilefileintegrity.md#provisioning-profiles).
 
 ## <span class="translation-source-anchor" id="high"></span>Wysoki
 
@@ -23,11 +25,15 @@ Ten entitlement pozwala procesowi uzyskać **port zadania dowolnego** procesu, z
 
 ### `com.apple.security.get-task-allow`
 
-Ten entitlement pozwala innym procesom z entitlementem **`com.apple.security.cs.debugger`** uzyskać port zadania procesu uruchomionego przez plik binarny z tym entitlementem oraz **wstrzyknąć do niego kod**. Więcej informacji znajdziesz [**tutaj**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+To **zgoda na debugowanie po stronie procesu docelowego**. Umożliwia autoryzowanemu debuggerowi uzyskanie portu zadania procesu, nawet gdy Hardened Runtime w innych okolicznościach blokowałby dołączenie. Pomyślne dołączenie umożliwia dostęp do pamięci i wstrzykiwanie kodu w kontekście bezpieczeństwa procesu docelowego. Autoryzacja wywołującego i ograniczenia piaskownicy nadal mają znaczenie; to uprawnienie nie daje bezwarunkowego dostępu każdemu procesowi.<sup>[[16]](#references)</sup>
+
+Zobacz [wykrywanie procesów z włączonym debugowaniem i wstrzykiwanie przez port zadania](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow) oraz [IPC Mach](../macos-proces-abuse/macos-ipc-inter-process-communication/).
 
 ### `com.apple.security.cs.debugger`
 
-Aplikacje z entitlementem narzędzia debugującego mogą wywołać `task_for_pid()`, aby uzyskać prawidłowy port zadania dla niepodpisanych aplikacji i aplikacji innych firm, w których entitlement `Get Task Allow` ma wartość `true`. Jednak nawet z entitlementem narzędzia debugującego debugger **nie może uzyskać portów zadań** procesów, które **nie mają entitlementu `Get Task Allow`**, a zatem są chronione przez ochronę integralności systemu (SIP). Więcej informacji znajdziesz [**tutaj**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
+To **uprawnienie po stronie debuggera**, a nie pozwolenie na debugowanie dowolnego procesu. Umożliwia użycie `task_for_pid()` w przypadku kwalifikujących się procesów docelowych, takich jak niepodpisany kod i aplikacje innych firm z uprawnieniem `get-task-allow`. Apple dokumentuje monit o autoryzację Developer Tools dla debuggerów innych niż root oraz 10-godzinną sesję autoryzacji.<sup>[[3]](#references)</sup>
+
+Badania wykazują również możliwość dołączenia do celów bez Hardened Runtime oraz dołączania bez monitu do celów z uprawnieniem `get-task-allow` w testowanej konfiguracji. **Brak `get-task-allow` nie oznacza ochrony przez SIP**: przy diagnozowaniu problemu rozróżniaj Hardened Runtime, SIP i autoryzację debuggera.<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ Innymi słowy, **każdy plik binarny z tym uprawnieniem jest celem wstrzykiwania
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-To uprawnienie pozwala **używać zmiennych środowiskowych DYLD** , które można wykorzystać do wstrzykiwania bibliotek i kodu. Więcej informacji znajdziesz [**tutaj**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+Ten wyjątek Hardened Runtime umożliwia `dyld` odczytywanie zmiennych środowiskowych `DYLD_*`. Nie **wyłącza walidacji bibliotek**: wstrzyknięcie biblioteki bez oczekiwanej tożsamości podpisu wymaga również wyłączenia walidacji bibliotek. Należy rozpatrywać go łącznie z `com.apple.security.cs.disable-library-validation`, a nie jako samodzielny mechanizm wstrzykiwania dowolnych bibliotek.<sup>[[5]](#references)</sup>
+
+Zobacz [proces wstrzykiwania z użyciem połączonych uprawnień](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) oraz [ograniczenia wstrzykiwania DYLD](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries).
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` lub `com.apple.rootless.storage`.`TCC`
 
@@ -180,7 +188,7 @@ To uprawnienie pozwala **zastępować lub modyfikować kod C**, używać od dawn
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-To uprawnienie pozwala **modyfikować na dysku sekcje własnych plików wykonywalnych** , aby wymusić zakończenie działania. Więcej informacji znajdziesz [**tutaj**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection).<sup>[[12]](#references)</sup>
+To uprawnienie wyłącza zabezpieczenia podpisywania kodu dla pamięci wykonywalnej, umożliwiając modyfikowanie plików wykonywalnych aplikacji na dysku **bez zwykłego wymuszonego zamknięcia**. Obejmuje również `allow-unsigned-executable-memory`, ale **nie wyłącza weryfikacji bibliotek**. Modyfikowanie kodu wykonywalnego i ładowanie obcej biblioteki dylib traktuj jako osobne kontrole.<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > Uprawnienie wyłączające ochronę pamięci wykonywalnej jest skrajnym uprawnieniem, które usuwa podstawowe zabezpieczenie aplikacji i umożliwia atakującemu niezauważone przepisanie jej kodu wykonywalnego. Jeśli to możliwe, wybieraj uprawnienia o węższym zakresie.
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**Uprawnienia DriverKit** pozwalają binarnym sterownikom działającym w przestrzeni użytkownika komunikować się bezpośrednio z jądrem za pośrednictwem interfejsów IOKit. Pliki binarne DriverKit zarządzają sprzętem: urządzeniami USB, Thunderbolt, PCIe i HID, a także sprzętem audio i sieciowym.
+To uprawnienie zatwierdzone przez Apple pozwala rozszerzeniu **działać jako sterownik w przestrzeni użytkownika**; nie daje ono ogólnego dostępu do jądra ani sprzętu.<sup>[[17]](#references)</sup>
 
-Przejęcie pliku binarnego DriverKit umożliwia:
-- **Atakowanie powierzchni jądra** za pomocą nieprawidłowych wywołań `IOConnectCallMethod`
-- **Podszywanie się pod urządzenia USB** (emulowanie klawiatury w celu wstrzykiwania zdarzeń HID)
-- **Ataki DMA** za pośrednictwem interfejsów PCIe/Thunderbolt
+Przed wyciągnięciem wniosków o dostępie do konkretnego sprzętu sprawdź odrębne uprawnienia dotyczące transportu USB i PCI oraz słowniki dopasowywania urządzeń.<sup>[[18]](#references)[[19]](#references)</sup>
+
+Analizując powierzchnię ataku, odróżniaj **sterownik** od jego **aplikacji klienckiej**. `com.apple.developer.driverkit.userclient-access` wymienia sterowniki, z którymi klient może się łączyć. Sterownik z uprawnieniem `com.apple.developer.driverkit.allow-any-userclient-access` pozwala dowolnej aplikacji łączyć się z nim jako klient użytkownika. Sama możliwość dotarcia do funkcji nie oznacza jej wykorzystania: sprawdź dostępne selektory oraz walidację liczby wartości skalarnych, rozmiarów struktur i wywołań zwrotnych w implementacji klienta użytkownika sterownika. `IOConnectCallMethod` może dotrzeć do sterownika DriverKit działającego w przestrzeni użytkownika, więc jego obecność nie dowodzi, że wywołanie kierowane jest do kodu jądra.<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ Szczegółowe informacje o wykorzystaniu IOKit/DriverKit:
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
@@ -314,5 +323,10 @@ Szczegółowe informacje o wykorzystaniu IOKit/DriverKit:
 - [12] [Apple Developer — uprawnienie do wyłączania ochrony pamięci wykonywalnej](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Developer — Uprawnienia](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Archiwum Apple Developer — Przewodnik programowania usług autoryzacji](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125: Wewnątrz podpisywania kodu: profile aprowizacyjne](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — Zezwalać na get-task-allow czy nie: analiza zabezpieczeń systemu macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — uprawnienie DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — uprawnienie transportu USB DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — uprawnienie transportu PCI DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — komunikacja między rozszerzeniem DriverKit a aplikacją kliencką](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}

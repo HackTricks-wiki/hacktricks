@@ -294,7 +294,9 @@ To **technika dla załatanej wersji**: wykorzystaj ją do zrozumienia granicy za
 
 ### <span class="translation-source-anchor" id="what-they-are"></span>Czym są
 
-Uprawnienia z prefiksem `com.apple.private.*` zapewniają dostęp do **wewnętrznych interfejsów API Apple** , które nie są udokumentowane ani dostępne dla zewnętrznych deweloperów. Zewnętrzne pliki binarne uzyskały prywatne uprawnienia za pośrednictwem certyfikatu firmowego, MDM lub dystrybucji poza App Store.
+Uprawnienia zaczynające się od `com.apple.private.*` wskazują na prywatne możliwości. **Nie zakładaj, że podpisywanie korporacyjne, MDM ani dystrybucja poza App Store uprawniają do ich używania.** W systemie macOS ograniczone uprawnienia wymagają autoryzacji w profilu aprowizacyjnym; niektóre publiczne uprawnienia App Sandbox i Hardened Runtime nie podlegają ograniczeniom. Klucz wyświetlony przez `codesign` jest deklaracją, a nie dowodem, że profil aprowizacyjny go autoryzuje ani że chroniona operacja zakończy się powodzeniem.<sup>[[8]](#references)</sup>
+
+Zobacz [katalog niebezpiecznych uprawnień](macos-dangerous-entitlements.md), aby poznać wymagania wstępne dotyczące poszczególnych możliwości oraz różnicę między uprawnieniami po stronie debugera i celu.
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>Niebezpieczne prywatne uprawnienia
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Apple Developer — przewodnik po podpisywaniu kodu](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h` (operacje `CS_OPS_*` i `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (obsługa `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [Nowa era omijania piaskownicy macOS: analiza pomijanego obszaru ataku i odkrycie ponad 10 nowych luk w zabezpieczeniach](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [Analiza CVE-2025-31191: omijanie piaskownicy macOS za pomocą zakładek z zakresem dostępu](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [Analiza CVE-2025-31191: Ucieczka z piaskownicy systemu macOS z wykorzystaniem zakładek objętych zakresem bezpieczeństwa](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125: Wewnątrz podpisywania kodu: profile aprowizacyjne](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
