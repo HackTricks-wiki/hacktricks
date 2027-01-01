@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Para imagens adquiridas da memória do sistema ou pequenos despejos de memória, use o [índice de análise de memória multiplataforma](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Esta página reúne a aquisição no macOS e a inspeção de processos e heap.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Artefatos de memória
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Arquivos de swap

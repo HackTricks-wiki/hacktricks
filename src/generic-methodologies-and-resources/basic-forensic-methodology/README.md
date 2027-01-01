@@ -10,6 +10,7 @@ Use a seção **Forense Digital** na navegação do livro ou escolha um ponto de
 | --- | --- |
 | Dispositivo ou imagem de disco para aquisição | [Aquisição e verificação de imagens](image-acquisition-and-mount.md#acquisition) |
 | Imagem para montar para exame | [Montagem de imagens e tratamento de sistemas de arquivos hostis](image-acquisition-and-mount.md#mount) |
+| Memória do sistema em execução a ser adquirida | [Pontos de entrada para aquisição de memória por plataforma](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Imagem de memória | [Análise de despejos de memória e Volatility](memory-dump-analysis/README.md#volatility) |
 | Pequeno despejo de falha | [Inspeção de relatórios de falha Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Captura de rede | [Inspeção de PCAP e extração de informações](pcap-inspection/README.md#extract-information) |

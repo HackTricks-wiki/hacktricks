@@ -77,6 +77,8 @@ O LiME é compatível com 3 **formatos**:
 
 O LiME também pode ser usado para **enviar o despejo pela rede** , em vez de armazená-lo no sistema, usando algo como: `path=tcp:4444`
 
+Para analisar a imagem de memória do sistema adquirida, continue com [símbolos e perfis de sistema operacional do Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Criação de imagem de disco
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Desligamento
