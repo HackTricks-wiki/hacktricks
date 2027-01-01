@@ -77,6 +77,8 @@ LiME ondersteun 3 **formate**:
 
 LiME kan ook gebruik word om die **storting oor die netwerk te stuur** in plaas daarvan om dit op die stelsel te stoor, deur iets soos: `path=tcp:4444` te gebruik
 
+Vir die ontleding van die verkrygde stelselgeheuebeeld, gaan voort met [Volatility-bedryfstelselsimbole en -profiele](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Skyfbeeldskepping
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Afskakeling

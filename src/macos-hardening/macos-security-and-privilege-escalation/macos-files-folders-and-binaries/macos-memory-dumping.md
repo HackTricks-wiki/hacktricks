@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Gebruik die [kruisplatformindeks vir geheue-analise](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task) vir verkrygde stelselgeheuebeelde of klein ongelukstortings. Hierdie bladsy hou macOS-verkryging en proses-/hoopinspeksie bymekaar.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Geheue-artefakte
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Ruilêers

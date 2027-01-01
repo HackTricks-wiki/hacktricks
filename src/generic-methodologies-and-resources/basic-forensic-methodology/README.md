@@ -10,6 +10,7 @@ Gebruik die **Digitale Forensika** -afdeling in die boeknavigasie, of kies ’n 
 | --- | --- |
 | Toestel- of skyfbeeld om te bekom | [Verkryging en verifiëring van beelde](image-acquisition-and-mount.md#acquisition) |
 | Beeld om vir ondersoek te monteer | [Montering van beelde en hantering van vyandige lêerstelsels](image-acquisition-and-mount.md#mount) |
+| Geheuestelselgeheue om te verkry | [Geheue-verkrygingsingangspunte volgens platform](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Geheuebeeld | [Ontleding van geheuestortings en Volatility](memory-dump-analysis/README.md#volatility) |
 | Klein omvalstorting | [Inspeksie van minidump-omvalverslae](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Netwerkvaslegging | [PCAP-inspeksie en inligtingonttrekking](pcap-inspection/README.md#extract-information) |
