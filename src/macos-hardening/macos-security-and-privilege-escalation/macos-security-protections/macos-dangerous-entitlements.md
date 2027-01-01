@@ -5,7 +5,9 @@
 권한은 운영체제가 서명된 코드에 부여하는 기능과 보안 예외를 선언합니다. 아래 항목은 공격 관점의 검토에서 특히 유용한 권한을 중심으로 다룹니다.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> 참고로 **`com.apple`** 로 시작하는 권한은 타사에서 사용할 수 없으며, Apple만 부여할 수 있습니다... 아니면 실제로 엔터프라이즈 인증서를 사용해 **`com.apple`** 로 시작하는 고유한 권한을 만들고 이를 기반으로 한 보호 기능을 우회할 수도 있습니다.
+> **`com.apple.*`는 Apple 전용 네임스페이스가 아닙니다.** macOS에서는 `com.apple.security.get-task-allow`를 포함한 공개 App Sandbox 및 Hardened Runtime 권한을 프로비저닝 프로파일 없이도 지정할 수 있습니다. 제한된 권한은 프로파일의 권한 허용 목록에 따라 승인되어야 합니다. 엔터프라이즈 서명만으로 임의의 제한된 권한이 승인되는 것은 아닙니다. 서명에 지정된 권한과 프로비저닝을 통해 승인된 권한을 구분하세요.<sup>[[15]](#references)</sup>
+
+프로파일 검사에 대한 자세한 내용은 [AMFI 프로비저닝 프로파일](macos-amfi-applemobilefileintegrity.md#provisioning-profiles)을 참조하세요.
 
 ## <span class="translation-source-anchor" id="high"></span>높음
 
@@ -23,11 +25,15 @@
 
 ### `com.apple.security.get-task-allow`
 
-이 권한이 있으면 **`com.apple.security.cs.debugger`** 권한이 있는 다른 프로세스가 이 권한을 가진 바이너리에서 실행한 프로세스의 작업 포트를 가져와 **해당 프로세스에 코드를 삽입**할 수 있습니다. 자세한 내용은 [**여기**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html)를 참조하세요.
+이 권한은 **대상 측 디버깅 옵트인**입니다. 이를 통해 승인된 디버거는 Hardened Runtime이 그렇지 않으면 연결을 차단하는 경우에도 프로세스의 태스크 포트를 얻을 수 있습니다. 연결에 성공하면 대상의 보안 컨텍스트에서 메모리에 접근하고 코드를 주입할 수 있습니다. 호출자의 권한 및 샌드박스 제한은 여전히 적용됩니다. 이 권한이 모든 프로세스에 무조건적인 권한을 부여하는 것은 아닙니다.<sup>[[16]](#references)</sup>
+
+[디버그 가능한 프로세스 탐색 및 태스크 포트 주입](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow)과 [Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/)를 참조하세요.
 
 ### `com.apple.security.cs.debugger`
 
-디버깅 도구 권한이 있는 앱은 `task_for_pid()`를 호출해 서명되지 않은 앱 및 타사 앱의 유효한 작업 포트를 가져올 수 있습니다. 단, 해당 앱에는 `Get Task Allow` 권한이 `true`로 설정되어 있어야 합니다. 그러나 디버깅 도구 권한이 있더라도 디버거는 `Get Task Allow` 권한이 **없는** 프로세스의 작업 포트를 **가져올 수 없으며** , 따라서 이러한 프로세스는 시스템 무결성 보호로 보호됩니다. 자세한 내용은 [**여기**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)를 참조하세요.<sup>[[3]](#references)</sup>
+이 권한은 **디버거 측 권한**이지, 모든 프로세스를 디버깅할 수 있는 권한이 아닙니다. 이 권한으로 서명되지 않은 코드나 `get-task-allow`가 설정된 타사 앱처럼 조건을 충족하는 대상을 대상으로 `task_for_pid()`를 호출할 수 있습니다. Apple 문서에는 루트가 아닌 디버거에 대한 Developer Tools 권한 승인 메시지와 10시간 동안 유효한 권한 세션이 안내되어 있습니다.<sup>[[3]](#references)</sup>
+
+연구에서는 보안 강화가 적용되지 않은 대상에 연결하는 방법과 테스트된 구성에서 `get-task-allow` 대상에 확인 메시지 없이 연결하는 방법도 입증되었습니다. **`get-task-allow`가 없다고 해서 SIP 보호를 받는 것은 아닙니다.** 실패 원인을 진단할 때 Hardened Runtime, SIP, 디버거 권한 승인을 구분하세요.<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ XNU 주석에는 의도된 사용 사례와 이것이 공격자에게 흥미로�
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-이 권한을 사용하면 라이브러리와 코드를 삽입하는 데 악용될 수 있는 **DYLD 환경 변수**를 사용할 수 있습니다. 자세한 내용은 [**여기를 참조하세요**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+이 Hardened Runtime 예외를 사용하면 `dyld`가 `DYLD_*` 환경 변수를 읽을 수 있습니다. 이 예외는 **라이브러리 유효성 검사를 비활성화하지 않습니다**. 예상된 서명 ID가 없는 라이브러리를 주입하려면 라이브러리 유효성 검사도 비활성화해야 합니다. 이 예외는 단독으로 임의의 라이브러리를 주입하는 수단으로 사용하지 말고 `com.apple.security.cs.disable-library-validation`과 함께 평가하세요.<sup>[[5]](#references)</sup>
+
+[권한 조합을 통한 주입 워크플로](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) 및 [DYLD 주입 제한](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries)을 참조하세요.
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` 또는 `com.apple.rootless.storage`.`TCC`
 
@@ -180,7 +188,7 @@ _시스템 설정_ > _개인정보 보호 및 보안_ > _앱 관리_ 에서 이 
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-이 권한이 있으면 강제 종료를 위해 디스크에 있는 **자체 실행 파일의 섹션을 수정**할 수 있습니다. 자세한 내용은 [**여기**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)를 확인하세요.<sup>[[12]](#references)</sup>
+이 권한은 실행 메모리 코드 서명 보호 기능을 비활성화하여, **일반적으로 강제 종료되는 일 없이** 디스크에 있는 앱의 실행 파일을 변경할 수 있게 합니다. 또한 `allow-unsigned-executable-memory`도 포함하지만, **라이브러리 검증은 비활성화하지 않습니다**. 실행 코드 수정과 외부 dylib 로드는 별개의 검사로 취급하세요.<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > 실행 메모리 보호 비활성화 권한은 앱에서 근본적인 보안 보호를 제거하는 극단적인 권한입니다. 이로 인해 공격자가 탐지되지 않은 채 앱의 실행 코드를 다시 쓸 수 있습니다. 가능하면 범위가 더 좁은 권한을 사용하세요.
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKit 권한**을 사용하면 사용자 공간 드라이버 바이너리가 IOKit 인터페이스를 통해 커널과 직접 통신할 수 있습니다. DriverKit 바이너리는 USB, Thunderbolt, PCIe, HID 장치, 오디오, 네트워킹 등의 하드웨어를 관리합니다.
+Apple이 승인한 이 권한은 확장 프로그램이 **사용자 공간 드라이버로 실행될** 수 있도록 허용하지만, 커널이나 하드웨어에 대한 포괄적인 접근 권한을 부여하지는 않습니다.<sup>[[17]](#references)</sup>
 
-DriverKit 바이너리를 침해하면 다음이 가능합니다:
-- 잘못된 `IOConnectCallMethod` 호출을 통한 **커널 공격 표면** 악용
-- **USB 장치 스푸핑** (HID 주입을 위해 키보드로 가장)
-- PCIe/Thunderbolt 인터페이스를 통한 **DMA 공격**
+특정 하드웨어에 접근할 수 있다고 판단하기 전에 별도의 USB 및 PCI 전송 권한과 해당 장치 일치 사전을 확인하세요.<sup>[[18]](#references)[[19]](#references)</sup>
+
+공격 표면을 검토할 때는 **드라이버**와 **클라이언트 앱**을 구분하세요. `com.apple.developer.driverkit.userclient-access`에는 클라이언트가 연결할 수 있는 드라이버가 나열됩니다. `com.apple.developer.driverkit.allow-any-userclient-access` 권한이 있는 드라이버는 모든 앱이 사용자 클라이언트로 연결할 수 있도록 허용합니다. 연결 가능하다는 사실만으로 취약점 악용이 성립하는 것은 아닙니다. 드라이버의 사용자 클라이언트 구현에서 외부에 노출된 셀렉터와 스칼라 개수, 구조체 크기 및 콜백에 대한 검증을 확인하세요. `IOConnectCallMethod`는 DriverKit 사용자 공간 드라이버에 도달할 수 있으므로, 이 호출이 커널 코드를 대상으로 한다고 단정할 수는 없습니다.<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ systemextensionsctl list
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
@@ -314,5 +323,10 @@ systemextensionsctl list
 - [12] [Apple 개발자 — 실행 메모리 보호 비활성화 권한](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple 개발자 — 권한](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Apple Developer 아카이브 — Authorization Services 프로그래밍 가이드](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125: 코드 서명 내부 살펴보기: 프로비저닝 프로파일](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — get-task-allow 허용 여부: macOS 보안 분석](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — DriverKit 권한](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — DriverKit USB 전송 권한](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — DriverKit PCI 전송 권한](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — DriverKit 확장 프로그램과 클라이언트 앱 간 통신](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}

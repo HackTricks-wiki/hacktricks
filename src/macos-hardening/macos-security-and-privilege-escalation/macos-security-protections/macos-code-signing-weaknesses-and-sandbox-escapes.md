@@ -292,9 +292,11 @@ security find-generic-password -s com.apple.scopedbookmarksagent.xpc
 
 ## <span class="translation-source-anchor" id="private-apple-entitlements"></span>Apple 비공개 엔타이틀먼트
 
-### <span class="translation-source-anchor" id="what-they-are"></span>개요
+### <span class="translation-source-anchor" id="what-they-are"></span>그것이란 무엇인가
 
-`com.apple.private.*` 접두사가 붙은 엔타이틀먼트는 문서화되어 있지 않고 타사 개발자가 사용할 수 없는 **Apple 내부 API**에 대한 접근을 제공합니다. 비공개 엔타이틀먼트를 보유한 타사 바이너리는 기업용 인증서, MDM 또는 App Store 외부 배포를 통해 이를 획득했습니다.
+`com.apple.private.*`로 시작하는 권한은 비공개 기능을 나타냅니다. **기업용 서명, MDM 또는 App Store 외부 배포가 해당 권한을 부여한다고 추정하지 마세요.** macOS에서는 제한된 권한을 사용하려면 프로비저닝 프로파일에서 허가해야 합니다. 일부 공개 App Sandbox 및 Hardened Runtime 권한에는 제한이 없습니다. `codesign`에 표시된 키는 권한을 요청하는 주장일 뿐, 프로비저닝에서 해당 권한을 허가했거나 보호된 작업이 성공한다는 증거는 아닙니다.<sup>[[8]](#references)</sup>
+
+기능별 사전 요건과 디버거 측 권한 및 대상 측 권한의 차이는 [위험 권한 카탈로그](macos-dangerous-entitlements.md)를 참조하세요.
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>위험한 비공개 엔타이틀먼트
 
@@ -331,7 +333,7 @@ ORDER BY privileged DESC;"
 
 ## <span class="translation-source-anchor" id="custom-sandbox-profiles-sbpl"></span>사용자 지정 샌드박스 프로필(SBPL)
 
-### <span class="translation-source-anchor" id="what-they-are-1"></span>개요
+### <span class="translation-source-anchor" id="what-they-are-1"></span>그것이란 무엇인가
 
 바이너리에는 SBPL(Seatbelt Profile Language)로 작성된 **사용자 지정 샌드박스 프로필**이 포함될 수 있습니다. 이러한 프로필은 기본 앱 샌드박스보다 더 제한적일 수도 있고, **더 많은 권한을 허용**할 수도 있습니다.
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [Apple Developer — 코드 서명 가이드](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h` (`CS_OPS_*` 작업 및 `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (`csops` / `CS_OPS_CLEAR_LV` 처리기)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [macOS 샌드박스 탈출의 새로운 시대: 간과된 공격 표면을 살펴보고 10개 이상의 새로운 취약점 발견하기](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [CVE-2025-31191 분석: 보안 범위 지정 북마크를 이용한 macOS 샌드박스 탈출](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [CVE-2025-31191 분석: macOS 보안 범위 북마크 기반 샌드박스 탈출](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple 개발자 — TN3125: 코드 서명 내부: 프로비저닝 프로파일](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
