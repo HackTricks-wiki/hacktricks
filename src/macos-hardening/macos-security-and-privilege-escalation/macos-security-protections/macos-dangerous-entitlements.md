@@ -5,7 +5,9 @@
 Τα δικαιώματα δηλώνουν δυνατότητες και εξαιρέσεις ασφαλείας που παραχωρεί το λειτουργικό σύστημα σε υπογεγραμμένο κώδικα. Οι παρακάτω καταχωρίσεις εστιάζουν σε εκείνες που είναι ιδιαίτερα χρήσιμες σε μια επιθετική αξιολόγηση.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> Σημειώστε ότι τα δικαιώματα που αρχίζουν με **`com.apple`** δεν είναι διαθέσιμα σε τρίτους· μόνο η Apple μπορεί να τα παραχωρήσει... Ή, αν χρησιμοποιείτε εταιρικό πιστοποιητικό, θα μπορούσατε στην πραγματικότητα να δημιουργήσετε δικά σας δικαιώματα που αρχίζουν με **`com.apple`** και να παρακάμψετε προστασίες που βασίζονται σε αυτό.
+> **`com.apple.*` δεν είναι χώρος ονομάτων αποκλειστικά της Apple.** Στο macOS, τα δημόσια δικαιώματα App Sandbox και Hardened Runtime, συμπεριλαμβανομένου του `com.apple.security.get-task-allow`, μπορούν να δηλωθούν χωρίς προφίλ προμήθειας. Τα περιορισμένα δικαιώματα πρέπει να εγκρίνονται από τη λίστα επιτρεπόμενων δικαιωμάτων του προφίλ. Η υπογραφή Enterprise δεν εξουσιοδοτεί από μόνη της αυθαίρετα περιορισμένα δικαιώματα. Διακρίνετε τα δικαιώματα που δηλώνονται σε μια υπογραφή από εκείνα που εγκρίνονται μέσω προμήθειας.<sup>[[15]](#references)</sup>
+
+Για την επιθεώρηση προφίλ, ανατρέξτε στα [προφίλ προμήθειας AMFI](macos-amfi-applemobilefileintegrity.md#provisioning-profiles).
 
 ## <span class="translation-source-anchor" id="high"></span>Υψηλός
 
@@ -23,11 +25,15 @@
 
 ### `com.apple.security.get-task-allow`
 
-Αυτό το δικαίωμα επιτρέπει σε άλλες διεργασίες που διαθέτουν το δικαίωμα **`com.apple.security.cs.debugger`** να αποκτήσουν τη θύρα εργασίας της διεργασίας που εκτελείται από το δυαδικό αρχείο με αυτό το δικαίωμα και να **εισάγουν κώδικα σε αυτήν**. Δείτε [**εδώ για περισσότερες πληροφορίες**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Αυτή είναι η **ενεργοποίηση εντοπισμού σφαλμάτων στην πλευρά του στόχου**. Επιτρέπει σε έναν εξουσιοδοτημένο εντοπιστή σφαλμάτων να αποκτήσει τη θύρα task της διεργασίας, ακόμη κι όταν το Hardened Runtime θα εμπόδιζε διαφορετικά την προσάρτηση. Η επιτυχής προσάρτηση επιτρέπει την πρόσβαση στη μνήμη και την εισαγωγή κώδικα στο πλαίσιο ασφαλείας του στόχου. Η εξουσιοδότηση του καλούντος και οι περιορισμοί του sandbox εξακολουθούν να έχουν σημασία· το δικαίωμα δεν παρέχει άνευ όρων πρόσβαση σε κάθε διεργασία.<sup>[[16]](#references)</sup>
+
+Δείτε την [ανακάλυψη διεργασιών που επιτρέπουν εντοπισμό σφαλμάτων και την εισαγωγή μέσω θύρας task](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow) και το [Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/).
 
 ### `com.apple.security.cs.debugger`
 
-Οι εφαρμογές με το δικαίωμα εργαλείου αποσφαλμάτωσης μπορούν να καλέσουν το `task_for_pid()` για να ανακτήσουν μια έγκυρη θύρα εργασίας για μη υπογεγραμμένες εφαρμογές και εφαρμογές τρίτων, εφόσον το δικαίωμα `Get Task Allow` έχει οριστεί σε `true`. Ωστόσο, ακόμη και με το δικαίωμα εργαλείου αποσφαλμάτωσης, ένας αποσφαλματωτής **δεν μπορεί να αποκτήσει τις θύρες εργασίας** διεργασιών που **δεν έχουν το δικαίωμα `Get Task Allow`** και, επομένως, προστατεύονται από την Προστασία Ακεραιότητας Συστήματος. Δείτε [**εδώ για περισσότερες πληροφορίες**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
+Αυτό είναι το **δικαίωμα στην πλευρά του εντοπιστή σφαλμάτων**, όχι άδεια εντοπισμού σφαλμάτων σε κάθε διεργασία. Επιτρέπει τη χρήση του `task_for_pid()` για επιλέξιμους στόχους, όπως μη υπογεγραμμένο κώδικα και εφαρμογές τρίτων με `get-task-allow`. Η Apple τεκμηριώνει ένα αίτημα εξουσιοδότησης Developer Tools για εντοπιστές σφαλμάτων που δεν εκτελούνται ως root και μια περίοδο εξουσιοδότησης 10 ωρών.<sup>[[3]](#references)</sup>
+
+Η έρευνα καταδεικνύει επίσης προσάρτηση σε μη ενισχυμένους στόχους και προσάρτηση χωρίς αίτημα σε στόχους `get-task-allow` στην εξεταζόμενη διαμόρφωση. **Η απουσία του `get-task-allow` δεν συνεπάγεται προστασία SIP**: κατά τη διάγνωση μιας αποτυχίας, διακρίνετε το Hardened Runtime, το SIP και την εξουσιοδότηση του εντοπιστή σφαλμάτων.<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ case CS_OPS_CLEAR_LV: {
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-Αυτό το δικαίωμα επιτρέπει τη **χρήση μεταβλητών περιβάλλοντος DYLD** , οι οποίες θα μπορούσαν να χρησιμοποιηθούν για την έγχυση βιβλιοθηκών και κώδικα. Δείτε [**αυτό για περισσότερες πληροφορίες**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+Αυτή η εξαίρεση του Hardened Runtime επιτρέπει στο `dyld` να διαβάζει μεταβλητές περιβάλλοντος `DYLD_*`. Δεν **απενεργοποιεί την επικύρωση βιβλιοθηκών**: για την εισαγωγή μιας βιβλιοθήκης χωρίς την αναμενόμενη ταυτότητα υπογραφής απαιτείται επίσης η απενεργοποίηση της επικύρωσης βιβλιοθηκών. Αξιολογήστε την σε συνδυασμό με το `com.apple.security.cs.disable-library-validation`, όχι ως αυτόνομο μηχανισμό εισαγωγής αυθαίρετων βιβλιοθηκών.<sup>[[5]](#references)</sup>
+
+Δείτε τη [ροή εργασιών εισαγωγής με συνδυασμένα δικαιώματα](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) και τους [περιορισμούς εισαγωγής DYLD](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries).
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` ή `com.apple.rootless.storage`.`TCC`
 
@@ -180,7 +188,7 @@ osascript -e 'tell app "App Store" to activate' -e 'tell app "App Store" to acti
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-Αυτό το δικαίωμα entitlement επιτρέπει την **τροποποίηση τμημάτων των δικών του εκτελέσιμων αρχείων** στον δίσκο, ώστε να προκαλείται εξαναγκασμένος τερματισμός. Δείτε [**αυτό για περισσότερες πληροφορίες**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection).<sup>[[12]](#references)</sup>
+Αυτό το δικαίωμα απενεργοποιεί τις προστασίες υπογραφής κώδικα για εκτελέσιμη μνήμη, επιτρέποντας αλλαγές στα εκτελέσιμα αρχεία της εφαρμογής στον δίσκο **χωρίς τον συνήθη αναγκαστικό τερματισμό**. Περιλαμβάνει επίσης το `allow-unsigned-executable-memory`, αλλά **δεν απενεργοποιεί την επικύρωση βιβλιοθηκών**. Αντιμετωπίστε την τροποποίηση εκτελέσιμου κώδικα και τη φόρτωση ενός ξένου dylib ως ξεχωριστούς ελέγχους.<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > Το δικαίωμα entitlement για την απενεργοποίηση της προστασίας εκτελέσιμης μνήμης είναι ένα ακραίο δικαίωμα που αφαιρεί μια θεμελιώδη προστασία ασφαλείας από την εφαρμογή σας, επιτρέποντας σε έναν εισβολέα να ξαναγράψει τον εκτελέσιμο κώδικα της εφαρμογής σας χωρίς να εντοπιστεί. Αν είναι δυνατόν, προτιμήστε δικαιώματα entitlement με πιο περιορισμένο πεδίο εφαρμογής.
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-Τα **δικαιώματα DriverKit** επιτρέπουν στα δυαδικά αρχεία προγραμμάτων οδήγησης χώρου χρήστη να επικοινωνούν απευθείας με τον πυρήνα μέσω διεπαφών IOKit. Τα δυαδικά αρχεία DriverKit διαχειρίζονται υλικό: USB, Thunderbolt, PCIe, συσκευές HID, ήχο και δικτύωση.
+Αυτό το δικαίωμα, εγκεκριμένο από την Apple, επιτρέπει σε μια επέκταση να **εκτελείται ως πρόγραμμα οδήγησης στον χώρο χρήστη**· δεν παρέχει γενική πρόσβαση στον πυρήνα ή στο υλικό.<sup>[[17]](#references)</sup>
 
-Η παραβίαση ενός δυαδικού αρχείου DriverKit επιτρέπει:
-- **Επιφάνεια επίθεσης στον πυρήνα** μέσω κακόβουλα διαμορφωμένων κλήσεων `IOConnectCallMethod`
-- **Πλαστογράφηση συσκευών USB** (προσομοίωση πληκτρολογίου για έγχυση μέσω HID)
-- **Επιθέσεις DMA** μέσω διεπαφών PCIe/Thunderbolt
+Εξετάστε ξεχωριστά τα δικαιώματα μεταφοράς USB και PCI, καθώς και τα λεξικά αντιστοίχισης συσκευών τους, προτού συμπεράνετε ότι υπάρχει πρόσβαση σε συγκεκριμένο υλικό.<sup>[[18]](#references)[[19]](#references)</sup>
+
+Για την αξιολόγηση της επιφάνειας επίθεσης, διακρίνετε το **πρόγραμμα οδήγησης** από την **εφαρμογή-πελάτη**. Το `com.apple.developer.driverkit.userclient-access` παραθέτει τα προγράμματα οδήγησης στα οποία μπορεί να συνδεθεί ένας πελάτης. Ένα πρόγραμμα οδήγησης με το `com.apple.developer.driverkit.allow-any-userclient-access` επιτρέπει σε οποιαδήποτε εφαρμογή να συνδεθεί ως πελάτης χρήστη. Η δυνατότητα πρόσβασης από μόνη της δεν συνιστά εκμετάλλευση: εξετάστε τους εκτεθειμένους επιλογείς και την επικύρωση του πλήθους των βαθμωτών τιμών, των μεγεθών των δομών και των επανακλήσεων στην υλοποίηση του πελάτη χρήστη του προγράμματος οδήγησης. Το `IOConnectCallMethod` μπορεί να φτάσει σε ένα πρόγραμμα οδήγησης χώρου χρήστη του DriverKit, οπότε η παρουσία του δεν αποδεικνύει ότι μια κλήση στοχεύει κώδικα του πυρήνα.<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ systemextensionsctl list
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
@@ -314,5 +323,10 @@ systemextensionsctl list
 - [12] [Apple Developer — Δικαίωμα απενεργοποίησης της προστασίας εκτελέσιμης μνήμης](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Developer — Δικαιώματα](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Αρχείο Apple Developer — Οδηγός προγραμματισμού υπηρεσιών εξουσιοδότησης](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125: Εσωτερικά της υπογραφής κώδικα: Προφίλ παροχής](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — Να επιτρέπεται ή όχι το get-task-allow: Ανάλυση ασφάλειας του macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — Δικαίωμα DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — Δικαίωμα μεταφοράς USB του DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — Δικαίωμα μεταφοράς PCI του DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — Επικοινωνία μεταξύ μιας επέκτασης DriverKit και μιας εφαρμογής-πελάτη](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}
