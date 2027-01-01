@@ -6,7 +6,9 @@ Gizli veriler için yerel bir LLM sunucusu çalıştırmak, bulutta barındırı
 
 ## <span class="translation-source-anchor" id="prompt-leakage-via-debug-and-monitoring-endpoints"></span>Hata ayıklama ve izleme uç noktaları üzerinden istem sızıntısı
 
-Çıkarım API’sini **birden çok kullanıcıya açık hassas bir hizmet** olarak ele alın. Hata ayıklama veya izleme yolları istem içeriklerini, yuva durumunu, model meta verilerini ya da dahili kuyruk bilgilerini açığa çıkarabilir. `llama.cpp` içinde `/slots` uç noktası özellikle hassastır; yuva başına durumu açığa çıkarır ve yalnızca yuvaları inceleme/yönetme amacıyla kullanılır.<sup>[[1]](#references)</sup>
+Çıkarım API’sini **birden fazla kullanıcıya hizmet veren hassas bir servis** olarak değerlendirin. Hata ayıklama veya izleme rotaları; istem içeriğini, slot durumunu, model meta verilerini ya da dahili kuyruk bilgilerini açığa çıkarabilir.<sup>[[1]](#references)</sup>
+
+Güncel `llama.cpp` sürümünde `GET /slots` varsayılan olarak etkindir ancak normalde işleme ölçümlerini ve örnekleme ayarlarını döndürür, tam istemleri değil.<sup>[[2]](#references)[[5]](#references)</sup> `LLAMA_SERVER_SLOTS_DEBUG` değişkeninin sıfırdan farklı bir değere ayarlanması, istem ve oluşturulan metni slot yanıtlarında yeniden görünür hâle getirir.<sup>[[6]](#references)</sup> Paylaşımlı dağıtımlarda bu değişkeni ayarlamayın veya sıfır olarak bırakın; `/slots` yanıtına erişilebilmesi tek başına istemlerin açığa çıktığını kanıtlamaz.<sup>[[6]](#references)[[1]](#references)</sup>
 
 Açığa çıkmış model çalıştırıcılarının ve ilgili yapay zekâ hizmetlerinin kara kutu parmak izi çıkarma ve test işlemleri için [İnternete Açık, Kendi Barındırdığınız Yapay Zekâ Hizmetleri](AI-Exposed-Self-Hosted-AI-Services.md) sayfasına bakın.
 
@@ -39,7 +41,9 @@ server {
 
 ## <span class="translation-source-anchor" id="rootless-containers-with-no-network-and-unix-sockets"></span>Ağsız ve UNIX soketli, ayrıcalıksız kapsayıcılar
 
-Çıkarım arka plan programı UNIX soketini dinlemeyi destekliyorsa TCP yerine bunu tercih edin ve kapsayıcıyı **ağ yığını olmadan** çalıştırın:<sup>[[1]](#references)</sup>
+Çıkarım arka plan programı bir UNIX soketini dinlemeyi destekliyorsa TCP yerine bunu tercih edin ve kapsayıcıyı **ağ bağlantısı olmayan yalıtılmış bir ağ ad alanında** çalıştırın.<sup>[[9]](#references)</sup>
+
+CUDA örneği, oluşturulmuş bir NVIDIA CDI belirtimi ve eşlenen kapsayıcı kullanıcısı için ana makine aygıtı izinleri gerektirir. Tüm GPU’ları devretmek yerine tek bir GPU’yu açıkça seçin.<sup>[[7]](#references)</sup>
 
 ```bash
 podman run --rm -d \
@@ -47,6 +51,7 @@ podman run --rm -d \
   --user 1000:1000 \
   --userns=keep-id \
   --umask=007 \
+  --device nvidia.com/gpu=0 \
   --volume /var/lib/models:/models:ro \
   --volume /srv/llm/socks:/run/llama-cpp \
   ghcr.io/ggml-org/llama.cpp:server-cuda13 \
@@ -69,19 +74,23 @@ Kalıcı dağıtımlarda aynı kısıtlamalar Podman Quadlet birimleri olarak da
 GPU destekli çıkarımda `/dev/nvidia*` dosyaları, geniş sürücü `ioctl()` işleyicilerini ve muhtemelen paylaşılan GPU bellek yönetimi yollarını açığa çıkardıkları için yerel saldırı yüzeyleri arasında yüksek değere sahiptir.<sup>[[1]](#references)</sup>
 
 - `/dev/nvidia*` dosyalarını herkes tarafından yazılabilir durumda bırakmayın.
-- Yalnızca eşlenmiş kapsayıcı UID’sinin bu aygıtları açabilmesi için `nvidia`, `nvidiactl` ve `nvidia-uvm` aygıtlarını `NVreg_DeviceFileUID/GID/Mode`, udev kuralları ve ACL’lerle kısıtlayın.
+- `NVreg_DeviceFileUID/GID/Mode` ve `/dev/nvidia[0-9]*` ile `/dev/nvidiactl` için eşlenmiş kullanıcı ACL’lerini kullanın; ancak `/dev/nvidia-uvm` ve `/dev/nvidia-uvm-tools` izinlerini ayrı olarak uygulayın, çünkü bu aygıtların `nvidia-modprobe` tarafından oluşturulma yolu söz konusu modül parametrelerini okumaz.<sup>[[8]](#references)[[1]](#references)</sup>
 - Başsız çıkarım sunucularında `nvidia_drm`, `nvidia_modeset` ve `nvidia_peermem` gibi gereksiz modülleri kara listeye alın.
 - Çalışma zamanının çıkarım başlatılırken modülleri fırsat buldukça `modprobe` ile yüklemesine izin vermek yerine, önyükleme sırasında yalnızca gerekli modülleri önceden yükleyin.
 
-Example:
+Ana NVIDIA aygıt düğümleri için örnek `/etc/modprobe.d/nvidia-devices.conf`:<sup>[[8]](#references)[[1]](#references)</sup>
 
-```bash
+```text
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
+Yukarıdaki modül ayarlarının UVM düğümlerini güvenli hâle getirdiğini varsaymayın. İzin kiplerini ve eşlenmiş kullanıcı ACL’lerini bir aygıt oluşturma kuralı veya hizmeti aracılığıyla ayrıca uygulayın; ardından sürücü yeniden yüklendikten ve sistem yeniden başlatıldıktan sonra geçerli izinleri doğrulayın.<sup>[[8]](#references)[[1]](#references)</sup>
+
 Önemli bir inceleme noktası **`/dev/nvidia-uvm`** aygıtıdır. İş yükü açıkça `cudaMallocManaged()` kullanmasa bile, güncel CUDA çalışma zamanları yine de `nvidia-uvm` gerektirebilir. Bu aygıt paylaşıldığı ve GPU sanal bellek yönetimini üstlendiği için, onu kiracılar arası veri ifşasına yol açabilecek bir yüzey olarak değerlendirin. Çıkarım arka ucu destekliyorsa Vulkan arka ucu ilginç bir ödün olabilir; çünkü `nvidia-uvm` aygıtının kapsayıcıya hiç açılmasını önleyebilir.<sup>[[1]](#references)</sup>
+
+Temel ad alanı ve aygıt erişimi sınırları için [Konteyner Güvenliği](../linux-hardening/containers-namespaces/container-security/) bölümüne bakın.
 
 ## <span class="translation-source-anchor" id="lsm-confinement-for-inference-workers"></span>Çıkarım çalışanları için LSM kısıtlaması
 
@@ -113,5 +122,10 @@ owner /srv/llm/** rw,
 - [2] [llama.cpp sunucu README dosyası](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [3] [Podman quadlet'leri: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
 - [4] [CNCF Container Device Interface (CDI) belirtimi](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
+- [5] [llama.cpp — yuva izlemeyi varsayılan olarak yalnızca ölçümleri içeren bir yanıtla etkinleştirme](https://github.com/ggml-org/llama.cpp/commit/0d161f021aa33ec0e90cce96f5d1a88925557327)
+- [6] [llama.cpp — yuva serileştirme ve hata ayıklama modu denetimi](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-context.cpp)
+- [7] [NVIDIA Container Toolkit — CDI desteği](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
+- [8] [NVIDIA nvidia-modprobe — aygıt düğümü izinlerinin başlatılması ve UVM oluşturma](https://github.com/NVIDIA/nvidia-modprobe/blob/e5512245994c07cb0aaaa22c1d3cbf72f452cb01/modprobe-utils/nvidia-modprobe-utils.c)
+- [9] [Podman run — ağ ad alanları ve aygıt erişimi](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 
 {{#include ../banners/hacktricks-training.md}}
