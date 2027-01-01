@@ -10,6 +10,7 @@
 | --- | --- |
 | Συσκευή ή είδωλο δίσκου προς απόκτηση | [Απόκτηση και επαλήθευση ειδώλου](image-acquisition-and-mount.md#acquisition) |
 | Είδωλο προς προσάρτηση για εξέταση | [Προσάρτηση ειδώλων και χειρισμός εχθρικών συστημάτων αρχείων](image-acquisition-and-mount.md#mount) |
+| Απόκτηση μνήμης από ζωντανό σύστημα | [Σημεία εισόδου απόκτησης μνήμης ανά πλατφόρμα](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Είδωλο μνήμης | [Ανάλυση αποτυπώματος μνήμης και Volatility](memory-dump-analysis/README.md#volatility) |
 | Μικρό αποτύπωμα σφάλματος | [Εξέταση αναφοράς σφάλματος Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Καταγραφή δικτυακής κίνησης | [Εξέταση PCAP και εξαγωγή πληροφοριών](pcap-inspection/README.md#extract-information) |

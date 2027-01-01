@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Για εικόνες μνήμης συστήματος που αποκτήθηκαν ή μικρά αρχεία αποτύπωσης σφάλματος, χρησιμοποιήστε το [ευρετήριο ανάλυσης μνήμης πολλαπλών πλατφορμών](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Αυτή η σελίδα συγκεντρώνει την απόκτηση δεδομένων στο macOS και την επιθεώρηση διεργασιών/σωρού.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Τεχνουργήματα μνήμης
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Αρχεία swap

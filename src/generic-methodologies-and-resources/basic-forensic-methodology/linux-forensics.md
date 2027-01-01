@@ -77,6 +77,8 @@ sudo insmod lime.ko "path=/home/sansforensics/Desktop/mem_dump.bin format=lime"
 
 Το LiME μπορεί επίσης να χρησιμοποιηθεί για **αποστολή της αποτύπωσης μέσω δικτύου** , αντί για αποθήκευσή της στο σύστημα, χρησιμοποιώντας κάτι όπως: `path=tcp:4444`
 
+Για την ανάλυση της αποκτηθείσας εικόνας της μνήμης συστήματος, συνεχίστε με τα [σύμβολα και τα προφίλ λειτουργικών συστημάτων του Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Απεικόνιση δίσκου
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Τερματισμός λειτουργίας
