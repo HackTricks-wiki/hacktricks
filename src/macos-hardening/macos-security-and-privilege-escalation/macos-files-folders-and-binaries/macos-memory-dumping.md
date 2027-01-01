@@ -1,30 +1,33 @@
-# macOS Memory Dumping
+# <span class="translation-source-anchor" id="macos-memory-dumping"></span>macOS मेमोरी डंपिंग
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## मेमोरी आर्टिफैक्ट्स
+प्राप्त सिस्टम-मेमोरी इमेज या छोटे क्रैश डंप के लिए, [क्रॉस-प्लेटफ़ॉर्म मेमोरी-विश्लेषण इंडेक्स](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task) का उपयोग करें। इस पेज पर macOS अधिग्रहण और प्रोसेस/हीप निरीक्षण की जानकारी एक साथ है।
 
-### Swap Files
+## <span class="translation-source-anchor" id="memory-artifacts"></span>मेमोरी आर्टिफ़ैक्ट
 
-`/private/var/vm/swapfile0` जैसी Swap files **physical memory भर जाने पर caches के रूप में काम करती हैं**। जब physical memory में और जगह नहीं बचती, तो इसका data swap file में transfer कर दिया जाता है और आवश्यकता के अनुसार वापस physical memory में लाया जाता है। कई swap files मौजूद हो सकती हैं, जिनके नाम swapfile0, swapfile1 आदि हो सकते हैं।
+### <span class="translation-source-anchor" id="swap-files"></span>स्वैप फ़ाइलें
 
-### Hibernate Image
+`/private/var/vm/swapfile0` जैसी स्वैप फ़ाइलें, **भौतिक मेमोरी भर जाने पर कैश** का काम करती हैं। जब भौतिक मेमोरी में और जगह नहीं बचती, तो उसका डेटा स्वैप फ़ाइल में भेज दिया जाता है और ज़रूरत पड़ने पर वापस भौतिक मेमोरी में लाया जाता है। कई स्वैप फ़ाइलें मौजूद हो सकती हैं, जिनके नाम swapfile0, swapfile1 आदि हो सकते हैं।
 
-`/private/var/vm/sleepimage` पर स्थित file **hibernation mode** के दौरान महत्वपूर्ण होती है। **OS X के hibernate होने पर memory का data इस file में store किया जाता है**। कंप्यूटर के जागने पर system इस file से memory data retrieve करता है, जिससे user वहीं से काम जारी रख सकता है जहाँ उसने छोड़ा था।
+### <span class="translation-source-anchor" id="hibernate-image"></span>हाइबरनेशन इमेज
 
-यह ध्यान देने योग्य है कि modern MacOS systems पर security reasons के कारण यह file आमतौर पर encrypted होती है, जिससे recovery कठिन हो जाती है।
+`/private/var/vm/sleepimage` पर मौजूद फ़ाइल **हाइबरनेशन मोड** के दौरान अहम होती है। **OS X के हाइबरनेट होने पर मेमोरी का डेटा इस फ़ाइल में संग्रहीत किया जाता है**। कंप्यूटर के जागने पर सिस्टम इस फ़ाइल से मेमोरी डेटा वापस प्राप्त करता है, जिससे उपयोगकर्ता वहीं से काम जारी रख सकता है जहाँ उसने छोड़ा था।
 
-- यह जांचने के लिए कि sleepimage के लिए encryption enabled है या नहीं, `sysctl vm.swapusage` command चलाई जा सकती है। यह दिखाएगा कि file encrypted है या नहीं।
+आधुनिक macOS सिस्टम पर यह फ़ाइल आमतौर पर एन्क्रिप्टेड होती है, जिससे डेटा वापस पाना मुश्किल हो जाता है।
 
-### Memory Pressure Logs
+- sleepimage के लिए एन्क्रिप्शन चालू है या नहीं, यह जाँचने के लिए `sysctl vm.swapusage` कमांड चलाई जा सकती है। इससे पता चलेगा कि फ़ाइल एन्क्रिप्टेड है या नहीं।
 
-MacOS systems में memory से संबंधित एक अन्य महत्वपूर्ण file **memory pressure log** है। ये logs `/var/log` में स्थित होते हैं और system के memory usage तथा pressure events के बारे में detailed information रखते हैं। ये memory-related issues का diagnosis करने या यह समझने में विशेष रूप से उपयोगी हो सकते हैं कि system समय के साथ memory को कैसे manage करता है।
+### <span class="translation-source-anchor" id="memory-pressure-logs"></span>मेमोरी प्रेशर लॉग
 
-## osxpmem के साथ memory dump करना
+macOS पर मेमोरी से जुड़ा एक अन्य आर्टिफ़ैक्ट **मेमोरी प्रेशर लॉग** है। इन लॉग में मेमोरी उपयोग और प्रेशर घटनाओं की जानकारी होती है और ये यह समझने में मदद कर सकते हैं कि सिस्टम ने समय के साथ मेमोरी का प्रबंधन कैसे किया। पुराने संस्करणों में संबंधित फ़ाइलें `/var/log` के अंतर्गत हो सकती हैं; मौजूदा संस्करण यूनिफ़ाइड लॉग और डायग्नोस्टिक रिपोर्ट के ज़रिए भी मेमोरी-प्रेशर की जानकारी उपलब्ध कराते हैं।
 
-MacOS machine में memory dump करने के लिए आप [**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip) का उपयोग कर सकते हैं।
+## <span class="translation-source-anchor" id="dumping-memory-with-osxpmem"></span>osxpmem से मेमोरी डंप करना
 
-**Note**: अब यह मुख्य रूप से एक **legacy workflow** है। `osxpmem` kernel extension load करने पर निर्भर करता है, [Rekall](https://github.com/google/rekall) project archived है, latest release **2017** की है, और published binary **Intel Macs** को target करती है। Current macOS releases पर, विशेष रूप से **Apple Silicon** में, kext-based full-RAM acquisition आमतौर पर modern kernel-extension restrictions, SIP और platform-signing requirements के कारण blocked होती है। व्यवहार में, modern systems पर आप whole-RAM image के बजाय अधिकतर **process-scoped dump** ही कर पाएंगे।
+समर्थित पुराने macOS संस्करणों पर भौतिक मेमोरी डंप करने के लिए, आप [**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip) का उपयोग कर सकते हैं।
+
+**ध्यान दें**: अब यह मुख्यतः **पुराना वर्कफ़्लो** है। `osxpmem` के लिए कर्नेल एक्सटेंशन लोड करना ज़रूरी है, [Rekall](https://github.com/google/rekall) प्रोजेक्ट संग्रहित कर दिया गया है, नवीनतम रिलीज़ **2017** की है और प्रकाशित बाइनरी **Intel Mac** के लिए है। मौजूदा macOS रिलीज़ पर, खासकर **Apple Silicon** पर, आधुनिक कर्नेल-एक्सटेंशन प्रतिबंधों, SIP और प्लेटफ़ॉर्म-साइनिंग आवश्यकताओं के कारण kext-आधारित पूरी RAM का अधिग्रहण आमतौर पर अवरुद्ध होता है। व्यवहार में, आधुनिक सिस्टम पर पूरी RAM की इमेज के बजाय अक्सर **प्रोसेस-सीमित डंप** ही किया जा सकेगा।
+
 ```bash
 #Dump raw format
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
@@ -32,35 +35,45 @@ sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 #Dump aff4 format
 sudo osxpmem.app/osxpmem -o /tmp/dump_mem.aff4
 ```
-यदि आपको यह error मिले: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` तो आप इसे इस तरह ठीक कर सकते हैं:
+
+अगर आपको यह त्रुटि मिले: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` तो इसे इस तरह ठीक कर सकते हैं:
+
 ```bash
 sudo cp -r osxpmem.app/MacPmem.kext "/tmp/"
 sudo kextutil "/tmp/MacPmem.kext"
 #Allow the kext in "Security & Privacy --> General"
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-**अन्य त्रुटियां** "Security & Privacy --> General" में **kext को load करने की अनुमति देकर** ठीक की जा सकती हैं, बस इसे **allow** करें।
 
-आप application को download करने, kext को load करने और memory dump करने के लिए इस **oneliner** का भी उपयोग कर सकते हैं:
+**अन्य त्रुटियाँ** "Security & Privacy --> General" में **kext लोड करने की अनुमति देकर** ठीक की जा सकती हैं; बस इसे **अनुमति दें**।
+
+ऐप्लिकेशन डाउनलोड करने, kext लोड करने और मेमोरी डंप करने के लिए आप इस **वन-लाइनर** का भी उपयोग कर सकते हैं:
+
 ```bash
 sudo su
 cd /tmp; wget https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip; unzip osxpmem-2.1.post4.zip; chown -R root:wheel osxpmem.app/MacPmem.kext; kextload osxpmem.app/MacPmem.kext; osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-## LLDB के साथ Live process dumping
 
-**हाल के macOS versions** के लिए, आमतौर पर सबसे व्यावहारिक तरीका पूरे physical memory की image बनाने की कोशिश करने के बजाय किसी **विशिष्ट process** की memory को dump करना होता है।
+## <span class="translation-source-anchor" id="live-process-dumping-with-lldb"></span>LLDB से लाइव प्रोसेस का डंप बनाना
 
-LLDB किसी live target से Mach-O core file save कर सकता है:
+**macOS के हालिया संस्करणों** में, आमतौर पर सबसे व्यावहारिक तरीका पूरी भौतिक मेमोरी की इमेज बनाने की कोशिश करने के बजाय किसी **विशिष्ट प्रोसेस** की मेमोरी का डंप बनाना होता है।
+
+LLDB लाइव टार्गेट से Mach-O कोर फ़ाइल सहेज सकता है:
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target.core
 ```
-डिफ़ॉल्ट रूप से, यह आमतौर पर **skinny core** बनाता है। LLDB को सभी mapped process memory शामिल करने के लिए बाध्य करें:
+
+डिफ़ॉल्ट रूप से, आमतौर पर इससे **स्किनी कोर** बनता है। LLDB को प्रोसेस की पूरी मैप की गई मेमोरी शामिल करने के लिए बाध्य करें:
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target-full.core --style full
 ```
-डंपिंग से पहले उपयोगी follow-up commands:
+
+डंप बनाने से पहले काम आने वाले फ़ॉलो-अप कमांड:
+
 ```bash
 # Show loaded images and main binary
 (lldb) image list
@@ -71,28 +84,30 @@ sudo lldb --attach-pid <pid>
 # Dump only one interesting range
 (lldb) memory read --force --outfile /tmp/region.bin --binary <start> <end>
 ```
-यह आमतौर पर तब पर्याप्त होता है जब लक्ष्य निम्न को recover करना हो:
 
-- Decrypted configuration blobs
-- In-memory tokens, cookies, या credentials
-- Plaintext secrets जो केवल at rest protected हों
-- Unpacking / JIT / runtime patching के बाद Decrypted Mach-O pages
+आमतौर पर, इन चीज़ों को रिकवर करने के लिए इतना काफ़ी होता है:
 
-यदि target **hardened runtime** द्वारा protected है, या `taskgated` attach को deny करता है, तो आमतौर पर आपको इनमें से किसी एक condition की आवश्यकता होती है:
+- डिक्रिप्ट किए गए कॉन्फ़िगरेशन ब्लॉब
+- मेमोरी में मौजूद टोकन, कुकी या क्रेडेंशियल
+- प्लेनटेक्स्ट सीक्रेट, जो केवल आराम की स्थिति में सुरक्षित होते हैं
+- अनपैकिंग / JIT / रनटाइम पैचिंग के बाद डिक्रिप्ट किए गए Mach-O पेज
 
-- Target में **`get-task-allow`** मौजूद हो
-- आपका debugger उचित **debugger entitlement** के साथ signed हो
-- आप **root** हों और target एक non-hardened third-party process हो
+अगर टार्गेट **हर्डन्ड रनटाइम** से सुरक्षित है, या `taskgated` अटैच करने से इनकार करता है, तो आमतौर पर आपको इनमें से कोई एक शर्त पूरी करनी होगी:
 
-Task port प्राप्त करने और उसके साथ क्या किया जा सकता है, इसकी अधिक जानकारी के लिए:
+- टार्गेट में **`get-task-allow`** मौजूद हो
+- आपके डिबगर पर सही **डिबगर एंटाइटलमेंट** के साथ हस्ताक्षर किए गए हों
+- आप **रूट** हों और टार्गेट कोई ऐसा थर्ड-पार्टी प्रोसेस हो जो हर्डन्ड न हो
+
+टास्क पोर्ट हासिल करने और उससे क्या किया जा सकता है, इस बारे में अधिक जानकारी:
 
 {{#ref}}
 ../macos-proces-abuse/macos-ipc-inter-process-communication/macos-thread-injection-via-task-port.md
 {{#endref}}
 
-### Fast pre-attach checks
+### <span class="translation-source-anchor" id="fast-pre-attach-checks"></span>अटैच करने से पहले की त्वरित जाँच
 
-LLDB/Frida पर समय लगाने से पहले, तुरंत verify करें कि target वास्तव में **dumpable** है या नहीं:
+LLDB/Frida पर समय लगाने से पहले, जल्दी से जाँच लें कि क्या टार्गेट का **डंप बनाना वास्तव में संभव** है:
+
 ```bash
 # Check entitlements that commonly decide whether an attach will work
 codesign -d --entitlements - /Applications/Target.app 2>/dev/null | \
@@ -104,33 +119,37 @@ codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
 # Inspect memory layout before deciding between a full core and a selective dump
 vmmap <pid>
 ```
-व्यावहारिक रूप से, इसका आम तौर पर अर्थ है:
 
-- **`get-task-allow`** के साथ shipped third-party app को अक्सर LLDB से सीधे dump किया जा सकता है, और resulting dump में वह TCC-protected data उजागर हो सकता है जिसे app पहले ही access कर चुका हो।<sup>[[1]](#references)</sup>
-- **hardened** target, जिसमें `get-task-allow` नहीं है, आम तौर पर attaches को reject करेगा, `root` के रूप में भी, जब तक आपके पास संबंधित debugger entitlements / policy path का control न हो।
-- Unhardened third-party processes अभी भी `lldb`, `vmmap`, Frida, या custom `task_for_pid`/`vm_read` readers का उपयोग करने के लिए सबसे आसान स्थान हैं।
+व्यावहारिक रूप से, इसका आमतौर पर मतलब है:
 
-### dumpable nested helpers की खोज करें
+- **`get-task-allow`** के साथ शिप किया गया थर्ड-पार्टी ऐप अक्सर LLDB से सीधे डंप किया जा सकता है, और उससे बने डंप में TCC-सुरक्षित डेटा उजागर हो सकता है, जिसे ऐप पहले ही एक्सेस कर चुका है।<sup>[[1]](#references)</sup>
+- **हर्डन्ड** टार्गेट, जिसमें `get-task-allow` न हो, आमतौर पर अटैच करने से इनकार करेगा—यहाँ तक कि `root` के रूप में भी—जब तक कि संबंधित डिबगर एंटाइटलमेंट / नीति-पथ पर आपका नियंत्रण न हो।
+- बिना हर्डनिंग वाले थर्ड-पार्टी प्रोसेस में अब भी `lldb`, `vmmap`, Frida, या कस्टम `task_for_pid`/`vm_read` रीडर इस्तेमाल करना सबसे आसान है।
 
-Notarized macOS apps पर हालिया research में main GUI binary के बजाय nested helpers में **`get-task-allow`** मिलता रहता है। जब कोई top-level app hardened दिखाई दे, तो हार मानने से पहले उसके **XPC services**, **login items**, **helper tools**, और bundled CLIs को enumerate करें:
+### <span class="translation-source-anchor" id="hunt-dumpable-nested-helpers"></span>डंप किए जा सकने वाले नेस्टेड हेल्पर खोजें
+
+नोटराइज़ किए गए macOS ऐप्स पर हालिया शोध में मुख्य GUI बाइनरी के बजाय नेस्टेड हेल्पर्स में **`get-task-allow` मौजूद** मिलता रहा है। जब कोई टॉप-लेवल ऐप हर्डन्ड दिखे, तो हार मानने से पहले उसकी **XPC सेवाओं**, **लॉगिन आइटम**, **हेल्पर टूल** और बंडल किए गए CLI की सूची बनाएँ:
+
 ```bash
 find /Applications/Target.app -type f -perm -111 -print0 | while IFS= read -r -d '' bin; do
   codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
 done
 ```
-`get-task-allow` वाले nested executable से `lldb` के साथ attach करना, core dump करना, या custom `task_for_pid` client से memory खींचना अक्सर सबसे आसान होता है, भले ही main app को बेहतर तरीके से harden किया गया हो।
 
-## Frida या userland readers के साथ Selective dumps
+`get-task-allow` वाला नेस्टेड एक्ज़ीक्यूटेबल अक्सर `lldb` से अटैच होने, कोर डंप करने या किसी कस्टम `task_for_pid` क्लाइंट से मेमोरी निकालने के लिए सबसे आसान जगह होता है, भले ही मुख्य ऐप बेहतर तरीके से सुरक्षित हो।
 
-जब full core बहुत noisy हो, तो केवल **interesting readable ranges** dump करना अक्सर अधिक तेज़ होता है। Frida विशेष रूप से उपयोगी है, क्योंकि process से attach कर पाने के बाद यह **targeted extraction** के लिए अच्छी तरह काम करता है।
+## <span class="translation-source-anchor" id="selective-dumps-with-frida-or-userland-readers"></span>Frida या यूज़रस्पेस रीडर से चुनिंदा डंप
 
-उदाहरण तरीका:
+जब पूरा कोर बहुत शोरगुल वाला हो, तो केवल **दिलचस्प पढ़ने योग्य रेंज** डंप करना अक्सर तेज़ होता है। Frida खास तौर पर उपयोगी है, क्योंकि प्रक्रिया से अटैच कर पाने के बाद यह **लक्षित निष्कर्षण** अच्छी तरह करता है।
 
-1. readable/writable ranges enumerate करें
-2. module, heap, stack या anonymous memory के आधार पर filter करें
-3. केवल उन regions को dump करें जिनमें candidate strings, keys, protobufs, plist/XML blobs या decrypted code/data हों
+उदाहरण के तौर पर तरीका:
 
-सभी readable anonymous ranges dump करने का Minimal Frida example:
+1. पढ़ने/लिखने योग्य रेंज की गणना करें
+2. मॉड्यूल, हीप, स्टैक या अनाम मेमोरी के आधार पर फ़िल्टर करें
+3. केवल वे क्षेत्र डंप करें जिनमें संभावित स्ट्रिंग, कुंजियाँ, protobuf, plist/XML ब्लॉब या डिक्रिप्ट किया हुआ कोड/डेटा हो
+
+सभी पढ़ने योग्य अनाम रेंज डंप करने का न्यूनतम Frida उदाहरण:
+
 ```javascript
 Process.enumerateRanges({ protection: 'rw-', coalesce: true }).forEach(function (range) {
   try {
@@ -142,19 +161,21 @@ Process.enumerateRanges({ protection: 'rw-', coalesce: true }).forEach(function 
   } catch (e) {}
 });
 ```
-यह तब उपयोगी होता है जब आप giant core files से बचना चाहते हैं और केवल ये collect करना चाहते हैं:
 
-- secrets वाले App heap chunks
-- custom packers या loaders द्वारा बनाए गए Anonymous regions
-- protections बदलने के बाद के JIT / unpacked code pages
+यह तब उपयोगी है जब आप विशाल कोर फ़ाइलों से बचना चाहते हों और केवल ये चीज़ें इकट्ठा करना चाहते हों:
 
-जब target आपके dump करने के दौरान **allocating / freeing** करता रहता है, तो unstable ranges के लिए `readByteArray()` के बजाय Frida के **`readVolatile()`** primitive को प्राथमिकता दें। यह धीमा है, लेकिन यदि read के बीच में कोई page unreadable हो जाए, तो target को kill होने से बचाता है। बड़े acquisitions के लिए, target के अंदर हजारों छोटी files बनाने के बजाय `send(..., data)` के साथ chunks को stream करके controller side पर compress करना भी अधिक साफ तरीका हो सकता है।
+- ऐप हीप के वे हिस्से जिनमें रहस्य मौजूद हों
+- कस्टम पैकर या लोडर द्वारा बनाए गए अनाम क्षेत्र
+- सुरक्षा बदलने के बाद JIT / अनपैक किए गए कोड पेज
 
-[`readmem`](https://github.com/gdbinit/readmem) जैसे पुराने userland tools भी मौजूद हैं, लेकिन वे मुख्य रूप से direct `task_for_pid`/`vm_read` style dumping के लिए **source references** के रूप में उपयोगी हैं और modern Apple Silicon workflows के लिए अच्छी तरह maintain नहीं किए जाते।
+जब आप डंप कर रहे हों और लक्ष्य **मेमोरी आवंटित / मुक्त** करता रहे, तो अस्थिर रेंज के लिए `readByteArray()` के बजाय Frida के **`readVolatile()`** प्रिमिटिव को प्राथमिकता दें। यह धीमा है, लेकिन पढ़ने के बीच में कोई पेज अपठनीय हो जाने पर लक्ष्य प्रक्रिया को बंद होने से बचाता है। बड़े अधिग्रहण के लिए, लक्ष्य के भीतर हज़ारों छोटी फ़ाइलें बनाने के बजाय `send(..., data)` से हिस्सों को स्ट्रीम करके कंट्रोलर की ओर संपीड़ित करना भी अधिक साफ़ तरीका हो सकता है।
 
-## Heap / VM snapshots with `.memgraph`
+[`readmem`](https://github.com/gdbinit/readmem) जैसे पुराने यूज़रस्पेस टूल भी मौजूद हैं, लेकिन वे मुख्यतः सीधे `task_for_pid`/`vm_read` शैली के डंपिंग के लिए **स्रोत संदर्भ** के रूप में उपयोगी हैं और आधुनिक Apple Silicon वर्कफ़्लो के लिए अच्छी तरह अनुरक्षित नहीं हैं।
 
-यदि आपकी मुख्य रुचि **heap objects**, **allocation provenance**, या ऐसे snapshot में है जिसे किसी दूसरी machine पर ले जाया जा सके, तो giant Mach-O core की तुलना में `.memgraph` अक्सर अधिक practical होता है। `leaks` tooling live process से ऐसा snapshot generate कर सकती है:<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="heap--vm-snapshots-with-memgraph"></span>`.memgraph` के साथ हीप / VM स्नैपशॉट
+
+अगर आपकी मुख्य रुचि **हीप ऑब्जेक्ट**, **आवंटन का स्रोत** या ऐसा स्नैपशॉट है जिसे दूसरी मशीन पर ले जाया जा सके, तो विशाल Mach-O कोर की तुलना में `.memgraph` अक्सर अधिक व्यावहारिक होता है। `leaks` टूलिंग लाइव प्रक्रिया से ऐसा स्नैपशॉट बना सकती है:<sup>[[2]](#references)</sup>
+
 ```bash
 # Capture a memory graph from a live process
 leaks <pid> -outputGraph /tmp/target.memgraph
@@ -162,29 +183,35 @@ leaks <pid> -outputGraph /tmp/target.memgraph
 # Include richer object content when you expect to inspect strings / heap data offline
 leaks <pid> -outputGraph /tmp/target-full.memgraph -fullContent
 ```
-फिर standard Apple tooling का उपयोग करके इसे offline triage करें:
+
+फिर मानक Apple टूलिंग से ऑफ़लाइन इसकी जाँच करें:
+
 ```bash
 vmmap /tmp/target.memgraph
 heap /tmp/target.memgraph
 stringdups /tmp/target-full.memgraph
 malloc_history /tmp/target.memgraph 0xADDR
 ```
-`stringdups` ही `-fullContent` capture को बनाए रखने का मुख्य कारण है, क्योंकि memory contents का वर्णन करने वाले labels minimal `.memgraph` से हटा दिए जाते हैं।
 
-यह विशेष रूप से उपयोगी है जब:
+`stringdups` ही `-fullContent` कैप्चर रखने का मुख्य कारण है, क्योंकि मेमोरी की सामग्री बताने वाले लेबल न्यूनतम `.memgraph` में शामिल नहीं होते।
 
-- आपको full core के बजाय **छोटा, shareable snapshot** चाहिए
-- `MallocStackLogging` enabled था और आपको **allocation backtraces** चाहिए
-- आपको पहले से कोई **interesting heap address** पता है और आप `malloc_history` के साथ pivot करना चाहते हैं
-- full dump का noise उचित है या नहीं तय करने से पहले आपको तुरंत **VM/heap breakdown** चाहिए
+यह खास तौर पर तब उपयोगी है जब:
 
-### Differential memgraph triage
+- आप पूरे कोर के बजाय **छोटा, साझा करने योग्य स्नैपशॉट** चाहते हों
+- `MallocStackLogging` सक्षम किया गया हो और आप **आवंटन के बैकट्रेस** चाहते हों
+- आपको पहले से **दिलचस्प हीप पता** मालूम हो और `malloc_history` की मदद से आगे जाँच करना चाहते हों
+- यह तय करने से पहले कि पूरा dump लेना अतिरिक्त शोर के लायक है या नहीं, आपको VM/heap का एक त्वरित **विभाजन** चाहिए
 
-यदि आप target के start होने के तरीके को control करते हैं, तो launch से पहले **historical allocation logging** enable करें, ताकि बाद के snapshots उपयोगी alloc/free backtraces को preserve कर सकें:
+### <span class="translation-source-anchor" id="differential-memgraph-triage"></span>डिफरेंशियल memgraph ट्रायेज
+
+अगर आप नियंत्रित कर सकते हैं कि लक्ष्य कैसे शुरू होता है, तो लॉन्च से पहले **ऐतिहासिक आवंटन लॉगिंग** सक्षम करें, ताकि बाद के स्नैपशॉट उपयोगी alloc/free बैकट्रेस सुरक्षित रखें:
+
 ```bash
 env MallocStackLoggingNoCompact=1 /path/to/TargetBinary
 ```
-फिर महत्वपूर्ण action के आसपास snapshots capture करें और उन्हें offline diff करें:
+
+फिर दिलचस्प कार्रवाई के आसपास स्नैपशॉट लें और उन्हें ऑफ़लाइन तुलना करें:
+
 ```bash
 # Baseline before login / decrypt / unpack
 leaks <pid> -outputGraph /tmp/pre.memgraph -fullContent -fullStackHistory
@@ -202,34 +229,37 @@ leaks /tmp/post.memgraph -referenceTree='CFData[50k+]'
 # Pivot into the preserved stack history at the interesting high-water mark
 malloc_history /tmp/post.memgraph -callTree -highWaterMark
 ```
-यह **post-authentication objects**, **बड़े `CFData` buffers**, या **anonymous VM regions** को अलग करने का एक व्यावहारिक तरीका है, जो केवल decryption, unpacking या secret-retrieval stage के बाद दिखाई देते हैं।
 
-## Swift-heavy targets: `swift-inspect`
+यह **प्रमाणीकरण के बाद बने ऑब्जेक्ट**, **बड़े `CFData` बफ़र**, या **अनाम VM क्षेत्र** अलग पहचानने का एक व्यावहारिक तरीका है, जो केवल डिक्रिप्शन, अनपैकिंग या गुप्त जानकारी प्राप्त करने के चरण के बाद दिखाई देते हैं।
 
-ऐसे applications के लिए जो high-value data को **Swift runtime objects** के अंदर रखते हैं, `swift-inspect`, LLDB या Frida का एक अच्छा complement हो सकता है। पहले सब कुछ dump करने के बजाय, आप live process से specific Swift runtime structures को query कर सकते हैं:
+## <span class="translation-source-anchor" id="swift-heavy-targets-swift-inspect"></span>Swift-प्रधान लक्ष्य: `swift-inspect`
+
+जिन ऐप्लिकेशन में उच्च-मूल्य वाला डेटा **Swift रनटाइम ऑब्जेक्ट** के भीतर रखा जाता है, उनके लिए `swift-inspect`, LLDB या Frida का अच्छा पूरक हो सकता है। पहले सब कुछ डंप करने के बजाय, आप लाइव प्रोसेस से खास Swift रनटाइम संरचनाओं के बारे में पूछताछ कर सकते हैं:
+
 ```bash
 # Usually available from the Xcode / Swift toolchain
 swift-inspect dump-raw-metadata <pid-or-name>
 swift-inspect dump-arrays <pid-or-name>
 swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 ```
-यह इन चीज़ों की पहचान करने में उपयोगी है:
 
-- दिलचस्प data को buffer करने वाले बड़े Swift arrays
-- Runtime पर loaded types को प्रकट करने वाले Metadata allocations
-- अधिक targeted dump करने से पहले Swift concurrency state (`Task`, actor, thread relationships)
+यह इनकी पहचान करने में उपयोगी है:
 
-Process का निरीक्षण कर पाने के बाद object-level runtime triage के लिए, [memory में objects पर dedicated page](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md) देखें।
+- दिलचस्प डेटा को बफ़र करने वाले बड़े Swift ऐरे
+- मेटाडेटा आवंटन, जो रनटाइम पर लोड हुए प्रकारों का पता देते हैं
+- अधिक लक्षित डंप लेने से पहले Swift concurrency की स्थिति (`Task`, actor और thread के संबंध)
 
-## Quick triage notes
+प्रोसेस का निरीक्षण कर पाने के बाद, ऑब्जेक्ट-स्तर के रनटाइम ट्रायेज के लिए [मेमोरी में ऑब्जेक्ट पर समर्पित पृष्ठ](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md) देखें।
 
-- `sysctl vm.swapusage` अभी भी **swap usage** और यह जाँचने का quick तरीका है कि swap **encrypted** है या नहीं।
-- `sleepimage` मुख्य रूप से **hibernate/safe sleep** scenarios में relevant रहता है, लेकिन modern systems आमतौर पर इसे protect करते हैं। इसलिए इसे **check किए जाने वाले artifact source** के रूप में देखें, न कि reliable acquisition path के रूप में।
-- Recent macOS releases पर **full physical memory imaging** की तुलना में **process-level dumping** आम तौर पर अधिक realistic है, जब तक कि आपके पास boot policy, SIP state और kext loading का control न हो।
+## <span class="translation-source-anchor" id="quick-triage-notes"></span>त्वरित ट्रायेज नोट्स
+
+- `sysctl vm.swapusage` अब भी **swap उपयोग** और यह जाँचने का त्वरित तरीका है कि swap **एन्क्रिप्टेड** है या नहीं।
+- `sleepimage` मुख्य रूप से **हाइबरनेट/सेफ़ स्लीप** के मामलों में प्रासंगिक है, लेकिन आधुनिक सिस्टम आम तौर पर इसकी सुरक्षा करते हैं; इसलिए इसे विश्वसनीय अधिग्रहण मार्ग के बजाय **जाँचने योग्य आर्टिफ़ैक्ट स्रोत** मानना चाहिए।
+- हाल के macOS संस्करणों में **प्रोसेस-स्तर पर डंप लेना** , आम तौर पर **पूर्ण भौतिक मेमोरी इमेजिंग** की तुलना में अधिक व्यावहारिक है—जब तक कि आप बूट नीति, SIP की स्थिति और kext लोडिंग को नियंत्रित न करते हों।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [To Allow or Not to get-task-allow: macOS Security Analysis](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
-- [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)
+- [1] [get-task-allow को अनुमति दें या नहीं: macOS सुरक्षा विश्लेषण](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [2] [leaks(1) मैन पेज](https://keith.github.io/xcode-man-pages/leaks.1.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

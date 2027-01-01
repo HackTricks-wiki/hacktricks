@@ -77,6 +77,8 @@ LiME 3 **फ़ॉर्मैट** का समर्थन करता ह�
 
 LiME का उपयोग सिस्टम पर डंप सहेजने के बजाय **नेटवर्क के ज़रिए डंप भेजने** के लिए भी किया जा सकता है, उदाहरण के लिए: `path=tcp:4444`
 
+अधिग्रहित सिस्टम-मेमोरी इमेज का विश्लेषण करने के लिए, [Volatility OS के प्रतीकों और प्रोफ़ाइलों](memory-dump-analysis/volatility-cheatsheet.md#os-profiles) के साथ आगे बढ़ें।
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>डिस्क इमेजिंग
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>बंद करना

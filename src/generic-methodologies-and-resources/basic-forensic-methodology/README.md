@@ -10,6 +10,7 @@
 | --- | --- |
 | अधिग्रहित करने के लिए डिवाइस या डिस्क इमेज | [इमेज अधिग्रहण और सत्यापन](image-acquisition-and-mount.md#acquisition) |
 | जाँच के लिए माउंट की जाने वाली इमेज | [इमेज माउंट करना और संदिग्ध फ़ाइल सिस्टम को संभालना](image-acquisition-and-mount.md#mount) |
+| लाइव-सिस्टम मेमोरी प्राप्त करना | [प्लैटफ़ॉर्म के अनुसार मेमोरी प्राप्त करने के प्रवेश बिंदु](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | मेमोरी इमेज | [मेमोरी डंप विश्लेषण और Volatility](memory-dump-analysis/README.md#volatility) |
 | छोटा क्रैश डंप | [मिनी-डंप क्रैश रिपोर्ट का निरीक्षण](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | नेटवर्क कैप्चर | [PCAP का निरीक्षण और जानकारी निकालना](pcap-inspection/README.md#extract-information) |
