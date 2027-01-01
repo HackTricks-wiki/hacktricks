@@ -77,6 +77,8 @@ LiME은 3가지 **형식**을 지원합니다:
 
 LiME은 `path=tcp:4444`와 같은 설정을 사용해 시스템에 저장하는 대신 **덤프를 네트워크로 전송**할 수도 있습니다.
 
+획득한 시스템 메모리 이미지 분석을 계속하려면 [Volatility OS 심볼 및 프로필](memory-dump-analysis/volatility-cheatsheet.md#os-profiles)을 참조하세요.
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>디스크 이미징
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>종료하기

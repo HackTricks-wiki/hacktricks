@@ -10,6 +10,7 @@
 | --- | --- |
 | 확보할 장치 또는 디스크 이미지 | [이미지 확보 및 검증](image-acquisition-and-mount.md#acquisition) |
 | 조사를 위해 마운트할 이미지 | [이미지 마운트 및 악성 파일 시스템 처리](image-acquisition-and-mount.md#mount) |
+| 라이브 시스템 메모리 획득 | [플랫폼별 메모리 획득 진입점](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | 메모리 이미지 | [메모리 덤프 분석 및 Volatility](memory-dump-analysis/README.md#volatility) |
 | 소형 크래시 덤프 | [미니덤프 크래시 보고서 검사](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | 네트워크 캡처 | [PCAP 검사 및 정보 추출](pcap-inspection/README.md#extract-information) |

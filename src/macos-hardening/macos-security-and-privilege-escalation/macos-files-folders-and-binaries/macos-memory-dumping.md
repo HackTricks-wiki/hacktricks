@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+획득한 시스템 메모리 이미지나 소규모 크래시 덤프는 [크로스 플랫폼 메모리 분석 색인](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task)을 사용하세요. 이 페이지에서는 macOS 수집과 프로세스/힙 검사를 함께 다룹니다.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>메모리 아티팩트
 
 ### <span class="translation-source-anchor" id="swap-files"></span>스왑 파일
