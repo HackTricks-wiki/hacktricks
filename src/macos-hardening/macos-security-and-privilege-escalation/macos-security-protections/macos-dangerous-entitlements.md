@@ -5,7 +5,9 @@
 Entitlementsは、オペレーティングシステムが署名済みコードに付与する機能やセキュリティ例外を宣言します。以下では、攻撃的な観点からの調査に特に役立つものを取り上げます。<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> なお、**`com.apple`** で始まるEntitlementsはサードパーティには利用できず、Appleのみが付与できます……ただし、エンタープライズ証明書を使用している場合は、実際には **`com.apple`** で始まる独自のEntitlementsを作成し、これに基づく保護を回避できます。
+> **`com.apple.*`はApple専用の名前空間ではありません。** macOSでは、`com.apple.security.get-task-allow`を含む公開App SandboxおよびHardened Runtimeのエンタイトルメントは、プロビジョニングプロファイルなしで指定できます。制限付きエンタイトルメントは、プロファイルのエンタイトルメント許可リストによる承認が必要です。エンタープライズ署名だけでは、任意の制限付きエンタイトルメントが承認されるわけではありません。署名で指定されたエンタイトルメントと、プロビジョニングによって承認されたエンタイトルメントを区別してください。<sup>[[15]](#references)</sup>
+
+プロファイルの確認については、[AMFIプロビジョニングプロファイル](macos-amfi-applemobilefileintegrity.md#provisioning-profiles)を参照してください。
 
 ## <span class="translation-source-anchor" id="high"></span>高
 
@@ -23,11 +25,15 @@ Entitlementsは、オペレーティングシステムが署名済みコード�
 
 ### `com.apple.security.get-task-allow`
 
-このentitlementにより、**`com.apple.security.cs.debugger`** entitlementを持つ他のプロセスは、このentitlementを持つバイナリが実行したプロセスのタスクポートを取得し、**そのプロセスにコードを注入**できます。詳しくは[**こちらをご覧ください**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html)。
+これは**デバッグ対象側でのオプトイン**です。Hardened Runtimeが通常ならアタッチをブロックする場合でも、承認されたデバッガーがプロセスのタスクポートを取得できるようにします。アタッチに成功すると、対象のセキュリティコンテキストでメモリアクセスとコードインジェクションが可能になります。呼び出し側の承認とサンドボックスの制約は引き続き適用されます。このエンタイトルメントは、すべてのプロセスに無条件で許可を与えるものではありません。<sup>[[16]](#references)</sup>
+
+[デバッグ可能なプロセスの検出とタスクポートインジェクション](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow)および[Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/)を参照してください。
 
 ### `com.apple.security.cs.debugger`
 
-Debugging Tool Entitlementを持つアプリは`task_for_pid()`を呼び出して、`Get Task Allow` entitlementが`true`に設定された、署名のないアプリやサードパーティ製アプリの有効なタスクポートを取得できます。ただし、デバッグツールのエンタイトルメントがあっても、**`Get Task Allow`エンタイトルメントを持たない**プロセスのタスクポートを**取得することはできません**。したがって、これらのプロセスはシステム整合性保護によって保護されています。詳しくは[**こちらをご覧ください**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)。<sup>[[3]](#references)</sup>
+これは**デバッガー側のエンタイトルメント**であり、すべてのプロセスをデバッグする許可ではありません。これにより、未署名コードや`get-task-allow`を持つサードパーティ製アプリなど、条件を満たす対象に対して`task_for_pid()`を使用できます。Appleは、root以外のデバッガーに対するDeveloper Toolsの承認プロンプトと、10時間有効な承認セッションについて説明しています。<sup>[[3]](#references)</sup>
+
+調査では、Hardened Runtimeが適用されていない対象へのアタッチと、検証した構成で`get-task-allow`を持つ対象へのプロンプトなしのアタッチも実証されています。**`get-task-allow`がないからといって、SIPによる保護があるとは限りません**。失敗を診断する際は、Hardened Runtime、SIP、デバッガーの承認を区別してください。<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ XNUのコメントには、想定される使用例と、攻撃者にとって�
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-このエンタイトルメントにより、ライブラリやコードのインジェクションに使われる可能性のある**DYLD環境変数を使用**できます。詳細は[**こちら**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)をご覧ください。<sup>[[5]](#references)</sup>
+この Hardened Runtime の例外により、`dyld` は `DYLD_*` 環境変数を読み取れるようになります。これは **ライブラリ検証を無効にするものではありません**。想定される署名 ID を持たないライブラリを注入するには、ライブラリ検証を無効にすることも必要です。単独で任意のライブラリを注入する手段としてではなく、`com.apple.security.cs.disable-library-validation` と併せて評価してください。<sup>[[5]](#references)</sup>
+
+[エンタイトルメントを組み合わせた注入ワークフロー](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment)と[DYLD 注入の制限](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries)を参照してください。
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager`または`com.apple.rootless.storage`。`TCC`
 
@@ -180,7 +188,7 @@ Trustcache/CDhashの保護を回避し、Apple製バイナリのダウングレ�
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-このエンタイトルメントにより、強制終了するために、ディスク上の**自身の実行ファイルのセクションを変更**できます。詳しくは[**こちらをご覧ください**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)。<sup>[[12]](#references)</sup>
+この権限により、実行可能メモリのコード署名保護が無効になり、アプリの実行ファイルをディスク上で変更しても、**通常のように強制終了されなくなります**》。これには `allow-unsigned-executable-memory` も含まれますが、**ライブラリ検証は無効になりません**。実行コードの変更と外部の dylib の読み込みは、別々のチェックとして扱ってください。<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > 実行可能メモリ保護を無効にするエンタイトルメントは、アプリから基本的なセキュリティ保護を取り除く強力なエンタイトルメントです。これにより、攻撃者が検知されることなくアプリの実行コードを書き換えられるようになります。可能な場合は、より限定的なエンタイトルメントを使用してください。
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKitエンタイトルメント**により、ユーザー空間のドライバーバイナリはIOKitインターフェースを通じてカーネルと直接通信できます。DriverKitバイナリは、USB、Thunderbolt、PCIe、HIDデバイス、オーディオ、ネットワークなどのハードウェアを管理します。
+このApple承認済みエンタイトルメントにより、拡張機能は**ユーザ空間ドライバとして実行**できます。カーネルやハードウェアへのアクセスを包括的に許可するものではありません。<sup>[[17]](#references)</sup>
 
-DriverKitバイナリを侵害すると、次のことが可能になります:
-- 不正な形式の`IOConnectCallMethod`呼び出しによる**カーネルの攻撃対象領域**へのアクセス
-- **USBデバイスの偽装**（HIDインジェクション用キーボードのエミュレート）
-- PCIe/Thunderboltインターフェース経由の**DMA攻撃**
+特定のハードウェアへのアクセスを推測する前に、USBおよびPCIの個別のトランスポートエンタイトルメントと、それらのデバイスマッチング辞書を確認してください。<sup>[[18]](#references)[[19]](#references)</sup>
+
+攻撃対象領域をレビューする際は、**ドライバ**と**クライアントアプリ**を区別してください。`com.apple.developer.driverkit.userclient-access`には、クライアントが接続できるドライバが列挙されています。`com.apple.developer.driverkit.allow-any-userclient-access`を持つドライバでは、どのアプリでもユーザクライアントとして接続できます。到達可能であることだけでは、悪用できるとは限りません。公開されているセレクタと、ドライバのユーザクライアント実装におけるスカラー数、構造体サイズ、コールバックの検証を確認してください。`IOConnectCallMethod`はDriverKitのユーザ空間ドライバに到達できるため、その存在だけでは、呼び出しがカーネルコードを対象としているとは断定できません。<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ IOKit/DriverKitの詳細な悪用手法については、以下を参照して�
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
@@ -314,5 +323,10 @@ IOKit/DriverKitの詳細な悪用手法については、以下を参照して�
 - [12] [Apple Developer — 実行可能メモリ保護を無効にするエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Developer — エンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Apple Developer Archive — Authorization Services プログラミングガイド](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125：コード署名の内部：プロビジョニングプロファイル](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — get-task-allow を許可するかどうか：macOS セキュリティ分析](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — DriverKit エンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — DriverKit USB トランスポートエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — DriverKit PCI トランスポートエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — DriverKit 拡張機能とクライアントアプリ間の通信](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}

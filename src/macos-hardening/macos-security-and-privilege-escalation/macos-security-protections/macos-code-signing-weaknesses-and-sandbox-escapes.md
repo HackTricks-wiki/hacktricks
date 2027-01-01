@@ -294,7 +294,9 @@ security find-generic-password -s com.apple.scopedbookmarksagent.xpc
 
 ### <span class="translation-source-anchor" id="what-they-are"></span>概要
 
-`com.apple.private.*`で始まるエンタイトルメントを使うと、文書化されておらず、サードパーティ開発者には提供されていない**Apple内部API**にアクセスできます。非公開エンタイトルメントを持つサードパーティ製バイナリは、企業向け証明書、MDM、またはApp Store以外での配布を通じてそれを取得しています。
+`com.apple.private.*`で始まるエンタイトルメントは、非公開の機能を示します。**エンタープライズ署名、MDM、またはApp Store以外での配布によって、それらが許可されると推測してはいけません。** macOSでは、制限付きエンタイトルメントを使用するにはプロビジョニングプロファイルでの許可が必要です。一部の公開App SandboxおよびHardened Runtimeエンタイトルメントには制限がありません。`codesign`で表示されるキーは申告であり、プロビジョニングによる許可や、保護された操作が成功することの証拠ではありません。<sup>[[8]](#references)</sup>
+
+機能ごとの前提条件と、デバッガー側およびターゲット側のエンタイトルメントの違いについては、[危険なエンタイトルメントのカタログ](macos-dangerous-entitlements.md)を参照してください。
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>危険な非公開エンタイトルメント
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [Apple Developer — コード署名ガイド](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h`（`CS_OPS_*`操作と`CLEAR_LV_ENTITLEMENT`）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c`（`csops` / `CS_OPS_CLEAR_LV`ハンドラー）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [macOSサンドボックス脱出の新時代：見過ごされてきた攻撃対象領域を掘り下げ、10件以上の新たな脆弱性を発見](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [CVE-2025-31191の分析：macOSのセキュリティスコープ付きブックマークを利用したサンドボックス脱出](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [CVE-2025-31191 の分析：macOS のセキュリティスコープ付きブックマークを利用したサンドボックス脱出](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125：コード署名の仕組み：プロビジョニングプロファイル](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
