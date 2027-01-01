@@ -6,7 +6,9 @@
 
 ## <span class="translation-source-anchor" id="prompt-leakage-via-debug-and-monitoring-endpoints"></span>디버그 및 모니터링 엔드포인트를 통한 프롬프트 유출
 
-추론 API를 **여러 사용자가 이용하는 민감한 서비스**로 취급하세요. 디버그 또는 모니터링 경로를 통해 프롬프트 내용, 슬롯 상태, 모델 메타데이터 또는 내부 대기열 정보를 노출할 수 있습니다. `llama.cpp`에서 `/slots` 엔드포인트는 슬롯별 상태를 노출하고 슬롯 검사/관리용으로만 사용되므로 특히 민감합니다.<sup>[[1]](#references)</sup>
+추론 API를 **여러 사용자가 사용하는 민감한 서비스**로 취급하세요. 디버그 또는 모니터링 경로를 통해 프롬프트 내용, 슬롯 상태, 모델 메타데이터 또는 내부 대기열 정보를 노출할 수 있습니다.<sup>[[1]](#references)</sup>
+
+현재 `llama.cpp`에서 `GET /slots`은 기본적으로 활성화되어 있지만, 일반적으로 전체 프롬프트가 아닌 처리 지표와 샘플링 설정을 반환합니다. <sup>[[2]](#references)[[5]](#references)</sup> `LLAMA_SERVER_SLOTS_DEBUG`를 0이 아닌 값으로 설정하면 슬롯 응답에서 프롬프트와 생성된 텍스트가 다시 노출됩니다.<sup>[[6]](#references)</sup> 공유 배포 환경에서는 이 설정을 지정하지 않거나 0으로 설정하세요. `/slots` 응답에 접근할 수 있다는 사실만으로 프롬프트가 노출된다고 단정할 수는 없습니다.<sup>[[6]](#references)[[1]](#references)</sup>
 
 외부에 노출된 모델 러너와 관련 AI 서비스의 블랙박스 핑거프린팅 및 테스트는 [노출된 자체 호스팅 AI 서비스](AI-Exposed-Self-Hosted-AI-Services.md)를 확인하세요.
 
@@ -39,7 +41,9 @@ server {
 
 ## <span class="translation-source-anchor" id="rootless-containers-with-no-network-and-unix-sockets"></span>네트워크 및 UNIX 소켓을 사용하지 않는 루트리스 컨테이너
 
-추론 데몬이 UNIX 소켓 수신을 지원한다면 TCP보다 UNIX 소켓을 우선하고, 컨테이너를 **네트워크 스택 없이** 실행하세요:<sup>[[1]](#references)</sup>
+추론 데몬이 UNIX 소켓 수신을 지원한다면 TCP보다 이를 우선 사용하고, 컨테이너를 **네트워크 연결이 없는 격리된 네트워크 네임스페이스**에서 실행하세요.<sup>[[9]](#references)</sup>
+
+CUDA 예제를 사용하려면 NVIDIA CDI 사양을 생성하고, 매핑된 컨테이너 사용자에게 호스트 장치 권한을 부여해야 합니다. 모든 GPU를 위임하는 대신 GPU 하나를 명시적으로 선택하세요.<sup>[[7]](#references)</sup>
 
 ```bash
 podman run --rm -d \
@@ -47,6 +51,7 @@ podman run --rm -d \
   --user 1000:1000 \
   --userns=keep-id \
   --umask=007 \
+  --device nvidia.com/gpu=0 \
   --volume /var/lib/models:/models:ro \
   --volume /srv/llm/socks:/run/llama-cpp \
   ghcr.io/ggml-org/llama.cpp:server-cuda13 \
@@ -69,19 +74,23 @@ Benefits:
 GPU 기반 추론에서 `/dev/nvidia*` 파일은 대규모 드라이버 `ioctl()` 핸들러와 잠재적으로 공유되는 GPU 메모리 관리 경로를 노출하므로 가치가 높은 로컬 공격 표면입니다.<sup>[[1]](#references)</sup>
 
 - `/dev/nvidia*`를 모든 사용자가 쓰기 가능하도록 두지 마세요.
-- `nvidia`, `nvidiactl`, `nvidia-uvm` 장치 파일은 `NVreg_DeviceFileUID/GID/Mode`, udev 규칙 및 ACL로 제한하여 매핑된 컨테이너 UID만 열 수 있게 하세요.
+- `NVreg_DeviceFileUID/GID/Mode` 및 매핑된 사용자 ACL을 `/dev/nvidia[0-9]*`와 `/dev/nvidiactl`에 사용하되, `nvidia-modprobe`를 통한 생성 경로에서는 해당 모듈 매개변수를 읽지 않으므로 `/dev/nvidia-uvm` 및 `/dev/nvidia-uvm-tools`의 권한은 별도로 적용하세요.<sup>[[8]](#references)[[1]](#references)</sup>
 - 헤드리스 추론 호스트에서는 `nvidia_drm`, `nvidia_modeset`, `nvidia_peermem` 등 불필요한 모듈을 블랙리스트에 추가하세요.
 - 추론 시작 시 런타임이 필요에 따라 `modprobe`를 실행해 모듈을 불러오도록 두지 말고, 부팅 시 필요한 모듈만 미리 로드하세요.
 
-Example:
+주요 NVIDIA 장치 노드에 사용할 `/etc/modprobe.d/nvidia-devices.conf` 예시:<sup>[[8]](#references)[[1]](#references)</sup>
 
-```bash
+```text
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
+위의 모듈 설정으로 UVM 노드의 보안이 강화되었다고 가정하지 마세요. 장치 생성 규칙이나 서비스를 통해 노드의 모드와 매핑된 사용자 ACL을 별도로 적용한 다음, 드라이버를 다시 로드하거나 재부팅한 후 실제 권한을 확인하세요.<sup>[[8]](#references)[[1]](#references)</sup>
+
 중요하게 검토해야 할 항목 중 하나는 **`/dev/nvidia-uvm`** 입니다. 워크로드에서 `cudaMallocManaged()`를 명시적으로 사용하지 않더라도, 최신 CUDA 런타임에는 `nvidia-uvm`이 필요할 수 있습니다. 이 장치는 공유되며 GPU 가상 메모리 관리를 처리하므로, 테넌트 간 데이터 노출이 발생할 수 있는 지점으로 간주하세요. 추론 백엔드에서 지원한다면 Vulkan 백엔드는 흥미로운 절충안이 될 수 있습니다. 컨테이너에 `nvidia-uvm`을 전혀 노출하지 않아도 될 수 있기 때문입니다.<sup>[[1]](#references)</sup>
+
+기본 네임스페이스 및 장치 액세스 경계에 대한 자세한 내용은 [컨테이너 보안](../linux-hardening/containers-namespaces/container-security/)을 참조하세요.
 
 ## <span class="translation-source-anchor" id="lsm-confinement-for-inference-workers"></span>추론 워커를 위한 LSM 격리
 
@@ -113,5 +122,10 @@ owner /srv/llm/** rw,
 - [2] [llama.cpp 서버 README](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [3] [Podman Quadlet: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
 - [4] [CNCF 컨테이너 장치 인터페이스(CDI) 사양](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
+- [5] [llama.cpp — 기본적으로 슬롯 모니터링을 활성화하고 메트릭만 응답](https://github.com/ggml-org/llama.cpp/commit/0d161f021aa33ec0e90cce96f5d1a88925557327)
+- [6] [llama.cpp — 슬롯 직렬화 및 디버그 모드 적용](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-context.cpp)
+- [7] [NVIDIA Container Toolkit — CDI 지원](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
+- [8] [NVIDIA nvidia-modprobe — 장치 노드 권한 초기화 및 UVM 생성](https://github.com/NVIDIA/nvidia-modprobe/blob/e5512245994c07cb0aaaa22c1d3cbf72f452cb01/modprobe-utils/nvidia-modprobe-utils.c)
+- [9] [Podman 실행 — 네트워크 네임스페이스 및 장치 액세스](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 
 {{#include ../banners/hacktricks-training.md}}
