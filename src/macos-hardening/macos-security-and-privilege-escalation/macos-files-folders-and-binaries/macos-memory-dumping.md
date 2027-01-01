@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Para imágenes de memoria del sistema adquiridas o volcados pequeños de fallos, usa el [índice multiplataforma de análisis de memoria](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Esta página reúne la adquisición de macOS y la inspección de procesos y montículos.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Artefactos de memoria
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Archivos de intercambio

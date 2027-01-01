@@ -77,6 +77,8 @@ LiME admite 3 **formatos**:
 
 LiME también se puede usar para **enviar el volcado por red** en lugar de guardarlo en el sistema, usando algo como: `path=tcp:4444`
 
+Para analizar la imagen de memoria del sistema adquirida, continúa con [Símbolos y perfiles de SO de Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Creación de imágenes de disco
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Apagado
