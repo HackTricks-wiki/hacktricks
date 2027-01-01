@@ -10,6 +10,7 @@ Skorzystaj z sekcji **Informatyka śledcza** w nawigacji książki albo wybierz 
 | --- | --- |
 | Urządzenie lub obraz dysku do pozyskania | [Pozyskiwanie i weryfikacja obrazu](image-acquisition-and-mount.md#acquisition) |
 | Obraz do zamontowania w celu analizy | [Montowanie obrazów i obsługa niebezpiecznych systemów plików](image-acquisition-and-mount.md#mount) |
+| Pozyskiwanie pamięci działającego systemu | [Punkty wejścia do pozyskiwania pamięci według platformy](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Obraz pamięci | [Analiza zrzutu pamięci i Volatility](memory-dump-analysis/README.md#volatility) |
 | Mały zrzut awaryjny | [Analiza raportu o awarii w formacie minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Przechwycony ruch sieciowy | [Analiza plików PCAP i ekstrakcja informacji](pcap-inspection/README.md#extract-information) |

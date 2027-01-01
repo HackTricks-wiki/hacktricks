@@ -77,6 +77,8 @@ LiME obsługuje 3 **formaty**:
 
 LiME może też **wysyłać zrzut przez sieć** , zamiast zapisywać go w systemie, na przykład przy użyciu: `path=tcp:4444`
 
+Aby przeanalizować pozyskany obraz pamięci systemowej, przejdź dalej do [symboli i profili systemów operacyjnych Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Obrazowanie dysku
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Wyłączanie
