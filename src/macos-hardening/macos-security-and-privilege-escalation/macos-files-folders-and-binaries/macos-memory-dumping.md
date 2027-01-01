@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+For acquired system-memory images or small crash dumps, use the [cross-platform memory-analysis index](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). This page keeps macOS acquisition and process/heap inspection together.
+
 ## Memory Artifacts
 
 ### Swap Files

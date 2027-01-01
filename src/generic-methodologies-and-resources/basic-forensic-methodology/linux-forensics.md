@@ -77,6 +77,8 @@ LiME supports 3 **formats**:
 
 LiME can also be used to **send the dump via network** instead of storing it on the system using something like: `path=tcp:4444`
 
+For analysis of the acquired system-memory image, continue with [Volatility OS symbols and profiles](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### Disk Imaging
 
 #### Shutting down

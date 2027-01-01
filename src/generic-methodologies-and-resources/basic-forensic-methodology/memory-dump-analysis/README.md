@@ -2,9 +2,19 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Start
+## Choose by evidence or task
 
-Start **searching** for **malware** inside the pcap. Use the **tools** mentioned in [**Malware Analysis**](../malware-analysis.md).
+Choose an analysis path for the evidence you already have, or follow the platform-specific acquisition links. Collection prerequisites and limitations remain with each workflow.
+
+| Evidence or task | Start here |
+| --- | --- |
+| Acquired system-memory image | [Volatility overview](#volatility) and [OS symbols and profiles](volatility-cheatsheet.md#os-profiles) |
+| Small crash dump | [Minidump crash-report inspection](#mini-dump-crash-report) |
+| Acquire memory from a running Linux system | [LiME acquisition, matching kernel headers, and output formats](../linux-forensics.md#memory-dump) |
+| Acquire Android physical memory | [LiME acquisition and device/kernel prerequisites](../android-forensics.md#memory) |
+| Acquire physical memory from a supported legacy Intel Mac | [osxpmem workflow and modern macOS limitations](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#dumping-memory-with-osxpmem) |
+| Capture a macOS process core | [LLDB process dumping and attach prerequisites](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#live-process-dumping-with-lldb) |
+| Capture or inspect a macOS heap/VM snapshot | [`.memgraph` capture, offline inspection, and differential triage](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#heap--vm-snapshots-with-memgraph) |
 
 ## [Volatility](volatility-cheatsheet.md)
 
@@ -31,6 +41,10 @@ You can also inspect the exception and view the module's disassembly.<sup>[[4]](
 Anyway, Visual Studio isn't the best tool to perform an analysis of the depth of the dump.
 
 You should **open** it using **IDA** or **Radare** to inspection it in **depth**.
+
+## Related PCAP evidence
+
+Start **searching** for **malware** inside the pcap. Use the **tools** mentioned in [**Malware Analysis**](../malware-analysis.md).
 
 ## References
 

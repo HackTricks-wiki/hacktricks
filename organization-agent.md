@@ -8,12 +8,13 @@ Paths omit src/; shorthand is topic-relative. Prefixes: Network/ = network-servi
 
 ## Boundaries
 
-- Forensics: top-level SUMMARY; stable generic-methodologies-and-resources/basic-forensic-methodology/ paths. Route by evidence; acquisition, artifacts and Stego stay distinct.
+- Forensics: top-level SUMMARY; stable generic-methodologies-and-resources/basic-forensic-methodology/ paths. Route by evidence; separate acquisition/artifacts/Stego.
 - Linux logs/journals/audit/history/usbrip → Forensics linux-log-analysis.md; acquisition/filesystems/traces/eBPF → linux-forensics.md#choose-by-evidence-or-task. Linux links in; keep journal filter/offline variants.
 - Forensics EVTX/event IDs → windows-forensics/windows-event-logs.md; disk/app/hives → windows-forensics/README.md; thumbnails/registry peer Emails.
+- RAM entry → Forensics memory-dump-analysis/README.md#choose-by-evidence-or-task; keep acquisition platform-specific and system/process/heap distinctions.
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
-- JTAG/TAP/boundary scan/SWD → Hardware hardware-hacking/jtag.md; its README is interface-only. SWO/ETM stays arm-coresight-instruction-tracing.md: a separate trace-capture task.
+- JTAG/TAP/boundary scan/SWD → Hardware hardware-hacking/jtag.md; README: interfaces only. SWO/ETM → arm-coresight-instruction-tracing.md: distinct trace-capture task.
 - ADB TCP/5555 → Network/5555-android-debug-bridge.md; Android adb-commands.md: tool reference; mDNS links in.
 - DNSCat: tunnel → Generic Hacking; PCAP → Forensics.
 - Messenger receipt timing and WhatsApp prekey refills → Generic Methodologies; Privacy links there.
@@ -26,14 +27,14 @@ Paths omit src/; shorthand is topic-relative. Prefixes: Network/ = network-servi
 - POSIX CPU timer TOCTOU/ptrace → binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md; Linux links to Binary.
 - AI catalog → AI/AI-Model-Tools-and-Platforms.md; hardening → AI/AI-Self-Hosted-LLM-Inference-Hardening.md (deployment ≠ taxonomy/testing). Burp MCP → Web; MCP tests → AI.
 - WebRTC DTLS/ICE race DoS → Network/webrtc-media-server-dtls-race-dos.md; TURN relay distinct.
-- OT safety/protocol entry → industrial-control-systems/README.md; refrigeration case → industrial-control-systems/supervisory-refrigeration-controller-abuse.md; protocol tests → Network; DDS/RTPS → Network/dds-rtps-security.md.
+- OT safety → industrial-control-systems/README.md; refrigeration → its supervisory-refrigeration-controller-abuse.md; protocol tests → Network; DDS/RTPS → Network/dds-rtps-security.md.
 - Android imaging/LiME → Forensics android-forensics.md; Mobile owns app tests; malware separate.
 - Firmware acquisition/decryption/updates/boot → hardware-physical-access/firmware-analysis/README.md; retain XFlash Carbonara/Synology PAT/SPK.
 - Referer leakage/Referrer-Policy → Web/referer-header-and-referrer-policy.md; OAuth links there.
 - UTF-16 script/ICO sniffing → Web/xs-search/README.md#content-sniffing-leaks-utf-16-scripts-and-ico-image-widths; XSSI/headers/exfiltration link there.
 - XSS exfiltration script → Web/xss-cross-site-scripting/xss-information-exfiltration-payload.md.
 - Blockchain → top-level Blockchain; Bitcoin P2P stays in Network, DApp tests in Web, cryptocurrency privacy in Privacy.
-- Editor execution (VSIX, MSBuild) → desktop-application-security/; Electron webview escapes stay Electron; OS plugin/DLL hijacking stays Windows.
+- VSIX/MSBuild editor execution → desktop-application-security/; Electron webviews stay Electron; OS plugin/DLL hijacking stays Windows.
 - Electron renderer/IPC → desktop-application-security/electron-desktop-apps/README.md; updater/ASAR separate; OS injection stays with OS.
 - VM guest surfaces → binary-exploitation/vm-escape-and-hypervisor-exploitation.md; Slirp allocator stays in libc-heap/.
 - Web APIs → Web/web-api-pentesting.md; Swagger/WSDL children; GraphQL/Firebase siblings; Cloud owns provider APIs.
@@ -53,7 +54,7 @@ Paths omit src/; shorthand is topic-relative. Prefixes: Network/ = network-servi
 - vManage local ConfD/REST/import → Network/cisco-sd-wan-manager-local-privilege-escalation.md; UDP/12346 separate.
 - macOS: AppleDouble/ACL → macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md (FS Tricks/Gatekeeper link; keep variants). Interpreter startup → macos-proces-abuse/macos-interpreter-startup-file-injection.md; shell/Python/PowerShell separate.
 - MIFARE Classic balance tampering → hardware-physical-access/radio-hacking/pentesting-rfid.md#mifare-classic-offline-stored-value-tampering-broken-crypto1; Proxmark is tool reference.
-- Flipper iButton actions → hardware-physical-access/radio-hacking/flipper-zero/fz-ibutton.md; radio-hacking/ibutton.md owns 1-Wire background. Hub links both directly.
+- Flipper iButton → hardware-physical-access/radio-hacking/flipper-zero/fz-ibutton.md; radio-hacking/ibutton.md: 1-Wire background. Hub links both.
 - PostgreSQL lo_import/dblink_connect exfiltration → Web/sql-injection/postgresql-injection/README.md; other dblink tasks remain separate.
 - Network PHP php-useful-functions-disable_functions-open_basedir-bypass/: safe_mode command-path/fopen/proc_open → legacy-php-safe-mode-bypasses.md; pcntl_exec → README.md#pcntl_exec-command-execution-with-disabled-functions; Perl separate.
 - Apache mod_cgi handler → Network/Web/cgi.md; PHP disable_functions links there; not Shellshock.
@@ -70,20 +71,20 @@ Paths omit src/; shorthand is topic-relative. Prefixes: Network/ = network-servi
 - Disk/media analysis → Forensics; hidden-data triage → stego/workflow/README.md; audio extraction → stego/audio/README.md.
 - Forensics Zeek/RITA logs → network-log-analysis.md; captures → pcap-inspection/README.md. SUMMARY peers by evidence; keep log examples together.
 - Live iptables/Suricata → linux-hardening/network-information/iptables-and-suricata.md; offline PCAP → Forensics. Keep NFQUEUE/signatures together; commands link to baseline rules.
-- Forensics file-integrity-monitoring.md: live FIM/baselines; Docker: snapshots. Link, don't merge.
+- Forensics file-integrity-monitoring.md: live FIM/baselines ≠ Docker snapshots. Cross-link.
 - Unsorted-bin global_max_fast → binary-exploitation/libc-heap/unsorted-bin-attack.md; fastbin __free_hook PoCs → binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md. Distinct cases.
 - UDP RPC/Anno 1404 → Network/custom-udp-rpc-file-transfer.md, not HTTP; asset relocation → Binary.
 - SAST/C++ → Generic code-review tools; Web/AI link in.
-- Forward shell over existing RCE (outbound blocked) → generic-hacking/forward-shells-over-rce.md; reverse-shell pages link there. Not connect-back or TTY upgrade.
+- Forward shell over RCE (outbound blocked) → generic-hacking/forward-shells-over-rce.md; reverse-shells link in. Not connect-back or TTY upgrade.
 - Deserialization → Web/deserialization/README.md: surface-first; SUMMARY by language; JSF ≠ ASP.NET ViewState.
 
 ## Lookup terms
 
 - Cookie-bomb → Cookies; onerror → XS-Leaks; SS-Leaks → Dangling Markup.
-- tel URI ext/OTP delivery-rate keys → Web/phone-number-injections.md#otp-rate-limit-bypass; registration, MFA and rate-limit pages link directly.
+- tel URI ext/OTP delivery-rate keys → Web/phone-number-injections.md#otp-rate-limit-bypass; registration/MFA/rate-limit link directly.
 - JSP getContextPath() XSS → Web/xss-cross-site-scripting/README.md#jsp-context-path-resource-url-manipulation; 80/443 and Tomcat link there.
 
 ## Deferred
 
 - Audit Network 80/443, SMB WMI/DCOM, macOS auto-start before splitting.
-- Windows Security Controls copies diverge on AppLocker/EFS/gMSA/LAPS/CLM/citations; verify their union before deletion.
+- Windows Security Controls: verify AppLocker/EFS/gMSA/LAPS/CLM/citation union before merging.

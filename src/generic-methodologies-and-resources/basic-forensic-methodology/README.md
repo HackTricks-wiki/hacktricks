@@ -10,6 +10,7 @@ Use the **Digital Forensics** section in the book navigation, or choose an entry
 | --- | --- |
 | Device or disk image to acquire | [Image acquisition and verification](image-acquisition-and-mount.md#acquisition) |
 | Image to mount for examination | [Mounting images and handling hostile filesystems](image-acquisition-and-mount.md#mount) |
+| Live-system memory to acquire | [Memory acquisition entry points by platform](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Memory image | [Memory dump analysis and Volatility](memory-dump-analysis/README.md#volatility) |
 | Small crash dump | [Minidump crash-report inspection](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Network capture | [PCAP inspection and information extraction](pcap-inspection/README.md#extract-information) |

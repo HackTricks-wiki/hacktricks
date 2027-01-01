@@ -63,6 +63,8 @@ nc localhost 4444 > ram.lime
 
 LiME can instead write to device storage with `path=/sdcard/ram.lime`, but that changes the device's storage and requires enough free space. Record that side effect and hash the acquired image.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
+For the book's memory-image analysis and crash-dump entry points, see [Memory dump analysis](memory-dump-analysis/README.md#choose-by-evidence-or-task).
+
 ## References
 
 - [1] [NIST SP 800-101 Rev. 1 - Guidelines on Mobile Device Forensics](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
