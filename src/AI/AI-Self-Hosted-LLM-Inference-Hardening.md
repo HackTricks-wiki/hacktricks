@@ -6,7 +6,9 @@ Die gebruik van ’n plaaslike LLM-bediener vir vertroulike data skep ’n ander
 
 ## <span class="translation-source-anchor" id="prompt-leakage-via-debug-and-monitoring-endpoints"></span>Uitlek van aanwysings via ontfoutings- en moniteringsendpunte
 
-Behandel die afleidings-API as ’n **sensitiewe diens vir veelvuldige gebruikers**. Ontfoutings- of moniteringsroetes kan die inhoud van aanwysings, gleuftoestand, modelmetadata of interne tou-inligting blootlê. In `llama.cpp` is die `/slots`-eindpunt besonder sensitief omdat dit toestand per gleuf blootlê en slegs vir gleufinspeksie/-bestuur bedoel is.<sup>[[1]](#references)</sup>
+Behandel die afleidings-API as ’n **diens wat sensitief is vir veelvuldige gebruikers**. Ontfoutings- of moniteringsroetes kan promptinhoud, gleuftoestand, modelmetadata of interne tou-inligting blootstel.<sup>[[1]](#references)</sup>
+
+In huidige `llama.cpp` is `GET /slots` by verstek geaktiveer, maar dit gee gewoonlik verwerkingsmetrieke en steekproefinstellings terug, nie volledige prompts nie.<sup>[[2]](#references)[[5]](#references)</sup> As `LLAMA_SERVER_SLOTS_DEBUG` op ’n nie-nulwaarde gestel word, stel dit prompt- en gegenereerde teks weer in gleufantwoorde bloot.<sup>[[6]](#references)</sup> Laat dit ongestel of op nul in gedeelde ontplooiings; ’n toeganklike `/slots`-antwoord bewys op sigself nie dat prompts blootgelê is nie.<sup>[[6]](#references)[[1]](#references)</sup>
 
 Vir swartboksvingerafdrukke en toetsing van blootgestelde modeluitvoerders en verwante KI-dienste, kyk na [Blootgestelde self-gehoste KI-dienste](AI-Exposed-Self-Hosted-AI-Services.md).
 
@@ -39,7 +41,9 @@ server {
 
 ## <span class="translation-source-anchor" id="rootless-containers-with-no-network-and-unix-sockets"></span>Wortellose houers sonder netwerk en met UNIX-sokke
 
-As die afleidingsdaemon op ’n UNIX-sok kan luister, verkies dit bo TCP en laat loop die houer met **geen netwerkstapel**:<sup>[[1]](#references)</sup>
+As die afleidingsdaemon luister op ’n UNIX-sokkel ondersteun, verkies dit bo TCP en laat die houer loop in ’n **geïsoleerde netwerknaamruimte sonder netwerkverbinding**.<sup>[[9]](#references)</sup>
+
+Die CUDA-voorbeeld vereis ’n gegenereerde NVIDIA-CDI-spesifikasie en gasheertoesteltoestemmings vir die toegewysde houergebruiker. Kies een GPU uitdruklik eerder as om alle GPU’s te delegeer.<sup>[[7]](#references)</sup>
 
 ```bash
 podman run --rm -d \
@@ -47,6 +51,7 @@ podman run --rm -d \
   --user 1000:1000 \
   --userns=keep-id \
   --umask=007 \
+  --device nvidia.com/gpu=0 \
   --volume /var/lib/models:/models:ro \
   --volume /srv/llm/socks:/run/llama-cpp \
   ghcr.io/ggml-org/llama.cpp:server-cuda13 \
@@ -69,19 +74,23 @@ Vir aanhoudende ontplooiings kan dieselfde beperkings as Podman Quadlet-eenhede 
 Vir GPU-aangedrewe afleiding is `/dev/nvidia*`-lêers waardevolle plaaslike aanvalsoppervlakke omdat hulle groot drywer-`ioctl()`-hanteerders en moontlik gedeelde GPU-geheuebestuurspaaie blootstel.<sup>[[1]](#references)</sup>
 
 - Moenie `/dev/nvidia*` wêreldskryfbaar laat nie.
-- Beperk `nvidia`, `nvidiactl` en `nvidia-uvm` met `NVreg_DeviceFileUID/GID/Mode`, udev-reëls en ACL’s sodat slegs die toegewysde houer-UID dit kan oopmaak.
+- Gebruik `NVreg_DeviceFileUID/GID/Mode` en ACL’s vir gekarteerde gebruikers vir `/dev/nvidia[0-9]*` en `/dev/nvidiactl`, maar dwing toestemmings afsonderlik af vir `/dev/nvidia-uvm` en `/dev/nvidia-uvm-tools`, omdat die skeppingsroete via `nvidia-modprobe` nie dié moduleparameters lees nie.<sup>[[8]](#references)[[1]](#references)</sup>
 - Swartlys onnodige modules soos `nvidia_drm`, `nvidia_modeset` en `nvidia_peermem` op koplose afleidingsgashere.
 - Laai slegs die vereiste modules vooraf tydens selflaai, eerder as om die looptyd toe te laat om dit opportunisties met `modprobe` tydens die opstart van afleiding te laai.
 
-Example:
+Voorbeeld van `/etc/modprobe.d/nvidia-devices.conf` vir die hoof-NVIDIA-toestelnodusse:<sup>[[8]](#references)[[1]](#references)</sup>
 
-```bash
+```text
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
+Moenie aanvaar dat die module-instellings hier bo die UVM-nodusse beveilig het nie. Dwing hul modus en ACL’s vir gekarteerde gebruikers afsonderlik af deur ’n toestelskeppingsreël of -diens, en verifieer dan die effektiewe toestemmings nadat die drywer herlaai is en ná herlaaie van die stelsel.<sup>[[8]](#references)[[1]](#references)</sup>
+
 Een belangrike beoordelingspunt is **`/dev/nvidia-uvm`**. Selfs al gebruik die werklading nie uitdruklik `cudaMallocManaged()` nie, kan onlangse CUDA-looptye steeds `nvidia-uvm` vereis. Omdat hierdie toestel gedeel word en GPU-virtuele geheuebestuur hanteer, moet dit as ’n oppervlak vir datablootstelling tussen huurders beskou word. As die afleidingsagterkant dit ondersteun, kan ’n Vulkan-agterkant ’n interessante kompromis wees, omdat dit kan verhoed dat `nvidia-uvm` enigsins aan die houer blootgestel word.<sup>[[1]](#references)</sup>
+
+Sien [Houer-sekuriteit](../linux-hardening/containers-namespaces/container-security/) vir die onderliggende naamruimte- en toesteltoeganggrense.
 
 ## <span class="translation-source-anchor" id="lsm-confinement-for-inference-workers"></span>LSM-beperking vir afleidingswerkers
 
@@ -113,5 +122,10 @@ owner /srv/llm/** rw,
 - [2] [llama.cpp-bediener-README](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [3] [Podman-quadlets: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
 - [4] [CNCF Container Device Interface (CDI)-spesifikasie](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
+- [5] [llama.cpp — aktiveer gleufmonitering by verstek met ’n antwoord wat slegs maatstawwe bevat](https://github.com/ggml-org/llama.cpp/commit/0d161f021aa33ec0e90cce96f5d1a88925557327)
+- [6] [llama.cpp — gleufserialisering en beheer van ontfoutingsmodus](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-context.cpp)
+- [7] [NVIDIA Container Toolkit — CDI-ondersteuning](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
+- [8] [NVIDIA nvidia-modprobe — inisialisering van toestelnode-toestemmings en UVM-skepping](https://github.com/NVIDIA/nvidia-modprobe/blob/e5512245994c07cb0aaaa22c1d3cbf72f452cb01/modprobe-utils/nvidia-modprobe-utils.c)
+- [9] [Podman run — netwerknaamruimtes en toesteltoegang](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 
 {{#include ../banners/hacktricks-training.md}}
