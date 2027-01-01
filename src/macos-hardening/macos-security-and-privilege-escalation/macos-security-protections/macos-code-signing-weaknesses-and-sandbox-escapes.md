@@ -294,7 +294,9 @@ Dies ist eine **Technik für gepatchte Versionen**: Nutzen Sie sie, um die Vertr
 
 ### <span class="translation-source-anchor" id="what-they-are"></span>Was sie sind
 
-Entitlements mit dem Präfix `com.apple.private.*` gewähren Zugriff auf **interne Apple-APIs** , die nicht dokumentiert sind und Drittentwicklern nicht zur Verfügung stehen. Drittanbieter-Binärdateien mit privaten Entitlements haben diese über ein Enterprise-Zertifikat, MDM oder eine Verteilung außerhalb des App Store erhalten.
+Entitlements mit dem Präfix `com.apple.private.*` kennzeichnen private Funktionen. **Leiten Sie nicht daraus ab, dass Enterprise-Signierung, MDM oder eine Verteilung außerhalb des App Store diese autorisieren.** Unter macOS müssen eingeschränkte Entitlements in einem Bereitstellungsprofil autorisiert sein; einige öffentliche App-Sandbox- und Hardened-Runtime-Entitlements sind uneingeschränkt. Ein von `codesign` ausgegebener Schlüssel ist eine Behauptung, kein Beleg dafür, dass das Bereitstellungsprofil ihn autorisiert oder dass ein geschützter Vorgang erfolgreich ist.<sup>[[8]](#references)</sup>
+
+Im [Katalog gefährlicher Entitlements](macos-dangerous-entitlements.md) finden Sie die vorausgesetzten Berechtigungen für einzelne Funktionen sowie die Unterscheidung zwischen Entitlements auf Debugger- und Zielseite.
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>Gefährliche private Entitlements
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Apple Developer – Leitfaden zur Codesignierung](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h` (`CS_OPS_*`-Operationen und `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (Handler für `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [Eine neue Ära von Sandbox-Ausbrüchen unter macOS: Einblick in eine übersehene Angriffsfläche und die Entdeckung von mehr als 10 neuen Schwachstellen](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [Analyse von CVE-2025-31191: Ein Sandbox-Ausbruch unter macOS mithilfe sicherheitsbezogener Lesezeichen](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [Analyse von CVE-2025-31191: Ein Sandbox-Ausbruch unter macOS mithilfe von sicherheitsbereichsbezogenen Lesezeichen](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125: Einblick in die Codesignierung: Bereitstellungsprofile](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
