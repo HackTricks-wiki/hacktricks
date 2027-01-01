@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Pour les images de mémoire système acquises ou les petits vidages sur incident, utilisez l’[index d’analyse mémoire multiplateforme](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Cette page regroupe l’acquisition macOS et l’inspection des processus et du tas.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Artefacts mémoire
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Fichiers d’échange

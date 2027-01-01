@@ -10,6 +10,7 @@ Utilisez la section **Informatique légale** dans la navigation du livre, ou cho
 | --- | --- |
 | Appareil ou image disque à acquérir | [Acquisition et vérification d’images](image-acquisition-and-mount.md#acquisition) |
 | Image à monter pour examen | [Montage d’images et gestion des systèmes de fichiers hostiles](image-acquisition-and-mount.md#mount) |
+| Acquisition de la mémoire du système en cours d’exécution | [Points d’entrée de l’acquisition de mémoire par plateforme](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Image mémoire | [Analyse de vidages mémoire et Volatility](memory-dump-analysis/README.md#volatility) |
 | Petit vidage sur incident | [Examen des rapports d’incident Minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Capture réseau | [Examen de fichiers PCAP et extraction d’informations](pcap-inspection/README.md#extract-information) |

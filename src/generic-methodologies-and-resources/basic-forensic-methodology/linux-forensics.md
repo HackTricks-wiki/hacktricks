@@ -77,6 +77,8 @@ LiME prend en charge 3 **formats** :
 
 LiME peut également **envoyer le vidage via le réseau** au lieu de l’enregistrer sur le système, en utilisant par exemple : `path=tcp:4444`
 
+Pour analyser l’image mémoire système acquise, poursuivez avec [les symboles et profils OS de Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Image disque
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Arrêt
