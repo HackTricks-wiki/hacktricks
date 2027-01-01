@@ -26,6 +26,7 @@ For API access and service-specific caveats when searching breach or reputation 
 - [PSBDMP](https://psbdmp.ws/) - Pastebin dump search and monitoring platform.
 - [Have I Been Ransomed?](https://haveibeenransom.com/) - Check whether an email address, phone number, username, or domain appears in ransomware leak data, stealer logs, or data breaches; an API is also available.<sup>[[16]](#references)</sup>
 - [Breach House](https://breach.house/) - Search ransomware and data breach posts collected from leak sites, with the source and discovery date of each post; an API is also available.<sup>[[17]](#references)</sup>
+- [DarknetSearch](https://darknetsearch.com/free-tools#domain) - Check how many leaked records mention a company domain, without an account.<sup>[[18]](#references)</sup>
 
 ## Tools to enumerate data leaks
 
@@ -50,5 +51,6 @@ For API access and service-specific caveats when searching breach or reputation 
 - [15] [vflame6/leaker](https://github.com/vflame6/leaker)
 - [16] [Have I Been Ransomed? API](https://haveibeenransom.com/howapi)
 - [17] [Breach House API documentation](https://breach.house/docs)
+- [18] [DarknetSearch Free Tools](https://darknetsearch.com/free-tools)
 
 {{#include ../../banners/hacktricks-training.md}}
