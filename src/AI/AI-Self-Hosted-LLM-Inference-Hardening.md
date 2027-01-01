@@ -6,7 +6,9 @@ Running a local LLM server for confidential data creates a different attack surf
 
 ## Prompt leakage via debug and monitoring endpoints
 
-Treat the inference API as a **multi-user sensitive service**. Debug or monitoring routes can expose prompt contents, slot state, model metadata, or internal queue information. In `llama.cpp`, the `/slots` endpoint is especially sensitive because it exposes per-slot state and is only meant for slot inspection/management.<sup>[[1]](#references)</sup>
+Treat the inference API as a **multi-user sensitive service**. Debug or monitoring routes can expose prompt contents, slot state, model metadata, or internal queue information.<sup>[[1]](#references)</sup>
+
+In current `llama.cpp`, `GET /slots` is enabled by default but normally returns processing metrics and sampling settings, not full prompts.<sup>[[2]](#references)[[5]](#references)</sup> Setting `LLAMA_SERVER_SLOTS_DEBUG` to a nonzero value exposes prompt and generated text in slot responses again.<sup>[[6]](#references)</sup> Keep it unset or zero in shared deployments; an accessible `/slots` response alone does not prove prompt disclosure.<sup>[[6]](#references)[[1]](#references)</sup>
 
 For black-box fingerprinting and testing of exposed model runners and related AI services, check [Exposed Self-Hosted AI Services](AI-Exposed-Self-Hosted-AI-Services.md).
 
@@ -39,7 +41,9 @@ server {
 
 ## Rootless containers with no network and UNIX sockets
 
-If the inference daemon supports listening on a UNIX socket, prefer that over TCP and run the container with **no network stack**:<sup>[[1]](#references)</sup>
+If the inference daemon supports listening on a UNIX socket, prefer that over TCP and run the container in an **isolated network namespace without network connectivity**.<sup>[[9]](#references)</sup>
+
+The CUDA example requires a generated NVIDIA CDI specification and host device permissions for the mapped container user. Select one GPU explicitly rather than delegating all GPUs.<sup>[[7]](#references)</sup>
 
 ```bash
 podman run --rm -d \
@@ -47,6 +51,7 @@ podman run --rm -d \
   --user 1000:1000 \
   --userns=keep-id \
   --umask=007 \
+  --device nvidia.com/gpu=0 \
   --volume /var/lib/models:/models:ro \
   --volume /srv/llm/socks:/run/llama-cpp \
   ghcr.io/ggml-org/llama.cpp:server-cuda13 \
@@ -69,19 +74,23 @@ For persistent deployments, the same restrictions can be expressed as Podman Qua
 For GPU-backed inference, `/dev/nvidia*` files are high-value local attack surfaces because they expose large driver `ioctl()` handlers and potentially shared GPU memory-management paths.<sup>[[1]](#references)</sup>
 
 - Do not leave `/dev/nvidia*` world writable.
-- Restrict `nvidia`, `nvidiactl`, and `nvidia-uvm` with `NVreg_DeviceFileUID/GID/Mode`, udev rules, and ACLs so only the mapped container UID can open them.
+- Use `NVreg_DeviceFileUID/GID/Mode` and mapped-user ACLs for `/dev/nvidia[0-9]*` and `/dev/nvidiactl`, but enforce permissions separately on `/dev/nvidia-uvm` and `/dev/nvidia-uvm-tools` because their `nvidia-modprobe` creation path does not read those module parameters.<sup>[[8]](#references)[[1]](#references)</sup>
 - Blacklist unnecessary modules such as `nvidia_drm`, `nvidia_modeset`, and `nvidia_peermem` on headless inference hosts.
 - Preload only required modules at boot instead of letting the runtime opportunistically `modprobe` them during inference startup.
 
-Example:
+Example `/etc/modprobe.d/nvidia-devices.conf` for the main NVIDIA device nodes:<sup>[[8]](#references)[[1]](#references)</sup>
 
-```bash
+```text
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
+Do not assume the module settings above hardened UVM nodes. Enforce their mode and mapped-user ACLs separately through a device-creation rule or service, then verify the effective permissions after driver reloads and reboots.<sup>[[8]](#references)[[1]](#references)</sup>
+
 One important review point is **`/dev/nvidia-uvm`**. Even if the workload does not explicitly use `cudaMallocManaged()`, recent CUDA runtimes may still require `nvidia-uvm`. Because this device is shared and handles GPU virtual memory management, treat it as a cross-tenant data-exposure surface. If the inference backend supports it, a Vulkan backend can be an interesting trade-off because it may avoid exposing `nvidia-uvm` to the container at all.<sup>[[1]](#references)</sup>
+
+For the underlying namespace and device-access boundaries, see [Container Security](../linux-hardening/containers-namespaces/container-security/).
 
 ## LSM confinement for inference workers
 
@@ -113,5 +122,10 @@ owner /srv/llm/** rw,
 - [2] [llama.cpp server README](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [3] [Podman quadlets: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
 - [4] [CNCF Container Device Interface (CDI) specification](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
+- [5] [llama.cpp — enable slots monitoring by default with a metrics-only response](https://github.com/ggml-org/llama.cpp/commit/0d161f021aa33ec0e90cce96f5d1a88925557327)
+- [6] [llama.cpp — slot serialization and debug-mode gating](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-context.cpp)
+- [7] [NVIDIA Container Toolkit — CDI support](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
+- [8] [NVIDIA nvidia-modprobe — device-node permission initialization and UVM creation](https://github.com/NVIDIA/nvidia-modprobe/blob/e5512245994c07cb0aaaa22c1d3cbf72f452cb01/modprobe-utils/nvidia-modprobe-utils.c)
+- [9] [Podman run — network namespaces and device access](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 
 {{#include ../banners/hacktricks-training.md}}
