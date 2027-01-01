@@ -6,7 +6,9 @@
 
 ## <span class="translation-source-anchor" id="prompt-leakage-via-debug-and-monitoring-endpoints"></span>डीबग और मॉनिटरिंग एंडपॉइंट के ज़रिए प्रॉम्प्ट लीक होना
 
-इन्फ़रेंस API को **बहु-उपयोगकर्ता संवेदनशील सेवा** मानें। डीबग या मॉनिटरिंग रूट प्रॉम्प्ट की सामग्री, स्लॉट की स्थिति, मॉडल मेटाडेटा या आंतरिक कतार की जानकारी उजागर कर सकते हैं। `llama.cpp` में, `/slots` एंडपॉइंट विशेष रूप से संवेदनशील है, क्योंकि यह प्रति-स्लॉट स्थिति उजागर करता है और इसका उद्देश्य केवल स्लॉट का निरीक्षण/प्रबंधन करना है।<sup>[[1]](#references)</sup>
+अनुमान API को **बहु-उपयोगकर्ता संवेदनशील सेवा** मानें। डिबगिंग या निगरानी रूट से प्रॉम्प्ट की सामग्री, स्लॉट की स्थिति, मॉडल का मेटाडेटा या आंतरिक कतार की जानकारी उजागर हो सकती है।<sup>[[1]](#references)</sup>
+
+वर्तमान `llama.cpp` में, `GET /slots` डिफ़ॉल्ट रूप से सक्षम होता है, लेकिन सामान्यतः प्रसंस्करण मेट्रिक्स और सैंपलिंग सेटिंग लौटाता है, पूरे प्रॉम्प्ट नहीं।<sup>[[2]](#references)[[5]](#references)</sup> `LLAMA_SERVER_SLOTS_DEBUG` को शून्य से अधिक मान पर सेट करने से स्लॉट प्रतिक्रियाओं में प्रॉम्प्ट और जनरेट किया गया टेक्स्ट फिर से दिखाई देने लगता है।<sup>[[6]](#references)</sup> साझा डिप्लॉयमेंट में इसे सेट न करें या शून्य पर रखें; सुलभ `/slots` प्रतिक्रिया मात्र से यह साबित नहीं होता कि प्रॉम्प्ट उजागर हुए हैं।<sup>[[6]](#references)[[1]](#references)</sup>
 
 उजागर मॉडल रनर और उनसे जुड़ी AI सेवाओं की ब्लैक-बॉक्स फ़िंगरप्रिंटिंग और परीक्षण के लिए, [स्व-होस्ट की गई उजागर AI सेवाएँ](AI-Exposed-Self-Hosted-AI-Services.md) देखें।
 
@@ -39,7 +41,9 @@ server {
 
 ## <span class="translation-source-anchor" id="rootless-containers-with-no-network-and-unix-sockets"></span>बिना नेटवर्क और UNIX सॉकेट वाले रूटलेस कंटेनर
 
-यदि इन्फ़रेंस डेमॉन UNIX सॉकेट पर सुनने का समर्थन करता है, तो TCP के बजाय उसे प्राथमिकता दें और कंटेनर को **बिना नेटवर्क स्टैक** के चलाएँ:<sup>[[1]](#references)</sup>
+यदि अनुमान डेमॉन UNIX सॉकेट पर सुनने का समर्थन करता है, तो TCP के बजाय उसे प्राथमिकता दें और कंटेनर को **नेटवर्क कनेक्टिविटी के बिना अलग-थलग नेटवर्क नेमस्पेस** में चलाएँ।<sup>[[9]](#references)</sup>
+
+CUDA उदाहरण के लिए जनरेट की गई NVIDIA CDI विशिष्टता और मैप किए गए कंटेनर उपयोगकर्ता हेतु होस्ट डिवाइस की अनुमतियाँ आवश्यक हैं। सभी GPU का नियंत्रण सौंपने के बजाय स्पष्ट रूप से एक GPU चुनें।<sup>[[7]](#references)</sup>
 
 ```bash
 podman run --rm -d \
@@ -47,6 +51,7 @@ podman run --rm -d \
   --user 1000:1000 \
   --userns=keep-id \
   --umask=007 \
+  --device nvidia.com/gpu=0 \
   --volume /var/lib/models:/models:ro \
   --volume /srv/llm/socks:/run/llama-cpp \
   ghcr.io/ggml-org/llama.cpp:server-cuda13 \
@@ -69,19 +74,23 @@ Benefits:
 GPU-आधारित इन्फ़रेंस के लिए, `/dev/nvidia*` फ़ाइलें उच्च-मूल्य वाले स्थानीय अटैक सरफेस हैं, क्योंकि वे बड़े ड्राइवर `ioctl()` हैंडलर और संभावित रूप से साझा GPU मेमोरी-मैनेजमेंट पाथ उजागर करती हैं।<sup>[[1]](#references)</sup>
 
 - `/dev/nvidia*` को सभी के लिए लिखने योग्य न छोड़ें।
-- `nvidia`, `nvidiactl`, और `nvidia-uvm` को `NVreg_DeviceFileUID/GID/Mode`, udev नियमों और ACL के साथ सीमित करें, ताकि केवल मैप किया गया कंटेनर UID ही उन्हें खोल सके।
+- `NVreg_DeviceFileUID/GID/Mode` और `/dev/nvidia[0-9]*` तथा `/dev/nvidiactl` के लिए मैप किए गए उपयोगकर्ता के ACL का उपयोग करें, लेकिन `/dev/nvidia-uvm` और `/dev/nvidia-uvm-tools` पर अनुमतियाँ अलग से लागू करें, क्योंकि इन्हें बनाने का `nvidia-modprobe` पथ उन मॉड्यूल पैरामीटर को नहीं पढ़ता।<sup>[[8]](#references)[[1]](#references)</sup>
 - हेडलेस इन्फ़रेंस होस्ट पर अनावश्यक मॉड्यूल, जैसे `nvidia_drm`, `nvidia_modeset` और `nvidia_peermem`, ब्लैकलिस्ट करें।
 - बूट के समय केवल आवश्यक मॉड्यूल प्रीलोड करें, बजाय इसके कि रनटाइम इन्फ़रेंस शुरू होते समय उन्हें मनमाने ढंग से `modprobe` करे।
 
-Example:
+मुख्य NVIDIA डिवाइस नोड के लिए उदाहरण `/etc/modprobe.d/nvidia-devices.conf`:<sup>[[8]](#references)[[1]](#references)</sup>
 
-```bash
+```text
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
+यह न मानें कि ऊपर दी गई मॉड्यूल सेटिंग से UVM नोड सुरक्षित हो गए हैं। डिवाइस-निर्माण नियम या सेवा के ज़रिए उनका मोड और मैप किए गए उपयोगकर्ता के ACL अलग से लागू करें, फिर ड्राइवर को रीलोड करने और रीबूट के बाद प्रभावी अनुमतियों की पुष्टि करें।<sup>[[8]](#references)[[1]](#references)</sup>
+
 समीक्षा का एक महत्वपूर्ण बिंदु है **`/dev/nvidia-uvm`**। भले ही वर्कलोड स्पष्ट रूप से `cudaMallocManaged()` का इस्तेमाल न करता हो, फिर भी नए CUDA रनटाइम को `nvidia-uvm` की ज़रूरत पड़ सकती है। चूँकि यह डिवाइस साझा है और GPU वर्चुअल मेमोरी प्रबंधन संभालता है, इसे अलग-अलग किरायेदारों के बीच डेटा उजागर होने के संभावित माध्यम के रूप में देखें। अगर इन्फ़रेंस बैकएंड इसका समर्थन करता है, तो Vulkan बैकएंड एक दिलचस्प समझौता हो सकता है, क्योंकि इससे कंटेनर में `nvidia-uvm` को उजागर करने से पूरी तरह बचा जा सकता है।<sup>[[1]](#references)</sup>
+
+नेमस्पेस और डिवाइस-अभिगम की बुनियादी सीमाओं के लिए, [कंटेनर सुरक्षा](../linux-hardening/containers-namespaces/container-security/) देखें।
 
 ## <span class="translation-source-anchor" id="lsm-confinement-for-inference-workers"></span>इन्फ़रेंस वर्करों के लिए LSM प्रतिबंध
 
@@ -113,5 +122,10 @@ owner /srv/llm/** rw,
 - [2] [llama.cpp सर्वर README](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [3] [Podman क्वाडलेट: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
 - [4] [CNCF कंटेनर डिवाइस इंटरफ़ेस (CDI) विनिर्देश](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
+- [5] [llama.cpp — केवल मेट्रिक्स वाला जवाब देकर स्लॉट मॉनिटरिंग डिफ़ॉल्ट रूप से सक्षम करें](https://github.com/ggml-org/llama.cpp/commit/0d161f021aa33ec0e90cce96f5d1a88925557327)
+- [6] [llama.cpp — स्लॉट सीरियलाइज़ेशन और डीबग-मोड नियंत्रण](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-context.cpp)
+- [7] [NVIDIA Container Toolkit — CDI समर्थन](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
+- [8] [NVIDIA nvidia-modprobe — डिवाइस-नोड अनुमति आरंभीकरण और UVM निर्माण](https://github.com/NVIDIA/nvidia-modprobe/blob/e5512245994c07cb0aaaa22c1d3cbf72f452cb01/modprobe-utils/nvidia-modprobe-utils.c)
+- [9] [Podman run — नेटवर्क नेमस्पेस और डिवाइस तक पहुँच](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 
 {{#include ../banners/hacktricks-training.md}}
