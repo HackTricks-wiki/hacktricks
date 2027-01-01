@@ -1,42 +1,56 @@
-# Bellek dökümü analizi
+# <span class="translation-source-anchor" id="memory-dump-analysis"></span>Bellek dökümü analizi
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Başlangıç
+## <span class="translation-source-anchor" id="choose-by-evidence-or-task"></span>Kanıta veya göreve göre seçin
 
-PCAP içinde **kötü amaçlı yazılım** **aramaya** başlayın. [**Malware Analizi**](../malware-analysis.md) bölümünde belirtilen **araçları** kullanın.
+Elinizdeki kanıtlar için bir analiz yolu seçin veya platforma özgü edinim bağlantılarını izleyin. Toplama ön koşulları ve sınırlamalar her iş akışında belirtilmiştir.
+
+| Kanıt veya görev | Buradan başlayın |
+| --- | --- |
+| Edinilmiş sistem belleği imajı | [Volatility'ye genel bakış](#volatility) ve [İşletim sistemi sembolleri ve profilleri](volatility-cheatsheet.md#os-profiles) |
+| Küçük çökme dökümü | [Minidump çökme raporunu inceleme](#mini-dump-crash-report) |
+| Çalışan bir Linux sisteminden bellek edinme | [LiME ile edinim, eşleşen çekirdek başlık dosyaları ve çıktı biçimleri](../linux-forensics.md#memory-dump) |
+| Android fiziksel belleğini edinme | [LiME ile edinim ve cihaz/çekirdek ön koşulları](../android-forensics.md#memory) |
+| Desteklenen eski bir Intel Mac'ten fiziksel bellek edinme | [osxpmem iş akışı ve modern macOS sınırlamaları](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#dumping-memory-with-osxpmem) |
+| macOS işlem çekirdek dökümü alma | [LLDB ile işlem dökümü alma ve ekleme ön koşulları](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#live-process-dumping-with-lldb) |
+| macOS yığın/VM anlık görüntüsü alma veya inceleme | [`.memgraph` yakalama, çevrimdışı inceleme ve farklara dayalı önceliklendirme](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#heap--vm-snapshots-with-memgraph) |
 
 ## [Volatility](volatility-cheatsheet.md)
 
-**Volatility, bellek dökümlerini analiz etmek için kullanılan açık kaynaklı bir framework'tür**. Bu Python aracı, harici kaynaklardan veya VMware VM'lerinden alınan dökümleri analiz eder ve dökümün işletim sistemi profiline göre işlemler ve parolalar gibi verileri tanımlar. Plugin'lerle genişletilebilmesi, onu forensic araştırmalar için son derece çok yönlü hâle getirir.<sup>[[1]](#references)[[2]](#references)</sup>
+**Volatility, bellek dökümü analizi için açık kaynaklı bir çerçevedir**. Bu Python aracı, harici kaynaklardan veya VMware sanal makinelerinden alınan dökümleri analiz ederek dökümün işletim sistemi profiline göre süreçler ve parolalar gibi verileri belirler. Eklentilerle genişletilebilir olması, onu adli incelemeler için son derece çok yönlü kılar.<sup>[[1]](#references)[[2]](#references)</sup>
 
-[**Burada bir cheatsheet bulabilirsiniz**](volatility-cheatsheet.md)
+[**Burada bir kısa başvuru kılavuzu bulun**](volatility-cheatsheet.md)
 
-## Mini dump crash raporu
+## <span class="translation-source-anchor" id="mini-dump-crash-report"></span>Mini döküm çökme raporu
 
-Döküm küçük olduğunda (yalnızca birkaç KB, belki birkaç MB), tam bir bellek dökümü yerine mini dump crash raporu olabilir.<sup>[[3]](#references)</sup>
+Döküm küçük olduğunda (yalnızca birkaç KB, belki birkaç MB), tam bellek dökümü yerine mini döküm çökme raporu olabilir.<sup>[[3]](#references)</sup>
 
-![Volatility - Mini dump crash raporu: Mini DuMP crash raporu olarak tanımlanan küçük bir döküm dosyası](<../../../images/image (532).png>)
+![Volatility - Mini döküm çökme raporu: Mini DuMP çökme raporu olarak tanımlanan küçük bir döküm dosyası](<../../../images/image (532).png>)
 
-Visual Studio yüklüyse bu dosyayı açarak işlem adı, mimari, exception ayrıntıları ve yüklenen modüller gibi temel bilgileri görüntüleyebilirsiniz:<sup>[[4]](#references)</sup>
+Visual Studio yüklüyse işlem adı, mimari, özel durum ayrıntıları ve yüklenen modüller gibi temel bilgileri görüntülemek için bu dosyayı açabilirsiniz:<sup>[[4]](#references)</sup>
 
-![Volatility - Mini dump crash raporu: Visual Studio yüklüyse dosyayı açabilir ve işlem adı, mimari, exception bilgileri gibi bazı temel bilgileri görüntüleyebilirsiniz](<../../../images/image (263).png>)
+![Volatility - Mini döküm çökme raporu: Visual Studio yüklüyse bu dosyayı açıp işlem adı, mimari, özel durum bilgileri ve... gibi bazı temel bilgileri alabilirsiniz](<../../../images/image (263).png>)
 
-Ayrıca exception'ı inceleyebilir ve modülün disassembly görünümünü görüntüleyebilirsiniz.<sup>[[4]](#references)</sup>
+Ayrıca özel durumu inceleyebilir ve modülün assembly kodunu görüntüleyebilirsiniz.<sup>[[4]](#references)</sup>
 
-![Visual Studio mini döküm Eylemler panelinde yerel hata ayıklama ve sembol yollarını ayarlama seçenekleri](<../../../images/image (142).png>)
+![Yerel hata ayıklama ve sembol yollarını ayarlama seçeneklerini içeren Visual Studio mini döküm Eylemler paneli](<../../../images/image (142).png>)
 
-![Visual Studio’da mini dökümdeki özel duruma ait makine komutlarının çözümleme görünümü](<../../../images/image (610).png>)
+![Mini döküm özel durumundaki yönergelerin Visual Studio'da assembly kodu görünümü](<../../../images/image (610).png>)
 
-Her hâlükârda Visual Studio, dökümü derinlemesine analiz etmek için en iyi araç değildir.
+Her neyse, dökümü derinlemesine analiz etmek için Visual Studio en iyi araç değildir.
 
-Dökümü **derinlemesine** incelemek için **IDA** veya **Radare** kullanarak **açmalısınız**.
+Daha **derinlemesine** incelemek için **IDA** veya **Radare** kullanarak **açın** .
+
+## <span class="translation-source-anchor" id="related-pcap-evidence"></span>İlgili PCAP kanıtları
+
+PCAP içinde **kötü amaçlı yazılım** **aramaya** başlayın. [**Kötü Amaçlı Yazılım Analizi**](../malware-analysis.md) bölümünde belirtilen **araçları** kullanın.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
 - [2] [Volatility Kullanımı](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
-- [3] [Minidump Dosyaları](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
-- [4] [Visual Studio debugger'da dump dosyalarını kullanma](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+- [3] [Mini döküm dosyaları](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
+- [4] [Visual Studio hata ayıklayıcısında döküm dosyalarını kullanma](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
 
 {{#include ../../../banners/hacktricks-training.md}}

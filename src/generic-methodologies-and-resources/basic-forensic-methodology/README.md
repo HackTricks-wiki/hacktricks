@@ -10,6 +10,7 @@ Kitap gezinmesindeki **Dijital Adli Bilişim** bölümünü kullanın veya elini
 | --- | --- |
 | Alınacak cihaz veya disk imajı | [İmaj alma ve doğrulama](image-acquisition-and-mount.md#acquisition) |
 | İnceleme için bağlanacak imaj | [İmajları bağlama ve güvenilmeyen dosya sistemlerini işleme](image-acquisition-and-mount.md#mount) |
+| Canlı sistem belleğini edinme | [Platforma göre bellek edinme giriş noktaları](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Bellek imajı | [Bellek dökümü analizi ve Volatility](memory-dump-analysis/README.md#volatility) |
 | Küçük çökme dökümü | [Minidump çökme raporunu inceleme](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Ağ yakalaması | [PCAP inceleme ve bilgi çıkarma](pcap-inspection/README.md#extract-information) |

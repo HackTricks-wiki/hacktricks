@@ -77,6 +77,8 @@ LiME 3 **biçimi** destekler:
 
 LiME, `path=tcp:4444` gibi bir yöntem kullanarak dökümü sistemde depolamak yerine **ağ üzerinden göndermek** için de kullanılabilir.
 
+Edinilen sistem belleği görüntüsünün analizi için [Volatility işletim sistemi sembolleri ve profilleri](memory-dump-analysis/volatility-cheatsheet.md#os-profiles) ile devam edin.
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Disk Görüntüsü Alma
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Kapatma

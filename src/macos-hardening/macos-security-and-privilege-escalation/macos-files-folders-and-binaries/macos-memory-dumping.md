@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Edinilmiş sistem belleği görüntüleri veya küçük çökme dökümleri için [platformlar arası bellek analizi dizinini](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task) kullanın. Bu sayfada macOS edinimi ile süreç/yığın incelemesi bir arada bulunur.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Bellek Kalıntıları
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Takas Dosyaları
