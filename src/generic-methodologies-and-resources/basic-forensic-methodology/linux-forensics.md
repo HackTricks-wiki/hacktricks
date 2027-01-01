@@ -77,6 +77,8 @@ LiME inatumia **miundo** 3:
 
 LiME pia inaweza kutumiwa **kutuma dampo kupitia mtandao** badala ya kulihifadhi kwenye mfumo, kwa kutumia kitu kama: `path=tcp:4444`
 
+Kwa uchanganuzi wa picha ya kumbukumbu ya mfumo iliyopatikana, endelea na [Alama na wasifu za mfumo wa uendeshaji wa Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Kuunda taswira ya diski
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Kuzima

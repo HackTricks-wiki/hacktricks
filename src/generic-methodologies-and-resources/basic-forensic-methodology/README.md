@@ -10,6 +10,7 @@ Tumia sehemu ya **Uchunguzi wa Kidijitali** katika urambazaji wa kitabu, au chag
 | --- | --- |
 | Kifaa au taswira ya diski ya kupata | [Upatikanaji na uthibitishaji wa taswira](image-acquisition-and-mount.md#acquisition) |
 | Taswira ya kupachika kwa uchunguzi | [Kupachika taswira na kushughulikia mifumo ya faili hasidi](image-acquisition-and-mount.md#mount) |
+| Kupata kumbukumbu ya mfumo unaoendesha | [Njia za kuanzisha upatikanaji wa kumbukumbu kwa kila jukwaa](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Taswira ya kumbukumbu | [Uchanganuzi wa dump ya kumbukumbu na Volatility](memory-dump-analysis/README.md#volatility) |
 | Dump ndogo ya hitilafu | [Ukaguzi wa ripoti za hitilafu za minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Kinasa cha mtandao | [Ukaguzi wa PCAP na utoaji wa taarifa](pcap-inspection/README.md#extract-information) |

@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Kwa picha za kumbukumbu ya mfumo zilizopatikana au dampu ndogo za hitilafu, tumia [orodha ya uchanganuzi wa kumbukumbu inayotumika kwenye mifumo mbalimbali](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Ukurasa huu unaweka pamoja upatikanaji wa macOS na ukaguzi wa michakato/lundo.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Mabaki ya Kumbukumbu
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Faili za Kubadilishana
