@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+取得したシステムメモリイメージや小規模なクラッシュダンプには、[クロスプラットフォームのメモリ分析インデックス](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task)を使用してください。このページでは、macOSの取得とプロセス／ヒープの検査をまとめています。
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>メモリアーティファクト
 
 ### <span class="translation-source-anchor" id="swap-files"></span>スワップファイル

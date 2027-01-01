@@ -77,6 +77,8 @@ LiMEは3つの**形式**に対応しています。
 
 LiMEは、次のようにしてダンプをシステムに保存せず、**ネットワーク経由で送信**することもできます。`path=tcp:4444`
 
+取得したシステムメモリイメージの分析については、引き続き[VolatilityのOSシンボルとプロファイル](memory-dump-analysis/volatility-cheatsheet.md#os-profiles)を参照してください。
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>ディスクイメージの取得
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>シャットダウン
