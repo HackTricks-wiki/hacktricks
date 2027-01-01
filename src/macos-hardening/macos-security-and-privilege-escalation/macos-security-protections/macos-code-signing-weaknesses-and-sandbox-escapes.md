@@ -294,7 +294,9 @@ security find-generic-password -s com.apple.scopedbookmarksagent.xpc
 
 ### <span class="translation-source-anchor" id="what-they-are"></span>Що це таке
 
-Права з префіксом `com.apple.private.*` надають доступ до **внутрішніх API Apple** , які не документовані й недоступні стороннім розробникам. Сторонні бінарні файли отримували приватні права через корпоративний сертифікат, MDM або розповсюдження поза App Store.
+Entitlements із префіксом `com.apple.private.*` визначають приватні можливості. **Не робіть висновку, що корпоративне підписування, MDM або розповсюдження поза App Store надають дозвіл на їх використання.** У macOS для обмежених entitlements потрібен дозвіл у профілі підготовки; деякі загальнодоступні entitlements App Sandbox і Hardened Runtime не мають обмежень. Ключ, виведений командою `codesign`, є лише заявою, а не доказом того, що профіль підготовки надає дозвіл на його використання або що захищена операція буде успішною.<sup>[[8]](#references)</sup>
+
+Див. [каталог небезпечних entitlements](macos-dangerous-entitlements.md), щоб дізнатися про передумови для окремих можливостей і відмінності між entitlements налагоджувача та цільового процесу.
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>Небезпечні приватні права
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
 - [1] [Apple Developer — Посібник із підписування коду](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h` (операції `CS_OPS_*` та `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (обробник `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [Нова ера обходу пісочниці macOS: дослідження малопомітної поверхні атаки та виявлення понад 10 нових уразливостей](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [Аналіз CVE-2025-31191: обхід пісочниці macOS за допомогою закладок із дозволом на доступ до файлів](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [Аналіз CVE-2025-31191: обхід пісочниці macOS за допомогою закладок із обмеженою сферою дії безпеки](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125: Внутрішній пристрій підписування коду: профілі підготовки](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}

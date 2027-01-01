@@ -5,7 +5,9 @@
 Ентайтлменти визначають можливості й винятки безпеки, які операційна система надає підписаному коду. Наведені нижче записи стосуються тих, що особливо корисні під час аудиту з погляду атак.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> Зверніть увагу: ентайтлменти, що починаються з **`com.apple`** , недоступні стороннім розробникам — надавати їх може лише Apple... Або, якщо ви використовуєте корпоративний сертифікат, ви можете створити власні ентайтлменти, що починаються з **`com.apple`** , і фактично обійти захист, заснований на цьому.
+> **`com.apple.*` не є простором імен лише для Apple.** У macOS загальнодоступні ентайтлменти App Sandbox і Hardened Runtime, зокрема `com.apple.security.get-task-allow`, можна заявити без профілю підготовки. Для використання обмежених ентайтлментів потрібен дозвіл, зазначений у списку дозволених ентайтлментів профілю. Корпоративний підпис сам по собі не надає дозволу на довільні обмежені ентайтлменти. Розрізняйте ентайтлменти, заявлені в підписі, та ті, на які надає дозвіл профіль підготовки.<sup>[[15]](#references)</sup>
+
+Докладніше про перевірку профілю див. у розділі [Профілі підготовки AMFI](macos-amfi-applemobilefileintegrity.md#provisioning-profiles).
 
 ## <span class="translation-source-anchor" id="high"></span>Високий
 
@@ -23,11 +25,15 @@
 
 ### `com.apple.security.get-task-allow`
 
-Цей ентайтлмент дає іншим процесам з ентайтлментом **`com.apple.security.cs.debugger`** змогу отримати порт завдання процесу, запущеного бінарним файлом із цим ентайтлментом, і **впровадити в нього код**. Докладніше — [**тут**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Це **дозвіл на налагодження на боці цільового процесу**. Він дає авторизованому налагоджувачу змогу отримати порт завдання процесу, навіть якщо Hardened Runtime за інших обставин блокував би підключення. Успішне підключення дає змогу отримати доступ до пам’яті й виконувати ін’єкцію коду в контексті безпеки цільового процесу. Авторизація викликача та обмеження пісочниці все ще мають значення; ентайтлмент не є безумовним дозволом для кожного процесу.<sup>[[16]](#references)</sup>
+
+Див. [виявлення процесів, доступних для налагодження, та ін’єкцію через порт завдання](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow) і [Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/).
 
 ### `com.apple.security.cs.debugger`
 
-Програми з ентайтлментом Debugging Tool можуть викликати `task_for_pid()`, щоб отримати дійсний порт завдання для непідписаних і сторонніх програм, у яких для ентайтлмента `Get Task Allow` встановлено значення `true`. Однак навіть із ентайтлментом debugging tool налагоджувач **не може отримати порти завдань** процесів, які **не мають ентайтлмента `Get Task Allow`** і, відповідно, захищені System Integrity Protection. Докладніше — [**тут**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
+Це **ентайтлмент на боці налагоджувача**, а не дозвіл налагоджувати будь-який процес. Він дає змогу викликати `task_for_pid()` для відповідних цільових процесів, зокрема непідписаного коду й програм сторонніх розробників із `get-task-allow`. Apple описує запит авторизації Developer Tools для налагоджувачів без прав root і сеанс авторизації тривалістю 10 годин.<sup>[[3]](#references)</sup>
+
+Дослідження також демонструють підключення до цільових процесів без Hardened Runtime і підключення без запиту до цільових процесів із `get-task-allow` у перевіреній конфігурації. **Відсутність `get-task-allow` не означає захист SIP**: під час діагностування збоїв розрізняйте Hardened Runtime, SIP та авторизацію налагоджувача.<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ case CS_OPS_CLEAR_LV: {
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-Це право дозволяє **використовувати змінні середовища DYLD** , які можна застосувати для впровадження бібліотек і коду. Докладніше див. [**тут**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+Цей виняток Hardened Runtime дає `dyld` змогу читати змінні середовища `DYLD_*`. Він **не вимикає перевірку бібліотек**: для впровадження бібліотеки з неочікуваною ідентифікацією підпису також потрібно вимкнути перевірку бібліотек. Розглядайте його разом із `com.apple.security.cs.disable-library-validation`, а не як самостійний засіб для впровадження довільних бібліотек.<sup>[[5]](#references)</sup>
+
+Див. [процес впровадження з комбінованими правами](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) і [обмеження впровадження DYLD](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries).
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` або `com.apple.rootless.storage`.`TCC`
 
@@ -180,7 +188,7 @@ osascript -e 'tell app "App Store" to activate' -e 'tell app "App Store" to acti
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-Це право доступу дає змогу **змінювати розділи власних виконуваних файлів** на диску для примусового завершення роботи. Докладніше дивіться [**тут**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection).<sup>[[12]](#references)</sup>
+Цей ентайтлмент вимикає захист від підписування коду у виконуваній пам’яті, даючи змогу змінювати виконувані файли програми на диску **без звичайного примусового завершення роботи**. Він також охоплює `allow-unsigned-executable-memory`, але **не вимикає перевірку бібліотек**. Розглядайте зміну виконуваного коду та завантаження сторонньої dylib як окремі перевірки.<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > Право доступу Disable Executable Memory Protection є надзвичайним: воно усуває фундаментальний захист вашої програми й дає зловмиснику змогу непомітно перезаписати її виконуваний код. Якщо можливо, віддавайте перевагу правам доступу з вужчою сферою дії.
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**Права DriverKit** дають змогу бінарним файлам драйверів у просторі користувача взаємодіяти безпосередньо з ядром через інтерфейси IOKit. Бінарні файли DriverKit керують обладнанням: пристроями USB, Thunderbolt, PCIe, HID, аудіо та мережевими пристроями.
+Це схвалене Apple право дозволяє розширенню **працювати як драйверу в просторі користувача**; воно не надає загального доступу до ядра чи обладнання.<sup>[[17]](#references)</sup>
 
-Компрометація бінарного файла DriverKit дає змогу:
-- **Атакувати поверхню ядра** за допомогою некоректно сформованих викликів `IOConnectCallMethod`
-- **Підміняти USB-пристрої** (емуляція клавіатури для HID-ін’єкції)
-- **Атакувати DMA** через інтерфейси PCIe/Thunderbolt
+Перш ніж робити висновки про доступ до певного обладнання, перевірте окремі права для USB- і PCI-транспорту та словники зіставлення пристроїв.<sup>[[18]](#references)[[19]](#references)</sup>
+
+Під час аналізу поверхні атаки розрізняйте **драйвер** і його **клієнтську програму**. У `com.apple.developer.driverkit.userclient-access` зазначено драйвери, до яких може підключатися клієнт. Драйвер із правом `com.apple.developer.driverkit.allow-any-userclient-access` дозволяє будь-якій програмі підключатися як клієнт користувача. Самої лише можливості доступу недостатньо, щоб стверджувати про експлуатацію: перевірте доступні селектори, а також перевірку кількості скалярних значень, розмірів структур і зворотних викликів у реалізації клієнта користувача драйвера. `IOConnectCallMethod` може звертатися до драйвера DriverKit у просторі користувача, тому сама його наявність не доводить, що виклик спрямовано до коду ядра.<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ systemextensionsctl list
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
@@ -314,5 +323,10 @@ systemextensionsctl list
 - [12] [Apple Developer — право на вимкнення захисту виконуваної пам’яті](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Developer — Права доступу](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Архів Apple Developer — Посібник із програмування служб авторизації](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125: Усередині підписування коду: профілі підготовки](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — Дозволяти чи ні get-task-allow: аналіз безпеки macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — право DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — право на транспорт USB у DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — право на транспорт PCI у DriverKit](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — обмін даними між розширенням DriverKit і клієнтською програмою](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}
