@@ -1,42 +1,56 @@
-# Analiza memory dump-a
+# <span class="translation-source-anchor" id="memory-dump-analysis"></span>Analiza memorijskog dump-a
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Početak
+## <span class="translation-source-anchor" id="choose-by-evidence-or-task"></span>Izaberite prema dokazima ili zadatku
 
-Počnite da **pretražujete** pcap u potrazi za **malware-om**. Koristite **alate** navedene u odeljku [**Malware Analysis**](../malware-analysis.md).
+Izaberite putanju analize za dokaze koje već imate ili pratite veze za prikupljanje specifične za platformu. Preduslovi i ograničenja prikupljanja navedeni su u svakom postupku.
+
+| Dokaz ili zadatak | Počnite ovde |
+| --- | --- |
+| Pribavljena slika sistemske memorije | [Pregled Volatility-ja](#volatility) i [simboli i profili operativnih sistema](volatility-cheatsheet.md#os-profiles) |
+| Mali ispis pada sistema | [Pregled izveštaja o padu sistema u formatu minidump](#mini-dump-crash-report) |
+| Pribavljanje memorije sa aktivnog Linux sistema | [Pribavljanje pomoću LiME-a, odgovarajuća zaglavlja kernela i izlazni formati](../linux-forensics.md#memory-dump) |
+| Pribavljanje fizičke memorije Android uređaja | [Pribavljanje pomoću LiME-a i preduslovi za uređaj/kernel](../android-forensics.md#memory) |
+| Pribavljanje fizičke memorije sa podržanog starijeg Intel Mac računara | [Postupak za osxpmem i ograničenja savremenog macOS-a](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#dumping-memory-with-osxpmem) |
+| Pravljenje snimka jezgra macOS procesa | [LLDB dump procesa i preduslovi za njegovo povezivanje](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#live-process-dumping-with-lldb) |
+| Pravljenje ili pregled snimka hipa/virtuelne memorije macOS-a | [Pravljenje snimka `.memgraph`, pregled van mreže i diferencijalna trijaža](../../../macos-hardening/macos-security-and-privilege-escalation/macos-files-folders-and-binaries/macos-memory-dumping.md#heap--vm-snapshots-with-memgraph) |
 
 ## [Volatility](volatility-cheatsheet.md)
 
-**Volatility je open-source framework za analizu memory dump-ova**. Ovaj Python alat analizira dump-ove iz eksternih izvora ili VMware VM-ova, identifikujući podatke kao što su procesi i lozinke na osnovu OS profila dump-a. Proširiv je pomoću plugin-ova, što ga čini veoma svestranim za forenzičke istrage.<sup>[[1]](#references)[[2]](#references)</sup>
+**Volatility je okvir otvorenog koda za analizu memorijskih dump-ova**. Ovaj Python alat analizira dump-ove iz eksternih izvora ili VMware virtuelnih mašina i identifikuje podatke kao što su procesi i lozinke na osnovu profila operativnog sistema iz dump-a. Može se proširivati dodacima, što ga čini veoma svestranim za forenzičke istrage.<sup>[[1]](#references)[[2]](#references)</sup>
 
-[**Cheatsheet pronađite ovde**](volatility-cheatsheet.md)
+[**Ovde pronađite podsetnik**](volatility-cheatsheet.md)
 
-## Izveštaj o padu za mini dump
+## <span class="translation-source-anchor" id="mini-dump-crash-report"></span>Извештај о паду у облику мини-дампа
 
-Kada je dump mali (samo nekoliko KB, možda nekoliko MB), možda je u pitanju izveštaj o padu u obliku mini dump-a, a ne kompletan memory dump.<sup>[[3]](#references)</sup>
+Када је дамп мали (само неколико KB, можда неколико MB), можда је реч о извештају о паду у облику мини-дампа, а не о комплетном дампу меморије.<sup>[[3]](#references)</sup>
 
-![Volatility - Izveštaj o padu za mini dump: Mali dump fajl identifikovan kao Mini DuMP izveštaj o padu](<../../../images/image (532).png>)
+![Volatility — извештај о паду у облику мини-дампа: мала датотека дампа препозната као извештај о паду типа Mini DuMP](<../../../images/image (532).png>)
 
-Ako imate instaliran Visual Studio, možete otvoriti ovaj fajl da biste videli osnovne informacije, kao što su naziv procesa, arhitektura, detalji izuzetka i učitani moduli:<sup>[[4]](#references)</sup>
+Ако имате инсталиран Visual Studio, можете да отворите ову датотеку и погледате основне информације, као што су назив процеса, архитектура, детаљи о изузетку и учитани модули:<sup>[[4]](#references)</sup>
 
-![Volatility - Izveštaj o padu za mini dump: Ako imate instaliran Visual Studio, možete otvoriti ovaj fajl i prikazati osnovne informacije kao što su naziv procesa, arhitektura, informacije o izuzetku i...](<../../../images/image (263).png>)
+![Volatility — извештај о паду у облику мини-дампа: ако имате инсталиран Visual Studio, можете да отворите ову датотеку и видите неке основне информације, попут назива процеса, архитектуре, информација о изузетку и...](<../../../images/image (263).png>)
 
-Takođe možete pregledati izuzetak i videti disassembly modula.<sup>[[4]](#references)</sup>
+Такође можете да прегледате изузетак и видите асемблерски код модула.<sup>[[4]](#references)</sup>
 
-![Visual Studio panel Actions za minidump sa opcijama za native debugging i podešavanje putanja do simbola](<../../../images/image (142).png>)
+![Панел Actions у програму Visual Studio за мини-дамп, са опцијама за изворно отклањање грешака и подешавање путања симбола](<../../../images/image (142).png>)
 
-![Visual Studio disassembly instrukcija iz izuzetka minidump-a](<../../../images/image (610).png>)
+![Асемблерски код инструкција из изузетка мини-дампа у програму Visual Studio](<../../../images/image (610).png>)
 
-U svakom slučaju, Visual Studio nije najbolji alat za sprovođenje detaljne analize dump-a.
+У сваком случају, Visual Studio није најбољи алат за детаљну анализу дампа.
 
-Trebalo bi da ga **otvorite** pomoću alata **IDA** ili **Radare** kako biste ga pregledali **detaljno**.
+Требало би да га **отворите** помоћу програма **IDA** или **Radare** да бисте га детаљно **анализирали**.
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="related-pcap-evidence"></span>Повезани PCAP докази
+
+Почните да **тражите** **малвер** унутар PCAP датотеке. Користите **алате** наведене у одељку [**Анализа малвера**](../malware-analysis.md).
+
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Volatility Framework](https://github.com/volatilityfoundation/volatility)
-- [2] [Upotreba alata Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
-- [3] [Minidump fajlovi](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
-- [4] [Korišćenje dump fajlova u Visual Studio debugger-u](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
+- [2] [Употреба програма Volatility](https://github.com/volatilityfoundation/volatility/wiki/volatility-usage)
+- [3] [Датотеке мини-дампа](https://learn.microsoft.com/en-us/windows/win32/debug/minidump-files)
+- [4] [Коришћење датотека дампа у програму за отклањање грешака Visual Studio](https://learn.microsoft.com/en-us/visualstudio/debugger/using-dump-files?view=visualstudio)
 
 {{#include ../../../banners/hacktricks-training.md}}

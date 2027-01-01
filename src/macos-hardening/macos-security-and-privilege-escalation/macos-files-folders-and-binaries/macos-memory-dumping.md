@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Za pribavljene slike sistemske memorije ili male ispise rušenja koristite [indeks za analizu memorije na više platformi](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Ova stranica objedinjuje prikupljanje podataka na macOS-u i pregled procesa/hipa.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Artefakti memorije
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Swap datoteke

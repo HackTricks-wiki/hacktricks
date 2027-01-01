@@ -10,6 +10,7 @@ Koristite odeljak **Digitalna forenzika** u navigaciji knjige ili izaberite poč
 | --- | --- |
 | Uređaj ili slika diska koju treba pribaviti | [Pribavljanje i verifikacija slike](image-acquisition-and-mount.md#acquisition) |
 | Slika koju treba montirati radi ispitivanja | [Montiranje slika i rukovanje neprijateljskim sistemima datoteka](image-acquisition-and-mount.md#mount) |
+| Prikupljanje memorije iz sistema uživo | [Tačke za pokretanje prikupljanja memorije po platformama](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Slika memorije | [Analiza memorijskih ispisa i Volatility](memory-dump-analysis/README.md#volatility) |
 | Mali ispis pada sistema | [Pregled izveštaja o padu sistema u formatu minidump](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Mrežni zapis | [Pregled PCAP zapisa i izdvajanje informacija](pcap-inspection/README.md#extract-information) |

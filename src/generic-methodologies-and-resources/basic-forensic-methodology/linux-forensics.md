@@ -77,6 +77,8 @@ LiME podržava 3 **formata**:
 
 LiME može da se koristi i za **slanje dumpa putem mreže** , umesto njegovog čuvanja na sistemu, pomoću nečega poput: `path=tcp:4444`
 
+Za analizu stečene slike sistemske memorije, nastavite sa [OS simbolima i profilima za Volatility](memory-dump-analysis/volatility-cheatsheet.md#os-profiles).
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Pravljenje slike diska
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Isključivanje
