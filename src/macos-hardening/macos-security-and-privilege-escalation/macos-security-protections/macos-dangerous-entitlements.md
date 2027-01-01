@@ -5,9 +5,11 @@
 权利声明操作系统授予已签名代码的功能和安全例外。以下条目重点介绍在攻击性审查中特别有用的权利。<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> 请注意，以 **`com.apple`** 开头的权利不向第三方开放，只有 Apple 能授予这些权利……不过，如果你使用的是企业证书，实际上也可以创建以 **`com.apple`** 开头的自定义权利，从而绕过基于此的保护。
+> **`com.apple.*` 并非 Apple 专属命名空间。** 在 macOS 上，公共 App Sandbox 和 Hardened Runtime 权限（包括 `com.apple.security.get-task-allow`）无需配置描述文件即可声明。受限权限必须获得配置描述文件中权限允许列表的授权。企业签名本身并不会授权任意受限权限。请区分签名中声明的权限与通过配置描述文件授权的权限。<sup>[[15]](#references)</sup>
 
-## <span class="translation-source-anchor" id="high"></span>高危
+有关配置描述文件检查，请参阅 [AMFI 配置描述文件](macos-amfi-applemobilefileintegrity.md#provisioning-profiles)。
+
+## <span class="translation-source-anchor" id="high"></span>高
 
 ### `com.apple.rootless.install.heritable`
 
@@ -23,11 +25,15 @@
 
 ### `com.apple.security.get-task-allow`
 
-此权利允许其他拥有 **`com.apple.security.cs.debugger`** 权利的进程获取由拥有此权利的二进制文件启动的进程的任务端口，并在其上**注入代码**。请查看[**此处了解更多信息**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html)。
+这是**目标端调试选择加入**机制。即使 Hardened Runtime 原本会阻止附加，它也能让获授权的调试器获取进程的 task port。附加成功后，即可在目标进程的安全上下文中访问内存并注入代码。调用方授权和沙盒限制仍然适用；此权限并非对所有进程无条件授予。<sup>[[16]](#references)</sup>
+
+另请参阅 [可调试进程发现与 task-port 注入](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow)以及 [Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/)。
 
 ### `com.apple.security.cs.debugger`
 
-拥有调试工具权利的应用可以调用 `task_for_pid()`，为已设置 `Get Task Allow` 权利的未签名应用和第三方应用获取有效的任务端口；该权利的值为 `true`。然而，即使拥有调试工具权利，调试器**也无法获取**那些**没有 `Get Task Allow` 权利**、因此受系统完整性保护机制保护的进程的任务端口。请查看[**此处了解更多信息**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)。<sup>[[3]](#references)</sup>
+这是**调试器端权限**，并不代表可以调试所有进程。它允许对符合条件的目标（例如未签名代码，以及具有 `get-task-allow` 的第三方应用）调用 `task_for_pid()`。Apple 说明，非 root 调试器会触发 Developer Tools 授权提示，且授权会话持续 10 小时。<sup>[[3]](#references)</sup>
+
+研究还展示了对未启用强化运行时的目标进行附加，以及在测试配置中无需提示即可附加到 `get-task-allow` 目标。**缺少 `get-task-allow` 并不意味着受 SIP 保护**：诊断失败时，应区分 Hardened Runtime、SIP 和调试器授权。<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ XNU 中的注释解释了预期用途，也说明了它为何会引起攻击者�
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-此授权允许**使用 DYLD 环境变量**，这些变量可能被用于注入库和代码。更多信息请查看[**此处**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)。<sup>[[5]](#references)</sup>
+此 Hardened Runtime 例外允许 `dyld` 读取 `DYLD_*` 环境变量。它**不会停用库验证**：要注入签名身份不符合预期的库，还必须停用库验证。应将其与 `com.apple.security.cs.disable-library-validation` 一起评估，而不要将其视为可独立使用的任意库注入机制。<sup>[[5]](#references)</sup>
+
+请参阅[组合 entitlement 注入工作流](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment)和 [DYLD 注入限制](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries)。
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` 或 `com.apple.rootless.storage`。`TCC`
 
@@ -165,7 +173,7 @@ osascript -e 'tell app "App Store" to activate' -e 'tell app "App Store" to acti
 
 某些权利可用于绕过 Trustcache/CDhash 保护机制，该机制用于阻止执行降级版本的 Apple 二进制文件。
 
-## <span class="translation-source-anchor" id="medium"></span>中危
+## <span class="translation-source-anchor" id="medium"></span>中
 
 ### `com.apple.security.cs.allow-jit`
 
@@ -180,7 +188,7 @@ osascript -e 'tell app "App Store" to activate' -e 'tell app "App Store" to acti
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-此权利允许**修改磁盘上自身可执行文件的部分内容**，以强制退出。如需了解更多信息，请查看[**此处**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)。<sup>[[12]](#references)</sup>
+此授权会停用可执行内存代码签名保护，从而允许在磁盘上更改 App 的可执行文件，**而不会像通常那样被强制终止**》。它还涵盖 `allow-unsigned-executable-memory`，但**不会停用库验证**》。请将可执行代码修改与加载外部 dylib 视为两项独立检查。<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > “禁用可执行内存保护”权利是一项极端权利，会移除应用的一项基本安全保护，使攻击者能够在不被发现的情况下改写应用的可执行代码。请尽可能优先使用范围更窄的权利。
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKit 授权**允许用户空间驱动程序二进制文件通过 IOKit 接口直接与内核通信。DriverKit 二进制文件负责管理硬件：USB、Thunderbolt、PCIe、HID 设备、音频和网络。
+这一 Apple 批准的权限允许扩展**作为用户空间驱动程序运行**；它并非对内核或硬件访问的全面授权。<sup>[[17]](#references)</sup>
 
-攻陷 DriverKit 二进制文件可实现：
-- 通过格式错误的 `IOConnectCallMethod` 调用攻击**内核攻击面**
-- **USB 设备欺骗**（模拟键盘以进行 HID 注入）
-- 通过 PCIe/Thunderbolt 接口发起**DMA 攻击**
+在推断能否访问特定硬件之前，请检查单独的 USB 和 PCI 传输权限及其设备匹配字典。<sup>[[18]](#references)[[19]](#references)</sup>
+
+审查攻击面时，请区分**驱动程序**与其**客户端应用**。`com.apple.developer.driverkit.userclient-access`列出了客户端可以连接的驱动程序。具有`com.apple.developer.driverkit.allow-any-userclient-access`权限的驱动程序允许任何应用作为用户客户端连接。仅仅能够触达并不等于已被利用：请检查驱动程序用户客户端实现中公开的选择器，以及对标量数量、结构大小和回调的验证。`IOConnectCallMethod`可以访问 DriverKit 用户空间驱动程序， 因此，仅凭它的存在并不能证明调用目标是内核代码。<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ systemextensionsctl list
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
@@ -314,5 +323,10 @@ systemextensionsctl list
 - [12] [Apple Developer — 禁用可执行内存保护授权](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple 开发者 — 权限](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Apple 开发者存档 — 授权服务编程指南](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125：代码签名内部机制：配置描述文件](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — 是否允许 get-task-allow：macOS 安全性分析](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — DriverKit 权限](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — DriverKit USB 传输权限](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — DriverKit PCI 传输权限](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — 在 DriverKit 扩展与客户端 App 之间进行通信](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}

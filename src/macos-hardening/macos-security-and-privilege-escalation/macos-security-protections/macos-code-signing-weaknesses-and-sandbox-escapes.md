@@ -294,7 +294,9 @@ security find-generic-password -s com.apple.scopedbookmarksagent.xpc
 
 ### <span class="translation-source-anchor" id="what-they-are"></span>它们是什么
 
-以 `com.apple.private.*` 为前缀的权利可访问**Apple 内部 API**，这些 API 没有文档说明，也不向第三方开发者开放。带有私有权利的第三方二进制文件，是通过企业证书、MDM 或非 App Store 分发渠道获得这些权利的。
+以 `com.apple.private.*` 为前缀的 Entitlement 表示私有能力。**不要推断企业签名、MDM 或通过非 App Store 渠道分发就能授权使用这些 Entitlement。** 在 macOS 上，受限 Entitlement 需要在配置描述文件中获得授权；一些公开的 App Sandbox 和 Hardened Runtime Entitlement 不受限制。`codesign` 打印出的键值只是声明，并不能证明配置描述文件已授权该键值，也不能证明受保护操作会成功。<sup>[[8]](#references)</sup>
+
+请参阅[危险 Entitlement 目录](macos-dangerous-entitlements.md)，了解特定能力的前置条件，以及调试器端与目标端 Entitlement 之间的区别。
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>危险的私有权利
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Apple 开发者 — 代码签名指南](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -417,4 +421,5 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [5] [XNU — `bsd/kern/kern_proc.c`（`csops` / `CS_OPS_CLEAR_LV` 处理程序）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [macOS 沙盒逃逸新时代：深入探索被忽视的攻击面，发现 10 多个新漏洞](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [7] [分析 CVE-2025-31191：基于 macOS 安全范围书签的沙盒逃逸](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125：深入了解代码签名：配置描述文件](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
