@@ -5,7 +5,9 @@
 Yetkiler, işletim sisteminin imzalı koda tanıdığı özellikleri ve güvenlik istisnalarını belirtir. Aşağıdaki girdiler, saldırı odaklı incelemelerde özellikle yararlı olanlara odaklanır.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
->  **`com.apple`** ile başlayan yetkilerin üçüncü taraflara açık olmadığını, yalnızca Apple'ın bunları verebileceğini unutmayın... Ancak kurumsal bir sertifika kullanıyorsanız, aslında **`com.apple`** ile başlayan kendi yetkilerinizi oluşturabilir ve buna dayalı korumaları aşabilirsiniz.
+> **`com.apple.*` yalnızca Apple'a özgü bir ad alanı değildir.** macOS'te `com.apple.security.get-task-allow` dâhil genel App Sandbox ve Hardened Runtime yetkileri, bir hazırlık profili olmadan da talep edilebilir. Kısıtlı yetkilere, profilin yetki izin listesi aracılığıyla izin verilmelidir. Kurumsal imzalama, tek başına rastgele kısıtlı yetkilere izin vermez. İmzayla talep edilen yetkileri, hazırlık profiliyle izin verilenlerden ayırt edin.<sup>[[15]](#references)</sup>
+
+Profil incelemesi için [AMFI hazırlık profilleri](macos-amfi-applemobilefileintegrity.md#provisioning-profiles) sayfasına bakın.
 
 ## <span class="translation-source-anchor" id="high"></span>Yüksek
 
@@ -23,11 +25,15 @@ Bu yetki, bir sürecin çekirdek dışındaki **herhangi bir sürecin görev ba�
 
 ### `com.apple.security.get-task-allow`
 
-Bu yetki, **`com.apple.security.cs.debugger`** yetkisine sahip diğer süreçlerin, bu yetkiyi taşıyan ikili dosyanın çalıştırdığı sürecin görev bağlantı noktasını almasına ve **ona kod enjekte etmesine** olanak tanır. Daha fazla bilgi için [**buraya bakın**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Bu, **hedef tarafındaki hata ayıklama iznidir**. Yetkili bir hata ayıklayıcının, Hardened Runtime aksi durumda bağlanmayı engellese bile sürecin görev bağlantı noktasını almasını sağlar. Bağlantı başarıyla kurulduğunda, hedefin güvenlik bağlamında belleğe erişim ve kod enjeksiyonu mümkün olur. Çağıranın yetkilendirmesi ve sanal alan kısıtlamaları önemini korur; bu yetki her sürece koşulsuz izin vermez.<sup>[[16]](#references)</sup>
+
+[Hata ayıklanabilir süreçleri keşfetme ve görev bağlantı noktası üzerinden enjeksiyon](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow) ile [Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/) sayfalarına bakın.
 
 ### `com.apple.security.cs.debugger`
 
-Hata Ayıklama Aracı Yetkisine sahip uygulamalar, `Get Task Allow` yetkisi `true` olarak ayarlanmış imzasız ve üçüncü taraf uygulamaların geçerli görev bağlantı noktalarını almak için `task_for_pid()` çağrısını yapabilir. Ancak hata ayıklama aracı yetkisi olsa bile, hata ayıklayıcı **görev bağlantı noktalarını alamaz** : **`Get Task Allow` yetkisi olmayan** ve bu nedenle Sistem Bütünlüğü Koruması tarafından korunan süreçlerin bağlantı noktalarını. Daha fazla bilgi için [**buraya bakın**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
+Bu, **hata ayıklayıcı tarafındaki yetkidir**; her süreci hata ayıklama izni değildir. Bu yetki, imzasız kod ve `get-task-allow` yetkisine sahip üçüncü taraf uygulamalar gibi uygun hedefler için `task_for_pid()` kullanımına olanak tanır. Apple, root olmayan hata ayıklayıcılar için bir Geliştirici Araçları yetkilendirme istemini ve 10 saatlik bir yetkilendirme oturumunu belgeliyor.<sup>[[3]](#references)</sup>
+
+Araştırmalar, sıkılaştırılmamış hedeflere bağlanmayı ve test edilen yapılandırmada `get-task-allow` yetkisine sahip hedeflere istem göstermeden bağlanmayı da ortaya koyuyor. **`get-task-allow` değerinin eksik olması, SIP koruması olduğu anlamına gelmez**: Sorunu tanılarken Hardened Runtime'ı, SIP'yi ve hata ayıklayıcı yetkilendirmesini birbirinden ayırın.<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ Başka bir deyişle, **bu yetkilendirmeyi taşıyan her ikili dosya bir dylib en
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-Bu yetkilendirme, kitaplık ve kod enjekte etmek için kullanılabilecek **DYLD ortam değişkenlerinin kullanılmasına** izin verir. Daha fazla bilgi için [**buraya bakın**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+Bu Hardened Runtime istisnası, `dyld`'nin `DYLD_*` ortam değişkenlerini okumasını sağlar. Bu istisna, **kitaplık doğrulamasını devre dışı bırakmaz**: beklenen imzalama kimliğine sahip olmayan bir kitaplığın enjekte edilmesi için kitaplık doğrulamasının da devre dışı bırakılması gerekir. Bunu tek başına keyfî kitaplık enjeksiyonu sağlayan bir mekanizma olarak değil, `com.apple.security.cs.disable-library-validation` ile birlikte değerlendirin.<sup>[[5]](#references)</sup>
+
+[Birleşik yetki enjeksiyonu iş akışına](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) ve [DYLD enjeksiyon kısıtlamalarına](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries) bakın.
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` veya `com.apple.rootless.storage`.`TCC`
 
@@ -180,7 +188,7 @@ Bu yetkilendirme, **C kodunu geçersiz kılmaya veya yamalamaya**, uzun süredir
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-Bu yetkilendirme, zorla sonlandırılmak üzere **diske yazılmış kendi yürütülebilir dosyalarının bölümlerini değiştirmeye** olanak tanır. Daha fazla bilgi için [**buraya**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection) göz atın.<sup>[[12]](#references)</sup>
+Bu yetki, yürütülebilir bellek için kod imzalama korumalarını devre dışı bırakarak uygulamanın diskteki yürütülebilir dosyalarının **normalde zorunlu olan sonlandırma olmadan** değiştirilmesine olanak tanır. Ayrıca `allow-unsigned-executable-memory` yetkisini de kapsar, ancak **kitaplık doğrulamasını devre dışı bırakmaz**. Yürütülebilir kodun değiştirilmesini ve yabancı bir dylib yüklenmesini ayrı denetimler olarak ele alın.<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > Yürütülebilir Bellek Korumasını Devre Dışı Bırakma Yetkilendirmesi, uygulamanızdan temel bir güvenlik korumasını kaldıran ve saldırganların uygulamanızın yürütülebilir kodunu fark edilmeden yeniden yazabilmesini sağlayan aşırı kapsamlı bir yetkilendirmedir. Mümkünse daha dar kapsamlı yetkilendirmeleri tercih edin.
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKit yetkilendirmeleri** , kullanıcı alanındaki sürücü ikili dosyalarının IOKit arayüzleri üzerinden çekirdekle doğrudan iletişim kurmasına olanak tanır. DriverKit ikili dosyaları donanımları yönetir: USB, Thunderbolt, PCIe, HID aygıtları, ses ve ağ.
+Bu Apple onaylı yetki, bir uzantının **kullanıcı alanı sürücüsü olarak çalışmasına** izin verir; genel bir çekirdek veya donanım erişimi izni değildir.<sup>[[17]](#references)</sup>
 
-Bir DriverKit ikili dosyasının güvenliğinin ihlal edilmesi şunları mümkün kılar:
-- Bozuk `IOConnectCallMethod` çağrıları aracılığıyla **çekirdek saldırı yüzeyi**
-- **USB aygıtı taklidi** (HID enjeksiyonu için klavye gibi davranma)
-- PCIe/Thunderbolt arayüzleri üzerinden **DMA saldırıları**
+Belirli donanımlara erişim olduğu sonucuna varmadan önce ayrı USB ve PCI taşıma yetkilerini ve bunların aygıt eşleştirme sözlüklerini inceleyin.<sup>[[18]](#references)[[19]](#references)</sup>
+
+Saldırı yüzeyini incelerken **sürücüyü** **istemci uygulamasından** ayırt edin. `com.apple.developer.driverkit.userclient-access`, istemcinin bağlanabileceği sürücüleri listeler. `com.apple.developer.driverkit.allow-any-userclient-access` yetkisine sahip bir sürücü, herhangi bir uygulamanın kullanıcı istemcisi olarak bağlanmasına izin verir. Erişilebilir olmak tek başına istismar edildiği anlamına gelmez: sürücünün kullanıcı istemcisi uygulamasında dışarıya açılan seçicileri ve skaler sayıların, yapı boyutlarının ve geri çağrıların doğrulanmasını inceleyin. `IOConnectCallMethod`, DriverKit kullanıcı alanı sürücüsüne ulaşabilir, dolayısıyla bu çağrının varlığı, hedefinin çekirdek kodu olduğunu kanıtlamaz.<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ Ayrıntılı IOKit/DriverKit istismarı için bkz.:
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
@@ -314,5 +323,10 @@ Ayrıntılı IOKit/DriverKit istismarı için bkz.:
 - [12] [Apple Geliştirici — Yürütülebilir Bellek Korumasını Devre Dışı Bırakma Yetkilendirmesi](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Geliştirici — Yetkilendirmeler](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Apple Geliştirici Arşivi — Yetkilendirme Hizmetleri Programlama Kılavuzu](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125: Kod İmzalamanın İçinde: Hazırlık Profilleri](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — get-task-allow İzni Verilmeli mi?: macOS Güvenlik Analizi](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — DriverKit Yetkisi](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — DriverKit USB Taşıma Yetkisi](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — DriverKit PCI Taşıma Yetkisi](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — DriverKit uzantısı ile istemci uygulaması arasında iletişim kurma](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}
