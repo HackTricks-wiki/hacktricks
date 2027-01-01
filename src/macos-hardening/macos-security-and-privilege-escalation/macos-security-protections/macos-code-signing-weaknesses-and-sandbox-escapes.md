@@ -292,9 +292,11 @@ security find-generic-password -s com.apple.scopedbookmarksagent.xpc
 
 ## <span class="translation-source-anchor" id="private-apple-entitlements"></span>Apple के निजी एंटाइटलमेंट
 
-### <span class="translation-source-anchor" id="what-they-are"></span>ये क्या हैं
+### <span class="translation-source-anchor" id="what-they-are"></span>वे क्या हैं
 
-`com.apple.private.*` उपसर्ग वाले एंटाइटलमेंट **Apple के आंतरिक API** तक पहुँच देते हैं, जो दस्तावेज़ीकृत नहीं हैं और तीसरे पक्ष के डेवलपरों के लिए उपलब्ध नहीं हैं। निजी एंटाइटलमेंट वाले तीसरे-पक्ष के बाइनरी ने इन्हें एंटरप्राइज़ प्रमाणपत्र, MDM या गैर-App Store वितरण के माध्यम से प्राप्त किया।
+`com.apple.private.*` से शुरू होने वाले एंटाइटलमेंट निजी क्षमताओं की पहचान करते हैं। **यह न मानें कि एंटरप्राइज़ साइनिंग, MDM या App Store के बाहर वितरण उन्हें अधिकृत करता है।** macOS पर, प्रतिबंधित एंटाइटलमेंट के लिए प्रोविज़निंग प्रोफ़ाइल में प्राधिकरण आवश्यक है; कुछ सार्वजनिक App Sandbox और Hardened Runtime एंटाइटलमेंट पर कोई प्रतिबंध नहीं है। `codesign` द्वारा दिखाई गई कुंजी केवल एक दावा है, इस बात का प्रमाण नहीं कि प्रोविज़निंग उसे अधिकृत करती है या कोई संरक्षित कार्रवाई सफल होगी।<sup>[[8]](#references)</sup>
+
+क्षमता-विशिष्ट पूर्वापेक्षाओं और डिबगर-साइड तथा टार्गेट-साइड एंटाइटलमेंट के बीच अंतर के लिए [खतरनाक एंटाइटलमेंट कैटलॉग](macos-dangerous-entitlements.md) देखें।
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>खतरनाक निजी एंटाइटलमेंट
 
@@ -331,7 +333,7 @@ ORDER BY privileged DESC;"
 
 ## <span class="translation-source-anchor" id="custom-sandbox-profiles-sbpl"></span>कस्टम सैंडबॉक्स प्रोफ़ाइल (SBPL)
 
-### <span class="translation-source-anchor" id="what-they-are-1"></span>ये क्या हैं
+### <span class="translation-source-anchor" id="what-they-are-1"></span>वे क्या हैं
 
 बाइनरी SBPL (Seatbelt Profile Language) में लिखी गई **कस्टम सैंडबॉक्स प्रोफ़ाइलों** के साथ वितरित हो सकते हैं। ये प्रोफ़ाइल डिफ़ॉल्ट App Sandbox से अधिक प्रतिबंधात्मक या **अधिक अनुमतिपूर्ण** हो सकती हैं।
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Apple Developer — कोड साइनिंग गाइड](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h` (`CS_OPS_*` ऑपरेशन और `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (`csops` / `CS_OPS_CLEAR_LV` हैंडलर)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [macOS सैंडबॉक्स से बच निकलने का नया युग: एक अनदेखे हमले के क्षेत्र में गहराई से पड़ताल और 10 से अधिक नई कमज़ोरियों का पता लगाना](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [CVE-2025-31191 का विश्लेषण: macOS सिक्योरिटी-स्कोप्ड बुकमार्क पर आधारित सैंडबॉक्स से बच निकलने का तरीका](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [CVE-2025-31191 का विश्लेषण: macOS में सुरक्षा-स्कोप वाले बुकमार्क पर आधारित सैंडबॉक्स से बच निकलना](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple डेवलपर — TN3125: कोड साइनिंग के अंदर: प्रोविज़निंग प्रोफ़ाइलें](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}

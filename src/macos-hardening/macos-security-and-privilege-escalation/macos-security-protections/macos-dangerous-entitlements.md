@@ -5,7 +5,9 @@
 एंटाइटलमेंट उन क्षमताओं और सुरक्षा अपवादों की घोषणा करते हैं जिन्हें ऑपरेटिंग सिस्टम हस्ताक्षरित कोड को प्रदान करता है। नीचे दी गई प्रविष्टियाँ उन पर केंद्रित हैं जो आक्रामक समीक्षा के दौरान विशेष रूप से उपयोगी हैं।<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> ध्यान दें कि **`com.apple`** से शुरू होने वाले एंटाइटलमेंट तृतीय पक्षों के लिए उपलब्ध नहीं हैं; उन्हें केवल Apple ही प्रदान कर सकता है... या यदि आप एंटरप्राइज़ प्रमाणपत्र का उपयोग कर रहे हैं, तो वास्तव में आप **`com.apple`** से शुरू होने वाले अपने एंटाइटलमेंट बना सकते हैं और इस आधार पर सुरक्षा उपायों को दरकिनार कर सकते हैं।
+> **`com.apple.*` केवल Apple का नेमस्पेस नहीं है।** macOS पर, सार्वजनिक App Sandbox और Hardened Runtime एंटाइटलमेंट—जिनमें `com.apple.security.get-task-allow` भी शामिल है—का दावा प्रोविज़निंग प्रोफ़ाइल के बिना किया जा सकता है। प्रतिबंधित एंटाइटलमेंट के लिए प्रोफ़ाइल की एंटाइटलमेंट अनुमति-सूची से प्राधिकरण आवश्यक है। एंटरप्राइज़ साइनिंग अपने-आप मनमाने प्रतिबंधित एंटाइटलमेंट को अधिकृत नहीं करती। हस्ताक्षर में दावा किए गए एंटाइटलमेंट और प्रोविज़निंग द्वारा अधिकृत एंटाइटलमेंट के बीच अंतर करें।<sup>[[15]](#references)</sup>
+
+प्रोफ़ाइल की जाँच के लिए, [AMFI प्रोविज़निंग प्रोफ़ाइल](macos-amfi-applemobilefileintegrity.md#provisioning-profiles) देखें।
 
 ## <span class="translation-source-anchor" id="high"></span>उच्च
 
@@ -23,11 +25,15 @@
 
 ### `com.apple.security.get-task-allow`
 
-यह एंटाइटलमेंट **`com.apple.security.cs.debugger`** एंटाइटलमेंट वाली अन्य प्रक्रियाओं को उस प्रक्रिया का टास्क पोर्ट प्राप्त करने देता है जिसे इस एंटाइटलमेंट वाली बाइनरी चलाती है, और उसमें **कोड इंजेक्ट करने** की अनुमति देता है। अधिक जानकारी के लिए [**यहाँ देखें**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html)।
+यह **लक्ष्य-पक्ष की डिबगिंग ऑप्ट-इन** है। यह अधिकृत डिबगर को प्रक्रिया का टास्क पोर्ट प्राप्त करने देता है, भले ही Hardened Runtime अन्यथा अटैच होने से रोकता हो। सफल अटैचमेंट से लक्ष्य के सुरक्षा संदर्भ में मेमोरी तक पहुँच और कोड इंजेक्शन संभव होते हैं। कॉलर का प्राधिकरण और सैंडबॉक्स प्रतिबंध अब भी मायने रखते हैं; यह एंटाइटलमेंट हर प्रक्रिया को बिना शर्त अनुमति नहीं देता।<sup>[[16]](#references)</sup>
+
+[डिबग किए जा सकने वाली प्रक्रिया की खोज और टास्क-पोर्ट इंजेक्शन](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow) तथा [Mach IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/) देखें।
 
 ### `com.apple.security.cs.debugger`
 
-Debugging Tool Entitlement वाले ऐप्स `task_for_pid()` को कॉल करके उन अहस्ताक्षरित और तृतीय-पक्ष ऐप्स के लिए वैध टास्क पोर्ट प्राप्त कर सकते हैं जिनमें `Get Task Allow` एंटाइटलमेंट का मान `true` पर सेट हो। हालाँकि, Debugging Tool Entitlement होने पर भी, डीबगर उन प्रक्रियाओं के **टास्क पोर्ट प्राप्त नहीं कर सकता** जिनमें **`Get Task Allow` एंटाइटलमेंट नहीं है** और जो इसलिए System Integrity Protection से सुरक्षित हैं। अधिक जानकारी के लिए [**यहाँ देखें**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)।<sup>[[3]](#references)</sup>
+यह **डिबगर-पक्ष का एंटाइटलमेंट** है, हर प्रक्रिया को डिबग करने की अनुमति नहीं। यह `task_for_pid()` को उन योग्य लक्ष्यों के लिए अनुमति देता है, जैसे बिना हस्ताक्षर वाला कोड और `get-task-allow` वाले तृतीय-पक्ष ऐप। Apple गैर-root डिबगर के लिए Developer Tools प्राधिकरण संकेत और 10 घंटे के प्राधिकरण सत्र का दस्तावेज़ देता है।<sup>[[3]](#references)</sup>
+
+अनुसंधान में बिना Hardened Runtime वाले लक्ष्यों से अटैचमेंट और परीक्षण किए गए कॉन्फ़िगरेशन में `get-task-allow` वाले लक्ष्यों से बिना संकेत के अटैचमेंट भी प्रदर्शित किया गया है। **`get-task-allow` का न होना SIP सुरक्षा का संकेत नहीं है**: विफलता का निदान करते समय Hardened Runtime, SIP और डिबगर प्राधिकरण के बीच अंतर करें।<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ XNU की टिप्पणी इसके इच्छित उपयोग
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-यह एंटाइटलमेंट उन **DYLD एनवायरनमेंट वेरिएबल का उपयोग** करने की अनुमति देता है जिनका इस्तेमाल लाइब्रेरी और कोड इंजेक्ट करने के लिए किया जा सकता है। [**अधिक जानकारी के लिए यह देखें**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)।<sup>[[5]](#references)</sup>
+यह Hardened Runtime अपवाद `dyld` को `DYLD_*` पर्यावरण वेरिएबल पढ़ने देता है। यह **लाइब्रेरी सत्यापन को अक्षम नहीं करता**: अपेक्षित हस्ताक्षर पहचान के बिना लाइब्रेरी इंजेक्ट करने के लिए लाइब्रेरी सत्यापन को अक्षम करना भी आवश्यक है। इसे अकेले मनमानी लाइब्रेरी इंजेक्शन के साधन के रूप में नहीं, बल्कि `com.apple.security.cs.disable-library-validation` के साथ मिलाकर देखें।<sup>[[5]](#references)</sup>
+
+[संयुक्त एंटाइटलमेंट इंजेक्शन वर्कफ़्लो](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) और [DYLD इंजेक्शन प्रतिबंध](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries) देखें।
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` या `com.apple.rootless.storage`।`TCC`
 
@@ -180,7 +188,7 @@ osascript -e 'tell app "App Store" to activate' -e 'tell app "App Store" to acti
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-यह एंटाइटलमेंट अपने निष्पादन योग्य फ़ाइलों के अनुभागों को डिस्क पर **संशोधित करने** की अनुमति देता है, ताकि उन्हें जबरन बंद किया जा सके। अधिक जानकारी के लिए [**यह देखें**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)।<sup>[[12]](#references)</sup>
+यह एंटाइटलमेंट निष्पादन योग्य मेमोरी के कोड-साइनिंग सुरक्षा उपायों को निष्क्रिय करता है, जिससे ऐप की निष्पादन योग्य फ़ाइलों को डिस्क पर **सामान्य रूप से जबरन बंद किए बिना** बदला जा सकता है। इसमें `allow-unsigned-executable-memory` भी शामिल है, लेकिन यह **लाइब्रेरी सत्यापन को निष्क्रिय नहीं करता**। निष्पादन योग्य कोड में बदलाव और किसी बाहरी dylib को लोड करने की जाँच अलग-अलग करें।<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > निष्पादन योग्य मेमोरी सुरक्षा अक्षम करने वाला एंटाइटलमेंट एक अत्यंत व्यापक एंटाइटलमेंट है, जो आपके ऐप से एक मूलभूत सुरक्षा हटाकर हमलावर के लिए बिना पकड़े आपके ऐप का निष्पादन योग्य कोड फिर से लिखना संभव बनाता है। यदि संभव हो, तो अधिक सीमित एंटाइटलमेंट चुनें।
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKit एंटाइटलमेंट** यूज़र-स्पेस ड्राइवर बाइनरी को IOKit इंटरफ़ेस के ज़रिए सीधे कर्नेल से संवाद करने की अनुमति देते हैं। DriverKit बाइनरी हार्डवेयर प्रबंधित करती हैं: USB, Thunderbolt, PCIe, HID डिवाइस, ऑडियो और नेटवर्किंग।
+यह Apple-अनुमोदित एंटाइटलमेंट किसी एक्सटेंशन को **यूज़र-स्पेस ड्राइवर के रूप में चलने** की अनुमति देता है; यह कर्नेल या हार्डवेयर तक पहुँच की कोई व्यापक अनुमति नहीं है।<sup>[[17]](#references)</sup>
 
-DriverKit बाइनरी से समझौता करने पर ये संभव होते हैं:
-- **कर्नेल अटैक सरफ़ेस** , दोषपूर्ण `IOConnectCallMethod` कॉल के ज़रिए
-- **USB डिवाइस की नकल** (HID इंजेक्शन के लिए कीबोर्ड का अनुकरण)
-- **DMA हमले** , PCIe/Thunderbolt इंटरफ़ेस के ज़रिए
+किसी खास हार्डवेयर तक पहुँच का निष्कर्ष निकालने से पहले अलग-अलग USB और PCI ट्रांसपोर्ट एंटाइटलमेंट और उनके डिवाइस-मिलान शब्दकोशों की जाँच करें।<sup>[[18]](#references)[[19]](#references)</sup>
+
+हमले की सतह की समीक्षा के लिए **ड्राइवर** और उसके **क्लाइंट ऐप** में अंतर करें। `com.apple.developer.driverkit.userclient-access` उन ड्राइवरों की सूची देता है जिनसे कोई क्लाइंट जुड़ सकता है। `com.apple.developer.driverkit.allow-any-userclient-access` वाला ड्राइवर किसी भी ऐप को यूज़र क्लाइंट के रूप में जुड़ने की अनुमति देता है। केवल पहुँच संभव होना शोषण का प्रमाण नहीं है: ड्राइवर के यूज़र-क्लाइंट कार्यान्वयन में उपलब्ध सिलेक्टरों और स्केलर की संख्या, संरचना के आकार तथा कॉलबैक के सत्यापन की जाँच करें। `IOConnectCallMethod` किसी DriverKit यूज़र-स्पेस ड्राइवर तक पहुँच सकता है, इसलिए उसकी मौजूदगी से यह साबित नहीं होता कि कोई कॉल कर्नेल कोड को लक्षित करती है।<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ systemextensionsctl list
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
@@ -314,5 +323,10 @@ systemextensionsctl list
 - [12] [Apple Developer — निष्पादन योग्य मेमोरी सुरक्षा अक्षम करने का एंटाइटलमेंट](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple डेवलपर — एंटाइटलमेंट्स](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Apple डेवलपर संग्रह — प्राधिकरण सेवाएँ प्रोग्रामिंग गाइड](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125: कोड साइनिंग के अंदर: प्रोविज़निंग प्रोफ़ाइल](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — get-task-allow को अनुमति दें या नहीं: macOS सुरक्षा विश्लेषण](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — DriverKit एंटाइटलमेंट](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — DriverKit USB ट्रांसपोर्ट एंटाइटलमेंट](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — DriverKit PCI ट्रांसपोर्ट एंटाइटलमेंट](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — DriverKit एक्सटेंशन और क्लाइंट ऐप के बीच संचार](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}
