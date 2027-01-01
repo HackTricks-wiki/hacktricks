@@ -10,6 +10,7 @@
 | --- | --- |
 | 待采集的设备或磁盘映像 | [映像采集与验证](image-acquisition-and-mount.md#acquisition) |
 | 待挂载以供检查的映像 | [挂载映像并处理具有恶意性的文件系统](image-acquisition-and-mount.md#mount) |
+| 获取实时系统内存 | [各平台的内存获取入口](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | 内存映像 | [内存转储分析与 Volatility](memory-dump-analysis/README.md#volatility) |
 | 小型崩溃转储 | [Minidump 崩溃报告检查](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | 网络捕获文件 | [PCAP 检查与信息提取](pcap-inspection/README.md#extract-information) |

@@ -77,6 +77,8 @@ LiME 支持 3 种**格式**：
 
 LiME 也可以用于**通过网络发送转储文件**，而不是将其存储在系统上，例如使用：`path=tcp:4444`
 
+如需分析获取的系统内存映像，请继续参阅[Volatility 操作系统符号和配置文件](memory-dump-analysis/volatility-cheatsheet.md#os-profiles)。
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>磁盘映像
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>关机

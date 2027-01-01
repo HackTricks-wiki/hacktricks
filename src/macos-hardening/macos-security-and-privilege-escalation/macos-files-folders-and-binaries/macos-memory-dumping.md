@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+对于获取的系统内存映像或小型崩溃转储，请使用[跨平台内存分析索引](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task)。本页将 macOS 采集以及进程/堆检查内容集中在一起。
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>内存痕迹
 
 ### <span class="translation-source-anchor" id="swap-files"></span>交换文件
