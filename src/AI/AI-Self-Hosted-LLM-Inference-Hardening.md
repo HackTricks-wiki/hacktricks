@@ -6,7 +6,9 @@ Kuendesha seva ya ndani ya LLM kwa data za siri huleta eneo la mashambulizi tofa
 
 ## <span class="translation-source-anchor" id="prompt-leakage-via-debug-and-monitoring-endpoints"></span>Kuvuja kwa vidokezo kupitia sehemu za mwisho za utatuzi na ufuatiliaji
 
-Chukulia API ya hitimisho kama **huduma nyeti ya watumiaji wengi**. Njia za utatuzi au ufuatiliaji zinaweza kufichua maudhui ya vidokezo, hali ya nafasi, metadata ya modeli au maelezo ya foleni za ndani. Katika `llama.cpp`, sehemu ya mwisho ya `/slots` ni nyeti hasa kwa sababu hufichua hali ya kila nafasi na imekusudiwa tu kwa ukaguzi/usimamizi wa nafasi.<sup>[[1]](#references)</sup>
+Chukulia API ya inference kama **huduma nyeti inayotumiwa na watumiaji wengi**. Njia za utatuzi au ufuatiliaji zinaweza kufichua maudhui ya prompt, hali ya slot, metadata ya modeli au maelezo ya ndani ya foleni.<sup>[[1]](#references)</sup>
+
+Katika `llama.cpp` ya sasa, `GET /slots` imewezeshwa kwa chaguomsingi lakini kwa kawaida hurejesha vipimo vya uchakataji na mipangilio ya uchukuaji sampuli, si prompt kamili.<sup>[[2]](#references)[[5]](#references)</sup> Kuweka `LLAMA_SERVER_SLOTS_DEBUG` kuwa thamani isiyo sifuri hufichua tena prompt na maandishi yaliyotengenezwa katika majibu ya slot.<sup>[[6]](#references)</sup> Iache bila kuwekwa au iweke sifuri katika mifumo inayotumiwa kwa pamoja; jibu la `/slots` linaloweza kufikiwa pekee halithibitishi kuwa prompt imefichuliwa.<sup>[[6]](#references)[[1]](#references)</sup>
 
 Kwa ajili ya utambuzi na majaribio ya kisanduku cheusi ya programu za uendeshaji modeli zilizo wazi na huduma zinazohusiana za AI, angalia [Huduma za AI za Kujipangia Zilizo Wazi](AI-Exposed-Self-Hosted-AI-Services.md).
 
@@ -39,7 +41,9 @@ server {
 
 ## <span class="translation-source-anchor" id="rootless-containers-with-no-network-and-unix-sockets"></span>Kontena zisizo na root zisizo na mtandao na soketi za UNIX
 
-Ikiwa daemon ya hitimisho inaunga mkono kusikiliza kwenye soketi ya UNIX, pendelea hiyo badala ya TCP na endesha kontena bila **rundo la mtandao**:<sup>[[1]](#references)</sup>
+Ikiwa daemon ya inference inaruhusu kusikiliza kupitia soketi ya UNIX, pendelea hilo badala ya TCP na uendeshe kontena katika **nafasi ya mtandao iliyotengwa bila muunganisho wa mtandao**.<sup>[[9]](#references)</sup>
+
+Mfano wa CUDA unahitaji vipimo vya NVIDIA CDI vilivyotengenezwa na ruhusa za kifaa cha seva pangishi kwa mtumiaji wa kontena aliyepangiwa. Chagua GPU moja mahususi badala ya kukabidhi GPU zote.<sup>[[7]](#references)</sup>
 
 ```bash
 podman run --rm -d \
@@ -47,6 +51,7 @@ podman run --rm -d \
   --user 1000:1000 \
   --userns=keep-id \
   --umask=007 \
+  --device nvidia.com/gpu=0 \
   --volume /var/lib/models:/models:ro \
   --volume /srv/llm/socks:/run/llama-cpp \
   ghcr.io/ggml-org/llama.cpp:server-cuda13 \
@@ -69,19 +74,23 @@ Kwa usambazaji endelevu, vizuizi vilevile vinaweza kuwakilishwa kama vitengo vya
 Kwa hitimisho linalotumia GPU, faili za `/dev/nvidia*` ni nyuso za mashambulizi za ndani zenye thamani kubwa kwa sababu hufichua vishughulikiaji vikubwa vya kiendeshi vya `ioctl()` na huenda njia za usimamizi wa kumbukumbu ya GPU zinazoshirikiwa.<sup>[[1]](#references)</sup>
 
 - Usiache `/dev/nvidia*` ikiwa inaweza kuandikwa na kila mtu.
-- Zuia ufikiaji wa `nvidia`, `nvidiactl` na `nvidia-uvm` kwa kutumia `NVreg_DeviceFileUID/GID/Mode`, sheria za udev na ACL ili UID ya kontena iliyopangwa pekee iweze kuzifungua.
+- Tumia `NVreg_DeviceFileUID/GID/Mode` na ACL za watumiaji waliopangiwa kwa `/dev/nvidia[0-9]*` na `/dev/nvidiactl`, lakini weka ruhusa kando kwenye `/dev/nvidia-uvm` na `/dev/nvidia-uvm-tools` kwa sababu njia ya uundaji ya `nvidia-modprobe` haisomi vigezo hivyo vya moduli.<sup>[[8]](#references)[[1]](#references)</sup>
 - Weka kwenye orodha ya kuzuia moduli zisizohitajika kama vile `nvidia_drm`, `nvidia_modeset`, na `nvidia_peermem` kwenye seva za inference zisizo na kiolesura.
 - Pakia mapema moduli zinazohitajika tu wakati wa kuwasha, badala ya kuruhusu runtime kuzitumia `modprobe` inapobidi wakati wa kuanzisha inference.
 
-Example:
+Mfano wa `/etc/modprobe.d/nvidia-devices.conf` kwa nodi kuu za vifaa vya NVIDIA:<sup>[[8]](#references)[[1]](#references)</sup>
 
-```bash
+```text
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
+Usidhani kuwa mipangilio ya moduli iliyo hapo juu imeimarisha usalama wa nodi za UVM. Weka hali yake na ACL za watumiaji waliopangiwa kando kupitia kanuni au huduma ya uundaji wa vifaa, kisha uthibitishe ruhusa zinazotumika baada ya kupakia upya viendeshi na kuwasha upya mfumo.<sup>[[8]](#references)[[1]](#references)</sup>
+
 Jambo moja muhimu la kukagua ni **`/dev/nvidia-uvm`**. Hata kama mzigo wa kazi hautumii `cudaMallocManaged()` moja kwa moja, runtime za CUDA za hivi karibuni bado zinaweza kuhitaji `nvidia-uvm`. Kwa kuwa kifaa hiki kinashirikiwa na hushughulikia usimamizi wa kumbukumbu pepe ya GPU, kichukulie kama eneo linaloweza kusababisha ufichuaji wa data kati ya wapangaji. Ikiwa mfumo wa inference unaunga mkono, mfumo wa Vulkan unaweza kuwa chaguo la kuvutia la kubadilishana faida na hasara, kwa kuwa huenda ukaepusha kabisa kuipa kontena ufikiaji wa `nvidia-uvm`.<sup>[[1]](#references)</sup>
+
+Kwa maelezo kuhusu mipaka ya nafasi za majina na ufikiaji wa vifaa, tazama [Usalama wa Kontena](../linux-hardening/containers-namespaces/container-security/).
 
 ## <span class="translation-source-anchor" id="lsm-confinement-for-inference-workers"></span>Uwekaji vizuizi wa LSM kwa michakato ya inference
 
@@ -113,5 +122,10 @@ owner /srv/llm/** rw,
 - [2] [README ya seva ya llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [3] [Quadlet za Podman: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
 - [4] [Vipimo vya CNCF Container Device Interface (CDI)](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
+- [5] [llama.cpp — kuwezesha ufuatiliaji wa nafasi za uchakataji kwa chaguomsingi, kwa jibu la vipimo pekee](https://github.com/ggml-org/llama.cpp/commit/0d161f021aa33ec0e90cce96f5d1a88925557327)
+- [6] [llama.cpp — usanifishaji wa nafasi za uchakataji na udhibiti wa hali ya utatuzi](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-context.cpp)
+- [7] [NVIDIA Container Toolkit — usaidizi wa CDI](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
+- [8] [NVIDIA nvidia-modprobe — uanzishaji wa ruhusa za nodi ya kifaa na uundaji wa UVM](https://github.com/NVIDIA/nvidia-modprobe/blob/e5512245994c07cb0aaaa22c1d3cbf72f452cb01/modprobe-utils/nvidia-modprobe-utils.c)
+- [9] [Podman run — nafasi za majina za mtandao na ufikiaji wa kifaa](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 
 {{#include ../banners/hacktricks-training.md}}
