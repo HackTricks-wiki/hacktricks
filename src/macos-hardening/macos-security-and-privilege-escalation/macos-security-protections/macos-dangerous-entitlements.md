@@ -5,7 +5,9 @@
 Entitlements verklaar vermoëns en sekuriteitsuitsonderings wat die bedryfstelsel aan ondertekende kode toestaan. Die inskrywings hieronder fokus op dié wat besonder nuttig is tydens ’n offensiewe hersiening.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> Let daarop dat entitlements wat met **`com.apple`** begin, nie vir derde partye beskikbaar is nie; slegs Apple kan dit toestaan... Of, as jy ’n ondernemingssertifikaat gebruik, kan jy eintlik jou eie entitlements skep wat met **`com.apple`** begin en beskermings wat hierop berus, omseil.
+> **`com.apple.*` is nie ’n eksklusiewe Apple-naamruimte nie.** Op macOS kan openbare App Sandbox- en Hardened Runtime-regte, insluitend `com.apple.security.get-task-allow`, sonder ’n voorsieningsprofiel toegeken word. Beperkte regte moet deur die profiel se lys van toegelate regte gemagtig word. Ondernemingsondertekening magtig nie op sigself arbitrêre beperkte regte nie. Onderskei tussen die regte wat in ’n handtekening opgeëis word en dié wat deur voorsiening gemagtig word.<sup>[[15]](#references)</sup>
+
+Sien [AMFI-voorsieningsprofiele](macos-amfi-applemobilefileintegrity.md#provisioning-profiles) vir profielinspeksie.
 
 ## <span class="translation-source-anchor" id="high"></span>Hoog
 
@@ -23,11 +25,15 @@ Hierdie entitlement laat ’n proses toe om die **taakpoort vir enige** proses b
 
 ### `com.apple.security.get-task-allow`
 
-Hierdie entitlement laat ander prosesse met die entitlement **`com.apple.security.cs.debugger`** toe om die taakpoort te kry van die proses wat deur die binêre lêer met hierdie entitlement uitgevoer word, en om **kode daarin in te spuit**. Kyk [**hier vir meer inligting**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Dit is die **teiken-kant se intekening vir ontfouting**. Dit laat ’n gemagtigde ontfouter toe om die proses se taakpoort te verkry, selfs wanneer Hardened Runtime andersins aanhegting sou blokkeer. Suksesvolle aanhegting laat toegang tot geheue en kode-inspuiting in die teiken se sekuriteitskonteks toe. Magtiging van die aanroeper en sandbox-beperkings bly belangrik; die reg gee nie ’n onvoorwaardelike magtiging aan elke proses nie.<sup>[[16]](#references)</sup>
+
+Sien [ontdekking van ontfoutbare prosesse en taakpoort-inspuiting](macos-code-signing-weaknesses-and-sandbox-escapes.md#debuggable-processes-get-task-allow) en [Mach-IPC](../macos-proces-abuse/macos-ipc-inter-process-communication/).
 
 ### `com.apple.security.cs.debugger`
 
-Programme met die Debugging Tool-entitlement kan `task_for_pid()` aanroep om ’n geldige taakpoort te kry vir ongetekende en derdepartyprogramme waarin die `Get Task Allow`-entitlement op `true` gestel is. Selfs met die debugging tool-entitlement kan ’n ontfouter egter **nie die taakpoorte kry** van prosesse wat **nie die `Get Task Allow`-entitlement het nie** en daarom deur System Integrity Protection beskerm word. Kyk [**hier vir meer inligting**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
+Dit is die **ontfouter-kant se reg**, nie toestemming om elke proses te ontfout nie. Dit laat `task_for_pid()` toe vir geskikte teikens, soos ongetekende kode en derdepartytoepassings met `get-task-allow`. Apple dokumenteer ’n magtigingsaanvraag vir Developer Tools vir ontfouters wat nie as root loop nie, asook ’n magtigingsessie van 10 uur.<sup>[[3]](#references)</sup>
+
+Navorsing toon ook aanhegting aan teikens sonder Hardened Runtime en aanhegting sonder ’n aanvraag aan `get-task-allow`-teikens in die getoetste konfigurasie. **Die afwesigheid van `get-task-allow` impliseer nie SIP-beskerming nie**: onderskei tussen Hardened Runtime, SIP en ontfoutermagtiging wanneer jy ’n fout diagnoseer.<sup>[[16]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
@@ -76,7 +82,9 @@ Met ander woorde, **enige binêre lêer met hierdie reg is ’n teiken vir dylib
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-Hierdie reg laat jou toe om **DYLD-omgewingsveranderlikes te gebruik** wat gebruik kan word om biblioteke en kode in te spuit. Kyk [**hier vir meer inligting**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+Hierdie Hardened Runtime-uitsondering laat `dyld` toe om `DYLD_*`-omgewingsveranderlikes te lees. Dit **skakel nie biblioteekvalidering uit nie**: om ’n biblioteek sonder die verwagte ondertekeningsidentiteit in te spuit, vereis ook dat biblioteekvalidering gedeaktiveer word. Evalueer dit saam met `com.apple.security.cs.disable-library-validation`, en nie as ’n selfstandige primitief vir die inspuiting van arbitrêre biblioteke nie.<sup>[[5]](#references)</sup>
+
+Sien die [werkvloei vir inspuiting met gekombineerde toestemmings](macos-code-signing-weaknesses-and-sandbox-escapes.md#no-library-validation--dyld-environment) en [DYLD-inspuitingsbeperkings](../macos-proces-abuse/macos-library-injection/#dyld_insert_libraries).
 
 ### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` of `com.apple.rootless.storage`.`TCC`
 
@@ -180,7 +188,7 @@ Hierdie reg laat toe dat **C-kode oorskryf of reggemaak word**, dat die lank ree
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-Hierdie reg laat toe dat **afdelings van sy eie uitvoerbare lêers** op skyf gewysig word om ’n gedwonge beëindiging te veroorsaak. Kyk na [**hierdie vir meer inligting**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection).<sup>[[12]](#references)</sup>
+Hierdie reg skakel kodeondertekeningsbeskerming vir uitvoerbare geheue uit, wat veranderinge aan die toepassing se uitvoerbare lêers op skyf moontlik maak **sonder die normale gedwonge beëindiging**. Dit sluit ook `allow-unsigned-executable-memory` in, maar **skakel nie biblioteekvalidering uit nie**. Behandel die wysiging van uitvoerbare kode en die laai van ’n vreemde dylib as afsonderlike kontroles.<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
 > Die reg om beskerming van uitvoerbare geheue te deaktiveer, is ’n uiterste reg wat ’n fundamentele sekuriteitsbeskerming van jou toepassing verwyder. Dit maak dit vir ’n aanvaller moontlik om jou toepassing se uitvoerbare kode onopgemerk te herskryf. Gebruik, indien moontlik, meer beperkte regte.
@@ -279,12 +287,11 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKit-regte** laat bestuurderprogramme in gebruikersruimte direk met die kern kommunikeer deur IOKit-koppelvlakke. DriverKit-programme beheer hardeware: USB, Thunderbolt, PCIe, HID-toestelle, oudio en netwerke.
+Hierdie Apple-goedgekeurde entitlement laat ’n uitbreiding toe om **as ’n gebruikersruimtedrywer te loop**; dit verleen nie algemene toegang tot die kern of hardeware nie.<sup>[[17]](#references)</sup>
 
-Die kompromittering van ’n DriverKit-program maak die volgende moontlik:
-- **Aanvaloppervlak van die kern** via misvormde `IOConnectCallMethod`-aanroepe
-- **USB-toestelvervalsing** (nabootsing van ’n sleutelbord vir HID-inspuiting)
-- **DMA-aanvalle** deur PCIe/Thunderbolt-koppelvlakke
+Ondersoek die afsonderlike USB- en PCI-vervoertoestemmings en hul toestelpassingwoordeboeke voordat jy toegang tot spesifieke hardeware aflei.<sup>[[18]](#references)[[19]](#references)</sup>
+
+Onderskei vir ’n beoordeling van die aanvalsvlak die **drywer** van sy **kliënttoepassing**. `com.apple.developer.driverkit.userclient-access` lys die drywers waarmee ’n kliënt mag koppel. ’n Drywer met `com.apple.developer.driverkit.allow-any-userclient-access` laat enige toepassing toe om as ’n gebruikerskliënt te koppel. Bereikbaarheid alleen is nie uitbuiting nie: ondersoek die blootgestelde selektors en validering van skalêre tellings, struktuurgroottes en terugroepe in die drywer se gebruikerskliëntimplementering. `IOConnectCallMethod` kan ’n DriverKit-gebruikersruimtedrywer bereik, dus bewys die teenwoordigheid daarvan nie dat ’n oproep kernkode teiken nie.<sup>[[20]](#references)</sup>
 
 ```bash
 # Find DriverKit binaries
@@ -297,6 +304,8 @@ Sien die volgende vir gedetailleerde uitbuiting van IOKit/DriverKit:
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
 {{#endref}}
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
@@ -314,5 +323,10 @@ Sien die volgende vir gedetailleerde uitbuiting van IOKit/DriverKit:
 - [12] [Apple Developer — Reg om beskerming van uitvoerbare geheue te deaktiveer](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
 - [13] [Apple Developer — Regte](https://developer.apple.com/documentation/bundleresources/entitlements)
 - [14] [Apple Developer-argief — Programmeringsgids vir magtigingsdienste](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
-
+- [15] [Apple Developer — TN3125: Binne kodeondertekening: Voorsieningsprofiele](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+- [16] [AFINE — Om get-task-allow toe te laat of nie: macOS-sekuriteitsontleding](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [17] [Apple Developer — DriverKit-reg vir toegang](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit)
+- [18] [Apple Developer — DriverKit-USB-vervoerreg vir toegang](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.usb)
+- [19] [Apple Developer — DriverKit-PCI-vervoerreg vir toegang](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.driverkit.transport.pci)
+- [20] [Apple Developer — Kommunikasie tussen ’n DriverKit-uitbreiding en ’n kliënttoepassing](https://developer.apple.com/documentation/driverkit/communicating-between-a-driverkit-extension-and-a-client-app)
 {{#include ../../../banners/hacktricks-training.md}}

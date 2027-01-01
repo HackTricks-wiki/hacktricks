@@ -294,7 +294,9 @@ Dit is ’n **tegniek vir ’n gelapte weergawe**: gebruik dit om die vertrouens
 
 ### <span class="translation-source-anchor" id="what-they-are"></span>Wat dit is
 
-Geregtigdhede met die voorvoegsel `com.apple.private.*` bied toegang tot **Apple se interne API’s** wat nie gedokumenteer is of vir derdeparty-ontwikkelaars beskikbaar is nie. Derdeparty-binêre lêers met private geregtigdhede het dit verkry deur middel van ondernemingssertifikate, MDM of verspreiding buite die App Store.
+Entitlements met die voorvoegsel `com.apple.private.*` begin, dui op private vermoëns. **Moenie aflei dat ondernemingsondertekening, MDM of verspreiding buite die App Store dit magtig nie.** Op macOS vereis beperkte entitlements magtiging in ’n voorsieningsprofiel; sommige openbare App Sandbox- en Hardened Runtime-entitlements is onbeperk. ’n Sleutel wat deur `codesign` vertoon word, is ’n bewering, nie bewys dat die voorsieningsprofiel dit magtig of dat ’n beskermde bewerking sal slaag nie.<sup>[[8]](#references)</sup>
+
+Sien die [katalogus van gevaarlike entitlements](macos-dangerous-entitlements.md) vir vereistes spesifiek vir elke vermoë en die onderskeid tussen debugger- en teikenkant-entitlements.
 
 ### <span class="translation-source-anchor" id="dangerous-private-entitlements"></span>Gevaarlike private geregtigdhede
 
@@ -408,6 +410,8 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 
 
 
+
+
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Apple Developer — Gids vir kode-ondertekening](https://developer.apple.com/library/archive/technotes/tn2206/_index.html)
@@ -416,5 +420,6 @@ cp /tmp/evil.dylib /path/to/writable.dylib
 - [4] [XNU — `bsd/sys/codesign.h` (`CS_OPS_*`-bewerkings en `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [5] [XNU — `bsd/kern/kern_proc.c` (`csops` / `CS_OPS_CLEAR_LV`-hanteerder)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
 - [6] [’n Nuwe era van macOS-sandkas-ontsnappings: ’n Ondersoek na ’n misgekykte aanvalsvlak en die ontdekking van meer as 10 nuwe kwesbaarhede](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [7] [Ontleding van CVE-2025-31191: ’n macOS-sandkasontsnapping gebaseer op sekuriteitsomvangmerkers](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [7] [Ontleding van CVE-2025-31191: ’n macOS-sandkaskom-ontsnapping gebaseer op sekuriteitsbeperkte boekmerke](https://www.microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape/)
+- [8] [Apple Developer — TN3125: Binne kodeondertekening: voorsieningsprofiele](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
 {{#include ../../../banners/hacktricks-training.md}}
