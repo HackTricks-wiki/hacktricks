@@ -6,7 +6,9 @@
 
 ## <span class="translation-source-anchor" id="prompt-leakage-via-debug-and-monitoring-endpoints"></span>Витік промптів через кінцеві точки налагодження та моніторингу
 
-Ставтеся до API інференсу як до **чутливої служби для кількох користувачів**. Маршрути налагодження або моніторингу можуть розкривати вміст промптів, стан слотів, метадані моделі або внутрішню інформацію про черги. У `llama.cpp` кінцева точка `/slots` особливо чутлива, оскільки розкриває стан окремих слотів і призначена лише для їх перевірки та керування ними.<sup>[[1]](#references)</sup>
+Ставтеся до API інференсу як до **чутливої до багатокористувацького доступу служби**. Маршрути налагодження або моніторингу можуть розкривати вміст промптів, стан слотів, метадані моделі або внутрішню інформацію про чергу.<sup>[[1]](#references)</sup>
+
+У поточній версії `llama.cpp` `GET /slots` увімкнено типово, але зазвичай він повертає метрики обробки та параметри семплювання, а не повні промпти.<sup>[[2]](#references)[[5]](#references)</sup> Встановлення `LLAMA_SERVER_SLOTS_DEBUG` у ненульове значення знову розкриває промпти та згенерований текст у відповідях слотів.<sup>[[6]](#references)</sup> У спільних розгортаннях залишайте цю змінну невстановленою або задавайте їй нульове значення; сама лише доступність відповіді `/slots` не доводить розкриття промптів.<sup>[[6]](#references)[[1]](#references)</sup>
 
 Для зняття відбитків методом чорної скриньки й тестування відкритих серверів моделей та пов’язаних служб ШІ див. [Відкриті автономно розміщені служби ШІ](AI-Exposed-Self-Hosted-AI-Services.md).
 
@@ -39,7 +41,9 @@ server {
 
 ## <span class="translation-source-anchor" id="rootless-containers-with-no-network-and-unix-sockets"></span>Контейнери без привілеїв, без мережі та з UNIX-сокетами
 
-Якщо демон інференсу підтримує прослуховування UNIX-сокета, надайте перевагу йому перед TCP і запускайте контейнер із **вимкненим мережевим стеком**:<sup>[[1]](#references)</sup>
+Якщо демон інференсу підтримує прослуховування UNIX-сокета, надайте перевагу цьому варіанту перед TCP і запускайте контейнер в **ізольованому мережевому просторі імен без мережевого підключення**.<sup>[[9]](#references)</sup>
+
+Приклад CUDA потребує згенерованої специфікації NVIDIA CDI та дозволів хостового пристрою для користувача, від імені якого працює контейнер. Явно виберіть один GPU, а не надавайте доступ до всіх GPU.<sup>[[7]](#references)</sup>
 
 ```bash
 podman run --rm -d \
@@ -47,6 +51,7 @@ podman run --rm -d \
   --user 1000:1000 \
   --userns=keep-id \
   --umask=007 \
+  --device nvidia.com/gpu=0 \
   --volume /var/lib/models:/models:ro \
   --volume /srv/llm/socks:/run/llama-cpp \
   ghcr.io/ggml-org/llama.cpp:server-cuda13 \
@@ -69,19 +74,23 @@ Benefits:
 Для інференсу з використанням GPU файли `/dev/nvidia*` є цінними локальними поверхнями атаки, оскільки вони відкривають доступ до великих обробників драйвера `ioctl()` і потенційно спільних шляхів керування пам’яттю GPU.<sup>[[1]](#references)</sup>
 
 - Не залишайте `/dev/nvidia*` доступними для запису всім.
-- Обмежте доступ до `nvidia`, `nvidiactl` і `nvidia-uvm` за допомогою `NVreg_DeviceFileUID/GID/Mode`, правил udev і ACL, щоб відкривати їх міг лише зіставлений UID контейнера.
+- Використовуйте `NVreg_DeviceFileUID/GID/Mode` і ACL для зіставлених користувачів для `/dev/nvidia[0-9]*` та `/dev/nvidiactl`, але окремо встановлюйте дозволи для `/dev/nvidia-uvm` і `/dev/nvidia-uvm-tools`, оскільки шлях їх створення через `nvidia-modprobe` не читає ці параметри модуля.<sup>[[8]](#references)[[1]](#references)</sup>
 - Заблокуйте непотрібні модулі, як-от `nvidia_drm`, `nvidia_modeset` і `nvidia_peermem`, на безголових хостах для інференсу.
 - Завантажуйте під час запуску лише потрібні модулі, замість того щоб дозволяти середовищу виконання за нагоди завантажувати їх за допомогою `modprobe` під час запуску інференсу.
 
-Example:
+Приклад файлу `/etc/modprobe.d/nvidia-devices.conf` для основних вузлів пристроїв NVIDIA:<sup>[[8]](#references)[[1]](#references)</sup>
 
-```bash
+```text
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
+Не вважайте, що наведені вище налаштування модуля захистили вузли UVM. Окремо встановіть для них режим доступу й ACL для зіставлених користувачів за допомогою правила або служби створення пристроїв, а потім перевірте фактичні дозволи після перезавантаження драйвера та перезапуску системи.<sup>[[8]](#references)[[1]](#references)</sup>
+
 Один важливий момент перевірки — це **`/dev/nvidia-uvm`**. Навіть якщо робоче навантаження явно не використовує `cudaMallocManaged()`, для новіших середовищ виконання CUDA усе одно може знадобитися `nvidia-uvm`. Оскільки цей пристрій спільний і керує віртуальною пам’яттю GPU, розглядайте його як поверхню ризику витоку даних між орендарями. Якщо серверна частина інференсу це підтримує, Vulkan може бути цікавим компромісом, оскільки дає змогу взагалі не надавати контейнеру доступ до `nvidia-uvm`.<sup>[[1]](#references)</sup>
+
+Про межі просторів імен і доступу до пристроїв див. [Безпека контейнерів](../linux-hardening/containers-namespaces/container-security/).
 
 ## <span class="translation-source-anchor" id="lsm-confinement-for-inference-workers"></span>Ізоляція LSM для робочих процесів інференсу
 
@@ -113,5 +122,10 @@ owner /srv/llm/** rw,
 - [2] [README сервера llama.cpp](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [3] [Quadlet-файли Podman: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
 - [4] [Специфікація інтерфейсу пристроїв контейнерів CNCF (CDI)](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
+- [5] [llama.cpp — типово ввімкнути моніторинг слотів із відповіддю лише з метриками](https://github.com/ggml-org/llama.cpp/commit/0d161f021aa33ec0e90cce96f5d1a88925557327)
+- [6] [llama.cpp — серіалізація слотів і керування доступом у режимі налагодження](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-context.cpp)
+- [7] [NVIDIA Container Toolkit — підтримка CDI](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
+- [8] [NVIDIA nvidia-modprobe — ініціалізація прав доступу до вузлів пристроїв і створення UVM](https://github.com/NVIDIA/nvidia-modprobe/blob/e5512245994c07cb0aaaa22c1d3cbf72f452cb01/modprobe-utils/nvidia-modprobe-utils.c)
+- [9] [Запуск Podman — мережеві простори імен і доступ до пристроїв](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 
 {{#include ../banners/hacktricks-training.md}}
