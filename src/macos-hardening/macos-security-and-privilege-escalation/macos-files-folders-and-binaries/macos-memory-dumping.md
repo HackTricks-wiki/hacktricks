@@ -2,6 +2,8 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
+Für erfasste Abbilder des Systemspeichers oder kleine Crash-Dumps verwenden Sie den [plattformübergreifenden Index zur Speicheranalyse](../../../generic-methodologies-and-resources/basic-forensic-methodology/memory-dump-analysis/README.md#choose-by-evidence-or-task). Auf dieser Seite finden Sie die Erfassung unter macOS sowie die Untersuchung von Prozessen und Heaps zusammengefasst.
+
 ## <span class="translation-source-anchor" id="memory-artifacts"></span>Speicherartefakte
 
 ### <span class="translation-source-anchor" id="swap-files"></span>Auslagerungsdateien

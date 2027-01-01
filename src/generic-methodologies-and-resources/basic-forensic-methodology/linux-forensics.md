@@ -77,6 +77,8 @@ LiME unterstützt 3 **Formate**:
 
 LiME kann auch verwendet werden, um das **Abbild über das Netzwerk zu senden** , anstatt es mit etwas wie `path=tcp:4444` auf dem System zu speichern
 
+Fahren Sie mit der [Volatility-Betriebssystem-Symbole und -Profile](memory-dump-analysis/volatility-cheatsheet.md#os-profiles) fort, um das erfasste Abbild des Arbeitsspeichers zu analysieren.
+
 ### <span class="translation-source-anchor" id="disk-imaging"></span>Datenträgerabbild
 
 #### <span class="translation-source-anchor" id="shutting-down"></span>Herunterfahren

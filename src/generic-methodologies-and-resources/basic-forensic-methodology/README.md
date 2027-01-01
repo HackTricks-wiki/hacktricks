@@ -10,6 +10,7 @@ Verwenden Sie den Abschnitt **Digitale Forensik** in der Buchnavigation oder wä
 | --- | --- |
 | Gerät oder Datenträgerabbild, das erstellt werden soll | [Datenträgerabbilder erstellen und überprüfen](image-acquisition-and-mount.md#acquisition) |
 | Abbild, das zur Untersuchung eingebunden werden soll | [Abbilder einbinden und mit nicht vertrauenswürdigen Dateisystemen umgehen](image-acquisition-and-mount.md#mount) |
+| Arbeitsspeicher eines Live-Systems erfassen | [Einstiegspunkte für die Arbeitsspeichererfassung je Plattform](memory-dump-analysis/README.md#choose-by-evidence-or-task) |
 | Speicherabbild | [Analyse von Speicherabbildern und Volatility](memory-dump-analysis/README.md#volatility) |
 | Kleines Speicherabbild eines Absturzes | [Untersuchung von Minidump-Absturzberichten](memory-dump-analysis/README.md#mini-dump-crash-report) |
 | Netzwerkaufzeichnung | [PCAP untersuchen und Informationen extrahieren](pcap-inspection/README.md#extract-information) |
