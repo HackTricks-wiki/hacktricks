@@ -6,7 +6,9 @@
 
 ## <span class="translation-source-anchor" id="prompt-leakage-via-debug-and-monitoring-endpoints"></span>Откривање упита преко крајњих тачака за отклањање грешака и надзор
 
-Третирајте API за инференцију као **осетљиву услугу за више корисника**. Руте за отклањање грешака или надзор могу открити садржај упита, стање слотова, метаподатке модела или информације о интерном реду чекања. У `llama.cpp`, крајња тачка `/slots` је посебно осетљива јер открива стање појединачних слотова и намењена је само за преглед/управљање слотовима.<sup>[[1]](#references)</sup>
+Tretirajte API za zaključivanje kao **osetljivu uslugu za više korisnika**. Rute za otklanjanje grešaka ili nadzor mogu da izlože sadržaj promptova, stanje slotova, metapodatke modela ili informacije o internom redu čekanja.<sup>[[1]](#references)</sup>
+
+U aktuelnom `llama.cpp`, `GET /slots` je podrazumevano omogućen, ali obično vraća metrike obrade i podešavanja uzorkovanja, a ne cele promptove.<sup>[[2]](#references)[[5]](#references)</sup> Podešavanje `LLAMA_SERVER_SLOTS_DEBUG` na vrednost različitu od nule ponovo izlaže promptove i generisani tekst u odgovorima slotova.<sup>[[6]](#references)</sup> U zajedničkim okruženjima ostavite ovu promenljivu nepodešenu ili je postavite na nulu; sama dostupnost odgovora sa `/slots` ne dokazuje da su promptovi otkriveni.<sup>[[6]](#references)[[1]](#references)</sup>
 
 За црно-кутијно отискавање и тестирање изложених извршилаца модела и сродних AI услуга погледајте [Изложене самостално хостоване AI услуге](AI-Exposed-Self-Hosted-AI-Services.md).
 
@@ -39,7 +41,9 @@ server {
 
 ## <span class="translation-source-anchor" id="rootless-containers-with-no-network-and-unix-sockets"></span>Контејнери без root привилегија, без мреже и са UNIX сокетима
 
-Ако демон за инференцију подржава ослушкивање на UNIX сокету, дајте му предност у односу на TCP и покрените контејнер са **искљученим мрежним стеком**:<sup>[[1]](#references)</sup>
+Ako demon za zaključivanje podržava osluškivanje na UNIX soketu, dajte prednost tome u odnosu na TCP i pokrenite kontejner u **izolovanom mrežnom prostoru imena bez mrežne povezanosti**.<sup>[[9]](#references)</sup>
+
+Primer za CUDA zahteva generisanu NVIDIA CDI specifikaciju i dozvole za host uređaj za mapiranog korisnika kontejnera. Izaberite izričito jedan GPU umesto da prepustite izbor svih GPU-ova.<sup>[[7]](#references)</sup>
 
 ```bash
 podman run --rm -d \
@@ -47,6 +51,7 @@ podman run --rm -d \
   --user 1000:1000 \
   --userns=keep-id \
   --umask=007 \
+  --device nvidia.com/gpu=0 \
   --volume /var/lib/models:/models:ro \
   --volume /srv/llm/socks:/run/llama-cpp \
   ghcr.io/ggml-org/llama.cpp:server-cuda13 \
@@ -69,19 +74,23 @@ Benefits:
 За инференцију засновану на GPU-у, датотеке `/dev/nvidia*` представљају вредне локалне површине за напад јер излажу велике управљаче `ioctl()` у драјверу и потенцијално дељене путање за управљање GPU меморијом.<sup>[[1]](#references)</sup>
 
 - Не остављајте `/dev/nvidia*` са дозволом уписа за све кориснике.
-- Ограничите приступ уређајима `nvidia`, `nvidiactl` и `nvidia-uvm` помоћу `NVreg_DeviceFileUID/GID/Mode`, udev правила и ACL-ова тако да их може отворити само мапирани UID контејнера.
+- Koristite `NVreg_DeviceFileUID/GID/Mode` i ACL-ove za mapirane korisnike za `/dev/nvidia[0-9]*` i `/dev/nvidiactl`, ali zasebno nametnite dozvole za `/dev/nvidia-uvm` i `/dev/nvidia-uvm-tools`, jer putanja kreiranja koju koristi `nvidia-modprobe` ne čita te parametre modula.<sup>[[8]](#references)[[1]](#references)</sup>
 - Ставите на црну листу непотребне модуле као што су `nvidia_drm`, `nvidia_modeset` и `nvidia_peermem` на хостовима за инференцију без графичког окружења.
 - Унапред учитавајте само потребне модуле при покретању, уместо да их окружење током извршавања проактивно учитава помоћу `modprobe` приликом покретања инференције.
 
-Example:
+Primer fajla `/etc/modprobe.d/nvidia-devices.conf` za glavne čvorove NVIDIA uređaja:<sup>[[8]](#references)[[1]](#references)</sup>
 
-```bash
+```text
 options nvidia NVreg_DeviceFileUID=0
 options nvidia NVreg_DeviceFileGID=0
 options nvidia NVreg_DeviceFileMode=0660
 ```
 
+Nemojte pretpostavljati da su gornja podešavanja modula obezbedila UVM čvorove. Zasebno nametnite njihov režim dozvola i ACL-ove za mapirane korisnike putem pravila ili usluge za kreiranje uređaja, a zatim proverite efektivne dozvole nakon ponovnog učitavanja upravljačkih programa i ponovnih pokretanja sistema.<sup>[[8]](#references)[[1]](#references)</sup>
+
 Једна важна ставка за проверу је **`/dev/nvidia-uvm`**. Чак и ако радно оптерећење изричито не користи `cudaMallocManaged()`, новија CUDA окружења током извршавања могу и даље захтевати `nvidia-uvm`. Пошто се овај уређај дели и управља виртуелном меморијом GPU-а, третирајте га као површину за излагање података између закупаца. Ако га позадински систем за инференцију подржава, Vulkan може бити занимљив компромис јер можда уопште неће бити потребно излагати `nvidia-uvm` контејнеру.<sup>[[1]](#references)</sup>
+
+O granicama prostora imena i pristupa uređajima pogledajte [Bezbednost kontejnera](../linux-hardening/containers-namespaces/container-security/).
 
 ## <span class="translation-source-anchor" id="lsm-confinement-for-inference-workers"></span>LSM ограничења за раднике за инференцију
 
@@ -113,5 +122,10 @@ owner /srv/llm/** rw,
 - [2] [README за llama.cpp сервер](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)
 - [3] [Podman квадлети: podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html)
 - [4] [CNCF спецификација интерфејса за контејнерске уређаје (CDI)](https://github.com/cncf-tags/container-device-interface/blob/main/SPEC.md)
+- [5] [llama.cpp — podrazumevano omogući nadgledanje slotova, uz odgovor koji sadrži samo metrike](https://github.com/ggml-org/llama.cpp/commit/0d161f021aa33ec0e90cce96f5d1a88925557327)
+- [6] [llama.cpp — serijalizacija slotova i kontrola pristupa u režimu za otklanjanje grešaka](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/server-context.cpp)
+- [7] [NVIDIA Container Toolkit — podrška za CDI](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html)
+- [8] [NVIDIA nvidia-modprobe — inicijalizacija dozvola za čvorove uređaja i kreiranje UVM-a](https://github.com/NVIDIA/nvidia-modprobe/blob/e5512245994c07cb0aaaa22c1d3cbf72f452cb01/modprobe-utils/nvidia-modprobe-utils.c)
+- [9] [Pokretanje Podman-a — mrežni imenski prostori i pristup uređajima](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
 
 {{#include ../banners/hacktricks-training.md}}
