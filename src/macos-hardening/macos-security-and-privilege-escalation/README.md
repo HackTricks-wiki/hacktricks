@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- macOS **open source** : [https://opensource.apple.com/](https://opensource.apple.com/)
-  - Per scaricare un `tar.gz`, modifica un URL come [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) in [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **macOS open source:** [Apple Open Source](https://opensource.apple.com/) collega ai componenti del sistema operativo pubblicati tramite il suo [catalogo delle release](https://opensource.apple.com/releases/). Per consultare il codice sorgente, usa i link GitHub del catalogo invece dei vecchi URL `/source/...`.<sup>[[6]](#references)</sup>
+  - Seleziona il tag della release macOS in [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) e segui il sottomodulo bloccato del componente per esaminare il codice sorgente pubblicato per quella release, anziché presumere che il ramo `main` del componente corrisponda a essa.<sup>[[7]](#references)</sup>
+  - Per i singoli componenti, come [dyld](https://github.com/apple-oss-distributions/dyld), usa **Tag** per selezionare una versione e scaricare il relativo snapshot **tar.gz** o **zip** (ad esempio, l'[archivio dei sorgenti dyld-852.2](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)).<sup>[[8]](#references)[[9]](#references)</sup> Vedi anche l'[architettura del kernel XNU](mac-os-architecture/).
 
 ### <span class="translation-source-anchor" id="macos-mdm"></span>MDM di macOS
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - Comandi e strumenti di sicurezza per macOS/Linux/Windows](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - Risorse sulla sicurezza di macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - Sicurezza locale di macOS: evadere dalla sandbox e aggirare TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple Open Source - Release](https://opensource.apple.com/releases/)
+- [7] [Apple Open Source - distribuzione di macOS](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Codice sorgente aperto di Apple - dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [Documentazione GitHub - Download degli archivi del codice sorgente](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
