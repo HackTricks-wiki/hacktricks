@@ -93,6 +93,36 @@ From the JSON, pivot on:
 - `page.tlsIssuer`, `page.tlsValidFrom`, `page.tlsAgeDays` to spot very new certs for lookalikes
 - `task.source` values like `certstream-suspicious` to tie findings to CT monitoring
 
+### Hunting brand content on unrelated domains (ScanMalware)
+
+Domain-based hunting misses clones hosted on names that never mention the brand (free app hosting, hacked sites, random domains). [**ScanMalware**](https://scanmalware.com) indexes what submitted pages contain, so you can search for the brand **in the page** and exclude it **from the domain**. The search API needs no key.<sup>[[17]](#references)</sup>
+
+Example queries (UI at `https://scanmalware.com/search-advanced` or API):
+- Brand in the page title but not in the domain: `title:paypal -domain:*paypal*`
+- Page HTML that references the brand's asset host: `html:"paypalobjects.com" -domain:*paypal*` (public scans since November 2026)
+- Same favicon hash as in the Shodan example above: `favicon_hash:309020573 -domain:*paypal*`
+- Keep only pages the AI review rated as risky: append `(verdict:HIGH_RISK OR verdict:CONFIRMED_SCAM)`
+- Restrict to recent results: append `submitted:last7d`
+
+```bash
+# Risky pages from the last 30 days with your brand in the title, but not in the domain
+curl -s -G 'https://scanmalware.com/api/v1/search/smql' \
+  --data-urlencode 'q=title:paypal -domain:*paypal* (verdict:HIGH_RISK OR verdict:CONFIRMED_SCAM) submitted:last30d' \
+  --data-urlencode 'limit=50' | jq -r '.results[] | [.scan_id, .submitted_at, .url, .final_url, .title] | @tsv'
+```
+
+From each hit, pivot to other copies of the same kit:
+
+```bash
+# Hashes of the files the page loaded; search the kit-specific ones with resource_sha256:<hash>
+curl -s 'https://scanmalware.com/api/v1/scans/<scan_id>/pivot-values' | jq -r '.resources[] | [.sha256, .file] | @tsv'
+```
+
+Notes
+- Shops that accept the brand's payments, news and reviews also match, so validate each hit. Skip hashes of common libraries such as Bootstrap when pivoting.
+- `domain` matches the submitted host and the host the browser ended on, so the exclusion also hides pages that redirected the scanner to the real brand site.
+- Only submitted URLs are indexed, so no result doesn't mean no phishing. If you submit a URL yourself, a public scan is visible to everyone: remove victim identifiers first.
+
 ### Domain age via RDAP (scriptable)
 
 RDAP returns machine-readable registration events. Useful to flag **newly registered domains (NRDs)**.<sup>[[9]](#references)[[10]](#references)</sup>
@@ -163,5 +193,6 @@ Additional heuristic: treat certain **file-extension TLDs** (e.g., `.zip`, `.mov
 - [14] [Ryan Sears – Introducing CertStream](https://medium.com/cali-dog-security/introducing-certstream-3fc13bb98067)
 - [15] [x0rz – Phishing Catcher](https://github.com/x0rz/phishing_catcher)
 - [16] [Devansh Batham – FavFreak](https://github.com/devanshbatham/FavFreak)
+- [17] [ScanMalware – API documentation](https://scanmalware.com/api-docs)
 
 {{#include ../../banners/hacktricks-training.md}}
