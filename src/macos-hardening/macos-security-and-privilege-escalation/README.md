@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- **Oopbron** -macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-  - Om ’n `tar.gz` af te laai, verander ’n URL soos [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) na [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **Oopbron-macOS:** [Apple Open Source](https://opensource.apple.com/) skakel na gepubliseerde bedryfstelselkomponente via sy [vrystellingskatalogus](https://opensource.apple.com/releases/). Gebruik die katalogus se GitHub-skakels om deur die bronkode te blaai, eerder as die ou `/source/...`-URL’s.<sup>[[6]](#references)</sup>
+  - Kies die macOS-vrystellingmerker in [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) en volg die komponent se vasgepende submodule om die gepubliseerde bronkode vir daardie vrystelling te ondersoek, eerder as om aan te neem dat die komponent se `main`-tak daarmee ooreenstem.<sup>[[7]](#references)</sup>
+  - Vir individuele komponente soos [dyld](https://github.com/apple-oss-distributions/dyld), gebruik **Merkers** om ’n weergawe te kies en laai die **tar.gz** - of **zip** -momentopname daarvan af (byvoorbeeld, die [dyld-852.2-bronargief](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)).<sup>[[8]](#references)[[9]](#references)</sup> Sien ook die [XNU-kernargitektuur](mac-os-architecture/).
 
 ### macOS-MDM
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windows-opdragte en sekuriteitsnutsmiddels](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - macOS-sekuriteitsbron](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - plaaslike sekuriteit in macOS: ontsnapping uit die sandbox en omseiling van TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple Open Source - Vrystellings](https://opensource.apple.com/releases/)
+- [7] [Apple Open Source - macOS-verspreiding](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Apple se oopbron – dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [GitHub-dokumentasie - Laai bronkode-argiewe af](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
