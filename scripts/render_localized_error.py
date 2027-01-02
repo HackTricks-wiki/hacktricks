@@ -106,6 +106,8 @@ def main():
     mode.add_argument("--publish-dir", type=Path, help="Render all localized 404 pages into this directory")
     parser.add_argument("--rendered", action="store_true", help="Localize the generated HTML title and language tag")
     args = parser.parse_args()
+    if args.rendered and args.language is None:
+        parser.error("--rendered requires --language")
     if args.publish_dir:
         render_error_assets(args.publish_dir)
     elif args.rendered:
