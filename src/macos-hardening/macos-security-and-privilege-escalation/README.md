@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- **오픈 소스** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-  - `tar.gz`를 다운로드하려면 [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/)와 같은 URL을 [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)로 변경하세요.
+- **오픈 소스 macOS:** [Apple 오픈 소스](https://opensource.apple.com/)에서 [릴리스 카탈로그](https://opensource.apple.com/releases/)를 통해 공개된 운영 체제 구성 요소로 연결합니다. 이전 `/source/...` URL 대신 카탈로그의 GitHub 링크를 사용해 소스 코드를 살펴보세요.<sup>[[6]](#references)</sup>
+  - [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS)에서 macOS 릴리스 태그를 선택하고, 해당 릴리스에 공개된 소스를 확인하려면 구성 요소의 고정된 서브모듈을 따라가세요. 구성 요소의 `main` 브랜치가 해당 릴리스와 일치한다고 가정하지 마세요.<sup>[[7]](#references)</sup>
+  - [dyld](https://github.com/apple-oss-distributions/dyld)와 같은 개별 구성 요소의 경우 **태그**에서 버전을 선택하고 **tar.gz** 또는 **zip** 스냅샷을 다운로드하세요(예: [dyld-852.2 소스 아카이브](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)).<sup>[[8]](#references)[[9]](#references)</sup> [XNU 커널 아키텍처](mac-os-architecture/)도 참고하세요.
 
 ### macOS MDM
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windows 명령 및 보안 도구](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - macOS 보안 리소스](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - macOS 로컬 보안: 샌드박스 탈출 및 TCC 우회(YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple 오픈 소스 - 릴리스](https://opensource.apple.com/releases/)
+- [7] [Apple 오픈 소스 - macOS 배포](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Apple 오픈 소스 - dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [GitHub 문서 - 소스 코드 아카이브 다운로드](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
