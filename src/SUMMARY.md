@@ -729,6 +729,7 @@
 - [8086 - Pentesting InfluxDB](network-services-pentesting/8086-pentesting-influxdb.md)
 - [8000, 8089 - Pentesting Splunk (8089 - Pentesting Splunkd) / 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”)](network-services-pentesting/8089-splunkd.md) <!-- Original navigation label: [8089 - Pentesting Splunkd]() --> <!-- PR-side label provenance: 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) / 8089 - Pentesting Splunkd / 8000, 8089 - Pentesting Splunk <!-- Preserved base navigation text: 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) <!-- Original navigation label: [8089 - Pentesting Splunkd]() -->
 <!-- PR-side navigation-label provenance: 8000, 8089 - Pentesting Splunk / 8089 - Pentesting Splunkd / 8000, 8089 - Pentesting Splunk (formerly “8089 - Pentesting Splunkd”) <!-- Original navigation label: [8089 - Pentesting Splunkd]() -->
+- [8200 - Pentesting HashiCorp Vault and OpenBao](network-services-pentesting/8200-pentesting-hashicorp-vault.md)
 - [8333,18333,38333,18444 - Pentesting Bitcoin](network-services-pentesting/8333-18333-38333-18444-pentesting-bitcoin.md)
 - [9000 - Pentesting FastCGI](network-services-pentesting/9000-pentesting-fastcgi.md)
 - [9001 - Pentesting HSQLDB](network-services-pentesting/9001-pentesting-hsqldb.md)
