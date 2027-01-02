@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- **オープンソース**のmacOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-  - `tar.gz`をダウンロードするには、[https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/)のようなURLを[https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)に変更します
+- **オープンソースのmacOS：** [Apple Open Source](https://opensource.apple.com/)では、公開されているオペレーティングシステムのコンポーネントを[リリースカタログ](https://opensource.apple.com/releases/)から参照できます。ソースを閲覧するには、古い`/source/...` URLではなく、カタログのGitHubリンクを使用してください。<sup>[[6]](#references)</sup>
+  - [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS)でmacOSのリリースタグを選択し、そのリリースで公開されたソースを確認するには、コンポーネントのピン留めされたサブモジュールをたどってください。コンポーネントの`main`ブランチがそのリリースに対応していると決めつけないでください。<sup>[[7]](#references)</sup>
+  - [dyld](https://github.com/apple-oss-distributions/dyld)などの個別コンポーネントでは、**タグ**からバージョンを選び、**tar.gz**または**zip**形式のスナップショットをダウンロードします（例：[dyld-852.2のソースアーカイブ](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)）。<sup>[[8]](#references)[[9]](#references)</sup>あわせて[XNUカーネルのアーキテクチャ](mac-os-architecture/)もご覧ください。
 
 ### macOS MDM
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windowsのコマンドとセキュリティツール](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - macOSセキュリティリソース](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - macOSのローカルセキュリティ：サンドボックスの脱出とTCCの回避（YouTube）](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Appleオープンソース - リリース](https://opensource.apple.com/releases/)
+- [7] [Appleオープンソース - macOSディストリビューション](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Appleオープンソース - dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [GitHub Docs - ソースコードアーカイブのダウンロード](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
