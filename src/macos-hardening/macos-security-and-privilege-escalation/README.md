@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- **Açık kaynaklı** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-  - Bir `tar.gz` indirmek için [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) gibi bir URL'yi [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) olarak değiştirin
+- **Açık kaynak macOS:** [Apple Açık Kaynak](https://opensource.apple.com/), yayımlanmış işletim sistemi bileşenlerine [Sürümler kataloğu](https://opensource.apple.com/releases/) üzerinden bağlantı verir. Kaynak koduna göz atmak için eski `/source/...` URL'leri yerine katalogdaki GitHub bağlantılarını kullanın.<sup>[[6]](#references)</sup>
+  - [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) içinde macOS sürüm etiketini seçin ve o sürüm için yayımlanmış kaynağı incelemek üzere bileşenin sabitlenmiş alt modülünü izleyin; bileşenin `main` dalının bu sürümle eşleştiğini varsaymayın.<sup>[[7]](#references)</sup>
+  - [dyld](https://github.com/apple-oss-distributions/dyld) gibi tek tek bileşenlerde, bir sürüm seçmek için **Etiketler** 'i kullanın ve **tar.gz** veya **zip** anlık görüntüsünü indirin (örneğin, [dyld-852.2 kaynak arşivi](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)).<sup>[[8]](#references)[[9]](#references)</sup> Ayrıca bkz. [XNU çekirdek mimarisi](mac-os-architecture/).
 
 ### macOS MDM
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windows komutları ve güvenlik araçları](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - macOS Güvenlik Kaynağı](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - macOS yerel güvenliği: korumalı alandan çıkma ve TCC'yi atlatma (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple Açık Kaynak - Sürümler](https://opensource.apple.com/releases/)
+- [7] [Apple Açık Kaynak - macOS dağıtımı](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Apple Açık Kaynak - dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [GitHub Belgeleri - Kaynak kodu arşivlerini indirme](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
