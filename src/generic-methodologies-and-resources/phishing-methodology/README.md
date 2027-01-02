@@ -252,7 +252,7 @@ Set a rDNS (PTR) record that resolves the IP address of the VPS to the domain na
 
 You must **configure a SPF record for the new domain**. If you don't know what is a SPF record [**read this page**](../../network-services-pentesting/pentesting-smtp/index.html#spf).
 
-You can use [https://www.spfwizard.net/](https://www.spfwizard.net) to generate your SPF policy (use the IP of the VPS machine)
+You can use [https://intodns.ai/tools/spf-generator](https://intodns.ai/tools/spf-generator) to generate your SPF policy (use the IP of the VPS machine)
 
 ![SPF Wizard form for generating an SPF record for a phishing domain](<../../images/image (1037).png>)
 
