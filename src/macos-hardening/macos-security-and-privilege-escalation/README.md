@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- **Ανοιχτού κώδικα** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-  - Για να κατεβάσετε ένα `tar.gz`, αλλάξτε μια διεύθυνση URL όπως [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) σε [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **macOS ανοιχτού κώδικα:** Το [Apple Open Source](https://opensource.apple.com/) συνδέει με δημοσιευμένα στοιχεία του λειτουργικού συστήματος μέσω του [καταλόγου εκδόσεων](https://opensource.apple.com/releases/). Για περιήγηση στον πηγαίο κώδικα, χρησιμοποιήστε τους συνδέσμους GitHub του καταλόγου αντί για τις παλιές διευθύνσεις URL `/source/...`.<sup>[[6]](#references)</sup>
+  - Επιλέξτε την ετικέτα έκδοσης macOS στο [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) και ακολουθήστε το submodule του στοιχείου που είναι καρφιτσωμένο σε συγκεκριμένη έκδοση, για να εξετάσετε τον δημοσιευμένο πηγαίο κώδικα εκείνης της έκδοσης, αντί να υποθέσετε ότι ο κλάδος `main` του στοιχείου αντιστοιχεί σε αυτήν.<sup>[[7]](#references)</sup>
+  - Για μεμονωμένα στοιχεία, όπως το [dyld](https://github.com/apple-oss-distributions/dyld), χρησιμοποιήστε τις **Ετικέτες** για να επιλέξετε μια έκδοση και να κατεβάσετε το στιγμιότυπό της σε μορφή **tar.gz** ή **zip** (για παράδειγμα, το [αρχείο πηγαίου κώδικα dyld-852.2](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)).<sup>[[8]](#references)[[9]](#references)</sup> Δείτε επίσης την [αρχιτεκτονική του πυρήνα XNU](mac-os-architecture/).
 
 ### <span class="translation-source-anchor" id="macos-mdm"></span>MDM του macOS
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - Εντολές και εργαλεία ασφαλείας για macOS/Linux/Windows](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - Πόρος ασφάλειας macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - Τοπική ασφάλεια macOS: έξοδος από το sandbox και παράκαμψη του TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple Open Source - Εκδόσεις](https://opensource.apple.com/releases/)
+- [7] [Apple Open Source - διανομή macOS](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Ανοιχτός κώδικας της Apple - dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [GitHub Docs - Λήψη αρχείων αρχειοθέτησης πηγαίου κώδικα](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
