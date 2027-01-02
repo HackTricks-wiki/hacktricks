@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- macOS **otvorenog koda** : [https://opensource.apple.com/](https://opensource.apple.com/)
-  - Da biste preuzeli datoteku `tar.gz`, promenite URL kao što je [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) u [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **macOS otvorenog koda:** [Appleov otvoreni kod](https://opensource.apple.com/) upućuje na objavljene komponente operativnog sistema putem svog [kataloga izdanja](https://opensource.apple.com/releases/). Za pregled izvornog koda koristite GitHub veze iz kataloga umesto starih URL-ova `/source/...`.<sup>[[6]](#references)</sup>
+  - Izaberite oznaku izdanja macOS-a u [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) i pratite fiksirani podmodul komponente da biste pregledali objavljeni izvorni kod za to izdanje, umesto da pretpostavite da se grana `main` te komponente podudara s njim.<sup>[[7]](#references)</sup>
+  - Za pojedinačne komponente kao što je [dyld](https://github.com/apple-oss-distributions/dyld), koristite **Oznake** da biste izabrali verziju i preuzeli njen snimak u formatu **tar.gz** ili **zip** (na primer, izvorni arhiv [dyld-852.2](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)).<sup>[[8]](#references)[[9]](#references)</sup> Pogledajte i [arhitekturu XNU jezgra](mac-os-architecture/).
 
 ### <span class="translation-source-anchor" id="macos-mdm"></span>MDM za macOS
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet – komande za macOS/Linux/Windows i bezbednosni alati](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne – Resursi za bezbednost macOS-a](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 – Lokalna bezbednost macOS-a: izlazak iz sandbox-a i zaobilaženje TCC-a (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple Open Source – izdanja](https://opensource.apple.com/releases/)
+- [7] [Apple Open Source – distribucija za macOS](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Apple Open Source – dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [GitHub dokumentacija – preuzimanje arhiva izvornog koda](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
