@@ -74,6 +74,38 @@ class PublishSearchIndexTest(unittest.TestCase):
             os.chdir(cwd)
         self.assertEqual(self.remote_files(), {"searchindex-cloud-hi.js.gz": "relative"})
 
+    def test_automatic_workdir_is_removed_after_publish_or_failure(self):
+        source = self.write("index.src", "index")
+        files = [(source, "index.js.gz")]
+        created = []
+        real_mkdtemp = tempfile.mkdtemp
+
+        def tracked_mkdtemp(suffix=None, prefix=None, dir=None):
+            path = real_mkdtemp(suffix=suffix, prefix=prefix, dir=self.root)
+            created.append(path)
+            return path
+
+        with patch.object(psi.tempfile, "mkdtemp", tracked_mkdtemp):
+            psi.publish(self.url, files, "publish")
+            self.assertEqual(psi.publish(self.url, files, "republish"), "unchanged")
+            with self.assertRaises(SystemExit):
+                psi.publish(self.url, files, "deadline", deadline_seconds=0)
+        self.assertEqual(len(created), 3)
+        for path in created:
+            with self.subTest(path=path):
+                self.assertFalse(os.path.exists(path))
+        self.assertEqual(self.remote_files(), {"index.js.gz": "index"})
+
+    def test_caller_supplied_workdir_is_preserved(self):
+        source = self.write("index.src", "index")
+        workdir = tempfile.mkdtemp(dir=self.root)
+        psi.publish(self.url, [(source, "index.js.gz")], "publish", workdir=workdir)
+        self.assertTrue(os.path.isdir(os.path.join(workdir, ".git")))
+        with self.assertRaises(SystemExit):
+            psi.publish(self.url, [(source, "index.js.gz")], "deadline", workdir=workdir,
+                        deadline_seconds=0)
+        self.assertTrue(os.path.isdir(os.path.join(workdir, ".git")))
+
     def test_reset_history_keeps_other_files_and_drops_parents(self):
         self.publish("searchindex-cloud-es.js.gz", "es")
         self.publish("searchindex-cloud-en.js.gz", "en", reset_history=True)
