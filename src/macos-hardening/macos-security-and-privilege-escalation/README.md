@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- macOS ya **chanzo huria** : [https://opensource.apple.com/](https://opensource.apple.com/)
-  - Ili kupakua `tar.gz`, badilisha URL kama [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) iwe [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **macOS ya chanzo huria:** [Apple Open Source](https://opensource.apple.com/) inaunganisha vipengele vya mfumo wa uendeshaji vilivyochapishwa kupitia [katalogi ya Matoleo](https://opensource.apple.com/releases/). Tumia viungo vya GitHub vya katalogi kutazama msimbo chanzo badala ya URL za zamani za `/source/...`.<sup>[[6]](#references)</sup>
+  - Chagua lebo ya toleo la macOS katika [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) na ufuate moduli ndogo iliyobandikwa ya kipengele hicho ili kukagua msimbo chanzo uliochapishwa wa toleo hilo, badala ya kudhani kuwa tawi la `main` la kipengele hicho linalingana nalo.<sup>[[7]](#references)</sup>
+  - Kwa vipengele mahususi kama vile [dyld](https://github.com/apple-oss-distributions/dyld), tumia **Lebo** kuchagua toleo na kupakua nakala yake ya **tar.gz** au **zip** (kwa mfano, [kumbukumbu ya msimbo chanzo ya dyld-852.2](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)).<sup>[[8]](#references)[[9]](#references)</sup> Tazama pia [usanifu wa kernel ya XNU](mac-os-architecture/).
 
 ### <span class="translation-source-anchor" id="macos-mdm"></span>MDM ya macOS
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - Amri na zana za usalama za macOS/Linux/Windows](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - Rasilimali za Usalama wa macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - Usalama wa ndani wa macOS: kujinasua kwenye sandbox na kukwepa TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple Open Source - Matoleo](https://opensource.apple.com/releases/)
+- [7] [Apple Open Source - usambazaji wa macOS](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Chanzo Huria cha Apple - dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [Hati za GitHub - Kupakua kumbukumbu za msimbo chanzo](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
