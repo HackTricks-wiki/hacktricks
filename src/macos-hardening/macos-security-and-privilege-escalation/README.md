@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- **开源** macOS：[https://opensource.apple.com/](https://opensource.apple.com/)
-  - 要下载 `tar.gz` 文件，请将类似 [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) 的 URL 改为 [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **开源 macOS：** [Apple 开源项目](https://opensource.apple.com/)通过其[版本目录](https://opensource.apple.com/releases/)提供已发布操作系统组件的链接。浏览源码时，请使用目录中的 GitHub 链接，而不要使用旧的 `/source/...` URL。<sup>[[6]](#references)</sup>
+  - 在 [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) 中选择 macOS 版本标签，并沿着组件固定的子模块查看该版本发布的源码，不要假定组件的 `main` 分支与之匹配。<sup>[[7]](#references)</sup>
+  - 对于 [dyld](https://github.com/apple-oss-distributions/dyld) 等单独组件，请使用**标签**选择版本，并下载其 **tar.gz** 或 **zip** 快照（例如， [dyld-852.2 源码归档](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)）。<sup>[[8]](#references)[[9]](#references)</sup>另请参阅[XNU 内核架构](mac-os-architecture/)。
 
 ### macOS MDM
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windows 命令和安全工具](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - macOS 安全资源](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - macOS 本地安全：逃离沙盒并绕过 TCC（YouTube）](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple 开源项目 - 发布版本](https://opensource.apple.com/releases/)
+- [7] [Apple 开源项目 - macOS 发行版](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Apple 开源项目 - dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [GitHub 文档 - 下载源代码存档](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
