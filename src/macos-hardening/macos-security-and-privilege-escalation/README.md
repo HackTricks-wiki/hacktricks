@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- **ओपन-सोर्स** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-  - `tar.gz` डाउनलोड करने के लिए, [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) जैसे URL को [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) में बदलें
+- **ओपन-सोर्स macOS:** [Apple Open Source](https://opensource.apple.com/) अपने [Releases catalog](https://opensource.apple.com/releases/) के माध्यम से प्रकाशित ऑपरेटिंग-सिस्टम घटकों के लिंक देता है। स्रोत देखने के लिए पुराने `/source/...` URL के बजाय कैटलॉग के GitHub लिंक इस्तेमाल करें।<sup>[[6]](#references)</sup>
+  - [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) में macOS रिलीज़ टैग चुनें और उस रिलीज़ के लिए प्रकाशित स्रोत देखने हेतु घटक के पिन किए गए सबमॉड्यूल का अनुसरण करें; यह न मानें कि घटक की `main` शाखा उसी से मेल खाती है।<sup>[[7]](#references)</sup>
+  - [dyld](https://github.com/apple-oss-distributions/dyld) जैसे अलग-अलग घटकों के लिए, संस्करण चुनने और उसका **tar.gz** या **zip** स्नैपशॉट डाउनलोड करने हेतु **टैग** का उपयोग करें (उदाहरण के लिए, [dyld-852.2 स्रोत संग्रह](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz))।<sup>[[8]](#references)[[9]](#references)</sup> [XNU कर्नेल आर्किटेक्चर](mac-os-architecture/) भी देखें।
 
 ### macOS MDM
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windows कमांड और सुरक्षा टूल](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne - macOS सुरक्षा संसाधन](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 - macOS स्थानीय सुरक्षा: सैंडबॉक्स से बाहर निकलना और TCC को बायपास करना (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple ओपन सोर्स - रिलीज़](https://opensource.apple.com/releases/)
+- [7] [Apple ओपन सोर्स - macOS वितरण](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Apple ओपन सोर्स - dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [GitHub दस्तावेज़ - सोर्स कोड आर्काइव डाउनलोड करना](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
