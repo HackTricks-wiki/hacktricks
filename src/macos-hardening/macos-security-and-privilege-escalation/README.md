@@ -41,8 +41,9 @@ mac-os-architecture/
 macos-protocols.md
 {{#endref}}
 
-- macOS із **відкритим вихідним кодом** : [https://opensource.apple.com/](https://opensource.apple.com/)
-  - Щоб завантажити `tar.gz`, замініть URL-адресу на кшталт [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) на [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **Відкритий код macOS:** [Apple Open Source](https://opensource.apple.com/) містить посилання на опубліковані компоненти операційної системи в каталозі [випусків](https://opensource.apple.com/releases/). Для перегляду вихідного коду користуйтеся посиланнями GitHub у каталозі, а не застарілими URL-адресами `/source/...`.<sup>[[6]](#references)</sup>
+  - Виберіть тег випуску macOS у [distribution-macOS](https://github.com/apple-oss-distributions/distribution-macOS) і перейдіть за закріпленим підмодулем компонента, щоб переглянути опублікований вихідний код цього випуску, а не припускайте, що гілка `main` компонента відповідає йому.<sup>[[7]](#references)</sup>
+  - Для окремих компонентів, як-от [dyld](https://github.com/apple-oss-distributions/dyld), виберіть версію в розділі **Теги** та завантажте знімок у форматі **tar.gz** або **zip** (наприклад, архів вихідного коду [dyld-852.2](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)).<sup>[[8]](#references)[[9]](#references)</sup> Див. також [архітектуру ядра XNU](mac-os-architecture/).
 
 ### <span class="translation-source-anchor" id="macos-mdm"></span>MDM у macOS
 
@@ -127,5 +128,9 @@ macos-privilege-escalation.md
 - [3] [NicolasGrimonpont/Cheatsheet — команди macOS/Linux/Windows та інструменти безпеки](https://github.com/NicolasGrimonpont/Cheatsheet)
 - [4] [SentinelOne — ресурс із безпеки macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
 - [5] [2022 — локальна безпека macOS: вихід із пісочниці та обхід TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [6] [Apple Open Source — випуски](https://opensource.apple.com/releases/)
+- [7] [Apple Open Source — дистрибутив macOS](https://github.com/apple-oss-distributions/distribution-macOS)
+- [8] [Apple Open Source — dyld](https://github.com/apple-oss-distributions/dyld)
+- [9] [Документація GitHub — завантаження архівів із вихідним кодом](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)
 
 {{#include ../../banners/hacktricks-training.md}}
